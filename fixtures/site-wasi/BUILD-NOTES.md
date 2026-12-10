@@ -36,3 +36,10 @@ sortedcontainers without source adaptations. Optional backend support is not imp
 
 Research batch 3 adds transforms3d and array-api-compat, with upstream wheel
 hashes pinned. The checks cover angle/quaternion rotations and the NumPy namespace.
+
+### SciPy signal windows
+The pinned scipy 1.18.1 _windows.py is reused. Its scipy.fft imports move
+inside the two implementations that need them and are not exported by L1.
+Nine array-only windows are exposed; this is not scipy.signal in full or
+scipy.fft. See scripts/pack-scipy-windows.py for source and input hashes.
+No native modules or sandbox permissions changed.
