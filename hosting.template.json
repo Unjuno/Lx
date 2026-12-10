@@ -1,0 +1,5 @@
+{
+  "project_id": "appgprj_REPLACE_WITH_OWNER_PRIVATE_SITE",
+  "capabilities": ["mcp"],
+  "r2": "PROBE_LOG"
+}

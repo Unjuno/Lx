@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {researchCall,researchTools} from './research-runner.mjs';
+import {l1FailureDiagnostic} from './runner-diagnostics.mjs';
+const tools=researchTools.find(t=>t.name==='runner_capabilities');
+assert.equal(tools.annotations.readOnlyHint,true);
+const catalog=await researchCall({},'runner_capabilities',{});
+assert.equal(catalog.default.packages.numpy.version,'2.5.4');
+assert.equal(catalog.default.packages.torch.status,'not_bundled');
+assert.equal(catalog.automatic_external_execution,false);
+assert.equal(l1FailureDiagnostic({error:'site_wasi_interrupted'}).retry_unchanged,null);
+assert.equal(l1FailureDiagnostic({result:{stderr:'Traceback\nModuleNotFoundError: missing'}}).category,'missing_dependency');
+assert.equal(l1FailureDiagnostic({result:{stderr:'Traceback\nImportError: circular'}}).category,'import_failure');
+assert.equal(l1FailureDiagnostic({result:{termination:'fuel_exhausted'}}).retry_unchanged,false);
+assert.equal(l1FailureDiagnostic({result:{termination:'runtime_trap'}}).category,'runtime_trap');
+assert.equal(l1FailureDiagnostic({result:{stderr:'Traceback\nMemoryError'}}).category,'guest_memory');
+console.log('read-only catalog and explicit non-replay failure categories passed');

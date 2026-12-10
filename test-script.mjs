@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {runL1Script} from './l1-script.mjs';
+const a='(fn square (n) (* n n)) (set total 0) (for i 0 (len x) (set total (+ total (square (at x i))))) (return total)';
+assert.equal(runL1Script(a,{x:[1,2,3]}).value,14);
+const b='(set out 1) (for i 1 (+ n 1) (set out (* out i))) (return (if (> out 10) out 0))';
+assert.equal(runL1Script(b,{n:5}).value,120);
+assert.throws(()=>runL1Script('(return (fetch 123))'),/script_unknown_function/);
+assert.throws(()=>runL1Script('(return (at x -1))',{x:[1]}),/script_index/);
+assert.throws(()=>runL1Script('(fn f (n) (f n)) (return (f 1))'),/script_depth/);
+assert.throws(()=>runL1Script('(for i 0 301 (+ i i)) (return 0)'),/script_loop_bounds/);
+assert.throws(()=>runL1Script('(for i 0 250 (for j 0 250 (+ i j))) (return 0)'),/script_budget/);
+assert.deepEqual(runL1Script('(return (array (at (at x 0) 1) true))',{x:[[6,7]]}).value,[7,true]);
+console.log('User-defined functions, two different programs, loops, conditions, arrays and capability restrictions passed');
+assert.deepEqual(runL1Script('(print 14) (assert (= 3 3)) (return 14)').stdout,['14']);
+assert.throws(()=>runL1Script('(assert false) (return 1)'),/script_assertion_failed/);
+assert.equal(runL1Script('(fn f () 9) (return (f))').value,9);

@@ -1,0 +1,38 @@
+# L1 WASI preflight (local only)
+CPython 3.14.2 source (release tar.xz SHA-256 ce543ab854bc256b61b71e9b27f831ffd1bfd60a479d639f8be7f9757cf573e9), WASI SDK 24, wasi-snapshot-preview1, 64 MiB maximum guest memory, standard library files packed with ZIP_STORED (no zlib required). This bundle is not a Site deployment.
+Prepare and run the two short canaries: `mkdir -p shim; tar -xzf bjorn3-browser_wasi_shim-0.4.2.tgz -C shim --strip-components=1; node wasi-shim-test.mjs python.wasm python314.zip 314`.
+Expected: successful class/list-comprehension/statistics job stdout 6.5 exit 0; separate ordinary exception exit 1. No host path is preopened; guest has only the read-only in-memory stdlib zip. Socket imports reject. Harness is not a production isolation proof; it does not cap CPU instructions or output; third-party shim debug output and guest startup warning require cleanup before exposure. Existing npm wasm-metering rejected the built binary and yielded no validated instrumented output. Do not expose arbitrary input on L1 before confirming host restrictions, bounded execution and job recovery. Keep the existing Site's v12 CPython/NumPy route unchanged.
+
+### Integrated CPython runner
+CPython 3.15.2, NumPy 2.5.4, OpenBLAS 0.3.34, zlib 1.3.2, SymPy 1.14.0,
+mpmath 1.3.0 and svgwrite 1.4.3. Static NumPy registration; no reactor host
+bridge. WASI Preview 1 allowlist, instrumentation at loop/function entry,
+and 96 MiB maximum guest linear memory. The old separate Pyodide profile remains.
+`(cd fixtures/site-wasi && node test-metered.mjs)` exercises the metered binary.
+
+### SciPy subset
+SciPy 1.18.1 from the pinned official source; includes linalg, sparse, special
+and their private dependencies. Reported operations are smoke-verified, not
+a full SciPy compatibility claim. Existing 96 MiB and 650M fuel caps remain.
+Compile QA checked 621 F2PY LAPACK/BLAS direct-call signatures. The selected
+WASM uses Binaryen 133 with the source ABI's features, before applying the
+same function/loop meter and stripping build metadata. SHA-256 of the upstream
+Binaryen Node release: 3507aedecef25c46f2889530a7da304677e97122869274125f782b586cb508ab.
+
+Numeric integration extends the subset with upstream QUADPACK and sampled-data
+quadrature. L1 exports quad, quad_vec, fixed_quad, simpson and trapezoid from
+scipy.integrate, plus solve_ivp (smoke-tested RK45 and LSODA). The
+optimization subset exports root_scalar, brentq, bisect, fmin and fminbound.
+No solve_bvp, general minimize, linprog or constrained optimization.
+
+### Research wheel bundle
+Pinned PyPI wheels and transitive dependencies listed in research-wheel-lock.json.
+NetworkX: optional bzip2 is imported only on .bz2 I/O. Pint: default definitions
+are read using Flexparser's package resource API. Platformdirs does not assume
+getuid exists on WASI. No runtime downloads, disk cache or additional privilege.
+
+Research batch 2 adds Autograd (NumPy), opt_einsum (NumPy), portion, and
+sortedcontainers without source adaptations. Optional backend support is not implied.
+
+Research batch 3 adds transforms3d and array-api-compat, with upstream wheel
+hashes pinned. The checks cover angle/quaternion rotations and the NumPy namespace.

@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {researchCall} from './research-runner.mjs';
+let v,starts=0,hash=0;
+const bucket={get:async()=>v?{etag:v.etag,json:async()=>JSON.parse(v.body)}:null,put:async(_key,body)=>{v={etag:String(++hash),body};return v;}};
+const call=(name,params)=>researchCall(bucket,name,params,null,()=>{starts++;return {exit_code:0};});
+const code='print("実験")\n';
+const job=await call('runner_submit_site_wasi',{request_id:'p2-pin',code,inputs:{fuel:12345}});
+assert.equal(job.execution_manifest.source_sha256,createHash('sha256').update(code).digest('hex'));
+assert.equal(job.execution_manifest.source_bytes,Buffer.byteLength(code));
+assert.equal(job.execution_manifest.limits.fuel,12345);
+const stale=JSON.parse(v.body);
+stale.active.execution_manifest.runtime_build='different-build';
+v.body=JSON.stringify(stale);
+const blocked=await call('runner_continue',{job_id:job.job_id});
+assert.equal(blocked.state,'failed');assert.equal(blocked.error,'pinned_runtime_unavailable');assert.equal(starts,0);
+assert.equal((await call('runner_submit_site_wasi',{request_id:'p2-pin',code,inputs:{fuel:12345}})).job_id,job.job_id);
+console.log('Pinned exact UTF-8, runtime build and budget. Old build rejected without invoking guest.');

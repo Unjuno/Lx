@@ -1,0 +1,259 @@
+{
+  "schema": 1,
+  "site_release": "v38",
+  "worker_sha256": "9f07cc145def07b36566d9fa52f7548f2a9098a194f31bdfcbfd20ed32c057f0",
+  "archive_sha256": "968f4739eed8cdf5f955bd2057b48458cc12772b8c7e5649afc292ee2af53719",
+  "archive_bytes": 35615669,
+  "parts": [
+    {
+      "name": "v38.tar.gz.part-000",
+      "bytes": 720000,
+      "sha256": "146d34a9de7ab9c94aa6c304d99b56e1d7e4e71454227d23652f542d7aff2c34"
+    },
+    {
+      "name": "v38.tar.gz.part-001",
+      "bytes": 720000,
+      "sha256": "1ba56df8b4c3dd72116f86498171ffcf7d7d7db19ed742668c53e7a92be2a28c"
+    },
+    {
+      "name": "v38.tar.gz.part-002",
+      "bytes": 720000,
+      "sha256": "6e285f98d2291d9f22d9304261c24678066081a7071ffc81e3f4d8f6d14a9b98"
+    },
+    {
+      "name": "v38.tar.gz.part-003",
+      "bytes": 720000,
+      "sha256": "9cb2187d4654fa92d8d4771296870f021820ec142e5212b2a05e66d4f32a7bf6"
+    },
+    {
+      "name": "v38.tar.gz.part-004",
+      "bytes": 720000,
+      "sha256": "24a42d96d9ab1e5514f3f3734dd30ce1e3d4743941497ffff286be1a6dfb9295"
+    },
+    {
+      "name": "v38.tar.gz.part-005",
+      "bytes": 720000,
+      "sha256": "d4f27104bee602a277e2c6beb36240df6c16205bfcf50e21c4e41101dcca3bb2"
+    },
+    {
+      "name": "v38.tar.gz.part-006",
+      "bytes": 720000,
+      "sha256": "8098a28e4e4a24f95c222c4864efb56a605d8e0dc035ed974652656d0281dcbc"
+    },
+    {
+      "name": "v38.tar.gz.part-007",
+      "bytes": 720000,
+      "sha256": "ea02148f7ee23247838676425d0b2444dfdc47887b25076c596bf0fa7792ec17"
+    },
+    {
+      "name": "v38.tar.gz.part-008",
+      "bytes": 720000,
+      "sha256": "1d2b7cae2ce1964605453c94f1bdbb37026dad612e9f308c1b0ea75d671a59c4"
+    },
+    {
+      "name": "v38.tar.gz.part-009",
+      "bytes": 720000,
+      "sha256": "85831b7f6ced075bdc6ad75395e7133349bdb4eaab9e8527385660388fe8fe66"
+    },
+    {
+      "name": "v38.tar.gz.part-010",
+      "bytes": 720000,
+      "sha256": "fdce320138709ccf301894ddcbe420f20e2c7bf873933029c71dd2d4d0d04192"
+    },
+    {
+      "name": "v38.tar.gz.part-011",
+      "bytes": 720000,
+      "sha256": "c9064c05d960175dd5fa5c137da72fe6f676a90c50c21e8a7750400c0585f124"
+    },
+    {
+      "name": "v38.tar.gz.part-012",
+      "bytes": 720000,
+      "sha256": "87ed60ef0dacff1d616b71b0ae25649629e959d39e7490aac88d7ab9f8d34407"
+    },
+    {
+      "name": "v38.tar.gz.part-013",
+      "bytes": 720000,
+      "sha256": "1b6aebbb52b99fe8020ec1e5555f6a728213b2420652313f5c2fdef46ea8a61b"
+    },
+    {
+      "name": "v38.tar.gz.part-014",
+      "bytes": 720000,
+      "sha256": "e9eec2ae6504251e687e02ab59c369c548a24d58023923a3eb8e1ab408eb6a15"
+    },
+    {
+      "name": "v38.tar.gz.part-015",
+      "bytes": 720000,
+      "sha256": "94de7ab1342d7844e7aeac34ac4142358dda58edba9e46ee7db62e00e8d256fd"
+    },
+    {
+      "name": "v38.tar.gz.part-016",
+      "bytes": 720000,
+      "sha256": "e5d2e360ca8cb1fff2e91b666e376f2e0b5b61a0125231eb6b28716616068f92"
+    },
+    {
+      "name": "v38.tar.gz.part-017",
+      "bytes": 720000,
+      "sha256": "57a19c33807676667af803a6b63acf84cea71ea3a941d84ad61cf1fa52f28c58"
+    },
+    {
+      "name": "v38.tar.gz.part-018",
+      "bytes": 720000,
+      "sha256": "b41ff24b89a14cc5f3e3d136cccba94d3ba5ddf283155d4c98ea6e65c19d48c3"
+    },
+    {
+      "name": "v38.tar.gz.part-019",
+      "bytes": 720000,
+      "sha256": "8f8708912a804773b5d718140e60d813c5924860ca6f2ba6ddde5e4c12a4034e"
+    },
+    {
+      "name": "v38.tar.gz.part-020",
+      "bytes": 720000,
+      "sha256": "9e7abc38a0d545d13cba9c1f5a5b460b6312e9e8da3ab8f898e44fdcbbca51f0"
+    },
+    {
+      "name": "v38.tar.gz.part-021",
+      "bytes": 720000,
+      "sha256": "86c4bc2a80225d35f354d2ca099683610d5681c5856ae266a14dcc57b64c8e64"
+    },
+    {
+      "name": "v38.tar.gz.part-022",
+      "bytes": 720000,
+      "sha256": "30f7d29142c430cdbf7b867e70026b6f7dcdbf0372d59d8af484191ac3af4c85"
+    },
+    {
+      "name": "v38.tar.gz.part-023",
+      "bytes": 720000,
+      "sha256": "54e39d27be61d5312d2a769a39e1256f8b2a483528bf1192e08d3d8d225fc778"
+    },
+    {
+      "name": "v38.tar.gz.part-024",
+      "bytes": 720000,
+      "sha256": "5c5172d5d59bb4302216368cc2c75019c245169c542189479c0c79a5b5e89465"
+    },
+    {
+      "name": "v38.tar.gz.part-025",
+      "bytes": 720000,
+      "sha256": "f30fe580999e655eb92834044c2027c7c5dad1db1ec675b524c29101f9bd7daa"
+    },
+    {
+      "name": "v38.tar.gz.part-026",
+      "bytes": 720000,
+      "sha256": "370518c8b774fb467d3af86a5ee5ee9e77bde1569c3070fc325d83701940e0be"
+    },
+    {
+      "name": "v38.tar.gz.part-027",
+      "bytes": 720000,
+      "sha256": "0b0d905325badc2b383e83b27532fd344a4e00585feb6363be66d2810c30b126"
+    },
+    {
+      "name": "v38.tar.gz.part-028",
+      "bytes": 720000,
+      "sha256": "2f72b224c6eb8569e32db02dbdd1d1f8d59b6d2a7932bf557bc2b10e19079799"
+    },
+    {
+      "name": "v38.tar.gz.part-029",
+      "bytes": 720000,
+      "sha256": "b49e4b2d10d311287ef4144edfeed6de55d246db5e5c9ad93029d2d5dba8f692"
+    },
+    {
+      "name": "v38.tar.gz.part-030",
+      "bytes": 720000,
+      "sha256": "bee6aa9480529a0d90c35bf35472d1a0501736ff623257ede70bdbb4400a0e6c"
+    },
+    {
+      "name": "v38.tar.gz.part-031",
+      "bytes": 720000,
+      "sha256": "75808a01ec7bc9c46f3226ba2c6281a748f2857b26e81ba12925a92415f85345"
+    },
+    {
+      "name": "v38.tar.gz.part-032",
+      "bytes": 720000,
+      "sha256": "3e1e97c70a4b346c9c876d3f831581cc83d4b83b39fee342dd6c39a98ac7dbf0"
+    },
+    {
+      "name": "v38.tar.gz.part-033",
+      "bytes": 720000,
+      "sha256": "4208b8ed6611bc2a4c07b570b4d2439716ba57399b29ec369979072cd321a18c"
+    },
+    {
+      "name": "v38.tar.gz.part-034",
+      "bytes": 720000,
+      "sha256": "3ff8a4890e050e6fdda35a28b035a65722871d92fcd80abc174dcd5549086c6e"
+    },
+    {
+      "name": "v38.tar.gz.part-035",
+      "bytes": 720000,
+      "sha256": "79b37d39138b35f9e4cc65141e259308fbd7ffb45722ad8a22e4837f613ec1b8"
+    },
+    {
+      "name": "v38.tar.gz.part-036",
+      "bytes": 720000,
+      "sha256": "ab9f2951cf88533ba32c39a78968c89d2dc9ca26e654efa16e27d9c48a0a1259"
+    },
+    {
+      "name": "v38.tar.gz.part-037",
+      "bytes": 720000,
+      "sha256": "377540c3400da0a03d5ff5a8f1f6659ee20a7ebf5549f7395109417817b82007"
+    },
+    {
+      "name": "v38.tar.gz.part-038",
+      "bytes": 720000,
+      "sha256": "279ece77297398f2515e29b9aaa36f127060aa3d4532b9c547a7d20b5505d039"
+    },
+    {
+      "name": "v38.tar.gz.part-039",
+      "bytes": 720000,
+      "sha256": "321113f5de305301391f4de02b5f06a1d4872578bdf6d5e325273f0f2ec24466"
+    },
+    {
+      "name": "v38.tar.gz.part-040",
+      "bytes": 720000,
+      "sha256": "0bce8d5536d9bb157d1afe7af6f0b7ba824c1aa979b8714d6d990ba7e175aa7d"
+    },
+    {
+      "name": "v38.tar.gz.part-041",
+      "bytes": 720000,
+      "sha256": "d2df3228ff3e170a7f84cd9c29e523bb7bc75ddd0d3d09b44ff173b46c4d8585"
+    },
+    {
+      "name": "v38.tar.gz.part-042",
+      "bytes": 720000,
+      "sha256": "60719d3e4fdc6282839dd3e1e302ccacec7a4a065277af794fbbfc1f1c5b94ac"
+    },
+    {
+      "name": "v38.tar.gz.part-043",
+      "bytes": 720000,
+      "sha256": "6470d52dfc828175f8ffec0d923e89b6528a21b66d0ad9f40d10b8456ebf69f5"
+    },
+    {
+      "name": "v38.tar.gz.part-044",
+      "bytes": 720000,
+      "sha256": "e1303ee269c86404eb02359f367ec2e617162c9fe4403d56f739a6b776e3b768"
+    },
+    {
+      "name": "v38.tar.gz.part-045",
+      "bytes": 720000,
+      "sha256": "4bfbbc8364ad892b131323e80ab0368a730403727b2b50267d31f445bc46992b"
+    },
+    {
+      "name": "v38.tar.gz.part-046",
+      "bytes": 720000,
+      "sha256": "e67329a62d8b7131eecd83ad0d7b5f329659f011e79d9b05e74fac31d297e28c"
+    },
+    {
+      "name": "v38.tar.gz.part-047",
+      "bytes": 720000,
+      "sha256": "efbec7f59bef107346fc64c6a1969f7eda763b67388e0324544eaf715484284f"
+    },
+    {
+      "name": "v38.tar.gz.part-048",
+      "bytes": 720000,
+      "sha256": "099854a0d59321443c25b280b05f8ff66de29156ec2cc4deceb74ebbfb251a80"
+    },
+    {
+      "name": "v38.tar.gz.part-049",
+      "bytes": 335669,
+      "sha256": "34c2891d08dae794eaa9a50692b4ae34cbd95d79d7c1518b4a9bd37dab6a4b50"
+    }
+  ]
+}

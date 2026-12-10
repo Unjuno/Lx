@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import worker from './worker.mjs';
+const source=readFileSync(process.argv[2]);
+const m=JSON.parse(readFileSync(process.argv[3]));
+const objects=new Map();let generation=0;
+const bucket={get:async(key,opts)=>{
+ const o=objects.get(key);if(!o)return null;
+ const r=opts?.range;
+ if(typeof o.data==='string')return {etag:o.etag,json:async()=>JSON.parse(o.data)};
+ return {body:new Response(r?o.data.slice(r.offset,r.offset+r.length):o.data).body};
+},put:async(key,data,{onlyIf})=>{
+ const old=objects.get(key);
+ if(onlyIf.has('If-None-Match')&&old||onlyIf.has('If-Match')&&onlyIf.get('If-Match')!==('"'+old?.etag+'"'))return null;
+ const n={etag:String(++generation),data};objects.set(key,n);return n;
+}};
+const send=(op,args)=>worker.fetch(new Request('https://l1.unjuno.chatgpt.site/mcp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:1,jsonrpc:'2.0',method:'tools/call',params:{name:'runner_transfer_'+op,arguments:args}})}),{PROBE_LOG:bucket});
+const read=async (...x)=>(await (await send(...x)).json()).result.structuredContent;
+const start={request_id:'p0-fault-v1-20261210',bytes:m.size_bytes,sha256:m.sha256};
+const {upload_id}=await read('start',start);
+const parts=m.chunks.map(p=>({upload_id,offset_bytes:p.offset_bytes,sha256:p.sha256,base64:source.subarray(p.offset_bytes,p.offset_bytes+p.length_bytes).toString('base64')}));
+assert.equal((await read('probe',parts[0])).code,'probe_fixture_required');
+await read('append',parts[0]);await read('append',parts[1]);
+assert.equal((await read('status',{upload_id})).confirmed_offset,131072);
+const result=await send('probe',parts[2]);
+assert.equal(result.status,503);
+await assert.rejects(()=>result.text(),/l1_p0_ack_fault/);
+const after=await read('status',{upload_id});
+assert.equal(after.confirmed_offset,196608);
+assert.equal(after.fault_probe_commit,'after_durable_commit_before_success_response');
+assert.equal((await read('probe',parts[2])).already_received,true);
+await read('append',parts[3]);
+assert.equal((await read('finish',{upload_id})).dataset_id,m.sha256);
+console.log('Fixture-only HTTP fault occurs after durable commit; recovered offset, digest match, no duplicate part');

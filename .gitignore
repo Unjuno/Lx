@@ -1,0 +1,7 @@
+dist/
+.openai/
+__pycache__/
+recovered/
+fixtures/site-wasi/python315-metered.wasm
+fixtures/site-wasi/research-integrated.zip.gz
+fixtures/site-wasi/shim/dist/
