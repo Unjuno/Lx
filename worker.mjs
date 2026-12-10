@@ -112,7 +112,7 @@ export default {async fetch(req,env={},ctx){
     return reply({structuredContent:probe,content:[{type:'text',text:JSON.stringify(probe)}]});
    }
    if(researchTools.some(x=>x.name===p.params?.name)){
-    const r=await researchCall(env.PROBE_LOG,p.params.name,p.params.arguments,ctx,program=>program.language==='site-wasi-python'?(typeof l1LoadWasi==='undefined'?Promise.reject(Error('WASI bundle missing')):l1LoadWasi().then(m=>m.runWasi(program.code,{...program.inputs,workspaceFiles:program.workspaceFiles,datasetBytes:program.datasetBytes,projectFiles:program.projectFiles}))):(typeof l1LoadCPython==='undefined'?Promise.reject(Error('CPython bundle missing')):l1LoadCPython().then(m=>m.runUserSitePython(program))));
+    const r=await researchCall(env.PROBE_LOG,p.params.name,p.params.arguments,ctx,program=>program.language==='site-wasi-python'?(typeof l1LoadWasi==='undefined'?Promise.reject(Error('WASI bundle missing')):l1LoadWasi().then(m=>m.runWasi(program.code,{...program.inputs,workspaceFiles:program.workspaceFiles,datasetBytes:program.datasetBytes,projectFiles:program.projectFiles},env.PROBE_LOG))):(typeof l1LoadCPython==='undefined'?Promise.reject(Error('CPython bundle missing')):l1LoadCPython().then(m=>m.runUserSitePython(program))));
     if(p.params.name==='runner_transfer_probe'&&r.fault_probe_commit==='after_durable_commit_before_success_response'&&!r.already_received){
      const body=new ReadableStream({pull(controller){controller.error(new Error('l1_p0_ack_fault'));}});
      return new Response(body,{status:503,headers:{'Cache-Control':'no-store','Content-Type':'application/json'}});

@@ -151,7 +151,7 @@ async function rrRun(b,id,sitePython){
    outcome={state:result.exit_code===0?'succeeded':'failed',result,...(result.exit_code===0?{}:{error:result.termination||result.stderr||'site_python_error'})};
   }else outcome={state:'succeeded',result:program.language==='l1-script'?runL1Script(program.code,program.inputs):runNumeric(program)};
  }
- catch(e){const code=String(e?.message??'');outcome={state:'failed',error:/^(dataset_(not_found|range_mismatch)|project_bundle_(unavailable|integrity))$/.test(code)?code:program.language==='l1-script'&&/^script_[a-z_]+$/.test(code)?code:'unsupported_or_invalid_program',...(program.language==='l1-script'?{result:{exit_code:1}}:{})};}
+ catch(e){const code=String(e?.message??'');outcome={state:'failed',error:/^(dataset_(not_found|range_mismatch)|project_bundle_(unavailable|integrity)|runtime_archive_unavailable)$/.test(code)?code:program.language==='l1-script'&&/^script_[a-z_]+$/.test(code)?code:'unsupported_or_invalid_program',...(program.language==='l1-script'?{result:{exit_code:1}}:{})};}
  const finished=Date.now();
  // Reaching this point means the only synchronous guest call returned or threw.
  // Persist terminal output first; only then publish it and release the slot.

@@ -43,3 +43,13 @@ inside the two implementations that need them and are not exported by L1.
 Nine array-only windows are exposed; this is not scipy.signal in full or
 scipy.fft. See scripts/pack-scipy-windows.py for source and input hashes.
 No native modules or sandbox permissions changed.
+
+### pandas 3.1.0 in command WASI
+The static extension was linked using upstream wasi-python v0.1.7 step 50,
+the existing NumPy/SciPy subset, and Binaryen v133 before metering. The
+CPython 3.15.2 library data now lives at an immutable private-R2 content
+address. Size and SHA-256 are checked for the compressed and expanded
+objects. The runtime fingerprint incorporates this spec. A missing object
+never starts the guest or loads a substitute. The executable stays a
+deployment-time WASM module. C CSV/groupby is the supported acceptance
+path; no mmap or parallel CSV in the WASI guest.

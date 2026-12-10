@@ -13,7 +13,7 @@ export function createWasiRunner(compiled,zip){
   if(typeof code!=='string'||new TextEncoder().encode(code).length>16*1024||code.includes('\u0000')||!Number.isInteger(fuel)||fuel<1||fuel>650_000_000)throw Error('invalid_wasi_input');
   const out=collect(4000),err=collect(2000);
   const fds=[new OpenFile(new File([], {readonly:true})),out.sink,err.sink,new PreopenDirectory('/usr/local/lib',[
-    ['python315.zip',new File(zip,{readonly:true})],
+    ['python315.zip',new File(zip.buffer instanceof ArrayBuffer && zip.byteOffset===0 && zip.byteLength===zip.buffer.byteLength?zip.buffer:zip,{readonly:true})],
     ['python3.15',new Directory([['lib-dynload',new Directory([])]])]
   ])];
   if(workspaceFiles){

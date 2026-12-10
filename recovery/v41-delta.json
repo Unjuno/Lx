@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "parts": [
+    {
+      "name": "v41.delta.part-000",
+      "bytes": 720000,
+      "sha256": "37e1f5ef6d253f69bf596d7948b1c97a292839ed633305a21889a1ae6301ce75"
+    },
+    {
+      "name": "v41.delta.part-001",
+      "bytes": 720000,
+      "sha256": "e47e5c1063425a7ebc9136e4f607028e55b1a8a42c479cb97b8f86fdb59396db"
+    },
+    {
+      "name": "v41.delta.part-002",
+      "bytes": 720000,
+      "sha256": "5179e979e18b8829e38c8d801d763f737457540c26f0ed95862d64d838961c3b"
+    },
+    {
+      "name": "v41.delta.part-003",
+      "bytes": 720000,
+      "sha256": "31b08b2b330e9a4dc6ac6e7c7f3866e2a517071d45fc36ec44c1620c5d2e58b2"
+    },
+    {
+      "name": "v41.delta.part-004",
+      "bytes": 720000,
+      "sha256": "a52a3e9ffae45f182769b4d57caffd1ebdaca1965f08d464ef0add86c61a8e2b"
+    },
+    {
+      "name": "v41.delta.part-005",
+      "bytes": 720000,
+      "sha256": "f13a7e6c5c3383c5b6398e995519e70939e473031928c8dbdda5463342f7cf21"
+    },
+    {
+      "name": "v41.delta.part-006",
+      "bytes": 720000,
+      "sha256": "138bf3064081562097254ac532b1b1db2948b0e601e9f340736834a24ffb9014"
+    },
+    {
+      "name": "v41.delta.part-007",
+      "bytes": 720000,
+      "sha256": "714df74db8727f81111e0a6e0a21b820a5b0d2b8d1c24adbf5ce39f952bbc7e4"
+    },
+    {
+      "name": "v41.delta.part-008",
+      "bytes": 720000,
+      "sha256": "26fd59ce8b58c4901daee1634e70b9d5f4ffca629eff3d8c3415f831ab70f937"
+    },
+    {
+      "name": "v41.delta.part-009",
+      "bytes": 720000,
+      "sha256": "b1a9f4ddb91216a42b6ef38c9d4537dddd872abbc418de050dd7e04a645c52ee"
+    },
+    {
+      "name": "v41.delta.part-010",
+      "bytes": 720000,
+      "sha256": "5b4869deadbc9a2b7e68df5fed8eb2fc0e424837f2d02cec98a6cedd1acb6892"
+    },
+    {
+      "name": "v41.delta.part-011",
+      "bytes": 720000,
+      "sha256": "7cd05a09436c1bd6dfba150f6b73547339397e8c869bef91dc0817f577293639"
+    },
+    {
+      "name": "v41.delta.part-012",
+      "bytes": 720000,
+      "sha256": "43a0aee75944bdda542ad1ca0be593ca35d27decec47fa73e806660750d70101"
+    },
+    {
+      "name": "v41.delta.part-013",
+      "bytes": 720000,
+      "sha256": "f8bea98bfbf411bf40964d266222fe6481338e5caa8ae47d43e62e664eb82a0d"
+    },
+    {
+      "name": "v41.delta.part-014",
+      "bytes": 720000,
+      "sha256": "d86d5f66a254ec22c70ed0843752ff212670dafc014e51e8fca3992752c3a754"
+    },
+    {
+      "name": "v41.delta.part-015",
+      "bytes": 720000,
+      "sha256": "377fe34605c12a42da39fb8451ec3f16548bd733f2422c90ce4e66dae19540fa"
+    },
+    {
+      "name": "v41.delta.part-016",
+      "bytes": 720000,
+      "sha256": "ab3fe2c71a03a56a91d279bb99beaac9d2028ce3ec129991b86cf4f5edd43f2c"
+    },
+    {
+      "name": "v41.delta.part-017",
+      "bytes": 720000,
+      "sha256": "b12d897cdd02855bf4586c89af8e317a87b1130878de833b6f8c6deb24af9959"
+    },
+    {
+      "name": "v41.delta.part-018",
+      "bytes": 720000,
+      "sha256": "afce86f9307b777b5fb1de31c1bfef3158d96693d8487eadb7f158abe56482e9"
+    },
+    {
+      "name": "v41.delta.part-019",
+      "bytes": 720000,
+      "sha256": "4939cb926592af8768a8c4dd83a8e1fe80020067b6873ccf6dbfe021083f631d"
+    },
+    {
+      "name": "v41.delta.part-020",
+      "bytes": 720000,
+      "sha256": "019756fb2297215e7dcc3b88f3a375277a1888a520664291cbc6bbae23fb6ba5"
+    },
+    {
+      "name": "v41.delta.part-021",
+      "bytes": 158080,
+      "sha256": "6e6d346995d4760a7ffcf0bcc4ba9cb852df392f2ab09a95a263b8b8d3f88581"
+    }
+  ],
+  "delta_bytes": 15278080,
+  "delta_sha256": "466d43cbb833a79c4b5f6d73cd1b20cd64b03184c6b0113a56ebf9ab66a37249",
+  "baseline_start": 10,
+  "baseline_end": 16727546,
+  "header_hex": "1f8b08000000000002ff",
+  "base_sha256": "f6242f10e55055bb12d99aaf4e162f89f6b88509e98f0d1680ef64f1f97c0720",
+  "final_archive_sha256": "e01d310d8c1e48b135a7feaa60cf26802fe5535cc9ced20af9320722cb1aac2c",
+  "final_archive_bytes": 21655990,
+  "module_gzip_sha256": "c8bc099c7ab1203bf0fbb3f06267621fc26f2abcbf9774103cd7d69fab90b989",
+  "runtime_build": "59d1e52ed2d925a805d832628c52581ffe66f1e2b13604d93bda17e3f3fcdf02"
+}
