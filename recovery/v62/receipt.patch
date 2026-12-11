@@ -1,0 +1,92 @@
+diff --git a/research-runner.mjs b/research-runner.mjs
+index e2ffc24..debc6de 100644
+--- a/research-runner.mjs
++++ b/research-runner.mjs
+@@ -38,6 +38,7 @@ export const researchTools=[
+  rrTool('runner_project_run','Run a Python module from an immutable project ZIP, optionally with a separately uploaded pure-Python dependency ZIP. Each ZIP at most 256 KiB. No native extensions or package installation. Supply a new request_id.',rrSchema({request_id:{type:'string',pattern:rrreq.source},project_id:rrHashField,dependency_id:rrHashField,entry_module:{type:'string',maxLength:100},argv:{type:'array',maxItems:12,items:{type:'string',maxLength:256}}},['request_id','project_id','entry_module']),false),
+  rrTool('runner_capabilities','Read L1 runtime, bundled library versions, implementation limits, and known unsupported features without launching a job.',rrSchema({},[]),true),
+  rrTool('runner_status','Read job state without starting or finishing work. Poll at most a few times; if job stays queued, use runner_continue with the same ID.',rrSelect,true),
++ rrTool('runner_request_receipt','Read the owner-only receipt by the original request_id if the submit reply was lost. Optional expected_fingerprint must match the ledger. Never dispatches or starts a job. Use the recovered job_id for runner_result. Not found is not proof a new submit is safe.',rrSchema({request_id:{type:'string',pattern:rrreq.source},expected_fingerprint:rrHashField},['request_id']),true),
+  rrTool('runner_result','Read completed result, timing and optional artifact metadata without starting work.',rrSelect,true),
+  rrTool('runner_artifact_read','Read a completed job’s opted-in image/png as a binary MCP resource. Owner only; never starts a job.',rrSelect,true),
+  rrTool('runner_continue','Complete a queued short numerical job if dispatch did not finish, using the same ID. This does not create another job.',rrSelect,false),
+@@ -331,6 +332,23 @@ export async function researchCall(b,name,a,ctx,sitePython){
+   if(!a||typeof a!=='object'||Array.isArray(a))return {code:'invalid_input'};
+   if(['runner_workspace_put','runner_workspace_list','runner_workspace_read'].includes(name))return await rrWorkspace(b,name,a);
+   if(l1TransferTools.some(tool=>tool.name===name))return await l1TransferCall(b,name,a);
++  if(name==='runner_request_receipt'){
++   if(Object.keys(a).some(k=>!['request_id','expected_fingerprint'].includes(k))||
++      typeof a.request_id!=='string'||!rrreq.test(a.request_id)||
++      (a.expected_fingerprint!==undefined&&(typeof a.expected_fingerprint!=='string'||!rrFileHash.test(a.expected_fingerprint))))
++    return {code:'invalid_input'};
++   const {state}=await rrRead(b);
++   const known=state.requests.find(x=>x.request_id===a.request_id);
++   if(!known)return {code:'receipt_not_found',safe_to_retry:false};
++   if(a.expected_fingerprint!==undefined&&a.expected_fingerprint!==known.fingerprint)
++    return {code:'receipt_fingerprint_mismatch',safe_to_retry:false};
++   const j=rrFind(state,known.id);
++   if(j&&(j.request_id!==known.request_id||j.fingerprint!==known.fingerprint))
++    return {code:'receipt_inconsistent',safe_to_retry:false};
++   return {site:'L1',request_id:known.request_id,request_fingerprint:known.fingerprint,job_id:known.id,
++    submitted_at:known.submitted_at,state:j?rrState(j):'result_not_retained',dispatch:'not_requested',
++    ...(j?.attempt_id?{attempt_id:j.attempt_id}:{}),...(j?.stop_observed===true?{stop_observed:true}:{})};
++  }
+   if(name==='runner_recovery_probe')return await rrRecoveryProbe(b,a,sitePython);
+   if(name==='runner_capabilities'){
+    if(Object.keys(a).length)return {code:'invalid_input'};
+diff --git a/test-request-receipt.mjs b/test-request-receipt.mjs
+new file mode 100644
+index 0000000..ec8d07a
+--- /dev/null
++++ b/test-request-receipt.mjs
+@@ -0,0 +1,50 @@
++import assert from 'node:assert/strict';
++import {researchCall,researchTools} from './research-runner.mjs';
++let starts=0,writes=0;
++const ledger=new Map();
++const store={get:async key=>{
++ const row=ledger.get(key);return row?{etag:row.etag,json:async()=>JSON.parse(row.body)}:null;
++},put:async(key,body,{onlyIf})=>{
++ const row=ledger.get(key);
++ if(onlyIf.has('If-Match')&&onlyIf.get('If-Match')!==('"'+row?.etag+'"')||
++    onlyIf.has('If-None-Match')&&row)return null;
++ const saved={etag:String(++writes),body};ledger.set(key,saved);return saved;
++}};
++const call=(name,args,ctx)=>researchCall(store,name,args,ctx,async()=>{starts++;return {exit_code:0,stdout:'9\n'};});
++const orig={request_id:'lost_reply',code:'print(9)'};
++const read=(args={})=>call('runner_request_receipt',{request_id:'lost_reply',...args},
++ {waitUntil(){throw Error('read must not dispatch');}});
++assert.equal(researchTools.find(t=>t.name==='runner_request_receipt').annotations.readOnlyHint,true);
++assert.deepEqual(await read(),{code:'receipt_not_found',safe_to_retry:false});
++assert.equal(writes,0);
++const accepted=await call('runner_submit_site_wasi',orig);
++const {request_fingerprint:f}=accepted.execution_manifest;
++assert.equal(accepted.state,'queued');
++const afterSubmit=writes;
++const result=await read({expected_fingerprint:f});
++assert.equal(result.job_id,accepted.job_id);
++assert.equal(result.state,'queued');
++assert.equal(result.dispatch,'not_requested');
++assert.equal(result.request_fingerprint,f);
++assert.equal(result.stop_observed,undefined);
++assert.equal(result.code,undefined);
++assert.equal(starts,0);
++assert.equal(writes,afterSubmit);
++assert.deepEqual(await read({expected_fingerprint:'0'.repeat(64)}),{code:'receipt_fingerprint_mismatch',safe_to_retry:false});
++assert.equal((await read({expected_fingerprint:'x'})).code,'invalid_input');
++assert.equal((await read({extra:true})).code,'invalid_input');
++assert.equal((await call('runner_continue',{job_id:result.job_id})).state,'succeeded');
++const beforeReceipt=writes;
++const terminal=await read({expected_fingerprint:f});
++assert.equal(terminal.state,'succeeded');
++assert.equal(terminal.stop_observed,true);
++assert.ok(terminal.attempt_id);
++assert.equal(terminal.result,undefined);
++const row=ledger.get('research-runner/v1/state.json');
++const state=JSON.parse(row.body);state.past=[];row.body=JSON.stringify(state);
++const expired=await read({expected_fingerprint:f});
++assert.equal(expired.state,'result_not_retained');
++assert.equal(expired.stop_observed,undefined);
++assert.equal(writes,beforeReceipt);
++assert.equal(starts,1);
++console.log('PASS: missing, invalid, mismatched, queued, terminal, retention. Readback caused zero writes and zero starts.');
