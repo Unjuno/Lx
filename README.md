@@ -158,3 +158,7 @@ do not execute the program. A result aged out of the job ledger is not
 readable even if its underlying object has not been physically removed.
 There is no public artifact URL. The visible tool list does not imply that
 every client automatically materializes an embedded resource as a file.
+
+## L1–L10 private fleet
+
+[Private Sites restoration, dispatch, and live acceptance](dispatch/FLEET.md). Use `dispatch/fleet.py` with a verified Site registry and private local ledger. No shared CPU-throughput claim.
