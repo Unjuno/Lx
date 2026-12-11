@@ -72,3 +72,19 @@ distribution is still a subset, not general KMeans, nearest neighbors or
 the full tree API. For a private Sites restore follow the same procedures as
 v47, using the pinned Python segments under `recovered/v49/`. Existing fonts
 and legacy archives remain unchanged and can be reused.
+
+## L1 v52: SciPy cKDTree for nearest-point queries
+
+`bash recovery/restore-v52.sh YOUR_PRIVATE_SITE_PROJECT_ID NEW_EMPTY_DIRECTORY`
+recovers the exact native WASI binary, Worker, and both pinned Python archive
+segments from the verified v49 build. The local smoke test uses mock private
+storage and an actual WebAssembly guest; it checks serial nearest-neighbor
+queries over a subdivided tree. No hosted storage, personal data, credentials,
+or staging endpoints are required or included here.
+
+The guest uses the genuine SciPy 1.18.1 `_ckdtree` extension from the pinned
+wasi-python v0.1.7 build sources. The package initializer exposes
+`from scipy.spatial import cKDTree`. The verified operation is
+`cKDTree(...).query(..., workers=1)`; this is not the full spatial package or a
+claim of threading support. Runtime limits and other package scopes are
+unchanged.
