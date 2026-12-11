@@ -26,3 +26,10 @@
 ## 校正予算の再検証
 
 [別シード・校正4/16件の結果](https://github.com/Unjuno/residual-free-loop-transformer/blob/b2fbcb8299aa6ba0d7e2478211a0802fc45df145/results/l1_cpu_evaluation_20261211/RESIDUAL_RATE_CALIBRATION_JA.md)。既存L1の一ジョブ、終了コード0、燃料256,740,581／650,000,000。追加依存なし。別件を混ぜず、実験ごとに出力・実行条件を回収してから次へ。L2〜L10拡張を要する待ち時間や容量不足はこの範囲では観測せず、Siteコードは変更していない。
+
+## 公開RFLTの加算データを使った構造間移植
+
+[構造間移植の結果、元コードとの差分、3ジョブの記録](https://github.com/Unjuno/residual-free-loop-transformer/blob/2faa85b01d367e85cf0e663ec85e0c512e07660e/results/l1_cpu_evaluation_20261211/RESIDUAL_RATE_PILOT_TRANSFER_JA.md)。
+
+- 4構造を1シードずつ3ジョブに分けた。終了コード0、燃料171,766,651／171,637,465／171,844,582。各終了結果・コードハッシュ・試行IDを回収し、保存してから次を投入。既存L1だけで完了し、複製・ランタイム変更なし。
+- NumPyの縮小モデルであり元のPyTorch訓練は未検証。次に分けたいのは残差係数と枝の尺度の影響で、これはまず実験設計側の問題。実測上の待ち時間やライブラリ不足が現れた場合に限り、拡張判断を再開する。
