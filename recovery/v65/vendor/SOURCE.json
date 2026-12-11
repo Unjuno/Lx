@@ -1,0 +1,27 @@
+{
+  "upstream": "https://github.com/StableLib/stablelib",
+  "license": "MIT",
+  "transform": "Node v24 stripTypeScriptTypes mode=strip; remap selected runtime imports to relative ESM",
+  "files": [
+    {
+      "path": "packages/sha256/sha256.ts",
+      "git_blob_sha1": "ab53c3308614ad33abb7b9bf8d8396e987f4ec81"
+    },
+    {
+      "path": "packages/binary/binary.ts",
+      "git_blob_sha1": "e623db744465ce10e1be0dbd33f2f3dfa349e049"
+    },
+    {
+      "path": "packages/wipe/wipe.ts",
+      "git_blob_sha1": "37b094b955deaa1e77b21c68785d2050b810b4c9"
+    },
+    {
+      "path": "packages/int/int.ts",
+      "git_blob_sha1": "e610d65a40e0cf510d0edb59978db8d43b36ba23"
+    },
+    {
+      "path": "LICENSE",
+      "git_blob_sha1": "7bf2defb01fad1bd9ba0e134152dfa0a51d21b55"
+    }
+  ]
+}

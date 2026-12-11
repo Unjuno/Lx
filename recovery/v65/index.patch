@@ -1,0 +1,322 @@
+diff --git a/research-runner.mjs b/research-runner.mjs
+index 8e82d00..dfc62c7 100644
+--- a/research-runner.mjs
++++ b/research-runner.mjs
+@@ -2,7 +2,7 @@ import {runNumeric} from './numeric.mjs';
+ import {runL1Script} from './l1-script.mjs';
+ import {l1MultipartProbe} from './multipart-probe.mjs';
+ import {l1RunnerCapabilities,l1FailureDiagnostic} from './runner-diagnostics.mjs';
+-import {l1TransferCall,l1TransferTools} from './transfer-session.mjs';
++import {l1TransferCall,l1TransferTools,l1DatasetSize,l1DatasetRange} from './transfer-session.mjs';
+ import {l1ProjectEntry,l1ProjectProgram,l1LoadBundle} from './project-bundle.mjs';
+ const rrkey='research-runner/v1/state.json', rrlease=15000, rrPythonLease=120000, rrretention=24*60*60*1000;
+ const rrid=/^[a-f0-9]{32}$/, rrreq=/^[a-zA-Z0-9_-]{1,80}$/;
+@@ -177,19 +177,8 @@ async function rrRun(b,id,sitePython){
+   }
+   if(program.dataset){
+    const {id,offset,length}=program.dataset;
+-   const object=await b.get(rrDatasetKey(id),{range:{offset,length}});
+-   if(!object)throw Error('dataset_not_found');
+-   if(object.range&&(object.range.offset!==offset||object.range.length!==length))throw Error('dataset_range_mismatch');
+-   const bytes=new Uint8Array(length);
+-   const reader=object.body.getReader();let cursor=0;
+-   try{
+-    for(;;){
+-     const {value,done}=await reader.read();if(done)break;
+-     if(cursor+value.byteLength>length){await reader.cancel();throw Error('dataset_range_mismatch');}
+-     bytes.set(value,cursor);cursor+=value.byteLength;
+-    }
+-   }finally{reader.releaseLock();}
+-   if(cursor!==length)throw Error('dataset_range_mismatch');
++   const bytes=await l1DatasetRange(b,id,offset,length);
++   if(!bytes)throw Error('dataset_range_mismatch');
+    program.datasetBytes=bytes;
+   }
+   if(['site-python','site-wasi-python','site-numpy-profile'].includes(program.language)){
+@@ -380,9 +369,9 @@ export async function researchCall(b,name,a,ctx,sitePython){
+   if(name==='runner_dataset_run'){
+    if(Object.keys(a).some(k=>!['request_id','code','dataset_id','offset','length'].includes(k))||typeof a.dataset_id!=='string'||!rrFileHash.test(a.dataset_id))return {code:'invalid_input'};
+    if(!Number.isSafeInteger(a.offset)||a.offset<0||!Number.isSafeInteger(a.length)||a.length<1||a.length>rrDatasetRangeMax)return {code:'invalid_dataset_range'};
+-   const object=await b.head(rrDatasetKey(a.dataset_id));
+-   if(!object)return {code:'dataset_not_found'};
+-   if(a.offset>object.size-a.length)return {code:'invalid_dataset_range'};
++   const size=await l1DatasetSize(b,a.dataset_id);
++   if(size===null)return {code:'dataset_not_found'};
++   if(a.offset>size-a.length)return {code:'invalid_dataset_range'};
+    dataset={id:a.dataset_id,offset:a.offset,length:a.length};
+    a={request_id:a.request_id,code:a.code,language:'site-wasi-python'};
+    name='runner_submit';
+diff --git a/runner-diagnostics.mjs b/runner-diagnostics.mjs
+index da1725a..f8290e2 100644
+--- a/runner-diagnostics.mjs
++++ b/runner-diagnostics.mjs
+@@ -18,6 +18,7 @@ export function l1RunnerCapabilities(descriptor){
+   artifact_output:{submit_tool:'runner_submit_site_wasi',opt_in:{artifact:'png'},max_bytes:65536,max_pixels:1048576,read_tool:'runner_result',alternate_read_tool:'runner_artifact_read',mime_type:'image/png',guest_fd_env:'L1_ARTIFACT_FD',scope:'one PNG per successful opted-in job; private immutable receipt; no general file output'},
+   project_bundle:{tool:'runner_project_run',library_type:'pure_python',zip_bytes_each:262144,entries_each:128,expanded_bytes_each:2097152,compression:['stored','deflate'],native_extensions:false},
+   raw_transfer:{start:'runner_transfer_stream_start',transport:'owner-authenticated_binary_http',limit_bytes:8388608,chunk_bytes:1048576,whole_verification:'r2_sha256_conditional_stream_put'},
++  indexed_transfer:{start:'runner_transfer_index_start',transport:'owner-authenticated_binary_http',limit_bytes:67108864,chunk_bytes:4194304,publication:'immutable_index_with_incremental_whole_sha256',guest_range_bytes:262144},
+   not_verified_on_l1:['external_large_binary_upload','1_to_2_gb_dataset_read','large_model_inference'],
+   check:{explanation:'This is a deployment manifest, not an import or load test.',actual_runtime:'runner_result reports the engine and Python version used.'}};
+ }
+diff --git a/scripts/build-worker.sh b/scripts/build-worker.sh
+index d27a20b..a32800b 100644
+--- a/scripts/build-worker.sh
++++ b/scripts/build-worker.sh
+@@ -1,6 +1,7 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
+-mkdir -p dist/server dist/.openai
++mkdir -p dist/server/vendor/stablelib dist/.openai
++cp vendor/stablelib/*.mjs vendor/stablelib/LICENSE dist/server/vendor/stablelib/
+ { printf '%s\n' 'import l1FixedModule from "./l1-fixed.wasm";' 'const l1LoadCPython=()=>import("./cpython-probe.mjs"); const l1LoadWasi=()=>import("./wasi/runner.mjs"); const l1LoadWasiArchiveSpec=async()=> (await import("./wasi/archive-spec.mjs")).archiveSpec;'; cat numeric.mjs; cat l1-script.mjs; cat multipart-probe.mjs; cat runner-diagnostics.mjs; cat transfer-session.mjs; sed '1d; /^export {/d' project-bundle.mjs; tail -n +7 research-runner.mjs | sed '/^export {l1TransferRawPut} from /d'; tail -n +3 worker.mjs; } > dist/server/index.js
+ node --input-type=module -e 'import fs from "node:fs"; const bytes=Buffer.from(fs.readFileSync("fixtures/l1-fixed-wasm.hex","utf8").trim(),"hex"); new WebAssembly.Module(bytes); fs.writeFileSync("dist/server/l1-fixed.wasm",bytes);'
+ cp .openai/hosting.json dist/.openai/hosting.json
+diff --git a/scripts/validate-artifact.mjs b/scripts/validate-artifact.mjs
+index b472eb8..3a9a7d8 100644
+--- a/scripts/validate-artifact.mjs
++++ b/scripts/validate-artifact.mjs
+@@ -19,6 +19,8 @@ const fixed = await readFile(resolve(projectRoot, "dist/server/l1-fixed.wasm"));
+ const prepared = source
+   .replace('import l1FixedModule from "./l1-fixed.wasm";',
+     `const l1FixedModule = new WebAssembly.Module(Uint8Array.from(${JSON.stringify([...fixed])}));`)
++  .replace('from "./vendor/stablelib/sha256.mjs";',
++    `from ${JSON.stringify(new URL("./vendor/stablelib/sha256.mjs",pathToFileURL(workerPath)).href)};`)
+   .replace(/import\("(\.\/[^"]+)"\)/g, (_, specifier) =>
+     `import(${JSON.stringify(new URL(specifier,pathToFileURL(workerPath)).href)})`);
+ const moduleUrl = `data:text/javascript;base64,${Buffer.from(prepared).toString("base64")}`;
+diff --git a/test-transfer-index.mjs b/test-transfer-index.mjs
+new file mode 100644
+index 0000000..a42e42a
+--- /dev/null
++++ b/test-transfer-index.mjs
+@@ -0,0 +1,61 @@
++import assert from 'node:assert/strict';
++import {createHash} from 'node:crypto';
++import {l1TransferCall,l1DatasetSize,l1DatasetRange} from './transfer-session.mjs';
++import worker from './worker.mjs';
++const hash=x=>createHash('sha256').update(x).digest('hex');
++const block=4194304;
++const chunks=[Buffer.alloc(block,71),Buffer.alloc(block,72),Buffer.from([0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16])];
++const original=Buffer.concat(chunks), secret='1379'.repeat(16);
++const f={request_id:'indexed-fixture',bytes:original.length,sha256:hash(original),key_sha256:hash(secret)};
++const objects=new Map();let seq=0,reads=[];
++const bucket={get:async(k,opt)=>{
++ reads.push([k,opt?.range]);
++ const x=objects.get(k);if(!x)return null;
++ if(typeof x.b==='string')return {etag:x.tag,json:async()=>JSON.parse(x.b)};
++ const r=opt?.range, data=r?x.b.subarray(r.offset,r.offset+r.length):x.b;
++ return {etag:x.tag,size:x.b.length,body:new Response(new Uint8Array(data)).body};
++},head:async k=>objects.has(k)?{size:objects.get(k).b.length}:null,
++put:async(k,b,o)=>{
++ const x=objects.get(k);
++ if(o.onlyIf?.has('If-None-Match')&&x||
++    o.onlyIf?.has('If-Match')&&o.onlyIf.get('If-Match')!=='"'+x?.tag+'"')return null;
++ if(o.sha256)assert.equal(hash(b),o.sha256);
++ const v={b,tag:String(++seq),size:b.length};objects.set(k,v);return {...v,etag:v.tag};
++}};
++const call=(op,args)=>l1TransferCall(bucket,'runner_transfer_'+op,args);
++const start=await call('index_start',f),ref={upload_id:start.upload_id};
++assert.equal(start.chunk_bytes,block);
++assert.equal(start.transport,'indexed');
++assert.equal(start.sha_state,undefined);
++const put=async i=>{
++ const req=new Request('https://l1.unjuno.chatgpt.site/api/dataset-chunk/'+ref.upload_id+'/'+i*block,{method:'PUT',
++  body:new Uint8Array(chunks[i]),headers:{'content-type':'application/octet-stream','x-l1-upload-key':secret,'x-l1-chunk-sha256':hash(chunks[i])}});
++ return worker.fetch(req,{PROBE_LOG:bucket}).then(r=>r.json());
++};
++assert.equal((await put(1)).code,'unexpected_transfer_offset');
++assert.equal((await put(0)).confirmed_offset,block);
++assert.equal((await call('status',ref)).confirmed_offset,block);
++assert.equal((await call('finish',ref)).code,'incomplete_transfer');
++assert.equal((await put(0)).already_received,true);
++assert.equal((await put(1)).confirmed_offset,2*block);
++assert.equal((await put(2)).confirmed_offset,original.length);
++reads=[];
++const done=await call('finish',ref);
++assert.equal(done.dataset_id,f.sha256);
++assert.equal(reads.some(([k])=>k.includes('/parts/')),false,'finish must not reread any body');
++assert.equal([...objects.keys()].some(k=>k.includes('/v1/datasets/')),false,'finish must not copy the assembled file');
++assert.equal(await l1DatasetSize(bucket,done.dataset_id),original.length);
++reads=[];
++const got=await l1DatasetRange(bucket,done.dataset_id,block-1,2);
++assert.deepEqual(Buffer.from(got),Buffer.from([71,72]));
++assert.deepEqual(reads.filter(([k])=>k.includes('/parts/')).map(([,r])=>r.length),[1,1]);
++const last=await call('read',{...ref,offset_bytes:2*block,length_bytes:chunks[2].length});
++assert.deepEqual(Buffer.from(last.base64,'base64'),chunks[2]);
++assert.equal(await l1DatasetRange(bucket,done.dataset_id,original.length-1,2),null);
++const corrupt=await call('index_start',{...f,request_id:'mismatch',bytes:17,sha256:hash(Buffer.alloc(17,99))});
++const bad=new Request('https://l1.unjuno.chatgpt.site/api/dataset-chunk/'+corrupt.upload_id+'/0',{method:'PUT',
++ body:new Uint8Array(chunks[2]),headers:{'content-type':'application/octet-stream','x-l1-upload-key':secret,
++ 'x-l1-chunk-sha256':hash(chunks[2])}});
++assert.equal((await worker.fetch(bad,{PROBE_LOG:bucket})).status,200);
++assert.equal((await call('finish',{upload_id:corrupt.upload_id})).code,'whole_hash_mismatch');
++console.log('PASS: checkpoint SHA-256 matches Node on odd tail, no final data pass, no final copy, two exact range slices, mismatch unpublished.');
+diff --git a/transfer-session.mjs b/transfer-session.mjs
+index 9812d62..5e5eb4c 100644
+--- a/transfer-session.mjs
++++ b/transfer-session.mjs
+@@ -1,27 +1,30 @@
++import {SHA256 as L1IndexedSHA256} from "./vendor/stablelib/sha256.mjs";
+ // P0: bounded sequential real-byte transfer on the existing owner-only site.
+ export const l1TransferMax=1024*1024, l1ChunkSize=64*1024;
+ const l1RawBlock=1024*1024, l1RawMax=8*1024*1024;
++const l1IndexedBlock=4*1024*1024, l1IndexedMax=64*1024*1024;
++const l1DatasetIndexPrefix='research-runner/v3/dataset-index/';
+ const l1TransferPrefix='research-runner/v2/transfers/';
+ const l1TransferHash=/^[0-9a-f]{64}$/;
+ const l1WriteOnce=new Headers({'If-None-Match':'*'});
+ const l1FaultFixture='531eb1b25b0fbd99f082f54dc465b04b8509afb03a48c1f7588b9ceb6051c5f1';
+ const l1FaultPart='ba5ee0486b4d231758b9efb783024010f727079dbc21ef493cf4b0fb268c37ff';
+-const l1TransferKeys={start:['request_id','bytes','sha256'], stream_start:['request_id','bytes','sha256','key_sha256'], status:['upload_id'],
++const l1TransferKeys={start:['request_id','bytes','sha256'], stream_start:['request_id','bytes','sha256','key_sha256'], index_start:['request_id','bytes','sha256','key_sha256'], status:['upload_id'],
+  append:['upload_id','offset_bytes','sha256','base64'], probe:['upload_id','offset_bytes','sha256','base64'], finish:['upload_id'],
+  read:['upload_id','offset_bytes','length_bytes']};
+ const l1TransferField={type:'string',pattern:l1TransferHash.source};
+ const l1TransferNum={type:'integer',minimum:0,maximum:l1TransferMax};
+ const l1TransferInputs={request_id:{type:'string',pattern:'^[A-Za-z0-9_-]{1,80}$'},bytes:l1TransferNum, key_sha256:l1TransferField,
+- upload_id:l1TransferField,sha256:l1TransferField,offset_bytes:l1TransferNum, key_sha256:l1TransferField,length_bytes:{type:'integer',minimum:1,maximum:l1ChunkSize},
++ upload_id:l1TransferField,sha256:l1TransferField,offset_bytes:{type:'integer',minimum:0,maximum:l1IndexedMax},length_bytes:{type:'integer',minimum:1,maximum:l1ChunkSize},
+  base64:{type:'string',minLength:4,maxLength:4*Math.ceil(l1ChunkSize/3)}};
+ export const l1TransferTools=Object.keys(l1TransferKeys).map(op=>({name:'runner_transfer_'+op,title:'runner_transfer_'+op,
+- description:({start:'Start a private segmented transfer of at most 1 MiB with a fixed expected SHA-256.',stream_start:'Start an owner-only raw-binary upload up to 8 MiB. Set key_sha256 to the SHA-256 of a securely random 64-character lowercase hexadecimal upload key. PUT one MiB blocks or the shorter final block to /api/dataset-chunk/{upload_id}/{offset}. Requires existing Sites authorization; send X-L1-Upload-Key and X-L1-Chunk-SHA256 headers with application/octet-stream. Then use runner_transfer_finish.',status:'Read the durable confirmed offset after a disconnect.',append:'Verify and store the next 64 KiB block or shorter final block before advancing the offset.',probe:'Owner-only P0 acceptance test. Only the fixed fixture and third chunk can be accepted. Inject a failed HTTP response after its durable commit.',finish:'Re-read the stored bytes, verify the full SHA-256, and publish an immutable dataset ID.',read:'Read a byte range from a verified completed transfer.'})[op],
++ description:({start:'Start a private segmented transfer of at most 1 MiB with a fixed expected SHA-256.',stream_start:'Start an owner-only raw-binary upload up to 8 MiB. Set key_sha256 to the SHA-256 of a securely random 64-character lowercase hexadecimal upload key. PUT one MiB blocks or the shorter final block to /api/dataset-chunk/{upload_id}/{offset}. Requires existing Sites authorization; send X-L1-Upload-Key and X-L1-Chunk-SHA256 headers with application/octet-stream. Then use runner_transfer_finish.',index_start:'Start an owner-only indexed binary transfer up to 64 MiB, four MiB per raw PUT except a shorter last block. Use the same private upload headers and URL as stream_start. The verified whole SHA-256 advances durably with each part; finish publishes the index without reading or rewriting the whole dataset.',status:'Read the durable confirmed offset after a disconnect.',append:'Verify and store the next 64 KiB block or shorter final block before advancing the offset.',probe:'Owner-only P0 acceptance test. Only the fixed fixture and third chunk can be accepted. Inject a failed HTTP response after its durable commit.',finish:'Verify the whole SHA-256 and publish an immutable dataset ID. Indexed uploads publish only the completed part index.',read:'Read a byte range from a verified completed transfer.'})[op],
+  inputSchema:{type:'object',additionalProperties:false,required:l1TransferKeys[op],
+-  properties:Object.fromEntries(l1TransferKeys[op].map(k=>[k,op==='stream_start'&&k==='bytes'?{type:'integer',minimum:1,maximum:l1RawMax}:l1TransferInputs[k]]))},
++  properties:Object.fromEntries(l1TransferKeys[op].map(k=>[k,['stream_start','index_start'].includes(op)&&k==='bytes'?{type:'integer',minimum:1,maximum:op==='index_start'?l1IndexedMax:l1RawMax}:l1TransferInputs[k]]))},
+  annotations:{readOnlyHint:['status','read'].includes(op),openWorldHint:false,destructiveHint:false,idempotentHint:true}}));
+ export const l1TransferDigest=async data=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),x=>x.toString(16).padStart(2,'0')).join('');
+ const l1TransferMeta=(id,s)=>({upload_id:id,bytes:s.bytes,sha256:s.sha256,confirmed_offset:s.offset,state:s.state,expires_at:s.expires_at,
+- ...(s.raw?{transport:'raw',chunk_bytes:l1RawBlock}:{}),...(s.state==='verified'?{dataset_id:s.sha256}:{}),...(s.fault_probe_commit?{fault_probe_commit:s.fault_probe_commit}:{}),chunks:s.parts.map(p=>({offset_bytes:p.offset,length_bytes:p.bytes,sha256:p.hash}))});
++ ...(s.raw?{transport:s.index?'indexed':'raw',chunk_bytes:s.index?l1IndexedBlock:l1RawBlock}:{}),...(s.state==='verified'?{dataset_id:s.sha256}:{}),...(s.fault_probe_commit?{fault_probe_commit:s.fault_probe_commit}:{}),chunks:s.parts.map(p=>({offset_bytes:p.offset,length_bytes:p.bytes,sha256:p.hash}))});
+ const l1TransferBucketKey=hash=>'research-runner/v1/datasets/'+hash;
+ const l1TransferSet=(b,key,s,tag)=>b.put(key,JSON.stringify(s),{onlyIf:new Headers({'If-Match':'"'+tag+'"'})});
+ function l1TransferDecode(s,length){
+@@ -49,12 +52,12 @@ export async function l1TransferCall(b,name,a){
+  const op=name.slice('runner_transfer_'.length), fields=l1TransferKeys[op];
+  if(!fields||!a||Object.keys(a).length!==fields.length||fields.some(k=>!Object.hasOwn(a,k)))return {code:'invalid_transfer_input'};
+  const ishash=x=>typeof x==='string'&&l1TransferHash.test(x);
+- if(op==='start'||op==='stream_start'){
+-  const raw=op==='stream_start';
+-  if(typeof a.request_id!=='string'||!/^[A-Za-z0-9_-]{1,80}$/.test(a.request_id)||!ishash(a.sha256)||!Number.isSafeInteger(a.bytes)||a.bytes<1||a.bytes>(raw?l1RawMax:l1TransferMax)||raw&&!ishash(a.key_sha256))return {code:'invalid_transfer_input'};
+-  const id=await l1TransferDigest(new TextEncoder().encode((raw?'l1-raw-v1:':'l1-p0:')+a.request_id)),key=l1TransferPrefix+id+'/state';
++ if(op==='start'||op==='stream_start'||op==='index_start'){
++  const index=op==='index_start',raw=op!=='start';
++  if(typeof a.request_id!=='string'||!/^[A-Za-z0-9_-]{1,80}$/.test(a.request_id)||!ishash(a.sha256)||!Number.isSafeInteger(a.bytes)||a.bytes<1||a.bytes>(index?l1IndexedMax:raw?l1RawMax:l1TransferMax)||raw&&!ishash(a.key_sha256))return {code:'invalid_transfer_input'};
++  const id=await l1TransferDigest(new TextEncoder().encode((index?'l1-index-v1:':raw?'l1-raw-v1:':'l1-p0:')+a.request_id)),key=l1TransferPrefix+id+'/state';
+   const initial={state:'receiving',bytes:a.bytes,sha256:a.sha256,offset:0,parts:[],expires_at:Date.now()+24*60*60*1000,
+-   ...(raw?{raw:true,key_sha256:a.key_sha256}:{})};
++   ...(raw?{raw:true,key_sha256:a.key_sha256}:{}),...(index?{index:true,sha_state:null}:{})};
+   if(await b.put(key,JSON.stringify(initial),{onlyIf:l1WriteOnce}))return l1TransferMeta(id,initial);
+   const current=await b.get(key);
+   if(!current)return {code:'checkpoint_unavailable'};
+@@ -89,11 +92,12 @@ export async function l1TransferCall(b,name,a){
+  if(op==='read'){
+   if(s.state!=='verified')return {code:'transfer_unverified'};
+   if(!Number.isSafeInteger(a.offset_bytes)||!Number.isSafeInteger(a.length_bytes)||a.offset_bytes<0||a.length_bytes<1||a.length_bytes>l1ChunkSize||a.offset_bytes>s.bytes-a.length_bytes)return {code:'invalid_transfer_range'};
+-  const data=await l1ReadBounded(await b.get(l1TransferBucketKey(s.sha256),{range:{offset:a.offset_bytes,length:a.length_bytes}}),a.length_bytes);
++  const data=await l1DatasetRange(b,s.sha256,a.offset_bytes,a.length_bytes);
+   return data?{dataset_id:s.sha256,offset_bytes:a.offset_bytes,length_bytes:data.length,sha256:await l1TransferDigest(data),base64:l1TransferEncode(data)}:{code:'transfer_read_mismatch'};
+  }
+  if(s.state==='verified')return receipt();
+  if(s.offset!==s.bytes)return {code:'incomplete_transfer',confirmed_offset:s.offset};
++ if(s.index)return await l1FinishIndex(b,a.upload_id,key,current,s);
+  if(s.raw)return await l1FinishRaw(b,root,key,current,s,receipt);
+  if(!Number.isSafeInteger(s.bytes)||s.bytes<1||s.bytes>l1TransferMax)
+   return {code:'transfer_manifest_mismatch'};
+@@ -131,7 +135,8 @@ export async function l1TransferRawPut(b,req,id,offset){
+  if(!s?.raw||!l1SecureHexEqual(await l1TransferDigest(new TextEncoder().encode(secret)),s.key_sha256))
+   return {code:'upload_not_authorized',status:403};
+  if(Date.now()>=s.expires_at)return {code:'transfer_expired',status:410};
+- if(offset%l1RawBlock||offset>=s.bytes)
++ const blockSize=s.index?l1IndexedBlock:l1RawBlock;
++ if(offset%blockSize||offset>=s.bytes)
+   return {code:'invalid_transfer_offset',status:400,confirmed_offset:s.offset};
+  if(offset<s.offset){
+   const part=s.parts.find(p=>p.offset===offset);
+@@ -140,7 +145,7 @@ export async function l1TransferRawPut(b,req,id,offset){
+  }
+  if(s.state!=='receiving'||offset!==s.offset)
+   return {code:'unexpected_transfer_offset',status:409,confirmed_offset:s.offset};
+- const size=Math.min(l1RawBlock,s.bytes-offset);
++ const size=Math.min(blockSize,s.bytes-offset);
+  const declared=req.headers.get('Content-Length');
+  if(declared!==null&&declared!==String(size))
+   return {code:'invalid_content_length',status:400,confirmed_offset:s.offset};
+@@ -150,6 +155,7 @@ export async function l1TransferRawPut(b,req,id,offset){
+  if(!await l1TransferPutExact(b,root+'parts/'+offset+'/'+rawSha,data,rawSha))
+   return {code:'stored_chunk_mismatch',status:409,confirmed_offset:s.offset};
+  const next={...s,offset:offset+size,parts:[...s.parts,{offset,bytes:size,hash:rawSha}]};
++ if(s.index)next.sha_state=l1SaveIndexedState(l1RestoreIndexedState(s.sha_state,offset).update(data));
+  return await l1TransferSet(b,key,next,current.etag)?{...l1TransferMeta(id,next),status:200}:
+   {code:'checkpoint_changed',status:409,action:'query_status'};
+ };
+@@ -207,3 +213,69 @@ async function l1FinishRaw(b,root,key,current,s,receipt){
+  return await l1TransferSet(b,key,done,current.etag)?
+   {...receipt(),state:'verified',dataset_id:s.sha256}:{code:'checkpoint_changed',action:'query_status'};
+ }
++
++const l1DatasetIndexKey=id=>l1DatasetIndexPrefix+id+'.json';
++function l1SaveIndexedState(hash){
++ const s=hash.saveState();
++ return {v:1,state:Array.from(s.state),buffer:s.buffer?Array.from(s.buffer.subarray(0,s.bufferLength)):[],
++  bytes:s.bytesHashed};
++}
++function l1RestoreIndexedState(state,offset){
++ const hash=new L1IndexedSHA256();
++ if(offset===0&&state===null)return hash;
++ const b=state?.buffer;
++ if(state?.v!==1||state.bytes!==offset||!Array.isArray(state.state)||state.state.length!==8||
++    state.state.some(x=>!Number.isInteger(x)||x!==(x|0))||!Array.isArray(b)||b.length!==offset%64||
++    b.some(x=>!Number.isInteger(x)||x<0||x>255))throw Error('sha_checkpoint_mismatch');
++ return hash.restoreState({state:Int32Array.from(state.state),buffer:Uint8Array.from(b),
++  bytesHashed:offset,bufferLength:b.length});
++}
++function l1IndexValid(m,id){
++ if(m?.schema!=='l1-dataset-index/v1'||m.sha256!==id||!l1TransferHash.test(m.upload_id)||
++    !Number.isSafeInteger(m.bytes)||m.bytes<1||m.bytes>l1IndexedMax||m.block_bytes!==l1IndexedBlock||
++    !Array.isArray(m.parts)||m.parts.length!==Math.ceil(m.bytes/m.block_bytes))return false;
++ return m.parts.every((p,i)=>p.offset===i*m.block_bytes&&p.bytes===Math.min(m.block_bytes,m.bytes-p.offset)&&l1TransferHash.test(p.hash));
++}
++async function l1FinishIndex(b,id,key,current,s){
++ const digest=Array.from(l1RestoreIndexedState(s.sha_state,s.offset).digest(),n=>n.toString(16).padStart(2,'0')).join('');
++ if(digest!==s.sha256)return {code:'whole_hash_mismatch'};
++ const m={schema:'l1-dataset-index/v1',upload_id:id,sha256:s.sha256,bytes:s.bytes,block_bytes:l1IndexedBlock,parts:s.parts};
++ if(!l1IndexValid(m,s.sha256))return {code:'transfer_manifest_mismatch'};
++ const mk=l1DatasetIndexKey(m.sha256);
++ if(!await b.put(mk,JSON.stringify(m),{onlyIf:l1WriteOnce})){
++  const old=await b.get(mk),index=old&&await old.json();
++  if(!l1IndexValid(index,m.sha256)||index.bytes!==m.bytes)return {code:'stored_dataset_mismatch'};
++ }
++ const done={...s,state:'verified'};
++ return await l1TransferSet(b,key,done,current.etag)?l1TransferMeta(id,done):
++  {code:'checkpoint_changed',action:'query_status'};
++}
++async function l1GetIndex(b,id){
++ const obj=await b.get(l1DatasetIndexKey(id));if(!obj)return null;
++ const m=await obj.json();return l1IndexValid(m,id)?m:null;
++}
++export async function l1DatasetSize(b,id){
++ const m=await l1GetIndex(b,id);if(m)return m.bytes;
++ const stored=await b.head(l1TransferBucketKey(id));return stored?.size??null;
++}
++export async function l1DatasetRange(b,id,offset,length){
++ const m=await l1GetIndex(b,id);
++ if(!m){
++  const o=await b.get(l1TransferBucketKey(id),{range:{offset,length}});
++  if(o?.range&&(o.range.offset!==offset||o.range.length!==length))return null;
++  return l1ReadBounded(o,length);
++ }
++ if(offset>m.bytes-length)return null;
++ const result=new Uint8Array(length);let position=offset;
++ for(let i=0;i<length;){
++  const p=m.parts[Math.floor(position/m.block_bytes)],relative=position-p.offset;
++  const take=Math.min(length-i,p.bytes-relative);
++  const o=await b.get(l1TransferPrefix+m.upload_id+'/parts/'+p.offset+'/'+p.hash,
++                      {range:{offset:relative,length:take}});
++  if(o?.range&&(o.range.offset!==relative||o.range.length!==take))return null;
++  const bytes=await l1ReadBounded(o,take);
++  if(!bytes)return null;
++  result.set(bytes,i);position+=take;i+=take;
++ }
++ return result;
++}
