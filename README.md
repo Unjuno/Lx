@@ -62,3 +62,13 @@ For a restored owner-only deployment, use the
 [v43 private R2 setup](recovery/v43/PRIVATE-SITES.md), replacing the Python
 segments with `recovered/v47/{zip-head,zip-tail}.bin` and their v47 manifest
 hashes. The v43 fonts and v45 legacy data objects are unchanged.
+
+## L1 v49: scikit-learn decision tree classification
+
+`bash recovery/restore-v49.sh YOUR_PRIVATE_SITE_PROJECT_ID NEW_EMPTY_DIRECTORY`
+recovers v49 from v47 with byte-checked deltas. This version also verifies
+a small dense `DecisionTreeClassifier.fit/predict` workload. The scikit-learn
+distribution is still a subset, not general KMeans, nearest neighbors or
+the full tree API. For a private Sites restore follow the same procedures as
+v47, using the pinned Python segments under `recovered/v49/`. Existing fonts
+and legacy archives remain unchanged and can be reused.

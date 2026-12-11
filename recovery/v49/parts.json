@@ -1,0 +1,89 @@
+{
+  "wasm.patch": {
+    "bytes": 5548048,
+    "sha256": "b1f6c09893aadceb0158ea2bd033bfc25b44e2934465b91e11f6179a6cffff48",
+    "parts": [
+      {
+        "name": "wasm.patch.part-000",
+        "bytes": 720000,
+        "sha256": "ae6e37591e6f10712960cccdbd8d2fb8bceae96ca1b35ee0d3a202d9743f9fa1"
+      },
+      {
+        "name": "wasm.patch.part-001",
+        "bytes": 720000,
+        "sha256": "9f9bbdfc5fbaccd970a15c99c666144447848b1df5e3064895bbdf5d13d95d28"
+      },
+      {
+        "name": "wasm.patch.part-002",
+        "bytes": 720000,
+        "sha256": "a65f2940956c280911f785b618a1efbe6925c1d0112e9811513bf027ac6759e6"
+      },
+      {
+        "name": "wasm.patch.part-003",
+        "bytes": 720000,
+        "sha256": "41daae710167c490c1bcc55ef58a39ca91f84de383ef75e7b5b91ad065aa1564"
+      },
+      {
+        "name": "wasm.patch.part-004",
+        "bytes": 720000,
+        "sha256": "7f3fb23a3980ddf2ff998f50003e8f98ee78b99fb06aa8bf62990fe51d45b31f"
+      },
+      {
+        "name": "wasm.patch.part-005",
+        "bytes": 720000,
+        "sha256": "236735a9032de23913acc347e593307432db6530457040504c46d4c40697f6ca"
+      },
+      {
+        "name": "wasm.patch.part-006",
+        "bytes": 720000,
+        "sha256": "5d6fa65d85bdf16e067170789d80ac5e7d4e58b82f0b521c3c65d42061eb7adc"
+      },
+      {
+        "name": "wasm.patch.part-007",
+        "bytes": 508048,
+        "sha256": "079cbcb1db9bc4704dff21989c029d6884c9d664da038265d46318b979f27d32"
+      }
+    ]
+  },
+  "zip.suffix": {
+    "bytes": 4820769,
+    "sha256": "1dfe92fb679b2fda2d44ee5de383c7fb4186e46d9c9bfb8faff6b4f626267320",
+    "parts": [
+      {
+        "name": "zip.suffix.part-000",
+        "bytes": 720000,
+        "sha256": "724b9d7d7bac86dd337e5ed0f019202809a18947dd384e8c16690d6ea8eb1c96"
+      },
+      {
+        "name": "zip.suffix.part-001",
+        "bytes": 720000,
+        "sha256": "4b190a4b5414f370b5ea302623acd57cc4e3dc00516713ba9e8f3aa673d65074"
+      },
+      {
+        "name": "zip.suffix.part-002",
+        "bytes": 720000,
+        "sha256": "2e75aeae1e341b8994dbd62803c3585f42445bdd103501eb01b2a0ec0a51b772"
+      },
+      {
+        "name": "zip.suffix.part-003",
+        "bytes": 720000,
+        "sha256": "39e100b7955c15a3313363d8fce74bda4c0b5391105ace40f97a2aaa0f6b7bdf"
+      },
+      {
+        "name": "zip.suffix.part-004",
+        "bytes": 720000,
+        "sha256": "8bf553e79962abe46183f3532752594a3e75a3ad25f0be96bffb2e360c58d027"
+      },
+      {
+        "name": "zip.suffix.part-005",
+        "bytes": 720000,
+        "sha256": "42340098359060d0e18de6e3efb2d6f3671aa12daf98e68128df100bb9c0517c"
+      },
+      {
+        "name": "zip.suffix.part-006",
+        "bytes": 500769,
+        "sha256": "88d92f5196ab025c54818b379c64c7699d7a04a33bb3531d5471815bda549e50"
+      }
+    ]
+  }
+}
