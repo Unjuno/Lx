@@ -1,0 +1,243 @@
+diff --git a/fixtures/site-wasi/site-wasi-runtime.mjs b/fixtures/site-wasi/site-wasi-runtime.mjs
+index c7c5b9a..d497b7a 100644
+--- a/fixtures/site-wasi/site-wasi-runtime.mjs
++++ b/fixtures/site-wasi/site-wasi-runtime.mjs
+@@ -26,7 +26,7 @@ export function createWasiRunner(compiled,zip,plotAssetBytes,plotAssetTable){
+ 
+  const imports=WebAssembly.Module.imports(compiled);
+  for(const x of imports)if(x.module!=='wasi_snapshot_preview1'||x.kind!=='function'||!allow.has(x.name)&&!deny.has(x.name))throw Error('unexpected_wasi_import');
+- return (code,{fuel=650_000_000,workspaceFiles,datasetBytes,projectFiles,artifact}={})=>{
++ return (code,{fuel=650_000_000,workspaceFiles,datasetBytes,projectFiles,dependencyFiles,dependencyBootstrap,artifact}={})=>{
+   if(typeof code!=='string'||new TextEncoder().encode(code).length>16*1024||code.includes('\u0000')||!Number.isInteger(fuel)||fuel<1||fuel>650_000_000)throw Error('invalid_wasi_input');
+   const out=collect(4000),err=collect(2000);
+   const fds=[new OpenFile(new File([], {readonly:true})),out.sink,err.sink,new PreopenDirectory('/usr/local/lib',[
+@@ -59,6 +59,18 @@ export function createWasiRunner(compiled,zip,plotAssetBytes,plotAssetTable){
+    });
+    fds.push(new PreopenDirectory('/work',files));
+   }
++  if(dependencyFiles!==undefined){
++   if(workspaceFiles||datasetBytes||projectFiles||!Array.isArray(dependencyFiles)||dependencyFiles.length<1||
++      dependencyFiles.length>3||typeof dependencyBootstrap!=='string'||dependencyBootstrap.length>4096)
++    throw Error('invalid_dependency_snapshot');
++   const entries=dependencyFiles.map((f,i)=>{
++    if(f?.name!==`dependency-${i}.zip`||!(f.data instanceof Uint8Array)||!f.data.byteLength||f.data.byteLength>256*1024)
++     throw Error('invalid_dependency_snapshot');
++    return [f.name,new File(f.data,{readonly:true})];
++   });
++   entries.push(['experiment.py',new File(new TextEncoder().encode(code),{readonly:true})]);
++   fds.push(new PreopenDirectory('/work',entries));
++  }
+   const env=['PYTHON_COLORS=0','MPLBACKEND=Agg','MPL_IGNORE_SYSTEM_FONTS=1'];
+   const optIn=artifact==='png';
+   const artifactFd=optIn?fds.length:-1, blob=optIn?new Uint8Array(65536):null;
+@@ -70,7 +82,7 @@ export function createWasiRunner(compiled,zip,plotAssetBytes,plotAssetTable){
+    sink.fd_prestat_get=()=>({ret:8});
+    fds.push(sink);env.push('L1_ARTIFACT_FD='+artifactFd);
+   }
+-  const wasi=new WASI(['/usr/local/bin/python','-I','-B','-c',code],env,fds,{debug:false});
++  const wasi=new WASI(['/usr/local/bin/python','-I','-B','-c',dependencyFiles?dependencyBootstrap:code],env,fds,{debug:false});
+   const bound=Object.create(null);
+   for(const x of imports){
+    const fn=wasi.wasiImport[x.name];
+diff --git a/project-bundle.mjs b/project-bundle.mjs
+index 64b2416..41c5c0d 100644
+--- a/project-bundle.mjs
++++ b/project-bundle.mjs
+@@ -1,8 +1,7 @@
+ import {l1TransferDigest} from './transfer-session.mjs';
+ const l1ProjectEntry=/^[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*){0,9}$/;
+ const l1BundleLimit=256*1024;
+-function l1ProjectProgram(project){
+- return `import re, runpy, stat, sys, zipfile
++const l1BundleValidator=`import re, runpy, stat, sys, zipfile
+ def _validate(path):
+     used = set()
+     total = 0
+@@ -28,7 +27,9 @@ def _validate(path):
+             if i.file_size > 1048576 or total > 2097152:
+                 raise ValueError("bundle_expanded_size")
+     return used
+-name = ${JSON.stringify(project.entry_module)}
++`;
++function l1ProjectProgram(project){
++ return `${l1BundleValidator}name = ${JSON.stringify(project.entry_module)}
+ root = "/work/project.zip"
+ entries = _validate(root)
+ if name.replace(".", "/") + ".py" not in entries:
+@@ -39,6 +40,15 @@ sys.argv = [name] + ${JSON.stringify(project.argv)}
+ runpy.run_module(name, run_name="__main__", alter_sys=True)
+ `;
+ }
++function l1InlineDependencyProgram(count){
++ const paths=Array.from({length:count},(_,i)=>`/work/dependency-${i}.zip`);
++ return `${l1BundleValidator}paths = ${JSON.stringify(paths)}
++for _archive in paths:
++    _validate(_archive)
++sys.path[0:0] = paths
++runpy.run_path("/work/experiment.py", run_name="__main__")
++`;
++}
+ async function l1LoadBundle(b,id){
+  const o=await b.get('research-runner/v1/datasets/'+id);
+  if(!o||!Number.isSafeInteger(o.size)||o.size<1||o.size>l1BundleLimit)throw Error('project_bundle_unavailable');
+@@ -49,4 +59,4 @@ async function l1LoadBundle(b,id){
+  if(cursor!==bytes.length||await l1TransferDigest(bytes)!==id)throw Error('project_bundle_integrity');
+  return bytes;
+ }
+-export {l1ProjectEntry,l1ProjectProgram,l1LoadBundle};
++export {l1ProjectEntry,l1ProjectProgram,l1InlineDependencyProgram,l1LoadBundle};
+diff --git a/research-runner.mjs b/research-runner.mjs
+index dfc62c7..b30104d 100644
+--- a/research-runner.mjs
++++ b/research-runner.mjs
+@@ -3,7 +3,7 @@ import {runL1Script} from './l1-script.mjs';
+ import {l1MultipartProbe} from './multipart-probe.mjs';
+ import {l1RunnerCapabilities,l1FailureDiagnostic} from './runner-diagnostics.mjs';
+ import {l1TransferCall,l1TransferTools,l1DatasetSize,l1DatasetRange} from './transfer-session.mjs';
+-import {l1ProjectEntry,l1ProjectProgram,l1LoadBundle} from './project-bundle.mjs';
++import {l1ProjectEntry,l1ProjectProgram,l1InlineDependencyProgram,l1LoadBundle} from './project-bundle.mjs';
+ const rrkey='research-runner/v1/state.json', rrlease=15000, rrPythonLease=120000, rrretention=24*60*60*1000;
+ const rrid=/^[a-f0-9]{32}$/, rrreq=/^[a-zA-Z0-9_-]{1,80}$/;
+ const rrCode={type:'string',maxLength:1024}, rrWasiBytes=16384;
+@@ -26,7 +26,7 @@ export const researchTools=[
+  ...l1TransferTools,
+  rrTool('runner_submit','Queue a short numerical program on the owner-only L1 Site. One active job. Choose language: numeric for existing expressions, l1-script for bounded scripts, or python for separately isolated CPython. Python waits for an authorized external runner, not a Sites execution. No host shell or network. Use a unique request_id for each program. Returns job_id and dispatch.',rrSchema({request_id:{type:'string',pattern:'^[a-zA-Z0-9_-]{1,80}$'},code:rrCode,inputs:rrinputs,language:{type:'string',enum:['numeric','l1-script','python']}},['request_id','code']),false),
+  rrTool('runner_submit_site_python','Queue numerical Python INSIDE this L1 Site. Supports loops, functions, print, and a limited NumPy interface for bounded vectors. No file access, network, shell or arbitrary imports. Read runner_result with returned job_id.',rrSchema({request_id:{type:'string',pattern:'^[a-zA-Z0-9_-]{1,80}$'},code:rrCode,inputs:rrinputs},['request_id','code']),false),
+- rrTool('runner_submit_site_wasi','Queue up to 16 KiB of UTF-8 CPython source INSIDE L1 using WASI. Supports Python forms such as classes and comprehensions and a bundled portable standard library plus NumPy 2.5.4, mpmath 1.3.0, svgwrite 1.4.3, SymPy 1.14.0 and a SciPy 1.18.1 subset for linear algebra, special functions, integration, initial-value ODEs and small-scale optimization (see runner_capabilities). No shell, network, runtime package installation or access to Site storage. Optional inputs.fuel lowers the WASI budget. Set inputs.artifact to png to opt in to one PNG up to 64 KiB; emit it with os.write(int(os.environ["L1_ARTIFACT_FD"]), png_bytes). For bounded in-Site NumPy matrix operations, use inputs.profile="numpy" with optional inputs.data for plain numeric inputs; it uses a separate engine and supports only the numerical profile. Read runner_result with returned job_id.',rrSchema({request_id:{type:'string',pattern:'^[a-zA-Z0-9_-]{1,80}$'},code:rrWasiCode,inputs:rrinputs},['request_id','code']),false),
++ rrTool('runner_submit_site_wasi','Queue up to 16 KiB of UTF-8 CPython source INSIDE L1 using WASI. Supports Python forms such as classes and comprehensions and a bundled portable standard library plus NumPy 2.5.4, mpmath 1.3.0, svgwrite 1.4.3, SymPy 1.14.0 and a SciPy 1.18.1 subset for linear algebra, special functions, integration, initial-value ODEs and small-scale optimization (see runner_capabilities). No shell, network, runtime package installation or access to Site storage. Optional inputs.dependency_ids selects up to three registered immutable pure-Python ZIPs for ordinary import without rebuilding the site. Optional inputs.fuel lowers the WASI budget. Set inputs.artifact to png to opt in to one PNG up to 64 KiB; emit it with os.write(int(os.environ["L1_ARTIFACT_FD"]), png_bytes). For bounded in-Site NumPy matrix operations, use inputs.profile="numpy" with optional inputs.data for plain numeric inputs; it uses a separate engine and supports only the numerical profile. Read runner_result with returned job_id.',rrSchema({request_id:{type:'string',pattern:'^[a-zA-Z0-9_-]{1,80}$'},code:rrWasiCode,inputs:rrinputs},['request_id','code']),false),
+  rrTool('runner_workspace_put','Save a private UTF-8 experiment file in L1. To replace an existing file, pass its current expected_sha256. Maximum 8 KiB per file. Files are readable by WASI only when a workspace run explicitly selects them.',rrSchema({name:rrFileField,content:{type:'string',maxLength:8192},expected_sha256:rrHashField},['name','content']),false),
+  rrTool('runner_workspace_list','List private L1 experiment filenames, sizes and version hashes without reading contents.',rrSchema({},[]),true),
+  rrTool('runner_workspace_read','Read the current UTF-8 text and SHA-256 of one private L1 experiment file.',rrSchema({name:rrFileField},['name']),true),
+@@ -68,6 +68,7 @@ async function rrExecManifest(a,versions,dataset,fingerprint,project){
+   source_sha256:await rrSha(a.code),source_bytes:rrBytes(a.code),file_versions:versions??[],
+   ...(wasi&&a.inputs?.artifact==='png'?{artifact:{mime_type:'image/png',max_bytes:65536}}:{}),
+   ...(project?{project}:{}),
++  ...(wasi&&a.inputs?.dependency_ids?.length?{dependency_ids:a.inputs.dependency_ids}:{}),
+   ...(dataset?{dataset:{dataset_id:dataset.id,offset_bytes:dataset.offset,length_bytes:dataset.length}}:{}),
+   ...(wasi?{python_version:'3.15.2',abi:'wasi_snapshot_preview1',limits:{fuel:a.inputs?.fuel??650000000,guest_linear_memory_bytes:100663296,stdout_bytes:4000,stderr_bytes:2000}}:{})};
+ }
+@@ -175,6 +176,13 @@ async function rrRun(b,id,sitePython){
+    program.projectFiles=[{name:'project.zip',data:await l1LoadBundle(b,p.project_id)}];
+    if(p.dependency_id)program.projectFiles.push({name:'dependencies.zip',data:await l1LoadBundle(b,p.dependency_id)});
+   }
++  if(program.language==='site-wasi-python'&&Array.isArray(program.inputs?.dependency_ids)&&program.inputs.dependency_ids.length){
++   const ids=program.inputs.dependency_ids;
++   program.dependencyFiles=[];
++   for(let i=0;i<ids.length;i++)
++    program.dependencyFiles.push({name:`dependency-${i}.zip`,data:await l1LoadBundle(b,ids[i])});
++   program.dependencyBootstrap=l1InlineDependencyProgram(ids.length);
++  }
+   if(program.dataset){
+    const {id,offset,length}=program.dataset;
+    const bytes=await l1DatasetRange(b,id,offset,length);
+@@ -391,7 +399,10 @@ export async function researchCall(b,name,a,ctx,sitePython){
+     if(Object.keys(opts).some(k=>!['profile','data'].includes(k))||opts.data!==undefined&&(!opts.data||typeof opts.data!=='object'||Array.isArray(opts.data)||Object.keys(opts.data).length>16))return {code:'invalid_input'};
+     a={...a,inputs:opts.data??{},language:'site-numpy-profile'};
+    }else{
+-    if(Object.keys(opts).some(k=>!['fuel','artifact'].includes(k))||opts.artifact!==undefined&&opts.artifact!=='png'||opts.fuel!==undefined&&(!Number.isInteger(opts.fuel)||opts.fuel<1||opts.fuel>650000000))return {code:'invalid_input'};
++    if(Object.keys(opts).some(k=>!['fuel','artifact','dependency_ids'].includes(k))||opts.artifact!==undefined&&opts.artifact!=='png'||opts.fuel!==undefined&&(!Number.isInteger(opts.fuel)||opts.fuel<1||opts.fuel>650000000))return {code:'invalid_input'};
++    if(opts.dependency_ids!==undefined&&(!Array.isArray(opts.dependency_ids)||opts.dependency_ids.length>3||
++       new Set(opts.dependency_ids).size!==opts.dependency_ids.length||
++       opts.dependency_ids.some(id=>typeof id!=='string'||!rrFileHash.test(id))))return {code:'invalid_dependency_ids'};
+     a={...a,language:'site-wasi-python'};
+    }
+    name='runner_submit';
+@@ -415,6 +426,13 @@ export async function researchCall(b,name,a,ctx,sitePython){
+     if(known)return known.fingerprint===fingerprint?rrLostReceipt(known):{code:'idempotency_conflict'};
+     if(state.active)return {code:'busy',active_job_id:state.active.id,active_state:rrState(state.active)};
+     if(state.requests.length>=rrRequestHistoryMax)return {code:'request_history_full',automatically_replayed:false};
++    if(a.language==='site-wasi-python'&&a.inputs?.dependency_ids?.length){
++     for(const id of a.inputs.dependency_ids){
++      const d=await b.head(rrDatasetKey(id));
++      if(!d||!Number.isSafeInteger(d.size)||d.size<1||d.size>256*1024)
++       return {code:'dependency_bundle_unavailable',dependency_id:id};
++     }
++    }
+     const execution_manifest=await rrExecManifest(a,versions,dataset,fingerprint,project);
+     const j={id:rrNew(),...(execution_manifest?{execution_manifest}:{}),request_id:a.request_id,fingerprint,payload,state:'queued',submitted_at:Date.now(),...(versions?{file_versions:versions}:{}),...(['python','site-python','site-wasi-python','site-numpy-profile'].includes(a.language)?{language:a.language}:{})};
+     if(await rrWrite(b,{...state,active:j,requests:[...state.requests,rrRequestMeta(j)]},etag))return {...rrInfo(j),dispatch:rrDispatch(ctx,b,j,sitePython)};
+diff --git a/runner-diagnostics.mjs b/runner-diagnostics.mjs
+index 5f4cc20..f391b10 100644
+--- a/runner-diagnostics.mjs
++++ b/runner-diagnostics.mjs
+@@ -17,6 +17,7 @@ export function l1RunnerCapabilities(descriptor){
+   job_recovery:{expired_lease:'hold_slot_until_matching_terminal_receipt',automatic_retry:false,request_receipt_max:2048,capacity_exhausted:'reject_new_requests',legacy_receipts:'only_records_still_available_when_migrated'},
+   artifact_output:{submit_tool:'runner_submit_site_wasi',opt_in:{artifact:'png'},max_bytes:65536,max_pixels:1048576,read_tool:'runner_result',alternate_read_tool:'runner_artifact_read',mime_type:'image/png',guest_fd_env:'L1_ARTIFACT_FD',scope:'one PNG per successful opted-in job; private immutable receipt; no general file output'},
+   project_bundle:{tool:'runner_project_run',library_type:'pure_python',zip_bytes_each:262144,entries_each:128,expanded_bytes_each:2097152,compression:['stored','deflate'],native_extensions:false},
++  inline_dependencies:{tool:'runner_submit_site_wasi',input:'inputs.dependency_ids',runtime:'pure_python_zipimport',count:3,zip_bytes_each:262144,expanded_bytes_each:2097152,native_extensions:false},
+   raw_transfer:{start:'runner_transfer_stream_start',transport:'owner-authenticated_binary_http',limit_bytes:8388608,chunk_bytes:1048576,whole_verification:'r2_sha256_conditional_stream_put'},
+   indexed_transfer:{start:'runner_transfer_stream_start',auto_selected_above_bytes:8388608,transport:'owner-authenticated_binary_http',limit_bytes:67108864,chunk_bytes:4194304,publication:'immutable_index_with_incremental_whole_sha256',guest_range_bytes:262144},
+   not_verified_on_l1:['external_large_binary_upload','1_to_2_gb_dataset_read','large_model_inference'],
+@@ -34,7 +35,9 @@ export function l1FailureDiagnostic(j){
+  if(why==='site_wasi_interrupted')return diag('interrupted','Inspect the stored result and output before deciding whether to submit a new job. This job is not auto-replayed.',null);
+  if(why==='runtime_trap')return diag('runtime_trap','Inspect stderr and simplify the program; a trap alone does not identify memory exhaustion.',null);
+  if(why==='dataset_not_found'||why==='dataset_range_mismatch')return diag('dataset_input','Check the dataset ID and selected byte range before submitting again.',false);
+- if(/^ModuleNotFoundError:/.test(tail))return diag('missing_dependency','Check runner_capabilities for the module and version. Choose a separately approved environment if the dependency is required.',false,'runner_with_required_dependency');
++ if(why==='project_bundle_unavailable'||why==='project_bundle_integrity'||/ValueError: bundle_/.test(tail))
++  return diag('invalid_dependency_bundle','Verify the exact ZIP hash, allowed file types and package layout before retrying.',false);
++ if(/^ModuleNotFoundError:/.test(tail))return diag('missing_dependency','Check the module name and runner_capabilities. A compatible pure-Python dependency can be supplied by pinned ZIP ID; native extensions need a compatible build.',false,'runner_with_required_dependency');
+  if(/^ImportError:/.test(tail))return diag('import_failure','Inspect the traceback; the module may be present but incompatible or partially imported.',false);
+  if(/^MemoryError(?::|$)/.test(tail))return diag('guest_memory','Use smaller arrays or a separately approved runner with more memory.',false,'larger_isolated_runner');
+  if(j.result?.stderr)return diag('program_error','Read the traceback and correct the program or inputs before retrying.',false);
+diff --git a/test-inline-dependencies.mjs b/test-inline-dependencies.mjs
+new file mode 100644
+index 0000000..1a78ce7
+--- /dev/null
++++ b/test-inline-dependencies.mjs
+@@ -0,0 +1,43 @@
++import assert from 'node:assert/strict';
++import {createHash} from 'node:crypto';
++import {researchCall} from './research-runner.mjs';
++import {l1InlineDependencyProgram} from './project-bundle.mjs';
++const first=new Uint8Array([80,75,1]), second=new Uint8Array([80,75,2]);
++const sha=x=>createHash('sha256').update(x).digest('hex');
++const ids=[sha(first),sha(second)];
++const store=new Map();
++const k=id=>'research-runner/v1/datasets/'+id;
++for(const [i,x] of [first,second].entries())store.set(k(ids[i]),{v:x,tag:i+1});
++let starts=0,n=2;
++const bucket={head:async k=>store.has(k)?{size:store.get(k).v.length}:null,
++ get:async k=>{
++ const o=store.get(k);return o?{etag:String(o.tag),size:o.v.length,
++   ...(typeof o.v==='string'?{json:async()=>JSON.parse(o.v)}:{body:new Response(o.v).body})}:null;
++ },put:async(k,v,{onlyIf}={})=>{
++  const o=store.get(k);
++  if(onlyIf?.has('If-None-Match')&&o||onlyIf?.has('If-Match')&&onlyIf.get('If-Match')!=='"'+o?.tag+'"')return null;
++  store.set(k,{v,tag:++n});return {size:v.length};
++ }};
++const source='import test_dep\nprint(test_dep.read())';
++const call=(name,args)=>researchCall(bucket,name,args,null,async program=>{
++ starts++;
++ assert.equal(program.code,source);
++ assert.equal(program.dependencyBootstrap,l1InlineDependencyProgram(2));
++ assert.deepEqual(program.dependencyFiles,[{name:'dependency-0.zip',data:first},{name:'dependency-1.zip',data:second}]);
++ return {exit_code:0,stdout:'ok\n'};
++});
++const req={request_id:'dep-eval',code:source,inputs:{dependency_ids:ids}};
++assert.equal((await call('runner_submit_site_wasi',{...req,inputs:{dependency_ids:[ids[0],ids[0]]}})).code,'invalid_dependency_ids');
++assert.equal((await call('runner_submit_site_wasi',{...req,inputs:{dependency_ids:['0'.repeat(64)]}})).code,'dependency_bundle_unavailable');
++assert.equal(starts,0);
++const a=await call('runner_submit_site_wasi',req);
++assert.equal(a.state,'queued');
++assert.deepEqual(a.execution_manifest.dependency_ids,ids);
++assert.equal(a.execution_manifest.source_sha256,sha(source));
++assert.equal((await call('runner_submit_site_wasi',{...req,inputs:{dependency_ids:[...ids].reverse()}})).code,'idempotency_conflict');
++const result=await call('runner_continue',{job_id:a.job_id});
++assert.equal(result.state,'succeeded');
++assert.equal(starts,1);
++assert.equal((await call('runner_result',{job_id:a.job_id})).result.stdout,'ok\n');
++assert.equal(starts,1);
++console.log('PASS: bundle IDs checked before acceptance; exact manifest and library order; one job; result read without replay.');
+diff --git a/worker.mjs b/worker.mjs
+index 2ddb1ba..187a0e4 100644
+--- a/worker.mjs
++++ b/worker.mjs
+@@ -120,7 +120,7 @@ export default {async fetch(req,env={},ctx){
+     return reply({structuredContent:probe,content:[{type:'text',text:JSON.stringify(probe)}]});
+    }
+    if(researchTools.some(x=>x.name===p.params?.name)){
+-    const r=await researchCall(env.PROBE_LOG,p.params.name,p.params.arguments,ctx,program=>program.language==='site-wasi-python'?(typeof l1LoadWasi==='undefined'?Promise.reject(Error('WASI bundle missing')):l1LoadWasi().then(m=>m.runWasi(program.code,{...program.inputs,workspaceFiles:program.workspaceFiles,datasetBytes:program.datasetBytes,projectFiles:program.projectFiles},env.PROBE_LOG))):(typeof l1LoadCPython==='undefined'?Promise.reject(Error('CPython bundle missing')):l1LoadCPython().then(m=>m.runUserSitePython(program))));
++    const r=await researchCall(env.PROBE_LOG,p.params.name,p.params.arguments,ctx,program=>program.language==='site-wasi-python'?(typeof l1LoadWasi==='undefined'?Promise.reject(Error('WASI bundle missing')):l1LoadWasi().then(m=>m.runWasi(program.code,{...program.inputs,workspaceFiles:program.workspaceFiles,datasetBytes:program.datasetBytes,projectFiles:program.projectFiles,dependencyFiles:program.dependencyFiles,dependencyBootstrap:program.dependencyBootstrap},env.PROBE_LOG))):(typeof l1LoadCPython==='undefined'?Promise.reject(Error('CPython bundle missing')):l1LoadCPython().then(m=>m.runUserSitePython(program))));
+     if(p.params.name==='runner_transfer_probe'&&r.fault_probe_commit==='after_durable_commit_before_success_response'&&!r.already_received){
+      const body=new ReadableStream({pull(controller){controller.error(new Error('l1_p0_ack_fault'));}});
+      return new Response(body,{status:503,headers:{'Cache-Control':'no-store','Content-Type':'application/json'}});
