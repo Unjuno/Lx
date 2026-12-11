@@ -1,0 +1,54 @@
+diff --git a/runner-diagnostics.mjs b/runner-diagnostics.mjs
+index f8290e2..5f4cc20 100644
+--- a/runner-diagnostics.mjs
++++ b/runner-diagnostics.mjs
+@@ -18,7 +18,7 @@ export function l1RunnerCapabilities(descriptor){
+   artifact_output:{submit_tool:'runner_submit_site_wasi',opt_in:{artifact:'png'},max_bytes:65536,max_pixels:1048576,read_tool:'runner_result',alternate_read_tool:'runner_artifact_read',mime_type:'image/png',guest_fd_env:'L1_ARTIFACT_FD',scope:'one PNG per successful opted-in job; private immutable receipt; no general file output'},
+   project_bundle:{tool:'runner_project_run',library_type:'pure_python',zip_bytes_each:262144,entries_each:128,expanded_bytes_each:2097152,compression:['stored','deflate'],native_extensions:false},
+   raw_transfer:{start:'runner_transfer_stream_start',transport:'owner-authenticated_binary_http',limit_bytes:8388608,chunk_bytes:1048576,whole_verification:'r2_sha256_conditional_stream_put'},
+-  indexed_transfer:{start:'runner_transfer_index_start',transport:'owner-authenticated_binary_http',limit_bytes:67108864,chunk_bytes:4194304,publication:'immutable_index_with_incremental_whole_sha256',guest_range_bytes:262144},
++  indexed_transfer:{start:'runner_transfer_stream_start',auto_selected_above_bytes:8388608,transport:'owner-authenticated_binary_http',limit_bytes:67108864,chunk_bytes:4194304,publication:'immutable_index_with_incremental_whole_sha256',guest_range_bytes:262144},
+   not_verified_on_l1:['external_large_binary_upload','1_to_2_gb_dataset_read','large_model_inference'],
+   check:{explanation:'This is a deployment manifest, not an import or load test.',actual_runtime:'runner_result reports the engine and Python version used.'}};
+ }
+diff --git a/test-transfer-index.mjs b/test-transfer-index.mjs
+index a42e42a..5417e6a 100644
+--- a/test-transfer-index.mjs
++++ b/test-transfer-index.mjs
+@@ -23,7 +23,7 @@ put:async(k,b,o)=>{
+  const v={b,tag:String(++seq),size:b.length};objects.set(k,v);return {...v,etag:v.tag};
+ }};
+ const call=(op,args)=>l1TransferCall(bucket,'runner_transfer_'+op,args);
+-const start=await call('index_start',f),ref={upload_id:start.upload_id};
++const start=await call('stream_start',f),ref={upload_id:start.upload_id};
+ assert.equal(start.chunk_bytes,block);
+ assert.equal(start.transport,'indexed');
+ assert.equal(start.sha_state,undefined);
+diff --git a/transfer-session.mjs b/transfer-session.mjs
+index 5e5eb4c..44ce0fc 100644
+--- a/transfer-session.mjs
++++ b/transfer-session.mjs
+@@ -18,9 +18,9 @@ const l1TransferInputs={request_id:{type:'string',pattern:'^[A-Za-z0-9_-]{1,80}$
+  upload_id:l1TransferField,sha256:l1TransferField,offset_bytes:{type:'integer',minimum:0,maximum:l1IndexedMax},length_bytes:{type:'integer',minimum:1,maximum:l1ChunkSize},
+  base64:{type:'string',minLength:4,maxLength:4*Math.ceil(l1ChunkSize/3)}};
+ export const l1TransferTools=Object.keys(l1TransferKeys).map(op=>({name:'runner_transfer_'+op,title:'runner_transfer_'+op,
+- description:({start:'Start a private segmented transfer of at most 1 MiB with a fixed expected SHA-256.',stream_start:'Start an owner-only raw-binary upload up to 8 MiB. Set key_sha256 to the SHA-256 of a securely random 64-character lowercase hexadecimal upload key. PUT one MiB blocks or the shorter final block to /api/dataset-chunk/{upload_id}/{offset}. Requires existing Sites authorization; send X-L1-Upload-Key and X-L1-Chunk-SHA256 headers with application/octet-stream. Then use runner_transfer_finish.',index_start:'Start an owner-only indexed binary transfer up to 64 MiB, four MiB per raw PUT except a shorter last block. Use the same private upload headers and URL as stream_start. The verified whole SHA-256 advances durably with each part; finish publishes the index without reading or rewriting the whole dataset.',status:'Read the durable confirmed offset after a disconnect.',append:'Verify and store the next 64 KiB block or shorter final block before advancing the offset.',probe:'Owner-only P0 acceptance test. Only the fixed fixture and third chunk can be accepted. Inject a failed HTTP response after its durable commit.',finish:'Verify the whole SHA-256 and publish an immutable dataset ID. Indexed uploads publish only the completed part index.',read:'Read a byte range from a verified completed transfer.'})[op],
++ description:({start:'Start a private segmented transfer of at most 1 MiB with a fixed expected SHA-256.',stream_start:'Start an owner-only raw-binary upload up to 64 MiB; transfers above 8 MiB use the no-copy index. Set key_sha256 to the SHA-256 of a securely random 64-character lowercase hexadecimal upload key. PUT blocks of the returned chunk_bytes (one or four MiB), or the shorter final block to /api/dataset-chunk/{upload_id}/{offset}. Requires existing Sites authorization; send X-L1-Upload-Key and X-L1-Chunk-SHA256 headers with application/octet-stream. Then use runner_transfer_finish.',index_start:'Start an owner-only indexed binary transfer up to 64 MiB, four MiB per raw PUT except a shorter last block. Use the same private upload headers and URL as stream_start. The verified whole SHA-256 advances durably with each part; finish publishes the index without reading or rewriting the whole dataset.',status:'Read the durable confirmed offset after a disconnect.',append:'Verify and store the next 64 KiB block or shorter final block before advancing the offset.',probe:'Owner-only P0 acceptance test. Only the fixed fixture and third chunk can be accepted. Inject a failed HTTP response after its durable commit.',finish:'Verify the whole SHA-256 and publish an immutable dataset ID. Indexed uploads publish only the completed part index.',read:'Read a byte range from a verified completed transfer.'})[op],
+  inputSchema:{type:'object',additionalProperties:false,required:l1TransferKeys[op],
+-  properties:Object.fromEntries(l1TransferKeys[op].map(k=>[k,['stream_start','index_start'].includes(op)&&k==='bytes'?{type:'integer',minimum:1,maximum:op==='index_start'?l1IndexedMax:l1RawMax}:l1TransferInputs[k]]))},
++  properties:Object.fromEntries(l1TransferKeys[op].map(k=>[k,['stream_start','index_start'].includes(op)&&k==='bytes'?{type:'integer',minimum:1,maximum:l1IndexedMax}:l1TransferInputs[k]]))},
+  annotations:{readOnlyHint:['status','read'].includes(op),openWorldHint:false,destructiveHint:false,idempotentHint:true}}));
+ export const l1TransferDigest=async data=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),x=>x.toString(16).padStart(2,'0')).join('');
+ const l1TransferMeta=(id,s)=>({upload_id:id,bytes:s.bytes,sha256:s.sha256,confirmed_offset:s.offset,state:s.state,expires_at:s.expires_at,
+@@ -53,9 +53,9 @@ export async function l1TransferCall(b,name,a){
+  if(!fields||!a||Object.keys(a).length!==fields.length||fields.some(k=>!Object.hasOwn(a,k)))return {code:'invalid_transfer_input'};
+  const ishash=x=>typeof x==='string'&&l1TransferHash.test(x);
+  if(op==='start'||op==='stream_start'||op==='index_start'){
+-  const index=op==='index_start',raw=op!=='start';
++  const index=op==='index_start'||(op==='stream_start'&&a.bytes>l1RawMax),raw=op!=='start';
+   if(typeof a.request_id!=='string'||!/^[A-Za-z0-9_-]{1,80}$/.test(a.request_id)||!ishash(a.sha256)||!Number.isSafeInteger(a.bytes)||a.bytes<1||a.bytes>(index?l1IndexedMax:raw?l1RawMax:l1TransferMax)||raw&&!ishash(a.key_sha256))return {code:'invalid_transfer_input'};
+-  const id=await l1TransferDigest(new TextEncoder().encode((index?'l1-index-v1:':raw?'l1-raw-v1:':'l1-p0:')+a.request_id)),key=l1TransferPrefix+id+'/state';
++  const id=await l1TransferDigest(new TextEncoder().encode((op==='index_start'?'l1-index-v1:':raw?'l1-raw-v1:':'l1-p0:')+a.request_id)),key=l1TransferPrefix+id+'/state';
+   const initial={state:'receiving',bytes:a.bytes,sha256:a.sha256,offset:0,parts:[],expires_at:Date.now()+24*60*60*1000,
+    ...(raw?{raw:true,key_sha256:a.key_sha256}:{}),...(index?{index:true,sha_state:null}:{})};
+   if(await b.put(key,JSON.stringify(initial),{onlyIf:l1WriteOnce}))return l1TransferMeta(id,initial);
