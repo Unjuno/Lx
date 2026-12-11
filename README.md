@@ -42,3 +42,12 @@ The original v41 recovery command remains unchanged.
 Matplotlib 3.11.2 Agg renders PNGs in guest memory. The v43 MCP result does
 not export binary images, and Japanese fonts, desktop GUI and external TeX
 are not supplied. See the v43 source overlay and bundled notices for details.
+
+## L1 v45: more room for scientific packages
+
+`bash recovery/restore-v45.sh YOUR_PRIVATE_SITE_PROJECT_ID NEW_EMPTY_DIRECTORY`
+restores the exact worker. It uses the v43 basis without adding another copy
+of any binaries to this repository. Two legacy data files now reside in
+private, hash-pinned storage; the legacy Python and NumPy operations and the
+WASI runtime retain their existing interfaces. See
+[the v45 private storage steps](recovery/v45/PRIVATE-SITES.md).
