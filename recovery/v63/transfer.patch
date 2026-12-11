@@ -1,0 +1,132 @@
+diff --git a/runner-diagnostics.mjs b/runner-diagnostics.mjs
+index 87d8d92..51c221a 100644
+--- a/runner-diagnostics.mjs
++++ b/runner-diagnostics.mjs
+@@ -13,7 +13,7 @@ export function l1RunnerCapabilities(descriptor){
+     transforms3d:{...yes('0.4.2'),backend:'numpy',notes:'3D rotations and coordinate transforms'},array_api_compat:{...yes('1.16.0'),backend:'numpy',notes:'optional array backends are not bundled'},pandas:{...yes('3.1.0'),notes:'serial C CSV and groupby; memory_map and optional IO engines not provided'},matplotlib:{...yes('3.11.2'),backend:'Agg',notes:'No GUI or TeX; PNG in BytesIO; optional 64 KiB PNG artifact retrieval, no Japanese fonts'},pillow:{...yes('13.0.0'),notes:'PNG and JPEG support; optional codecs not promised'},torch:{status:'not_bundled'},scipy:{version:'1.18.1',status:'bundled_subset',modules:['linalg','sparse','special','integrate','optimize','signal.windows (subset)','spatial.cKDTree (workers=1)','spatial.distance (cdist and pdist)','cluster.vq (kmeans2 and vq)'],local_smoke:['solve','lu','svdvals','spsolve','gamma','erf','logm','quad','quad_vec','simpson','trapezoid','fixed_quad','solve_ivp:RK45','solve_ivp:LSODA','brentq','root_scalar','fmin','fminbound'],cluster_scope:'SciPy kmeans2 and vq with dense NumPy, fixed initial centers tested; not sklearn or hierarchy',spatial_scope:'cKDTree nearest-point queries (workers=1); distance.cdist and distance.pdist, verified dense Euclidean only',integrate_scope:'quadrature and initial-value ODE solve_ivp; solve_bvp is not bundled',optimize_scope:'root_scalar, brentq, bisect, fmin and fminbound; no minimize, linprog or constrained optimization',signal_scope:'windows only: hann, hamming, blackman, blackmanharris, flattop, bartlett, tukey, kaiser, gaussian; no full scipy.signal or scipy.fft',partial_modules:['linalg','sparse','special','integrate','optimize','signal','spatial','cluster'],not_bundled:['fft','interpolate','ndimage','stats']},sklearn:{version:'1.9.1',status:'bundled_subset',modules:['linear_model.LinearRegression','tree.DecisionTreeClassifier','preprocessing.OneHotEncoder','metrics.accuracy_score','metrics.confusion_matrix','metrics.f1_score'],scope:'Dense linear fit/predict, a small dense decision-tree classifier, and dense OneHotEncoder fit/transform with unknown categories ignored. Validated accuracy, confusion matrix, and binary F1 on held-out labels. Other metrics and preprocessing APIs, sklearn KMeans, neighbors, score and sparse fitting are not verified.'}},
+    runtime_archive,package_install:false,network:false,host_shell:false},
+   alternate_profiles:[{name:'numpy',tool:'runner_submit_site_wasi',input:{profile:'numpy'},numpy:'2.4.6',scope:'restricted numeric operations, not general Python'}],
+-  implemented_limits:{active_jobs:1,python_source_bytes:16384,text_workspace_file_bytes:8192,binary_mcp_put_bytes:262144,binary_single_range_bytes:262144,wasm_guest_linear_memory_bytes:100663296},
++  implemented_limits:{active_jobs:1,python_source_bytes:16384,text_workspace_file_bytes:8192,binary_mcp_put_bytes:262144,segmented_transfer_bytes:1048576,transfer_chunk_bytes:65536,binary_single_range_bytes:262144,wasm_guest_linear_memory_bytes:100663296},
+   job_recovery:{expired_lease:'hold_slot_until_matching_terminal_receipt',automatic_retry:false,request_receipt_max:2048,capacity_exhausted:'reject_new_requests',legacy_receipts:'only_records_still_available_when_migrated'},
+   artifact_output:{submit_tool:'runner_submit_site_wasi',opt_in:{artifact:'png'},max_bytes:65536,max_pixels:1048576,read_tool:'runner_result',alternate_read_tool:'runner_artifact_read',mime_type:'image/png',guest_fd_env:'L1_ARTIFACT_FD',scope:'one PNG per successful opted-in job; private immutable receipt; no general file output'},
+   project_bundle:{tool:'runner_project_run',library_type:'pure_python',zip_bytes_each:262144,entries_each:128,expanded_bytes_each:2097152,compression:['stored','deflate'],native_extensions:false},
+diff --git a/test-transfer-1m.mjs b/test-transfer-1m.mjs
+new file mode 100644
+index 0000000..23e4226
+--- /dev/null
++++ b/test-transfer-1m.mjs
+@@ -0,0 +1,50 @@
++import assert from 'node:assert/strict';
++import {createHash} from 'node:crypto';
++import {l1TransferCall,l1TransferMax,l1ChunkSize} from './transfer-session.mjs';
++const sha=x=>createHash('sha256').update(x).digest('hex');
++const data=Buffer.concat(Array.from({length:l1TransferMax/l1ChunkSize},(_,i)=>
++ Buffer.alloc(l1ChunkSize,i+1)));
++const objects=new Map();let seq=0;
++const bucket={get:async (key,options)=>{
++ const v=objects.get(key);if(!v)return null;
++ if(typeof v.body==='string')return {etag:v.etag,json:async()=>JSON.parse(v.body)};
++ const r=options?.range;
++ return {etag:v.etag,body:new Response(r?v.body.subarray(r.offset,r.offset+r.length):v.body).body};
++},put:async(key,body,{onlyIf,sha256}={})=>{
++ const old=objects.get(key);
++ if(onlyIf?.has('If-None-Match')&&old||onlyIf?.has('If-Match')&&onlyIf.get('If-Match')!=='"'+old?.etag+'"')return null;
++ if(sha256)assert.equal(sha(body),sha256);
++ const value={body,etag:String(++seq)};objects.set(key,value);return value;
++}};
++const call=(name,args)=>l1TransferCall(bucket,'runner_transfer_'+name,args);
++const f={request_id:'fixture1m',bytes:data.length,sha256:sha(data)};
++assert.equal((await call('start',{...f,bytes:data.length+1})).code,'invalid_transfer_input');
++const {upload_id}=await call('start',f);
++const root='research-runner/v2/transfers/'+upload_id;
++const ref={upload_id};
++for(let pos=0;pos<data.length;pos+=l1ChunkSize){
++ const d=data.subarray(pos,pos+l1ChunkSize);
++ const payload={...ref,offset_bytes:pos,sha256:sha(d),base64:d.toString('base64')};
++ if(pos===0){
++  const k=root+'/parts/0/'+payload.sha256;
++  objects.set(k,{body:Buffer.alloc(l1ChunkSize,99),etag:'wrong'});
++  assert.equal((await call('append',payload)).code,'stored_chunk_mismatch');
++  assert.equal((await call('status',ref)).confirmed_offset,0);
++  objects.delete(k);
++ }
++ assert.equal((await call('append',payload)).confirmed_offset,pos+l1ChunkSize);
++ if(pos+l1ChunkSize===l1TransferMax/2)assert.equal((await call('status',ref)).confirmed_offset,l1TransferMax/2);
++}
++const key='research-runner/v1/datasets/'+f.sha256;
++objects.set(key,{body:Buffer.alloc(data.length,88),etag:'wrong'});
++assert.equal((await call('finish',ref)).code,'stored_dataset_mismatch');
++assert.equal((await call('status',ref)).state,'receiving');
++objects.set(key,{body:data,etag:'valid'});
++assert.equal((await call('finish',ref)).dataset_id,f.sha256);
++const parts=[];
++for(let pos=0;pos<data.length;pos+=l1ChunkSize){
++ const read=await call('read',{...ref,offset_bytes:pos,length_bytes:l1ChunkSize});
++ parts.push(Buffer.from(read.base64,'base64'));
++}
++assert.deepEqual(data,Buffer.concat(parts));
++console.log('PASS: 1 MiB bounded transfer, full byte comparison, bad pre-existing data fails closed.');
+diff --git a/transfer-session.mjs b/transfer-session.mjs
+index 5c86895..17b187a 100644
+--- a/transfer-session.mjs
++++ b/transfer-session.mjs
+@@ -1,5 +1,5 @@
+ // P0: bounded sequential real-byte transfer on the existing owner-only site.
+-const l1TransferMax=256*1024, l1ChunkSize=64*1024;
++export const l1TransferMax=1024*1024, l1ChunkSize=64*1024;
+ const l1TransferPrefix='research-runner/v2/transfers/';
+ const l1TransferHash=/^[0-9a-f]{64}$/;
+ const l1WriteOnce=new Headers({'If-None-Match':'*'});
+@@ -14,7 +14,7 @@ const l1TransferInputs={request_id:{type:'string',pattern:'^[A-Za-z0-9_-]{1,80}$
+  upload_id:l1TransferField,sha256:l1TransferField,offset_bytes:l1TransferNum,length_bytes:{type:'integer',minimum:1,maximum:l1ChunkSize},
+  base64:{type:'string',minLength:4,maxLength:4*Math.ceil(l1ChunkSize/3)}};
+ export const l1TransferTools=Object.keys(l1TransferKeys).map(op=>({name:'runner_transfer_'+op,title:'runner_transfer_'+op,
+- description:({start:'Start a private transfer of at most 256 KiB with a fixed expected SHA-256.',status:'Read the durable confirmed offset after a disconnect.',append:'Verify and store the next 64 KiB block or shorter final block before advancing the offset.',probe:'Owner-only P0 acceptance test. Only the fixed fixture and third chunk can be accepted. Inject a failed HTTP response after its durable commit.',finish:'Re-read the stored bytes, verify the full SHA-256, and publish an immutable dataset ID.',read:'Read a byte range from a verified completed transfer.'})[op],
++ description:({start:'Start a private segmented transfer of at most 1 MiB with a fixed expected SHA-256.',status:'Read the durable confirmed offset after a disconnect.',append:'Verify and store the next 64 KiB block or shorter final block before advancing the offset.',probe:'Owner-only P0 acceptance test. Only the fixed fixture and third chunk can be accepted. Inject a failed HTTP response after its durable commit.',finish:'Re-read the stored bytes, verify the full SHA-256, and publish an immutable dataset ID.',read:'Read a byte range from a verified completed transfer.'})[op],
+  inputSchema:{type:'object',additionalProperties:false,required:l1TransferKeys[op],
+   properties:Object.fromEntries(l1TransferKeys[op].map(k=>[k,l1TransferInputs[k]]))},
+  annotations:{readOnlyHint:['status','read'].includes(op),openWorldHint:false,destructiveHint:false,idempotentHint:true}}));
+@@ -37,6 +37,13 @@ async function l1ReadBounded(obj,length){
+  finally{r.releaseLock();}
+  return n===length?out:null;
+ }
++async function l1TransferPutExact(b,key,data,sha256){
++ const written=await b.put(key,data,{onlyIf:l1WriteOnce,sha256});
++ if(written)return written.size===undefined||written.size===data.length;
++ // A conditional put returning null is not a receipt for the expected bytes.
++ const stored=await l1ReadBounded(await b.get(key),data.length);
++ return stored!==null&&await l1TransferDigest(stored)===sha256;
++}
+ export async function l1TransferCall(b,name,a){
+  const op=name.slice('runner_transfer_'.length), fields=l1TransferKeys[op];
+  if(!fields||!a||Object.keys(a).length!==fields.length||fields.some(k=>!Object.hasOwn(a,k)))return {code:'invalid_transfer_input'};
+@@ -70,7 +77,8 @@ export async function l1TransferCall(b,name,a){
+   }
+   if(s.state!=='receiving'||a.offset_bytes!==s.offset)return {code:'unexpected_transfer_offset',confirmed_offset:s.offset};
+   const chunkKey=root+'parts/'+a.offset_bytes+'/'+a.sha256;
+-  await b.put(chunkKey,data,{onlyIf:l1WriteOnce});
++  if(!await l1TransferPutExact(b,chunkKey,data,a.sha256))
++   return {code:'stored_chunk_mismatch',confirmed_offset:s.offset};
+   const next={...s,offset:s.offset+len,...(op==='probe'?{fault_probe_commit:'after_durable_commit_before_success_response'}:{}),parts:[...s.parts,{offset:s.offset,bytes:len,hash:a.sha256}]};
+   return await l1TransferSet(b,key,next,current.etag)?l1TransferMeta(a.upload_id,next):{code:'checkpoint_changed',action:'query_status'};
+  }
+@@ -82,6 +90,8 @@ export async function l1TransferCall(b,name,a){
+  }
+  if(s.state==='verified')return receipt();
+  if(s.offset!==s.bytes)return {code:'incomplete_transfer',confirmed_offset:s.offset};
++ if(!Number.isSafeInteger(s.bytes)||s.bytes<1||s.bytes>l1TransferMax)
++  return {code:'transfer_manifest_mismatch'};
+  const full=new Uint8Array(s.bytes);let cursor=0;
+  for(const p of s.parts){
+   if(p.offset!==cursor||cursor+p.bytes>full.length)return {code:'transfer_manifest_mismatch'};
+@@ -90,7 +100,8 @@ export async function l1TransferCall(b,name,a){
+   full.set(data,cursor);cursor+=p.bytes;
+  }
+  if(cursor!==full.length||await l1TransferDigest(full)!==s.sha256)return {code:'whole_hash_mismatch'};
+- await b.put(l1TransferBucketKey(s.sha256),full,{onlyIf:l1WriteOnce});
++ if(!await l1TransferPutExact(b,l1TransferBucketKey(s.sha256),full,s.sha256))
++  return {code:'stored_dataset_mismatch',confirmed_offset:s.offset};
+  const done={...s,state:'verified'};
+  return await l1TransferSet(b,key,done,current.etag)?l1TransferMeta(a.upload_id,done):{code:'checkpoint_changed',action:'query_status'};
+ }
