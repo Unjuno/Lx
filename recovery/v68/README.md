@@ -1,0 +1,9 @@
+# L1 operational dashboard and durable log export
+
+This release keeps the existing MCP job operations and replaces the front page with a read-only dashboard. It is for an owner-only Site; no extra account or external backend is involved. The dashboard shows its **own** live ledger, with links to the other verified Sites, not their live states. Metadata-only JSON can be downloaded separately. The regular job result still returns bounded output to its authorized caller; new WASI results explicitly say how many bytes were captured and whether either stream was truncated. Old records have unknown capture completeness unless they contain explicit flags.
+
+For a local fleet ledger, run `python dispatch/export_logs.py path/to/fleet.sqlite handoff.jsonl`. This does not contact Sites, writes exclusively with mode 0600, and appends a hash and record count. Raw SQLite/status output may contain code and private results: do not send it as a shareable log. Repeat into a new path to update an export.
+
+The indexed upload limit is 256 MiB on the updated L1. Each immutable chunk remains 4 MiB and each guest range read remains at most 256 KiB. Local tests include address arithmetic at the high boundary and a byte-for-byte resumed transfer on simulated storage; neither establishes a full-size hosted transfer or whole-dataset WASI processing. The other Sites' runtime versions are not updated by this release.
+
+Restore with `bash recovery/restore-v68.sh PRIVATE_PROJECT_ID EMPTY_DIRECTORY VERIFIED_FLEET_SUFFIX`. For a URL of form `https://l1.<verified-fleet-suffix>` use the exact suffix from your own owner-only Sites metadata. The public HTML template deliberately omits the original owner's addresses. Initialize the exact v67 R2 runtime objects with the existing read-only recovery plan; private jobs, source credentials, browser sessions and user files are never synchronized by this repo.

@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {l1TransferCall,l1DatasetSize,l1DatasetRange} from './transfer-session.mjs';
+const BLOCK=4*1024*1024,CAP=256*1024*1024;
+const req={request_id:'v68-virtual-256m',bytes:CAP,sha256:'a'.repeat(64),key_sha256:'b'.repeat(64)};
+const writes=[];const partial={put:async(k,v)=>{writes.push(JSON.parse(v));return {};},get:async()=>null};
+assert.equal((await l1TransferCall(partial,'runner_transfer_stream_start',req)).bytes,CAP);
+for(const bytes of [CAP+1,Number.MAX_SAFE_INTEGER,8.5])assert.equal((await l1TransferCall(partial,'runner_transfer_stream_start',{...req,bytes})).code,'invalid_transfer_input');
+assert.equal(writes.length,1);
+assert.equal(writes[0].offset,0);
+const parts=Array.from({length:CAP/BLOCK},(_,i)=>({offset:i*BLOCK,bytes:BLOCK,hash:i.toString(16).padStart(64,'0')}));
+const calls=[];
+const m={schema:'l1-dataset-index/v1',upload_id:'c'.repeat(64),sha256:req.sha256,bytes:CAP,block_bytes:BLOCK,parts};
+const bucket={get:async(k,o)=>{
+ if(k.endsWith('.json')) return {json:async()=>m};
+ const i=Number(k.split('/').at(-2))/BLOCK,r=o.range;
+ calls.push([i,r.offset,r.length]);
+ return {range:r,body:new Response(Uint8Array.from({length:r.length},()=>i)).body};
+},head:async()=>null};
+assert.equal(await l1DatasetSize(bucket,req.sha256),CAP);
+assert.deepEqual([...await l1DatasetRange(bucket,req.sha256,63*BLOCK-1,2)],[62,63]);
+assert.deepEqual(calls,[[62,BLOCK-1,1],[63,0,1]]);
+assert.equal(await l1DatasetRange(bucket,req.sha256,CAP-1,2),null);
+m.parts.pop();assert.equal(await l1DatasetSize(bucket,req.sha256),null);
+console.log('metadata-only 256 MiB limit and high-offset two-part read passed; no large buffer or hosted transfer');

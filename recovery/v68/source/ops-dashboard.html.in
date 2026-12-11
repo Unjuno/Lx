@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Lx | L1 ジョブ運用</title>
+<style>
+:root{font-family:system-ui,-apple-system,sans-serif;color:#ebf3f4;background:#10191e;line-height:1.55;--ink:#ebf3f4;--muted:#b3c5cb;--line:#36525d;--accent:#83e9da;--panel:#192b34;--warning:#ffd589}
+*{box-sizing:border-box}
+body{margin:0}
+main{max-width:68rem;margin:auto;padding:clamp(1rem,4vw,2.5rem)}
+header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem;align-items:flex-end;padding-bottom:1.2rem;border-bottom:1px solid var(--line)}
+header p{margin:.3rem 0 0;color:var(--muted)}
+h1{margin:0;font-size:clamp(1.6rem,5vw,2.5rem);letter-spacing:-.035em}
+h2{font-size:1.25rem;margin:0 0 .5rem}
+small{font-size:.875rem}
+.tag{font:700 .88rem system-ui;color:var(--accent)}
+.actions{display:flex;gap:.6rem;flex-wrap:wrap}
+button,.button{font:600 1rem system-ui;display:inline-block;padding:.68rem .8rem;color:#102727;background:var(--accent);border:1px solid var(--accent);border-radius:.45rem;text-decoration:none;cursor:pointer}
+button{color:var(--ink);background:none;border-color:var(--line)}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--warning);outline-offset:.2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.8rem;margin:1.1rem 0}
+.card,section{background:var(--panel);border:1px solid var(--line);border-radius:.6rem;padding:1rem}
+.card strong{display:block;font-size:1.46rem}
+.card span,section p{color:var(--muted)}
+section{margin:1rem 0}
+section p{margin:.4rem 0 .7rem}
+#notice{margin:.7rem 0;min-height:1.55em;color:var(--warning)}
+.table{overflow:auto;max-width:100%;border-radius:.25rem}
+table{border-collapse:collapse;text-align:left;width:100%}
+th,td{padding:.55rem .65rem;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-size:.9rem}
+td[data-state="failed"],td[data-state="recovery_required"]{color:var(--warning)}
+nav{display:flex;gap:.65rem;flex-wrap:wrap}
+nav a{min-height:2.65rem;display:inline-flex;align-items:center;justify-content:center;padding:.25rem .75rem;border:1px solid var(--line);border-radius:.35rem}
+footer{color:var(--muted);margin-top:1.3rem;font-size:.9rem}
+code{overflow-wrap:anywhere}
+</style>
+</head>
+<body><main>
+<header><div><div class="tag">LX / PRIVATE</div><h1>L1 ジョブ運用</h1><p>ジョブ投入は MCP。ここでは稼働状況と記録を確認できます。</p></div>
+<div class="actions"><button id="refresh" type="button">更新</button><a class="button" href="/api/lx/ops/v1/export" download="lx-l1-jobs.json">記録をダウンロード</a></div></header>
+<p id="notice" role="status">ジョブ台帳を読んでいます。</p>
+<div class="grid">
+<div class="card"><span>L1の実行枠</span><strong id="slot">確認中</strong></div>
+<div class="card"><span>最近の完了</span><strong id="done">—</strong></div>
+<div class="card"><span>最近の失敗・結果不明</span><strong id="failed">—</strong></div>
+</div>
+<section aria-labelledby="history"><h2 id="history">現在と最近のジョブ</h2><p>表示はこのL1の台帳だけです。完了記録は最大24件、24時間まで。</p>
+<div class="table" tabindex="0" role="region" aria-label="ジョブ履歴。必要なら横にスクロール"><table>
+<thead><tr><th scope="col">状態</th><th scope="col">受付・終了</th><th scope="col">時間</th><th scope="col">結果</th><th scope="col">記録ID</th></tr></thead>
+<tbody id="jobs"><tr><td colspan="5">取得中</td></tr></tbody></table></div>
+</section>
+<section aria-labelledby="fleet"><h2 id="fleet">並列の実行先</h2><p>L2〜L10も本人限定です。ここでは他サイトの空き状況を推定しません。</p>
+<nav aria-label="並列サイト"><a href="https://l2.@@LX_FLEET_SUFFIX@@">L2</a><a href="https://l3.@@LX_FLEET_SUFFIX@@">L3</a><a href="https://l4.@@LX_FLEET_SUFFIX@@">L4</a><a href="https://l5.@@LX_FLEET_SUFFIX@@">L5</a><a href="https://l6.@@LX_FLEET_SUFFIX@@">L6</a><a href="https://l7.@@LX_FLEET_SUFFIX@@">L7</a><a href="https://l8.@@LX_FLEET_SUFFIX@@">L8</a><a href="https://l9.@@LX_FLEET_SUFFIX@@">L9</a><a href="https://l10.@@LX_FLEET_SUFFIX@@">L10</a></nav>
+</section>
+<footer>記録ファイルにはコード・標準出力・認証情報を含みません。実行環境 <code id="build">—</code></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const labels={idle:'空き',queued:'受付済み',running:'実行中',succeeded:'完了',failed:'失敗',recovery_required:'停止確認待ち',stopped_outcome_unknown:'結果不明',unknown:'不明'};
+const label=s=>labels[s]||'不明';
+const fmt=new Intl.DateTimeFormat('ja-JP',{dateStyle:'short',timeStyle:'short'});
+function draw(s){
+ $('slot').textContent=label(s.slot);
+ $('done').textContent=String(s.recent.filter(j=>j.state==='succeeded').length);
+ $('failed').textContent=String(s.recent.filter(j=>['failed','stopped_outcome_unknown'].includes(j.state)).length);
+ $('build').textContent=s.build?.slice(0,12)||'—';
+ const rows=[...(s.active?[s.active]:[]),...s.recent];
+ const table=$('jobs');table.replaceChildren();
+ if(!rows.length){const tr=table.insertRow(),td=tr.insertCell();td.colSpan=5;td.textContent='記録されたジョブはありません。';}
+ for(const j of rows){
+  const tr=table.insertRow(),when=j.finished_ms??j.submitted_ms;
+  const values=[label(j.state),when===null?'—':fmt.format(when),
+   j.duration_ms===null?'—':(j.duration_ms/1000).toFixed(2)+' 秒',
+   j.output_record!=='retained'?'—':j.exit_code===null?'保存済み':'終了コード '+j.exit_code,
+   j.id||'—'];
+  for(let i=0;i<values.length;i++){const td=tr.insertCell();td.textContent=values[i];if(i===0)td.dataset.state=j.state;}
+ }
+ $('notice').textContent='取得 '+fmt.format(s.captured_ms)+' · この画面は読み取り専用';
+}
+async function refresh(){
+ $('refresh').disabled=true;
+ try{const r=await fetch('/api/lx/ops/v1/status',{cache:'no-store'});if(!r.ok)throw Error('unavailable');const data=await r.json();
+ if(data.schema!=='lx.ops.snapshot.v1')throw Error('format');draw(data);}
+ catch{$('slot').textContent='未確認';$('done').textContent='—';$('failed').textContent='—';$('build').textContent='—';$('jobs').replaceChildren();
+ const tr=$('jobs').insertRow(),td=tr.insertCell();td.colSpan=5;td.textContent='取得できませんでした。';
+ $('notice').textContent='台帳を取得できません。ログイン状態を確認するか、後でもう一度更新してください。';}
+ finally{$('refresh').disabled=false;}
+}
+$('refresh').addEventListener('click',refresh);refresh();
+</script>
+</body></html>

@@ -1,0 +1,87 @@
+diff --git a/fixtures/site-wasi/site-wasi-runtime.mjs b/fixtures/site-wasi/site-wasi-runtime.mjs
+index d497b7a..e53acaa 100644
+--- a/fixtures/site-wasi/site-wasi-runtime.mjs
++++ b/fixtures/site-wasi/site-wasi-runtime.mjs
+@@ -3,8 +3,8 @@ const allow=new Set(('args_get args_sizes_get environ_get environ_sizes_get cloc
+ const deny=new Set(('fd_advise fd_allocate fd_datasync fd_fdstat_set_flags fd_filestat_set_size fd_filestat_set_times fd_pwrite fd_renumber fd_sync path_create_directory path_filestat_set_times path_link path_readlink path_remove_directory path_rename path_symlink path_unlink_file poll_oneoff sched_yield sock_accept sock_recv sock_send sock_shutdown').split(' '));
+ const notCapable=76;
+ function collect(limit){
+- const data=new Uint8Array(limit);let size=0;
+- return {sink:new ConsoleStdout(buffer=>{const n=Math.min(limit-size,buffer.length);if(n>0){data.set(buffer.subarray(0,n),size);size+=n;}}),text:()=>new TextDecoder().decode(data.subarray(0,size)).replace(/\x1b\[[0-9;]*m/g,'')};
++ const data=new Uint8Array(limit);let size=0, total=0;
++ return {sink:new ConsoleStdout(buffer=>{total+=buffer.length;const n=Math.min(limit-size,buffer.length);if(n>0){data.set(buffer.subarray(0,n),size);size+=n;}}),truncated:()=>total>size,bytes:()=>size,total:()=>total,text:()=>new TextDecoder().decode(data.subarray(0,size)).replace(/\x1b\[[0-9;]*m/g,'')};
+ }
+ export function createWasiRunner(compiled,zip,plotAssetBytes,plotAssetTable){
+  if(!(plotAssetBytes instanceof Uint8Array)||plotAssetBytes.length>10*1024*1024||!plotAssetTable||Object.keys(plotAssetTable).length!==204)throw Error('invalid_plot_data');
+@@ -130,7 +130,7 @@ export function createWasiRunner(compiled,zip,plotAssetBytes,plotAssetTable){
+   try{exit_code=wasi.start(instance);}
+   catch{termination=remaining.value===0?'fuel_exhausted':'runtime_trap';exit_code=termination==='fuel_exhausted'?124:1;}
+   if(artifactFailure&&exit_code===0)exit_code=1;
+-  return {exit_code,stdout:out.text(),stderr:err.text(),termination,fuel_used:fuel-remaining.value,language:'site-wasi-python',runtime:'site_worker',python_version:'3.15.2',
++  return {exit_code,stdout:out.text(),stderr:err.text(),termination,stdout_truncated:out.truncated(),stderr_truncated:err.truncated(),stdout_captured_bytes:out.bytes(),stderr_captured_bytes:err.bytes(),stdout_total_bytes:out.total(),stderr_total_bytes:err.total(),fuel_used:fuel-remaining.value,language:'site-wasi-python',runtime:'site_worker',python_version:'3.15.2',
+    ...(optIn&&artifactFailure?{artifact_error:artifactFailure}:optIn&&exit_code===0&&written?{artifact_bytes:blob.subarray(0,written)}:{})};
+  };
+ }
+diff --git a/runner-diagnostics.mjs b/runner-diagnostics.mjs
+index f391b10..35bc47e 100644
+--- a/runner-diagnostics.mjs
++++ b/runner-diagnostics.mjs
+@@ -19,7 +19,7 @@ export function l1RunnerCapabilities(descriptor){
+   project_bundle:{tool:'runner_project_run',library_type:'pure_python',zip_bytes_each:262144,entries_each:128,expanded_bytes_each:2097152,compression:['stored','deflate'],native_extensions:false},
+   inline_dependencies:{tool:'runner_submit_site_wasi',input:'inputs.dependency_ids',runtime:'pure_python_zipimport',count:3,zip_bytes_each:262144,expanded_bytes_each:2097152,native_extensions:false},
+   raw_transfer:{start:'runner_transfer_stream_start',transport:'owner-authenticated_binary_http',limit_bytes:8388608,chunk_bytes:1048576,whole_verification:'r2_sha256_conditional_stream_put'},
+-  indexed_transfer:{start:'runner_transfer_stream_start',auto_selected_above_bytes:8388608,transport:'owner-authenticated_binary_http',limit_bytes:67108864,chunk_bytes:4194304,publication:'immutable_index_with_incremental_whole_sha256',guest_range_bytes:262144},
++  indexed_transfer:{start:'runner_transfer_stream_start',auto_selected_above_bytes:8388608,transport:'owner-authenticated_binary_http',limit_bytes:268435456,chunk_bytes:4194304,publication:'immutable_index_with_incremental_whole_sha256',guest_range_bytes:262144},
+   not_verified_on_l1:['external_large_binary_upload','1_to_2_gb_dataset_read','large_model_inference'],
+   check:{explanation:'This is a deployment manifest, not an import or load test.',actual_runtime:'runner_result reports the engine and Python version used.'}};
+ }
+diff --git a/scripts/build-worker.sh b/scripts/build-worker.sh
+index a32800b..adaa205 100644
+--- a/scripts/build-worker.sh
++++ b/scripts/build-worker.sh
+@@ -2,6 +2,6 @@
+ set -euo pipefail
+ mkdir -p dist/server/vendor/stablelib dist/.openai
+ cp vendor/stablelib/*.mjs vendor/stablelib/LICENSE dist/server/vendor/stablelib/
+-{ printf '%s\n' 'import l1FixedModule from "./l1-fixed.wasm";' 'const l1LoadCPython=()=>import("./cpython-probe.mjs"); const l1LoadWasi=()=>import("./wasi/runner.mjs"); const l1LoadWasiArchiveSpec=async()=> (await import("./wasi/archive-spec.mjs")).archiveSpec;'; cat numeric.mjs; cat l1-script.mjs; cat multipart-probe.mjs; cat runner-diagnostics.mjs; cat transfer-session.mjs; sed '1d; /^export {/d' project-bundle.mjs; tail -n +7 research-runner.mjs | sed '/^export {l1TransferRawPut} from /d'; tail -n +3 worker.mjs; } > dist/server/index.js
++{ printf '%s\n' 'import l1FixedModule from "./l1-fixed.wasm";' 'const l1LoadCPython=()=>import("./cpython-probe.mjs"); const l1LoadWasi=()=>import("./wasi/runner.mjs"); const l1LoadWasiArchiveSpec=async()=> (await import("./wasi/archive-spec.mjs")).archiveSpec;'; cat numeric.mjs; cat l1-script.mjs; cat multipart-probe.mjs; cat runner-diagnostics.mjs; cat transfer-session.mjs; sed '1d; /^export {/d' project-bundle.mjs; cat ops-dashboard.mjs; node scripts/pack-ops-dashboard.mjs; tail -n +7 research-runner.mjs | sed '/^export {l1TransferRawPut} from /d'; tail -n +3 worker.mjs; } > dist/server/index.js
+ node --input-type=module -e 'import fs from "node:fs"; const bytes=Buffer.from(fs.readFileSync("fixtures/l1-fixed-wasm.hex","utf8").trim(),"hex"); new WebAssembly.Module(bytes); fs.writeFileSync("dist/server/l1-fixed.wasm",bytes);'
+ cp .openai/hosting.json dist/.openai/hosting.json
+diff --git a/transfer-session.mjs b/transfer-session.mjs
+index 44ce0fc..a285abd 100644
+--- a/transfer-session.mjs
++++ b/transfer-session.mjs
+@@ -2,7 +2,7 @@ import {SHA256 as L1IndexedSHA256} from "./vendor/stablelib/sha256.mjs";
+ // P0: bounded sequential real-byte transfer on the existing owner-only site.
+ export const l1TransferMax=1024*1024, l1ChunkSize=64*1024;
+ const l1RawBlock=1024*1024, l1RawMax=8*1024*1024;
+-const l1IndexedBlock=4*1024*1024, l1IndexedMax=64*1024*1024;
++const l1IndexedBlock=4*1024*1024, l1IndexedMax=256*1024*1024;
+ const l1DatasetIndexPrefix='research-runner/v3/dataset-index/';
+ const l1TransferPrefix='research-runner/v2/transfers/';
+ const l1TransferHash=/^[0-9a-f]{64}$/;
+diff --git a/worker.mjs b/worker.mjs
+index 187a0e4..6c97efd 100644
+--- a/worker.mjs
++++ b/worker.mjs
+@@ -84,7 +84,19 @@ document.querySelector('#run').addEventListener('click',async(e)=>{
+ </script></body></html>`;
+ export default {async fetch(req,env={},ctx){
+  const path=new URL(req.url).pathname;
+- if(path==='/'&&req.method==='GET')return new Response(page,{headers:{...headers,'content-type':'text/html; charset=utf-8'}});
++ if(path==='/'&&req.method==='GET')return typeof lxOpsPage==='string'?
++  new Response(lxOpsPage,{headers:{...headers,'content-type':'text/html; charset=utf-8','content-security-policy':lxOpsCSP}}):
++  new Response('L1 private runner',{headers});
++ if(path==='/api/lx/ops/v1/status'||path==='/api/lx/ops/v1/export'){
++  if(req.method!=='GET')return json({error:'method_not_allowed'},405);
++  if(!env.PROBE_LOG||typeof rrRead!=='function')return json({error:'ledger_unavailable'},503);
++  try{
++   const {state}=await rrRead(env.PROBE_LOG);
++   const out=lxOpsSnapshot(state,Date.now(),rrretention,rrBuild());
++   if(path.endsWith('/status'))return json(out);
++   return Response.json(lxOpsExport(out),{headers:{...headers,'content-disposition':'attachment; filename="lx-l1-jobs.json"'}});
++  }catch{return json({error:'ledger_unavailable'},503);}
++ }
+  const upload=path.match(/^\/api\/dataset-chunk\/([0-9a-f]{64})\/(0|[1-9][0-9]{0,8})$/);
+  if(upload){
+   if(req.method!=='PUT')return json({error:'method_not_allowed'},405);
