@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {researchCall} from './research-runner.mjs';
+const png=Uint8Array.from(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a1P8AAAAASUVORK5CYII=','base64'));
+const objects=new Map();let rev=0,runs=0,failWrite=false;
+const b={
+ get:async k=>{const v=objects.get(k);if(!v)return null;return typeof v.data==='string'?{etag:v.etag,json:async()=>JSON.parse(v.data)}:{size:v.data.length,arrayBuffer:async()=>new Uint8Array(v.data).buffer}},
+ put:async(k,data,o)=>{const p=objects.get(k),c=o?.onlyIf;if(c?.has('If-None-Match')&&p||c?.has('If-Match')&&c.get('If-Match')!=='"'+p?.etag+'"')return null;if(failWrite&&k.includes('/artifacts/'))throw Error('synthetic write failure');const v={data,etag:String(++rev)};objects.set(k,v);return v;},
+};
+const run=async p=>{runs++;return {exit_code:0,stdout:'unchanged\n',stderr:'',artifact_bytes:p.inputs.artifact==='png'?png:undefined}};
+const call=(n,a)=>researchCall(b,n,a,null,run);
+const go=async(name,options)=>call('runner_submit_site_wasi',{request_id:name,code:'print(1)',inputs:options});
+const j=await go('artifact',{artifact:'png'});
+assert.ok(j.job_id,'valid opt-in should queue');
+assert.equal((await call('runner_artifact_read',{job_id:j.job_id})).code,'artifact_not_ready');
+await call('runner_continue',{job_id:j.job_id});
+const done=await call('runner_result',{job_id:j.job_id});
+assert.equal(done.state,'succeeded');
+const meta=done.result.artifact;
+assert.equal(meta.sha256,createHash('sha256').update(png).digest('hex'));
+assert.equal(meta.bytes,png.length);
+assert.equal(meta.width,1);
+assert.ok(!JSON.stringify(done).includes('artifact_bytes'));
+const a=await call('runner_artifact_read',{job_id:j.job_id});
+const z=await call('runner_artifact_read',{job_id:j.job_id});
+assert.equal(a.attempt_id,done.attempt_id);
+assert.deepEqual(a,z);
+assert.deepEqual(Buffer.from(a.blob,'base64'),Buffer.from(png));
+assert.equal(runs,1);
+const rec=[...objects.keys()].find(k=>k.includes('/terminal/'+j.job_id));
+const saved=objects.get(rec);objects.delete(rec);
+assert.equal((await call('runner_artifact_read',{job_id:j.job_id})).code,'artifact_unavailable');
+objects.set(rec,saved);
+const k=[...objects.keys()].find(k=>k.includes('/artifacts/'+j.job_id));
+const original=objects.get(k).data;objects.get(k).data=original.map((x,i)=>i===45?x^1:x);
+assert.equal((await call('runner_artifact_read',{job_id:j.job_id})).code,'artifact_integrity_mismatch');
+const plain=await go('plain',{});await call('runner_continue',{job_id:plain.job_id});
+assert.equal((await call('runner_artifact_read',{job_id:plain.job_id})).code,'artifact_unavailable');
+failWrite=true;const bad=await go('artifact-broken',{artifact:'png'});await call('runner_continue',{job_id:bad.job_id});
+const failure=await call('runner_result',{job_id:bad.job_id});
+assert.equal(failure.state,'failed');
+assert.equal(failure.error,'artifact_storage_failed');
+assert.equal((await call('runner_artifact_read',{job_id:bad.job_id})).code,'artifact_unavailable');
+assert.equal(runs,3);
+console.log('artifact receipt, integrity, no replay, no opt-in and storage failure passed');

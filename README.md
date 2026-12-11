@@ -144,3 +144,17 @@ accuracy 0.75, confusion matrix [[1,0],[1,2]] and binary F1 0.8; these
 are smoke-test expectations, not a quality benchmark. The deployment
 reuses the same native WASM and pinned R2 objects as v58. No storage
 uploads, package-wide compatibility or sparse/large-input claims.
+
+## L1 v61: private PNG job artifact
+
+`bash recovery/restore-v61.sh YOUR_PRIVATE_SITE_PROJECT_ID NEW_EMPTY_DIRECTORY`
+restores the v61 Worker. It reuses v59's exact CPython archive and R2 objects.
+For a Site-WASI job, pass `inputs: {"artifact":"png"}`, generate one PNG in
+memory, and write its bytes with `os.write(int(os.environ["L1_ARTIFACT_FD"]), png)`.
+The opt-in sink accepts at most 64 KiB. It does not enable normal file writes.
+`runner_result` returns metadata and the authenticated embedded resource, and
+`runner_artifact_read` returns the authenticated embedded resource; reads
+do not execute the program. A result aged out of the job ledger is not
+readable even if its underlying object has not been physically removed.
+There is no public artifact URL. The visible tool list does not imply that
+every client automatically materializes an embedded resource as a file.

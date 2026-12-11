@@ -1,0 +1,121 @@
+--- a/dist/server/index.js
++++ b/dist/server/index.js
+@@ -1,2 +1,2 @@
+-const l1BuildRuntimeDigest = "1f88937428f6298cb8a175012589864a82ce5f28649d5954b74ca4ac070ef23a";
++const l1BuildRuntimeDigest = "04ae7bbb67208a95229cdeb32a1eef9aaf9866926c5c65983097d913fa62fe40";
+ import l1FixedModule from "./l1-fixed.wasm";
+@@ -230,3 +230,3 @@
+    packages:{numpy:yes('2.5.4'),sympy:yes('1.14.0'),mpmath:yes('1.3.0'),svgwrite:yes('1.4.3'),networkx:{...yes('3.7'),notes:'core graph operations; optional backends and bzip2 graph I/O are not supplied'},einops:{...yes('0.8.2'),backend:'numpy'},uncertainties:yes('3.2.3'),pint:{...yes('0.25.2'),notes:'bundled units; disk caching is not available'},tabulate:yes('0.10.0'),autograd:{...yes('1.9.1'),notes:'NumPy automatic differentiation; optional SciPy integration not verified'},opt_einsum:{...yes('3.4.0'),backend:'numpy'},portion:yes('2.6.3'),sortedcontainers:yes('2.4.0'),
+-    transforms3d:{...yes('0.4.2'),backend:'numpy',notes:'3D rotations and coordinate transforms'},array_api_compat:{...yes('1.16.0'),backend:'numpy',notes:'optional array backends are not bundled'},pandas:{...yes('3.1.0'),notes:'serial C CSV and groupby; memory_map and optional IO engines not provided'},matplotlib:{...yes('3.11.2'),backend:'Agg',notes:'No GUI or TeX; PNG in BytesIO inside the guest; job artifact download and Japanese fonts not supplied'},pillow:{...yes('13.0.0'),notes:'PNG and JPEG support; optional codecs not promised'},torch:{status:'not_bundled'},scipy:{version:'1.18.1',status:'bundled_subset',modules:['linalg','sparse','special','integrate','optimize','signal.windows (subset)','spatial.cKDTree (workers=1)','spatial.distance (cdist and pdist)','cluster.vq (kmeans2 and vq)'],local_smoke:['solve','lu','svdvals','spsolve','gamma','erf','logm','quad','quad_vec','simpson','trapezoid','fixed_quad','solve_ivp:RK45','solve_ivp:LSODA','brentq','root_scalar','fmin','fminbound'],cluster_scope:'SciPy kmeans2 and vq with dense NumPy, fixed initial centers tested; not sklearn or hierarchy',spatial_scope:'cKDTree nearest-point queries (workers=1); distance.cdist and distance.pdist, verified dense Euclidean only',integrate_scope:'quadrature and initial-value ODE solve_ivp; solve_bvp is not bundled',optimize_scope:'root_scalar, brentq, bisect, fmin and fminbound; no minimize, linprog or constrained optimization',signal_scope:'windows only: hann, hamming, blackman, blackmanharris, flattop, bartlett, tukey, kaiser, gaussian; no full scipy.signal or scipy.fft',partial_modules:['linalg','sparse','special','integrate','optimize','signal','spatial','cluster'],not_bundled:['fft','interpolate','ndimage','stats']},sklearn:{version:'1.9.1',status:'bundled_subset',modules:['linear_model.LinearRegression','tree.DecisionTreeClassifier','preprocessing.OneHotEncoder','metrics.accuracy_score','metrics.confusion_matrix','metrics.f1_score'],scope:'Dense linear fit/predict, a small dense decision-tree classifier, and dense OneHotEncoder fit/transform with unknown categories ignored. Validated accuracy, confusion matrix, and binary F1 on held-out labels. Other metrics and preprocessing APIs, sklearn KMeans, neighbors, score and sparse fitting are not verified.'}},
++    transforms3d:{...yes('0.4.2'),backend:'numpy',notes:'3D rotations and coordinate transforms'},array_api_compat:{...yes('1.16.0'),backend:'numpy',notes:'optional array backends are not bundled'},pandas:{...yes('3.1.0'),notes:'serial C CSV and groupby; memory_map and optional IO engines not provided'},matplotlib:{...yes('3.11.2'),backend:'Agg',notes:'No GUI or TeX; PNG in BytesIO; optional 64 KiB PNG artifact retrieval, no Japanese fonts'},pillow:{...yes('13.0.0'),notes:'PNG and JPEG support; optional codecs not promised'},torch:{status:'not_bundled'},scipy:{version:'1.18.1',status:'bundled_subset',modules:['linalg','sparse','special','integrate','optimize','signal.windows (subset)','spatial.cKDTree (workers=1)','spatial.distance (cdist and pdist)','cluster.vq (kmeans2 and vq)'],local_smoke:['solve','lu','svdvals','spsolve','gamma','erf','logm','quad','quad_vec','simpson','trapezoid','fixed_quad','solve_ivp:RK45','solve_ivp:LSODA','brentq','root_scalar','fmin','fminbound'],cluster_scope:'SciPy kmeans2 and vq with dense NumPy, fixed initial centers tested; not sklearn or hierarchy',spatial_scope:'cKDTree nearest-point queries (workers=1); distance.cdist and distance.pdist, verified dense Euclidean only',integrate_scope:'quadrature and initial-value ODE solve_ivp; solve_bvp is not bundled',optimize_scope:'root_scalar, brentq, bisect, fmin and fminbound; no minimize, linprog or constrained optimization',signal_scope:'windows only: hann, hamming, blackman, blackmanharris, flattop, bartlett, tukey, kaiser, gaussian; no full scipy.signal or scipy.fft',partial_modules:['linalg','sparse','special','integrate','optimize','signal','spatial','cluster'],not_bundled:['fft','interpolate','ndimage','stats']},sklearn:{version:'1.9.1',status:'bundled_subset',modules:['linear_model.LinearRegression','tree.DecisionTreeClassifier','preprocessing.OneHotEncoder','metrics.accuracy_score','metrics.confusion_matrix','metrics.f1_score'],scope:'Dense linear fit/predict, a small dense decision-tree classifier, and dense OneHotEncoder fit/transform with unknown categories ignored. Validated accuracy, confusion matrix, and binary F1 on held-out labels. Other metrics and preprocessing APIs, sklearn KMeans, neighbors, score and sparse fitting are not verified.'}},
+    runtime_archive,package_install:false,network:false,host_shell:false},
+@@ -235,2 +235,3 @@
+   job_recovery:{expired_lease:'hold_slot_until_matching_terminal_receipt',automatic_retry:false,request_receipt_max:2048,capacity_exhausted:'reject_new_requests',legacy_receipts:'only_records_still_available_when_migrated'},
++  artifact_output:{submit_tool:'runner_submit_site_wasi',opt_in:{artifact:'png'},max_bytes:65536,max_pixels:1048576,read_tool:'runner_result',alternate_read_tool:'runner_artifact_read',mime_type:'image/png',guest_fd_env:'L1_ARTIFACT_FD',scope:'one PNG per successful opted-in job; private immutable receipt; no general file output'},
+   project_bundle:{tool:'runner_project_run',library_type:'pure_python',zip_bytes_each:262144,entries_each:128,expanded_bytes_each:2097152,compression:['stored','deflate'],native_extensions:false},
+@@ -425,3 +426,3 @@
+  rrTool('runner_submit_site_python','Queue numerical Python INSIDE this L1 Site. Supports loops, functions, print, and a limited NumPy interface for bounded vectors. No file access, network, shell or arbitrary imports. Read runner_result with returned job_id.',rrSchema({request_id:{type:'string',pattern:'^[a-zA-Z0-9_-]{1,80}$'},code:rrCode,inputs:rrinputs},['request_id','code']),false),
+- rrTool('runner_submit_site_wasi','Queue up to 16 KiB of UTF-8 CPython source INSIDE L1 using WASI. Supports Python forms such as classes and comprehensions and a bundled portable standard library plus NumPy 2.5.4, mpmath 1.3.0, svgwrite 1.4.3, SymPy 1.14.0 and a SciPy 1.18.1 subset for linear algebra, special functions, integration, initial-value ODEs and small-scale optimization (see runner_capabilities). No shell, network, runtime package installation or access to Site storage. Optional inputs.fuel lowers the WASI budget. For bounded in-Site NumPy matrix operations, use inputs.profile="numpy" with optional inputs.data for plain numeric inputs; it uses a separate engine and supports only the numerical profile. Read runner_result with returned job_id.',rrSchema({request_id:{type:'string',pattern:'^[a-zA-Z0-9_-]{1,80}$'},code:rrWasiCode,inputs:rrinputs},['request_id','code']),false),
++ rrTool('runner_submit_site_wasi','Queue up to 16 KiB of UTF-8 CPython source INSIDE L1 using WASI. Supports Python forms such as classes and comprehensions and a bundled portable standard library plus NumPy 2.5.4, mpmath 1.3.0, svgwrite 1.4.3, SymPy 1.14.0 and a SciPy 1.18.1 subset for linear algebra, special functions, integration, initial-value ODEs and small-scale optimization (see runner_capabilities). No shell, network, runtime package installation or access to Site storage. Optional inputs.fuel lowers the WASI budget. Set inputs.artifact to png to opt in to one PNG up to 64 KiB; emit it with os.write(int(os.environ["L1_ARTIFACT_FD"]), png_bytes). For bounded in-Site NumPy matrix operations, use inputs.profile="numpy" with optional inputs.data for plain numeric inputs; it uses a separate engine and supports only the numerical profile. Read runner_result with returned job_id.',rrSchema({request_id:{type:'string',pattern:'^[a-zA-Z0-9_-]{1,80}$'},code:rrWasiCode,inputs:rrinputs},['request_id','code']),false),
+  rrTool('runner_workspace_put','Save a private UTF-8 experiment file in L1. To replace an existing file, pass its current expected_sha256. Maximum 8 KiB per file. Files are readable by WASI only when a workspace run explicitly selects them.',rrSchema({name:rrFileField,content:{type:'string',maxLength:8192},expected_sha256:rrHashField},['name','content']),false),
+@@ -437,3 +438,4 @@
+  rrTool('runner_status','Read job state without starting or finishing work. Poll at most a few times; if job stays queued, use runner_continue with the same ID.',rrSelect,true),
+- rrTool('runner_result','Read completed numerical result and timing without starting work.',rrSelect,true),
++ rrTool('runner_result','Read completed result, timing and optional artifact metadata without starting work.',rrSelect,true),
++ rrTool('runner_artifact_read','Read a completed job’s opted-in image/png as a binary MCP resource. Owner only; never starts a job.',rrSelect,true),
+  rrTool('runner_continue','Complete a queued short numerical job if dispatch did not finish, using the same ID. This does not create another job.',rrSelect,false),
+@@ -463,2 +465,3 @@
+   source_sha256:await rrSha(a.code),source_bytes:rrBytes(a.code),file_versions:versions??[],
++  ...(wasi&&a.inputs?.artifact==='png'?{artifact:{mime_type:'image/png',max_bytes:65536}}:{}),
+   ...(project?{project}:{}),
+@@ -488,2 +491,45 @@
+ const rrTerminalKey=(id,attempt)=>'research-runner/v1/terminal/'+id+'/'+attempt+'.json';
++const rrArtifactMax=65536, rrPNG='image/png';
++const rrArtifactKey=(id,attempt,sha)=>'research-runner/v1/artifacts/'+id+'/'+attempt+'/'+sha;
++function rrPngInfo(data){
++ if(!(data instanceof Uint8Array)||data.length<45||data.length>rrArtifactMax)return null;
++ const view=new DataView(data.buffer,data.byteOffset,data.byteLength);
++ if(view.getUint32(0)!==0x89504e47||view.getUint32(4)!==0x0d0a1a0a||view.getUint32(8)!==13||view.getUint32(12)!==0x49484452)return null;
++ const width=view.getUint32(16), height=view.getUint32(20);
++ if(!width||!height||width*height>1048576||width>2048||height>2048||view.getUint32(data.length-12)!==0||view.getUint32(data.length-8)!==0x49454e44)return null;
++ return {width,height};
++}
++async function rrStoreArtifact(b,id,attempt,data){
++ const dimensions=rrPngInfo(data);if(!dimensions)return {error:'artifact_invalid_png'};
++ const sha256=await rrDatasetHash(data);
++ try{
++  const key=rrArtifactKey(id,attempt,sha256);
++  const committed=await b.put(key,data,{onlyIf:new Headers({'If-None-Match':'*'}),sha256,httpMetadata:{contentType:rrPNG}});
++  if(!committed||committed.size!==undefined&&committed.size!==data.length)return {error:'artifact_storage_failed'};
++ }catch{return {error:'artifact_storage_failed'};}
++ return {artifact:{filename:'plot.png',mime_type:rrPNG,bytes:data.length,sha256,...dimensions}};
++}
++async function rrReadArtifact(b,j){
++ if(!j)return {code:'unknown_job'};
++ if(!['succeeded','failed'].includes(j.state))return {code:'artifact_not_ready'};
++ const m=j.result?.artifact;
++ if(j.state!=='succeeded'||j.stop_observed!==true||!m||!rrid.test(j.attempt_id??'')||
++    !rrFileHash.test(m.sha256??'')||m.filename!=='plot.png'||m.mime_type!==rrPNG||
++    !Number.isSafeInteger(m.bytes)||m.bytes<45||m.bytes>rrArtifactMax)return {code:'artifact_unavailable'};
++ const saved=await b.get(rrTerminalKey(j.id,j.attempt_id));
++ if(!saved)return {code:'artifact_unavailable'};
++ const receipt=await saved.json();const rm=receipt.outcome?.result?.artifact;
++ if(receipt.job_id!==j.id||receipt.attempt_id!==j.attempt_id||receipt.stop_observed!==true||
++    receipt.outcome?.state!=='succeeded'||receipt.finished_at!==j.finished_at||
++    !rm||['filename','mime_type','bytes','sha256','width','height'].some(k=>rm[k]!==m[k]))return {code:'artifact_unavailable'};
++ const object=await b.get(rrArtifactKey(j.id,j.attempt_id,m.sha256));
++ if(!object)return {code:'artifact_unavailable'};
++ if(object.size!==m.bytes){await object.body?.cancel();return {code:'artifact_integrity_mismatch'};}
++ const data=new Uint8Array(await object.arrayBuffer());
++ const dimensions=rrPngInfo(data);
++ if(data.length!==m.bytes||!dimensions||dimensions.width!==m.width||dimensions.height!==m.height||
++    await rrDatasetHash(data)!==m.sha256)return {code:'artifact_integrity_mismatch'};
++ let raw='';for(let i=0;i<data.length;i+=8192)raw+=String.fromCharCode(...data.subarray(i,i+8192));
++ return {job_id:j.id,attempt_id:j.attempt_id,...m,blob:btoa(raw)};
++}
+ async function rrPublishTerminal(b,id,attempt){
+@@ -546,4 +592,14 @@
+   if(['site-python','site-wasi-python','site-numpy-profile'].includes(program.language)){
+-   const result=sitePython?await sitePython(program):{exit_code:1,stdout:'',stderr:'site_python_unavailable',runtime:'site_worker',language:'site-python'};
+-   outcome={state:result.exit_code===0?'succeeded':'failed',result,...(result.exit_code===0?{}:{error:result.termination||result.stderr||'site_python_error'})};
++   const ran=sitePython?await sitePython(program):{exit_code:1,stdout:'',stderr:'site_python_unavailable',runtime:'site_worker',language:'site-python'};
++   const {artifact_bytes,artifact_error,...result}=ran;
++   const opted=program.language==='site-wasi-python'&&program.inputs?.artifact==='png';
++   let error=result.exit_code===0?null:(artifact_error||result.termination||result.stderr||'site_python_error');
++   if(!error&&opted){
++    if(!(artifact_bytes instanceof Uint8Array)||!artifact_bytes.length)error='artifact_missing';
++    else {
++     const output=await rrStoreArtifact(b,id,claim.attempt_id,artifact_bytes);
++     if(output.error)error=output.error;else result.artifact=output.artifact;
++    }
++   }
++   outcome={state:error?'failed':'succeeded',result,...(error?{error}:{})};
+   }else outcome={state:'succeeded',result:program.language==='l1-script'?runL1Script(program.code,program.inputs):runNumeric(program)};
+@@ -728,3 +784,3 @@
+    }else{
+-    if(Object.keys(opts).some(k=>!['fuel'].includes(k))||opts.fuel!==undefined&&(!Number.isInteger(opts.fuel)||opts.fuel<1||opts.fuel>650000000))return {code:'invalid_input'};
++    if(Object.keys(opts).some(k=>!['fuel','artifact'].includes(k))||opts.artifact!==undefined&&opts.artifact!=='png'||opts.fuel!==undefined&&(!Number.isInteger(opts.fuel)||opts.fuel<1||opts.fuel>650000000))return {code:'invalid_input'};
+     a={...a,language:'site-wasi-python'};
+@@ -764,2 +820,3 @@
+   const {state}=await rrRead(b),j=rrFind(state,a.job_id);
++  if(name==='runner_artifact_read')return await rrReadArtifact(b,j);
+   const retained=state.requests.find(x=>x.id===a.job_id);
+@@ -885,2 +942,18 @@
+     }
++    if(p.params.name==='runner_artifact_read'||p.params.name==='runner_result'&&r.result?.artifact){
++     // Keep the existing result tool a usable delivery path while newly
++     // advertised tools are still propagating through some MCP clients.
++     const binary=p.params.name==='runner_artifact_read'?r:
++       await researchCall(env.PROBE_LOG,'runner_artifact_read',{job_id:r.job_id});
++     if(binary.blob){
++      const {blob,...metadata}=binary;
++      const uri='l1-artifact://jobs/'+metadata.job_id+'/'+metadata.attempt_id+'/plot.png';
++      const dto=p.params.name==='runner_result'?{...r,artifact_uri:uri}:{...metadata,uri};
++      return reply({structuredContent:dto,content:[{type:'resource',resource:{uri,mimeType:metadata.mime_type,blob}}]});
++     }
++     if(p.params.name==='runner_result'){
++      const dto={...r,artifact_retrieval:{code:binary.code??'artifact_unavailable'}};
++      return reply({structuredContent:dto,content:[{type:'text',text:JSON.stringify(dto)}]});
++     }
++    }
+     const summary=p.params.name==='runner_transfer_read'&&r.base64?{dataset_id:r.dataset_id,offset_bytes:r.offset_bytes,length_bytes:r.length_bytes,sha256:r.sha256}:r;
