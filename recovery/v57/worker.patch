@@ -1,0 +1,65 @@
+--- a/dist/server/index.js
++++ b/dist/server/index.js
+@@ -1,6 +1,6 @@
+-const l1BuildRuntimeDigest = "fa278b39bfb3e1a28297e51d77c511af8616930c55b0ef5966ae878694b38022";
++const l1BuildRuntimeDigest = "7341df981830f345851fd14b5b403dad736b9f5ac62836e969ce06fb56880c04";
+ import l1FixedModule from "./l1-fixed.wasm";
+-const l1LoadCPython=()=>import("./cpython-probe.mjs"); const l1LoadWasi=()=>import("./wasi/runner.mjs");
++const l1LoadCPython=()=>import("./cpython-probe.mjs"); const l1LoadWasi=()=>import("./wasi/runner.mjs"); const l1LoadWasiArchiveSpec=async()=> (await import("./wasi/archive-spec.mjs")).archiveSpec;
+ const ident=/^[a-zA-Z_][a-zA-Z0-9_]{0,23}$/;
+ const num=/^(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;
+ const scalar=x=>{if(typeof x!=="number"||!Number.isFinite(x))throw Error("finite_number_required");return x;};
+@@ -217,13 +217,19 @@
+  return {state:'verified',received_parts:2,bytes:data.byteLength,sha256:l1MPHash};
+ }
+ // Published capabilities, not a live health check. Do not execute jobs to build this response.
+-export function l1RunnerCapabilities(){
++export function l1RunnerCapabilities(descriptor){
++ const publicArchive=({compressed_bytes,compressed_sha256,zip_bytes,zip_sha256})=>({compressed_bytes,compressed_sha256,zip_bytes,zip_sha256});
++ const runtime_archive=descriptor?{
++  format:'pinned_private_r2',python:publicArchive(descriptor.python),fonts:publicArchive(descriptor.fonts),
++  // Legacy fields identify the compressed Python archive only.
++  sha256:descriptor.python.compressed_sha256,compressed_bytes:descriptor.python.compressed_bytes,
++ }:{status:'unavailable_in_local_source'};
+  const yes=(version)=>({version,status:'bundled'});
+  return {site:'L1',kind:'deployment_manifest',automatic_external_execution:false,
+   default:{tool:'runner_submit_site_wasi',runtime:'site_worker',python:'3.15.2',
+    packages:{numpy:yes('2.5.4'),sympy:yes('1.14.0'),mpmath:yes('1.3.0'),svgwrite:yes('1.4.3'),networkx:{...yes('3.7'),notes:'core graph operations; optional backends and bzip2 graph I/O are not supplied'},einops:{...yes('0.8.2'),backend:'numpy'},uncertainties:yes('3.2.3'),pint:{...yes('0.25.2'),notes:'bundled units; disk caching is not available'},tabulate:yes('0.10.0'),autograd:{...yes('1.9.1'),notes:'NumPy automatic differentiation; optional SciPy integration not verified'},opt_einsum:{...yes('3.4.0'),backend:'numpy'},portion:yes('2.6.3'),sortedcontainers:yes('2.4.0'),
+-    transforms3d:{...yes('0.4.2'),backend:'numpy',notes:'3D rotations and coordinate transforms'},array_api_compat:{...yes('1.16.0'),backend:'numpy',notes:'optional array backends are not bundled'},pandas:{...yes('3.1.0'),notes:'serial C CSV and groupby; memory_map and optional IO engines not provided'},matplotlib:{...yes('3.11.2'),backend:'Agg',notes:'No GUI or TeX; PNG in BytesIO inside the guest; job artifact download and Japanese fonts not supplied'},pillow:{...yes('13.0.0'),notes:'PNG and JPEG support; optional codecs not promised'},torch:{status:'not_bundled'},scipy:{version:'1.18.1',status:'bundled_subset',modules:['linalg','sparse','special','integrate','optimize','signal.windows (subset)','spatial.cKDTree (workers=1)','spatial.distance (cdist and pdist)','cluster.vq (kmeans2 and vq)'],local_smoke:['solve','lu','svdvals','spsolve','gamma','erf','logm','quad','quad_vec','simpson','trapezoid','fixed_quad','solve_ivp:RK45','solve_ivp:LSODA','brentq','root_scalar','fmin','fminbound'],cluster_scope:'SciPy kmeans2 and vq with dense NumPy, fixed initial centers tested; not sklearn or hierarchy',spatial_scope:'cKDTree nearest-point queries (workers=1); distance.cdist and distance.pdist, verified dense Euclidean only',integrate_scope:'quadrature and initial-value ODE solve_ivp; solve_bvp is not bundled',optimize_scope:'root_scalar, brentq, bisect, fmin and fminbound; no minimize, linprog or constrained optimization',signal_scope:'windows only: hann, hamming, blackman, blackmanharris, flattop, bartlett, tukey, kaiser, gaussian; no full scipy.signal or scipy.fft',not_bundled:['fft','interpolate','ndimage','spatial','stats']},sklearn:{version:'1.9.1',status:'bundled_subset',modules:['linear_model.LinearRegression','tree.DecisionTreeClassifier'],scope:'Dense default linear fit/predict and a small dense decision-tree classifier verified; KMeans, neighbors, score, sparse fitting and other estimators not verified'}},
+-   runtime_archive:{format:'pinned_private_r2',sha256:'e01d310d8c1e48b135a7feaa60cf26802fe5535cc9ced20af9320722cb1aac2c',compressed_bytes:21655990},package_install:false,network:false,host_shell:false},
++    transforms3d:{...yes('0.4.2'),backend:'numpy',notes:'3D rotations and coordinate transforms'},array_api_compat:{...yes('1.16.0'),backend:'numpy',notes:'optional array backends are not bundled'},pandas:{...yes('3.1.0'),notes:'serial C CSV and groupby; memory_map and optional IO engines not provided'},matplotlib:{...yes('3.11.2'),backend:'Agg',notes:'No GUI or TeX; PNG in BytesIO inside the guest; job artifact download and Japanese fonts not supplied'},pillow:{...yes('13.0.0'),notes:'PNG and JPEG support; optional codecs not promised'},torch:{status:'not_bundled'},scipy:{version:'1.18.1',status:'bundled_subset',modules:['linalg','sparse','special','integrate','optimize','signal.windows (subset)','spatial.cKDTree (workers=1)','spatial.distance (cdist and pdist)','cluster.vq (kmeans2 and vq)'],local_smoke:['solve','lu','svdvals','spsolve','gamma','erf','logm','quad','quad_vec','simpson','trapezoid','fixed_quad','solve_ivp:RK45','solve_ivp:LSODA','brentq','root_scalar','fmin','fminbound'],cluster_scope:'SciPy kmeans2 and vq with dense NumPy, fixed initial centers tested; not sklearn or hierarchy',spatial_scope:'cKDTree nearest-point queries (workers=1); distance.cdist and distance.pdist, verified dense Euclidean only',integrate_scope:'quadrature and initial-value ODE solve_ivp; solve_bvp is not bundled',optimize_scope:'root_scalar, brentq, bisect, fmin and fminbound; no minimize, linprog or constrained optimization',signal_scope:'windows only: hann, hamming, blackman, blackmanharris, flattop, bartlett, tukey, kaiser, gaussian; no full scipy.signal or scipy.fft',partial_modules:['linalg','sparse','special','integrate','optimize','signal','spatial','cluster'],not_bundled:['fft','interpolate','ndimage','stats']},sklearn:{version:'1.9.1',status:'bundled_subset',modules:['linear_model.LinearRegression','tree.DecisionTreeClassifier'],scope:'Dense default linear fit/predict and a small dense decision-tree classifier verified; KMeans, neighbors, score, sparse fitting and other estimators not verified'}},
++   runtime_archive,package_install:false,network:false,host_shell:false},
+   alternate_profiles:[{name:'numpy',tool:'runner_submit_site_wasi',input:{profile:'numpy'},numpy:'2.4.6',scope:'restricted numeric operations, not general Python'}],
+   implemented_limits:{active_jobs:1,python_source_bytes:16384,text_workspace_file_bytes:8192,binary_mcp_put_bytes:262144,binary_single_range_bytes:262144,wasm_guest_linear_memory_bytes:100663296},
+   job_recovery:{expired_lease:'hold_slot_until_matching_terminal_receipt',automatic_retry:false,request_receipt_max:2048,capacity_exhausted:'reject_new_requests',legacy_receipts:'only_records_still_available_when_migrated'},
+@@ -668,7 +674,11 @@
+   if(['runner_workspace_put','runner_workspace_list','runner_workspace_read'].includes(name))return await rrWorkspace(b,name,a);
+   if(l1TransferTools.some(tool=>tool.name===name))return await l1TransferCall(b,name,a);
+   if(name==='runner_recovery_probe')return await rrRecoveryProbe(b,a,sitePython);
+-  if(name==='runner_capabilities')return Object.keys(a).length?{code:'invalid_input'}:{...l1RunnerCapabilities(),runtime_build:rrBuild()};
++  if(name==='runner_capabilities'){
++   if(Object.keys(a).length)return {code:'invalid_input'};
++   const spec=typeof l1LoadWasiArchiveSpec==='function'?await l1LoadWasiArchiveSpec():undefined;
++   return {...l1RunnerCapabilities(spec),runtime_build:rrBuild()};
++  }
+   if(name==='runner_dataset_multipart_probe')return Object.keys(a).length===1?await l1MultipartProbe(b,a):{code:'invalid_input'};
+   if(name==='runner_dataset_put'){
+    if(Object.keys(a).some(k=>!['base64','expected_sha256'].includes(k))||a.expected_sha256!==undefined&&!rrFileHash.test(a.expected_sha256))return {code:'invalid_input'};
+@@ -859,7 +869,7 @@
+    if(p.params?.name===pythonProbeTool.name||p.params?.name===numpyProbeTool.name){
+     if(Object.keys(p.params.arguments??{}).length)return fail(-32602,'No input is accepted');
+     const probe=typeof l1LoadCPython==='undefined'?{status:'blocked',stage:'python_bundle_missing'}:
+-      await l1LoadCPython().then(mod=>p.params.name===numpyProbeTool.name?(mod.runFixedNumpy?.(env.PROBE_LOG)??{status:'blocked',stage:'numpy_bundle_missing'}):mod.runFixedPython(env.PROBE_LOG)).catch(e=>({status:'blocked',stage:'python_module_import',diagnostic:String(e?.message??e).slice(0,180)}));
++      await l1LoadCPython().then(mod=>p.params.name===numpyProbeTool.name?(mod.runFixedNumpy?.()??{status:'blocked',stage:'numpy_bundle_missing'}):mod.runFixedPython()).catch(e=>({status:'blocked',stage:'python_module_import',diagnostic:String(e?.message??e).slice(0,180)}));
+     return reply({structuredContent:probe,content:[{type:'text',text:JSON.stringify(probe)}]});
+    }
+    if(p.params?.name===fixedProbeTool.name){
+@@ -868,7 +878,7 @@
+     return reply({structuredContent:probe,content:[{type:'text',text:JSON.stringify(probe)}]});
+    }
+    if(researchTools.some(x=>x.name===p.params?.name)){
+-    const r=await researchCall(env.PROBE_LOG,p.params.name,p.params.arguments,ctx,program=>program.language==='site-wasi-python'?(typeof l1LoadWasi==='undefined'?Promise.reject(Error('WASI bundle missing')):l1LoadWasi().then(m=>m.runWasi(program.code,{...program.inputs,workspaceFiles:program.workspaceFiles,datasetBytes:program.datasetBytes,projectFiles:program.projectFiles},env.PROBE_LOG))):(typeof l1LoadCPython==='undefined'?Promise.reject(Error('CPython bundle missing')):l1LoadCPython().then(m=>m.runUserSitePython(program,env.PROBE_LOG))));
++    const r=await researchCall(env.PROBE_LOG,p.params.name,p.params.arguments,ctx,program=>program.language==='site-wasi-python'?(typeof l1LoadWasi==='undefined'?Promise.reject(Error('WASI bundle missing')):l1LoadWasi().then(m=>m.runWasi(program.code,{...program.inputs,workspaceFiles:program.workspaceFiles,datasetBytes:program.datasetBytes,projectFiles:program.projectFiles},env.PROBE_LOG))):(typeof l1LoadCPython==='undefined'?Promise.reject(Error('CPython bundle missing')):l1LoadCPython().then(m=>m.runUserSitePython(program))));
+     if(p.params.name==='runner_transfer_probe'&&r.fault_probe_commit==='after_durable_commit_before_success_response'&&!r.already_received){
+      const body=new ReadableStream({pull(controller){controller.error(new Error('l1_p0_ack_fault'));}});
+      return new Response(body,{status:503,headers:{'Cache-Control':'no-store','Content-Type':'application/json'}});

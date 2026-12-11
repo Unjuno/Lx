@@ -111,3 +111,13 @@ with fixed initial centers on four dense points and checks distances with `vq`.
 It is not scikit-learn KMeans or the full SciPy clustering package. Random
 initialization, larger datasets and other array backends are not covered by the
 smoke test. The existing runtime limits are unchanged.
+
+## L1 v57: MCP capability discovery
+
+`bash recovery/restore-v57.sh YOUR_PRIVATE_SITE_PROJECT_ID NEW_EMPTY_DIRECTORY`
+restores the exact v57 Worker and checks its catalog against the packaged
+archive descriptor. SciPy spatial is a subset, not absent; use the explicit
+API scope in `runner_capabilities`. Python gzip, Python ZIP and font archive
+sizes and hashes are labeled separately. This is a metadata-only release:
+v56's runtime binaries and private runtime objects are unchanged. No new
+library, job size, or model capability is claimed.
