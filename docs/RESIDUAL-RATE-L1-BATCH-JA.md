@@ -45,3 +45,7 @@
 ## 最悪値を抑える共通の率
 
 [一座標の厳密解・未使用構造への比較](https://github.com/Unjuno/residual-free-loop-transformer/blob/1e3017df672b57823754a82feb5fae26e2a0ed7a/results/l1_cpu_evaluation_20261211/RESIDUAL_RATE_MINIMAX_JA.md)。既存L1、12条件・1ジョブ、終了0、219,593,898／650,000,000 fuel。動作上の不足は確認されず。元のTorch学習を動かせるという意味ではなく、比較はNumPyの固定線形化で完結した。
+
+## 加算タスクの陽性対照
+
+[事前条件、学習、未使用評価とL1ジョブ記録](https://github.com/Unjuno/residual-free-loop-transformer/blob/d1366ade5bc26388783f82f29101bb8f671fda40/results/l1_cpu_evaluation_20261211/RESIDUAL_RATE_POSITIVE_CONTROL_JA.md)。既存L1の同梱NumPyで3シードを一度に実行し終了0。燃料162,936,495／650,000,000、開始→終了の単発記録3.684秒。追加依存、新規サイト、L1変更なし。陽性対照の成功は元のTorch学習への対応や残差率の効果を意味しない。
