@@ -1,0 +1,250 @@
+{
+  "python-gzip": {
+    "parts": [
+      {
+        "name": "python-gzip.part-000",
+        "bytes": 720000,
+        "sha256": "3a49bb770b6b99a797472d694231d8b90920e6240b8fd857991bbd02cea6916a"
+      },
+      {
+        "name": "python-gzip.part-001",
+        "bytes": 720000,
+        "sha256": "2e4ae7a44043aa63accdbab0146af125d08a1a6a5f29886703be8ccd46aa4fe7"
+      },
+      {
+        "name": "python-gzip.part-002",
+        "bytes": 720000,
+        "sha256": "36b1239cd505bdd631788e0a901d6f8001ee71e6e227ce5d08580bf903a8c781"
+      },
+      {
+        "name": "python-gzip.part-003",
+        "bytes": 720000,
+        "sha256": "fe3be932c96485561a2b7a797ccabd018908b61213f1d94aec8f8669fa7553a1"
+      },
+      {
+        "name": "python-gzip.part-004",
+        "bytes": 720000,
+        "sha256": "0924cffc481485750beb11a655b19b2a0fef5f922c248f0296f3d158f802d5c5"
+      },
+      {
+        "name": "python-gzip.part-005",
+        "bytes": 720000,
+        "sha256": "45f025b7e1a2338e2a5584a63d7dff8571c804b67a20b3ab2acb86021bfccfbe"
+      },
+      {
+        "name": "python-gzip.part-006",
+        "bytes": 720000,
+        "sha256": "4bd8567bfe50f10097e8ca000ed5d16d09c067479174db5f93826ce95e0fe0b8"
+      },
+      {
+        "name": "python-gzip.part-007",
+        "bytes": 720000,
+        "sha256": "64f814bc293737e237f13db105d668ea8e27c83831b9427ec5fb9bbeefb365ef"
+      },
+      {
+        "name": "python-gzip.part-008",
+        "bytes": 720000,
+        "sha256": "e597b2906f62249d4cda30abcacfdd2415426359de6d10b3658341423761efa7"
+      },
+      {
+        "name": "python-gzip.part-009",
+        "bytes": 720000,
+        "sha256": "e9900162f1804cee948399d9402840dbc528d68f5599dfe3bc864b1dde50753b"
+      },
+      {
+        "name": "python-gzip.part-010",
+        "bytes": 720000,
+        "sha256": "2951a6ae60ca4500337c6e6336d8cf9b8eff6df164ffc4d8e703436a2a3ffee3"
+      },
+      {
+        "name": "python-gzip.part-011",
+        "bytes": 720000,
+        "sha256": "2ae1e91d94eeff7242f0e76ab20236728c4956e3ec5940e8c1a919afdf9beed8"
+      },
+      {
+        "name": "python-gzip.part-012",
+        "bytes": 720000,
+        "sha256": "e83fbbe2fe5d3c7cead5f275a0284977751ae3b89bd4981ac126a163f1fb152e"
+      },
+      {
+        "name": "python-gzip.part-013",
+        "bytes": 720000,
+        "sha256": "136b5ad178685119abaaa854252fa3e09e789ffc797d9ae7afbb55eee616cc0a"
+      },
+      {
+        "name": "python-gzip.part-014",
+        "bytes": 720000,
+        "sha256": "57409042c3ce676fd4166250da27369ba8897c1679a36b531fb339e56e0e3fc6"
+      },
+      {
+        "name": "python-gzip.part-015",
+        "bytes": 720000,
+        "sha256": "f52e79ddae075d6e2f5073fae7a5384cd4643e6488205bb6b7753d879eda87b4"
+      },
+      {
+        "name": "python-gzip.part-016",
+        "bytes": 720000,
+        "sha256": "ab2ece6a51aca4bd95215b3abe2e355618e2340333bbdc91282b194b41da0f5d"
+      },
+      {
+        "name": "python-gzip.part-017",
+        "bytes": 720000,
+        "sha256": "81ea7c7a6440f4e46e8687622a6c0d22348888c41788008204b99dfea9d0106b"
+      },
+      {
+        "name": "python-gzip.part-018",
+        "bytes": 720000,
+        "sha256": "95f843522f3ab510e835d8ec23a8dd605cd9d95ae74a35b8923548656d2190a1"
+      },
+      {
+        "name": "python-gzip.part-019",
+        "bytes": 720000,
+        "sha256": "0bd37e66fb72611d5a849ae731f75b6236ab1a350ecb8c9a995c1b7cade2f899"
+      },
+      {
+        "name": "python-gzip.part-020",
+        "bytes": 720000,
+        "sha256": "31b9ceeb8db3cb6831605de5efce5dea69e29abdca63f9b21eb27405ae16ac7a"
+      },
+      {
+        "name": "python-gzip.part-021",
+        "bytes": 720000,
+        "sha256": "b9d9fe63d6bd10165aef5f1ccdfc3512034d5bc316eba5017542b5c12e946d74"
+      },
+      {
+        "name": "python-gzip.part-022",
+        "bytes": 720000,
+        "sha256": "a6a57b5c5a50a212c5df89c0398eaffd2a793c0604981f31e9ffb0dc5651ea51"
+      },
+      {
+        "name": "python-gzip.part-023",
+        "bytes": 720000,
+        "sha256": "77c23ef23bc0d43fb75243bbac34cd6d204eb2f34461540a0b0de5f7b23490d7"
+      },
+      {
+        "name": "python-gzip.part-024",
+        "bytes": 720000,
+        "sha256": "a0584e023160b2c00128c3bacc99dee71ef580bb978b63e4891cd2d4d56ac18d"
+      },
+      {
+        "name": "python-gzip.part-025",
+        "bytes": 720000,
+        "sha256": "09c68ec66b14d046894808eb26e56e7c0bd28ab5a590b9105c96078ed232bfbf"
+      },
+      {
+        "name": "python-gzip.part-026",
+        "bytes": 720000,
+        "sha256": "cf20badccf3f6741fb72e53c1ea139738bbfa9c4f94e516e7f1c8c174025a874"
+      },
+      {
+        "name": "python-gzip.part-027",
+        "bytes": 720000,
+        "sha256": "d3a96b03cb857011116a6a8d8a12224a68f373fa58e27321b9d323c92d2762d5"
+      },
+      {
+        "name": "python-gzip.part-028",
+        "bytes": 572508,
+        "sha256": "e939eff7ec0ac2eed329f084ae0263bdb5e903292717d29519828dd1c2cc0693"
+      }
+    ],
+    "bytes": 20732508,
+    "sha256": "0894385f6d25dcac85b591c3d6724da66909d06bffb97546b45948a50a3c250e"
+  },
+  "wasm": {
+    "parts": [
+      {
+        "name": "wasm.part-000",
+        "bytes": 720000,
+        "sha256": "df8cc6735a35fc99fd2424b42197ffcef1dcb51f0a926de7f958c4eaa5827533"
+      },
+      {
+        "name": "wasm.part-001",
+        "bytes": 720000,
+        "sha256": "4ef33351998098a20c5d0ef04c2c9bc4f500d1ef2786cfb682596bee1fb82d71"
+      },
+      {
+        "name": "wasm.part-002",
+        "bytes": 720000,
+        "sha256": "c495d001c062d2d7249f7274471f6b6968861656f541146e25b7cb02144d89ed"
+      },
+      {
+        "name": "wasm.part-003",
+        "bytes": 720000,
+        "sha256": "8f5679bc30160fcab67a182e2b164f2a8b7ade46a8dc4d9e834cbd58f3ce551f"
+      },
+      {
+        "name": "wasm.part-004",
+        "bytes": 720000,
+        "sha256": "3303246d1ddec05c257ee1f1ed1571555ee4b477c2574c6ef4c8f759b944bbe5"
+      },
+      {
+        "name": "wasm.part-005",
+        "bytes": 720000,
+        "sha256": "e028889b0fe58f7dd47b1102d57efe9ddc8d64882a2fbf96feb7bcf5bd5867ce"
+      },
+      {
+        "name": "wasm.part-006",
+        "bytes": 720000,
+        "sha256": "8ee85c1c65b3c36580750bc7262f7bc99ea5041eee4d30801fa88579df50b093"
+      },
+      {
+        "name": "wasm.part-007",
+        "bytes": 720000,
+        "sha256": "734d3cd0991dbba751480204edea8a537f28cf35b9a9d4381d32d34cc920108b"
+      },
+      {
+        "name": "wasm.part-008",
+        "bytes": 720000,
+        "sha256": "a8530a6876898aa9aee6dbcb1d90fdb591c4674e98ffd7ed083e4e4d32256e2d"
+      },
+      {
+        "name": "wasm.part-009",
+        "bytes": 24081,
+        "sha256": "5c3eb3a6b8e2e41ec1f0d81b9f064c5cf84a1c611dc3f78d5ab8437b38cdb2c3"
+      }
+    ],
+    "bytes": 6504081,
+    "sha256": "bee3d3a7f51913bde9d8cd7720e5868845af15418e77fdfc06ade37ef8f8e46d"
+  },
+  "fonts": {
+    "parts": [
+      {
+        "name": "fonts.part-000",
+        "bytes": 720000,
+        "sha256": "f7de73ac8ca11ddd36338b3f4b806bf8b28419c4004aac16b5f8c84be11fcfc0"
+      },
+      {
+        "name": "fonts.part-001",
+        "bytes": 720000,
+        "sha256": "b446d70563e20f1bdcde1f62ca9ba5f26c46b159a11e8326bfd023ff7ad6dfa2"
+      },
+      {
+        "name": "fonts.part-002",
+        "bytes": 720000,
+        "sha256": "ead39a0037557de19a9d1d4b663a715dd5ec36df6d5c86eae6133b8207cdd458"
+      },
+      {
+        "name": "fonts.part-003",
+        "bytes": 720000,
+        "sha256": "90695089df845d8bb294288eb46dbe08f9035b5248fe90b42207102647de8f75"
+      },
+      {
+        "name": "fonts.part-004",
+        "bytes": 720000,
+        "sha256": "91ade8b15daa0c75b881daa2f6990a0fb9659a354ffa1346b7eb533e01ff15b5"
+      },
+      {
+        "name": "fonts.part-005",
+        "bytes": 720000,
+        "sha256": "c4adfc3d97d3dca36a2519540a0d76c02f91b446c0e009d2b1f99a92a62274b5"
+      },
+      {
+        "name": "fonts.part-006",
+        "bytes": 368955,
+        "sha256": "5ae68ef884324862f2784aa459d6b095228d52ba6870d373bb0b76f9bac5ddde"
+      }
+    ],
+    "bytes": 4688955,
+    "sha256": "6a1ea438ca01ac19595bcd6452daa034eb68d487dc27143c3b275f6dcf9c14f8"
+  }
+}

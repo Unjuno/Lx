@@ -20,3 +20,25 @@ JavaScript の修正後は `bash scripts/rebuild-from-baseline.sh` で既存の 
 - PyTorch、1〜2 GB の入力、ネイティブ拡張の実行時インストールには未対応
 
 復元イメージの第三者ライセンスは、復元後の `dist/server/wasi/`、バンドル内メタデータと `recovery/` を参照してください。
+
+## L1 v43: Matplotlib Agg
+
+Recover the verified build without any objects from the original site:
+
+```sh
+bash recovery/restore-v43.sh YOUR_PRIVATE_SITES_PROJECT_ID NEW_EMPTY_DIRECTORY
+```
+
+This requires Git, Python 3.10+, Node 24+ and Zstandard CLI. It verifies and
+reconstructs the same worker and three immutable runtime objects
+(`recovered/v43/{zip-head,zip-tail,fonts}.bin`) in the new directory from a
+fresh clone, then renders and decodes the representative PNG with the recovered
+worker inputs. For an actual owner-private Sites deployment, seed those three
+objects in the private runtime store before bringing the worker online. No
+original R2, account identifiers, credentials, job records, or user datasets
+are needed. The local recovery test is not a second hosted deployment.
+The original v41 recovery command remains unchanged.
+
+Matplotlib 3.11.2 Agg renders PNGs in guest memory. The v43 MCP result does
+not export binary images, and Japanese fonts, desktop GUI and external TeX
+are not supplied. See the v43 source overlay and bundled notices for details.
