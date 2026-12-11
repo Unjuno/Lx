@@ -1,0 +1,58 @@
+{
+  "wasm_basis_sha256": "feca945303674023724c6f2a6a267a5ae816f33fa5712d6015e81b14352f00ce",
+  "wasm_sha256": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652",
+  "zip_tail_basis_sha256": "b7297d5b95985ce940905c36f363866be4d43bf47e78512a884c77f8faf7fceb",
+  "zip_tail_prefix": 15806682,
+  "wasm.patch": {
+    "parts": [
+      {
+        "name": "wasm.patch.part-000",
+        "bytes": 720000,
+        "sha256": "5887eba3baab250b222019911d67d960c1fb370fcd94f813ffab44cd2cfd61ea"
+      },
+      {
+        "name": "wasm.patch.part-001",
+        "bytes": 720000,
+        "sha256": "1d6eed689c2b9e83835300771b77b567f5e425da92502522aee6ba0630c00d6b"
+      },
+      {
+        "name": "wasm.patch.part-002",
+        "bytes": 720000,
+        "sha256": "064524aca44d7251a7ad79bdef330cc9de65592db78536f23831d96c4ff0f014"
+      },
+      {
+        "name": "wasm.patch.part-003",
+        "bytes": 720000,
+        "sha256": "afece7c9a65db0ca71a3bf8844cddd2e877ba634908c5b2e818ed2a128d6b6fb"
+      },
+      {
+        "name": "wasm.patch.part-004",
+        "bytes": 720000,
+        "sha256": "a2cc9e984b52fffe261226b4bc2ad488c776427c02c09a49c78caa16b64a2208"
+      },
+      {
+        "name": "wasm.patch.part-005",
+        "bytes": 720000,
+        "sha256": "1e73be4582287b838ae975c16155d31327eb26a0fa4cabb5bf0ca7b37dbee3e2"
+      },
+      {
+        "name": "wasm.patch.part-006",
+        "bytes": 239541,
+        "sha256": "70567d62d69abbd4d9cbee3128ba2372cb7addb60f84bc3e3a8dae3546be46db"
+      }
+    ],
+    "bytes": 4559541,
+    "sha256": "2bcaf5fec19dedf8fdec207b383b1834f54e1f078a5708432d42894e1c0b4ce6"
+  },
+  "zip.suffix": {
+    "parts": [
+      {
+        "name": "zip.suffix.part-000",
+        "bytes": 136517,
+        "sha256": "40d9eafed5099d161d865e7780fecc1bb3191f9f7ad83b1a525f5f2ccdd55731"
+      }
+    ],
+    "bytes": 136517,
+    "sha256": "40d9eafed5099d161d865e7780fecc1bb3191f9f7ad83b1a525f5f2ccdd55731"
+  }
+}

@@ -101,3 +101,13 @@ The tested scope is dense NumPy data and Euclidean distance. A dense `cdist`
 result grows with the product of the two point counts; large arrays and other
 metrics are not covered by the smoke test. The runtime limits are unchanged.
 The runtime restoration contains no private Site state.
+
+## L1 v56: SciPy k-means
+
+`bash recovery/restore-v56.sh YOUR_PRIVATE_SITE_PROJECT_ID NEW_EMPTY_DIRECTORY`
+restores the exact native WASI binary, Worker, and pinned SciPy package data
+from v54. It tests the genuine SciPy 1.18.1 `scipy.cluster.vq.kmeans2` implementation
+with fixed initial centers on four dense points and checks distances with `vq`.
+It is not scikit-learn KMeans or the full SciPy clustering package. Random
+initialization, larger datasets and other array backends are not covered by the
+smoke test. The existing runtime limits are unchanged.
