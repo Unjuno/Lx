@@ -121,3 +121,15 @@ API scope in `runner_capabilities`. Python gzip, Python ZIP and font archive
 sizes and hashes are labeled separately. This is a metadata-only release:
 v56's runtime binaries and private runtime objects are unchanged. No new
 library, job size, or model capability is claimed.
+
+## L1 v58: scikit-learn OneHotEncoder
+
+`bash recovery/restore-v58.sh YOUR_PRIVATE_SITE_PROJECT_ID NEW_EMPTY_DIRECTORY`
+restores v58 and runs the representative dense OneHotEncoder canary.
+The underlying scikit-learn 1.9.1 module comes from the v57 runtime.
+The deployment adds a bounded, hash-checked compressed suffix and reuses
+the existing immutable v56 R2 objects, with no upload endpoint or new
+executable WASM. For a new private Site seed the recovered v56 Python parts,
+the v43 fonts, and the required legacy objects as before, not new v58 parts.
+This is not the full preprocessing namespace, Sparse OneHotEncoder has not
+been verified, and scikit-learn KMeans remains out of scope.
