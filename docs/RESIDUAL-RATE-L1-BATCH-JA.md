@@ -37,3 +37,7 @@
 ## 経路の尺度を固定した移植比較
 
 [比較方法・結果・3ジョブの記録](https://github.com/Unjuno/residual-free-loop-transformer/blob/a5eaa799248001e313d7b8d3a9faf75f84f24539/results/l1_cpu_evaluation_20261211/RESIDUAL_RATE_PILOT_SCALE_JA.md)。3シードの独立バッチ、完了結果を1シードずつ保存。既存L1で終了0、燃料199,878,244／199,834,485／199,976,094。尺度補正はPythonの実験コードのみで、Siteは未変更。実装試験が通っても、構造間の未使用MSEが良くなるとは限らない。
+
+## 枝を学習するNumPy加算実験
+
+[実験・データ対照・実行記録](https://github.com/Unjuno/residual-free-loop-transformer/blob/932737bfde56281f9fe79719f7a4646a8cd919c8/results/l1_cpu_evaluation_20261211/RESIDUAL_RATE_PILOT_TRAIN_JA.md)。3シードを3ジョブに、ラベル・多数クラス対照を別ジョブに分けて回収。既存L1の同梱NumPyだけで全終了0。学習ジョブは最大318,139,366／650,000,000 fuel。小モデルが分布外課題を学習しきれなかったことを、CPU容量やライブラリの障害とは分類しない。元のTorch学習は未対応。
