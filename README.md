@@ -51,3 +51,14 @@ of any binaries to this repository. Two legacy data files now reside in
 private, hash-pinned storage; the legacy Python and NumPy operations and the
 WASI runtime retain their existing interfaces. See
 [the v45 private storage steps](recovery/v45/PRIVATE-SITES.md).
+
+## L1 v47: scikit-learn LinearRegression
+
+`bash recovery/restore-v47.sh YOUR_PRIVATE_SITE_PROJECT_ID NEW_EMPTY_DIRECTORY`
+restores the exact v47 Worker and verifies a default dense linear regression
+(`fit` and `predict`). This is a limited scikit-learn 1.9.1 build, not the full
+package. KMeans, score, sparse fitting and positive constraints are unverified.
+For a restored owner-only deployment, use the
+[v43 private R2 setup](recovery/v43/PRIVATE-SITES.md), replacing the Python
+segments with `recovered/v47/{zip-head,zip-tail}.bin` and their v47 manifest
+hashes. The v43 fonts and v45 legacy data objects are unchanged.
