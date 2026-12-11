@@ -36,21 +36,28 @@ def fleet_validate(spec):
         validate(spec)
 
 
-def dependencies_available(spec, entry, cap):
+def dependency_reason(spec, entry, cap):
     required = spec.get("dependency_ids", [])
     if not required:
-        return True
+        return None
+    if urlsplit(entry["url"]).path != "/mcp":
+        return "dependency_requires_mcp"
+    registered = entry.get("dependency_ids", [])
+    if not digest_list(registered, 0, 128) or not all(x in registered for x in required):
+        return "dependency_not_registered"
     inline = cap.get("inline_dependencies")
     count = inline.get("count") if isinstance(inline, dict) else None
-    registered = entry.get("dependency_ids", [])
-    return (urlsplit(entry["url"]).path == "/mcp"
-            and digest_list(registered, 0, 128)
-            and type(count) is int and len(required) <= min(count, 3)
+    if not (type(count) is int and len(required) <= min(count, 3)
             and inline.get("runtime") == "pure_python_zipimport"
             and inline.get("tool") == "runner_submit_site_wasi"
             and inline.get("input") == "inputs.dependency_ids"
-            and inline.get("native_extensions") is False
-            and all(x in registered for x in required))
+            and inline.get("native_extensions") is False):
+        return "dependency_runtime_not_advertised"
+    return None
+
+
+def eligibility_reason(spec, entry, cap):
+    return admission(spec, cap) or dependency_reason(spec, entry, cap)
 
 
 def dependency_manifest_matches(spec, manifest):
@@ -79,6 +86,38 @@ def registry(raw):
             raise ValueError("dependency inventory requires MCP and distinct SHA-256 hashes")
         seen.add(entry["url"])
     return raw
+
+
+def plan_jobs(db, entries, caps):
+    """Read a single snapshot and give reasons without claiming a slot."""
+    rows = list(db.execute("""SELECT id,spec,worker,origin,build,state FROM fleet_jobs
+                              WHERE state IN ('queued','sending','active','busy') ORDER BY rowid"""))
+    occupied = {r["worker"] for r in rows if r["state"] in {"sending","active","busy"}}
+    output = []
+    for r in rows:
+        spec = json.loads(r["spec"])
+        sites = {}
+        for name, entry in entries.items():
+            cap = caps.get(name, "capabilities_unavailable")
+            if r["worker"] and name != r["worker"]:
+                reason = "assigned_elsewhere"
+            elif r["worker"] and (entry["url"], entry["build"]) != (r["origin"], r["build"]):
+                reason = "assigned_endpoint_or_build_changed"
+            elif not isinstance(cap, dict):
+                reason = cap if cap in ("missing_credentials","capabilities_unavailable") else "capabilities_unavailable"
+            elif cap.get("runtime_build") != entry["build"]:
+                reason = "runtime_build_not_verified"
+            elif r["state"] in ("sending","active"):
+                reason = "same_site_receipt" if r["state"] == "sending" else "same_site_result"
+            elif r["state"] == "busy":
+                reason = dependency_reason(spec, entry, cap) or "same_site_retry_when_free"
+            else:
+                reason = eligibility_reason(spec, entry, cap) or ("slot_already_assigned" if name in occupied else "eligible")
+            sites[name] = reason
+        blocked = r["worker"] is not None and r["worker"] not in entries
+        output.append({"job":r["id"],"state":r["state"],"assigned_site":r["worker"],
+                       "assigned_site_missing":blocked,"sites":sites})
+    return output
 
 
 class Ledger:
@@ -134,14 +173,14 @@ class Ledger:
                 if (row["origin"], row["build"]) != (entry["url"], entry["build"]):
                     return None, "assigned_endpoint_or_build_changed"
                 if row["state"] == "busy":
-                    if not dependencies_available(json.loads(row["spec"]), entry, cap):
+                    if dependency_reason(json.loads(row["spec"]), entry, cap) is not None:
                         return None, "dependency_not_available_on_assigned_site"
                     self.conn.execute("UPDATE fleet_jobs SET state='sending' WHERE id=?", (row["id"],))
                     return row, "submit"
                 return row, "receipt" if row["state"] == "sending" else "result"
             for r in self.conn.execute("SELECT * FROM fleet_jobs WHERE state='queued' AND worker IS NULL ORDER BY rowid"):
                 spec = json.loads(r["spec"])
-                if admission(spec, cap) is not None or not dependencies_available(spec, entry, cap):
+                if eligibility_reason(spec, entry, cap) is not None:
                     continue
                 self.conn.execute("UPDATE fleet_jobs SET worker=?, origin=?, build=?, state='sending' WHERE id=?", (
                     name, entry["url"], entry["build"], r["id"]))
@@ -271,11 +310,33 @@ def transport(url, token):
     return call
 
 
+def configured_calls(entries):
+    return {k: transport(v["url"], token)
+            for k,v in entries.items() if (token := os.environ.get("LX_TOKEN_"+k))}
+
+
+async def live_capabilities(entries, concurrency):
+    semaphore = asyncio.Semaphore(concurrency)
+    calls = configured_calls(entries)
+    async def fetch(name):
+        if name not in calls:
+            return name, "missing_credentials"
+        async with semaphore:
+            try:
+                reply = await calls[name]("runner_capabilities", {})
+                return name, reply if isinstance(reply,dict) else "capabilities_unavailable"
+            except (OSError, TimeoutError, ValueError):
+                return name, "capabilities_unavailable"
+    return dict(await asyncio.gather(*(fetch(n) for n in entries)))
+
+
 async def run(ledger, entries, concurrency, rounds):
     semaphore = asyncio.Semaphore(concurrency)
-    calls = {k: transport(v["url"], os.environ["LX_TOKEN_" + k]) for k, v in entries.items()}
+    calls = configured_calls(entries)
 
     async def slot(name):
+        if name not in calls:
+            return name, "missing_credentials"
         async with semaphore:
             try:
                 return name, await ledger.step(name, entries[name], calls[name])
@@ -298,8 +359,20 @@ def main():
     a.add_argument("--sites", type=Path, required=True)
     a.add_argument("--concurrency", type=int, default=2)
     a.add_argument("--rounds", type=int, default=8)
+    b = s.add_parser("plan")
+    b.add_argument("--sites", type=Path, required=True)
+    b.add_argument("--concurrency", type=int, default=2)
     args = p.parse_args()
     os.umask(0o077)
+    if args.action == "plan":
+        if not 1 <= args.concurrency <= 10:
+            p.error("concurrency must be 1–10")
+        entries = registry(json.loads(args.sites.read_text()))
+        with sqlite3.connect(args.db.resolve().as_uri()+"?mode=ro", uri=True) as db:
+            db.row_factory = sqlite3.Row
+            caps = asyncio.run(live_capabilities(entries, args.concurrency))
+            print(json.dumps({"advisory":True,"jobs":plan_jobs(db,entries,caps)},ensure_ascii=False,indent=2))
+        return
     q = Ledger(args.db)
     if args.action == "enqueue":
         q.enqueue(json.loads(args.batch.read_text()))

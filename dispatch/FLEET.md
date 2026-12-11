@@ -10,6 +10,12 @@ For the optional native Sites service route, apply `recovery/fleet/insert-owner-
 - Same job ID plus changed payload is rejected. Before network submission SQLite pins the worker, exact origin, build, code hash and request ID. Ambiguous sends are resolved only by consulting a receipt on that same worker. Receipt missing, changed endpoint, expired results and mismatches never cause rerouting or automatic resubmission. Explicit busy retries remain on the same Site. Persist final output and digest before the slot can accept another job. The authenticated origin, not a legacy site label in the payload, is the routing identity.
 - This release admits inline Python with advertised base packages and optionally registered dependency ZIPs (see below). Site-local dataset IDs and dependency ZIP provisioning are separate; replicas share neither their buckets nor request ledgers. Sites account limits are shared; independent endpoints do not establish independent physical cores or linear throughput.
 
+## Preflight a queued batch
+
+After enqueueing and before running, use `python dispatch/fleet.py --db private.sqlite plan --sites private-sites.json`. This opens the ledger read-only and calls runner capabilities without submitting jobs. It gives a per-job, per-Site reason, such as an incompatible build, missing credentials or dependency registration, or an already assigned slot. A missing token affects only that Site. Once assigned, a job stays pinned to its original Site; preflight never suggests sending it elsewhere.
+
+The plan is advisory: it uses the current ledger, verified operator registrations and reported capabilities. It neither reserves capacity nor proves that a registered ZIP still exists. State can change before submission, so the runner still validates each job.
+
 ## Live acceptance (2026-12-12 JST)
 
 - L1 retained its existing private MCP runner and its original build `56dbb5ff8acfe7c9e526a461d56724b2680896101dc4107aa3e644316583c19b`; capabilities were checked again. Prior real L1 research job evidence remains in [the L1 batch record](../docs/RESIDUAL-RATE-L1-BATCH-JA.md).
@@ -35,3 +41,7 @@ Matching registry entry (replace the example origin/build/ID):
 - Missing registrations keep the job unassigned. Once assigned, a busy retry rechecks the same site; a lost acknowledgement uses the same receipt. The requested dependency order must match the execution manifest before final collection. No fallback submits a job without its dependencies, and no host is switched after assignment.
 
 The dependency dispatch integration check used the actual Ledger state machine with its calls delegated to the native L1 MCP connector. It submitted one emcee 3.1.6 job, accepted the pinned manifest, observed a stopped/succeeded result, and persisted that result in SQLite. The separate wire path of the standalone CLI with a user-supplied OAuth token was not exercised by this check.
+
+### Preflight integration check
+
+One mixed batch went through the Ledger and the authenticated native MCP connectors: Lark parsed `42` on L1, and emcee reported `3.1.6` on L7. Both terminal results included observed stop and were recorded with their digests. This checks placement and collection with real Sites, not standalone CLI OAuth, equal physical CPU allocation, or aggregate throughput.
