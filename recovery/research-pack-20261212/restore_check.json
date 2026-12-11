@@ -1,0 +1,37 @@
+{
+  "schema": "lx.recovery_check.v1",
+  "source_commit": "159d3e21160a17c20c44940e234596c06c24ed5f",
+  "fresh_shallow_clone": true,
+  "local_restore": {
+    "script": "recovery/restore-v68.sh",
+    "used_dummy_site_config": true,
+    "did_deploy": false,
+    "dashboard": "pass",
+    "indexed_transfer_boundaries": "pass_mock_only",
+    "dispatch_unit_tests_passed": 18,
+    "dependency_zip_hashes_match": true
+  },
+  "replica_canary": {
+    "source_sha256": "bc63f4626d6a214809b8fd8971ed16d6eb6de9c9b3e5228cd779f2cd126c3ee8",
+    "runner_build": "a393a87267675cab553ec0c65ee21838791f74bc4f19f81859764f3ef9843ced",
+    "dependency_ids": [
+      "319b8b3b75f1500e6fe32fa145472f66889d87abbec468ccb6d71a44d588b744"
+    ],
+    "stop_observed": true,
+    "exit_code": 0,
+    "fuel_used": 184481303,
+    "observed": {
+      "emcee": "3.1.6",
+      "chain": [
+        8,
+        6,
+        2
+      ]
+    }
+  },
+  "limits": [
+    "No fresh site deployed during restore check.",
+    "One of three dependency archives checked on an existing replica.",
+    "No maximum-size or load test performed."
+  ]
+}
