@@ -1,0 +1,22 @@
+--- a/fixtures/site-wasi/site-wasi-runtime.mjs
++++ b/fixtures/site-wasi/site-wasi-runtime.mjs
+@@ -3,8 +3,8 @@
+ const deny=new Set(('fd_advise fd_allocate fd_datasync fd_fdstat_set_flags fd_filestat_set_size fd_filestat_set_times fd_pwrite fd_renumber fd_sync path_create_directory path_filestat_set_times path_link path_readlink path_remove_directory path_rename path_symlink path_unlink_file poll_oneoff sched_yield sock_accept sock_recv sock_send sock_shutdown').split(' '));
+ const notCapable=76;
+ function collect(limit){
+- const data=new Uint8Array(limit);let size=0;
+- return {sink:new ConsoleStdout(buffer=>{const n=Math.min(limit-size,buffer.length);if(n>0){data.set(buffer.subarray(0,n),size);size+=n;}}),text:()=>new TextDecoder().decode(data.subarray(0,size)).replace(/\x1b\[[0-9;]*m/g,'')};
++ const data=new Uint8Array(limit);let size=0,total=0;
++ return {sink:new ConsoleStdout(buffer=>{total+=buffer.byteLength;const n=Math.min(limit-size,buffer.byteLength);if(n>0){data.set(buffer.subarray(0,n),size);size+=n;}}),text:()=>new TextDecoder().decode(data.subarray(0,size)).replace(/\x1b\[[0-9;]*m/g,''),stats:prefix=>({[prefix+'_total_bytes']:total,[prefix+'_captured_bytes']:size,[prefix+'_truncated']:total>size})};
+ }
+ export function createWasiRunner(compiled,zip,plotAssetBytes,plotAssetTable){
+  if(!(plotAssetBytes instanceof Uint8Array)||plotAssetBytes.length>10*1024*1024||!plotAssetTable||Object.keys(plotAssetTable).length!==204)throw Error('invalid_plot_data');
+@@ -118,7 +118,7 @@
+   try{exit_code=wasi.start(instance);}
+   catch{termination=remaining.value===0?'fuel_exhausted':'runtime_trap';exit_code=termination==='fuel_exhausted'?124:1;}
+   if(artifactFailure&&exit_code===0)exit_code=1;
+-  return {exit_code,stdout:out.text(),stderr:err.text(),termination,fuel_used:fuel-remaining.value,language:'site-wasi-python',runtime:'site_worker',python_version:'3.15.2',
++  return {exit_code,stdout:out.text(),stderr:err.text(),...out.stats('stdout'),...err.stats('stderr'),termination,fuel_used:fuel-remaining.value,language:'site-wasi-python',runtime:'site_worker',python_version:'3.15.2',
+    ...(optIn&&artifactFailure?{artifact_error:artifactFailure}:optIn&&exit_code===0&&written?{artifact_bytes:blob.subarray(0,written)}:{})};
+  };
+ }

@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
+import {createWasiRunner} from './site-wasi-runtime.mjs';
+const read = path => gunzipSync(readFileSync(new URL(path, import.meta.url)));
+const table = {matplotlibrc: [0, 1]};
+for (let i=0;i<203;i++) table['stub'+i]=[1,0];
+const run = createWasiRunner(new WebAssembly.Module(read('python315-metered.wasm.gz')),read('research-integrated.zip.gz'),new Uint8Array(1),table);
+const check = (r, prefix, total, captured, truncated) => {
+  assert.equal(r[prefix+'_total_bytes'],total);
+  assert.equal(r[prefix+'_captured_bytes'],captured);
+  assert.equal(r[prefix+'_truncated'],truncated);
+};
+const at = run('import os\nos.write(1,b"a"*4000)\nos.write(2,b"b"*2000)');
+assert.equal(at.exit_code,0);
+check(at,'stdout',4000,4000,false);
+check(at,'stderr',2000,2000,false);
+const over = run('import os\nos.write(1,b"a"*3999)\nos.write(1,b"bb")\nos.write(2,b"c"*1999)\nos.write(2,b"dd")');
+assert.equal(over.exit_code,0);
+assert.equal(over.stdout,'a'.repeat(3999)+'b');
+assert.equal(over.stderr,'c'.repeat(1999)+'d');
+check(over,'stdout',4001,4000,true);
+check(over,'stderr',2001,2000,true);
+const unicode = run('print(chr(0x3042),end="")');
+assert.equal(unicode.stdout,'あ');
+check(unicode,'stdout',3,3,false);
+check(unicode,'stderr',0,0,false);
+console.log('exact bounds, cumulative truncation, UTF-8 bytes and empty capture passed');
