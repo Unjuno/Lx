@@ -1,0 +1,5 @@
+[
+  {"id":"example-01","code":"print(sum(i*i for i in range(5)))"},
+  {"id":"example-needs-torch","code":"import torch","packages":["torch"]},
+  {"id":"example-02","code":"import numpy as np\nprint(np.arange(4)**2)","packages":["numpy"]}
+]
