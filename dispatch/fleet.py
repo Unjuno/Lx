@@ -21,12 +21,51 @@ END = {"succeeded", "failed", "stopped_outcome_unknown"}
 HELD = {"invalid_input", "input_too_large", "idempotency_conflict", "request_history_full"}
 
 
+def digest_list(value, minimum, maximum):
+    return (type(value) is list and minimum <= len(value) <= maximum
+            and all(type(x) is str and HASH.fullmatch(x) for x in value)
+            and len(set(value)) == len(value))
+
+
+def fleet_validate(spec):
+    if type(spec) is dict and "dependency_ids" in spec:
+        if not digest_list(spec["dependency_ids"], 1, 3):
+            raise ValueError("dependency_ids must be 1–3 distinct SHA-256 hashes")
+        validate({k: v for k, v in spec.items() if k != "dependency_ids"})
+    else:
+        validate(spec)
+
+
+def dependencies_available(spec, entry, cap):
+    required = spec.get("dependency_ids", [])
+    if not required:
+        return True
+    inline = cap.get("inline_dependencies")
+    count = inline.get("count") if isinstance(inline, dict) else None
+    registered = entry.get("dependency_ids", [])
+    return (urlsplit(entry["url"]).path == "/mcp"
+            and digest_list(registered, 0, 128)
+            and type(count) is int and len(required) <= min(count, 3)
+            and inline.get("runtime") == "pure_python_zipimport"
+            and inline.get("tool") == "runner_submit_site_wasi"
+            and inline.get("input") == "inputs.dependency_ids"
+            and inline.get("native_extensions") is False
+            and all(x in registered for x in required))
+
+
+def dependency_manifest_matches(spec, manifest):
+    expected = spec.get("dependency_ids", [])
+    return manifest.get("dependency_ids", []) == expected
+
+
 def registry(raw):
     if not isinstance(raw, dict) or not raw:
         raise ValueError("empty verified Site registry")
     seen = set()
     for label, entry in raw.items():
-        if not SITE.fullmatch(label) or set(entry) != {"url", "build"}:
+        if (type(label) is not str or not SITE.fullmatch(label) or type(entry) is not dict
+                or not {"url", "build"} <= set(entry) <= {"url", "build", "dependency_ids"}
+                or type(entry["url"]) is not str or type(entry["build"]) is not str):
             raise ValueError("invalid Site entry")
         p = urlsplit(entry["url"])
         if (p.scheme != "https" or p.netloc != p.hostname
@@ -35,6 +74,9 @@ def registry(raw):
                 or p.path not in ("/mcp", "/api/lx/jobs/v1") or p.query or p.fragment
                 or not HASH.fullmatch(entry["build"]) or entry["url"] in seen):
             raise ValueError("invalid or duplicate verified MCP origin")
+        if "dependency_ids" in entry and (p.path != "/mcp"
+                                            or not digest_list(entry["dependency_ids"], 0, 128)):
+            raise ValueError("dependency inventory requires MCP and distinct SHA-256 hashes")
         seen.add(entry["url"])
     return raw
 
@@ -74,7 +116,7 @@ class Ledger:
         with self.tx():
             salt = self.conn.execute("SELECT value FROM fleet_meta WHERE name='scope'").fetchone()[0]
             for spec in specs:
-                validate(spec)
+                fleet_validate(spec)
                 data = encode(spec)
                 prior = self.conn.execute("SELECT spec FROM fleet_jobs WHERE id=?", (spec["id"],)).fetchone()
                 if prior is not None:
@@ -92,11 +134,14 @@ class Ledger:
                 if (row["origin"], row["build"]) != (entry["url"], entry["build"]):
                     return None, "assigned_endpoint_or_build_changed"
                 if row["state"] == "busy":
+                    if not dependencies_available(json.loads(row["spec"]), entry, cap):
+                        return None, "dependency_not_available_on_assigned_site"
                     self.conn.execute("UPDATE fleet_jobs SET state='sending' WHERE id=?", (row["id"],))
                     return row, "submit"
                 return row, "receipt" if row["state"] == "sending" else "result"
             for r in self.conn.execute("SELECT * FROM fleet_jobs WHERE state='queued' AND worker IS NULL ORDER BY rowid"):
-                if admission(json.loads(r["spec"]), cap) is not None:
+                spec = json.loads(r["spec"])
+                if admission(spec, cap) is not None or not dependencies_available(spec, entry, cap):
                     continue
                 self.conn.execute("UPDATE fleet_jobs SET worker=?, origin=?, build=?, state='sending' WHERE id=?", (
                     name, entry["url"], entry["build"], r["id"]))
@@ -121,6 +166,8 @@ class Ledger:
             self.note(row, reply.get("code", "missing_job_id")); return "held_for_receipt"
         if manifest and (manifest.get("source_sha256") != row["code_sha"] or manifest.get("runtime_build") != expected_build):
             self.note(row, "source_or_build_mismatch"); return "held_for_receipt"
+        if (source == "submit" or manifest) and not dependency_manifest_matches(json.loads(row["spec"]), manifest):
+            self.note(row, "dependency_manifest_mismatch"); return "held_for_receipt"
         fingerprint = reply.get("request_fingerprint") or manifest.get("request_fingerprint")
         if not isinstance(fingerprint, str) or not HASH.fullmatch(fingerprint):
             self.note(row, "missing_fingerprint"); return "held_for_receipt"
@@ -136,7 +183,8 @@ class Ledger:
                 or (row["attempt_id"] and attempt != row["attempt_id"])
                 or m.get("source_sha256") != row["code_sha"]
                 or m.get("runtime_build") != row["build"]
-                or m.get("request_fingerprint") != row["fingerprint"]):
+                or m.get("request_fingerprint") != row["fingerprint"]
+                or not dependency_manifest_matches(json.loads(row["spec"]), m)):
             self.note(row, "missing_or_mismatched_result"); return "held_for_result"
         if reply.get("state") not in END or reply.get("stop_observed") is not True:
             if attempt and not row["attempt_id"]:
@@ -160,8 +208,11 @@ class Ledger:
             if action == "submit":
                 spec = json.loads(row["spec"])
                 args = {"request_id": row["request_id"], "code": spec["code"]}
-                if spec.get("png"):
-                    args["inputs"] = {"artifact": "png"}
+                inputs = {"artifact": "png"} if spec.get("png") else {}
+                if "dependency_ids" in spec:
+                    inputs["dependency_ids"] = spec["dependency_ids"]
+                if inputs:
+                    args["inputs"] = inputs
                 return self.accept(row, await call("runner_submit_site_wasi", args), "submit", entry["build"])
             if action == "receipt":
                 return self.accept(row, await call("runner_request_receipt", {"request_id": row["request_id"]}), "receipt", entry["build"])

@@ -8,7 +8,7 @@ For the optional native Sites service route, apply `recovery/fleet/insert-owner-
 - For each entry use the matching authorized, short-lived token in its local environment variable (e.g., `LX_TOKEN_L4`). A service token goes only to its exact owner Site route using the Sites header; an MCP OAuth token goes only to its exact MCP endpoint in the Authorization header. The client never follows redirects. Do not store tokens in registries, source, or the SQLite ledger.
 - Example with a private JSON batch: `python dispatch/fleet.py --db private.sqlite enqueue batch.json`; `python dispatch/fleet.py --db private.sqlite run --sites private-sites.json --concurrency 2`; check with `python dispatch/fleet.py --db private.sqlite status`.
 - Same job ID plus changed payload is rejected. Before network submission SQLite pins the worker, exact origin, build, code hash and request ID. Ambiguous sends are resolved only by consulting a receipt on that same worker. Receipt missing, changed endpoint, expired results and mismatches never cause rerouting or automatic resubmission. Explicit busy retries remain on the same Site. Persist final output and digest before the slot can accept another job. The authenticated origin, not a legacy site label in the payload, is the routing identity.
-- This release admits only inline Python with advertised packages. Site-local dataset IDs and dependency ZIP provisioning are separate; replicas share neither their buckets nor request ledgers. Sites account limits are shared; independent endpoints do not establish independent physical cores or linear throughput.
+- This release admits inline Python with advertised base packages and optionally registered dependency ZIPs (see below). Site-local dataset IDs and dependency ZIP provisioning are separate; replicas share neither their buckets nor request ledgers. Sites account limits are shared; independent endpoints do not establish independent physical cores or linear throughput.
 
 ## Live acceptance (2026-12-12 JST)
 
@@ -16,3 +16,22 @@ For the optional native Sites service route, apply `recovery/fleet/insert-owner-
 - L2–L10 were released privately with verified build `a393a87267675cab553ec0c65ee21838791f74bc4f19f81859764f3ef9843ced`. Each returned a successful terminal result for a distinct small authenticated NumPy job. The owner service endpoint rejected anonymous callers; native MCP publication was verified separately. MCP connection availability in each client can lag publication.
 - The durable dispatcher routed different requests to L4 and L6 and archived the separate results (13 and 5) with their digests. L10's initial result lookup timed out; its existing request receipt and result were recovered via the native MCP tool, with no resubmission.
 - L1 can be included in a client registry via its separately authorized MCP OAuth endpoint. Do not send a Sites service token to `/mcp`. Each node admits at most one active job; neither a concurrency benchmark nor a tenfold CPU entitlement is claimed.
+
+## Opt in to site-local dependency ZIPs
+The fleet CLI can route an inline job with 1–3 ordered `dependency_ids`. Each is a lowercase SHA-256 content ID. List only ZIPs already verified on the **specific** Site in its private registry record. The ID is not a package name or a download request. For actual released examples and restore procedures, see [the research pack](../recovery/research-pack-20261212/README.md).
+
+Job example (replace the sample hash with your own content ID):
+```json
+[{"id":"emcee-smoke","code":"import emcee; print(emcee.__version__)","dependency_ids":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]}]
+```
+
+Matching registry entry (replace the example origin/build/ID):
+```json
+{"L1":{"url":"https://l1.example.chatgpt.site/mcp","build":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","dependency_ids":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]}}
+```
+
+- Only a separately authorized MCP endpoint is eligible. The owner service path is deliberately excluded for these jobs. Live capabilities must advertise the exact inline ZIP contract and sufficient slots; the runner decides whether the ZIP bytes actually exist. The CLI never assumes a registry entry provides an upload, and cannot independently attest that the site's files still exist.
+- `packages` continues to check **base-runtime** capabilities, not packages imported from a ZIP. Declare the ZIP's content ID in `dependency_ids`, not in `packages`. The older single-site client is unchanged.
+- Missing registrations keep the job unassigned. Once assigned, a busy retry rechecks the same site; a lost acknowledgement uses the same receipt. The requested dependency order must match the execution manifest before final collection. No fallback submits a job without its dependencies, and no host is switched after assignment.
+
+The dependency dispatch integration check used the actual Ledger state machine with its calls delegated to the native L1 MCP connector. It submitted one emcee 3.1.6 job, accepted the pinned manifest, observed a stopped/succeeded result, and persisted that result in SQLite. The separate wire path of the standalone CLI with a user-supplied OAuth token was not exercised by this check.
