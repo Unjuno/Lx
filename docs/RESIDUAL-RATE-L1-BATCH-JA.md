@@ -41,3 +41,7 @@
 ## 枝を学習するNumPy加算実験
 
 [実験・データ対照・実行記録](https://github.com/Unjuno/residual-free-loop-transformer/blob/932737bfde56281f9fe79719f7a4646a8cd919c8/results/l1_cpu_evaluation_20261211/RESIDUAL_RATE_PILOT_TRAIN_JA.md)。3シードを3ジョブに、ラベル・多数クラス対照を別ジョブに分けて回収。既存L1の同梱NumPyだけで全終了0。学習ジョブは最大318,139,366／650,000,000 fuel。小モデルが分布外課題を学習しきれなかったことを、CPU容量やライブラリの障害とは分類しない。元のTorch学習は未対応。
+
+## 最悪値を抑える共通の率
+
+[一座標の厳密解・未使用構造への比較](https://github.com/Unjuno/residual-free-loop-transformer/blob/1e3017df672b57823754a82feb5fae26e2a0ed7a/results/l1_cpu_evaluation_20261211/RESIDUAL_RATE_MINIMAX_JA.md)。既存L1、12条件・1ジョブ、終了0、219,593,898／650,000,000 fuel。動作上の不足は確認されず。元のTorch学習を動かせるという意味ではなく、比較はNumPyの固定線形化で完結した。
