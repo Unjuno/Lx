@@ -133,3 +133,14 @@ executable WASM. For a new private Site seed the recovered v56 Python parts,
 the v43 fonts, and the required legacy objects as before, not new v58 parts.
 This is not the full preprocessing namespace, Sparse OneHotEncoder has not
 been verified, and scikit-learn KMeans remains out of scope.
+
+## L1 v59: held-out classification evaluation
+
+`bash recovery/restore-v59.sh YOUR_PRIVATE_SITE_PROJECT_ID NEW_EMPTY_DIRECTORY`
+restores the v59 Worker and runs one classification job: dense OneHotEncoder,
+DecisionTreeClassifier, and accuracy, confusion matrix and binary F1 from
+scikit-learn 1.9.1. The synthetic held-out example reports 3/4 correct,
+accuracy 0.75, confusion matrix [[1,0],[1,2]] and binary F1 0.8; these
+are smoke-test expectations, not a quality benchmark. The deployment
+reuses the same native WASM and pinned R2 objects as v58. No storage
+uploads, package-wide compatibility or sparse/large-input claims.
