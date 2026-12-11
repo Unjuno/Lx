@@ -88,3 +88,16 @@ wasi-python v0.1.7 build sources. The package initializer exposes
 `cKDTree(...).query(..., workers=1)`; this is not the full spatial package or a
 claim of threading support. Runtime limits and other package scopes are
 unchanged.
+
+## L1 v54: SciPy pairwise distances
+
+`bash recovery/restore-v54.sh YOUR_PRIVATE_SITE_PROJECT_ID NEW_EMPTY_DIRECTORY`
+restores the exact native binary, Worker, and pinned SciPy package data from the
+verified v52 distribution. It checks both the cross-set matrix from
+`scipy.spatial.distance.cdist` and the condensed within-set distances from
+`pdist` using the genuine SciPy 1.18.1 implementation.
+
+The tested scope is dense NumPy data and Euclidean distance. A dense `cdist`
+result grows with the product of the two point counts; large arrays and other
+metrics are not covered by the smoke test. The runtime limits are unchanged.
+The runtime restoration contains no private Site state.
