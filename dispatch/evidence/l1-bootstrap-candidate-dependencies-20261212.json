@@ -1,0 +1,32 @@
+{
+  "candidate_commit": "5854080dc4579857817f2d448c52633eaa56e71c",
+  "runtime_build": "a8db995fed08c4f0b9e81fa763e44b929080354c929ce404053160c78712caaf",
+  "source_sha256": "c9616897c9eca9a5c1023f5dc1b7e82502e0a8ceeea0e202fce47194182b5fcb",
+  "source_bytes": 918,
+  "missing_list_empty": true,
+  "scope": "import-symbol availability for candidate only, not archive execution",
+  "stop_observed": true,
+  "exit_code": 0,
+  "stdout_bytes": 200,
+  "stdout_truncated": false,
+  "fuel": 331858800,
+  "observations": {
+    "scipy._lib._array_api": {
+      "missing": []
+    },
+    "scipy._lib._docscrape": {
+      "missing": []
+    },
+    "scipy._lib._util": {
+      "missing": []
+    },
+    "scipy._external.array_api_extra": {
+      "missing": []
+    },
+    "betainc": {
+      "pass": true,
+      "value": 0.25
+    }
+  },
+  "source": "import importlib,json,math\ngroups={\n\"scipy._lib._array_api\":[\"xp_ravel\",\"xp_copy\",\"xp_promote\",\"is_dask\",\"is_jax\",\"_count_nonmasked\",\"is_torch\",\"is_lazy_array\",\"xp_capabilities\",\"xp_device\",\"xp_size\"],\n\"scipy._lib._docscrape\":[\"FunctionDoc\",\"Parameter\"],\n\"scipy._lib._util\":[\"_contains_nan\",\"AxisError\",\"_get_nan\"],\n\"scipy._external.array_api_extra\":[\"at\",\"apply_where\"]}\nout={}\nfor pkg,keys in groups.items():\n    try:\n        m=importlib.import_module(pkg)\n        out[pkg]={\"missing\":[k for k in keys if not hasattr(m,k)]}\n    except Exception as e:\n        out[pkg]={\"error\":type(e).__name__+\":\"+str(e)[:120]}\ntry:\n    from scipy.special import betainc\n    r=float(betainc(1.,1.,.25))\n    out[\"betainc\"]={\"pass\":math.isclose(r,.25,rel_tol=0.,abs_tol=1e-12),\"value\":r}\nexcept Exception as e:\n    out[\"betainc\"]={\"error\":type(e).__name__+\":\"+str(e)[:120]}\nprint(json.dumps(out,separators=(\",\",\":\"),allow_nan=False))\n"
+}
