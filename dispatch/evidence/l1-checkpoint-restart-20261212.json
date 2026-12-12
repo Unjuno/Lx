@@ -1,0 +1,82 @@
+{
+  "spec": {
+    "a": 48271,
+    "b": 17,
+    "initial": 42,
+    "mod": 2147483647,
+    "split": 7000,
+    "total": 20000,
+    "v": 1
+  },
+  "spec_sha256": "817216d0a4687af67a8ba3865ff7783241acb7118b8fcc491be526cc20989198",
+  "comparison": "whole stdout equals resumed stdout byte for byte; independent JavaScript BigInt agrees at both checkpoints",
+  "runtime_build": "a8db995fed08c4f0b9e81fa763e44b929080354c929ce404053160c78712caaf",
+  "distinct_job_ids": true,
+  "distinct_attempt_ids": true,
+  "limitations": "Synthetic short CPU jobs only. No process restoration, automatic replay, wall-time guarantee, or GB transfer.",
+  "jobs": [
+    {
+      "mode": "whole",
+      "ok": true,
+      "source_sha256": "8532b51c583a021813384f47395f04f658ff3910d35268e70a941845e7dd13ae",
+      "source_bytes": 723,
+      "value": {
+        "checkpoint": {
+          "pos": 20000,
+          "spec_sha": "817216d0a4687af67a8ba3865ff7783241acb7118b8fcc491be526cc20989198",
+          "value": 2069115142
+        },
+        "sha256": "9e34d058b31f2dfc07c3342257a508526d56d965a1def487f8ee282faaa13c72"
+      },
+      "stdout": "{\"checkpoint\":{\"pos\":20000,\"spec_sha\":\"817216d0a4687af67a8ba3865ff7783241acb7118b8fcc491be526cc20989198\",\"value\":2069115142},\"sha256\":\"9e34d058b31f2dfc07c3342257a508526d56d965a1def487f8ee282faaa13c72\"}\n",
+      "stdout_bytes": 202,
+      "fuel": 44293212,
+      "stop_observed": true,
+      "exit_code": 0,
+      "truncated": false,
+      "code": "import hashlib, json\nspec_text = '{\"a\":48271,\"b\":17,\"initial\":42,\"mod\":2147483647,\"split\":7000,\"total\":20000,\"v\":1}'\nspec = json.loads(spec_text)\nspec_sha = hashlib.sha256(spec_text.encode(\"ascii\")).hexdigest()\n\ndef stamp(position, value):\n    checkpoint = {\"pos\":position,\"spec_sha\":spec_sha,\"value\":value}\n    data = json.dumps(checkpoint,sort_keys=True,separators=(\",\",\":\")).encode(\"ascii\")\n    return {\"checkpoint\":checkpoint,\"sha256\":hashlib.sha256(data).hexdigest()}\n\ndef advance(position, value, goal):\n    for _ in range(position,goal):\n        value = (spec[\"a\"]*value + spec[\"b\"]) % spec[\"mod\"]\n    return stamp(goal,value)\n\nprint(json.dumps(advance(0,spec[\"initial\"],20000),sort_keys=True,separators=(\",\",\":\")))\n"
+    },
+    {
+      "mode": "prefix",
+      "ok": true,
+      "source_sha256": "1fe34f7048f2e310a92cf6aea443335eb66ac653344bb7f46cbd353f71d5d312",
+      "source_bytes": 722,
+      "value": {
+        "checkpoint": {
+          "pos": 7000,
+          "spec_sha": "817216d0a4687af67a8ba3865ff7783241acb7118b8fcc491be526cc20989198",
+          "value": 1751339411
+        },
+        "sha256": "1c4118a019eaec9195b60afb8359af7470cc063e0febdc484b73652c0bf2037b"
+      },
+      "stdout": "{\"checkpoint\":{\"pos\":7000,\"spec_sha\":\"817216d0a4687af67a8ba3865ff7783241acb7118b8fcc491be526cc20989198\",\"value\":1751339411},\"sha256\":\"1c4118a019eaec9195b60afb8359af7470cc063e0febdc484b73652c0bf2037b\"}\n",
+      "stdout_bytes": 201,
+      "fuel": 42696147,
+      "stop_observed": true,
+      "exit_code": 0,
+      "truncated": false,
+      "code": "import hashlib, json\nspec_text = '{\"a\":48271,\"b\":17,\"initial\":42,\"mod\":2147483647,\"split\":7000,\"total\":20000,\"v\":1}'\nspec = json.loads(spec_text)\nspec_sha = hashlib.sha256(spec_text.encode(\"ascii\")).hexdigest()\n\ndef stamp(position, value):\n    checkpoint = {\"pos\":position,\"spec_sha\":spec_sha,\"value\":value}\n    data = json.dumps(checkpoint,sort_keys=True,separators=(\",\",\":\")).encode(\"ascii\")\n    return {\"checkpoint\":checkpoint,\"sha256\":hashlib.sha256(data).hexdigest()}\n\ndef advance(position, value, goal):\n    for _ in range(position,goal):\n        value = (spec[\"a\"]*value + spec[\"b\"]) % spec[\"mod\"]\n    return stamp(goal,value)\n\nprint(json.dumps(advance(0,spec[\"initial\"],7000),sort_keys=True,separators=(\",\",\":\")))\n"
+    },
+    {
+      "mode": "resume",
+      "ok": true,
+      "source_sha256": "8d721ed764c6caec7255c7f7af8c70bdcdad09fd3c65ffedcc2cc1a629bae427",
+      "source_bytes": 1267,
+      "value": {
+        "checkpoint": {
+          "pos": 20000,
+          "spec_sha": "817216d0a4687af67a8ba3865ff7783241acb7118b8fcc491be526cc20989198",
+          "value": 2069115142
+        },
+        "sha256": "9e34d058b31f2dfc07c3342257a508526d56d965a1def487f8ee282faaa13c72"
+      },
+      "stdout": "{\"checkpoint\":{\"pos\":20000,\"spec_sha\":\"817216d0a4687af67a8ba3865ff7783241acb7118b8fcc491be526cc20989198\",\"value\":2069115142},\"sha256\":\"9e34d058b31f2dfc07c3342257a508526d56d965a1def487f8ee282faaa13c72\"}\n",
+      "stdout_bytes": 202,
+      "fuel": 43498293,
+      "stop_observed": true,
+      "exit_code": 0,
+      "truncated": false,
+      "code": "import hashlib, json\nspec_text = '{\"a\":48271,\"b\":17,\"initial\":42,\"mod\":2147483647,\"split\":7000,\"total\":20000,\"v\":1}'\nspec = json.loads(spec_text)\nspec_sha = hashlib.sha256(spec_text.encode(\"ascii\")).hexdigest()\n\ndef stamp(position, value):\n    checkpoint = {\"pos\":position,\"spec_sha\":spec_sha,\"value\":value}\n    data = json.dumps(checkpoint,sort_keys=True,separators=(\",\",\":\")).encode(\"ascii\")\n    return {\"checkpoint\":checkpoint,\"sha256\":hashlib.sha256(data).hexdigest()}\n\ndef advance(position, value, goal):\n    for _ in range(position,goal):\n        value = (spec[\"a\"]*value + spec[\"b\"]) % spec[\"mod\"]\n    return stamp(goal,value)\n\nprevious = json.loads('{\"checkpoint\":{\"pos\":7000,\"spec_sha\":\"817216d0a4687af67a8ba3865ff7783241acb7118b8fcc491be526cc20989198\",\"value\":1751339411},\"sha256\":\"1c4118a019eaec9195b60afb8359af7470cc063e0febdc484b73652c0bf2037b\"}')\nc = previous[\"checkpoint\"]\nif set(c) != {\"pos\",\"spec_sha\",\"value\"} or type(c[\"pos\"]) is not int or type(c[\"value\"]) is not int or c[\"pos\"] != spec[\"split\"] or c[\"spec_sha\"] != spec_sha or not 0 <= c[\"value\"] < spec[\"mod\"] or previous != stamp(c[\"pos\"],c[\"value\"]):\n    raise ValueError(\"invalid checkpoint\")\nprint(json.dumps(advance(c[\"pos\"],c[\"value\"],spec[\"total\"]),sort_keys=True,separators=(\",\",\":\")))\n"
+    }
+  ]
+}
