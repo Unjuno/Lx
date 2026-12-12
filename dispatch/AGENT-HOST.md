@@ -56,3 +56,11 @@ The restored source independently confirms that a retained successful matching r
 One short WASI job created an 82-byte, 2×2 RGB PNG. The owner-only MCP artifact read returned the actual resource bytes, matching an independent construction byte-for-byte and the producer's terminal receipt. Those same bytes were registered as immutable input with SHA-256 `6a184107ad10cafcbe1da86cab0279a48d1553f84ddb7c6a0ca1143f2c538e0c`.
 
 A different L1 job on the same WASI build read exactly 82 bytes from that immutable dataset, checked the length, signature, all chunk CRCs, dimensions, decompressed scanlines and whole SHA-256, then returned a complete successful receipt. Producer and consumer both reported stopped, exit 0 and no truncated streams. This is a verified client handoff for an opt-in PNG, not generic file export, an automated DAG, or a large-file test.
+
+## Read-only verification for an agent handoff
+
+1. Call `runner_request_receipt` with the original request ID (and its known fingerprint, if available). Only if the receipt is successful and stop is observed, read `runner_result` with the receipt's job ID. No submission is needed.
+2. Call `complete_wasi_handoff(receipt, reply, request_id=..., expected_build=...)` in [verify_text_result.py](verify_text_result.py). The caller must supply the trusted request ID and pinned L1 WASI build. Pass `expected_source_sha256` and/or `expected_fingerprint` independently when available. The helper links receipt/result and checks terminal completion and both full streams. It does not authenticate the source of a reply; use the owner-only connector.
+3. Missing, pending, mismatched, or truncated results do not go downstream. Do not turn validation failure into a submit.
+
+The helper passed the 15 existing stream cases, 23 handoff cases, and one receipt/result fixture derived from the live L1 handoff with identifiers replaced, all executed in one L1 WASI job. Repeat the synthetic cases with `python -c 'from dispatch.verify_text_result import cases,handoff_cases; print(cases(),handoff_cases())'`.
