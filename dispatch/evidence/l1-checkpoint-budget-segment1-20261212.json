@@ -1,0 +1,24 @@
+{
+  "stage": 1,
+  "plan": "2253d79e6397943c1294196e5b9a810b59201865",
+  "runtime_build": "a8db995fed08c4f0b9e81fa763e44b929080354c929ce404053160c78712caaf",
+  "source_sha256": "3959399ee4d7aaf0b4e00aee4c1ee58a53e6436edfcf7f0439643fdd539f0327",
+  "source_bytes": 630,
+  "source_recipe": "import hashlib, json\nSPEC='{\"a\":48271,\"b\":17,\"initial\":42,\"mod\":2147483647,\"segment\":1800000,\"total\":5400000,\"v\":1}'\ncfg=json.loads(SPEC)\nspec_sha=hashlib.sha256(SPEC.encode(\"ascii\")).hexdigest()\ndef checkpoint(pos,value):\n    c={\"pos\":pos,\"spec_sha\":spec_sha,\"value\":value}\n    raw=json.dumps(c,sort_keys=True,separators=(\",\",\":\")).encode(\"ascii\")\n    return {\"checkpoint\":c,\"sha256\":hashlib.sha256(raw).hexdigest()}\ndef advance(pos,value,goal):\n    for _ in range(pos,goal):\n        value=(48271*value+17)%2147483647\n    return checkpoint(goal,value)\nprint(json.dumps(advance(0,42,1800000),sort_keys=True,separators=(\",\",\":\")))\n",
+  "shared_recipe": "import hashlib, json\nSPEC='{\"a\":48271,\"b\":17,\"initial\":42,\"mod\":2147483647,\"segment\":1800000,\"total\":5400000,\"v\":1}'\ncfg=json.loads(SPEC)\nspec_sha=hashlib.sha256(SPEC.encode(\"ascii\")).hexdigest()\ndef checkpoint(pos,value):\n    c={\"pos\":pos,\"spec_sha\":spec_sha,\"value\":value}\n    raw=json.dumps(c,sort_keys=True,separators=(\",\",\":\")).encode(\"ascii\")\n    return {\"checkpoint\":c,\"sha256\":hashlib.sha256(raw).hexdigest()}\ndef advance(pos,value,goal):\n    for _ in range(pos,goal):\n        value=(48271*value+17)%2147483647\n    return checkpoint(goal,value)\n",
+  "spec_sha256": "8680c4bbe95801facbc6f3f6b63224e5ef47f282fae398a119f04e0402a53c5c",
+  "checkpoint_envelope": {
+    "checkpoint": {
+      "pos": 1800000,
+      "spec_sha": "8680c4bbe95801facbc6f3f6b63224e5ef47f282fae398a119f04e0402a53c5c",
+      "value": 793410659
+    },
+    "sha256": "059b0afd5a20657f2853f98ea687122e4cb03dedb7c1298edf32f59589112c8d"
+  },
+  "stdout_bytes": 203,
+  "stop_observed": true,
+  "exit_code": 0,
+  "truncated": false,
+  "fuel_used": 217668984,
+  "scope": "only first segment measured"
+}
