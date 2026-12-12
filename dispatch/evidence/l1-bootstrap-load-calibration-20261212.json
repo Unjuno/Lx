@@ -1,0 +1,32 @@
+{
+  "runtime_build": "a8db995fed08c4f0b9e81fa763e44b929080354c929ce404053160c78712caaf",
+  "dependency_sha256": "6f0755f9ac0037a64edf547bf34b02e5d1e37d2767928ead8c6e1b2ded25fc1b",
+  "source_sha256": "a35638f3b799b73e793c4e0244882538ba6a868da7b61f7dcb3b0b8725a3ab87",
+  "fuel": 346010528,
+  "stdout_bytes": 75,
+  "stop_observed": true,
+  "exit_code": 0,
+  "truncated": false,
+  "scope": "256 values; 512 and 1024 resamples in same L1 job. Does not establish 4096.",
+  "oracle": {
+    "512": [
+      118.45,
+      137.46738281249998
+    ],
+    "1024": [
+      118.610546875,
+      137.3720703125
+    ]
+  },
+  "observations": {
+    "512": [
+      118.45,
+      137.4673828125
+    ],
+    "1024": [
+      118.61054687500001,
+      137.3720703125
+    ]
+  },
+  "source": "import json\nfrom lx_bootstrap import percentile_mean\na=[float(i) for i in range(1,257)]\nprint(json.dumps({str(n):percentile_mean(a,n_resamples=n,seed=172) for n in (512,1024)},separators=(\",\",\":\"),allow_nan=False))\n"
+}
