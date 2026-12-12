@@ -24,3 +24,12 @@ Only one-dimensional count, sum, and mean were verified. Other statistics, multi
 ## Existing joblib: serial mode verified (2026-12-13 JST)
 
 The regular L1 capability manifest did not list joblib, but the pinned L1 build already contained joblib 1.6.0. A real import and an ordered `Parallel(n_jobs=1)` calculation returned `[0,1,4,9]` with `JOBLIB_MULTIPROCESSING=0` set before import. This documents existing support; no new archive was installed for joblib. Threads, multiple processes, pickle and memory mapping were not tested or enabled by this check.
+
+## PyYAML 6.0.4: opt-in YAML experiment configuration (2026-12-13 JST)
+
+Built from [PyYAML's official tag commit](https://github.com/yaml/pyyaml/commit/575f0e87bcc3b95f4df8da4aaddb0bef4e4553fc). Original pure-Python files from `lib/yaml/` were packaged as `yaml/*.py` with the upstream LICENSE copied unchanged to `yaml/LICENSE.txt`. All 18 files were checked against their Git blob identifiers; deflate level 9 and normalized ZIP timestamps as above. No binary extensions were included.
+
+- Dependency ZIP: 41573 bytes, ID / SHA-256 `065b31f574db09ef51b2ba3ea5fe27d83cbc75923aaf94050f0de4f7b5e66915`.
+- Pass this ID in `inputs.dependency_ids` with `runner_submit_site_wasi`. Use `yaml.safe_load` and `yaml.safe_dump` for data-only configuration.
+- Fixed L1 test parsed nested configuration with list, boolean and numeric settings, serialized and parsed back the same values, and rejected an unknown tag. The receiver identified PyYAML 6.0.4 with LibYAML disabled. Fuel: 94,696,904. This is not a general untrusted-content hardening claim.
+- An early candidate with an extensionless license filename was rejected by the dependency ZIP policy before user code ran. The verified ZIP uses the supported text filename and preserves the full license.
