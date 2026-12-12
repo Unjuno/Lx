@@ -8,7 +8,7 @@ ChatGPT Sites の本人限定 MCP で動かす短時間の研究用 CPU/Python �
 
 - **依存ライブラリ。** [ジョブ単位の依存ZIP手順](dispatch/FLEET.md#verified-opt-in-profiles-on-l1-v68)に、cmaes 0.13.1の2変数・128評価と、`lx_bootstrap.percentile_mean` の固定入力での検証を掲載しています。後者は上限付きの平均パーセンタイル区間専用で、`scipy.stats` 全体ではありません。既定ランタイムには追加していません。
 - **ジョブ間の小配列。** [L1のレシートから176 BのNPYを復元し、別のL1ジョブへ渡して計算](dispatch/evidence/l1-small-array-chain-20261213.json)しました。標準出力の完全性を確認して手元で変換・登録する経路です。サイトが任意形式のファイルを直接出力する機能や、自動パイプラインではありません。
-- **外部MCPの転送。** [1 MiBを512 KiBから再開](dispatch/evidence/l1-one-mib-mcp-pause-resume-20261213.json)。先頭の再送なし、サーバーが検証した全体SHA-256と、境界32 Bの外部読戻しを照合しました。この1 MiB試験では回線断・別プロセスでの再開・全バイト読戻しは試験していません。
+- **外部MCPの転送。** [1 MiBを512 KiBから再開](dispatch/evidence/l1-one-mib-mcp-pause-resume-20261213.json)。先頭の再送なし、サーバーが検証した全体SHA-256と、境界32 Bの外部読戻しを照合しました。その後、同じ保存データを別の確認回で[全バイト読み戻し](dispatch/evidence/l1-one-mib-mcp-full-read-20261213.json)、独立計算のSHA-256と一致しました。1 MiBでの回線断や別プロセスからの再開は試験していません。
 
 **まだ確認できていないこと。** 1 MiB超を扱う本人認証付きバイナリHTTPの外部転送、8 MiB超の索引付き範囲、GB級入力、長時間の単一ジョブ、PyTorchなどのネイティブ拡張の実行時導入。現在の上限はWASIメモリ96 MiB、650,000,000 fuel、標準出力4,000 Bです。複製は[合格判定](recovery/replica/README.md)に従い、L2〜L10を作るだけでCPU性能が増えるとはみなしません。
 
