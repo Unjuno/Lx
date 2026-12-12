@@ -1,0 +1,80 @@
+{
+  "baseline_source_commit": "31190363a629299d35b73d63a2e9685a918c6694",
+  "reference_path": "recovery/performance/l1-v68-reference.json",
+  "recorded_on_utc": "2026-12-12",
+  "site": "L1",
+  "runtime_build": "a8db995fed08c4f0b9e81fa763e44b929080354c929ce404053160c78712caaf",
+  "python": "3.15.2",
+  "workloads": {
+    "linear_and_attention": {
+      "source_sha256": "131a49fa0d3123c55673cf3be301b14d07f4f932554e5c1d3c8de91dddecc2f8",
+      "legacy_reference_fuel": 309029371,
+      "repeats": [
+        {
+          "repeat": 1,
+          "stdout_matches_reference": true,
+          "exit_code": 0,
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "stop_observed": true,
+          "fuel_used": 309078918,
+          "recorded_execution_ms": 1904
+        },
+        {
+          "repeat": 2,
+          "stdout_matches_reference": true,
+          "exit_code": 0,
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "stop_observed": true,
+          "fuel_used": 309158171,
+          "recorded_execution_ms": 1534
+        }
+      ],
+      "fuel_range": [
+        309029371,
+        309158171
+      ],
+      "fuel_median": 309078918,
+      "fuel_span_pct_of_median": 0.041672204896226535
+    },
+    "fft_root_ode": {
+      "source_sha256": "d20d0e408a88fa82bd89b255e0932c044428b5c38e94163c1a0ba3a6b05e7716",
+      "legacy_reference_fuel": 435535457,
+      "repeats": [
+        {
+          "repeat": 1,
+          "stdout_matches_reference": true,
+          "exit_code": 0,
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "stop_observed": true,
+          "fuel_used": 435609892,
+          "recorded_execution_ms": 632
+        },
+        {
+          "repeat": 2,
+          "stdout_matches_reference": true,
+          "exit_code": 0,
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "stop_observed": true,
+          "fuel_used": 435615145,
+          "recorded_execution_ms": 347
+        }
+      ],
+      "fuel_range": [
+        435535457,
+        435615145
+      ],
+      "fuel_median": 435609892,
+      "fuel_span_pct_of_median": 0.018293432142720948
+    }
+  },
+  "interpretation": [
+    "Two additional jobs per workload; n=3 including the original reference.",
+    "Fuel is an instruction budget metric, not wall-clock time. Recorded execution time is the runner interval, not end-to-end latency or a latency SLA.",
+    "This measures repeatability on the same build only. Future changes must repeat both sources, verify numerical equality within the specified tolerances, compare fuel across repeated runs and report latency separately. A fuel increase outside the observed L1 range triggers investigation, not a statistical verdict.",
+    "No production code or configured limits changed. No claim for other workloads, imports, sites, throughput or fleet performance."
+  ]
+}
