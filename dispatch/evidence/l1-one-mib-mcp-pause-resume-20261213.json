@@ -1,0 +1,105 @@
+{
+  "scope": "One exact 1 MiB ASCII synthetic fixture over owner-only L1 MCP, paused between two tool batches. No physical disconnect, separate client's power-cut, or independent full byte re-download. The server reread and verified the entire object at finish; external sample covers only 32 bytes across resume boundary.",
+  "runtime_build": "a8db995fed08c4f0b9e81fa763e44b929080354c929ce404053160c78712caaf",
+  "generator": "ASCII alphabet ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_; for zero-based i: alphabet[(31*i+17*(i//256)+7*(i//65536)) mod 64]",
+  "bytes": 1048576,
+  "whole_sha256": "9d8c88dda2985f8afbf8600ea4cffad54b14f3d0fe5be3be29838b2cd5b79b4e",
+  "chunk_bytes": 65536,
+  "append_attempts": 16,
+  "transfer_calls_excluding_build_check": 20,
+  "pause_at_confirmed_offset": 524288,
+  "resume_first_offset": 524288,
+  "server_finish_state": "verified",
+  "server_verified_dataset_id": "9d8c88dda2985f8afbf8600ea4cffad54b14f3d0fe5be3be29838b2cd5b79b4e",
+  "final_offset": 1048576,
+  "append_receipts": [
+    {
+      "offset": 0,
+      "confirmed": 65536,
+      "sha256": "fede701e7b71fa458e85bd55c419290981940840e3b751ffacae390e2a65261d"
+    },
+    {
+      "offset": 65536,
+      "confirmed": 131072,
+      "sha256": "32eb0f7ce83c71b1f46985e6a1e098a8dbe7907f50a36aa3c66701d0f1b04f16"
+    },
+    {
+      "offset": 131072,
+      "confirmed": 196608,
+      "sha256": "0221a00514dfd19a793d883b7fb3e4d5f72ae761661bc9515f35d75eda8c693a"
+    },
+    {
+      "offset": 196608,
+      "confirmed": 262144,
+      "sha256": "cdbd27df1bef4d4c19ba67b159041269e00e390696bfed3f6ced466f97787080"
+    },
+    {
+      "offset": 262144,
+      "confirmed": 327680,
+      "sha256": "847e351fd72f99302ea422b75289fa743f09484bb818f1ae20f71e900bef4895"
+    },
+    {
+      "offset": 327680,
+      "confirmed": 393216,
+      "sha256": "cbce633580f23395739f5fee3ecdd464d86a80352ced139b79f3842eb9d6879f"
+    },
+    {
+      "offset": 393216,
+      "confirmed": 458752,
+      "sha256": "11cc5172adc5bfcca6d37237f07af05ab6586574226cb6299a79d3df76abe35b"
+    },
+    {
+      "offset": 458752,
+      "confirmed": 524288,
+      "sha256": "2591b7b4f5c32d687517f73ae103858570392067026aaa92ed0f8f04dc190521"
+    },
+    {
+      "offset": 524288,
+      "confirmed": 589824,
+      "sha256": "05e3d055c55b4f5922f59f4fad7cef891f7c4c178ed17faa4714a1785930c953"
+    },
+    {
+      "offset": 589824,
+      "confirmed": 655360,
+      "sha256": "e910bc1eed62a5288d7ef0e0a0bf189acd7e1918c90648ea72562d010b939fb8"
+    },
+    {
+      "offset": 655360,
+      "confirmed": 720896,
+      "sha256": "982c61f7be48930fa62d51257bfd9bba3a5057ec62fa43c35645c2d5d4db8303"
+    },
+    {
+      "offset": 720896,
+      "confirmed": 786432,
+      "sha256": "5339b7308a1344a75e335c501d91061890cd80b9b542ce27e40e4cfee0524fd0"
+    },
+    {
+      "offset": 786432,
+      "confirmed": 851968,
+      "sha256": "e26963e86d3bf04e690a474c22816eb6f77d101d2913cecddb58c68646976936"
+    },
+    {
+      "offset": 851968,
+      "confirmed": 917504,
+      "sha256": "4fe268fe8f0f538e61956be8269efcfba893cd65de0e110755076f9987d0eccb"
+    },
+    {
+      "offset": 917504,
+      "confirmed": 983040,
+      "sha256": "f84458ac80b2d75d7119a94eba02faa55dc86a203e1b7e22b1bbdf4403c03746"
+    },
+    {
+      "offset": 983040,
+      "confirmed": 1048576,
+      "sha256": "32548eb086e2c06f1bab5b4fede356284318c25fc990eb972fb57533681de8bf"
+    }
+  ],
+  "independent_boundary_read": {
+    "offset_bytes": 524272,
+    "bytes": 32,
+    "sha256": "d84d21aebd0da9c229ed19b9584de23178bd91541637b05e642349af664edc2f",
+    "observed_ascii": "wPuNsLqJoHmFkDiB4X2V0TyRwPuNsLqJ",
+    "exact_match": true
+  },
+  "independent_fixture_verification": "Python hashlib matched JS generator, whole and all 16 SHA-256 values and boundary bytes before transfer"
+}
