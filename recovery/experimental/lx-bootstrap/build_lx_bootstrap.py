@@ -32,7 +32,10 @@ def percentile_mean(values, *, n_resamples=999, seed=0):
     result = _upstream_bootstrap((arr,), np.mean, method="percentile",
                                 batch=64, n_resamples=n_resamples,
                                 rng=np.random.default_rng(seed))
-    return float(result.confidence_interval.low), float(result.confidence_interval.high)
+    bounds = (float(result.confidence_interval.low), float(result.confidence_interval.high))
+    if not np.isfinite(bounds).all():
+        raise ValueError("nonfinite bootstrap confidence interval")
+    return bounds
 '''
 
 def replace_once(text, old, new):
