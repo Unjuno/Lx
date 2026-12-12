@@ -1,0 +1,53 @@
+{
+  "target": "L1 CPU WASI; observations only, no fleet or latency claim",
+  "runtime_build": "a8db995fed08c4f0b9e81fa763e44b929080354c929ce404053160c78712caaf",
+  "controlling_conditions": [
+    "exact source SHA and runtime build",
+    "one previously idle Site slot; each workload fresh",
+    "quality gate: finite, identical task results within tolerance (exact FFT bin)",
+    "resource gate candidate: collect at least three runs before claiming comparable fuel; treat wall time separately, do not infer end-to-end speed"
+  ],
+  "workloads": {
+    "linear_and_attention": {
+      "source": "import numpy as np,json\nfrom scipy.linalg import solve\nx=solve([[3.,1.],[1.,2.]],[9.,8.])\nassert np.allclose(x,[2.,3.])\nz=np.array([[2.,1.],[0.,3.]])\na=np.exp(z-z.max(axis=1,keepdims=True));a/=a.sum(axis=1,keepdims=True)\nassert np.allclose(a.sum(axis=1),1.)\nprint(json.dumps({'numpy':np.__version__,'scipy_solve':x.tolist(),'attention_row_sums':a.sum(axis=1).tolist()}))",
+      "source_sha256": "131a49fa0d3123c55673cf3be301b14d07f4f932554e5c1d3c8de91dddecc2f8",
+      "std_output": {
+        "numpy": "2.5.4",
+        "scipy_solve": [
+          2.000000000000001,
+          2.9999999999999996
+        ],
+        "attention_row_sums": [
+          1,
+          1.0000000000000002
+        ]
+      },
+      "result_bytes": 124,
+      "python": "3.15.2",
+      "fuel_used": 309029371,
+      "fuel_limit": 650000000,
+      "stop_observed": true,
+      "exit_code": 0
+    },
+    "fft_root_ode": {
+      "source": "import json, numpy as np\nfrom scipy.optimize import brentq\nfrom scipy.integrate import solve_ivp\nx=np.sin(2*np.pi*5*np.arange(128)/128)\npeak=int(np.argmax(np.abs(np.fft.rfft(x))))\nroot=brentq(lambda x:x*x-2,1,2)\nsol=solve_ivp(lambda t,y:-y,(0,1),[1.],t_eval=[1.],rtol=1e-6,atol=1e-8)\nend=float(sol.y[0,-1])\nassert peak==5 and abs(root-2**.5)<1e-9 and sol.success and abs(end-np.exp(-1))<1e-5\nprint(json.dumps({'fft_peak_bin':peak,'brent_root':root,'ode_final':end}))",
+      "source_sha256": "d20d0e408a88fa82bd89b255e0932c044428b5c38e94163c1a0ba3a6b05e7716",
+      "std_output": {
+        "fft_peak_bin": 5,
+        "brent_root": 1.4142135623731364,
+        "ode_final": 0.36787953747686897
+      },
+      "result_bytes": 88,
+      "python": "3.15.2",
+      "fuel_used": 435535457,
+      "fuel_limit": 650000000,
+      "stop_observed": true,
+      "exit_code": 0
+    }
+  },
+  "negative_control": {
+    "batch": "import 9 modules including unsupported submodules and torch; this batch reports no individual availability because it exhausted fuel",
+    "termination": "fuel_exhausted",
+    "fuel_used": 650000000
+  }
+}
