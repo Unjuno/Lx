@@ -44,3 +44,9 @@ Two different harmless WASI requests were submitted once each through owner-only
 - A was accepted as queued and later stopped successfully. Its stdout `A 2861214720` matched the independent sum-of-squares formula for 0 through 2047. The receipt reported no stdout truncation.
 - B returned `busy` with `active_state: running` and the active job ID equal to A's. No job ID was issued for B. The subsequent read-only lookup of B's request ID reported `receipt_not_found` with `safe_to_retry: false`. We did not resubmit B.
 - The response naming A is the overlap evidence. Receipt absence alone is not permission to retry. This check does not prove fairness, behavior under load or host loss, or long-term retention.
+
+## L1 acceptance evidence: completed request replay (2026-12-13 JST)
+
+For request A above, first recover the retained, stopped, successful receipt using its exact request fingerprint. Then submit the exact same source with the same request ID once. The live response returned `dispatch: not_needed` and preserved job ID, attempt ID, launch-commit timestamp and finish timestamp. No new run was dispatched.
+
+The restored source independently confirms that a retained successful matching request cannot reach launch; a different fingerprint conflicts. A *queued* matching request may dispatch, so a read-only request receipt lookup remains the safe first response to a lost acknowledgment. This test is not permission to retry unknown requests and does not establish retention duration or behavior after host loss.
