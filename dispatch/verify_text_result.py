@@ -35,6 +35,46 @@ def complete_output(reply):
     return result["stdout"], result["stderr"]
 
 
+def _sha256_hex(value):
+    return isinstance(value, str) and len(value) == 64 and all(c in "0123456789abcdef" for c in value)
+
+
+def complete_wasi_handoff(receipt, reply, *, request_id, expected_build, expected_source_sha256=None,
+                          expected_fingerprint=None):
+    """Validate a stopped L1 WASI request receipt and result; never dispatch.
+
+    request_id and expected_build must come from the caller's own pins.
+    For provenance beyond linking the two replies, pass the independently
+    known source SHA-256 and/or request fingerprint.
+    """
+    if not isinstance(receipt, dict) or not isinstance(reply, dict):
+        raise ValueError("missing receipt or reply")
+    if not isinstance(request_id, str) or not request_id or receipt.get("request_id") != request_id:
+        raise ValueError("request ID mismatch")
+    if receipt.get("site") != "L1" or reply.get("site") != "L1":
+        raise ValueError("wrong site")
+    if receipt.get("state") != "succeeded" or receipt.get("stop_observed") is not True:
+        raise ValueError("request not stopped and successful")
+    for key in ("job_id", "attempt_id"):
+        value = receipt.get(key)
+        if not isinstance(value, str) or not value or reply.get(key) != value:
+            raise ValueError(key + " missing or mismatched")
+    manifest = reply.get("execution_manifest")
+    if not isinstance(manifest, dict) or manifest.get("schema") != "l1.execution/v1" or manifest.get("runtime") != "site-wasi-python":
+        raise ValueError("missing or incompatible WASI manifest")
+    if not _sha256_hex(expected_build) or manifest.get("runtime_build") != expected_build:
+        raise ValueError("runtime build mismatch")
+    digest = manifest.get("source_sha256")
+    if not _sha256_hex(digest) or (expected_source_sha256 is not None and digest != expected_source_sha256):
+        raise ValueError("source digest missing or mismatched")
+    fingerprint = receipt.get("request_fingerprint")
+    if not _sha256_hex(fingerprint) or manifest.get("request_fingerprint") != fingerprint:
+        raise ValueError("request fingerprint missing or mismatched")
+    if expected_fingerprint is not None and fingerprint != expected_fingerprint:
+        raise ValueError("request fingerprint differs from caller pin")
+    return complete_output(reply)
+
+
 # Executable contract checks: output boundaries match the L1 v68 probe.
 import copy, json
 def receipt(text="あ"*1333, err="界"*666):
@@ -67,5 +107,44 @@ def cases():
         bad=copy.deepcopy(good);bad[k]=v;rejects(bad)
     assert complete_output(receipt("",""))==("","")
     return 15
+def handoff_cases():
+    build, source, fingerprint = "a"*64, "b"*64, "c"*64
+    req = {"site":"L1","request_id":"fixture","job_id":"j","attempt_id":"a",
+           "request_fingerprint":fingerprint,"state":"succeeded","stop_observed":True}
+    out = receipt("あ", "")
+    out.update(site="L1",job_id="j",attempt_id="a",execution_manifest={
+        "schema":"l1.execution/v1","runtime":"site-wasi-python","runtime_build":build,
+        "source_sha256":source,"request_fingerprint":fingerprint})
+    def verify(r, o, **kwargs):
+        return complete_wasi_handoff(r,o,request_id="fixture",expected_build=build,**kwargs)
+    assert verify(req,out,expected_source_sha256=source,expected_fingerprint=fingerprint)==("あ","")
+    bad = [
+        ("req","request_id","other"),("req","site","L2"),("req","stop_observed",False),
+        ("req","state","running"),("req","job_id",""),("req","attempt_id",None),
+        ("req","request_fingerprint","D"*64),("req","request_fingerprint","d"*64),
+        ("out","job_id","j2"),("out","attempt_id","a2"),("out","stop_observed",False),
+        ("out","site","L2"),("manifest","runtime","python"),("manifest","runtime_build","d"*64),
+        ("manifest","source_sha256",None),("manifest","request_fingerprint","d"*64),
+        ("result","stdout_truncated",True),("result","stdout_total_bytes",2),
+        ("result","exit_code",1),("result","termination","timeout"),
+    ]
+    for where,key,value in bad:
+        a,b=copy.deepcopy(req),copy.deepcopy(out)
+        target={"req":a,"out":b,"manifest":b["execution_manifest"],"result":b["result"]}[where]
+        target[key]=value
+        try:
+            verify(a,b)
+        except ValueError:
+            continue
+        raise AssertionError((where,key,"accepted"))
+    for kwargs in (dict(expected_source_sha256="d"*64),dict(expected_fingerprint="d"*64)):
+        try:
+            verify(req,out,**kwargs)
+        except ValueError:
+            continue
+        raise AssertionError("wrong caller pin accepted")
+    return 1+len(bad)+2
+
+
 if __name__=="__main__":
     print(json.dumps({"cases":cases(),"passed":True}))
