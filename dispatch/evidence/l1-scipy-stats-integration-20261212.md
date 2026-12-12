@@ -6,7 +6,7 @@ Live v68 on build `a8db995fed08c4f0b9e81fa763e44b929080354c929ce404053160c78712c
 
 - SciPy v1.18.1 [public package initializer](https://github.com/scipy/scipy/blob/v1.18.1/scipy/stats/__init__.py#L565-L612) imports large statistical, distribution, QMC and related submodules eagerly. Adding the whole directory to a pure Python ZIP does not provide this interface.
 - [`_stats_py.py`](https://github.com/scipy/scipy/blob/v1.18.1/scipy/stats/_stats_py.py#L34-L85) imports `scipy.optimize.milp`, `LinearConstraint`, elementwise root finding, distributions, `_stats` and `_stats_pythran` even when only the one-sample t-test is called. The t-test's Student-t CDF uses `special.stdtr`. [Meson](https://github.com/scipy/scipy/blob/v1.18.1/scipy/stats/meson.build) builds `_stats` from Cython and handles the Pythran module separately. None of these native extensions can be added by Python zipimport alone.
-- [`_resampling.py`](https://github.com/scipy/scipy/blob/v1.18.1/scipy/stats/_resampling.py#L1-L27) is Python but imports shared SciPy utilities, Array API glue, and `special.ndtr/ndtri`. Bootstrap's BCa path also uses the public stats namespace in addition to those imports. Do not label a percentile-only result as BCa.
+- [`_resampling.py`](https://github.com/scipy/scipy/blob/v1.18.1/scipy/stats/_resampling.py#L1-L27) is Python but imports shared SciPy utilities, Array API glue, and `special.ndtr/ndtri`. The module imports the public stats namespace; the BCa calculation itself uses normal CDF/quantile functions and jackknife resampling. Do not label a percentile-only result as BCa.
 
 ## Implementation order and stop gates
 
