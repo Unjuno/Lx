@@ -1,0 +1,46 @@
+{
+  "scope": "L1 v68; sequential same-site authenticated MCP; transport was captured small JSON only, no automatic dependency or large-file capability inferred.",
+  "runtime_build": "a8db995fed08c4f0b9e81fa763e44b929080354c929ce404053160c78712caaf",
+  "generator": {
+    "source": "import json,numpy as np\nfrom sklearn.linear_model import LinearRegression\nx=np.arange(5,dtype=float).reshape(-1,1); y=2*x[:,0]+1\nm=LinearRegression().fit(x,y)\np=m.predict(x)\nassert np.allclose(m.coef_,[2]) and abs(m.intercept_-1)<1e-10 and np.allclose(p,y)\nprint(json.dumps({'x':x[:,0].tolist(),'prediction':p.tolist(),'slope':float(m.coef_[0]),'intercept':float(m.intercept_)}))\n",
+    "result": {
+      "x": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "prediction": [
+        0.9999999999999991,
+        2.9999999999999996,
+        5,
+        7.000000000000001,
+        9
+      ],
+      "slope": 2.0000000000000004,
+      "intercept": 0.9999999999999991
+    },
+    "fuel": 574820810
+  },
+  "renderer": {
+    "source": "import json,os,io,hashlib\nfrom matplotlib.figure import Figure\nfrom matplotlib.backends.backend_agg import FigureCanvasAgg\ndata=json.loads(\"{\\\"x\\\":[0,1,2,3,4],\\\"prediction\\\":[0.9999999999999991,2.9999999999999996,5,7.000000000000001,9],\\\"slope\\\":2.0000000000000004,\\\"intercept\\\":0.9999999999999991}\")\nf=Figure(figsize=(2.5,1.5),dpi=72);FigureCanvasAgg(f);a=f.subplots()\na.plot(data[\"x\"],data[\"prediction\"],marker=\"o\");a.set_xticks([]);a.set_yticks([])\nb=io.BytesIO();f.savefig(b,format=\"png\");p=b.getvalue()\nassert p.startswith(b\"\\x89PNG\\r\\n\\x1a\\n\") and len(p)<65536\nwith os.fdopen(int(os.environ[\"L1_ARTIFACT_FD\"]),\"wb\",closefd=False) as out: out.write(p)\nprint(json.dumps({\"bytes\":len(p),\"sha256\":hashlib.sha256(p).hexdigest()}))\n",
+    "inputs": {
+      "artifact": "png"
+    },
+    "fuel": 377965754,
+    "artifact": {
+      "sha256": "d3fbf4ea13f283fa159b394eeb044a57a16b93fd5b711a500983a018ef0e2c2d",
+      "bytes": 2351,
+      "width": 180,
+      "height": 108,
+      "verified": "PNG bytes read back, independently SHA-256 verified"
+    }
+  },
+  "reproduction": [
+    "Submit generator first and require exit 0 and stop observed; parse result stdout.",
+    "Compare numerical result with y=2x+1 and feed only captured JSON into renderer's data assignment; submit renderer with inputs.artifact=png.",
+    "Retrieve via artifact read, verify PNG header, size, dimensions and digest. Resource use and digest are observations on the fixed build, not guaranteed elsewhere."
+  ],
+  "limits": "Two fresh jobs; no claim that a single combined job works, no fleet, no runtime/policy change."
+}
