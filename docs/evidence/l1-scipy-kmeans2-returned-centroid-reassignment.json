@@ -1,0 +1,64 @@
+{
+  "scope": "Existing private L1, pinned one-dimensional float64 example, one iteration. This is not a claim about all versions, all scipy.cluster or scikit-learn.",
+  "runtime_build": "a8db995fed08c4f0b9e81fa763e44b929080354c929ce404053160c78712caaf",
+  "source_sha256": "fdd859f2ebd0a8a9cc4c3131144a0f513cc4e75f2303aecbeb263aa46e78d32a",
+  "source": "import json\nimport numpy as np\nimport scipy\nfrom scipy.cluster.vq import kmeans2,vq\nx=np.array([0.,4.,6.,30.],dtype=np.float64)\ninit=np.array([0.,10.],dtype=np.float64)\nc,labels=kmeans2(x,init,iter=1,minit=\"matrix\",missing=\"raise\")\nfinal,dist=vq(x,c)\nprint(json.dumps({\"scipy\":scipy.__version__,\"centroids\":c.tolist(),\"fit_labels\":labels.tolist(),\"final_labels\":final.tolist(),\"sse_fit\":float(np.sum((x-c[labels])**2)),\"sse_final\":float(np.sum(dist**2))},separators=(\",\",\":\"),allow_nan=False))\n",
+  "exit_code": 0,
+  "stop_observed": true,
+  "truncated": false,
+  "fuel": 373654992,
+  "stdout_bytes": 124,
+  "oracle": {
+    "data": [
+      0,
+      4,
+      6,
+      30
+    ],
+    "initial_centroids": [
+      0,
+      10
+    ],
+    "centroids": [
+      2,
+      18
+    ],
+    "fit_labels": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "final_labels": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "sse_fit": 296,
+    "sse_final": 168
+  },
+  "observation": {
+    "scipy": "1.18.1",
+    "centroids": [
+      2,
+      18
+    ],
+    "fit_labels": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "final_labels": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "sse_fit": 296,
+    "sse_final": 168
+  },
+  "recommendation": "Preserve kmeans2 labels when reproducing that step. If nearest-centroid labels and distances for the returned final centroids are required, run scipy.cluster.vq.vq(data, centroids). This reassigns but does not refit centres.",
+  "docs": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.cluster.vq.vq.html"
+}
