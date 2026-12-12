@@ -33,3 +33,15 @@ Built from [PyYAML's official tag commit](https://github.com/yaml/pyyaml/commit/
 - Pass this ID in `inputs.dependency_ids` with `runner_submit_site_wasi`. Use `yaml.safe_load` and `yaml.safe_dump` for data-only configuration.
 - Fixed L1 test parsed nested configuration with list, boolean and numeric settings, serialized and parsed back the same values, and rejected an unknown tag. The receiver identified PyYAML 6.0.4 with LibYAML disabled. Fuel: 94,696,904. This is not a general untrusted-content hardening claim.
 - An early candidate with an extensionless license filename was rejected by the dependency ZIP policy before user code ran. The verified ZIP uses the supported text filename and preserves the full license.
+
+## Munkres 1.1.4: opt-in minimum-cost assignment (2026-12-13 JST)
+
+The [author's tagged release](https://github.com/bmc/munkres/tree/ac8af9e3b6093e4be8e3935829bc7d7fc45a84d2) was used, not another package-index release. Packaged the unchanged single Python module with the original copyright/license notice and the complete Apache-2.0 license. No runtime replacement.
+
+- Dependency ZIP: 31682 bytes; ID/SHA-256 `a05654febe0e36b7c231763b4354c7d4d3a7369af71819616152f8c07a30878d`. Source SHA-256 `5653f10006d833bbe29f298bd673bf5b32a4eef0b179df5ae28f97a2d21ca551`.
+- Use the ID in `inputs.dependency_ids`; `from munkres import Munkres` then `Munkres().compute(cost_matrix)`.
+- In L1 the 3-by-4 matrix `[[9,2,7,8],[6,4,3,7],[5,8,1,8]]` gave `[(0,1),(1,0),(2,2)]`, total 9. A separate brute-force enumeration of the 24 possible column choices gave the same minimum. No claim of performance at scale or parity with SciPy's whole optimization package.
+
+## Patsy scope check
+
+[Patsy 1.0.2 is already recorded as a restored pinned dependency](https://github.com/Unjuno/Lx/commit/159d3e21160a17c20c44940e234596c06c24ed5f). Do not count it as newly added. The official 1.0.3 is a separate optional upgrade; it has not been added or verified on L1.
