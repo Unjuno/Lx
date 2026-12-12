@@ -1,0 +1,68 @@
+{
+  "scope": "One synthetic fixture, NumPy plus bundled Matplotlib only, no optional ZIP or result-file transfer. SVG was rendered and parsed in the guest; only its length and digest were returned.",
+  "runtime_build": "a8db995fed08c4f0b9e81fa763e44b929080354c929ce404053160c78712caaf",
+  "source_sha256": "970b329d563aaec5d24e89efe17158d46871f5b7be4492e81f2aba88a4996c27",
+  "source": "import hashlib,io,json\nimport xml.etree.ElementTree as ET\nimport numpy as np\nimport matplotlib as mpl\nmpl.use(\"Agg\")\nimport matplotlib.pyplot as plt\nfrom itertools import product\na=np.array(list(product((-.75,-.25,.25,.75),repeat=2)))\nedges=np.arange(-1,1.25,.5)\njoint,*_=np.histogram2d(a[:,0],a[:,1],bins=(edges,edges))\nmx=np.histogram(a[:,0],edges)[0];my=np.histogram(a[:,1],edges)[0]\nmedian=np.median(a,axis=0)\nif joint.tolist()!=[[1]*4]*4 or list(mx)!=[4]*4 or list(my)!=[4]*4 or list(median)!=[0.,0.]:\n    raise ValueError(\"distribution did not match independent fixture\")\nwith mpl.rc_context({\"svg.fonttype\":\"none\",\"svg.hashsalt\":\"lx-fixed-viz-v1\",\"text.usetex\":False}):\n    fig,axs=plt.subplots(2,2,figsize=(4,4))\n    axs[0,0].hist(a[:,0],bins=edges)\n    axs[0,0].set_xlabel(\"Alpha posterior\")\n    axs[0,1].set_axis_off()\n    axs[1,0].imshow(joint.T,origin=\"lower\",extent=(-1,1,-1,1))\n    axs[1,0].set_title(\"Joint distribution\")\n    axs[1,1].hist(a[:,1],bins=edges)\n    axs[1,1].set_xlabel(\"Beta posterior\")\n    b=io.BytesIO()\n    fig.savefig(b,format=\"svg\",metadata={\"Date\":None})\n    plt.close(fig)\nraw=b.getvalue()\nroot=ET.fromstring(raw)\nlabels=[\"Alpha posterior\",\"Beta posterior\",\"Joint distribution\"]\nfound={\"\".join(el.itertext()) for el in root.iter(\"{http://www.w3.org/2000/svg}text\")}\nif root.tag!=\"{http://www.w3.org/2000/svg}svg\" or not set(labels)<=found:\n    raise ValueError(\"SVG verification failed\")\nprint(json.dumps({\"marginals\":[mx.tolist(),my.tolist()],\"joint\":joint.astype(int).tolist(),\"medians\":median.tolist(),\"axes\":int(axs.size),\"labels\":labels,\"svg_bytes\":len(raw),\"svg_sha256\":hashlib.sha256(raw).hexdigest(),\"numpy\":np.__version__,\"matplotlib\":mpl.__version__},separators=(\",\",\":\"),allow_nan=False))\n",
+  "dependency_ids": [],
+  "exit_code": 0,
+  "stop_observed": true,
+  "truncated": false,
+  "fuel": 407025363,
+  "stdout_bytes": 318,
+  "observation": {
+    "marginals": [
+      [
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        4
+      ]
+    ],
+    "joint": [
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "medians": [
+      0,
+      0
+    ],
+    "axes": 4,
+    "labels": [
+      "Alpha posterior",
+      "Beta posterior",
+      "Joint distribution"
+    ],
+    "svg_bytes": 20735,
+    "svg_sha256": "d3075f1817155b17ec9b2297873aaf092150fe942ccba6d947ba84e0ce5edb3b",
+    "numpy": "2.5.4",
+    "matplotlib": "3.11.2"
+  }
+}
