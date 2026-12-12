@@ -20,3 +20,7 @@ result = binned_statistic([0, .25, 2.5, 3], [2, 4, 8, 10],
 The L1 fixture checked count `[2,0,2]`, sum `[6,0,18]`, mean `[3,NaN,9]`, bin numbers `[1,1,3,3]`. Empty bins and the rightmost endpoint were included. Results matched independent arithmetic and the cloud reference SciPy 1.17.0. L1 completed the job in 282,002,552 fuel, with no truncated output. Import initialization is substantial; do not assume room for arbitrary additional work in the same job.
 
 Only one-dimensional count, sum, and mean were verified. Other statistics, multidimensional APIs, the complete `scipy.stats` namespace, and replica access to this ZIP are not established.
+
+## Existing joblib: serial mode verified (2026-12-13 JST)
+
+The regular L1 capability manifest did not list joblib, but the pinned L1 build already contained joblib 1.6.0. A real import and an ordered `Parallel(n_jobs=1)` calculation returned `[0,1,4,9]` with `JOBLIB_MULTIPROCESSING=0` set before import. This documents existing support; no new archive was installed for joblib. Threads, multiple processes, pickle and memory mapping were not tested or enabled by this check.
