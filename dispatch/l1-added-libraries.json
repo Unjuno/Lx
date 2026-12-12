@@ -1,0 +1,95 @@
+{
+  "schema": "lx.l1.library-additions/v1",
+  "site": "L1",
+  "runtime_build": "a8db995fed08c4f0b9e81fa763e44b929080354c929ce404053160c78712caaf",
+  "scope": "Additional verified optional packages for this L1 build; not a complete capability manifest or proof for replicas.",
+  "optional": [
+    {
+      "id": "scipy-binned-statistic",
+      "import_name": "lx_binned_statistic",
+      "version": "1.18.1",
+      "dependency_id": "8bef14a04167b3d4ac2521334dfa505d07ccc32275c5c58337a83c667f4346a2",
+      "archive_bytes": 8945,
+      "verified": [
+        "1D count, sum, mean",
+        "explicit edges",
+        "empty bins and rightmost edge"
+      ],
+      "not_verified": [
+        "scipy.stats namespace",
+        "multidimensional support"
+      ],
+      "evidence": {
+        "commit": "e146d88ef5b748359508b0241565b783e8f479c4",
+        "path": "dispatch/LIBRARY-ADDITIONS.md"
+      }
+    },
+    {
+      "id": "pyyaml",
+      "import_name": "yaml",
+      "version": "6.0.4",
+      "dependency_id": "065b31f574db09ef51b2ba3ea5fe27d83cbc75923aaf94050f0de4f7b5e66915",
+      "archive_bytes": 41573,
+      "verified": [
+        "safe_load, safe_dump",
+        "nested data-only config",
+        "unknown tag rejected"
+      ],
+      "not_verified": [
+        "native LibYAML",
+        "general hostile-input limits"
+      ],
+      "evidence": {
+        "commit": "e146d88ef5b748359508b0241565b783e8f479c4",
+        "path": "dispatch/LIBRARY-ADDITIONS.md"
+      }
+    },
+    {
+      "id": "munkres",
+      "import_name": "munkres",
+      "version": "1.1.4",
+      "dependency_id": "a05654febe0e36b7c231763b4354c7d4d3a7369af71819616152f8c07a30878d",
+      "archive_bytes": 31682,
+      "verified": [
+        "minimum-cost assignment on a 3x4 fixed matrix"
+      ],
+      "not_verified": [
+        "large-matrix performance",
+        "scipy.optimize API parity"
+      ],
+      "evidence": {
+        "commit": "e146d88ef5b748359508b0241565b783e8f479c4",
+        "path": "dispatch/LIBRARY-ADDITIONS.md"
+      }
+    }
+  ],
+  "existing": [
+    {
+      "id": "joblib",
+      "import_name": "joblib",
+      "version": "1.6.0",
+      "status": "bundled_serial_verified",
+      "verified": [
+        "Parallel(n_jobs=1) with JOBLIB_MULTIPROCESSING=0"
+      ],
+      "not_verified": [
+        "threads",
+        "multiple processes",
+        "serialization and memmap"
+      ],
+      "evidence": {
+        "commit": "e146d88ef5b748359508b0241565b783e8f479c4",
+        "path": "dispatch/LIBRARY-ADDITIONS.md"
+      }
+    },
+    {
+      "id": "patsy",
+      "import_name": "patsy",
+      "version": "1.0.2",
+      "status": "previously_recorded_optional_not_retested",
+      "evidence": {
+        "commit": "159d3e21160a17c20c44940e234596c06c24ed5f"
+      }
+    }
+  ]
+}
