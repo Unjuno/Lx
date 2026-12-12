@@ -27,3 +27,12 @@ See [dispatch workflow](FLEET.md). Do not widen access or copy the build to anot
 2. For a small numeric array, use [export_array.py](export_array.py) with the verified fleet receipt. Verify the raw-array digest and separately record the resulting NPY file hash and length. Register the file as immutable input on the same owner-only site. Pass its fixed dataset ID and exact range. In the consumer verify file hash, shape, dtype and array bytes; load NPY without pickle. This path is limited to 1–2 dimensions of little-endian i4/i8/f4/f8, with raw payload no more than 1,800 bytes.
 3. For PNG, read the artifact identified in the terminal receipt and verify byte length, SHA-256 and PNG dimensions. PNG readback passed; use of a PNG as the next job's registered input is a separate test.
 4. If a receipt is missing or uncertain, query the original site without dispatching. Do not mark downstream work ready. These steps are a manual client workflow, not automatic scheduling or durable host-failure recovery.
+
+## L1 acceptance evidence: agent-to-agent retrieval (2026-12-13 JST)
+
+A delegated agent submitted one 226-byte Python script through owner-only MCP. A different authorized agent recovered the job using only the original request ID, then retrieved the terminal result without dispatching or resending. The orchestrator independently read both records, compared job and attempt identity and request fingerprint, and recomputed the fixture from `32 + (i*i + 17*i + 11) % 95` for `i=0..511`.
+
+- Runtime: site-wasi-python 3.15.2, exact build above. Source digest: `f5dc47b72092e1666bca2dd747088f029ff045c7118e9c61496d102bf73d092d`.
+- Result: 512 bytes, sum 39,949, SHA-256 `be025e3e594f74232b3cd7b5979031e6e115d5c336bc0cec9d2508f6b825ff6e`.
+- Terminal state succeeded; stop observed; exit 0; no termination or stream truncation; captured and total lengths matched at 102 bytes on stdout and 0 on stderr. Fuel used: 41,790,854.
+- Confirms same-owner read-only handoff. Does not establish independent tenant access, owner permission separation, long-term retention, simultaneous admission, host failure recovery or parallel execution.
