@@ -1,0 +1,177 @@
+{
+  "scope": "L1 v68 authenticated MCP import-only screen; n=1 per group, actual job outcome, not performance or package functionality certification",
+  "runtime_build": "a8db995fed08c4f0b9e81fa763e44b929080354c929ce404053160c78712caaf",
+  "observations": [
+    {
+      "group": "numpy",
+      "source": "import importlib,json\nfor n in [\"numpy\"]:\n try:\n  m=importlib.import_module(n)\n  print(json.dumps([n,\"ok\",getattr(m,\"__version__\",None)]),flush=True)\n except Exception as e:\n  print(json.dumps([n,type(e).__name__,str(e)[:140]]),flush=True)\n",
+      "source_sha256": "f54df4a476721253f2a058f80ac6ef85134af832361c57d41e0288df95bb8c58",
+      "modules": [
+        "numpy"
+      ],
+      "output": [
+        [
+          "numpy",
+          "ok",
+          "2.5.4"
+        ]
+      ],
+      "state": "succeeded",
+      "exit": 0,
+      "termination": null,
+      "stopped": true,
+      "fuel": 102447406,
+      "fuel_limit": 650000000
+    },
+    {
+      "group": "scipy_bundle",
+      "source": "import importlib,json\nfor n in [\"numpy\",\"scipy.linalg\",\"scipy.optimize\",\"scipy.cluster.vq\"]:\n try:\n  m=importlib.import_module(n)\n  print(json.dumps([n,\"ok\",getattr(m,\"__version__\",None)]),flush=True)\n except Exception as e:\n  print(json.dumps([n,type(e).__name__,str(e)[:140]]),flush=True)\n",
+      "source_sha256": "60731feadc9160c1f34c3cd0a16ea4c7760518b731d85e8d923f4f1115621c32",
+      "modules": [
+        "numpy",
+        "scipy.linalg",
+        "scipy.optimize",
+        "scipy.cluster.vq"
+      ],
+      "output": [
+        [
+          "numpy",
+          "ok",
+          "2.5.4"
+        ],
+        [
+          "scipy.linalg",
+          "ok",
+          null
+        ],
+        [
+          "scipy.optimize",
+          "ok",
+          null
+        ],
+        [
+          "scipy.cluster.vq",
+          "ok",
+          null
+        ]
+      ],
+      "state": "succeeded",
+      "exit": 0,
+      "termination": null,
+      "stopped": true,
+      "fuel": 422713806,
+      "fuel_limit": 650000000
+    },
+    {
+      "group": "analysis_bundle",
+      "source": "import importlib,json\nfor n in [\"numpy\",\"pandas\",\"matplotlib\",\"sklearn.linear_model\"]:\n try:\n  m=importlib.import_module(n)\n  print(json.dumps([n,\"ok\",getattr(m,\"__version__\",None)]),flush=True)\n except Exception as e:\n  print(json.dumps([n,type(e).__name__,str(e)[:140]]),flush=True)\n",
+      "source_sha256": "981927aad62def08cdd7161511175ce59d2b7d22ee793ae948be48ca48ae234c",
+      "modules": [
+        "numpy",
+        "pandas",
+        "matplotlib",
+        "sklearn.linear_model"
+      ],
+      "output": [
+        [
+          "numpy",
+          "ok",
+          "2.5.4"
+        ],
+        [
+          "pandas",
+          "ok",
+          "3.1.0"
+        ],
+        [
+          "matplotlib",
+          "ok",
+          "3.11.2"
+        ],
+        [
+          "sklearn.linear_model",
+          "ok",
+          null
+        ]
+      ],
+      "state": "failed",
+      "exit": 124,
+      "termination": "fuel_exhausted",
+      "stopped": true,
+      "fuel": 650000000,
+      "fuel_limit": 650000000
+    },
+    {
+      "group": "pandas_sklearn",
+      "source": "import importlib,json\nfor n in [\"numpy\",\"pandas\",\"sklearn.linear_model\"]:\n try:\n  m=importlib.import_module(n)\n  print(json.dumps([n,\"ok\",getattr(m,\"__version__\",None)]),flush=True)\n except Exception as e:\n  print(json.dumps([n,type(e).__name__,str(e)[:140]]),flush=True)\n",
+      "source_sha256": "c7530b46f7d7ed24d7c6b776e098a3ef27adf3d262e1252071b196920b807cd2",
+      "modules": [
+        "numpy",
+        "pandas",
+        "sklearn.linear_model"
+      ],
+      "output": [
+        [
+          "numpy",
+          "ok",
+          "2.5.4"
+        ],
+        [
+          "pandas",
+          "ok",
+          "3.1.0"
+        ],
+        [
+          "sklearn.linear_model",
+          "ok",
+          null
+        ]
+      ],
+      "state": "succeeded",
+      "exit": 0,
+      "termination": null,
+      "stopped": true,
+      "fuel": 645107533,
+      "fuel_limit": 650000000
+    },
+    {
+      "group": "pandas_matplotlib",
+      "source": "import importlib,json\nfor n in [\"numpy\",\"pandas\",\"matplotlib\"]:\n try:\n  m=importlib.import_module(n)\n  print(json.dumps([n,\"ok\",getattr(m,\"__version__\",None)]),flush=True)\n except Exception as e:\n  print(json.dumps([n,type(e).__name__,str(e)[:140]]),flush=True)\n",
+      "source_sha256": "0d5c267d35e9c3e393d63a0fc1c38ceec3b105b1b8b3ffcfcb397cb2b99e496f",
+      "modules": [
+        "numpy",
+        "pandas",
+        "matplotlib"
+      ],
+      "output": [
+        [
+          "numpy",
+          "ok",
+          "2.5.4"
+        ],
+        [
+          "pandas",
+          "ok",
+          "3.1.0"
+        ],
+        [
+          "matplotlib",
+          "ok",
+          "3.11.2"
+        ]
+      ],
+      "state": "succeeded",
+      "exit": 0,
+      "termination": null,
+      "stopped": true,
+      "fuel": 367444104,
+      "fuel_limit": 650000000
+    }
+  ],
+  "interpretation": [
+    "Four imports completed before a fuel-exhausted outcome; the end-of-job stage at which the budget was exhausted was not traced. Import completion is not a successful job.",
+    "NumPy + pandas + sklearn.linear_model used over 99% of the available fuel on this run. An actual workload needs spare fuel; do not recommend this as a combined execution recipe.",
+    "Separate plotting from fitting by default when data handoff is feasible. NumPy + pandas + matplotlib finished the import probe; no plot or model fitting was tested here.",
+    "No runner changes, package additions, limits changes, or second-site execution."
+  ]
+}
