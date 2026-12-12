@@ -1,0 +1,91 @@
+{
+  "scope": "Full external re-read of the already stored 1 MiB synthetic fixture from the separate prior transfer; no bytes sent or changed. Existing owner-only L1 MCP and same transfer ID. Not a newer upload, disconnect recovery, or >1 MiB proof.",
+  "previous_transfer_commit": "dabeb36a67cb2a05667c82c88c6d766a238b9c60",
+  "runtime_build": "a8db995fed08c4f0b9e81fa763e44b929080354c929ce404053160c78712caaf",
+  "total_bytes": 1048576,
+  "read_calls": 16,
+  "whole_sha256_independent": "9d8c88dda2985f8afbf8600ea4cffad54b14f3d0fe5be3be29838b2cd5b79b4e",
+  "exact_full_byte_match": true,
+  "chunks": [
+    {
+      "offset_bytes": 0,
+      "length_bytes": 65536,
+      "sha256": "fede701e7b71fa458e85bd55c419290981940840e3b751ffacae390e2a65261d"
+    },
+    {
+      "offset_bytes": 65536,
+      "length_bytes": 65536,
+      "sha256": "32eb0f7ce83c71b1f46985e6a1e098a8dbe7907f50a36aa3c66701d0f1b04f16"
+    },
+    {
+      "offset_bytes": 131072,
+      "length_bytes": 65536,
+      "sha256": "0221a00514dfd19a793d883b7fb3e4d5f72ae761661bc9515f35d75eda8c693a"
+    },
+    {
+      "offset_bytes": 196608,
+      "length_bytes": 65536,
+      "sha256": "cdbd27df1bef4d4c19ba67b159041269e00e390696bfed3f6ced466f97787080"
+    },
+    {
+      "offset_bytes": 262144,
+      "length_bytes": 65536,
+      "sha256": "847e351fd72f99302ea422b75289fa743f09484bb818f1ae20f71e900bef4895"
+    },
+    {
+      "offset_bytes": 327680,
+      "length_bytes": 65536,
+      "sha256": "cbce633580f23395739f5fee3ecdd464d86a80352ced139b79f3842eb9d6879f"
+    },
+    {
+      "offset_bytes": 393216,
+      "length_bytes": 65536,
+      "sha256": "11cc5172adc5bfcca6d37237f07af05ab6586574226cb6299a79d3df76abe35b"
+    },
+    {
+      "offset_bytes": 458752,
+      "length_bytes": 65536,
+      "sha256": "2591b7b4f5c32d687517f73ae103858570392067026aaa92ed0f8f04dc190521"
+    },
+    {
+      "offset_bytes": 524288,
+      "length_bytes": 65536,
+      "sha256": "05e3d055c55b4f5922f59f4fad7cef891f7c4c178ed17faa4714a1785930c953"
+    },
+    {
+      "offset_bytes": 589824,
+      "length_bytes": 65536,
+      "sha256": "e910bc1eed62a5288d7ef0e0a0bf189acd7e1918c90648ea72562d010b939fb8"
+    },
+    {
+      "offset_bytes": 655360,
+      "length_bytes": 65536,
+      "sha256": "982c61f7be48930fa62d51257bfd9bba3a5057ec62fa43c35645c2d5d4db8303"
+    },
+    {
+      "offset_bytes": 720896,
+      "length_bytes": 65536,
+      "sha256": "5339b7308a1344a75e335c501d91061890cd80b9b542ce27e40e4cfee0524fd0"
+    },
+    {
+      "offset_bytes": 786432,
+      "length_bytes": 65536,
+      "sha256": "e26963e86d3bf04e690a474c22816eb6f77d101d2913cecddb58c68646976936"
+    },
+    {
+      "offset_bytes": 851968,
+      "length_bytes": 65536,
+      "sha256": "4fe268fe8f0f538e61956be8269efcfba893cd65de0e110755076f9987d0eccb"
+    },
+    {
+      "offset_bytes": 917504,
+      "length_bytes": 65536,
+      "sha256": "f84458ac80b2d75d7119a94eba02faa55dc86a203e1b7e22b1bbdf4403c03746"
+    },
+    {
+      "offset_bytes": 983040,
+      "length_bytes": 65536,
+      "sha256": "32548eb086e2c06f1bab5b4fede356284318c25fc990eb972fb57533681de8bf"
+    }
+  ]
+}
