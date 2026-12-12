@@ -30,7 +30,7 @@ See [dispatch workflow](FLEET.md). Do not widen access or copy the build to anot
 
 ## L1 acceptance evidence: agent-to-agent retrieval (2026-12-13 JST)
 
-A delegated agent submitted one 226-byte Python script through owner-only MCP. A different authorized agent recovered the job using only the original request ID, then retrieved the terminal result without dispatching or resending. The orchestrator independently read both records, compared job and attempt identity and request fingerprint, and recomputed the fixture from `32 + (i*i + 17*i + 11) % 95` for `i=0..511`.
+A delegated agent submitted one 226-byte Python script through owner-only MCP. The submitting agent retrieved its own complete terminal result. A different authorized agent separately recovered the job using only the original request ID, then retrieved the same terminal result without dispatching or resending. The orchestrator independently hashed the exact submitted 226-byte source, including its final LF, and matched the execution manifest. The orchestrator independently read both records, compared job and attempt identity and request fingerprint, and recomputed the fixture from `32 + (i*i + 17*i + 11) % 95` for `i=0..511`.
 
 - Runtime: site-wasi-python 3.15.2, exact build above. Source digest: `f5dc47b72092e1666bca2dd747088f029ff045c7118e9c61496d102bf73d092d`.
 - Result: 512 bytes, sum 39,949, SHA-256 `be025e3e594f74232b3cd7b5979031e6e115d5c336bc0cec9d2508f6b825ff6e`.
