@@ -1,0 +1,33 @@
+{
+  "scope": "Two owner-only L1 jobs with manual local receipt-export and authorized dataset registration in between. Producer emitted only stdout; the client restored the NPY. Reused actual private producer ledger, not regenerated public fixture. No native L1 NPY output and no automatic pipeline claim.",
+  "producer_evidence_commit": "8db6c145dc5c3e0de4703a0a04147a4de7ff17fe",
+  "runtime_build": "a8db995fed08c4f0b9e81fa763e44b929080354c929ce404053160c78712caaf",
+  "producer_source_sha256": "f09d5cf5b501c45c5be376f27597cfcc49ea885f9c294d22a57f37025a4b0afb",
+  "exported_npy_bytes": 176,
+  "registered_dataset_sha256": "0a7e712be8427559a9c483af06048a1da41ab9f1abed0ed86d791a6747a24f4b",
+  "consumer_source_sha256": "1ab522f8f7d572997643cc9273cb48cb88db3f6c77a4ffa6f63099aad67767fa",
+  "consumer_source": "import hashlib,io,json,numpy as np\nwith open('/work/dataset.bin','rb') as f:\n    payload=f.read(177)\ndigest=hashlib.sha256(payload).hexdigest()\nif len(payload)!=176 or digest!='0a7e712be8427559a9c483af06048a1da41ab9f1abed0ed86d791a6747a24f4b':\n    raise ValueError('source NPY bytes mismatch')\na=np.load(io.BytesIO(payload),allow_pickle=False,max_header_size=256)\nif a.shape!=(2,3) or a.dtype.str!='<f8' or not a.flags.c_contiguous:\n    raise ValueError('source array descriptor mismatch')\nraw=hashlib.sha256(a.tobytes(order='C')).hexdigest()\nnegative_zero=bool(a[0,2]==0 and np.signbit(a[0,2]))\nif raw!='e9b43b88692ec2fcfa6ca687c941f8b96d189ce571872aabb2497338893e4fb8' or not negative_zero:\n    raise ValueError('source array data mismatch')\nnumbers=a.sum(axis=1).tolist()\nif numbers!=[-.75,.625]:\n    raise ValueError('consumer row sums mismatch')\nprint(json.dumps({\"file_sha256\":digest,\"raw_sha256\":raw,\"shape\":a.shape,\"dtype\":a.dtype.str,\"negative_zero_preserved\":negative_zero,\"row_sums\":numbers},separators=(',',':'),allow_nan=False))\n",
+  "consumer_input_range": {
+    "offset_bytes": 0,
+    "length_bytes": 176
+  },
+  "stop_observed": true,
+  "exit_code": 0,
+  "stdout_bytes": 247,
+  "stdout_truncated": false,
+  "fuel": 103274968,
+  "observation": {
+    "file_sha256": "0a7e712be8427559a9c483af06048a1da41ab9f1abed0ed86d791a6747a24f4b",
+    "raw_sha256": "e9b43b88692ec2fcfa6ca687c941f8b96d189ce571872aabb2497338893e4fb8",
+    "shape": [
+      2,
+      3
+    ],
+    "dtype": "<f8",
+    "negative_zero_preserved": true,
+    "row_sums": [
+      -0.75,
+      0.625
+    ]
+  }
+}
