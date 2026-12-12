@@ -1,0 +1,56 @@
+{
+  "runtime_build": "a8db995fed08c4f0b9e81fa763e44b929080354c929ce404053160c78712caaf",
+  "source_sha256": "49a88a5c90d7c6302d551dcae14e142426b1c5fb0de9eaa0c0ad8cb9d8eece36",
+  "source_bytes": 1391,
+  "scope": "dependency probe only; no bootstrap or t-test was installed",
+  "stop_observed": true,
+  "exit_code": 0,
+  "stdout_bytes": 712,
+  "stdout_truncated": false,
+  "fuel": 415913891,
+  "observations": {
+    "scipy._lib._util": {
+      "missing_symbols": []
+    },
+    "scipy._lib._array_api": {
+      "missing_symbols": []
+    },
+    "scipy._external.array_api_extra": {
+      "missing_symbols": []
+    },
+    "scipy.stats": {
+      "missing_module": "No module named 'scipy.stats'"
+    },
+    "scipy.stats._common": {
+      "missing_module": "No module named 'scipy.stats'"
+    },
+    "scipy.stats._axis_nan_policy": {
+      "missing_module": "No module named 'scipy.stats'"
+    },
+    "scipy.stats._warnings_errors": {
+      "missing_module": "No module named 'scipy.stats'"
+    },
+    "scipy.optimize": {
+      "missing_symbols": [
+        "milp",
+        "LinearConstraint"
+      ]
+    },
+    "scipy.optimize.elementwise": {
+      "missing_module": "No module named 'scipy.optimize.elementwise'"
+    },
+    "stdtr": {
+      "pass": true,
+      "value": 0.75
+    },
+    "ndtr": {
+      "pass": true,
+      "value": 0.5
+    },
+    "ndtri": {
+      "pass": true,
+      "value": 0
+    }
+  },
+  "source": "import importlib, json, math\nout={}\nchecks={\n\"scipy._lib._util\":[\"check_random_state\",\"_rename_parameter\",\"rng_integers\",\"_transition_to_rng\"],\n\"scipy._lib._array_api\":[\"array_namespace\",\"is_numpy\",\"is_array_api_strict\",\"xp_capabilities\",\"xp_result_type\",\"xp_size\",\"xp_device\",\"xp_swapaxes\",\"is_lazy_array\"],\n\"scipy._external.array_api_extra\":[],\n\"scipy.stats\":[],\n\"scipy.stats._common\":[\"ConfidenceInterval\"],\n\"scipy.stats._axis_nan_policy\":[\"_broadcast_concatenate\",\"_broadcast_arrays\"],\n\"scipy.stats._warnings_errors\":[\"DegenerateDataWarning\"],\n\"scipy.optimize\":[\"milp\",\"LinearConstraint\"],\n\"scipy.optimize.elementwise\":[\"find_root\"]}\nfor mod, names in checks.items():\n    try:\n        m=importlib.import_module(mod)\n        out[mod]={\"missing_symbols\":[n for n in names if not hasattr(m,n)]}\n    except ImportError as e:\n        out[mod]={\"missing_module\":str(e)[:130]}\n    except Exception as e:\n        out[mod]={\"error\":type(e).__name__+\":\"+str(e)[:120]}\nspecial=importlib.import_module(\"scipy.special\")\nfor name,args,ref in [(\"stdtr\",(1,1.),.75),(\"ndtr\",(0.,),.5),(\"ndtri\",(.5,),0.)]:\n    try:\n        value=float(getattr(special,name)(*args))\n        out[name]={\"pass\":math.isclose(value,ref,abs_tol=1e-12,rel_tol=0.),\"value\":value}\n    except Exception as e:\n        out[name]={\"error\":type(e).__name__+\":\"+str(e)[:120]}\nprint(json.dumps(out,separators=(\",\",\":\"),allow_nan=False))\n"
+}
