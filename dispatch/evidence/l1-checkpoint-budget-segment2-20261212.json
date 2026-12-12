@@ -1,0 +1,26 @@
+{
+  "stage": 2,
+  "plan": "2253d79e6397943c1294196e5b9a810b59201865",
+  "input_commit": "0431e47acdc9edc51d111fdc9889f4703ee529ca",
+  "input_path": "dispatch/evidence/l1-checkpoint-budget-segment1-20261212.json",
+  "runtime_build": "a8db995fed08c4f0b9e81fa763e44b929080354c929ce404053160c78712caaf",
+  "source_sha256": "4fb168b2d68ab2f269ce19720e444c5245769fade3b5eedede7b68270fc910a6",
+  "source_bytes": 1067,
+  "source_recipe": "import hashlib, json\nSPEC='{\"a\":48271,\"b\":17,\"initial\":42,\"mod\":2147483647,\"segment\":1800000,\"total\":5400000,\"v\":1}'\ncfg=json.loads(SPEC)\nspec_sha=hashlib.sha256(SPEC.encode(\"ascii\")).hexdigest()\ndef checkpoint(pos,value):\n    c={\"pos\":pos,\"spec_sha\":spec_sha,\"value\":value}\n    raw=json.dumps(c,sort_keys=True,separators=(\",\",\":\")).encode(\"ascii\")\n    return {\"checkpoint\":c,\"sha256\":hashlib.sha256(raw).hexdigest()}\ndef advance(pos,value,goal):\n    for _ in range(pos,goal):\n        value=(48271*value+17)%2147483647\n    return checkpoint(goal,value)\nprevious=json.loads('{\"checkpoint\":{\"pos\":1800000,\"spec_sha\":\"8680c4bbe95801facbc6f3f6b63224e5ef47f282fae398a119f04e0402a53c5c\",\"value\":793410659},\"sha256\":\"059b0afd5a20657f2853f98ea687122e4cb03dedb7c1298edf32f59589112c8d\"}')\nc=previous[\"checkpoint\"]\nif c[\"pos\"]!=1800000 or c[\"value\"]!=793410659 or c[\"spec_sha\"]!=spec_sha or previous!=checkpoint(c[\"pos\"],c[\"value\"]):\n    raise ValueError(\"invalid previous checkpoint\")\nprint(json.dumps(advance(c[\"pos\"],c[\"value\"],3600000),sort_keys=True,separators=(\",\",\":\")))\n",
+  "shared_recipe": "import hashlib, json\nSPEC='{\"a\":48271,\"b\":17,\"initial\":42,\"mod\":2147483647,\"segment\":1800000,\"total\":5400000,\"v\":1}'\ncfg=json.loads(SPEC)\nspec_sha=hashlib.sha256(SPEC.encode(\"ascii\")).hexdigest()\ndef checkpoint(pos,value):\n    c={\"pos\":pos,\"spec_sha\":spec_sha,\"value\":value}\n    raw=json.dumps(c,sort_keys=True,separators=(\",\",\":\")).encode(\"ascii\")\n    return {\"checkpoint\":c,\"sha256\":hashlib.sha256(raw).hexdigest()}\ndef advance(pos,value,goal):\n    for _ in range(pos,goal):\n        value=(48271*value+17)%2147483647\n    return checkpoint(goal,value)\n",
+  "spec_sha256": "8680c4bbe95801facbc6f3f6b63224e5ef47f282fae398a119f04e0402a53c5c",
+  "checkpoint_envelope": {
+    "checkpoint": {
+      "pos": 3600000,
+      "spec_sha": "8680c4bbe95801facbc6f3f6b63224e5ef47f282fae398a119f04e0402a53c5c",
+      "value": 867538468
+    },
+    "sha256": "b005ce7419ead8fdaae478060a7c98efad8355ed26d006a30fee278103d4a5c7"
+  },
+  "stdout_bytes": 203,
+  "stop_observed": true,
+  "exit_code": 0,
+  "truncated": false,
+  "fuel_used": 217706766,
+  "scope": "stage 2 resumed only from re-read stage 1 file"
+}
