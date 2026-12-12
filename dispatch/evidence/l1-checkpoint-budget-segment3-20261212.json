@@ -1,0 +1,32 @@
+{
+  "stage": 3,
+  "plan": "2253d79e6397943c1294196e5b9a810b59201865",
+  "input_commit": "f2f6ea0f4b5689650c086fc913990b72c469ad8c",
+  "input_path": "dispatch/evidence/l1-checkpoint-budget-segment2-20261212.json",
+  "runtime_build": "a8db995fed08c4f0b9e81fa763e44b929080354c929ce404053160c78712caaf",
+  "source_sha256": "29beb6a45d84f434bea3c3cddf3035bce51cc455808ed81286c577ff0357869c",
+  "source_bytes": 1067,
+  "source_recipe": "import hashlib, json\nSPEC='{\"a\":48271,\"b\":17,\"initial\":42,\"mod\":2147483647,\"segment\":1800000,\"total\":5400000,\"v\":1}'\ncfg=json.loads(SPEC)\nspec_sha=hashlib.sha256(SPEC.encode(\"ascii\")).hexdigest()\ndef checkpoint(pos,value):\n    c={\"pos\":pos,\"spec_sha\":spec_sha,\"value\":value}\n    raw=json.dumps(c,sort_keys=True,separators=(\",\",\":\")).encode(\"ascii\")\n    return {\"checkpoint\":c,\"sha256\":hashlib.sha256(raw).hexdigest()}\ndef advance(pos,value,goal):\n    for _ in range(pos,goal):\n        value=(48271*value+17)%2147483647\n    return checkpoint(goal,value)\nprevious=json.loads('{\"checkpoint\":{\"pos\":3600000,\"spec_sha\":\"8680c4bbe95801facbc6f3f6b63224e5ef47f282fae398a119f04e0402a53c5c\",\"value\":867538468},\"sha256\":\"b005ce7419ead8fdaae478060a7c98efad8355ed26d006a30fee278103d4a5c7\"}')\nc=previous[\"checkpoint\"]\nif c[\"pos\"]!=3600000 or c[\"value\"]!=867538468 or c[\"spec_sha\"]!=spec_sha or previous!=checkpoint(c[\"pos\"],c[\"value\"]):\n    raise ValueError(\"invalid previous checkpoint\")\nprint(json.dumps(advance(c[\"pos\"],c[\"value\"],5400000),sort_keys=True,separators=(\",\",\":\")))\n",
+  "shared_recipe": "import hashlib, json\nSPEC='{\"a\":48271,\"b\":17,\"initial\":42,\"mod\":2147483647,\"segment\":1800000,\"total\":5400000,\"v\":1}'\ncfg=json.loads(SPEC)\nspec_sha=hashlib.sha256(SPEC.encode(\"ascii\")).hexdigest()\ndef checkpoint(pos,value):\n    c={\"pos\":pos,\"spec_sha\":spec_sha,\"value\":value}\n    raw=json.dumps(c,sort_keys=True,separators=(\",\",\":\")).encode(\"ascii\")\n    return {\"checkpoint\":c,\"sha256\":hashlib.sha256(raw).hexdigest()}\ndef advance(pos,value,goal):\n    for _ in range(pos,goal):\n        value=(48271*value+17)%2147483647\n    return checkpoint(goal,value)\n",
+  "spec_sha256": "8680c4bbe95801facbc6f3f6b63224e5ef47f282fae398a119f04e0402a53c5c",
+  "checkpoint_envelope": {
+    "checkpoint": {
+      "pos": 5400000,
+      "spec_sha": "8680c4bbe95801facbc6f3f6b63224e5ef47f282fae398a119f04e0402a53c5c",
+      "value": 557842663
+    },
+    "sha256": "e0391eb4e2d58b14119482163b71db283926dd6f24fd5dd97602cbe19842103a"
+  },
+  "stdout_bytes": 203,
+  "stop_observed": true,
+  "exit_code": 0,
+  "truncated": false,
+  "fuel_used": 217707943,
+  "fuel_by_completed_stage": [
+    217668984,
+    217706766,
+    217707943
+  ],
+  "total_fuel_across_three_jobs": 653083693,
+  "limitation": "Sum includes initialization and runtime overhead three times, so it does not prove a single 5.4M-step execution exceeds 650M fuel. No over-budget run attempted."
+}
