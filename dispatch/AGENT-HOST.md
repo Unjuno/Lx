@@ -36,3 +36,11 @@ A delegated agent submitted one 226-byte Python script through owner-only MCP. A
 - Result: 512 bytes, sum 39,949, SHA-256 `be025e3e594f74232b3cd7b5979031e6e115d5c336bc0cec9d2508f6b825ff6e`.
 - Terminal state succeeded; stop observed; exit 0; no termination or stream truncation; captured and total lengths matched at 102 bytes on stdout and 0 on stderr. Fuel used: 41,790,854.
 - Confirms same-owner read-only handoff. Does not establish independent tenant access, owner permission separation, long-term retention, simultaneous admission, host failure recovery or parallel execution.
+
+## L1 acceptance evidence: observed single-slot contention (2026-12-13 JST)
+
+Two different harmless WASI requests were submitted once each through owner-only MCP, near-simultaneously, with no artificial delay or inflated workload. Both used the same L1 build.
+
+- A was accepted as queued and later stopped successfully. Its stdout `A 2861214720` matched the independent sum-of-squares formula for 0 through 2047. The receipt reported no stdout truncation.
+- B returned `busy` with `active_state: running` and the active job ID equal to A's. No job ID was issued for B. The subsequent read-only lookup of B's request ID reported `receipt_not_found` with `safe_to_retry: false`. We did not resubmit B.
+- The response naming A is the overlap evidence. Receipt absence alone is not permission to retry. This check does not prove fairness, behavior under load or host loss, or long-term retention.
