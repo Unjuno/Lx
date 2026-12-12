@@ -31,7 +31,7 @@ def package(directory,target):
         if sha.hexdigest()!=expected:
             raise ValueError("upstream Git blob changed: "+name)
         if name!="pyproject.toml":
-            payloads["cmaes/LICENSE" if name=="LICENSE" else name]=content
+            payloads["cmaes/LICENSE.txt" if name=="LICENSE" else name]=content
     with zipfile.ZipFile(target,"x") as z:
         for name,data in sorted(payloads.items()):
             z.writestr(zipfile.ZipInfo(name),data,compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
