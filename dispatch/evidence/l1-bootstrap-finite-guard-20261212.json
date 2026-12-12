@@ -1,0 +1,35 @@
+{
+  "candidate_commit": "473e42eb5238aa2120bfe906300def7c6768bd5e",
+  "reference_commit": "5a65c12e8855fb834b8664374531e00ee651024c",
+  "runtime_build": "a8db995fed08c4f0b9e81fa763e44b929080354c929ce404053160c78712caaf",
+  "dependency_sha256": "6f0755f9ac0037a64edf547bf34b02e5d1e37d2767928ead8c6e1b2ded25fc1b",
+  "dependency_bytes": 46343,
+  "source_sha256": "5117f29c987a934c4ec3df14dca9322e1d141ba8420703565cc4711575a3127a",
+  "source_bytes": 953,
+  "stop_observed": true,
+  "exit_code": 0,
+  "stdout_bytes": 125,
+  "stdout_truncated": false,
+  "fuel": 344664975,
+  "observations": {
+    "ci": [
+      4.5,
+      12.506250000000001
+    ],
+    "same": true,
+    "flat": [
+      4,
+      4
+    ],
+    "reject": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "extreme": "explicit_reject"
+  },
+  "scope": "small fixture and extreme-input rejection on optional ZIP; maximum batch and full scipy.stats unverified",
+  "source": "import json,math,warnings\nfrom lx_bootstrap import percentile_mean\nx=[1.,2.,4.,7.,9.,10.,13.,20.]\na=percentile_mean(x,n_resamples=199,seed=172)\nb=percentile_mean(x,n_resamples=199,seed=172)\nflat=percentile_mean([4.,4.,4.],n_resamples=32,seed=12)\nbad=[]\nfor z in ([],[1.],[1.,float(\"nan\")],[[1.],[2.]]):\n    try: percentile_mean(z,n_resamples=32)\n    except ValueError: bad.append(True)\n    else: bad.append(False)\ntry:\n    percentile_mean([1.,2.],n_resamples=4097)\nexcept ValueError: bad.append(True)\nelse: bad.append(False)\nwith warnings.catch_warnings():\n    warnings.simplefilter(\"ignore\",RuntimeWarning)\n    try:\n        e=percentile_mean([1e308,1e308],n_resamples=32,seed=12)\n    except ValueError:\n        extreme=\"explicit_reject\"\n    else:\n        extreme=\"finite\" if all(math.isfinite(z) for z in e) else \"nonfinite_return\"\nprint(json.dumps({\"ci\":a,\"same\":a==b,\"flat\":flat,\"reject\":bad,\"extreme\":extreme},separators=(\",\",\":\"),allow_nan=False))\n"
+}
