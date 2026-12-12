@@ -1,0 +1,29 @@
+{
+  "runtime_build": "a8db995fed08c4f0b9e81fa763e44b929080354c929ce404053160c78712caaf",
+  "source_sha256": "06d548718cf42bf76db903e0c48c00969bcf2288d53b8c62c5d2f378bdbaba26",
+  "source_bytes": 1493,
+  "fuel": 373901012,
+  "stop_observed": true,
+  "truncated": false,
+  "scope": "single small probe; not a general guarantee",
+  "observations": {
+    "cg": {
+      "status": "pass",
+      "info": 0,
+      "error": 7.545909452844057e-10
+    },
+    "eigsh": {
+      "status": "pass",
+      "values": [
+        31.000000000000018,
+        32.000000000000036
+      ]
+    },
+    "ttest_1samp": {
+      "status": "unavailable",
+      "error": "ModuleNotFoundError",
+      "detail": "No module named 'scipy.stats'"
+    }
+  },
+  "source": "import json\nimport numpy as np\nchecks={}\ndef run(name,check):\n    try:\n        checks[name]=check()\n    except (ImportError,AttributeError) as e:\n        checks[name]={\"status\":\"unavailable\",\"error\":type(e).__name__,\"detail\":str(e)[:180]}\n    except Exception as e:\n        checks[name]={\"status\":\"execution_error\",\"error\":type(e).__name__,\"detail\":str(e)[:180]}\ndef cg_check():\n    from scipy.sparse import diags\n    from scipy.sparse.linalg import cg\n    n=32\n    A=diags([-np.ones(n-1),4*np.ones(n),-np.ones(n-1)],[-1,0,1],format=\"csr\")\n    x=np.linspace(0,1,n)\n    b=A@x\n    y,info=cg(A,b,rtol=1e-9,atol=0,maxiter=128)\n    error=float(np.max(np.abs(x-y)))\n    return {\"status\":\"pass\" if info==0 and error<1e-7 else \"numerical_mismatch\",\"info\":int(info),\"error\":error}\ndef eig_check():\n    from scipy.sparse import diags\n    from scipy.sparse.linalg import eigsh\n    vals=eigsh(diags(np.arange(1.,33.)),k=2,which=\"LA\",v0=np.ones(32),return_eigenvectors=False)\n    a=np.sort(vals)\n    return {\"status\":\"pass\" if bool(np.allclose(a,[31,32],atol=1e-7,rtol=0)) else \"numerical_mismatch\",\"values\":a.tolist()}\ndef stats_check():\n    from scipy.stats import ttest_1samp\n    v=ttest_1samp([1.,2.,3.],2)\n    return {\"status\":\"pass\" if v.statistic==0 and v.pvalue==1 else \"numerical_mismatch\",\"stat\":float(v.statistic),\"p\":float(v.pvalue)}\nfor name,f in [(\"cg\",cg_check),(\"eigsh\",eig_check),(\"ttest_1samp\",stats_check)]:\n    run(name,f)\nprint(json.dumps(checks,separators=(\",\",\":\"),allow_nan=False))\n"
+}
