@@ -20,3 +20,10 @@ Live build checked: `a8db995fed08c4f0b9e81fa763e44b929080354c929ce404053160c7871
 4. **P1: verifiable handoff.** Use a stable result reference and digest. Reject truncated, mismatched or nonterminal output before passing it to the next job. Keep arbitrary binary output, large input, retention and host failure as separate acceptance cases.
 
 See [dispatch workflow](FLEET.md). Do not widen access or copy the build to another site based only on the checklist.
+
+## Passing an output to another job
+
+1. Read the terminal result for the pinned job and check receipt identity, including runtime build and input/code digests. Require observed stop, success with exit code zero, no termination reason, and complete stdout/stderr byte counts with no truncation. For fleet jobs set `require_complete_text: true`; a text check alone does not verify receipt identity.
+2. For a small numeric array, use [export_array.py](export_array.py) with the verified fleet receipt. Verify the raw-array digest and separately record the resulting NPY file hash and length. Register the file as immutable input on the same owner-only site. Pass its fixed dataset ID and exact range. In the consumer verify file hash, shape, dtype and array bytes; load NPY without pickle. This path is limited to 1–2 dimensions of little-endian i4/i8/f4/f8, with raw payload no more than 1,800 bytes.
+3. For PNG, read the artifact identified in the terminal receipt and verify byte length, SHA-256 and PNG dimensions. PNG readback passed; use of a PNG as the next job's registered input is a separate test.
+4. If a receipt is missing or uncertain, query the original site without dispatching. Do not mark downstream work ready. These steps are a manual client workflow, not automatic scheduling or durable host-failure recovery.
