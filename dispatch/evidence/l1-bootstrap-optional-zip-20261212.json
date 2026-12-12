@@ -1,0 +1,42 @@
+{
+  "candidate": "5854080dc4579857817f2d448c52633eaa56e71c",
+  "dependency_sha256": "203e3c6ecd5a18924a2ecc820ba42f16b1d7a9fddfd3f1ecc5e81533fbd98d2b",
+  "dependency_bytes": 46313,
+  "runtime_build": "a8db995fed08c4f0b9e81fa763e44b929080354c929ce404053160c78712caaf",
+  "source_sha256": "5117f29c987a934c4ec3df14dca9322e1d141ba8420703565cc4711575a3127a",
+  "source_bytes": 953,
+  "oracle": {
+    "method": "seeded NumPy indices, means in exact binary fractions, linear quantiles, compared with host public SciPy 1.17 bootstrap (not runtime)",
+    "ci": [
+      4.5,
+      12.506250000000001
+    ]
+  },
+  "small_fixture_pass": true,
+  "observations": {
+    "ci": [
+      4.5,
+      12.506250000000001
+    ],
+    "same": true,
+    "flat": [
+      4,
+      4
+    ],
+    "reject": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "extreme": "nonfinite_return"
+  },
+  "stop_observed": true,
+  "stdout_truncated": false,
+  "stdout_bytes": 126,
+  "exit_code": 0,
+  "fuel": 344720464,
+  "scope": "L1 optional ZIP, not a site redeployment or SciPy stats support. Huge finite input returned nonfinite bounds; max workload untested.",
+  "source": "import json,math,warnings\nfrom lx_bootstrap import percentile_mean\nx=[1.,2.,4.,7.,9.,10.,13.,20.]\na=percentile_mean(x,n_resamples=199,seed=172)\nb=percentile_mean(x,n_resamples=199,seed=172)\nflat=percentile_mean([4.,4.,4.],n_resamples=32,seed=12)\nbad=[]\nfor z in ([],[1.],[1.,float(\"nan\")],[[1.],[2.]]):\n    try: percentile_mean(z,n_resamples=32)\n    except ValueError: bad.append(True)\n    else: bad.append(False)\ntry:\n    percentile_mean([1.,2.],n_resamples=4097)\nexcept ValueError: bad.append(True)\nelse: bad.append(False)\nwith warnings.catch_warnings():\n    warnings.simplefilter(\"ignore\",RuntimeWarning)\n    try:\n        e=percentile_mean([1e308,1e308],n_resamples=32,seed=12)\n    except ValueError:\n        extreme=\"explicit_reject\"\n    else:\n        extreme=\"finite\" if all(math.isfinite(z) for z in e) else \"nonfinite_return\"\nprint(json.dumps({\"ci\":a,\"same\":a==b,\"flat\":flat,\"reject\":bad,\"extreme\":extreme},separators=(\",\",\":\"),allow_nan=False))\n"
+}
