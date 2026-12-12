@@ -1,0 +1,30 @@
+{
+  "runtime_build": "a8db995fed08c4f0b9e81fa763e44b929080354c929ce404053160c78712caaf",
+  "dependency_sha256": "6f0755f9ac0037a64edf547bf34b02e5d1e37d2767928ead8c6e1b2ded25fc1b",
+  "source_sha256": "90b1a965ff7c272e0ee81975e8a59145570136c8235216c0072d1e938d1432a4",
+  "source": "import json\nfrom lx_bootstrap import percentile_mean\na=[float(i) for i in range(1,257)]\nprint(json.dumps(percentile_mean(a,n_resamples=4096,seed=172),separators=(\",\",\":\"),allow_nan=False))\n",
+  "fuel": 348642187,
+  "stdout_bytes": 34,
+  "stop_observed": true,
+  "exit_code": 0,
+  "truncated": false,
+  "inputs": {
+    "n": 256,
+    "range": [
+      1,
+      256
+    ],
+    "seed": 172,
+    "n_resamples": 4096
+  },
+  "oracle_method": "PCG64 integer indices in 64-row batches, exact rational means and linear 0.025/0.975 quantiles",
+  "oracle": [
+    118.89599609375,
+    137.40087890625
+  ],
+  "observation": [
+    118.89599609375,
+    137.40087890625
+  ],
+  "scope": "One L1 job and one synthetic fixture. Not a guarantee for arbitrary inputs or timings."
+}
