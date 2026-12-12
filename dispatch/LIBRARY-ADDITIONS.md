@@ -1,5 +1,7 @@
 # L1 library additions
 
+The [machine-readable list](l1-added-libraries.json) gives agents dependency IDs and verified scope for this L1 build. It is supplementary to live `runner_capabilities`, not proof of another build or site.
+
 ## SciPy 1.18.1: opt-in one-dimensional binned statistics (2026-12-13 JST)
 
 [Official implementation](https://github.com/scipy/scipy/blob/v1.18.1/scipy/stats/_binned_statistic.py) packaged unchanged under a separate name, with the upstream SciPy license. This adds one usable function, not the `scipy.stats` package. No L1 runtime replacement; no other Lx site changed.
