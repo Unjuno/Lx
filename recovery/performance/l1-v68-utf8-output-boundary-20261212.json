@@ -1,0 +1,42 @@
+{
+  "scope": "Owner-only L1 v68 via native MCP, two fixed UTF-8 boundary probes",
+  "runtime_build": "a8db995fed08c4f0b9e81fa763e44b929080354c929ce404053160c78712caaf",
+  "observations": [
+    {
+      "case": "below",
+      "source": "import sys\nsys.stdout.write(\"あ\" * 1333)\nsys.stderr.write(\"界\" * 666)\n",
+      "source_sha256": "ec195fcb7ec6ec7655e65d370b0b1b06fc365c9343979dfb092af96540509244",
+      "exit_code": 0,
+      "stop_observed": true,
+      "stdout_total_bytes": 3999,
+      "stdout_captured_bytes": 3999,
+      "stdout_truncated": false,
+      "stdout_ends_with_replacement": false,
+      "stderr_total_bytes": 1998,
+      "stderr_captured_bytes": 1998,
+      "stderr_truncated": false,
+      "stderr_ends_with_replacement": false
+    },
+    {
+      "case": "over",
+      "source": "import sys\nsys.stdout.write(\"あ\" * 1334)\nsys.stderr.write(\"界\" * 667)\n",
+      "source_sha256": "c8e2619554871dd237da6d7f59ac7ac870ae20e110813dd7bc9230c01194b7f0",
+      "exit_code": 0,
+      "stop_observed": true,
+      "stdout_total_bytes": 4002,
+      "stdout_captured_bytes": 4000,
+      "stdout_truncated": true,
+      "stdout_ends_with_replacement": true,
+      "stderr_total_bytes": 2001,
+      "stderr_captured_bytes": 2000,
+      "stderr_truncated": true,
+      "stderr_ends_with_replacement": true
+    }
+  ],
+  "acceptance": [
+    "Require status succeeded, exit zero, stop observed and both truncation flags false (absent is unknown) before treating standard streams as complete.",
+    "Captured byte counts refer to bytes kept before UTF-8 decoding; re-encoding returned text may produce a different byte count if the cutoff split a character.",
+    "For machine-readable research results, use small bounded JSON and check schema, presence and integrity before downstream use. Split oversized results into separately identified stages, do not auto-replay a completed job.",
+    "No runner, quota, runtime or replica changes. Existing byte-level capture behavior was measured, not patched."
+  ]
+}
