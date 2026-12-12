@@ -1,0 +1,34 @@
+{
+  "scope": "One synthetic 2x3 L1 float64 fixture over the existing text path. Native authenticated MCP submission and result collection, then the real local Ledger accept/collect and reader. No server update or standalone OAuth validation.",
+  "runtime_build": "a8db995fed08c4f0b9e81fa763e44b929080354c929ce404053160c78712caaf",
+  "source_sha256": "f09d5cf5b501c45c5be376f27597cfcc49ea885f9c294d22a57f37025a4b0afb",
+  "source": "import hashlib,json,struct\nraw=struct.pack(\"<6d\",1.25,-2.,-0.,0.125,8.,-7.5)\nprint(json.dumps({\"schema\":\"lx-array-hex-v1\",\"dtype\":\"<f8\",\"shape\":[2,3],\"hex\":raw.hex(),\"sha256\":hashlib.sha256(raw).hexdigest()},separators=(\",\",\":\"),allow_nan=False))\n",
+  "stop_observed": true,
+  "exit_code": 0,
+  "stdout_bytes": 238,
+  "stdout_truncated": false,
+  "fuel": 41809781,
+  "observation": {
+    "schema": "lx-array-hex-v1",
+    "dtype": "<f8",
+    "shape": [
+      2,
+      3
+    ],
+    "hex": "000000000000f43f00000000000000c00000000000000080000000000000c03f00000000000020400000000000001ec0",
+    "sha256": "e9b43b88692ec2fcfa6ca687c941f8b96d189ce571872aabb2497338893e4fb8"
+  },
+  "local_verification": {
+    "numpy": "2.3.5",
+    "npy_bytes": 176,
+    "npy_sha256": "0a7e712be8427559a9c483af06048a1da41ab9f1abed0ed86d791a6747a24f4b",
+    "raw_bytes": 48,
+    "raw_sha256": "e9b43b88692ec2fcfa6ca687c941f8b96d189ce571872aabb2497338893e4fb8",
+    "db_unchanged": true,
+    "independent_npy_byte_match": true
+  },
+  "test_suite": {
+    "dispatch": 42,
+    "complete_text_contract": 15
+  }
+}
