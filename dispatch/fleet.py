@@ -14,6 +14,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from lx import admission, encode, validate
+from verify_text_result import complete_output
 
 SITE = re.compile(r"L(?:[1-9]|10)\Z")
 HASH = re.compile(r"[0-9a-f]{64}\Z")
@@ -28,12 +29,13 @@ def digest_list(value, minimum, maximum):
 
 
 def fleet_validate(spec):
-    if type(spec) is dict and "dependency_ids" in spec:
-        if not digest_list(spec["dependency_ids"], 1, 3):
+    if type(spec) is dict:
+        if type(spec.get("require_complete_text", False)) is not bool:
+            raise ValueError("require_complete_text must be a boolean")
+        if "dependency_ids" in spec and not digest_list(spec["dependency_ids"], 1, 3):
             raise ValueError("dependency_ids must be 1–3 distinct SHA-256 hashes")
-        validate({k: v for k, v in spec.items() if k != "dependency_ids"})
-    else:
-        validate(spec)
+        spec = {k: v for k, v in spec.items() if k not in ("dependency_ids", "require_complete_text")}
+    validate(spec)
 
 
 def dependency_reason(spec, entry, cap):
@@ -230,11 +232,19 @@ class Ledger:
                 with self.tx():
                     self.conn.execute("UPDATE fleet_jobs SET attempt_id=? WHERE id=? AND attempt_id IS NULL AND state='active'", (attempt, row["id"]))
             return "waiting"
+        state = reply["state"]
+        reason = None
+        if state == "succeeded" and json.loads(row["spec"]).get("require_complete_text") is True:
+            try:
+                complete_output(reply)
+            except ValueError:
+                # Preserve remote execution evidence without accepting its incomplete output.
+                state, reason = "failed", "incomplete_text_output"
         b = encode(reply)
         with self.tx():
-            self.conn.execute("UPDATE fleet_jobs SET state=?,attempt_id=?,result=?,result_sha=?,reason=NULL WHERE id=? AND state='active'", (
-                reply["state"], attempt, b, hashlib.sha256(b.encode()).hexdigest(), row["id"]))
-        return "collected"
+            self.conn.execute("UPDATE fleet_jobs SET state=?,attempt_id=?,result=?,result_sha=?,reason=? WHERE id=? AND state='active'", (
+                state, attempt, b, hashlib.sha256(b.encode()).hexdigest(), reason, row["id"]))
+        return "collected_incomplete_output" if reason else "collected"
 
     async def step(self, name, entry, call):
         cap = await call("runner_capabilities", {})

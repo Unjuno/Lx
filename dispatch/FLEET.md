@@ -10,6 +10,11 @@ For the optional **legacy** native Sites service route (not an exact v68 replica
 - Same job ID plus changed payload is rejected. Before network submission SQLite pins the worker, exact origin, build, code hash and request ID. Ambiguous sends are resolved only by consulting a receipt on that same worker. Receipt missing, changed endpoint, expired results and mismatches never cause rerouting or automatic resubmission. Explicit busy retries remain on the same Site. Persist final output and digest before the slot can accept another job. The authenticated origin, not a legacy site label in the payload, is the routing identity.
 - This release admits inline Python with advertised base packages and optionally registered dependency ZIPs (see below). Site-local dataset IDs and dependency ZIP provisioning are separate; replicas share neither their buckets nor request ledgers. Sites account limits are shared; independent endpoints do not establish independent physical cores or linear throughput.
 
+## 完全なテキスト出力を必須にする
+JSONや次ジョブへの受け渡しなど、stdout / stderr の欠落を許容しないジョブでは、`fleet.py` のジョブ定義に `"require_complete_text": true` を指定します。選択しないジョブの扱いは従来どおりです。この設定はクライアント側の判定であり、実行サーバーへは送信しません。
+
+終了コードが0でも、切り詰めフラグやバイト数が欠落・不一致なら、台帳は `failed` / `incomplete_text_output` を記録します。元の実行結果・終了状態・ダイジェストは保存し、自動再実行や実行先変更は行いません。L1 v68の[UTF-8境界での計測](../recovery/performance/l1-v68-utf8-output-boundary-20261212.json)を参照してください。
+
 ## Preflight a queued batch
 
 After enqueueing and before running, use `python dispatch/fleet.py --db private.sqlite plan --sites private-sites.json`. This opens the ledger read-only and calls runner capabilities without submitting jobs. It gives a per-job, per-Site reason, such as an incompatible build, missing credentials or dependency registration, or an already assigned slot. A missing token affects only that Site. Once assigned, a job stays pinned to its original Site; preflight never suggests sending it elsewhere.
