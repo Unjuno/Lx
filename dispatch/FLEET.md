@@ -35,6 +35,17 @@ The entries below are historical observations, not the current canonical build.
 ## Opt in to site-local dependency ZIPs
 The fleet CLI can route an inline job with 1–3 ordered `dependency_ids`. Each is a lowercase SHA-256 content ID. List only ZIPs already verified on the **specific** Site in its private registry record. The ID is not a package name or a download request. For actual released examples and restore procedures, see [the research pack](../recovery/research-pack-20261212/README.md).
 
+### Verified opt-in profiles on L1 v68
+
+Both ZIPs were tested on the owner-only L1 build `a8db995fed08c4f0b9e81fa763e44b929080354c929ce404053160c78712caaf` (CPython 3.15.2/WASI, NumPy 2.5.4). They are not base packages, and sister-site registration, combined loading, or performance parity is not implied. Use the content ID only after checking registration on the destination site.
+
+| Profile | Verified content ID (bytes) | Reproduce and check |
+| --- | --- | --- |
+| `cmaes==0.13.1` | `3a98e4b20d4865aebb48656d2513b3a35421e405bfd3b9e699ee4fa0369bf040` (50,217) | [Source ZIP recipe](../recovery/experimental/lx-cmaes/L1-LICENSE-FIX.md) and [live receipt](../docs/evidence/l1-cmaes-0131-license-fixed-canary.json): two-dimensional `CMA.ask/tell`, 128 objective evaluations; not all package APIs. |
+| `lx_bootstrap.percentile_mean` | `6f0755f9ac0037a64edf547bf34b02e5d1e37d2767928ead8c6e1b2ded25fc1b` (46,343) | [Build and finite-output checks](../recovery/experimental/lx-bootstrap/FINITE-BOUNDS.md), [small fixture and guards](evidence/l1-bootstrap-finite-guard-20261212.json), [256 values × 4096 resamples](../docs/evidence/l1-bootstrap-4096-n256.json). Mean percentile interval only; this is **not** `scipy.stats`. |
+
+Use `inputs.dependency_ids: [CONTENT_ID]` when calling the native MCP runner directly, or the batch job's top-level `dependency_ids: [CONTENT_ID]` with the fleet CLI. Use its `plan` step to inspect placement before submission. A registry entry is not an upload. Passing a profile on one site does not enable it globally.
+
 Job example (replace the sample hash with your own content ID):
 ```json
 [{"id":"emcee-smoke","code":"import emcee; print(emcee.__version__)","dependency_ids":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]}]
