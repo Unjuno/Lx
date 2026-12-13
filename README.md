@@ -2,6 +2,8 @@
 
 **現行の正本はL1 v68です。** [GitHubからの複製と合格判定](recovery/replica/README.md)を参照。以下の旧版の手順も履歴として保持します。
 
+追加ライブラリの汎用wheel変換器とリソース互換性の候補は [library compatibility](recovery/library-compat/README.md) を参照（現行v68の配備版は変更しない）。
+
 L1 v41 の実装と復元手順。ChatGPT Sites の本人限定 MCP で動かす短時間の研究用 Python ランナーです。MCP のジョブ管理、固定入力、依存 ZIP、エラー診断、CPython/WASI を含みます。モデルやデータセット、既存ジョブ・実験ログ、サイトの鍵や権限設定は保存していません。
 
 ## 復元
