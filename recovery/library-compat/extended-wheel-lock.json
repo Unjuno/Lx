@@ -1,0 +1,82 @@
+[
+  {
+    "name": "openpyxl",
+    "version": "3.1.5",
+    "filename": "openpyxl-3.1.5-py2.py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/c0/da/977ded879c29cbd04de313843e76868e6e13408a94ed6b987245dc7c8506/openpyxl-3.1.5-py2.py3-none-any.whl",
+    "sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+    "bytes": 250910
+  },
+  {
+    "name": "et-xmlfile",
+    "version": "2.0.0",
+    "filename": "et_xmlfile-2.0.0-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/c1/8b/5fe2cc11fee489817272089c4203e679c63b570a5aaeb18d852ae3cbba6a/et_xmlfile-2.0.0-py3-none-any.whl",
+    "sha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+    "bytes": 18059
+  },
+  {
+    "name": "xlsxwriter",
+    "version": "3.2.9",
+    "filename": "xlsxwriter-3.2.9-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/3a/0c/3662f4a66880196a590b202f0db82d919dd2f89e99a27fadef91c4a33d41/xlsxwriter-3.2.9-py3-none-any.whl",
+    "sha256": "9a5db42bc5dff014806c58a20b9eae7322a134abb6fce3c92c181bfb275ec5b3",
+    "bytes": 175315
+  },
+  {
+    "name": "pypdf",
+    "version": "6.1.3",
+    "filename": "pypdf-6.1.3-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/fa/ed/494fd0cc1190a7c335e6958eeaee6f373a281869830255c2ed4785dac135/pypdf-6.1.3-py3-none-any.whl",
+    "sha256": "eb049195e46f014fc155f566fa20e09d70d4646a9891164ac25fa0cbcfcdbcb5",
+    "bytes": 323863
+  },
+  {
+    "name": "construct",
+    "version": "2.10.70",
+    "filename": "construct-2.10.70-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/b2/fb/08b3f4bf05da99aba8ffea52a558758def16e8516bc75ca94ff73587e7d3/construct-2.10.70-py3-none-any.whl",
+    "sha256": "c80be81ef595a1a821ec69dc16099550ed22197615f4320b57cc9ce2a672cb30",
+    "bytes": 63020
+  },
+  {
+    "name": "fastjsonschema",
+    "version": "2.21.2",
+    "filename": "fastjsonschema-2.21.2-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/cb/a8/20d0723294217e47de6d9e2e40fd4a9d2f7c4b6ef974babd482a59743694/fastjsonschema-2.21.2-py3-none-any.whl",
+    "sha256": "1c797122d0a86c5cace2e54bf4e819c36223b552017172f32c5c024a6b77e463",
+    "bytes": 24024
+  },
+  {
+    "name": "numdifftools",
+    "version": "0.9.41",
+    "filename": "numdifftools-0.9.41-py2.py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/a3/5c/37cd5db8c465db2664b2219410b8bc7743da6edb1b616b5d13008bd7cac2/numdifftools-0.9.41-py2.py3-none-any.whl",
+    "sha256": "a8b162e06889ea73643a47b84935a63d8214d4b4b0805d36a3c28c56379b3e51",
+    "bytes": 100223
+  },
+  {
+    "name": "scikit-opt",
+    "version": "0.6.6",
+    "filename": "scikit_opt-0.6.6-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/57/b6/a35676427b36636e4a408f1dca346b30b803ed278e91887465366e41fcf2/scikit_opt-0.6.6-py3-none-any.whl",
+    "sha256": "dd83d33d6748a0c8d4962c241493875f7e1b39eeea17251c6b1f94d5bff79069",
+    "bytes": 35079
+  },
+  {
+    "name": "platypus-opt",
+    "version": "1.4.1",
+    "filename": "Platypus_Opt-1.4.1-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/03/35/cc1b9e3942af4ba74330736ee369cf29c3cc517823812d74f665737239ae/Platypus_Opt-1.4.1-py3-none-any.whl",
+    "sha256": "9c22883a3ffd91bd3a6dfb75412fc6b80368850fdb9b24f9e301a8cbf160fdda",
+    "bytes": 124351
+  },
+  {
+    "name": "scikit-fuzzy",
+    "version": "0.5.0",
+    "filename": "scikit_fuzzy-0.5.0-py2.py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/9d/06/da70811f95c4a3bada55e7b20c957548a4d9bc21150916f0c024286d67c7/scikit_fuzzy-0.5.0-py2.py3-none-any.whl",
+    "sha256": "e456c365146bc5c58d9f593f4127ac783112e2daf89f87b12c6ef3c38e4087dd",
+    "bytes": 920817
+  }
+]

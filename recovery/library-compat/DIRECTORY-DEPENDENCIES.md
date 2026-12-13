@@ -1,5 +1,7 @@
 # L1 read-only directory dependencies (local candidate)
 
+The next named-output and separate native scientific reference candidate is documented in [NAMED-OUTPUTS-NATIVE.md](NAMED-OUTPUTS-NATIVE.md). Evidence below remains for this earlier build.
+
 ## Purpose and contract
 
 This candidate extends the named I/O candidate b9ef9199b22897938001c631a4f9582437870080.

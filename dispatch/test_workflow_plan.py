@@ -78,6 +78,19 @@ class Planner(unittest.TestCase):
         s["steps"][0]["dependency_ids"]=["1"*64,"2"*64,"3"*64]
         with self.assertRaises(ValueError):plan(s,{})
 
+    def test_multiple_named_outputs_join(self):
+        s=copy.deepcopy(SPEC);s["steps"][0].pop("artifact")
+        s["steps"][0]["outputs"]=[{"name":"x","max_bytes":16},{"name":"y","max_bytes":32}]
+        s["steps"][1].pop("dataset");s["steps"][1]["datasets"]=[{"name":"left","from_step":"first","output":"x"},{"name":"right","from_step":"first","output":"y"}]
+        r=receipt(s,"first");m=r["result"]["execution_manifest"];m.pop("artifact");m["outputs"]=[{"name":x["name"],"mime_type":"application/octet-stream","max_bytes":x["max_bytes"]} for x in s["steps"][0]["outputs"]]
+        result=r["result"]["result"];item=result.pop("binary_artifact");result["binary_outputs"]=[{"name":"x",**item},{"name":"y",**item,"dataset_id":"e"*64,"sha256":"e"*64,"bytes":20}]
+        q=row(plan(s,{"first":r}),"second");self.assertEqual(q["state"],"ready")
+        self.assertEqual([x["dataset_id"] for x in q["arguments"]["inputs"]["datasets"]],[ART,"e"*64])
+        self.assertEqual([x["length"] for x in q["arguments"]["inputs"]["datasets"]],[7,20])
+        result["binary_outputs"].pop();self.assertEqual(row(plan(s,{"first":r}),"first")["state"],"incomplete")
+        s["steps"][1]["datasets"][1]["output"]="missing"
+        with self.assertRaises(ValueError):plan(s,{})
+
     def test_failed_job_never_replayed(self):
         r=receipt(SPEC,"first")
         r["receipt"]["state"]=r["result"]["state"]="failed"
