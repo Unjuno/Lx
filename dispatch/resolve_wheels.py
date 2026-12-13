@@ -62,7 +62,7 @@ def import_roots(files):
 
 
 def resolve(requirements, wheelhouse, base=None, profile="v68"):
-    if profile not in ("v68", "resources"):
+    if profile not in ("v68", "resources", "directory"):
         raise ValueError("unknown bundle profile")
     if not requirements or len(requirements) > MAX_WHEELS or len(wheelhouse) > MAX_WHEELS:
         raise ValueError("invalid requirement or wheelhouse count")
@@ -125,10 +125,13 @@ def resolve(requirements, wheelhouse, base=None, profile="v68"):
             raise ValueError("wheel import-root or file collision: " + name)
         files_seen.update(files)
         roots_seen.update(roots)
-        raw = encode_zip(files)
-        if len(raw) > MAX_ZIP:
-            raise ValueError("individual wheel exceeds L1 compressed limit: " + name)
-        groups.append((name, files, meta, len(raw) - 22))
+        if profile == "directory":
+            groups.append((name, files, meta, sum(map(len,files.values()))))
+        else:
+            raw = encode_zip(files)
+            if len(raw) > MAX_ZIP:
+                raise ValueError("individual wheel exceeds L1 compressed limit: " + name)
+            groups.append((name, files, meta, len(raw) - 22))
     return groups, base_used
 
 
@@ -182,6 +185,8 @@ def pack(groups):
 
 
 def prepare(requirements, wheelhouse, output, base=None, profile="v68"):
+    if profile not in ("v68", "resources"):
+        raise ValueError("use prepare_directory.py for directory bundles")
     groups, base_used = resolve(requirements, wheelhouse, base, profile)
     bundles = pack(groups)
     manifest = {"schema": "lx.dependency_plan/v1", "profile": profile,

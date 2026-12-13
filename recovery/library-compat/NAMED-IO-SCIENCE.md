@@ -1,5 +1,7 @@
 # L1 named I/O and scientific workflow candidate
 
+The next read-only directory dependency candidate is documented in [DIRECTORY-DEPENDENCIES.md](DIRECTORY-DEPENDENCIES.md). This file retains the evidence for the earlier build.
+
 ## Scope and status
 
 Third local candidate layered on the general execution candidate at

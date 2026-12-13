@@ -1,0 +1,58 @@
+[
+  {
+    "name": "textdistance",
+    "version": "4.6.3",
+    "filename": "textdistance-4.6.3-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/c6/c2/c62601c858010b0513a6434b9be19bd740533a6e861eddfd30b7258d92a0/textdistance-4.6.3-py3-none-any.whl",
+    "sha256": "0cb1b2cc8e3339ddc3e0f8c870e49fb49de6ecc42a718917308b3c971f34aa56",
+    "bytes": 31263
+  },
+  {
+    "name": "cma",
+    "version": "4.4.0",
+    "filename": "cma-4.4.0-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/1e/b4/b3c1258c014cb18fdc1920f08bada2eccb7a49e39b9f68c3552ec8acfadf/cma-4.4.0-py3-none-any.whl",
+    "sha256": "46da7f95056b02496f4117269026dce3953ef0ae89717267540566effb85b052",
+    "bytes": 303789
+  },
+  {
+    "name": "pygad",
+    "version": "3.4.0",
+    "filename": "pygad-3.4.0-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/76/6f/34abfc976dbe4f11d533e9363f91e767f81d0a49b36186abcb52d6a27896/pygad-3.4.0-py3-none-any.whl",
+    "sha256": "e6b5315e3bdc7fc7f2a1d18cc71ab7592f026f9c249ffe8a8c0d4bb6b0e91127",
+    "bytes": 86775
+  },
+  {
+    "name": "periodictable",
+    "version": "2.0.2",
+    "filename": "periodictable-2.0.2-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/82/e4/f2a338abfb5a6b9e2a48dc4acaa9df0bd94126df336ab403178f6a7a901a/periodictable-2.0.2-py3-none-any.whl",
+    "sha256": "7d0680baf758715dd66bdac733de82dcb976aa03981fbd6d75a84213fb3b5f86",
+    "bytes": 811077
+  },
+  {
+    "name": "cloudpickle",
+    "version": "3.1.2",
+    "filename": "cloudpickle-3.1.2-py3-none-any.whl",
+    "sha256": "9acb47f6afd73f60dc1df93bb801b472f05ff42fa6c84167d25cb206be1fbf4a",
+    "bytes": 22228,
+    "url": "https://files.pythonhosted.org/packages/88/39/799be3f2f0f38cc727ee3b4f1445fe6d5e4133064ec2e4115069418a5bb6/cloudpickle-3.1.2-py3-none-any.whl"
+  },
+  {
+    "name": "importlib-resources",
+    "version": "6.5.2",
+    "filename": "importlib_resources-6.5.2-py3-none-any.whl",
+    "sha256": "789cfdc3ed28c78b67a06acb8126751ced69a3d5f79c095a98298cd8a760ccec",
+    "bytes": 37461,
+    "url": "https://files.pythonhosted.org/packages/a4/ed/1f1afb2e9e7f38a545d628f864d562a5ae64fe6f7a10e28ffb9b185b4e89/importlib_resources-6.5.2-py3-none-any.whl"
+  },
+  {
+    "name": "pyparsing",
+    "version": "3.2.5",
+    "filename": "pyparsing-3.2.5-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/10/5e/1aa9a93198c6b64513c9d7752de7422c06402de6600a8767da1524f9570b/pyparsing-3.2.5-py3-none-any.whl",
+    "sha256": "e38a4f02064cf41fe6593d328d0512495ad1f3d8a91c4f73fc401b3079a59a5e",
+    "bytes": 113890
+  }
+]

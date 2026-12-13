@@ -47,7 +47,7 @@ def validate(spec):
         raise ValueError("workflow must have 1–128 stages")
     by_id={}
     for s in steps:
-        if not isinstance(s,dict) or set(s)-{"id","code","needs","dependency_ids","dataset","datasets","artifact","artifact_limit","fuel"}:
+        if not isinstance(s,dict) or set(s)-{"id","code","needs","dependency_ids","directory_dependency_id","dataset","datasets","artifact","artifact_limit","fuel"}:
             raise ValueError("unknown stage field")
         sid=s.get("id"); code=s.get("code")
         if not matches(IDENT,sid) or sid in by_id:
@@ -60,6 +60,8 @@ def validate(spec):
         deps=s.get("dependency_ids",[])
         if not isinstance(deps,list) or len(deps)>3 or any(not matches(HASH,d) for d in deps) or len(set(deps))!=len(deps):
             raise ValueError("invalid wheel IDs")
+        if "directory_dependency_id" in s and (not matches(HASH,s["directory_dependency_id"]) or len(deps)>2 or s["directory_dependency_id"] in deps):
+            raise ValueError("invalid directory dependency or combined slots")
         if s.get("artifact") not in (None,"binary","png"):
             raise ValueError("unknown artifact mode")
         if "fuel" in s and not integer(s["fuel"],1,650000000):
@@ -127,7 +129,7 @@ def binary_metadata(result):
 
 def job_args(stage,request_id,finished):
     inputs={"retain_result":True}
-    for k in ("dependency_ids","artifact","artifact_limit","fuel"):
+    for k in ("dependency_ids","directory_dependency_id","artifact","artifact_limit","fuel"):
         if k in stage and stage[k] is not None:
             inputs[k]=stage[k]
     args={"request_id":request_id,"code":stage["code"],"inputs":inputs}
@@ -160,6 +162,7 @@ def check_result(result,receipt,stage,args,build):
         receipt.get("attempt_id")!=result["attempt_id"] or receipt["request_fingerprint"]!=m.get("request_fingerprint") or
         m.get("runtime_build")!=build or m.get("source_sha256")!=sha(stage["code"]) or
         m.get("result_retention")!="archived" or m.get("dependency_ids",[])!=stage.get("dependency_ids",[]) or
+        m.get("directory_dependency_id")!=stage.get("directory_dependency_id") or
         m.get("limits",{}).get("fuel")!=stage.get("fuel",650000000)):
         return "mismatched"
     expected_data=({"dataset_id":args["dataset_id"],"offset_bytes":args["offset"],"length_bytes":args["length"]} if "dataset_id" in args else None)

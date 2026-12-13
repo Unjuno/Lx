@@ -19,6 +19,7 @@ MAX_ZIP, MAX_ENTRIES, MAX_EXPANDED, MAX_FILE = 256 * 1024, 128, 2 * 1024 * 1024,
 MAX_WHEEL = 8 * 1024 * 1024
 BASE = (".py", ".txt", ".json", ".csv", ".npy", ".npz", ".safetensors")
 RESOURCES = (".lark", ".rst", ".md", ".toml", ".yaml", ".yml", ".ini", ".cfg", ".xml", ".html", ".css", ".svg", ".png", ".jpg", ".jpeg", ".pyi", ".typed")
+DIRECTORY_RESOURCES = (".dat", ".tsv", ".g4", ".nff", ".me")
 PATH = re.compile(r"[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*/?")
 HASH = re.compile(r"[0-9a-f]{64}")
 
@@ -83,13 +84,13 @@ def select_wheel(path, expected, profile):
         for n, i in files.items():
             if n.startswith(root + "/"):
                 rest = n[len(root) + 1:]
-                if rest in ("METADATA", "WHEEL") and profile == "resources":
+                if rest in ("METADATA", "WHEEL") and profile in ("resources", "directory"):
                     selected[n] = i
-                elif rest in ("entry_points.txt", "top_level.txt") and profile == "resources":
+                elif rest in ("entry_points.txt", "top_level.txt") and profile in ("resources", "directory"):
                     selected[n] = i
                 elif rest.lower().startswith(("license", "copying", "notice", "authors")):
                     # Keep license bytes, even when the original name has no extension.
-                    target = n + ("" if n.endswith(".txt") else ".txt") if profile == "resources" else "licenses/" + root + "/" + rest + ".txt"
+                    target = n + ("" if n.endswith(".txt") else ".txt") if profile in ("resources", "directory") else "licenses/" + root + "/" + rest + ".txt"
                     if target in selected or len(target) > 240:
                         raise ValueError("license path conflict")
                     selected[target] = i
@@ -99,11 +100,11 @@ def select_wheel(path, expected, profile):
                 # The import-only resources profile can omit installer CLI scripts.
                 # Never execute or relocate .data payloads into the guest.
                 script_prefix = root[:-len(".dist-info")] + ".data/scripts/"
-                if profile == "resources" and n.startswith(script_prefix) and n.count("/") == 2:
+                if profile in ("resources", "directory") and n.startswith(script_prefix) and n.count("/") == 2:
                     omitted_scripts.append(n)
                     continue
                 raise ValueError("wheel installation layout is unsupported")
-            suffixes = BASE + (RESOURCES if profile == "resources" else ())
+            suffixes = BASE + (RESOURCES if profile in ("resources", "directory") else ()) + (DIRECTORY_RESOURCES if profile == "directory" else ())
             if profile == "v68" and (n.endswith(".pyi") or n.rsplit("/", 1)[-1] == "py.typed"):
                 omitted_typing.append(n)
                 continue
@@ -114,7 +115,7 @@ def select_wheel(path, expected, profile):
             selected[n] = i
         if not any(n.endswith(".py") for n in selected):
             raise ValueError("wheel has no Python source")
-        if len(selected) > MAX_ENTRIES or sum(i.file_size for i in selected.values()) > MAX_EXPANDED:
+        if len(selected) > (256 if profile == "directory" else MAX_ENTRIES) or sum(i.file_size for i in selected.values()) > MAX_EXPANDED:
             raise ValueError("expanded bundle limit")
         return {n: z.read(i) for n, i in selected.items()}, {
             "name": str(name), "version": str(version), "wheel": path.name, "wheel_sha256": expected,

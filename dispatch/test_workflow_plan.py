@@ -68,6 +68,16 @@ class Planner(unittest.TestCase):
             s=copy.deepcopy(SPEC);s["steps"][0].update(update)
             with self.assertRaises(ValueError):plan(s,{})
 
+    def test_directory_identity(self):
+        s=copy.deepcopy(SPEC);s["steps"][0]["directory_dependency_id"]="d"*64
+        p=plan(s,{});self.assertEqual(row(p,"first")["arguments"]["inputs"]["directory_dependency_id"],"d"*64)
+        r=receipt(s,"first")
+        self.assertEqual(row(plan(s,{"first":r}),"first")["state"],"mismatched")
+        r["result"]["execution_manifest"]["directory_dependency_id"]="d"*64
+        self.assertEqual(row(plan(s,{"first":r}),"first")["state"],"completed")
+        s["steps"][0]["dependency_ids"]=["1"*64,"2"*64,"3"*64]
+        with self.assertRaises(ValueError):plan(s,{})
+
     def test_failed_job_never_replayed(self):
         r=receipt(SPEC,"first")
         r["receipt"]["state"]=r["result"]["state"]="failed"
