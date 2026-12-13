@@ -12,6 +12,7 @@ from urllib.parse import urlsplit
 
 HASH = re.compile(r"[0-9a-f]{64}")
 IDENT = re.compile(r"[A-Za-z0-9_-]{1,48}")
+INPUT_NAME = re.compile(r"[a-z0-9][a-z0-9_-]{0,31}")
 JOB = re.compile(r"[0-9a-f]{32}")
 
 
@@ -46,7 +47,7 @@ def validate(spec):
         raise ValueError("workflow must have 1–128 stages")
     by_id={}
     for s in steps:
-        if not isinstance(s,dict) or set(s)-{"id","code","needs","dependency_ids","dataset","artifact","fuel"}:
+        if not isinstance(s,dict) or set(s)-{"id","code","needs","dependency_ids","dataset","datasets","artifact","artifact_limit","fuel"}:
             raise ValueError("unknown stage field")
         sid=s.get("id"); code=s.get("code")
         if not matches(IDENT,sid) or sid in by_id:
@@ -63,7 +64,26 @@ def validate(spec):
             raise ValueError("unknown artifact mode")
         if "fuel" in s and not integer(s["fuel"],1,650000000):
             raise ValueError("invalid fuel")
+        if "artifact_limit" in s and (s.get("artifact")!="binary" or not integer(s["artifact_limit"],1,262144)):
+            raise ValueError("invalid binary artifact limit")
         data=s.get("dataset")
+        if "datasets" in s:
+            files=s["datasets"]
+            if data is not None or not isinstance(files,list) or not 1<=len(files)<=4:
+                raise ValueError("invalid or conflicting named inputs")
+            names=set()
+            for f in files:
+                if not isinstance(f,dict) or not matches(INPUT_NAME,f.get("name")) or f["name"] in names:
+                    raise ValueError("invalid or duplicate named input")
+                names.add(f["name"])
+                if set(f)=={"name","from_step"}:
+                    if not matches(IDENT,f["from_step"]) or f["from_step"] not in needs:
+                        raise ValueError("named input source must be explicit dependency")
+                elif set(f)=={"name","dataset_id","offset","length","sha256"}:
+                    if not matches(HASH,f["dataset_id"]) or not matches(HASH,f["sha256"]) or not integer(f["offset"],0,268435456) or not integer(f["length"],1,262144) or f["offset"]+f["length"]>268435456:
+                        raise ValueError("invalid named input range")
+                else:
+                    raise ValueError("invalid named input reference")
         if data is not None:
             if not isinstance(data,dict):
                 raise ValueError("invalid dataset")
@@ -80,9 +100,10 @@ def validate(spec):
         for n in s.get("needs",[]):
             if n not in by_id or n==sid:
                 raise ValueError("unknown or self dependency")
-        d=s.get("dataset")
-        if d and "from_step" in d and by_id[d["from_step"]].get("artifact")!="binary":
-            raise ValueError("upstream dataset requires binary artifact")
+        sources=([s["dataset"]] if s.get("dataset") else [])+s.get("datasets",[])
+        for d in sources:
+            if "from_step" in d and by_id[d["from_step"]].get("artifact")!="binary":
+                raise ValueError("upstream dataset requires binary artifact")
     # Deterministic topological ordering; ready stages are independent.
     order=[]
     while len(order)<len(by_id):
@@ -94,18 +115,31 @@ def validate(spec):
 
 
 def binary_metadata(result):
+    manifest=result.get("execution_manifest",{}).get("artifact") or {}
+    limit=manifest.get("max_bytes",65536)
+    if not integer(limit,1,262144):
+        raise ValueError("invalid binary artifact manifest limit")
     m=result.get("result",{}).get("binary_artifact")
-    if not isinstance(m,dict) or not matches(HASH,m.get("sha256")) or m.get("dataset_id")!=m["sha256"] or m.get("mime_type")!="application/octet-stream" or not integer(m.get("bytes"),1,65536):
+    if not isinstance(m,dict) or not matches(HASH,m.get("sha256")) or m.get("dataset_id")!=m["sha256"] or m.get("mime_type")!="application/octet-stream" or not integer(m.get("bytes"),1,limit):
         raise ValueError("missing or invalid binary artifact")
     return m
 
 
 def job_args(stage,request_id,finished):
     inputs={"retain_result":True}
-    for k in ("dependency_ids","artifact","fuel"):
+    for k in ("dependency_ids","artifact","artifact_limit","fuel"):
         if k in stage and stage[k] is not None:
             inputs[k]=stage[k]
     args={"request_id":request_id,"code":stage["code"],"inputs":inputs}
+    if "datasets" in stage:
+        files=[]
+        for f in stage["datasets"]:
+            if "from_step" in f:
+                m=binary_metadata(finished[f["from_step"]])
+                files.append({"name":f["name"],"dataset_id":m["dataset_id"],"offset":0,"length":m["bytes"],"sha256":m["sha256"]})
+            else:
+                files.append(dict(f))
+        inputs["datasets"]=files
     data=stage.get("dataset")
     if data:
         if "from_step" in data:
@@ -131,7 +165,10 @@ def check_result(result,receipt,stage,args,build):
     expected_data=({"dataset_id":args["dataset_id"],"offset_bytes":args["offset"],"length_bytes":args["length"]} if "dataset_id" in args else None)
     if m.get("dataset")!=expected_data:
         return "mismatched"
-    expected_artifact={"mime_type": "application/octet-stream" if stage.get("artifact")=="binary" else "image/png","max_bytes":65536} if stage.get("artifact") else None
+    expected_named=[{"name":f["name"],"dataset_id":f["dataset_id"],"offset_bytes":f["offset"],"length_bytes":f["length"],"sha256":f["sha256"]} for f in args["inputs"].get("datasets",[])]
+    if m.get("datasets",[])!=expected_named:
+        return "mismatched"
+    expected_artifact={"mime_type": "application/octet-stream" if stage.get("artifact")=="binary" else "image/png","max_bytes":stage.get("artifact_limit",65536)} if stage.get("artifact") else None
     if m.get("artifact")!=expected_artifact:
         return "mismatched"
     if receipt.get("stop_observed") is not True or result.get("stop_observed") is not True:

@@ -65,7 +65,7 @@ const bucket={
 let elapsed=0;
 const call=(name,args)=>researchCall(bucket,name,args,undefined,p=>{
  starts++;const begin=performance.now();
- const result=run(p.code,{...p.inputs,workspaceFiles:p.workspaceFiles,datasetBytes:p.datasetBytes,projectFiles:p.projectFiles,dependencyFiles:p.dependencyFiles,dependencyBootstrap:p.dependencyBootstrap});
+ const result=run(p.code,{...p.inputs,workspaceFiles:p.workspaceFiles,datasetBytes:p.datasetBytes,datasetFiles:p.datasetFiles,projectFiles:p.projectFiles,dependencyFiles:p.dependencyFiles,dependencyBootstrap:p.dependencyBootstrap});
  elapsed=performance.now()-begin;return result;
 });
 const cap=await call('runner_capabilities',{});

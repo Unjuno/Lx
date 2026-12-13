@@ -1,5 +1,7 @@
 # L1 general execution candidate — bounded local implementation
 
+The next named-input, larger-output, scientific helper and durable workflow-journal candidate is documented in [NAMED-IO-SCIENCE.md](NAMED-IO-SCIENCE.md). The evidence below is retained for this earlier build.
+
 ## Scope and release status
 
 This is a second, local-only candidate layered on the previous library candidate
