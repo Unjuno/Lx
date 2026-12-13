@@ -9,7 +9,7 @@ from contextlib import contextmanager
 import json
 import sqlite3
 from pathlib import Path
-from workflow_plan import canonical, matches, HASH, JOB, plan, validate
+from workflow_plan import canonical, matches, HASH, JOB, plan, validate, sha, NATIVE_PROFILE
 
 class Journal:
     def __init__(self,path,spec):
@@ -56,17 +56,19 @@ class Journal:
                     return {"state":"held","reason":row["state"],"stage":row["id"],"action":self._lookup(row,records[row["id"]])}
             for row in p["stages"]:
                 if row["state"]!="ready":continue
-                self._save(row["id"],{"origin":self.spec["origin"],"request_id":row["request_id"]})
+                record={"origin":self.spec["origin"],"request_id":row["request_id"]}
+                if self.spec.get("execution_profile")==NATIVE_PROFILE:
+                    record["expected_fingerprint"]=sha(canonical(row["arguments"]))
+                self._save(row["id"],record)
                 return {"state":"reserved","stage":row["id"],"origin":self.spec["origin"],"runtime_build":self.spec["runtime_build"],"tool":row["tool"],"arguments":row["arguments"]}
             return {"state":"idle_or_blocked"}
-    @staticmethod
-    def _lookup(row,record):
+    def _lookup(self,row,record):
         # Only read operations are suggested for an existing intent.
         if row["state"]!="unresolved":return None
         receipt=record.get("receipt") or {}
         if matches(JOB,receipt.get("job_id")):
-            return {"tool":"runner_result","arguments":{"job_id":receipt["job_id"]}}
-        return {"tool":"runner_request_receipt","arguments":{"request_id":record["request_id"]}}
+            return {"tool":"native_result" if self.spec.get("execution_profile")==NATIVE_PROFILE else "runner_result","arguments":{"job_id":receipt["job_id"]}}
+        return {"tool":"native_receipt" if self.spec.get("execution_profile")==NATIVE_PROFILE else "runner_request_receipt","arguments":{"request_id":record["request_id"],**({"expected_fingerprint":record["expected_fingerprint"]} if "expected_fingerprint" in record else {})}}
     def save_receipt(self,sid,origin,receipt):
         with self.tx():
             records=self._records();r=records.get(sid)
@@ -74,6 +76,8 @@ class Journal:
                 raise ValueError("unreserved stage or wrong origin")
             if receipt.get("request_id")!=r["request_id"] or not matches(JOB,receipt.get("job_id")) or not matches(HASH,receipt.get("request_fingerprint")):
                 raise ValueError("missing or mismatched receipt; original intent retained")
+            if self.spec.get("execution_profile")==NATIVE_PROFILE and (receipt.get("origin")!=origin or receipt.get("execution_profile")!=NATIVE_PROFILE or receipt["request_fingerprint"]!=r.get("expected_fingerprint")):
+                raise ValueError("native receipt does not match reserved payload")
             if receipt.get("attempt_id") is not None and not matches(JOB,receipt["attempt_id"]):
                 raise ValueError("invalid attempt")
             old=r.get("receipt") or {}

@@ -14,6 +14,9 @@ HASH = re.compile(r"[0-9a-f]{64}")
 IDENT = re.compile(r"[A-Za-z0-9_-]{1,48}")
 INPUT_NAME = re.compile(r"[a-z0-9][a-z0-9_-]{0,31}")
 JOB = re.compile(r"[0-9a-f]{32}")
+NATIVE_PROFILE = "native-local-v1"
+LOCAL_ORIGIN = re.compile(r"local:[0-9a-f]{32}")
+NATIVE_FUEL = 30_000_000_000
 
 
 def sha(text):
@@ -33,19 +36,26 @@ def integer(value, lower, upper):
 
 
 def validate(spec):
-    if not isinstance(spec, dict) or set(spec) != {"workflow_id","origin","runtime_build","steps"}:
+    if not isinstance(spec,dict) or set(spec) not in ({"workflow_id","origin","runtime_build","steps"},{"workflow_id","origin","runtime_build","steps","execution_profile"}):
         raise ValueError("invalid workflow fields")
+    native=spec.get("execution_profile")==NATIVE_PROFILE
+    if "execution_profile" in spec and not native:
+        raise ValueError("unsupported explicit execution profile")
     if not matches(IDENT,spec["workflow_id"]) or not matches(HASH,spec["runtime_build"]):
         raise ValueError("invalid workflow ID/build")
     if not isinstance(spec["origin"],str):
         raise ValueError("invalid origin")
-    u=urlsplit(spec["origin"])
-    if u.scheme!="https" or not u.hostname or u.username or u.password or u.port or u.path!="/mcp" or u.query or u.fragment:
-        raise ValueError("origin must be an exact HTTPS MCP endpoint")
+    if native:
+        if not matches(LOCAL_ORIGIN,spec["origin"]):raise ValueError("native profile requires a local database identity")
+    else:
+        u=urlsplit(spec["origin"])
+        if u.scheme!="https" or not u.hostname or u.username or u.password or u.port or u.path!="/mcp" or u.query or u.fragment:
+            raise ValueError("origin must be an exact HTTPS MCP endpoint")
     steps=spec["steps"]
     if not isinstance(steps,list) or not 1<=len(steps)<=128:
         raise ValueError("workflow must have 1–128 stages")
     by_id={}
+    dataset_max=16*1024*1024 if native else 268435456
     for s in steps:
         if not isinstance(s,dict) or set(s)-{"id","code","needs","dependency_ids","directory_dependency_id","dataset","datasets","artifact","artifact_limit","outputs","fuel"}:
             raise ValueError("unknown stage field")
@@ -62,9 +72,11 @@ def validate(spec):
             raise ValueError("invalid wheel IDs")
         if "directory_dependency_id" in s and (not matches(HASH,s["directory_dependency_id"]) or len(deps)>2 or s["directory_dependency_id"] in deps):
             raise ValueError("invalid directory dependency or combined slots")
+        if native and ("dependency_ids" in s or "directory_dependency_id" in s or s.get("artifact")=="png"):
+            raise ValueError("native local profile does not support extra dependency bundles or PNG mode")
         if s.get("artifact") not in (None,"binary","png"):
             raise ValueError("unknown artifact mode")
-        if "fuel" in s and not integer(s["fuel"],1,650000000):
+        if "fuel" in s and not integer(s["fuel"],1,NATIVE_FUEL if native else 650000000):
             raise ValueError("invalid fuel")
         if "artifact_limit" in s and (s.get("artifact")!="binary" or not integer(s["artifact_limit"],1,262144)):
             raise ValueError("invalid binary artifact limit")
@@ -93,7 +105,7 @@ def validate(spec):
                     if not matches(IDENT,f["from_step"]) or f["from_step"] not in needs:
                         raise ValueError("named input source must be explicit dependency")
                 elif set(f)=={"name","dataset_id","offset","length","sha256"}:
-                    if not matches(HASH,f["dataset_id"]) or not matches(HASH,f["sha256"]) or not integer(f["offset"],0,268435456) or not integer(f["length"],1,262144) or f["offset"]+f["length"]>268435456:
+                    if not matches(HASH,f["dataset_id"]) or not matches(HASH,f["sha256"]) or not integer(f["offset"],0,dataset_max) or not integer(f["length"],1,262144) or f["offset"]+f["length"]>dataset_max:
                         raise ValueError("invalid named input range")
                 else:
                     raise ValueError("invalid named input reference")
@@ -104,7 +116,7 @@ def validate(spec):
                 if data["from_step"] not in needs:
                     raise ValueError("artifact source must be an explicit dependency")
             elif set(data)=={"dataset_id","offset","length"}:
-                if not matches(HASH,data["dataset_id"]) or not integer(data["offset"],0,268435456) or not integer(data["length"],1,262144):
+                if not matches(HASH,data["dataset_id"]) or not integer(data["offset"],0,dataset_max) or not integer(data["length"],1,262144) or native and data["offset"]+data["length"]>dataset_max:
                     raise ValueError("invalid dataset range")
             else:
                 raise ValueError("invalid dataset reference")
@@ -156,7 +168,7 @@ def binary_metadata(result,name=None):
     return m
 
 
-def job_args(stage,request_id,finished):
+def job_args(stage,request_id,finished,spec=None):
     inputs={"retain_result":True}
     for k in ("dependency_ids","directory_dependency_id","artifact","artifact_limit","outputs","fuel"):
         if k in stage and stage[k] is not None:
@@ -177,22 +189,30 @@ def job_args(stage,request_id,finished):
             m=binary_metadata(finished[data["from_step"]])
             data={"dataset_id":m["dataset_id"],"offset":0,"length":m["bytes"]}
         args.update(data)
-        return "runner_dataset_run",args
-    return "runner_submit_site_wasi",args
+    if spec and spec.get("execution_profile")==NATIVE_PROFILE:
+        args.update(execution_profile=NATIVE_PROFILE,origin=spec["origin"],runtime_build=spec["runtime_build"])
+        return "native_submit",args
+    return ("runner_dataset_run" if data else "runner_submit_site_wasi"),args
 
 
 def check_result(result,receipt,stage,args,build):
+    native=args.get("execution_profile")==NATIVE_PROFILE
     if not isinstance(result,dict) or not isinstance(receipt,dict):
         return "unresolved"
     if not matches(JOB,result.get("job_id")) or not matches(JOB,result.get("attempt_id")) or not matches(HASH,receipt.get("request_fingerprint")):
         return "unresolved"
     m=result.get("execution_manifest") or {}
+    if native:
+        if any(x.get("execution_profile")!=NATIVE_PROFILE or x.get("origin")!=args["origin"] for x in (m,result,receipt)) or m.get("fuel_metric")!="wasmtime_instruction_fuel" or m.get("request_fingerprint")!=sha(canonical(args)):
+            return "mismatched"
+    elif m.get("execution_profile")==NATIVE_PROFILE or result.get("execution_profile")==NATIVE_PROFILE or receipt.get("execution_profile")==NATIVE_PROFILE:
+        return "mismatched"
     if (receipt.get("request_id")!=args["request_id"] or receipt.get("job_id")!=result["job_id"] or
         receipt.get("attempt_id")!=result["attempt_id"] or receipt["request_fingerprint"]!=m.get("request_fingerprint") or
         m.get("runtime_build")!=build or m.get("source_sha256")!=sha(stage["code"]) or
         m.get("result_retention")!="archived" or m.get("dependency_ids",[])!=stage.get("dependency_ids",[]) or
         m.get("directory_dependency_id")!=stage.get("directory_dependency_id") or
-        m.get("limits",{}).get("fuel")!=stage.get("fuel",650000000)):
+        m.get("limits",{}).get("fuel")!=stage.get("fuel",NATIVE_FUEL if native else 650000000)):
         return "mismatched"
     expected_data=({"dataset_id":args["dataset_id"],"offset_bytes":args["offset"],"length_bytes":args["length"]} if "dataset_id" in args else None)
     if m.get("dataset")!=expected_data:
@@ -244,7 +264,7 @@ def plan(spec,records):
         if not all(states[n]=="completed" for n in s.get("needs",[])):
             state="blocked"
         else:
-            tool,args=job_args(s,rid,finished)
+            tool,args=job_args(s,rid,finished,spec)
             if sid not in records:
                 state="ready"; row.update({"tool":tool,"arguments":args})
             else:
@@ -257,7 +277,7 @@ def plan(spec,records):
                         finished[sid]=record["result"]
                     elif state=="unresolved":
                         # Receipt-only lookup, never automatic resubmission.
-                        row.update({"tool":"runner_request_receipt","arguments":{"request_id":rid}})
+                        row.update({"tool":"native_receipt" if spec.get("execution_profile")==NATIVE_PROFILE else "runner_request_receipt","arguments":{"request_id":rid}})
         states[sid]=state; rows.append({**row,"state":state})
     # An ambiguous existing request may still own the only Site slot.
     # Do not offer new submissions until the operator reconciles it.
@@ -268,7 +288,7 @@ def plan(spec,records):
                 row.pop("tool", None); row.pop("arguments", None)
     return {"schema":"lx.workflow_plan/v1","workflow_sha256":workflow_sha,"origin":spec["origin"],
             "runtime_build":spec["runtime_build"],"stages":rows,
-            "single_site_active_slots":1,"network_calls":0,
+            **({"execution_profile":NATIVE_PROFILE,"single_local_active_slots":1} if spec.get("execution_profile")==NATIVE_PROFILE else {"single_site_active_slots":1}),"network_calls":0,
             "note":"Advisory only; persist sending intent before any submit; verify origin/build and actual receipts."}
 
 

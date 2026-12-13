@@ -1,5 +1,7 @@
 # L1 named outputs and native scientific reference profile
 
+The subsequent explicit local native job and workflow backend is documented in [NATIVE-LOCAL-JOBS.md](NATIVE-LOCAL-JOBS.md). Evidence below remains for the earlier L1 candidate and separate reactor reference.
+
 ## Status and scope
 
 This local candidate is layered on the previous directory candidate
