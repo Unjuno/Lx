@@ -37,8 +37,8 @@ LARK = ("lark-resources", ["lark"], "import lark\nfrom importlib.metadata import
 MIXED = ("multi-zip", ["lark", "pyparsing", "toolz", "more-itertools", "attrs", "packaging", "typing-extensions", "decorator", "six", "tomlkit"],
          "import lark,pyparsing,toolz,more_itertools,attrs,packaging,typing_extensions,decorator,six,tomlkit\nfor m in (lark,pyparsing,toolz,more_itertools,attrs,packaging,typing_extensions,decorator,six,tomlkit): assert m.__file__.startswith('/work/dependency-')\nassert len({m.__file__.split('.zip/')[0] for m in (lark,pyparsing,toolz,more_itertools,attrs,packaging,typing_extensions,decorator,six,tomlkit)})>=2\nprint('multi-zip ok')")
 
-def wheels(folder, download):
-    pins=json.loads((HERE/"wheel-lock.json").read_text())
+def wheels(folder, download, lock_path=None):
+    pins=json.loads((lock_path or HERE/"wheel-lock.json").read_text())
     result=[]
     folder.mkdir(exist_ok=True)
     for item in pins:

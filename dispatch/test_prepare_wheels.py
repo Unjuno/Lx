@@ -64,6 +64,19 @@ class Wheels(unittest.TestCase):
                 make_bundle(ws, self.root / "bad.zip")
         self.assertFalse((self.root / "bad.zip").exists())
 
+    def test_resources_omit_installer_scripts_but_not_other_data(self):
+        w = self.wheel(extra={"demo-1.0.data/scripts/demo-cli": "#!/bin/sh"})
+        with self.assertRaisesRegex(ValueError, "installation layout"):
+            make_bundle([w], self.root / "bad.zip")
+        out = self.root / "resource.zip"
+        result = make_bundle([w], out, "resources")
+        self.assertEqual(result["packages"][0]["omitted_installer_scripts"], ["demo-1.0.data/scripts/demo-cli"])
+        with ZipFile(out) as z:
+            self.assertFalse(any(".data/" in n for n in z.namelist()))
+        bad = self.wheel("other", extra={"other-1.0.data/purelib/extra.py": "VALUE=1"})
+        with self.assertRaisesRegex(ValueError, "installation layout"):
+            make_bundle([bad], self.root / "bad.zip", "resources")
+
     def test_existing_output_never_overwritten(self):
         out = self.root / "existing.zip"
         out.write_bytes(b"original")

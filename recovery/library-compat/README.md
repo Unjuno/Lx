@@ -1,5 +1,7 @@
 # L1 reusable dependency environment (local candidate)
 
+The subsequent bounded general execution candidate (project + dataset + dependencies, binary/checkpoint output, archive and offline workflow) is documented in [GENERAL-EXECUTION.md](GENERAL-EXECUTION.md). The build/test evidence below remains for the earlier library candidate.
+
 ## Status
 
 The canonical deployed baseline remains v68. This branch expands compatible

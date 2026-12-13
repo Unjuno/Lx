@@ -1,0 +1,200 @@
+"""Offline plan for a pinned single-site L1 workflow. Never submits jobs.
+
+Receipts are supplied by the caller from the same authenticated Site.
+Do not treat locally supplied JSON as proof of remote authenticity.
+"""
+import argparse
+import hashlib
+import json
+import re
+from pathlib import Path
+from urllib.parse import urlsplit
+
+HASH = re.compile(r"[0-9a-f]{64}")
+IDENT = re.compile(r"[A-Za-z0-9_-]{1,48}")
+JOB = re.compile(r"[0-9a-f]{32}")
+
+
+def sha(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def canonical(obj):
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+
+
+def matches(regex, value):
+    return isinstance(value, str) and regex.fullmatch(value) is not None
+
+
+def integer(value, lower, upper):
+    return type(value) is int and lower <= value <= upper
+
+
+def validate(spec):
+    if not isinstance(spec, dict) or set(spec) != {"workflow_id","origin","runtime_build","steps"}:
+        raise ValueError("invalid workflow fields")
+    if not matches(IDENT,spec["workflow_id"]) or not matches(HASH,spec["runtime_build"]):
+        raise ValueError("invalid workflow ID/build")
+    if not isinstance(spec["origin"],str):
+        raise ValueError("invalid origin")
+    u=urlsplit(spec["origin"])
+    if u.scheme!="https" or not u.hostname or u.username or u.password or u.port or u.path!="/mcp" or u.query or u.fragment:
+        raise ValueError("origin must be an exact HTTPS MCP endpoint")
+    steps=spec["steps"]
+    if not isinstance(steps,list) or not 1<=len(steps)<=128:
+        raise ValueError("workflow must have 1–128 stages")
+    by_id={}
+    for s in steps:
+        if not isinstance(s,dict) or set(s)-{"id","code","needs","dependency_ids","dataset","artifact","fuel"}:
+            raise ValueError("unknown stage field")
+        sid=s.get("id"); code=s.get("code")
+        if not matches(IDENT,sid) or sid in by_id:
+            raise ValueError("invalid or duplicate stage ID")
+        if not isinstance(code,str) or not code.strip() or "\0" in code or len(code.encode("utf-8"))>16384:
+            raise ValueError("invalid source")
+        needs=s.get("needs",[])
+        if not isinstance(needs,list) or any(not matches(IDENT,n) for n in needs) or len(set(needs))!=len(needs):
+            raise ValueError("invalid dependencies")
+        deps=s.get("dependency_ids",[])
+        if not isinstance(deps,list) or len(deps)>3 or any(not matches(HASH,d) for d in deps) or len(set(deps))!=len(deps):
+            raise ValueError("invalid wheel IDs")
+        if s.get("artifact") not in (None,"binary","png"):
+            raise ValueError("unknown artifact mode")
+        if "fuel" in s and not integer(s["fuel"],1,650000000):
+            raise ValueError("invalid fuel")
+        data=s.get("dataset")
+        if data is not None:
+            if not isinstance(data,dict):
+                raise ValueError("invalid dataset")
+            if set(data)=={"from_step"}:
+                if data["from_step"] not in needs:
+                    raise ValueError("artifact source must be an explicit dependency")
+            elif set(data)=={"dataset_id","offset","length"}:
+                if not matches(HASH,data["dataset_id"]) or not integer(data["offset"],0,268435456) or not integer(data["length"],1,262144):
+                    raise ValueError("invalid dataset range")
+            else:
+                raise ValueError("invalid dataset reference")
+        by_id[sid]=s
+    for sid,s in by_id.items():
+        for n in s.get("needs",[]):
+            if n not in by_id or n==sid:
+                raise ValueError("unknown or self dependency")
+        d=s.get("dataset")
+        if d and "from_step" in d and by_id[d["from_step"]].get("artifact")!="binary":
+            raise ValueError("upstream dataset requires binary artifact")
+    # Deterministic topological ordering; ready stages are independent.
+    order=[]
+    while len(order)<len(by_id):
+        ready=sorted(k for k,v in by_id.items() if k not in order and set(v.get("needs",[]))<=set(order))
+        if not ready:
+            raise ValueError("workflow contains a cycle")
+        order.extend(ready)
+    return by_id,order
+
+
+def binary_metadata(result):
+    m=result.get("result",{}).get("binary_artifact")
+    if not isinstance(m,dict) or not matches(HASH,m.get("sha256")) or m.get("dataset_id")!=m["sha256"] or m.get("mime_type")!="application/octet-stream" or not integer(m.get("bytes"),1,65536):
+        raise ValueError("missing or invalid binary artifact")
+    return m
+
+
+def job_args(stage,request_id,finished):
+    inputs={"retain_result":True}
+    for k in ("dependency_ids","artifact","fuel"):
+        if k in stage and stage[k] is not None:
+            inputs[k]=stage[k]
+    args={"request_id":request_id,"code":stage["code"],"inputs":inputs}
+    data=stage.get("dataset")
+    if data:
+        if "from_step" in data:
+            m=binary_metadata(finished[data["from_step"]])
+            data={"dataset_id":m["dataset_id"],"offset":0,"length":m["bytes"]}
+        args.update(data)
+        return "runner_dataset_run",args
+    return "runner_submit_site_wasi",args
+
+
+def check_result(result,receipt,stage,args,build):
+    if not isinstance(result,dict) or not isinstance(receipt,dict):
+        return "unresolved"
+    if not matches(JOB,result.get("job_id")) or not matches(JOB,result.get("attempt_id")) or not matches(HASH,receipt.get("request_fingerprint")):
+        return "unresolved"
+    m=result.get("execution_manifest") or {}
+    if (receipt.get("request_id")!=args["request_id"] or receipt.get("job_id")!=result["job_id"] or
+        receipt.get("attempt_id")!=result["attempt_id"] or receipt["request_fingerprint"]!=m.get("request_fingerprint") or
+        m.get("runtime_build")!=build or m.get("source_sha256")!=sha(stage["code"]) or
+        m.get("result_retention")!="archived" or m.get("dependency_ids",[])!=stage.get("dependency_ids",[]) or
+        m.get("limits",{}).get("fuel")!=stage.get("fuel",650000000)):
+        return "mismatched"
+    expected_data=({"dataset_id":args["dataset_id"],"offset_bytes":args["offset"],"length_bytes":args["length"]} if "dataset_id" in args else None)
+    if m.get("dataset")!=expected_data:
+        return "mismatched"
+    expected_artifact={"mime_type": "application/octet-stream" if stage.get("artifact")=="binary" else "image/png","max_bytes":65536} if stage.get("artifact") else None
+    if m.get("artifact")!=expected_artifact:
+        return "mismatched"
+    if receipt.get("stop_observed") is not True or result.get("stop_observed") is not True:
+        return "unresolved"
+    if result.get("state")!=receipt.get("state"):
+        return "mismatched"
+    if result.get("state")=="failed":
+        return "failed"
+    r=result.get("result") or {}
+    if result.get("state")!="succeeded" or r.get("exit_code")!=0 or r.get("stdout_truncated") is not False or r.get("stderr_truncated") is not False:
+        return "incomplete"
+    if stage.get("artifact")=="binary":
+        try: binary_metadata(result)
+        except ValueError: return "incomplete"
+    if stage.get("artifact")=="png":
+        a=r.get("artifact")
+        if not isinstance(a,dict) or a.get("mime_type")!="image/png" or not matches(HASH,a.get("sha256")):
+            return "incomplete"
+    return "completed"
+
+
+def plan(spec,records):
+    by_id,order=validate(spec)
+    if not isinstance(records,dict) or set(records)-set(by_id):
+        raise ValueError("unexpected stage records")
+    workflow_sha=sha(canonical(spec))
+    states={}; finished={}; rows=[]
+    for sid in order:
+        s=by_id[sid]; rid="wf-"+sha(workflow_sha+"\n"+sid)
+        row={"id":sid,"request_id":rid}
+        if not all(states[n]=="completed" for n in s.get("needs",[])):
+            state="blocked"
+        else:
+            tool,args=job_args(s,rid,finished)
+            if sid not in records:
+                state="ready"; row.update({"tool":tool,"arguments":args})
+            else:
+                record=records[sid]
+                if not isinstance(record,dict) or record.get("origin")!=spec["origin"] or record.get("request_id")!=rid:
+                    state="mismatched"
+                else:
+                    state=check_result(record.get("result"),record.get("receipt"),s,args,spec["runtime_build"])
+                    if state=="completed":
+                        finished[sid]=record["result"]
+                    elif state=="unresolved":
+                        # Receipt-only lookup, never automatic resubmission.
+                        row.update({"tool":"runner_request_receipt","arguments":{"request_id":rid}})
+        states[sid]=state; rows.append({**row,"state":state})
+    # An ambiguous existing request may still own the only Site slot.
+    # Do not offer new submissions until the operator reconciles it.
+    if any(row["id"] in records and row["state"] in ("unresolved", "mismatched", "blocked") for row in rows):
+        for row in rows:
+            if row["state"] == "ready":
+                row["state"] = "waiting_for_slot_evidence"
+                row.pop("tool", None); row.pop("arguments", None)
+    return {"schema":"lx.workflow_plan/v1","workflow_sha256":workflow_sha,"origin":spec["origin"],
+            "runtime_build":spec["runtime_build"],"stages":rows,
+            "single_site_active_slots":1,"network_calls":0,
+            "note":"Advisory only; persist sending intent before any submit; verify origin/build and actual receipts."}
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("spec",type=Path);p.add_argument("--records",type=Path)
+    a=p.parse_args()
+    print(json.dumps(plan(json.loads(a.spec.read_text()),json.loads(a.records.read_text()) if a.records else {}),indent=2,ensure_ascii=False))

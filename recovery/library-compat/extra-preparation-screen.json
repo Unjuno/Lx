@@ -1,0 +1,22 @@
+[
+  {
+    "name": "cma",
+    "status": "preparation_rejected",
+    "reason": "individual wheel exceeds L1 compressed limit: cma"
+  },
+  {
+    "name": "periodictable",
+    "status": "preparation_rejected",
+    "reason": "unsupported package resource: periodictable/activation.dat"
+  },
+  {
+    "name": "SALib",
+    "status": "preparation_rejected",
+    "reason": "wheel member too large"
+  },
+  {
+    "name": "pygad",
+    "status": "preparation_rejected",
+    "reason": "missing pinned dependency cloudpickle (from pygad)"
+  }
+]

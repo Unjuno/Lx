@@ -79,7 +79,7 @@ def select_wheel(path, expected, profile):
         requires_python = metadata["Requires-Python"]
         if requires_python and not SpecifierSet(requires_python).contains(TARGET, prereleases=True):
             raise ValueError("Requires-Python excludes L1")
-        selected, omitted_typing = {}, []
+        selected, omitted_typing, omitted_scripts = {}, [], []
         for n, i in files.items():
             if n.startswith(root + "/"):
                 rest = n[len(root) + 1:]
@@ -96,6 +96,12 @@ def select_wheel(path, expected, profile):
                 # RECORD describes the original wheel, not the rebuilt archive.
                 continue
             if n.split("/", 1)[0].endswith(".data"):
+                # The import-only resources profile can omit installer CLI scripts.
+                # Never execute or relocate .data payloads into the guest.
+                script_prefix = root[:-len(".dist-info")] + ".data/scripts/"
+                if profile == "resources" and n.startswith(script_prefix) and n.count("/") == 2:
+                    omitted_scripts.append(n)
+                    continue
                 raise ValueError("wheel installation layout is unsupported")
             suffixes = BASE + (RESOURCES if profile == "resources" else ())
             if profile == "v68" and (n.endswith(".pyi") or n.rsplit("/", 1)[-1] == "py.typed"):
@@ -114,6 +120,7 @@ def select_wheel(path, expected, profile):
             "name": str(name), "version": str(version), "wheel": path.name, "wheel_sha256": expected,
             "requires_python": requires_python, "requires_dist": metadata.get_all("Requires-Dist", []),
             "omitted_typing_files": sorted(omitted_typing),
+            "omitted_installer_scripts": sorted(omitted_scripts),
         }
 
 
