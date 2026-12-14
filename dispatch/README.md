@@ -55,3 +55,10 @@ python -m unittest -v
 `native_stream.py` は固定長レコードの最大3系列と初期チェックポイントをハッシュ固定し、
 最大128段に分割して永続的に進行します。データ入力なしの反復計算も可能です。
 [分割・再開・成果物回収の仕様と実測](../recovery/library-compat/NATIVE-STREAM.md)。
+
+### Linux CPU科学計算（独立・レビュー済みローカルコード限定）
+
+`linux_cpu_setup.py` / `linux_cpu.py` はPyTorch CPU、JAX、CVXPY、PyArrow等を含む
+固定wheel環境と明示的なローカル実行・結果回収を提供します。WASI・本番Siteとは
+独立しており、任意の未レビューコード向けの隔離認定は行っていません。
+[仕様・導入手順・実測](../recovery/linux-cpu/README.md)。

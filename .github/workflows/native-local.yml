@@ -6,12 +6,14 @@ on:
     paths:
       - "dispatch/**"
       - "recovery/library-compat/**"
+      - "recovery/linux-cpu/**"
       - "scripts/test-native.sh"
       - ".github/workflows/native-local.yml"
   pull_request:
     paths:
       - "dispatch/**"
       - "recovery/library-compat/**"
+      - "recovery/linux-cpu/**"
       - "scripts/test-native.sh"
       - ".github/workflows/native-local.yml"
   workflow_dispatch:
