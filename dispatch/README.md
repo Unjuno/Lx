@@ -43,3 +43,9 @@ python -m unittest -v
 明示した操作要件と実行先に基づいて、軽量L1復元候補とnative-local-v1を選択する
 `portable_plan.py` / `portable_run.py` を追加しました。実Siteへの自動送信は行いません。
 [共通要求仕様・使い方・実測](../recovery/library-compat/PORTABLE-JOBS.md)。
+
+### 新しい依存構成を実証して利用する
+
+固定カタログにないnative-local-v1の操作・依存構成は、明示した検証コードと期待出力を
+実行し、永続記録から検証証拠を再導出することで選択対象に追加できます。
+[検証契約と再現手順](../recovery/library-compat/NATIVE-QUALIFICATION.md)。

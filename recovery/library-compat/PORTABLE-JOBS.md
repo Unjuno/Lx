@@ -101,3 +101,9 @@ PYTHONPATH=PATH_TO_VERIFIED_NATIVE_RUNTIME python3 recovery/library-compat/verif
 共通インターフェース単体12件（148件に含む）合格。実行中のSite、main、既存データ、
 L1-L10のビルドは変更していない。現行Site受入、共有キュー、任意APIの判定、
 GPU、跨実行先のデータ移送、全Site性能認定はこの版の完成範囲外。
+
+## 新しい操作証拠の追加
+
+次の拡張では、native-local-v1を対象に操作者が明示した検証の実行証拠を
+再利用できる。[NATIVE-QUALIFICATION.md](NATIVE-QUALIFICATION.md)。
+既存の固定カタログ、L1候補のローカル試験限定契約は変更しない。

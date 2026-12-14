@@ -1,7 +1,8 @@
 """Offline, explicitly authorized profile selection for one portable LX job.
 
 This compiler makes no network calls and never uploads or migrates data.
-Only the exact locally tested builds are recognized. The L1 candidate is
+Only exact locally tested builds or explicitly revalidated local native
+probes are recognized. The L1 candidate is
 a local validation target, not a hosted acceptance certificate.
 """
 import argparse
@@ -201,10 +202,24 @@ def compile_stage(req,t):
     validate(spec)
     return spec
 
-def evaluate(req,t,catalog):
+def qualification_match(req,t,verified):
+    # Require one probe covering the entire declared operation set on this
+    # exact native origin/build/bundle vector and scratch setting. Do not
+    # compose individual passes into an untested combined environment.
+    wanted=sorted(canonical(x) for x in req["requirements"])
+    for q in verified:
+        if (q["execution_profile"]==NATIVE_PROFILE and q["origin"]==t["origin"] and
+            q["runtime_build"]==t["runtime_build"] and q["bundles"]==t["bundles"] and
+            q["scratch_bytes"]==req["scratch_bytes"] and
+            sorted(canonical(x) for x in q["requirements"])==wanted):
+            return q
+    return None
+
+def evaluate(req,t,catalog,verified=()):
     profile=t["profile"];build=t["runtime_build"]
+    qualified=qualification_match(req,t,verified) if profile==NATIVE_PROFILE else None
     expected_build=SITE_BUILD if profile==SITE_PROFILE else NATIVE_BUILD
-    if build!=expected_build:return "unverified_build",[]
+    if build!=expected_build and not qualified:return "unverified_build",[]
     if profile==NATIVE_PROFILE and build_id()!=build:return "native_source_build_changed",[]
     mem=96*1024*1024 if profile==SITE_PROFILE else 512*1024*1024
     if req["minimum_guest_memory_bytes"]>mem:return "guest_memory_limit",[]
@@ -212,6 +227,12 @@ def evaluate(req,t,catalog):
     wanted=sorted((x["name"],x["sha256"],x["bytes"]) for x in req["inputs"])
     bound=sorted((x["name"],x["sha256"],x["length"]) for x in t["datasets"])
     if wanted!=bound:return "input_binding_mismatch",[]
+    if qualified:
+        try:compile_stage(req,t)
+        except ValueError:return "compiled_request_exceeds_profile_contract",[]
+        return "eligible_local_evidence",[{"scope":qualified["scope"],"probe_sha256":qualified["probe_sha256"],
+            "job_id":qualified["job_id"],"attempt_id":qualified["attempt_id"],"requirements":qualified["requirements"],
+            "verified_outputs":qualified["verified_outputs"]}]
     evidence=[]
     for r in req["requirements"]:
         found=base_evidence(r["operation"],profile,build) if set(r)=={"operation"} else library_evidence(r,profile,build,t["bundles"],catalog)
@@ -224,7 +245,11 @@ def evaluate(req,t,catalog):
     except ValueError:return "compiled_request_exceeds_profile_contract",evidence
     return "eligible_local_evidence",evidence
 
-def select(req,targets):
+def select(req,targets,qualification_refs=()):
+    # External JSON PASS claims are never accepted. The optional references
+    # identify a reviewed probe and the trusted local native job database.
+    from native_qualification import load_verified
+    verified=load_verified(qualification_refs) if qualification_refs else []
     validate_request(req)
     if not isinstance(targets,list) or not 1<=len(targets)<=16:raise ValueError("invalid target registry")
     for t in targets:validate_target(t)
@@ -236,7 +261,7 @@ def select(req,targets):
     considered=[];chosen=None
     # Only the caller's explicitly ordered allowlist controls preference.
     for id_ in req["allowed_targets"]:
-        t=registry[id_];reason,evidence=evaluate(req,t,catalog)
+        t=registry[id_];reason,evidence=evaluate(req,t,catalog,verified)
         considered.append({"target":id_,"profile":t["profile"],"reason":reason,"evidence":evidence})
         if chosen is None and reason=="eligible_local_evidence":chosen=t
     out={"schema":"lx.portable_plan/v1","request_sha256":sha(canonical(req)),
@@ -252,7 +277,8 @@ def select(req,targets):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("request",type=Path);p.add_argument("targets",type=Path)
-    a=p.parse_args();out=select(load_json(a.request),load_json(a.targets))
+    p.add_argument("--qualification",nargs=2,action="append",default=[],metavar=("PROBE_JSON","NATIVE_DB"))
+    a=p.parse_args();out=select(load_json(a.request),load_json(a.targets),a.qualification)
     print(json.dumps(out,ensure_ascii=False,indent=2,sort_keys=True))
     return 0 if out["state"]=="planned" else 3
 if __name__=="__main__":raise SystemExit(main())

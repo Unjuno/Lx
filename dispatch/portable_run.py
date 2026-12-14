@@ -5,6 +5,7 @@ store. The L1 route is a synthetic local test handoff only. Never contacts a
 Site, imports remote credentials, auto-falls back, or copies input data.
 """
 import argparse
+from contextlib import closing
 import json
 import os
 import sqlite3
@@ -30,8 +31,8 @@ def site_action(selection):
     return {"tool":action["tool"],"arguments":args,"expected_fingerprint":sha(payload)}
 
 class Portable:
-    def __init__(self,path,request,targets):
-        self.selection=select(request,targets)
+    def __init__(self,path,request,targets,qualification_refs=()):
+        self.selection=select(request,targets,qualification_refs)
         if self.selection["state"]!="planned":raise ValueError("no eligible explicitly allowed target")
         # One private file per portable request. Never adopt another DB or
         # silently repin that file. An interrupted initialization is held.
@@ -42,7 +43,7 @@ class Portable:
             info=self.path.lstat()
             if not stat.S_ISREG(info.st_mode) or info.st_uid!=os.getuid() or info.st_mode & 0o077:
                 raise ValueError("portable journal must be a private regular file")
-            with sqlite3.connect(self.path.as_uri()+"?mode=ro",uri=True) as existing:
+            with closing(sqlite3.connect(self.path.as_uri()+"?mode=ro",uri=True)) as existing:
                 try:old=existing.execute("SELECT identity FROM portable_identity WHERE id=1").fetchone()
                 except sqlite3.Error as exc:raise ValueError("uninitialized or unrelated portable journal") from exc
                 if old is None:raise ValueError("uninitialized portable journal")
@@ -51,7 +52,11 @@ class Portable:
         try:
             with self.journal.tx():
                 self.journal.db.execute("CREATE TABLE IF NOT EXISTS portable_identity (id INTEGER PRIMARY KEY CHECK(id=1), identity TEXT NOT NULL)")
-                identity=canonical({"request":request,"target":self.selection["target"],"workflow_sha256":self.selection["workflow_sha256"]})
+                identity_fields={"request":request,"target":self.selection["target"],"workflow_sha256":self.selection["workflow_sha256"]}
+                chosen=next(row for row in self.selection["considered"] if row["target"]==self.selection["selected_target"])
+                proofs=[{key:e[key] for key in ("probe_sha256","job_id","attempt_id")} for e in chosen["evidence"] if "probe_sha256" in e]
+                if proofs:identity_fields["qualification_evidence"]=proofs
+                identity=canonical(identity_fields)
                 old=self.journal.db.execute("SELECT identity FROM portable_identity WHERE id=1").fetchone()
                 if old is None:self.journal.db.execute("INSERT INTO portable_identity VALUES(1,?)",(identity,))
                 elif old[0]!=identity:raise ValueError("portable journal is pinned")
@@ -106,12 +111,13 @@ class Portable:
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("request",type=Path);p.add_argument("targets",type=Path);p.add_argument("journal",type=Path)
+    p.add_argument("--qualification",nargs=2,action="append",default=[],metavar=("PROBE_JSON","NATIVE_DB"))
     sub=p.add_subparsers(dest="command",required=True)
     sub.add_parser("inspect");sub.add_parser("result");sub.add_parser("reserve-test")
     a=sub.add_parser("collect-test");a.add_argument("record",type=Path)
     a=sub.add_parser("run-native");a.add_argument("native_db",type=Path);a.add_argument("--max-actions",type=int,default=4)
     args=p.parse_args()
-    j=Portable(args.journal,load_json(args.request),load_json(args.targets))
+    j=Portable(args.journal,load_json(args.request),load_json(args.targets),args.qualification)
     try:
         if args.command=="inspect":out=j.inspect()
         elif args.command=="result":out=j.result()
