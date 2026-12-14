@@ -181,3 +181,9 @@ accepted. No existing Site, main branch, historical data, or L1–L10 job was
 changed. A distinct, stronger isolation/resource policy and explicit authorized
 integration are required before accepting arbitrary code from subagents or
 adding a remotely reachable execution backend.
+
+## Additive science-plus variant
+
+See [SCIENCE-PLUS.md](SCIENCE-PLUS.md) for a separate 85-distribution
+installation and reviewed Portable Job bridge. The original pins and CPU
+adapter are unchanged; do not reuse an existing ledger across builds.

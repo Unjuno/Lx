@@ -62,3 +62,10 @@ python -m unittest -v
 固定wheel環境と明示的なローカル実行・結果回収を提供します。WASI・本番Siteとは
 独立しており、任意の未レビューコード向けの隔離認定は行っていません。
 [仕様・導入手順・実測](../recovery/linux-cpu/README.md)。
+
+#### Linux CPU science-plus
+
+既存51パッケージを維持して85パッケージへ拡張した別構成。PyMC・ArviZ・NumPyro・
+QuTiP・ASE・PySCF・Shapely・pyproj・Zarrの実計算を検証しました。
+共通Portable Jobから明示的にレビュー済みLinuxターゲットを実行する接続も追加しました。
+[導入・実行・検証](../recovery/linux-cpu/SCIENCE-PLUS.md)。未レビューコードや自動選択は対象外です。

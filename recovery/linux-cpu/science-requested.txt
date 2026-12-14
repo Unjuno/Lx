@@ -1,0 +1,9 @@
+pymc==5.23.0
+arviz==0.21.0
+numpyro==0.18.0
+qutip==5.2.0
+ase==3.25.0
+pyscf==2.8.0
+shapely==2.1.1
+pyproj==3.7.1
+zarr==3.0.8
