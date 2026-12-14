@@ -87,3 +87,8 @@ QuTiP・ASE・PySCF・Shapely・pyproj・Zarrの実計算を検証しました�
 [CPU-RELEASE.md](../recovery/CPU-RELEASE.md) にCPU限定の受入条件・導入・共通実行・再開手順を固定。
 `lx_cpu_release.py` はレビュー済みの4ローカル構成を1つの永続coordinatorから明示実行し、
 同一要求の別実行先への再送を防ぎます。本番L1-L10の配備・全体資源隔離とは区別します。
+
+### 機械学習解析拡張 analysis-v1
+
+SHAP・UMAP・HDBSCANを含む20パッケージの独立構成。共通CPU実行入口にも明示登録可能。
+[導入・精度・実測](../recovery/linux-cpu/ANALYSIS.md)。GPU不要、レビュー済みコード限定。

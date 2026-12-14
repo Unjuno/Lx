@@ -15,7 +15,9 @@ from portable_plan import validate_request, exact, load_json
 from workflow_plan import canonical, IDENT
 
 SCOPE="reviewed_local_linux"
-VARIANTS=("base",VARIANT,ENGINEERING_VARIANT)
+from linux_cpu_analysis import AnalysisLedger, VARIANT as ANALYSIS_VARIANT
+
+VARIANTS=("base",VARIANT,ENGINEERING_VARIANT,ANALYSIS_VARIANT)
 
 def prepare_plan(req,target):
     validate_request(req)
@@ -81,7 +83,7 @@ def main():
     if a.command=="plan":out=selected
     else:
         if a.reviewed_request_sha256!=selected["review_sha256"]:raise ValueError("review digest mismatch")
-        cls={"base":Ledger,VARIANT:ScienceLedger,ENGINEERING_VARIANT:EngineeringLedger}[target["variant"]]
+        cls={"base":Ledger,VARIANT:ScienceLedger,ENGINEERING_VARIANT:EngineeringLedger,ANALYSIS_VARIANT:AnalysisLedger}[target["variant"]]
         j=cls(a.home,a.db)
         try:out=run(j,req,target,load_json(a.bindings),a.bindings.resolve().parent,a.reviewed_request_sha256)
         finally:j.close()

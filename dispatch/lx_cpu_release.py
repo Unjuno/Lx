@@ -17,6 +17,7 @@ import linux_cpu as lc
 from linux_cpu_portable import prepare_plan as linux_plan, run as linux_run, SCOPE
 from linux_cpu_science import ScienceLedger
 from linux_cpu_engineering import EngineeringLedger
+from linux_cpu_analysis import AnalysisLedger
 from native_jobs import Jobs
 from portable_plan import validate_request, select, load_json, exact
 from workflow_plan import canonical, sha, HASH, IDENT, check_result
@@ -26,7 +27,7 @@ SCHEMA="lx.cpu_request/v1"
 PLAN="lx.cpu_release_plan/v1"
 DB_SCHEMA="lx.cpu_coordinator/v1"
 MAX_REQUESTS=4096
-CLASSES={"base":lc.Ledger,"science-plus":ScienceLedger,"engineering-v1":EngineeringLedger}
+CLASSES={"base":lc.Ledger,"science-plus":ScienceLedger,"engineering-v1":EngineeringLedger,"analysis-v1":AnalysisLedger}
 
 def valid(rx,x):return isinstance(x,str) and rx.fullmatch(x) is not None
 def need_private(path):

@@ -207,3 +207,19 @@ Then independently accept each replica; never infer the fleet from one Site.
 No main merge or production release is asserted while these gates remain held.
 `check_cpu_release.py --require-hosted` returns exit code 3 (blocked). GPU is
 not a blocker; missing real deployment and acceptance evidence is.
+
+## 6. Analysis extension (CPU v1.1)
+
+The original four-profile acceptance above is historical evidence retained in
+`verification-cpu-release.jsonl` and commit 8f5a6c35b1d89905ddd81667ee9f67fcbc59d4bd.
+The additive [analysis-v1 variant](linux-cpu/ANALYSIS.md) adds 20 pinned packages
+(SHAP, UMAP, HDBSCAN and their dependencies), seven distributions not present
+in the previous Linux variants. Union count 114; original runtimes unchanged.
+The common explicit reviewed-source coordinator and registry now accept the
+fifth local variant. Use a new dedicated coordinator for a changed registry;
+never replay an old unresolved request in it. Current gate checks the new
+`verification-cpu-release-analysis.jsonl`: five profiles, eight actual jobs,
+seven successes and one expected stopped failure, zero repeats, original DBs
+unchanged. Full reproduction adds `--analysis-home ANALYSIS_HOME` to the above
+acceptance command. New direct analysis probes: 3/3; dispatch 228 + overlay 2
+unit/regression tests. GPU remains excluded and hosted promotion remains blocked.

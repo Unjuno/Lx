@@ -26,25 +26,30 @@ def check():
     require(pins["schema"]=="lx.cpu_release_evidence/v1","release schema mismatch")
     for path,expected in pins["sha256"].items():
         require(sha(REPO/path)==expected,"release file changed: "+path)
-    rows=[json.loads(l) for l in (ROOT/"verification-cpu-release.jsonl").read_text().splitlines()]
+    rows=[json.loads(l) for l in (ROOT/"verification-cpu-release-analysis.jsonl").read_text().splitlines()]
     env=rows[0];summary=rows[-1]
     require(env["kind"]=="environment" and env["gpu_required"] is False,"CPU scope mismatch")
     require(build_id()==NATIVE_BUILD,"native source build changed")
     expected_builds={"wasi":NATIVE_BUILD,"base":BUILDS["base"][0],
-        "science":BUILDS["science-plus"][0],"engineering":BUILDS["engineering-v1"][0]}
+        "science":BUILDS["science-plus"][0],"engineering":BUILDS["engineering-v1"][0],"analysis":BUILDS["analysis-v1"][0]}
     require({t["id"]:t["runtime_build"] for t in env["targets"]}==expected_builds,"runtime identity mismatch")
     expected={"wasi-summary":"succeeded","cpu-gradient":"succeeded","cpu-molecule":"succeeded",
-              "cpu-fem":"succeeded","wasi-resume":"succeeded","expected-failure":"failed"}
+              "cpu-fem":"succeeded","cpu-shap":"succeeded","cpu-umap-cluster":"succeeded","wasi-resume":"succeeded","expected-failure":"failed"}
     cases=[r for r in rows if r["kind"]=="case"]
     require(len(cases)==len(expected) and {r["name"]:r["result"]["state"] for r in cases}==expected,"acceptance case mismatch")
     require(all(r["pass"] is True and r["result"]["result"]["stop_observed"] is True for r in cases),"unverified stop or failed case")
-    require(len({r["result"]["result"]["job_id"] for r in cases})==6,"job identity mismatch")
+    require(len({r["result"]["result"]["job_id"] for r in cases})==8,"job identity mismatch")
     require(next(r["output"] for r in cases if r["name"]=="wasi-summary")=={"sum":6},"WASI output mismatch")
     require(next(r["output"] for r in cases if r["name"]=="cpu-gradient")=={"gradient":[2,4,6]},"gradient mismatch")
     require(next(r["output"] for r in cases if r["name"]=="cpu-molecule")=={"energy_hartree":-1.11675931},"molecular output mismatch")
     require(next(r["output"] for r in cases if r["name"]=="cpu-fem")=={"dofs":289,"l2_error":0.00537749},"FEM output mismatch")
-    require(summary["kind"]=="summary" and summary["actual_jobs"]==6 and summary["repeat_extra_jobs"]==0 and
-            summary["profiles_executed"]==4 and summary["hosted_calls"]==0 and summary["gpu_required"] is False and
+    require(next(r["output"] for r in cases if r["name"]=="cpu-shap")=={"shape":[16,3],"top_feature":0},"SHAP output mismatch")
+    require(next(r["output"] for r in cases if r["name"]=="cpu-umap-cluster")=={"clusters":3,"embedding_shape":[96,2]},"UMAP/HDBSCAN output mismatch")
+    direct=[json.loads(l) for l in (ROOT/"linux-cpu/verification-analysis.jsonl").read_text().splitlines()]
+    require(direct[0]["runtime_build"]==BUILDS["analysis-v1"][0],"analysis runtime mismatch")
+    require(direct[-1]["cases"]==3 and direct[-1]["failures"]==0 and direct[-1]["repeat_extra_jobs"]==0,"analysis probe failure")
+    require(summary["kind"]=="summary" and summary["actual_jobs"]==8 and summary["repeat_extra_jobs"]==0 and
+            summary["profiles_executed"]==5 and summary["hosted_calls"]==0 and summary["gpu_required"] is False and
             all(summary[k] is True for k in ("all_expected_outcomes","same_job_resume","cross_target_duplicate_rejected",
                                            "global_slot_held_during_pending","old_databases_unchanged")),
             "local acceptance incomplete")
@@ -55,7 +60,7 @@ def check():
     require(hosted["hosted_release"]=="blocked" and hosted["deployment_performed"] is False,"hosted evidence not this release")
     require(len(hosted["observations"])==10,"fleet observation incomplete")
     return {"schema":"lx.cpu_release_gate/v1","local_reviewed_cpu":"PASS_RECORDED_ACCEPTANCE",
-            "local_profiles":4,"local_execution_cases":6,"restored_l1_checks":7,"gpu_required":False,
+            "local_profiles":5,"local_execution_cases":8,"analysis_direct_cases":3,"restored_l1_checks":7,"gpu_required":False,
             "hosted_l1_l10":"BLOCKED","hosted_manifest_reads":sum(x["status"]=="manifest_read" for x in hosted["observations"]),
             "hosted_missing_capabilities":[x["connector"] for x in hosted["observations"] if x["status"]!="manifest_read"],
             "hosted_promotion_authorized":False,

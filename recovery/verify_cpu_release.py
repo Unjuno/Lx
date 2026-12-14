@@ -20,6 +20,7 @@ from native_engine import PROFILE as WASI
 from linux_cpu import Ledger, PROFILE as CPU, digest
 from linux_cpu_science import ScienceLedger
 from linux_cpu_engineering import EngineeringLedger
+from linux_cpu_analysis import AnalysisLedger
 
 DATA=b'{"x":[1,2,3]}'
 def sha_file(p):
@@ -74,6 +75,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for k in ("base-home","science-home","engineering-home","old-registry","state-dir"):
         p.add_argument("--"+k,type=Path,required=True)
+    p.add_argument("--analysis-home",type=Path)
     a=p.parse_args();root=a.state_dir.resolve();root.mkdir(mode=0o700)
     old=local.registry(local.load_json(a.old_registry),a.old_registry.resolve().parent)
     before={k:sha_file(t["db"]) for k,t in old.items()}
@@ -84,10 +86,11 @@ def main():
         blob=n.put(DATA)
         targets.append({"id":"wasi","profile":WASI,"variant":"wasi","origin":n.origin,"runtime_build":n.pinned_build,"db":str(ndb)})
     finally:n.close()
-    for id_,variant,cls,home in (
-        ("base","base",Ledger,a.base_home),
+    variants=[("base","base",Ledger,a.base_home),
         ("science","science-plus",ScienceLedger,a.science_home),
-        ("engineering","engineering-v1",EngineeringLedger,a.engineering_home)):
+        ("engineering","engineering-v1",EngineeringLedger,a.engineering_home)]
+    if a.analysis_home:variants.append(("analysis","analysis-v1",AnalysisLedger,a.analysis_home))
+    for id_,variant,cls,home in variants:
         path=root/(id_+".db");homes[id_]=home.resolve()
         j=cls(home,path,create=True)
         try:targets.append({"id":id_,"profile":CPU,"variant":variant,"origin":j.origin,"runtime_build":j.build,"db":str(path)})
@@ -106,6 +109,13 @@ def main():
         (spec("science","cpu-molecule",PHYSICS,["ase.Atoms","pyscf.scf.RHF"]),{"energy_hartree":-1.11675931}),
         (spec("engineering","cpu-fem",FEM,["skfem.poisson"]),{"dofs":289,"l2_error":0.00537749}),
     ]
+    if a.analysis_home:
+        sys.path.insert(0,str(HERE/"linux-cpu"))
+        from verify_analysis import CASES as analysis_cases
+        probes=dict(analysis_cases)
+        cases.extend([
+            (spec("analysis","cpu-shap",probes["shap-tree"]+"\nlx_emit('answer',json.dumps({'top_feature':metrics['top_feature'],'shape':metrics['shape']},separators=(',',':')).encode())\n",["shap.TreeExplainer"]),{"top_feature":0,"shape":[16,3]}),
+            (spec("analysis","cpu-umap-cluster",probes["umap-hdbscan"]+"\nlx_emit('answer',json.dumps({'embedding_shape':metrics['embedding_shape'],'clusters':metrics['clusters']},separators=(',',':')).encode())\n",["umap.UMAP","hdbscan.HDBSCAN"]),{"embedding_shape":[96,2],"clusters":3})])
     c=release.Coordinator(cpath,ts,create=True)
     try:
         for s,expect in cases:
@@ -155,14 +165,14 @@ def main():
         except ValueError as e:assert "idempotency conflict" in str(e)
         else:raise AssertionError("common ID routed again")
         status=c.status()
-        assert {r["state"]:r["count"] for r in status["counts"]}=={"succeeded":5,"failed":1}
+        assert {r["state"]:r["count"] for r in status["counts"]}=={"succeeded":len(cases)+1,"failed":1}
         counts={t["target"]:t["retained_jobs"] for t in status["inventory"]["targets"]}
-        assert counts=={"wasi":2,"base":1,"science":1,"engineering":2}
+        assert counts=={"wasi":2,"base":1,"science":1,"engineering":2,**({"analysis":2} if a.analysis_home else {})}
         log({"kind":"coordinator_status","status":status})
     finally:c.close()
     after={k:sha_file(t["db"]) for k,t in old.items()}
     assert before==after
-    log({"kind":"summary","gpu_required":False,"profiles_executed":4,"actual_jobs":6,"succeeded":5,
+    log({"kind":"summary","gpu_required":False,"profiles_executed":len(targets),"actual_jobs":len(cases)+2,"succeeded":len(cases)+1,
          "expected_failure":1,"all_expected_outcomes":True,"same_job_resume":True,"repeat_extra_jobs":0,
          "cross_target_duplicate_rejected":True,"global_slot_held_during_pending":True,
          "old_databases_unchanged":True,"old_database_sha256":after,"hosted_calls":0})

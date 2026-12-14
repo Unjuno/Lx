@@ -43,6 +43,8 @@ BUILDS={
    "control":["control.step_response"],"gmpy2":["gmpy2.mpfr"],"python-flint":["flint.exact"],
    "netcdf":["netCDF4.compressed"],"rasterio":["rasterio.geotiff"],"statsmodels":["statsmodels.OLS"],
    "salib":["SALib.sobol"],"dask":["dask.array.sum"],"portable-fem":["skfem.poisson","scipy.sparse.linalg.spsolve","meshio.vtu"]}),
+ "analysis-v1":("cfbe46f3e70adeb3ec887d3cc9799aaf62e08e2d34b1eeaeaef00542e3c9bd06","verification-analysis.jsonl",{
+   "shap-tree":["shap.TreeExplainer"],"hdbscan":["hdbscan.HDBSCAN"],"umap-hdbscan":["umap.UMAP","hdbscan.HDBSCAN"]}),
 }
 # No inference from imports, installed package names or successful unrelated probes.
 
