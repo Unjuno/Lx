@@ -2,7 +2,8 @@
 
 Reserve persists intent before returning a submit request. Reopening an
 unresolved journal produces receipt/result lookups, never another submit.
-The caller must obtain receipts through its authenticated pinned Site.
+Remote receipts must come through the authenticated pinned Site. Native local
+receipts must come from the explicitly pinned trusted local Jobs database.
 """
 import argparse
 from contextlib import contextmanager

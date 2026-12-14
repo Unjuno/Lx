@@ -1,5 +1,7 @@
 # LX native-local-v1: independent scientific execution backend
 
+> **Historical snapshot / 履歴:** This document and its original measurements describe commit `8d461d23630a8856b73ff5fc43b5881d155225c1`. The completed local v1 setup, CLI, bundles, scratch, workflow and lifecycle instructions are in [LX ローカルv1](../../dispatch/NATIVE.md). Read the new runbook for current behavior and evidence; the older measurements below are preserved unchanged.
+
 ## Scope
 
 This candidate builds on fc94955bcae695450e74b3f5ed95d5943c781053.

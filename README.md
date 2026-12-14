@@ -1,5 +1,7 @@
 # Lx / L1 Research Runner
 
+**ローカル計算基盤v1の導入・実行・成果物回収は [LX ローカルv1](dispatch/NATIVE.md) を参照。** 既存L1の配備版とは独立した明示選択の実行先です。
+
 **現行の正本はL1 v68です。** [GitHubからの複製と合格判定](recovery/replica/README.md)を参照。以下の旧版の手順も履歴として保持します。
 
 追加ライブラリの汎用wheel変換器とリソース互換性の候補は [library compatibility](recovery/library-compat/README.md) を参照（現行v68の配備版は変更しない）。

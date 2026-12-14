@@ -57,7 +57,7 @@ def validate(spec):
     by_id={}
     dataset_max=16*1024*1024 if native else 268435456
     for s in steps:
-        if not isinstance(s,dict) or set(s)-{"id","code","needs","dependency_ids","directory_dependency_id","dataset","datasets","artifact","artifact_limit","outputs","fuel"}:
+        if not isinstance(s,dict) or set(s)-{"id","code","needs","dependency_ids","directory_dependency_id","dataset","datasets","artifact","artifact_limit","outputs","fuel","dependencies","project","scratch_bytes"}:
             raise ValueError("unknown stage field")
         sid=s.get("id"); code=s.get("code")
         if not matches(IDENT,sid) or sid in by_id:
@@ -73,7 +73,22 @@ def validate(spec):
         if "directory_dependency_id" in s and (not matches(HASH,s["directory_dependency_id"]) or len(deps)>2 or s["directory_dependency_id"] in deps):
             raise ValueError("invalid directory dependency or combined slots")
         if native and ("dependency_ids" in s or "directory_dependency_id" in s or s.get("artifact")=="png"):
-            raise ValueError("native local profile does not support extra dependency bundles or PNG mode")
+            raise ValueError("native local profile does not support legacy Site dependency IDs or PNG artifact mode; use native dependencies/project or binary outputs")
+        if any(k in s for k in ("dependencies","project","scratch_bytes")):
+            if not native:raise ValueError("native resources require the explicit local profile")
+            resources=s.get("dependencies",[])
+            if not isinstance(resources,list) or "dependencies" in s and not resources:
+                raise ValueError("invalid native dependencies")
+            resources=list(resources)+([s["project"]] if "project" in s else [])
+            if len(resources)>4:raise ValueError("too many native bundles")
+            resource_ids=set()
+            for resource in resources:
+                if not isinstance(resource,dict) or set(resource)!={"dataset_id","sha256","format"} or not matches(HASH,resource["dataset_id"]) or resource["dataset_id"]!=resource["sha256"] or resource["format"] not in ("zip","directory"):
+                    raise ValueError("invalid native bundle reference")
+                if resource["dataset_id"] in resource_ids:raise ValueError("duplicate native bundle reference")
+                resource_ids.add(resource["dataset_id"])
+            if "scratch_bytes" in s and not integer(s["scratch_bytes"],0,8*1024*1024):
+                raise ValueError("invalid native scratch size")
         if s.get("artifact") not in (None,"binary","png"):
             raise ValueError("unknown artifact mode")
         if "fuel" in s and not integer(s["fuel"],1,NATIVE_FUEL if native else 650000000):
@@ -170,7 +185,7 @@ def binary_metadata(result,name=None):
 
 def job_args(stage,request_id,finished,spec=None):
     inputs={"retain_result":True}
-    for k in ("dependency_ids","directory_dependency_id","artifact","artifact_limit","outputs","fuel"):
+    for k in ("dependency_ids","directory_dependency_id","artifact","artifact_limit","outputs","fuel","dependencies","project","scratch_bytes"):
         if k in stage and stage[k] is not None:
             inputs[k]=stage[k]
     args={"request_id":request_id,"code":stage["code"],"inputs":inputs}
@@ -199,21 +214,42 @@ def check_result(result,receipt,stage,args,build):
     native=args.get("execution_profile")==NATIVE_PROFILE
     if not isinstance(result,dict) or not isinstance(receipt,dict):
         return "unresolved"
-    if not matches(JOB,result.get("job_id")) or not matches(JOB,result.get("attempt_id")) or not matches(HASH,receipt.get("request_fingerprint")):
+    cancelled_before_start=(native and result.get("state")=="failed" and result.get("error")=="cancelled" and result.get("execution_started") is False and receipt.get("execution_started") is False and result.get("attempt_id") is None and receipt.get("attempt_id") is None)
+    if not matches(JOB,result.get("job_id")) or (not matches(JOB,result.get("attempt_id")) and not cancelled_before_start) or not matches(HASH,receipt.get("request_fingerprint")):
         return "unresolved"
     m=result.get("execution_manifest") or {}
+    if not isinstance(m,dict) or not isinstance(m.get("limits",{}),dict):
+        return "mismatched"
     if native:
         if any(x.get("execution_profile")!=NATIVE_PROFILE or x.get("origin")!=args["origin"] for x in (m,result,receipt)) or m.get("fuel_metric")!="wasmtime_instruction_fuel" or m.get("request_fingerprint")!=sha(canonical(args)):
             return "mismatched"
     elif m.get("execution_profile")==NATIVE_PROFILE or result.get("execution_profile")==NATIVE_PROFILE or receipt.get("execution_profile")==NATIVE_PROFILE:
         return "mismatched"
     if (receipt.get("request_id")!=args["request_id"] or receipt.get("job_id")!=result["job_id"] or
-        receipt.get("attempt_id")!=result["attempt_id"] or receipt["request_fingerprint"]!=m.get("request_fingerprint") or
+        receipt.get("attempt_id")!=result.get("attempt_id") or receipt["request_fingerprint"]!=m.get("request_fingerprint") or
         m.get("runtime_build")!=build or m.get("source_sha256")!=sha(stage["code"]) or
         m.get("result_retention")!="archived" or m.get("dependency_ids",[])!=stage.get("dependency_ids",[]) or
         m.get("directory_dependency_id")!=stage.get("directory_dependency_id") or
         m.get("limits",{}).get("fuel")!=stage.get("fuel",NATIVE_FUEL if native else 650000000)):
         return "mismatched"
+    if native:
+        dependencies=m.get("dependencies",[])
+        expected_dependencies=stage.get("dependencies",[])
+        if not isinstance(dependencies,list) or len(dependencies)!=len(expected_dependencies):return "mismatched"
+        resources=list(zip(dependencies,expected_dependencies,["/deps/bundle-"+str(i) for i in range(len(dependencies))]))
+        if "project" in stage:
+            resources.append((m.get("project"),stage["project"],"/project"))
+        elif m.get("project") is not None:return "mismatched"
+        packed=expanded=count=0
+        for item,expected,mount in resources:
+            if not isinstance(item,dict) or set(item)!={"dataset_id","sha256","format","mount","bytes","expanded_bytes","file_count"} or any(item.get(k)!=v for k,v in expected.items()) or item["mount"]!=mount or not integer(item["bytes"],1,2*1024*1024) or not integer(item["expanded_bytes"],0,2*1024*1024) or not integer(item["file_count"],1,256):return "mismatched"
+            packed+=item["bytes"];expanded+=item["expanded_bytes"];count+=item["file_count"]
+        if packed>2*1024*1024 or expanded>2*1024*1024 or count>256:return "mismatched"
+        scratch=stage.get("scratch_bytes",0)
+        # Legacy native v1 manifests did not spell out a zero scratch budget.
+        if m.get("limits",{}).get("scratch_bytes",0)!=scratch:return "mismatched"
+        expected_scratch={"max_stored_bytes":scratch,"mount":"/scratch","fresh_per_job":True,"host_staging_bytes_max":512*1024*1024} if scratch else None
+        if m.get("scratch")!=expected_scratch:return "mismatched"
     expected_data=({"dataset_id":args["dataset_id"],"offset_bytes":args["offset"],"length_bytes":args["length"]} if "dataset_id" in args else None)
     if m.get("dataset")!=expected_data:
         return "mismatched"
@@ -233,6 +269,7 @@ def check_result(result,receipt,stage,args,build):
     if result.get("state")=="failed":
         return "failed"
     r=result.get("result") or {}
+    if not isinstance(r,dict):return "incomplete"
     if result.get("state")!="succeeded" or r.get("exit_code")!=0 or r.get("stdout_truncated") is not False or r.get("stderr_truncated") is not False:
         return "incomplete"
     if stage.get("artifact")=="binary":

@@ -7,3 +7,6 @@ fixtures/site-wasi/research-integrated.zip.gz
 fixtures/site-wasi/shim/dist/
 fixtures/site-wasi/research-integrated.zip.gz.v39
 fixtures/site-wasi/python315-metered.wasm.gz
+
+# Default private native installation, runtime, jobs and results
+/state/

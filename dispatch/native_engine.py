@@ -1,7 +1,8 @@
 """Explicit local native-science WASI engine. No Sites calls or host execution.
 
 Trusted local operator, pinned official artifacts, fresh guest per job.
-No writable mounts, grants, host callbacks, tools, or inherited host files.
+Read-only bundles and optional fresh memory scratch; no grants, callable host
+tools, shell, or inherited host files.
 """
 import base64
 import hashlib
@@ -10,6 +11,9 @@ import json
 from pathlib import Path
 import sys
 import time
+from native_bundles import (Tree, Scratch, BUNDLES_MAX, BUNDLE_BYTES_MAX,
+                            FILES_MAX, FILE_BYTES_MAX, SCRATCH_MAX, SCRATCH_NODES_MAX,
+                            SYNTHETIC_MTIME_NS)
 
 PROFILE="native-local-v1"
 FUEL_MAX=30_000_000_000
@@ -33,7 +37,7 @@ def build_id():
     h=hashlib.sha256()
     h.update(PROFILE.encode()+b"\0"+json.dumps(EXPECTED,sort_keys=True).encode())
     h.update(b"\0wasi-python=0.1.7;wasmtime=51.0.0")
-    for name in ("native_engine.py","native_jobs.py"):
+    for name in ("native_engine.py","native_jobs.py","native_bundles.py"):
         h.update(b"\0"+name.encode()+b"\0"+(root/name).read_bytes())
     return h.hexdigest()
 
@@ -57,8 +61,8 @@ class Inputs:
     def __init__(self,files,api):
         self.files=dict(files);self.api=api
     def stat(self,path):
-        if path=="/":return self.api.Stat("dir")
-        if path in self.files:return self.api.Stat("file",len(self.files[path]))
+        if path=="/":return self.api.Stat("dir",mtime_ns=SYNTHETIC_MTIME_NS)
+        if path in self.files:return self.api.Stat("file",len(self.files[path]),mtime_ns=SYNTHETIC_MTIME_NS)
         return self.api.Errno.ENOENT
     def list(self,path):
         if path=="/":return [(n[1:],"file") for n in sorted(self.files)]
@@ -87,7 +91,8 @@ def wrapper(code,specs):
         "  _lx_bad=True\n"
         "  raise ValueError('invalid named output bytes')\n"
         " _lx_items[name]=_lx_b64.b64encode(raw).decode('ascii')\n"
-        "exec(compile("+repr(code)+",'<lx-native-job>','exec'),globals())\n"
+        "_lx_user_source="+repr(code)+"\n"
+        "exec(compile(_lx_user_source,'<lx-native-job>','exec'),globals())\n"
         "if _lx_bad or set(_lx_items)!=set(_lx_limits): raise ValueError('missing or invalid named output')\n"
         "_lx_sys.stdout.flush()\n"
         "_lx_sys.stdout.buffer.write("+repr(FRAME)+"+_lx_json.dumps(_lx_items,separators=(',',':')).encode('ascii')+b'\\n')\n"
@@ -137,20 +142,44 @@ class Engine:
                 "output_count":MAX_ITEMS,"output_bytes_each":OUTPUT_MAX,
                 "stdout_bytes":STDOUT_MAX,"stderr_bytes":STDERR_MAX},
                 "artifacts":self.artifacts,"host_shell":False,"network":False,
-                "host_callbacks":False,"writable_mounts":False,"remote_site":False,
-                "dependency_install":False,"additional_dependency_bundles":False}
-    def run(self,code,inputs,specs,fuel):
+                "host_callbacks":False,"writable_mounts":"optional_fresh_memory_scratch","remote_site":False,
+                "dependency_install":False,"additional_dependency_bundles":True,
+                "virtual_filesystem_mtime":{"kind":"synthetic_fixed","unix_ns":SYNTHETIC_MTIME_NS},
+                "bundles":{"formats":["zip","directory"],"count_max":BUNDLES_MAX,
+                  "packed_bytes_total_max":BUNDLE_BYTES_MAX,"expanded_bytes_total_max":BUNDLE_BYTES_MAX,
+                  "files_total_max":FILES_MAX,"file_bytes_max":FILE_BYTES_MAX,
+                  "import_precedence":"after_bundled_runtime","read_only":True,
+                  "project_mount":"/project"},
+                "scratch":{"opt_in":True,"fresh_per_job":True,"mount":"/scratch",
+                  "stored_bytes_max":SCRATCH_MAX,"nodes_max":SCRATCH_NODES_MAX,
+                  "host_staging_bytes_max":MEMORY_MAX,"host_process_memory_cap":False}}
+    def run(self,code,inputs,specs,fuel,*,bundles=None,scratch_bytes=0):
         # Inputs already validated and hash-pinned by the store. Recheck runtime
         # identity before each launch. The local host environment is trusted.
         api,paths,_=verify_runtime()
         if self.build!=build_id():raise ValueError("local engine source changed")
-        mounts=(api.Mount(Inputs(inputs,api),"/work"),) if inputs else ()
+        bundles=bundles or []
+        if type(scratch_bytes) is not int or not 0<=scratch_bytes<=SCRATCH_MAX:
+            raise ValueError("invalid_scratch_bytes")
+        mounts=[api.Mount(Inputs(inputs,api),"/work")] if inputs else []
+        mounts.extend(api.Mount(Tree(b["files"],api),b["mount"]) for b in bundles)
+        scratch=Scratch(scratch_bytes,api) if scratch_bytes else None
+        if scratch is not None:mounts.append(api.Mount(scratch,"/scratch",writable=True))
+        env={"MPLBACKEND":"Agg","OPENBLAS_NUM_THREADS":"1"}
+        if scratch is not None:env.update({"TMPDIR":"/scratch","MPLCONFIGDIR":"/scratch/matplotlib"})
+        source=wrapper(code,specs)
+        if bundles or scratch is not None:
+            # Append import-only mounts after the pinned runtime; no .pth handling
+            # or host imports. Compile the user program separately for __future__.
+            prefix="import sys as _lx_boot_sys\n_lx_boot_sys.dont_write_bytecode=True\n"
+            prefix+="_lx_boot_sys.path.extend("+repr([b["mount"] for b in bundles])+")\n"
+            source=prefix+"_lx_boot_source="+repr(source)+"\nexec(compile(_lx_boot_source,'<lx-native-bootstrap>','exec'),globals())\n"
         start=time.monotonic()
-        r=api.run(["-c",wrapper(code,specs)],root=False,grants=(),mounts=mounts,
+        r=api.run(["-c",source],root=False,grants=(),mounts=mounts,
                   host=None,tools=None,snapshot=False,deadline_s=DEADLINE,
                   memory_bytes=MEMORY_MAX,fuel=fuel,output_bytes=capture_limit(specs) if specs else STDOUT_MAX,
                   max_file_calls=10000,max_open_files=256,cache_dir=False,
-                  env={"MPLBACKEND":"Agg","OPENBLAS_NUM_THREADS":"1"},artifacts=paths)
+                  env=env,artifacts=paths)
         # Only the return from the upstream call is positive stop evidence.
         # Any unexpected host exception leaves the store's running row held.
         raw=bytes(r.stdout);err=bytes(r.stderr)
@@ -160,6 +189,12 @@ class Engine:
             failure="guest_trapped" if r.trapped else "nonzero_exit"
         elif r.files and r.files.faults:
             failure="input_provider_fault"
+        if scratch is not None:
+            if scratch.limit_exceeded:failure=failure or "scratch_limit"
+            elif r.files and any(x.mount=="/scratch" and x.method=="write" and
+                    (x.at in ("close","sync","exit") or x.cause in ("fault","limit"))
+                    for x in r.files.refused):
+                failure=failure or "scratch_write_refused"
         if specs:
             if failure is None and "stdout" not in truncated:
                 try:raw,outputs=decode_outputs(raw,specs)
@@ -180,4 +215,8 @@ class Engine:
                 "fuel_used":r.fuel_used,"fuel_metric":"wasmtime_instruction_fuel",
                 "call_elapsed_s":round(time.monotonic()-start,3),
                 "runtime":"local-wasmtime","execution_profile":PROFILE}
+        if scratch is not None:
+            result["scratch"]={"max_stored_bytes":scratch_bytes,"stored_bytes":scratch.used,
+                "peak_stored_bytes":scratch.peak_bytes,"discarded_after_job":True,
+                "limit_exceeded":scratch.limit_exceeded,"host_staging_bytes_max":MEMORY_MAX}
         return result,outputs,failure

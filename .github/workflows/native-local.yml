@@ -1,0 +1,30 @@
+name: Native local contract checks
+
+on:
+  push:
+    branches: [library-compat-wheel-bundles, main]
+    paths:
+      - "dispatch/**"
+      - "scripts/test-native.sh"
+      - ".github/workflows/native-local.yml"
+  pull_request:
+    paths:
+      - "dispatch/**"
+      - "scripts/test-native.sh"
+      - ".github/workflows/native-local.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contract-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Read source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Test local contracts
+        run: bash scripts/test-native.sh
