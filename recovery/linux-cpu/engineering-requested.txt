@@ -1,0 +1,13 @@
+numpy==2.2.6
+scipy==1.15.3
+scikit-fem==11.0.0
+meshio==5.3.5
+pyamg==5.3.0
+control==0.10.2
+gmpy2==2.2.1
+python-flint==0.7.1
+netCDF4==1.7.2
+rasterio==1.4.3
+statsmodels==0.14.5
+SALib==1.5.1
+dask==2025.5.1

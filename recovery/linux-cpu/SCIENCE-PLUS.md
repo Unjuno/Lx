@@ -94,3 +94,9 @@ python3 recovery/linux-cpu/verify_science_plus.py --home ./science-runtime --sta
 固定版・具体的な小規模計算の検証であり、全API・性能・収束・セキュリティ認定ではない。
 GPU、未レビューコード、独立した強固な総資源制限、汎用portable自動選択、実Site配備は対象外。
 本番L1-L10、main、既存WASI、元のLinux CPUコードとDBは変更しない。
+
+## 工学特化の別構成
+
+[ENGINEERING.md](ENGINEERING.md) の45パッケージ構成を追加した。既存85個のピンと
+インストールは変更しない。共通要求のレビュー済みターゲットに `engineering-v1` を
+明示できるが、既存の自動選択・隔離契約は変更しない。

@@ -187,3 +187,11 @@ adding a remotely reachable execution backend.
 See [SCIENCE-PLUS.md](SCIENCE-PLUS.md) for a separate 85-distribution
 installation and reviewed Portable Job bridge. The original pins and CPU
 adapter are unchanged; do not reuse an existing ledger across builds.
+
+## Independent engineering variant
+
+See [ENGINEERING.md](ENGINEERING.md) for a 45-distribution engineering
+profile with fixed FEM, sparse solver, control, arbitrary precision, data,
+and sensitivity-analysis probes. The existing base/science-plus builds
+remain distinct. The reviewed Portable Job bridge supports an explicit
+engineering-v1 variant; automatic or unreviewed execution is not enabled.

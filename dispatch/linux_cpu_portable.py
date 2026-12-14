@@ -10,11 +10,12 @@ from pathlib import Path
 import tempfile
 from linux_cpu import Ledger, PROFILE, digest, bounded_read, match, HASH, SOURCE_MAX
 from linux_cpu_science import ScienceLedger, VARIANT
+from linux_cpu_engineering import EngineeringLedger, VARIANT as ENGINEERING_VARIANT
 from portable_plan import validate_request, exact, load_json
 from workflow_plan import canonical, IDENT
 
 SCOPE="reviewed_local_linux"
-VARIANTS=("base",VARIANT)
+VARIANTS=("base",VARIANT,ENGINEERING_VARIANT)
 
 def prepare_plan(req,target):
     validate_request(req)
@@ -80,7 +81,7 @@ def main():
     if a.command=="plan":out=selected
     else:
         if a.reviewed_request_sha256!=selected["review_sha256"]:raise ValueError("review digest mismatch")
-        cls=ScienceLedger if target["variant"]==VARIANT else Ledger
+        cls={"base":Ledger,VARIANT:ScienceLedger,ENGINEERING_VARIANT:EngineeringLedger}[target["variant"]]
         j=cls(a.home,a.db)
         try:out=run(j,req,target,load_json(a.bindings),a.bindings.resolve().parent,a.reviewed_request_sha256)
         finally:j.close()

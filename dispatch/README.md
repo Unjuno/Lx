@@ -69,3 +69,9 @@ python -m unittest -v
 QuTiP・ASE・PySCF・Shapely・pyproj・Zarrの実計算を検証しました。
 共通Portable Jobから明示的にレビュー済みLinuxターゲットを実行する接続も追加しました。
 [導入・実行・検証](../recovery/linux-cpu/SCIENCE-PLUS.md)。未レビューコードや自動選択は対象外です。
+
+#### Linux CPU engineering-v1
+
+45パッケージの独立工学構成で有限要素法・疎行列・制御・多倍長・netCDF・ラスタ・感度解析を
+検証。既存85パッケージ構成と共有する23ピンは同一です。レビュー済み共通要求にも対応。
+[仕様・導入・数値精度と実測](../recovery/linux-cpu/ENGINEERING.md)。
