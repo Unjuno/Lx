@@ -64,3 +64,5 @@ python3 -m unittest -v test_library_catalog
 ```
 
 本番L1、L2-L10、main、既存データ、ジョブ履歴は変更しない。
+
+混合依存プランと独立native環境でのSciPy API補完試験: [HYBRID-DEPENDENCIES.md](HYBRID-DEPENDENCIES.md)。L1カタログの件数・判定は変更しない。
