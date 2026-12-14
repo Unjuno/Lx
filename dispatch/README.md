@@ -49,3 +49,9 @@ python -m unittest -v
 固定カタログにないnative-local-v1の操作・依存構成は、明示した検証コードと期待出力を
 実行し、永続記録から検証証拠を再導出することで選択対象に追加できます。
 [検証契約と再現手順](../recovery/library-compat/NATIVE-QUALIFICATION.md)。
+
+### 大容量・反復計算を分割実行する
+
+`native_stream.py` は固定長レコードの最大3系列と初期チェックポイントをハッシュ固定し、
+最大128段に分割して永続的に進行します。データ入力なしの反復計算も可能です。
+[分割・再開・成果物回収の仕様と実測](../recovery/library-compat/NATIVE-STREAM.md)。

@@ -96,3 +96,8 @@ PYTHONPATH=PATH_TO_VERIFIED_NATIVE_RUNTIME:PATH_TO_PINNED_PACKAGING_WHEEL python
 単体試験ではfixture engineを使う検査もあり、上記の2実行とは区別する。
 実際の実行は固定合成科学計算のみ。現行Site、main、L2-L10、既存データは変更しない。
 L1の62追加distributionカタログはそのまま。既存L1本番受入とfleet性能の認定は残る。
+
+## 分割計算
+
+後続のローカル拡張では固定長レコードの逐次処理とアプリケーションチェックポイントを
+[分割計算契約](NATIVE-STREAM.md)で扱う。ネイティブビルドと実Siteは変更しない。
