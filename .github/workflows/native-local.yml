@@ -5,11 +5,13 @@ on:
     branches: [library-compat-wheel-bundles, main]
     paths:
       - "dispatch/**"
+      - "recovery/library-compat/**"
       - "scripts/test-native.sh"
       - ".github/workflows/native-local.yml"
   pull_request:
     paths:
       - "dispatch/**"
+      - "recovery/library-compat/**"
       - "scripts/test-native.sh"
       - ".github/workflows/native-local.yml"
   workflow_dispatch:
@@ -28,3 +30,8 @@ jobs:
           persist-credentials: false
       - name: Test local contracts
         run: bash scripts/test-native.sh
+      - name: Verify operation-scoped library catalog
+        run: |
+          python3 dispatch/library_catalog.py --check
+          cd dispatch
+          python3 -m unittest -v test_library_catalog

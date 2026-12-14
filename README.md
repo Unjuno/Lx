@@ -6,6 +6,8 @@
 
 追加ライブラリの汎用wheel変換器とリソース互換性の候補は [library compatibility](recovery/library-compat/README.md) を参照（現行v68の配備版は変更しない）。
 
+復元L1候補の **62種類の追加ライブラリの操作別検証記録** は [ライブラリ検証カタログ](recovery/library-compat/LIBRARY-CATALOG.md) を参照。現行Siteでの対応を保証する一覧ではありません。
+
 L1 v41 の実装と復元手順。ChatGPT Sites の本人限定 MCP で動かす短時間の研究用 Python ランナーです。MCP のジョブ管理、固定入力、依存 ZIP、エラー診断、CPython/WASI を含みます。モデルやデータセット、既存ジョブ・実験ログ、サイトの鍵や権限設定は保存していません。
 
 ## 復元

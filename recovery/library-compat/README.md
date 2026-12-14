@@ -1,5 +1,7 @@
 # L1 reusable dependency environment (local candidate)
 
+Latest operation-specific library evidence for the final bounded L1 candidate: [library catalog](LIBRARY-CATALOG.md).
+
 The subsequent bounded general execution candidate (project + dataset + dependencies, binary/checkpoint output, archive and offline workflow) is documented in [GENERAL-EXECUTION.md](GENERAL-EXECUTION.md). The build/test evidence below remains for the earlier library candidate.
 
 ## Status
