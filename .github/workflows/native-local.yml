@@ -7,6 +7,9 @@ on:
       - "dispatch/**"
       - "recovery/library-compat/**"
       - "recovery/linux-cpu/**"
+      - "recovery/verify_lx_local.py"
+      - "recovery/LOCAL-INTEGRATION.md"
+      - "recovery/verification-lx-local.jsonl"
       - "scripts/test-native.sh"
       - ".github/workflows/native-local.yml"
   pull_request:
@@ -14,6 +17,9 @@ on:
       - "dispatch/**"
       - "recovery/library-compat/**"
       - "recovery/linux-cpu/**"
+      - "recovery/verify_lx_local.py"
+      - "recovery/LOCAL-INTEGRATION.md"
+      - "recovery/verification-lx-local.jsonl"
       - "scripts/test-native.sh"
       - ".github/workflows/native-local.yml"
   workflow_dispatch:
