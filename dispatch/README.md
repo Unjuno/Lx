@@ -37,3 +37,9 @@ python -m unittest -v
 `prepare_hybrid.py` は固定wheelを最大3 ZIPまたはdirectory 1束 + ZIP 2束へ分配します。
 [仕様・実測・再現手順](../recovery/library-compat/HYBRID-DEPENDENCIES.md)。
 現行v68や実Siteへの自動送信は行いません。
+
+## 共通計算要求（portable-job/v1）
+
+明示した操作要件と実行先に基づいて、軽量L1復元候補とnative-local-v1を選択する
+`portable_plan.py` / `portable_run.py` を追加しました。実Siteへの自動送信は行いません。
+[共通要求仕様・使い方・実測](../recovery/library-compat/PORTABLE-JOBS.md)。

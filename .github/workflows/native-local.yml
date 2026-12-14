@@ -34,4 +34,4 @@ jobs:
         run: |
           python3 dispatch/library_catalog.py --check
           cd dispatch
-          python3 -m unittest -v test_library_catalog
+          python3 -m unittest -v test_library_catalog test_portable_plan
