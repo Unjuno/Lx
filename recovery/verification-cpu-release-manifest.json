@@ -1,0 +1,36 @@
+{
+  "recorded_regression": {
+    "dispatch_passed": 223,
+    "overlay_passed": 2,
+    "standard_contract_subset": 130
+  },
+  "schema": "lx.cpu_release_evidence/v1",
+  "sha256": {
+    "dispatch/linux_cpu.py": "514d4ba7a9be148c91f804d3896f5b4d189ed41b39e46691fd85e0448f3228bd",
+    "dispatch/linux_cpu_engineering.py": "fe7272785bfa3b129f9562e900b297bc8692b734b3a53a59c4b0ffe79e7f408f",
+    "dispatch/linux_cpu_portable.py": "8b76ab3a4114a111e5ada31d011097e556523f98154952692aee07b16ca63b42",
+    "dispatch/linux_cpu_science.py": "92ea3ba635275ab1a673ea25a91f7af6f40ead53df99e63322690d2c50de32cf",
+    "dispatch/linux_cpu_setup.py": "819f2305afc9c841475bd7caee6272993c16be2d443b29ec026a957e85b2c592",
+    "dispatch/lx_cpu_release.py": "55c1f492f4484c197c1f1947ee7cf8de6f859933efff31b3f3534523967bdcfb",
+    "dispatch/lx_local.py": "b41f577c5c146eaefbdfef8f8c29ffbdd7fa5b6ae74b93bdeab5740527e0c6c9",
+    "dispatch/native_bundles.py": "be043c2641fc55f2b88cc4967026d89d681dce379e1bb3fa510c582349381460",
+    "dispatch/native_engine.py": "e2b71899485152170b265d842adb185921da94e4ef90dc39b0a2ed438ef5b0c1",
+    "dispatch/native_jobs.py": "37a9ff08e8cd4b84ca17f89de42d18661d53b9e67d218c5411900e6075cb8251",
+    "dispatch/native_qualification.py": "b32583560b285b49974180c501046dfbd903547d56a3490db913d7f06782654a",
+    "dispatch/native_workflow_step.py": "249334106e5d7e5b215f0e1b748172494efe46c95bcc70a56dfb09813ffa196f",
+    "dispatch/portable_plan.py": "cbfb3726cae4043c2bbbe8eccee0614f182098184c2f3dc2acfa6168bc40e046",
+    "dispatch/test_lx_cpu_release.py": "112c7a1c25b5caa6cf065558392c74ddf5c069aedb5298ff4a4d50e9eaf903e8",
+    "dispatch/workflow_journal.py": "ffa6e841da4af5b2e8d28e73ca47e01b08c4372f5c9d3a6fe22ca470896b3f2e",
+    "dispatch/workflow_plan.py": "948dfaa61089afb19514e8efe3cd0752826357597baaeaaf764278380fc11c6f",
+    "recovery/check_cpu_release.py": "c0c33f7829d933eec6c7c39a5a8af209030503310eca46793c8e857644b4141f",
+    "recovery/library-compat/library-catalog.json": "67da9922ebcb6e86d24681a7dd047876b4adbda48cbcb611196329d835915ed0",
+    "recovery/linux-cpu/engineering-lock.json": "8374ef0d6e7be561e46f0c7fefaf78fb3b1e663150a73492d311f89430c90638",
+    "recovery/linux-cpu/science-extra-lock.json": "cb618e2216aada10995f03b751b4e1a9b582d1676a0b363c65800ba5d0806702",
+    "recovery/linux-cpu/wheel-lock.json": "3f2ceecabcbcfa5985943cd305815bf72ae715f4fc536b7d731e236413018839",
+    "recovery/verification-cpu-release-hosted.json": "3f9827e7829cd109a3593cb82eb9f92ed3b5de5107f6a34726f85081b1c36b42",
+    "recovery/verification-cpu-release-l1.json": "ef047eef4553363f952e8cf14787112e67482afad00ae14c79b89d8d0f6d9d2c",
+    "recovery/verification-cpu-release.jsonl": "cc7148bab39a0f971eae006e338b8539ebf7402c35e3dc378452f1cc3024b8d5",
+    "recovery/verify_cpu_release.py": "5ac5fe3816665c5643107e4cb51e63ea0c378d451b7e3f4a2cf62bc2deafd47b",
+    "scripts/test-native.sh": "9834a105912fd2568ca5be23f5c8f9ce49cf7eaf86e1b9fb89992621d63ee392"
+  }
+}

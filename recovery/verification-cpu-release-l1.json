@@ -1,0 +1,64 @@
+{
+  "checks": [
+    {
+      "exit_code": 0,
+      "last_lines": [
+        "Worker ESM and read-only catalog match the packaged archive descriptor",
+        "MCP runner_result and runner_artifact_read return the same real PNG bytes"
+      ],
+      "log_sha256": "4cdac869fd1a66e326731c6176af387fe04db82024883b22ba0350578c19fd4e",
+      "test": "validate-artifact.mjs"
+    },
+    {
+      "exit_code": 0,
+      "last_lines": [
+        "PASS: bundle IDs checked before acceptance; exact manifest and library order; one job; result read without replay."
+      ],
+      "log_sha256": "a4416864c7c04b564091ea7a90e0f2b1f464112a63e3a32dd4c41855c5a9fcb6",
+      "test": "test-inline-dependencies.mjs"
+    },
+    {
+      "exit_code": 0,
+      "last_lines": [
+        "Concurrent submit, durable pre-start claim, fail-closed slot, late result and retention-proof receipt passed"
+      ],
+      "log_sha256": "6a1647f1dcd1c649871ea068e300c2dd68f45c85b7cb098174fd459a9948d0ab",
+      "test": "test-start-ledger.mjs"
+    },
+    {
+      "exit_code": 0,
+      "last_lines": [
+        "Durable terminal result recovered from new request; guest was not run again"
+      ],
+      "log_sha256": "4b2f951e794657719030a7a76dfe82f07d5fdbefb9846ca96e6ddabff8af11dd",
+      "test": "test-terminal-receipt.mjs"
+    },
+    {
+      "exit_code": 0,
+      "last_lines": [
+        "PASS: missing, invalid, mismatched, queued, terminal, retention. Readback caused zero writes and zero starts."
+      ],
+      "log_sha256": "e2727f64cf506922ed06e6b3cdf81ba98dba6912e6f8c47686dd2ef64f50eb32",
+      "test": "test-request-receipt.mjs"
+    },
+    {
+      "exit_code": 0,
+      "last_lines": [
+        "dashboard metadata only; held slot, expiry, result capture, and export allowlist passed"
+      ],
+      "log_sha256": "aa307f4a12fbce5a8c389c8f5bc86ae0f8b92a5fef19d42d2e83a79e6fa2190d",
+      "test": "test-ops-dashboard.mjs"
+    },
+    {
+      "exit_code": 0,
+      "last_lines": [
+        "metadata-only 256 MiB limit and high-offset two-part read passed; no large buffer or hosted transfer"
+      ],
+      "log_sha256": "39f223cba6fc5c93b2dd47f72782de071c44dc9284d543c23ba4400952b3b26d",
+      "test": "test-transfer-index-256.mjs"
+    }
+  ],
+  "gpu_required": false,
+  "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+  "scope": "restored local Worker artifact, not hosted"
+}

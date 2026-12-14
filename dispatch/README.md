@@ -81,3 +81,9 @@ QuTiP・ASE・PySCF・Shapely・pyproj・Zarrの実計算を検証しました�
 `lx_local.py` は既存の私有DBを読み取り専用で登録し、資源・操作証拠・履歴を共通参照します。
 明示した決定的計算の条件と一致する保存済み成果物を照合・回収できます。
 [統合仕様・再現手順](../recovery/LOCAL-INTEGRATION.md)。自動実行や全体の資源予約は行いません。
+
+### CPU研究計算の完成版入口
+
+[CPU-RELEASE.md](../recovery/CPU-RELEASE.md) にCPU限定の受入条件・導入・共通実行・再開手順を固定。
+`lx_cpu_release.py` はレビュー済みの4ローカル構成を1つの永続coordinatorから明示実行し、
+同一要求の別実行先への再送を防ぎます。本番L1-L10の配備・全体資源隔離とは区別します。

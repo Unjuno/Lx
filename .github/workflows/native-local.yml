@@ -10,6 +10,10 @@ on:
       - "recovery/verify_lx_local.py"
       - "recovery/LOCAL-INTEGRATION.md"
       - "recovery/verification-lx-local.jsonl"
+      - "recovery/CPU-RELEASE.md"
+      - "recovery/verify_cpu_release.py"
+      - "recovery/check_cpu_release.py"
+      - "recovery/verification-cpu-release*"
       - "scripts/test-native.sh"
       - ".github/workflows/native-local.yml"
   pull_request:
@@ -20,6 +24,10 @@ on:
       - "recovery/verify_lx_local.py"
       - "recovery/LOCAL-INTEGRATION.md"
       - "recovery/verification-lx-local.jsonl"
+      - "recovery/CPU-RELEASE.md"
+      - "recovery/verify_cpu_release.py"
+      - "recovery/check_cpu_release.py"
+      - "recovery/verification-cpu-release*"
       - "scripts/test-native.sh"
       - ".github/workflows/native-local.yml"
   workflow_dispatch:
@@ -43,3 +51,5 @@ jobs:
           python3 dispatch/library_catalog.py --check
           cd dispatch
           python3 -m unittest -v test_library_catalog test_portable_plan test_native_qualification
+      - name: Check recorded CPU release evidence
+        run: python3 recovery/check_cpu_release.py
