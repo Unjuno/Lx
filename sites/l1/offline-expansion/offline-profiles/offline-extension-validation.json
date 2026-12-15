@@ -1,0 +1,71 @@
+{
+  "scope": "offline identity-only; historical producer/consumer not replayed",
+  "legacy_manifest_diff": "original seven workload records and four profile records unchanged",
+  "remote_evidence": {
+    "compact": "6ff7b52e59a7d6ce3de91b5225141a2d4356054a",
+    "handoff": "5476285a6516bc69be31f5031b710b88d07b0781"
+  },
+  "unit_tests": 10,
+  "guest_starts": 0,
+  "manifest_sha256": "cb9a60b4858a23bcbe9cc3e1d4cf18de3d10082ff12e58e5392730f4b1c5272b",
+  "negative_cases": [
+    {
+      "case": "bad_data",
+      "error": "artifact_hash_mismatch",
+      "guest_execution": false,
+      "role": "dataset"
+    },
+    {
+      "case": "wrong_receipt",
+      "error": "artifact_hash_mismatch",
+      "guest_execution": false,
+      "role": "producer_receipt"
+    },
+    {
+      "case": "wrong_engine",
+      "error": "artifact_size_mismatch",
+      "guest_execution": false,
+      "role": "wasm"
+    },
+    {
+      "case": "missing_input",
+      "error": "invalid_artifact_set",
+      "guest_execution": false
+    },
+    {
+      "case": "route_mixing",
+      "error": "unsupported_workload",
+      "guest_execution": false
+    },
+    {
+      "case": "wrong_source",
+      "error": "artifact_hash_mismatch",
+      "guest_execution": false,
+      "role": "source"
+    },
+    {
+      "case": "consumer_wrong_input",
+      "error": "artifact_hash_mismatch",
+      "guest_execution": false,
+      "role": "dataset"
+    }
+  ],
+  "positives": [
+    {
+      "artifacts_verified": 13,
+      "case": "c",
+      "selector_output_sha256": "9b6f5dcc888c00cc5349d6c1c183fe336b2d5030359b3d5ae9ed01781af7a73c"
+    },
+    {
+      "artifacts_verified": 14,
+      "case": "h",
+      "selector_output_sha256": "3adb641ea997d48d58fdcc42fd12db54ca5941b9490d0e9fa43aaf57787db571"
+    },
+    {
+      "artifacts_verified": 3,
+      "case": "handoff",
+      "selector_output_sha256": "992a559f7c1838519f5db74fb16a2495880e98c98247506ba715652ab535d9b0"
+    }
+  ],
+  "unchanged_legacy_describe_bytes": 7
+}

@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "scope": "offline_known_fixture_only",
   "evidence_commit": "8b799f88ef2001baf7cfcf63fcc9d6b44758a4eb",
   "shim_sha256": {
@@ -85,6 +85,42 @@
       },
       "fuel_ceiling": 650000000,
       "memory_ceiling_bytes": 100663296
+    },
+    {
+      "id": "C",
+      "artifacts": {
+        "wasm": {
+          "bytes": 33461406,
+          "sha256": "d78784c3d9e733141adbd942b012e9ec2073c3191089df4ffe20947b271a8a4a"
+        },
+        "python_zip": {
+          "bytes": 15190176,
+          "sha256": "5b5769f8f255cb6ee2cf6ac0c07be4dea0220958cbf6ced6bb93acab5dc3e295"
+        },
+        "runner": {
+          "sha256": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5"
+        }
+      },
+      "fuel_ceiling": 650000000,
+      "memory_ceiling_bytes": 100663296
+    },
+    {
+      "id": "H",
+      "artifacts": {
+        "wasm": {
+          "bytes": 27280433,
+          "sha256": "bb878c60818deec9fc1fccbba1879b1a72ace341633ad28131740086095d2066"
+        },
+        "python_zip": {
+          "bytes": 14930890,
+          "sha256": "1f9ebd363d980a52e0fa81c32ba31d5d13b6fc12cfe551f8d31b0024487b3362"
+        },
+        "runner": {
+          "sha256": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5"
+        }
+      },
+      "fuel_ceiling": 650000000,
+      "memory_ceiling_bytes": 100663296
     }
   ],
   "workloads": [
@@ -150,6 +186,27 @@
       "source_sha256": "9cc2d650383cbd7c649461195fd8a66c0f008460d7b926e258e115b34a627bad",
       "receipt_path": "sites/l1/offline-expansion/scipy-interp/metered-linear-acceptance/guest-terminal.json",
       "receipt_sha256": "54058f910a4399abe09b44b9eb79ffe033b30ba9257265dbf2667417e00eeedf"
+    },
+    {
+      "id": "scipy-interp1d-compact-axis1",
+      "profile_id": "C",
+      "acceptance": "local_wasi_terminal_pass",
+      "one_guest_combined": false,
+      "source_sha256": "de47546d92ef31467eed6dedc746165cefb7ccb6f5014531b5e5422ddcbb267f",
+      "receipt_commit": "6ff7b52e59a7d6ce3de91b5225141a2d4356054a",
+      "receipt_path": "sites/l1/offline-expansion/scipy-interp/compact-linear-acceptance/guest-terminal.json",
+      "receipt_sha256": "6f13ba776051fd39e18fb4e6f719a08b616ba5b8675e402aeb4c00aa044c13e8"
+    },
+    {
+      "id": "scipy-sparse-consume-interp-handoff",
+      "profile_id": "H",
+      "acceptance": "local_wasi_terminal_pass",
+      "one_guest_combined": false,
+      "handoff_id": "compact-interp-axis1-to-sparse-trapezoid",
+      "source_sha256": "1b6289124e8f5dda4fcd5d13f837d125d032159e9933170178970721cd929e66",
+      "receipt_commit": "5476285a6516bc69be31f5031b710b88d07b0781",
+      "receipt_path": "sites/l1/offline-expansion/continuous/profile-handoff/consumer-terminal.json",
+      "receipt_sha256": "8c39673925cee6a9fb08b418122c5df5dfd4605ab712c3ea2e5b694877b1a2ed"
     }
   ],
   "unsupported": [
@@ -161,5 +218,23 @@
     "separate highspy, scipy.stats and MILP",
     "archived matrix rows not explicitly enrolled; see accompanying README",
     "generic library/API support, arbitrary input or profile mixing"
+  ],
+  "handoffs": [
+    {
+      "id": "compact-interp-axis1-to-sparse-trapezoid",
+      "producer_workload_id": "scipy-interp1d-compact-axis1",
+      "consumer_workload_id": "scipy-sparse-consume-interp-handoff",
+      "dataset": {
+        "bytes": 225,
+        "sha256": "de613806cde54654267cdb15b405cb43646ffa6a63abb5d83b021740742b5749"
+      },
+      "mount": {
+        "path": "/work/dataset.bin",
+        "read_only": true,
+        "limit_bytes": 262144
+      },
+      "producer_replayed": false,
+      "hosted_transfer": false
+    }
   ]
 }
