@@ -1,0 +1,71 @@
+{
+  "schema": "lx.kmeans-wasi-native-archives/v1",
+  "scope": "standalone Git-source WASI compilation only",
+  "git": {
+    "repo": "scikit-learn/scikit-learn",
+    "tag": "1.9.1",
+    "annotated_tag_object": "f0668270731746c1b4517f0e9e2cd5b8c2ba3784",
+    "peeled_commit": "866c0f51e7560ef0303cbcc5f159df5382ea9e3f"
+  },
+  "verified_git_blob_count": 13,
+  "full_git_shallow_fetch_exit": 124,
+  "full_git_shallow_fetch_timeout_s": 110,
+  "source_closure_sha256": "9ca61990af03acd7ca2a2c758b79596512666edb9a3305442076fd13cfab5d61",
+  "recipe_sha256": "b434fb965654492b09d0c9009d622e01ee4ab5618338a1d3d69212ac4629cb86",
+  "pypi_source_archive_used": false,
+  "toolchain": {
+    "python": "3.15.2",
+    "cython": "3.3.0",
+    "wasi_sdk": "34",
+    "abi": "wasm32-wasip1"
+  },
+  "archives": [
+    {
+      "module": "sklearn.cluster._k_means_common",
+      "path": "native-archives/_k_means_common.cpython-315-wasm32-wasi.so",
+      "archive_bytes": 212692,
+      "archive_sha256": "2aaaea0a00255d9cd3741208c8acea8d51dbed4d987736bb85570ad2b0210158",
+      "member_bytes": 212394,
+      "member_sha256": "1089f65916e038659105c1285722900804bb31f4cd9a07947dd3fd4c718f2944",
+      "defined_export": "PyInit__k_means_common",
+      "deps_sha256": "bc3624e157ba6656818d5f16c70efcd0c5414ffc8f354dce80aa76d639f9587f"
+    },
+    {
+      "module": "sklearn.cluster._k_means_elkan",
+      "path": "native-archives/_k_means_elkan.cpython-315-wasm32-wasi.so",
+      "archive_bytes": 196788,
+      "archive_sha256": "9447f86f8ae7a0a2ba1921664efc774fa6f1baa020bbf6376d82a0e37eea9096",
+      "member_bytes": 196493,
+      "member_sha256": "41dec9202bce86e38d0904d4aafaf9d63c44297a09ca92c68cedd35e23c153d1",
+      "defined_export": "PyInit__k_means_elkan",
+      "deps_sha256": "bc3624e157ba6656818d5f16c70efcd0c5414ffc8f354dce80aa76d639f9587f"
+    },
+    {
+      "module": "sklearn.cluster._k_means_lloyd",
+      "path": "native-archives/_k_means_lloyd.cpython-315-wasm32-wasi.so",
+      "archive_bytes": 129852,
+      "archive_sha256": "0f953573646b859f1aabcc13df72589c19d8e59e2a6b04dafe3d3bd4424ac608",
+      "member_bytes": 129558,
+      "member_sha256": "6344e56d1eab0357dcc2fc3ede6f99233258e6e0b2c284383f7fb79b365c67cd",
+      "defined_export": "PyInit__k_means_lloyd",
+      "deps_sha256": "bc3624e157ba6656818d5f16c70efcd0c5414ffc8f354dce80aa76d639f9587f"
+    },
+    {
+      "module": "sklearn.cluster._k_means_minibatch",
+      "path": "native-archives/_k_means_minibatch.cpython-315-wasm32-wasi.so",
+      "archive_bytes": 87806,
+      "archive_sha256": "bbdd6a86829c52ac5c0de564b830a7b020bb6e900b408497a20a2de4df32032e",
+      "member_bytes": 87499,
+      "member_sha256": "a0dbce61a35a0f6cb2ce7dcb3fcd7107798b48619640922e07bef37f2d5dc437",
+      "defined_export": "PyInit__k_means_minibatch",
+      "deps_sha256": "bc3624e157ba6656818d5f16c70efcd0c5414ffc8f354dce80aa76d639f9587f"
+    }
+  ],
+  "initial_common_compile_completed": true,
+  "initial_optional_checker_missing": "llvm-readobj",
+  "followup_existing_common_validated_without_recompile": true,
+  "remaining_compile_exit": 0,
+  "linked_into_l1": false,
+  "kmeans_guest_executed": false,
+  "next_static_dependency": "sklearn.utils._cython_blas"
+}

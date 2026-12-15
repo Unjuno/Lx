@@ -1,0 +1,35 @@
+{
+  "additions_sha256": {
+    "scipy/optimize/_highspy/LICENSE.txt": "10b39dba7b7731175f0705398b6db4320b64add1bd2ed9f9ec5b512a9ef1bd95",
+    "scipy/optimize/_highspy/NOTICE-boost.txt": "8d8291caf1cee26d23acf3eb67c9f9a2d58f1c681b16a4fbe8cbfb9e3c0b5a9b",
+    "scipy/optimize/_highspy/NOTICE-filereaderlp.txt": "4374bb8064e5302f5ac6b82fd3e153a36670f04d0a6ee1bc55b3dc3faee923cc",
+    "scipy/optimize/_highspy/NOTICE-pdqsort.txt": "323fc18e35fcf058d69d684022ef844f206cb8fefb2bac1298fa1767e0b9ae38",
+    "scipy/optimize/_highspy/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scipy/optimize/_highspy/_highs_wrapper.py": "c15a943a0985bf716d84b93719d0b2f572e698373655ab0258614b4b2ab67303",
+    "scipy/optimize/_linprog.py": "66633d0193e4482a54f38f4890f15d0437aea9eacc6c2ac3b41746b81c72513d",
+    "scipy/optimize/_linprog_doc.py": "b913df6556cecd88590be392875e7c016bde2875ce2f28481eef006baa338ac3",
+    "scipy/optimize/_linprog_highs.py": "32999bba42521a001d08bd9a1a02ca663b8b7eb93b6f799f37438e062484c89a",
+    "scipy/optimize/_linprog_ip.py": "4019548f0ea3977984667a2e131b6e69cd9d9489fd1ad922e72255ce449f7d25",
+    "scipy/optimize/_linprog_rs.py": "c11546671092a68e2db70e023e9997a334af33d5915c3d7bf5f1a21a1f20390e",
+    "scipy/optimize/_linprog_simplex.py": "f7f9f171597ea1f1cdf69fdd0f20b50ba8c794fb6d49f3bd929f16175493e093",
+    "scipy/optimize/_linprog_util.py": "b50fa88b9865cd0fac0be6cf6f345000c09b9f91835632537df62c2d00cbc585",
+    "scipy/optimize/_remove_redundancy.py": "d34fd973cff9b98eaada906bf20bb6fc0624ee45fd6018c5f0ba9ac60a932946"
+  },
+  "base_zip_bytes": 17059767,
+  "base_zip_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+  "changed": [
+    "scipy/optimize/__init__.py"
+  ],
+  "changed_source_sha256": "1ab2e97eb51e00fdea16bb78de3d2eae97124a3f00404536beeea6f45b109f6c",
+  "new_entries": 2670,
+  "new_gz_bytes": 16890034,
+  "new_gz_sha256": "ee75349d6241d257a17824583977886649d0fdf3c214b0244be9536819b23f61",
+  "new_zip_bytes": 17133191,
+  "new_zip_sha256": "83bf0c84bc7fcd23f26b7fc6cb35cb08490194ef91975382566252ce406d9634",
+  "old_entries": 2656,
+  "pack_tool": {
+    "python": "3.12.16",
+    "zlib": "1.4"
+  },
+  "unchanged_existing_entries": 2655
+}
