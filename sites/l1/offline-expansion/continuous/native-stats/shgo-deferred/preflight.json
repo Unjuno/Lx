@@ -1,0 +1,24 @@
+{
+  "confidence": 0.5498151442478991,
+  "fuel_max": 650000000,
+  "genuine_caller_local_imports": {
+    "barnard_exact": 1268,
+    "boschloo_exact": 1485
+  },
+  "guest_started": false,
+  "independent_interval": [
+    3.41886116991581,
+    6.58113883008419
+  ],
+  "native_sha256": "b57f044afec7fead569bba1f87a35d5c13529724ed2d1ed615cbe321d3388350",
+  "simpson_probability": 0.5498151442478991,
+  "source_patch_sha256": "f70b41f1f06f97168778d866d8b2898afdb70c47c4677a69bc7eb4715891b988",
+  "synthetic_input": [
+    1,
+    3,
+    7,
+    9
+  ],
+  "unaltered_other_members": 2766,
+  "zip_sha256": "730141a502e2b7f6fc1a1c3a6926264c02d5471a09d762034e062aeef3697397"
+}

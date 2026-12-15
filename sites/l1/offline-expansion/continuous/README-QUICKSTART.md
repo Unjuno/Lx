@@ -5,9 +5,9 @@
 必要なのは Git（sparse checkout対応）、Node.js 24、POSIXシェルです。初回取得後はネット接続、Sitesアカウント、大きなWASM/Python実行ファイルは不要です。
 
 ```sh
-git clone --filter=blob:none --sparse --branch lx-wasi-library-expansion-offline https://github.com/Unjuno/Lx.git
+git clone -c core.autocrlf=false --filter=blob:none --sparse --branch lx-wasi-library-expansion-offline https://github.com/Unjuno/Lx.git
 cd Lx
-git checkout --detach 2ca946818c1c72189f2b4efcb9fc0de801f4f358
+git checkout --detach f653f7705756a6bfd0e53b7b00751b9faa0078e1
 LX=sites/l1/offline-expansion
 C="$LX/scipy-interp/compact-linear-acceptance"
 H="$LX/continuous/profile-handoff"
@@ -30,6 +30,46 @@ cmp "$tmp/expected-consumer.json" "$H/expected-consumer.json"
 python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["total_areas"])' \
   "$tmp/expected-consumer.json"  # [44.0, -72.0]
 ```
+
+### 保存済みのXLSXとNetCDF4を検算する
+
+上の固定コミットから、2種類の科学データをPython 3.12の標準ライブラリだけで確認できます。以下では書き手も読み手も再実行しません。 必要なファイルを含む `git archive` の展開先なら、`git sparse-checkout add` は不要です。
+
+```sh
+LX=sites/l1/offline-expansion
+N="$LX/netcdf4/writer-reader-handoff"
+D="sites/l1/examples/legacy-netcdf"
+git sparse-checkout add "$LX/xlsx" "$N" "$D"
+python3 -I -B "$LX/xlsx/analysis-handoff/verify_saved_handoff.py"
+
+python3 -I -B - "$D/legacy-array.nc" "$N/reader-terminal.json" <<'PY'
+from hashlib import sha256
+import json, struct, sys, zlib
+from pathlib import Path
+
+raw, receipt = (Path(p).read_bytes() for p in sys.argv[1:])
+file_sha = "6a85047495da2aff70902b4b8e9ea93ee073a5ff6dbdc331f61117406b50f424"
+assert (len(raw), sha256(raw).hexdigest()) == (8819, file_sha)
+assert raw.startswith(b"\x89HDF\r\n\x1a\n\x02")
+assert sha256(receipt).hexdigest() == "a632ec6ace4e8c9da18194a2c59ce0ce175687eba7111c131b209ee7e2fd5437"
+saved = json.loads(receipt)
+m = saved["compression_metadata"]
+assert saved["verified"] and saved["transfer"]["file_sha256"] == file_sha
+assert (m["dims"], m["shape"], m["dtype"], m["level"], m["shuffle"]) == (["x", "y"], [3, 4], "int32", 4, True)
+assert m["chunk"] == {"compressed_bytes": 23, "expanded_bytes": 48, "filter_mask": 0}
+chunk = raw[8760:8783]
+assert sha256(chunk).hexdigest() == m["compressed_chunk_sha256"]
+decoder = zlib.decompressobj()
+lanes = decoder.decompress(chunk, 49)
+assert len(lanes) == 48 and decoder.eof and not decoder.unused_data and not decoder.unconsumed_tail
+values = struct.unpack("<12i", bytes(b for i in range(12) for b in lanes[i::12]))
+assert values == tuple(range(12)) and [list(values[i:i+4]) for i in (0, 4, 8)] == m["data"]
+assert sum(values) == m["sum"] == 66
+print(f"NetCDF4: {m['shape']} {m['dtype']}; values={values}; sum={sum(values)}")
+PY
+```
+
+[XLSX](../xlsx/analysis-handoff/README.md)は3,080バイトの固定ブックから文字列4・整数8セルを読み直し、傾き2・切片0・残差平方和0を独立に検算します。[NetCDF4](../netcdf4/writer-reader-handoff/README.md)は固定ファイル内の23バイトの実チャンクを展開し、シャッフルを戻して値0〜11と合計66を再計算します。次元名と圧縮レベルは保存済み読取記録との照合です。任意のXLSXやNetCDF4に使える汎用リーダーではありません。
 
 **他の固定検体**は `node "$P/verify-profile.mjs" list` で確認できます。実WASIをローカルで再現するには、選んだ検体に対応する生のWASM、Python ZIP、ランナーとshim、固定ソースが別途必要です。[プロファイル手順](https://github.com/Unjuno/Lx/blob/2ca946818c1c72189f2b4efcb9fc0de801f4f358/sites/l1/offline-expansion/offline-profiles/README.md)の `describe` と `verify` で揃えたファイルを照合し、検体ごとの再現手順に進みます。大きな実行資材はこの手順では取得せず、一部の復旧には元のアーカイブが必要です。
 

@@ -1,0 +1,93 @@
+{
+  "scope": "one bounded local genuine scikit-learn KMeans regression on the exact logistic 140 pair; new interleaved training and 12 disjoint held-out rows; no hosted or historical rerun",
+  "candidate_wasm": {
+    "bytes": 58285865,
+    "sha256": "909985cec2a01ca8dbfdc8edea75c32d379bd9c5f7aef51e02e817df8cb74953"
+  },
+  "python_overlay": {
+    "bytes": 33486304,
+    "sha256": "21d21bed218b8895e3ff289abbcf2fca1254989e3f7ebc84104f5c3beb90be56"
+  },
+  "source_sha256": "d34170981618a3e0264dd7f46e2a3143d05906fd2e12ff6ee2d6879ca0499c87",
+  "preflight_static_receipt_sha256": "deeacaef6b6dc8e722a5cc93fcf648f7a1b4c0e0414aa6f250724802a2cc4434",
+  "runtime_sha256": "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83",
+  "fuel_limit": 650000000,
+  "dataset_bytes": 414,
+  "dataset_sha256": "0f1cdeeff0a6a081919bc1c9e83d122e8ed085ddc38229de6bde2509417050f8",
+  "oracle_sha256": "aae2e947a17ccdb9b28a2d73eb615dad42e10ef79c7d575e9250969811d52aeb",
+  "memory_initial_pages": 640,
+  "memory_max_bytes": 100663296,
+  "status": "TERMINAL_PASS",
+  "guest_calls": 1,
+  "stages_observed": [
+    "public_and_native_ready",
+    "fit_complete"
+  ],
+  "fit_observed": true,
+  "predicted": true,
+  "duration_ms": 11023,
+  "exit_code": 0,
+  "termination": null,
+  "fuel_used": 565995932,
+  "center_max_abs_error": 0,
+  "inertia_abs_error": 0,
+  "fuel_headroom": 84004068,
+  "stdout_bytes": 372,
+  "stderr_bytes": 0,
+  "stdout_sha256": "40e9e2bf50b0a905851ca20fa92cbc1e6d927d8595c10361dc126f9011f78c9b",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "LX_KMEANS_140_PHASE:public_and_native_ready\nLX_KMEANS_140_PHASE:fit_complete\n{\"centers\":[[-5.0,-1.125],[1.125,5.0],[7.0,-3.125]],\"estimator_module\":\"sklearn.cluster._kmeans\",\"inertia\":11.5625,\"iterations\":2,\"lloyd_origin\":\"built-in\",\"platform\":\"wasi\",\"predictions\":[0,1,2,0,1,0,2,1,2,0,1,2],\"python\":\"3.15.2\",\"sklearn\":\"1.9.1\",\"training_labels\":[0,1,2,0,1,2,0,1,2,0,1,2]}\n",
+  "stderr": "",
+  "admitted_result": {
+    "centers": [
+      [
+        -5,
+        -1.125
+      ],
+      [
+        1.125,
+        5
+      ],
+      [
+        7,
+        -3.125
+      ]
+    ],
+    "estimator_module": "sklearn.cluster._kmeans",
+    "inertia": 11.5625,
+    "iterations": 2,
+    "lloyd_origin": "built-in",
+    "platform": "wasi",
+    "predictions": [
+      0,
+      1,
+      2,
+      0,
+      1,
+      0,
+      2,
+      1,
+      2,
+      0,
+      1,
+      2
+    ],
+    "python": "3.15.2",
+    "sklearn": "1.9.1",
+    "training_labels": [
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2
+    ]
+  },
+  "acceptance_error": null
+}

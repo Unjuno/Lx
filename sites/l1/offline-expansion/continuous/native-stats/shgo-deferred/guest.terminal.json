@@ -1,0 +1,94 @@
+{
+  "scope": "bounded_local_wasi_151_shgo_deferred",
+  "new_apis": [
+    "scipy.stats.sem",
+    "scipy.stats.t.interval",
+    "scipy.stats.t.ppf"
+  ],
+  "reviewed_source_diff_sha256": "f70b41f1f06f97168778d866d8b2898afdb70c47c4677a69bc7eb4715891b988",
+  "prior_baseline_regressions_retested": false,
+  "ambient_filesystem_open": false,
+  "network_access": false,
+  "wasm_sha256": "b57f044afec7fead569bba1f87a35d5c13529724ed2d1ed615cbe321d3388350",
+  "stdlib_sha256": "730141a502e2b7f6fc1a1c3a6926264c02d5471a09d762034e062aeef3697397",
+  "source_sha256": "47866e3614b6f3b5f158c473d68e20e48aeca0e3ca3ba3ac0b69c8d2cc51b657",
+  "loader_sha256": "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83",
+  "memory_cap_bytes": 100663296,
+  "stdout_cap_bytes": 4000,
+  "stderr_cap_bytes": 2000,
+  "fuel_cap": 650000000,
+  "node_version": "v24.24.0",
+  "start_utc": "2026-12-15T16:34:19.463Z",
+  "finished_utc": "2026-12-15T16:34:29.028Z",
+  "wall_ms": 9564,
+  "exit_code": 1,
+  "stdout": "{\"confidence\":0.5498151442478991,\"df\":3,\"expected_interval\":[3.41886116991581,6.58113883008419],\"fixture\":\"student3-half-slope-central-v2\",\"input\":[1.0,3.0,7.0,9.0],\"phase\":\"start\"}\n{\"class\":\"AttributeError\",\"frames\":[[\"<string>\",24,\"<module>\"],[\"/usr/local/lib/python315.zip/scipy/stats/__init__.py\",603,\"<module>\"],[\"/usr/local/lib/python315.zip/scipy/stats/_morestats.py\",36,\"<module>\"],[\"/usr/local/lib/python315.zip/scipy/stats/_fit.py\",319,\"<module>\"],[\"/usr/local/lib/python315.zip/scipy/optimize/__init__.py\",32,\"__getattr__\"],[\"/usr/local/lib/python315.zip/scipy/optimize/__init__.py\",16,\"__getattr__\"]],\"message\":\"module 'scipy.optimize' has no attribute 'differential_evolution'\",\"missing_name\":\"differential_evolution\",\"phase\":\"terminal\",\"status\":\"blocked\"}\n",
+  "stderr": "",
+  "termination": null,
+  "fuel_used": 643756866,
+  "language": "site-wasi-python",
+  "runtime": "site_worker",
+  "python_version": "3.15.2",
+  "stdout_bytes": 770,
+  "stderr_bytes": 0,
+  "stdout_sha256": "ebe31aaa5d96971517157df35a77078ecad9995acb6c3321271979d04b4308d4",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "cases": [
+    {
+      "confidence": 0.5498151442478991,
+      "df": 3,
+      "expected_interval": [
+        3.41886116991581,
+        6.58113883008419
+      ],
+      "fixture": "student3-half-slope-central-v2",
+      "input": [
+        1,
+        3,
+        7,
+        9
+      ],
+      "phase": "start"
+    },
+    {
+      "class": "AttributeError",
+      "frames": [
+        [
+          "<string>",
+          24,
+          "<module>"
+        ],
+        [
+          "/usr/local/lib/python315.zip/scipy/stats/__init__.py",
+          603,
+          "<module>"
+        ],
+        [
+          "/usr/local/lib/python315.zip/scipy/stats/_morestats.py",
+          36,
+          "<module>"
+        ],
+        [
+          "/usr/local/lib/python315.zip/scipy/stats/_fit.py",
+          319,
+          "<module>"
+        ],
+        [
+          "/usr/local/lib/python315.zip/scipy/optimize/__init__.py",
+          32,
+          "__getattr__"
+        ],
+        [
+          "/usr/local/lib/python315.zip/scipy/optimize/__init__.py",
+          16,
+          "__getattr__"
+        ]
+      ],
+      "message": "module 'scipy.optimize' has no attribute 'differential_evolution'",
+      "missing_name": "differential_evolution",
+      "phase": "terminal",
+      "status": "blocked"
+    }
+  ],
+  "result_status": "blocked"
+}
