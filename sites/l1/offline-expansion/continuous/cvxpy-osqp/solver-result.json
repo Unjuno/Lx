@@ -1,0 +1,54 @@
+{
+  "scope": "Standalone OSQP C API; no Python, LX runtime, CVXPY or Site.",
+  "module_sha256": "36ab743b1ca0c1a23c3b13dc560d89624adabb3a829e1cb48adb20fba59838f6",
+  "archive_sha256": "d872c46f12992ff77f15f2eff478647526a217e28b5b0b938b07aef3ac697c3c",
+  "wasmtime_sha256": "64dae1cf5080f3435ed4a06af7a371f9501f4bb459c6af081b28f3a627bf0bf7",
+  "imports": [
+    "clock_time_get",
+    "fd_close",
+    "fd_fdstat_get",
+    "fd_prestat_get",
+    "fd_prestat_dir_name",
+    "fd_seek",
+    "fd_write",
+    "proc_exit"
+  ],
+  "memory_pages": [
+    2,
+    1536
+  ],
+  "flags": [
+    "run",
+    "-W",
+    "fuel=650000000",
+    "-W",
+    "max-memory-size=100663296",
+    "-W",
+    "threads=n",
+    "-S",
+    "inherit-network=n",
+    "-S",
+    "allow-ip-name-lookup=n",
+    "-S",
+    "tcp=n",
+    "-S",
+    "udp=n"
+  ],
+  "timeout_s": 20,
+  "exit_code": 0,
+  "elapsed_s": 0.07067978899999616,
+  "stdout_sha256": "181cc9699aaa03023f914846dc6ee0f44024df4f4fec862041b56a26cf328ba4",
+  "stdout_bytes": 141,
+  "stderr_bytes": 0,
+  "stderr": "",
+  "stdout": "{\"osqp\":\"1.0.0\",\"status\":1,\"iter\":50,\"x\":[1.9999999999999993,4.0000000000000009],\"value\":5.0000000000000071,\"dual\":[0,0,1.9999999999999998]}\n",
+  "errors": {
+    "solution": 8.881784197001252e-16,
+    "dual": 2.220446049250313e-16,
+    "primal": 0,
+    "value": 7.105427357601002e-15,
+    "stationarity": 2.220446049250313e-15,
+    "complementarity": 1.7763568394002503e-15
+  },
+  "pass": true
+}
