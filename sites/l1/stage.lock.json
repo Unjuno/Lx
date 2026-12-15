@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "suffix": "unjuno.chatgpt.site",
+  "assets": {
+    "recovered/v56/zip-head.bin": [
+      16777216,
+      "51a745caef1682c7ee89823011d74068f722387369170a498a6a4d29a8dad68c"
+    ],
+    "recovered/v56/zip-tail.bin": [
+      15943199,
+      "c2acc384990c4fe46486acd2a58cbadfcf05c1c78456d851f16f287a4f8ad77e"
+    ],
+    "recovered/v43/fonts.bin": [
+      4688955,
+      "6a1ea438ca01ac19595bcd6452daa034eb68d487dc27143c3b275f6dcf9c14f8"
+    ]
+  },
+  "holds_sha256": "57396c89e948b212213789f0600da74b89b19dd1250c6be9b8176f4df16a03ed",
+  "summary": {
+    "kind": "summary",
+    "cases": 6,
+    "failures": 0,
+    "extra_eviction_jobs": 25,
+    "invalid_requests_rejected": 6,
+    "output_bytes_verified": 1048576,
+    "archive_read_extra_starts": 0,
+    "failed_output_metadata_published": false
+  },
+  "builds": {
+    "recovered-v68": {
+      "runtime": "a8db995fed08c4f0b9e81fa763e44b929080354c929ce404053160c78712caaf",
+      "entry_sha256": "fb52b85b3135b6e7f1b5e5c91951c2fef9cb6451ec33963cf1bee138474bc2ce",
+      "files": 105,
+      "bytes": 61872146,
+      "qa_tar_sha256": "b1d2248e77dab353cedc5229a5f1889d22643c949969ce36b14a279e64632838",
+      "qa_tar_bytes": 61962240
+    },
+    "held-v68": {
+      "runtime": "2a28854e453ce1d13dff9870e3138e4b07504b05b54c4671e5f84ac7e6c5c5b3",
+      "entry_sha256": "0fcb2cdf056da8510947269f78a268fc88c951ceba80ca200956d227e8712df4",
+      "files": 105,
+      "bytes": 61872137,
+      "qa_tar_sha256": "214b7715fb1465bdf6b6cffac70f4ab2731d0b0170f6ef462bbd1c3215b7ecbd",
+      "qa_tar_bytes": 61962240
+    },
+    "candidate-site": {
+      "runtime": "bd17fade4f7e0b63c50270d93974f03c8b7aec7e8470f3639dade80933a21725",
+      "entry_sha256": "1e441a90c59b0b4786fdd53999f8d7a4f0d8cb60f49852f153f098516e004244",
+      "files": 105,
+      "bytes": 61893684,
+      "qa_tar_sha256": "19ba667922f0331bba096f2254f639c1b3746eb5c7931a52ac9e5eb4f9675397",
+      "qa_tar_bytes": 61982720
+    },
+    "held-named": {
+      "runtime": "dd86577588a59b4e73d3e2d87f9919b59b3a50e5de6666977eeb0f9c5fd97090",
+      "entry_sha256": "a74d018e4f3fa491b6ee8547179fa75258a107ec9c3fef2fa97fc9b4b949c794",
+      "files": 105,
+      "bytes": 61893675,
+      "qa_tar_sha256": "33f80ed478447850730bffc45126b58cdfc3dff8c464f2e8671347a6a1b9df2d",
+      "qa_tar_bytes": 61982720
+    },
+    "final-v68": {
+      "runtime": "1fa20a927d7db47ecf54074793432a30bd863b79e5efbf1b76ac32018027c544",
+      "entry_sha256": "b793fcbfb902412be8cee27ac741fdd8a536e26b72fb624c80001876fed9496c",
+      "files": 105,
+      "bytes": 61870429,
+      "qa_tar_sha256": "213d9375223c0e5cb27b392580a1df51c08c279ff1cf30932dd92d35cb5f1097",
+      "qa_tar_bytes": 61962240
+    },
+    "final-named": {
+      "runtime": "321c07b20d863b7ec01777e2d6ff5f96a50f9dbea2e9ade90b1ea113d333aa9f",
+      "entry_sha256": "b6803a9ed5bffa2cd0e8b507f900bceb4bb444ab665d8ac5891735baeea2ffd8",
+      "files": 105,
+      "bytes": 61891967,
+      "qa_tar_sha256": "c7f04ebc25253975d3de8fb295bf1042ea08500149c0ae2cbd3101fad836415a",
+      "qa_tar_bytes": 61982720
+    }
+  },
+  "final_holds_sha256": "853545e79491b361329fc5390b7700a7244b5b7feedb2b836f702c0f179e83b2",
+  "wasm_sha256": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652",
+  "python_zip_sha256": "7e70ecf12328a7f7026fee3695ececf596727f310254aef23573efcae9fb1ea3"
+}
