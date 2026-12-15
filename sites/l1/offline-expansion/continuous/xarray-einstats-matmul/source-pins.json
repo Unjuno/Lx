@@ -1,0 +1,29 @@
+{
+  "commit": "25a6a8678913a0d1d7bca2ffee70f2bab897bdda",
+  "files": {
+    "LICENSE": {
+      "git_blob": "d1fa525e4f20dfd63416baf5a6c38fb2149fd51f",
+      "sha256": "4bfb7aac0285a6b8519fc92193ccdaf7bcd9630d2d40f611adf77e67b89af0a1"
+    },
+    "pyproject.toml": {
+      "git_blob": "4d5f0d77736d7ef4814201a3a42f97ec40ef1b93",
+      "sha256": "bcc7c225e76e66e5c70f6a3eda57c85baf928d220d1a230af5ec702c215b76d7"
+    },
+    "src/xarray_einstats/__init__.py": {
+      "git_blob": "a08eff63a5ef71c38cf6e61943b11b650ad08e3d",
+      "sha256": "77c98d989c6747805f8caf012d57c3ff7137226bd4c16621e204eeedfd2bab5b"
+    },
+    "src/xarray_einstats/accessors.py": {
+      "git_blob": "a5abc825cdc75ce5c8ec81883c108a9add994297",
+      "sha256": "8a78d3412981479cf2a5d18c352a17d8c9ce5cd3446ac4d0f3e71055328cb367"
+    },
+    "src/xarray_einstats/linalg.py": {
+      "git_blob": "6d93f7134ea5ed929028a1f397f76407b73fb2f4",
+      "sha256": "de428041c50b727b3256aff247069ddc7febd91196ebb20c09360687a407413f"
+    }
+  },
+  "license": "Apache-2.0",
+  "tag": "v0.11.0",
+  "upstream": "https://github.com/arviz-devs/xarray-einstats",
+  "zip_sha256": "27c05ce8fcb87c5abfdc42d85b1a523d5094ebb9b8d3ddca6956fd712774c98d"
+}

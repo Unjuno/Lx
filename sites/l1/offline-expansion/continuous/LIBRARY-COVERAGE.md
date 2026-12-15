@@ -2,11 +2,11 @@
 
 **Eight of the 19 requested libraries have a recorded computation using the actual library:** NumPy, SciPy, SymPy, pandas, scikit-learn, ASE, scikit-fem and CVXPY. Five of those eight have a hosted v70 computation. Only NumPy among the 19 is directly evidenced on v71 in the [targeted acceptance][71]. This is not a claim about what else might run.
 
-Across all 114 names, the records below support **52 imports**, **49 with a package operation** and **10 with a hosted v70 package operation**. Two further hosted imports were dependency checks only. This is an evidence count across different versions and runtime pairs, not the contents of one install, exact Linux parity, or a completion percentage.
+Across all 114 names, the records below support **53 imports**, **50 with a package operation** and **10 with a hosted v70 package operation**. Two further hosted imports were dependency checks only. This is an evidence count across different versions and runtime pairs, not the contents of one install, exact Linux parity, or a completion percentage.
 
 ## Read the table
 
-- **Legacy** is the version requested by the [four original locks](https://github.com/Unjuno/Lx/tree/eb36f74e482edd41fbb5911754a28160037a12a3/recovery/linux-cpu). All four Git blob IDs and all 150 lock entries matched the [historical crosswalk][inv]; normalized name, version, filename and wheel SHA-256 give 114 unique pins. The 19 priority names appear first. Of 49 package operations, 39 match the legacy version label; this does not establish identical artifacts. Distribution names follow the locks (PyTorch = `torch`, XGBoost = `xgboost-cpu`, UMAP = `umap-learn`).
+- **Legacy** is the version requested by the [four original locks](https://github.com/Unjuno/Lx/tree/eb36f74e482edd41fbb5911754a28160037a12a3/recovery/linux-cpu). All four Git blob IDs and all 150 lock entries matched the [historical crosswalk][inv]; normalized name, version, filename and wheel SHA-256 give 114 unique pins. The 19 priority names appear first. Of 50 package operations, 40 match the legacy version label; this does not establish identical artifacts. Distribution names follow the locks (PyTorch = `torch`, XGBoost = `xgboost-cpu`, UMAP = `umap-learn`).
 - **Packaging** records the LX version in the cited profile. B = [v70 built-in][arc] (a local example may use an earlier archived pair), B* = explicit subset, D = optional mounted v70 dependency, Z = separate archived source or dependency bundle, C = archived compiled package, R = scoped WASI source rebuild (not the legacy wheel), including patched Python sources and statically linked extensions where specified, V56 = package files in the archived v56 ZIP. The packaging label alone never proves import; the L checks are separately supported by the [direct-zone run][direct]. A **slice** is extracted or ported source, not a package installation; **probe** is a staged but unsuccessful test. **pin** and **ABI** mean only a legacy universal or platform-specific wheel pin is credited, respectively, not an LX package. Neither proves incompatibility with every possible port.
 - **Import** and **API** mark actual package import and actual package operation, respectively. L = local WASI; 70 or 71 = that owner-only hosted version. The columns show selected positive evidence, not every invocation. **Hosted** repeats the hosted scope explicitly; 70i = dependency import only. A dash means no qualifying evidence in this review, not a failed run. A substitute, native host oracle, model export, or isolated source slice never earns the original package a check.
 - These are historical records, not a live probe. Check the [exact runtime pairs][profiles] and [missing runtime assets][offline] before attempting reproduction. In particular, the offline classifier and statistical profiles are **not** additions to the deployed Site.
@@ -125,7 +125,7 @@ Across all 114 names, the records below support **52 imports**, **49 with a pack
 | typing-extensions | 4.16.0 | Z 4.16.0 | L | L | – | [Type alias][six]. |
 | tzdata | 2026.6 | V56 2026.6 | L | – | – | [Direct-zone receipt][direct]: ZoneInfo read NY transitions from a bundled TZif resource, not a tzdata computation. |
 | xarray | 2026.9.0 | C 2026.9.0 | L | L | – | [Labeled groupby and selection][xa] with a restricted mmap shim. |
-| xarray-einstats | 0.11.0 | pin | – | – | – | – |
+| xarray-einstats | 0.11.0 | Z 0.11.0 | L | L | – | [Batched labeled calibration matmul][xemat]: exact coordinates, eight values and three rejects. Upstream source with archived xarray projection; not its wheel, other APIs or Sites. |
 | zarr | 3.0.8 | pin | – | – | – | – |
 
 ## Independent checks
@@ -205,3 +205,4 @@ The [baseline](https://github.com/Unjuno/Lx/tree/ab0d7f263c59285465bec51ac31cbc1
 [fsspecmem]: fsspec-memory/terminal.json
 [scsrun]: cvxpy-scs-abi/corrected/lx-result.json
 [scsabi]: cvxpy-scs-abi/corrected/README.md
+[xemat]: xarray-einstats-matmul/terminal.json
