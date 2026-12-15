@@ -1,0 +1,28 @@
+{
+  "scope": "observed object-only outcome; held from integration",
+  "attempt": "reshape-journal-1",
+  "status": "object_produced_held",
+  "utc": "2026-12-15T23:20:07.043795Z",
+  "started_sha256": "ab6eef73a4aba20e60c3dafcd2ccd7c7945c73a62e2e17efb11516a86e0bd785",
+  "terminal_sha256": "14ffa7f11b75aae858b206fd66b144f23fe7c7cee75d58cc9017675242ec099c",
+  "source": {
+    "bytes": 10501,
+    "sha256": "3d5aacc172c3177964370c99c63e1ce33b01820088d45c9c287621fa7399744e"
+  },
+  "generated_cpp": {
+    "bytes": 1582119,
+    "sha256": "732a737f5db8636132e841b973a1297aa86a88f6432a9985498b632910bd11c5"
+  },
+  "object": {
+    "bytes": 280364,
+    "sha256": "5a0f27243e95a3bcaaa33b4ef4e045dcbef9079530ce8b138b02889968e1df9b",
+    "initializer": "PyInit_reshape",
+    "relocatable": true
+  },
+  "exit_codes": {
+    "cython": 0,
+    "clang": 0,
+    "nm": 0
+  },
+  "acceptance": "Cython depfile omitted the BLAS leaf. Actual run separately checked the pinned declaration and generated zcopy capsule reference, but did not meet the required dependency-record gate. Do not integrate without independent reconciliation. No link, guest or deployment."
+}
