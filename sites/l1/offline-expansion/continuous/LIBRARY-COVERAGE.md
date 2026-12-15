@@ -13,14 +13,14 @@ Across all 114 names, the records below support **55 imports**, **53 with a pack
 
 | Distribution | Legacy | Packaging | Import | API | Hosted | Scope or alternative |
 | --- | --- | --- | --- | --- | --- | --- |
-| numpy | 2.2.6 | B 2.5.4 | L,70,71 | L,70,71 | 70,71 | [Spectrum][70]; [array equality + nextafter][71] in the interpolation follow-up. |
+| numpy | 2.2.6 | B 2.5.4 | L,70,71 | L,70,71 | 70,71 | [Spectrum][70]; v71 [interpolation canary][np71] calls NumPy `array_equal` and `nextafter` ([hosted receipt][71]). The integer smoke is separate. |
 | scipy | 1.15.3 | B* 1.18.1 | L,70 | L,70 | 70 | [K-means/vq][70]. Offline only: [LP/FFT/KD tree][sc], [sem + t][st] on separate pairs. |
 | sympy | 1.14.0 | B 1.14.0 | L | L | – | [Polynomial factorization, integral 25/12 and 80-digit root][sym]. |
 | pandas | 2.2.3 | B 3.1.0 | L | L | – | [Seven-row left join, groups and nullable sums][pd]. |
 | torch | 2.7.1+cpu | probe | – | – | – | [PyTorch import][adprobe]: ctypes unavailable. [Autograd matrix][ad] is an alternative. |
 | jax | 0.5.3 | probe | – | – | – | [JAX import][adprobe]: missing jaxlib.cpu_feature_guard. [Autograd Hessian][autograd] is separate. |
 | scikit-learn | 1.6.1 | B* 1.9.1 | L,70 | L,70 | 70 | [One-hot + held-out tree][70]. Offline only: [KMeans][km], [binary logistic regression][lr]. |
-| xgboost-cpu | 3.0.2 | ABI | – | – | – | [Offline export inference][tree], not [native execution][treeabi] or training. [Residual stumps][boost] are separate. |
+| xgboost-cpu | 3.0.2 | ABI | – | – | – | [Export inference][tree] is separate from [offline native C++ scoring][xgbcpp], which loaded one pinned XGBoost 3.0.2 model and matched five binary32 scores, including a missing-value case. Neither establishes Python package import, a general input API, training, or Sites support. [Residual stumps][boost] are separate. |
 | lightgbm | 4.6.0 | ABI | – | – | – | [Native C++ Tree][lgbcpp] checked 9 scores and 18 leaf indices from two pinned trees; no Python import, training, or full C API. [Export inference][tree] is separate. |
 | pymc | 5.23.0 | slice 5.23.0 | – | – | – | [NormalProposal and metrop_select][bayes] in an LX loop, not PyTensor or pm.sample. |
 | numpyro | 0.18.0 | slice 0.18.0 | – | – | – | [R-hat and HPDI][bayes], not JAX or SVI. [Variational objective][70] is a substitute. |
@@ -209,3 +209,5 @@ The [baseline](https://github.com/Unjuno/Lx/tree/ab0d7f263c59285465bec51ac31cbc1
 [richsensor]: rich-sensor/terminal.json
 [mdpyg]: markdown-pygments-report/terminal.json
 [mdurlprov]: mdurl-provenance/terminal.json
+[np71]: ../../examples/wasi_interpolation_boundaries.py
+[xgbcpp]: LX-NATIVE-MODEL-SCORING.md
