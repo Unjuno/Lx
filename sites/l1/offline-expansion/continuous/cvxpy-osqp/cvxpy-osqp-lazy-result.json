@@ -1,0 +1,27 @@
+{
+  "pins": {
+    "wasm": "bb878c60818deec9fc1fccbba1879b1a72ace341633ad28131740086095d2066",
+    "zip": "1f9ebd363d980a52e0fa81c32ba31d5d13b6fc12cfe551f8d31b0024487b3362",
+    "code": "e85d02b1b532a55e438db00900cfabbe9622068622c85f61676567465b70564b",
+    "project": "a5aa349b94dd6175955ae10f6eabe215b5b307d407bb699abfe6ad040b8d6410",
+    "fonts": "4e7ca73111eb681e91889c923f5d646ea33d91a7356d8c3564e24522eadb8776",
+    "table": "16323419eb3ed4ea0850370bcfcc28f357ec7119effbb23b22701430c6584cf8",
+    "project_bytes": 261740,
+    "limits": {
+      "fuel": 650000000,
+      "stdout": 4000,
+      "stderr": 2000
+    }
+  },
+  "result": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 43, in <module>\n    print(json.dumps(solve(), sort_keys=True, allow_nan=False))\n                     ~~~~~^^\n  File \"<string>\", line 23, in solve\n    import cvxpy as cp\n  File \"/work/project.zip/cvxpy/__init__.py\", line 19, in <module>\n    from cvxpy.atoms import *\n  File \"/work/project.zip/cvxpy/atoms/__init__.py\", line 81, in <module>\n    from cvxpy.atoms.quantum_cond_entr import quantum_cond_entr\n  File \"/work/project.zip/cvxpy/atoms/quantum_cond_entr.py\", line 8, in <module>\n    from cvxpy.atoms.quantum_rel_entr import quantum_rel_entr\n  File \"/work/project.zip/cvxpy/atoms/quantum_rel_entr.py\", line 20, in <module>\n    from scipy.stats import entropy\nModuleNotFoundError: No module named 'scipy.stats'\n",
+    "termination": null,
+    "fuel_used": 444694231,
+    "language": "site-wasi-python",
+    "runtime": "site_worker",
+    "python_version": "3.15.2"
+  },
+  "elapsed_ms": 3997.526664
+}

@@ -1,0 +1,27 @@
+{
+  "pins": {
+    "wasm": "bb878c60818deec9fc1fccbba1879b1a72ace341633ad28131740086095d2066",
+    "zip": "1f9ebd363d980a52e0fa81c32ba31d5d13b6fc12cfe551f8d31b0024487b3362",
+    "code": "e85d02b1b532a55e438db00900cfabbe9622068622c85f61676567465b70564b",
+    "project": "3a8dae84c8fef523bdcf67eaf1c9be7c31966b2b4fe3d60cdd177889bce5ffb7",
+    "fonts": "4e7ca73111eb681e91889c923f5d646ea33d91a7356d8c3564e24522eadb8776",
+    "table": "16323419eb3ed4ea0850370bcfcc28f357ec7119effbb23b22701430c6584cf8",
+    "project_bytes": 125807,
+    "limits": {
+      "fuel": 650000000,
+      "stdout": 4000,
+      "stderr": 2000
+    }
+  },
+  "result": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 43, in <module>\n    print(json.dumps(solve(), sort_keys=True, allow_nan=False))\n                     ~~~~~^^\n  File \"<string>\", line 23, in solve\n    import cvxpy as cp\n  File \"/work/project.zip/cvxpy/__init__.py\", line 19, in <module>\n    from cvxpy.atoms import *\n  File \"/work/project.zip/cvxpy/atoms/__init__.py\", line 17, in <module>\n    from cvxpy.atoms.affine.binary_operators import (matmul, multiply,\n                                                     vdot, scalar_product, outer,)\n  File \"/work/project.zip/cvxpy/atoms/affine/binary_operators.py\", line 28, in <module>\n    from cvxpy.atoms.affine.add_expr import AddExpression\n  File \"/work/project.zip/cvxpy/atoms/affine/add_expr.py\", line 23, in <module>\n    from cvxpy.atoms.affine.affine_atom import AffAtom\n  File \"/work/project.zip/cvxpy/atoms/affine/affine_atom.py\", line 24, in <module>\n    from cvxpy.cvxcore.python import canonInterface\n  File \"/work/project.zip/cvxpy/cvxcore/python/canonInterface.py\", line 25, in <module>\n    from cvxpy.lin_ops.canon_backend import CanonBackend\n  File \"/work/project.zip/cvxpy/lin_ops/canon_backend.py\", line 25, in <module>\n    from scipy.signal import convolve\nModuleNotFoundError: No module named 'scipy.signal'\n",
+    "termination": null,
+    "fuel_used": 400050812,
+    "language": "site-wasi-python",
+    "runtime": "site_worker",
+    "python_version": "3.15.2"
+  },
+  "elapsed_ms": 2694.96594
+}

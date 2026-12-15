@@ -1,0 +1,18 @@
+--- a/cvxpy/lin_ops/canon_backend.py
++++ b/cvxpy/lin_ops/canon_backend.py
+@@ -22,7 +22,6 @@
+ 
+ import numpy as np
+ import scipy.sparse as sp
+-from scipy.signal import convolve
+ 
+ import cvxpy.settings as s
+ from cvxpy.lin_ops import LinOp
+@@ -987,6 +986,7 @@
+             lhs = np.swapaxes(lhs, -2, -1)
+ 
+         def func(x):
++            from scipy.signal import convolve
+             return convolve(lhs, x)
+ 
+         return view.accumulate_over_variables(func, is_param_free_function=is_param_free_lhs)

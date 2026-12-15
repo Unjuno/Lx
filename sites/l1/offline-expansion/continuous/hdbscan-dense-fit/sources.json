@@ -1,0 +1,27 @@
+{
+  "upstream": "https://github.com/scikit-learn-contrib/hdbscan",
+  "tag": "release-0.8.40",
+  "commit": "f0285287a62084e3a796f3a34901181972966b72",
+  "files": {
+    "hdbscan/hdbscan_.py": {
+      "git_blob": "e87fb870a5b5cbd5d0891e66fca1e35faf2d68ea",
+      "sha256": "d78d9368c64b655d00168724d277d1516ec62a8df9507b5857cf491bde97b800"
+    },
+    "hdbscan/_hdbscan_linkage.pyx": {
+      "git_blob": "66152e38a6c9bf2ea59adef288cb9ed260ea1012",
+      "sha256": "d065199642e806d479c64b577ccbb381c790fd6df63be5ed9dc6fd71ff1da20e"
+    },
+    "LICENSE": {
+      "git_blob": "1e6b11eafc2d7bec313d967633603241f8dfb39f",
+      "sha256": "d5be17fef04ce2213c09a3fffec11021065eaff565733c46ef287248b353a081"
+    },
+    "hdbscan/_hdbscan_tree.pyx": {
+      "git_blob": "3949b6be29e34c6664e1138d75e9e01db36d5880",
+      "sha256": "9f256a60397bd50fe6deb2b47c4094568d069e859ee6a69307084fba525395c4"
+    },
+    "hdbscan/_hdbscan_reachability.pyx": {
+      "git_blob": "3f4e3141d266cad0ca88da79fb730eb21c0afa21",
+      "sha256": "c46c210a4f4f8df59ad676b0f9f3eeefed7b06af3837caaecb35307cb87a5ff6"
+    }
+  }
+}
