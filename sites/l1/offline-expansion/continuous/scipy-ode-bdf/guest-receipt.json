@@ -1,0 +1,50 @@
+{
+  "scope": "offline LX exact compact ODE donor; no Sites deployment or general ODE certification",
+  "original_started_sha256": "9afe508785ba1ba545c56e6021aea3165a97a9bac940fafc97ec23222cb4f216",
+  "original_terminal_sha256": "9064c3236f350693d42770c5b690b9e66d1761cb01ab8ab2eb0853b97fcb7f77",
+  "started": {
+    "wasm": "fc6351db24627f44399f1565612c1ee4438c9241468026a4c73372dfb347a096",
+    "zip": "ecb7536bb21eaab4a11e80769e33ee4a91b891d0a6e666db33e51cfadb02f1db",
+    "fixture": "036fa14fd3089b13f6127ce896e7d0e8eaf9d2136e99ec841131fb22d1729165",
+    "oracle_script": "9e3a01eeca311a5dc9b4512e824a407860d27d28b72e706e4ad7535b4d940b19",
+    "runner": "1e751cadc7f4e4a2f8fc3af040c72537ebcaa87ff19f64985e002d63238773e9",
+    "loader": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5",
+    "fuel_cap": 650000000,
+    "memory_max_mib": 96,
+    "stdout_cap": 4000,
+    "stderr_cap": 2000,
+    "state": "pending_or_started",
+    "utc": "2026-12-15T23:53:05.857Z"
+  },
+  "terminal": {
+    "wasm": "fc6351db24627f44399f1565612c1ee4438c9241468026a4c73372dfb347a096",
+    "zip": "ecb7536bb21eaab4a11e80769e33ee4a91b891d0a6e666db33e51cfadb02f1db",
+    "fixture": "036fa14fd3089b13f6127ce896e7d0e8eaf9d2136e99ec841131fb22d1729165",
+    "oracle_script": "9e3a01eeca311a5dc9b4512e824a407860d27d28b72e706e4ad7535b4d940b19",
+    "runner": "1e751cadc7f4e4a2f8fc3af040c72537ebcaa87ff19f64985e002d63238773e9",
+    "loader": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5",
+    "fuel_cap": 650000000,
+    "memory_max_mib": 96,
+    "stdout_cap": 4000,
+    "stderr_cap": 2000,
+    "state": "terminal",
+    "utc": "2026-12-15T23:53:09.569Z",
+    "verified": true,
+    "instances": 1,
+    "elapsed_ms": 3705.330861,
+    "oracle": {
+      "checks": 15,
+      "max_invariant_error": "0.0000039484463162282633707975156173976625666069046964964764895949076155127653006",
+      "max_x_error": "0.0000039484498566352136215645004137894408683411863491977339648781727385390563904",
+      "max_y_error": "1.697086363229033639515768515757511504149726449145696944684273164774843959377E-7"
+    },
+    "exit_code": 0,
+    "stdout": "{\"method\": \"BDF\", \"nfev\": 274, \"njev\": 0, \"nlu\": 28, \"scipy\": \"1.18.1\", \"state\": [[2.0, 2.572716689868516, 2.7077741405535525, 1.8195919773178906, 1.1036422719641836], [1.0, 0.36787933346671625, 0.00673811670772179, 1.338618366560872e-10, -3.540406950057892e-12]], \"status\": 0, \"success\": true, \"times\": [0.0, 0.02, 0.1, 0.5, 1.0]}\n",
+    "stderr": "",
+    "termination": null,
+    "fuel_used": 421764572,
+    "language": "site-wasi-python",
+    "runtime": "site_worker",
+    "python_version": "3.15.2"
+  }
+}
