@@ -11,7 +11,7 @@ native registry/GEMM check is a separate result.
 
 ## Exact candidate source change
 
-1. Retain the 26 direct cluster public names but import their genuine
+1. Retain the 27 direct cluster public names but import their genuine
    original modules on demand. Importing KMeans no longer first imports
    unrelated affinity propagation.
 2. Keep the three v59 classification exports, lazily, and expose the genuine
