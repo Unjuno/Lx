@@ -1,0 +1,47 @@
+--- a/research-runner.mjs
++++ b/research-runner.mjs
+@@ -39,3 +39,3 @@
+  rrTool('runner_capabilities','Read L1 runtime, bundled library versions, implementation limits, and known unsupported features without launching a job.',rrSchema({},[]),true),
+- rrTool('runner_status','Read job state without starting or finishing work. Poll at most a few times; if job stays queued, use runner_continue with the same ID.',rrSelect,true),
++ rrTool('runner_status','Read job state without starting or finishing work. If pinned_runtime_unavailable, do not retry; restore the exact build first. For other queued jobs use runner_continue with the same ID.',rrSelect,true),
+  rrTool('runner_request_receipt','Read the owner-only receipt by the original request_id if the submit reply was lost. Optional expected_fingerprint must match the ledger. Never dispatches or starts a job. Use the recovered job_id for runner_result. Not found is not proof a new submit is safe.',rrSchema({request_id:{type:'string',pattern:rrreq.source},expected_fingerprint:rrHashField},['request_id']),true),
+@@ -52,2 +52,5 @@
+ const rrState=j=>rrRecovery(j)?'recovery_required':j.state;
++// The queue is owned by its original build. Report a hold without changing the ledger.
++const rrPinnedHold=j=>j?.state==='queued'&&j.execution_manifest&&j.execution_manifest.runtime_build!==rrBuild()?
++ {recovery_reason:'pinned_runtime_unavailable',slot_held:true,safe_to_retry:false,automatically_replayed:false}:null;
+ const rrRequestMeta=j=>({request_id:j.request_id,id:j.id,fingerprint:j.fingerprint,submitted_at:j.submitted_at});
+@@ -58,2 +61,3 @@
+  ...(j.execution_manifest?{execution_manifest:j.execution_manifest}:{}),
++ ...rrPinnedHold(j),
+  ...(rrRecovery(j)?{recovery_reason:'stop_not_confirmed',slot_held:true,automatically_replayed:false}:{}),
+@@ -85,3 +89,3 @@
+ function rrFind(s,id){return s.active?.id===id?s.active:s.past.find(j=>j.id===id&&Date.now()-j.finished_at<rrretention);}
+-function rrResume(j){return j.state==='queued';}
++function rrResume(j){return j.state==='queued'&&!rrPinnedHold(j);}
+ function rrDispatch(ctx,b,j,sitePython){
+@@ -161,9 +165,2 @@
+  if(j!==state.active||!rrResume(j))return rrInfo(j);
+- if(j.execution_manifest&&j.execution_manifest.runtime_build!==rrBuild()){
+-  const {payload,...pinned}=j;
+-  const stopped={...pinned,state:'failed',error:'pinned_runtime_unavailable',finished_at:Date.now()};
+-  const past=[stopped,...state.past.filter(x=>Date.now()-x.finished_at<rrretention)].slice(0,24);
+-  if(!await rrWrite(b,{...state,active:null,past},etag))return {job_id:id,code:'checkpoint_changed'};
+-  return rrInfo(stopped,true);
+- }
+  const claim={...j,state:'running',attempt_id:rrNew(),start_committed_at:Date.now(),started_at:Date.now(),lease_until:Date.now()+(['site-python','site-wasi-python','site-numpy-profile'].includes(j.language)?45000:rrlease),lease:rrNew()};
+@@ -346,2 +343,3 @@
+     submitted_at:known.submitted_at,state:j?rrState(j):'result_not_retained',dispatch:'not_requested',
++    ...rrPinnedHold(j),
+     ...(j?.attempt_id?{attempt_id:j.attempt_id}:{}),...(j?.stop_observed===true?{stop_observed:true}:{})};
+--- a/test-execution-manifest.mjs
++++ b/test-execution-manifest.mjs
+@@ -15,4 +15,6 @@
+ const blocked=await call('runner_continue',{job_id:job.job_id});
+-assert.equal(blocked.state,'failed');assert.equal(blocked.error,'pinned_runtime_unavailable');assert.equal(starts,0);
++assert.equal(blocked.state,'queued');assert.equal(blocked.recovery_reason,'pinned_runtime_unavailable');
++assert.equal(blocked.slot_held,true);assert.equal(blocked.safe_to_retry,false);assert.equal(blocked.automatically_replayed,false);
++assert.equal(v.body,JSON.stringify(stale));assert.equal(hash,1);assert.equal(starts,0);
+ assert.equal((await call('runner_submit_site_wasi',{request_id:'p2-pin',code,inputs:{fuel:12345}})).job_id,job.job_id);
+-console.log('Pinned exact UTF-8, runtime build and budget. Old build rejected without invoking guest.');
++console.log('Pinned exact UTF-8, runtime build and budget. Different build held without writing or invoking guest.');

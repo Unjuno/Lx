@@ -69,5 +69,7 @@ jobs:
         run: python3 -I -S -B recovery/test_linux_cpu_host.py -v
       - name: Rehearse L1 checkpoint seal using synthetic data
         run: python3 -I -S -B recovery/replica/test_l1_checkpoint.py -v
+      - name: Verify queued-build guard with local runner source
+        run: node recovery/library-compat/test_queue_hold_source.mjs
       - name: Check recorded CPU release evidence
         run: python3 recovery/check_cpu_release.py
