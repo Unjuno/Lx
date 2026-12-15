@@ -115,7 +115,7 @@ Across all 114 names, the records below support **50 imports**, **47 with a pack
 | scs | 3.3.2 | ABI | – | – | – | – |
 | setuptools | 84.2.1 | pin | – | – | – | – |
 | shapely | 2.1.1 | ABI | – | – | – | [Rectangle overlap][70], not GEOS. |
-| slicer | 0.0.8 | Z 0.0.8 | L | L | – | [Alias-based slicing][sl] only, not SHAP. |
+| slicer | 0.0.8 | Z 0.0.8 | L | L | – | [Alias-based slicing][sl] and [a separate upstream alias row][slicerrun]. The SHAP prefix reached an omitted `shap.utils`; no SHAP API pass. |
 | sqlalchemy | 2.1.10 | ABI | – | – | – | – |
 | statsmodels | 0.14.5 | ABI | – | – | – | [OLS][work] without Statsmodels. |
 | threadpoolctl | 3.8.0 | V56 3.7.0 | L | – | – | [Direct-zone receipt][direct]: Class import only; no controller or pool scan. |
@@ -201,3 +201,4 @@ The [baseline](https://github.com/Unjuno/Lx/tree/ab0d7f263c59285465bec51ac31cbc1
 [cvxpassed]: cvxpy-osqp/cvxpy-canon-result.json
 [lgbcpp]: native-lightgbm-tree/terminal.json
 [sensor]: sensor-report/lx-result.json
+[slicerrun]: shap-slicer-prefix/terminal.json
