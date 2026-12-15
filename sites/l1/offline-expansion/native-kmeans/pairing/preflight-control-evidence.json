@@ -1,0 +1,13 @@
+{
+  "controls": [
+    "synthetic exact bytes accepted",
+    "same-size bad ZIP SHA rejected",
+    "same-size bad Wasm SHA rejected",
+    "bad length rejected",
+    "missing artifacts/runner rejected"
+  ],
+  "guest_starts": 0,
+  "positive_is_synthetic": true,
+  "real_pair_retested_after_cloud_reset": false,
+  "tests_passed": 5
+}

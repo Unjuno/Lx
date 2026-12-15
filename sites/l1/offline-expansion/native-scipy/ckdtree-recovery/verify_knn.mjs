@@ -6,9 +6,9 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {gunzipSync} from 'node:zlib';
 
-const [, , runtimeArg, distArg, localArg] = process.argv;
-if (!runtimeArg || !distArg || !localArg)
-  throw Error('usage: verify_knn.mjs LEGACY_RUNTIME_DIR DIST_DIR LOCAL_WORK_DIR');
+const [, , runtimeArg, distArg, localArg, action = "--verify-only"] = process.argv;
+if (!runtimeArg || !distArg || !localArg || !["--verify-only","--run-new"].includes(action) || process.argv.length > 6)
+  throw Error('usage: verify_knn.mjs LEGACY_RUNTIME_DIR DIST_DIR LOCAL_WORK_DIR [--verify-only|--run-new]');
 const runtime = resolve(runtimeArg);
 const hash = x => createHash('sha256').update(x).digest('hex');
 const loader = resolve(runtime, 'site-wasi-runtime.mjs');
@@ -38,10 +38,16 @@ assert.equal(provenance.new_entries,2687);
 assert.equal(provenance.added_payload_sha256,'a815c83209b066419dfacef05af505c33d4abf1c58bb6d0a4af67206d21dc89a');
 assert.equal(provenance.added_member,'scipy/spatial/__init__.py');
 assert.equal(provenance.wasm_preserved,true);
+const expectedZip='17e4ab661d118734e07537a1113f74bebb1fdeaa1f06d87e392cfe861e48a79e';
+const expectedGzip='0c7148b0f7b8808a21af33c15a25a2146194460d6e1b03ecee671199133d7425';
+assert.equal(provenance.new_archive_sha256,expectedZip);
+assert.equal(provenance.new_gz_sha256,expectedGzip);
+assert.equal(provenance.new_archive_bytes,17168097);
 const z=local('ckdtree-candidate.zip.gz');
-assert.equal(hash(z),provenance.new_gz_sha256);
+assert.equal(z.byteLength,16922790);
+assert.equal(hash(z),expectedGzip);
 const lib=gunzipSync(z,{maxOutputLength:32*1024*1024});
-assert.equal(hash(lib),provenance.new_archive_sha256);
+assert.equal(hash(lib),expectedZip);
 assert.equal(lib.byteLength,provenance.new_archive_bytes);
 const original=local('legacy_v51.py').toString('utf8'), src=local('knn_guest.py').toString('utf8');
 assert.equal(hash(original),'3c2fdaea6441be74814b7eb37923e1776239094f6d35426279ef6bc1ff30c7eb');
@@ -54,6 +60,10 @@ assert.equal(p.candidate_wasm_sha256,hash(wasm));
 assert.equal(p.candidate_zip_sha256,provenance.prior_zip_sha256);
 assert.equal(p.equal_import_abi,true);assert.equal(p.equal_export_abi,true);
 assert.deepEqual(p.wasm_limits,{memory:{min:640,max:1536},autostart:false});
+if (action === "--verify-only") {
+  console.log(JSON.stringify({verified:true, guest_starts:0, candidate_wasm_sha256:hash(wasm), candidate_zip_sha256:expectedZip}));
+  process.exit(0);
+}
 const mod=new WebAssembly.Module(wasm);
 assert.ok(WebAssembly.Module.exports(mod).some(x=>x.name==='__l1_remaining'&&x.kind==='global'));
 const empty=Object.fromEntries([['matplotlibrc',[0,0]],...Array.from({length:203},(_,i)=>['unused'+i,[0,0]])]);
