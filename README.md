@@ -1,166 +1,42 @@
-# Lx / L1 Research Runner
+# LX — ChatGPT Sitesで動く、エージェント向け研究計算
 
-**現行の正本はL1 v68です。** [GitHubからの複製と合格判定](recovery/replica/README.md)を参照。以下の旧版の手順も履歴として保持します。
+LXは、Dotなどのエージェントから渡された短いPythonをChatGPT Sites内で実行し、**結果を検証して、次の計算に渡せる**研究計算ランナーです。計算・受付・保存を同じSiteで扱い、外部計算サーバーは使いません。画面では使い方と実行ログを確認でき、計算はMCPから依頼します。
 
-L1 v41 の実装と復元手順。ChatGPT Sites の本人限定 MCP で動かす短時間の研究用 Python ランナーです。MCP のジョブ管理、固定入力、依存 ZIP、エラー診断、CPython/WASI を含みます。モデルやデータセット、既存ジョブ・実験ログ、サイトの鍵や権限設定は保存していません。
+> 公開しているのはこのリポジトリと検証記録です。検証用の稼働Siteは所有者限定で、第三者がそのまま接続できる公開サービスではありません。L1は検証用Siteの識別子で、製品名はLXです。
 
-## 復元
+> 稼働中の本人限定Siteは **LX v71** です。[v71の配備・受入結果](sites/l1/production-acceptance-v71.md)と[v70の科学計算カタログ](sites/l1/examples/CATALOG-38.md)は別の証拠です。
 
-リポジトリをクローンし、新しい **本人限定** の Sites プロジェクトを用意します。実行コードそのものはアカウントの認証を実装しないので、公開 Worker として配布せず、Sites 側でアクセスを本人だけに限定してください。R2 の `PROBE_LOG` を新規にバインドします。
+## 何に使うか
 
-```sh
-bash recovery/restore-v41.sh YOUR_PRIVATE_SITES_PROJECT_ID
-```
+| 向いている | 向いていない |
+| --- | --- |
+| 小さな行列計算、回帰、数値積分、最適化の確認 | GPU、大規模学習、並列分散計算 |
+| 数式やアルゴリズムの検算、期待値の照合 | 長時間ジョブ、任意のネイティブライブラリや `pip install` |
+| 中間出力を保存し、後続の計算に渡す実験 | 外部ネットワークを必要とする処理や、大きな機密データ |
 
-v38の復元イメージとv39・v41の同梱差分を順に適用し、稼働版のWorkerとR2用ライブラリアーカイブを追加ダウンロードなしで再構成します。復元後は、[非公開R2への投入手順](recovery/seed-reference/README.md)に従って、復元されたアーカイブを本人限定サイトの保存先へ登録・照合してからデプロイします。元のSiteや元のR2は不要です。元のジョブやデータは含まれません。v39に戻す場合はコミット `876e124` にチェックアウトしてその手順を使ってください。
+Python / WASIと、NumPy、SymPy、SciPyの一部などを使えます。[利用用途別のライブラリ一覧](docs/LIBRARIES.md)を参照し、接続先の `runner_capabilities` で現在の対応状況を確認してください。同時実行は1件、Pythonソースは16 KiB、ゲストメモリは96 MiB、名前付き出力は最大4点・合計1 MiBです。停止が不明な計算を自動再送する仕組みはありません。
 
-JavaScript の修正後は `bash scripts/rebuild-from-baseline.sh` で既存の Python バイナリを再利用して Worker を組み立てられます。CPython やネイティブ依存そのものをソースからビルドする手順ではありません。パッケージ版は `fixtures/site-wasi/research-wheel-lock.json` と `BUILD-NOTES.md` を参照。既存のコードとライセンス表示はそのまま保持しています。
+## Dotに頼む
 
-- 復元版：v41、CPython 3.15.2、WASI
-- 主な操作：`runner_capabilities`、`runner_submit_site_wasi`、`runner_result`
-- 主なライブラリ：NumPy、pandas（CエンジンでのCSVとgroupbyを確認）、SciPy（一部、信号処理の窓関数9種を含む）、SymPy、NetworkX、Autograd、opt_einsum、transforms3d
-- PyTorch、1〜2 GB の入力、ネイティブ拡張の実行時インストールには未対応
+自分のDotで、アクセス権のあるLXのMCPツールが使える状態にします。SiteのURLを貼るだけではMCPの接続やアクセス権の付与にはなりません。
 
-復元イメージの第三者ライセンスは、復元後の `dist/server/wasi/`、バンドル内メタデータと `recovery/` を参照してください。
+> LXで NumPy を使い、`[2, -1, 3]` と `[4, 5, 2]` の内積を実際に計算してください。最初に対応機能を確認し、計算を1回だけ送信してください。実行が止まったことと、結果が9であることを確認し、要求IDとジョブIDを返してください。応答が途切れた場合は、同じ要求IDを照会し、別IDで再実行しないでください。LXに接続できない場合は、実行済みとせずに伝えてください。
 
-## L1 v43: Matplotlib Agg
+複数段の処理では「前段の出力を名前付きで保存し、SHA-256を照合してから、再アップロードせず後段の入力に使ってください」と追加します。APIキーやパスワードは入力に含めないでください。
 
-Recover the verified build without any objects from the original site:
+## Sites・MCPから使う
 
-```sh
-bash recovery/restore-v43.sh YOUR_PRIVATE_SITES_PROJECT_ID NEW_EMPTY_DIRECTORY
-```
+1. **確認:** `runner_capabilities` で稼働ビルドとライブラリ・上限を確認します。v71の `optional_verified_dependencies` は固定検体の情報で、依存データの存在や自動インストールを示しません。Site画面は案内・ログを見るためのもので、入力フォームではありません。
+2. **依頼:** `runner_submit_site_wasi` にPythonソースと新しい `request_id` を渡します。後で照会できるように、そのIDを控えます。
+3. **回収:** `runner_request_receipt` と `runner_result` で元のジョブを読み出し、終了状態・標準出力・切り詰めの有無を確認します。状態が不明なら元の受付を照会し、再送しません。
+4. **再利用:** 名前付き出力は `runner_output_read` で短い範囲に分けて取得し、全体のSHA-256を照合します。保存済みデータのIDを次の要求の入力に指定できます。
 
-This requires Git, Python 3.10+, Node 24+ and Zstandard CLI. It verifies and
-reconstructs the same worker and three immutable runtime objects
-(`recovered/v43/{zip-head,zip-tail,fonts}.bin`) in the new directory from a
-fresh clone, then renders and decodes the representative PNG with the recovered
-worker inputs. For an actual owner-private Sites deployment, seed those three
-objects in the private runtime store before bringing the worker online. No
-original R2, account identifiers, credentials, job records, or user datasets
-are needed. The local recovery test is not a second hosted deployment.
-The original v41 recovery command remains unchanged.
+## 実測と開発資料
 
-Matplotlib 3.11.2 Agg renders PNGs in guest memory. The v43 MCP result does
-not export binary images, and Japanese fonts, desktop GUI and external TeX
-are not supplied. See the v43 source overlay and bundled notices for details.
+- [WASM移植の本番検証例](sites/l1/examples/README.md)：旧Linuxの2次元有限要素法、統計・補間・制約付き最適化など。固定検体ごとの合格範囲と依存ZIPの再現手順を記録しています。
+- [エージェントへの引き継ぎ](AGENTS.md)：このリポジトリを渡されたエージェント向けの、接続確認・一度だけの実行・結果検証・未接続時の扱い。
+- [v70の本番検証](sites/l1/production-acceptance-v70.md)：2出力を取得し、SHA-256を照合して後続ジョブで再利用。旧版の結果も再実行せず取得しました。
+- [実行契約と検証範囲](docs/L1-SITES.md)：本番、ローカル実WASI、模擬ストレージ、CIで得た証拠を区別します。
+- [開発者向け再構築手順](sites/l1/RELEASE.md)：固定入力からローカルに配布候補を再現する手順。本番Siteの権限や保存データは含まれません。
 
-## L1 v45: more room for scientific packages
-
-`bash recovery/restore-v45.sh YOUR_PRIVATE_SITE_PROJECT_ID NEW_EMPTY_DIRECTORY`
-restores the exact worker. It uses the v43 basis without adding another copy
-of any binaries to this repository. Two legacy data files now reside in
-private, hash-pinned storage; the legacy Python and NumPy operations and the
-WASI runtime retain their existing interfaces. See
-[the v45 private storage steps](recovery/v45/PRIVATE-SITES.md).
-
-## L1 v47: scikit-learn LinearRegression
-
-`bash recovery/restore-v47.sh YOUR_PRIVATE_SITE_PROJECT_ID NEW_EMPTY_DIRECTORY`
-restores the exact v47 Worker and verifies a default dense linear regression
-(`fit` and `predict`). This is a limited scikit-learn 1.9.1 build, not the full
-package. KMeans, score, sparse fitting and positive constraints are unverified.
-For a restored owner-only deployment, use the
-[v43 private R2 setup](recovery/v43/PRIVATE-SITES.md), replacing the Python
-segments with `recovered/v47/{zip-head,zip-tail}.bin` and their v47 manifest
-hashes. The v43 fonts and v45 legacy data objects are unchanged.
-
-## L1 v49: scikit-learn decision tree classification
-
-`bash recovery/restore-v49.sh YOUR_PRIVATE_SITE_PROJECT_ID NEW_EMPTY_DIRECTORY`
-recovers v49 from v47 with byte-checked deltas. This version also verifies
-a small dense `DecisionTreeClassifier.fit/predict` workload. The scikit-learn
-distribution is still a subset, not general KMeans, nearest neighbors or
-the full tree API. For a private Sites restore follow the same procedures as
-v47, using the pinned Python segments under `recovered/v49/`. Existing fonts
-and legacy archives remain unchanged and can be reused.
-
-## L1 v52: SciPy cKDTree for nearest-point queries
-
-`bash recovery/restore-v52.sh YOUR_PRIVATE_SITE_PROJECT_ID NEW_EMPTY_DIRECTORY`
-recovers the exact native WASI binary, Worker, and both pinned Python archive
-segments from the verified v49 build. The local smoke test uses mock private
-storage and an actual WebAssembly guest; it checks serial nearest-neighbor
-queries over a subdivided tree. No hosted storage, personal data, credentials,
-or staging endpoints are required or included here.
-
-The guest uses the genuine SciPy 1.18.1 `_ckdtree` extension from the pinned
-wasi-python v0.1.7 build sources. The package initializer exposes
-`from scipy.spatial import cKDTree`. The verified operation is
-`cKDTree(...).query(..., workers=1)`; this is not the full spatial package or a
-claim of threading support. Runtime limits and other package scopes are
-unchanged.
-
-## L1 v54: SciPy pairwise distances
-
-`bash recovery/restore-v54.sh YOUR_PRIVATE_SITE_PROJECT_ID NEW_EMPTY_DIRECTORY`
-restores the exact native binary, Worker, and pinned SciPy package data from the
-verified v52 distribution. It checks both the cross-set matrix from
-`scipy.spatial.distance.cdist` and the condensed within-set distances from
-`pdist` using the genuine SciPy 1.18.1 implementation.
-
-The tested scope is dense NumPy data and Euclidean distance. A dense `cdist`
-result grows with the product of the two point counts; large arrays and other
-metrics are not covered by the smoke test. The runtime limits are unchanged.
-The runtime restoration contains no private Site state.
-
-## L1 v56: SciPy k-means
-
-`bash recovery/restore-v56.sh YOUR_PRIVATE_SITE_PROJECT_ID NEW_EMPTY_DIRECTORY`
-restores the exact native WASI binary, Worker, and pinned SciPy package data
-from v54. It tests the genuine SciPy 1.18.1 `scipy.cluster.vq.kmeans2` implementation
-with fixed initial centers on four dense points and checks distances with `vq`.
-It is not scikit-learn KMeans or the full SciPy clustering package. Random
-initialization, larger datasets and other array backends are not covered by the
-smoke test. The existing runtime limits are unchanged.
-
-## L1 v57: MCP capability discovery
-
-`bash recovery/restore-v57.sh YOUR_PRIVATE_SITE_PROJECT_ID NEW_EMPTY_DIRECTORY`
-restores the exact v57 Worker and checks its catalog against the packaged
-archive descriptor. SciPy spatial is a subset, not absent; use the explicit
-API scope in `runner_capabilities`. Python gzip, Python ZIP and font archive
-sizes and hashes are labeled separately. This is a metadata-only release:
-v56's runtime binaries and private runtime objects are unchanged. No new
-library, job size, or model capability is claimed.
-
-## L1 v58: scikit-learn OneHotEncoder
-
-`bash recovery/restore-v58.sh YOUR_PRIVATE_SITE_PROJECT_ID NEW_EMPTY_DIRECTORY`
-restores v58 and runs the representative dense OneHotEncoder canary.
-The underlying scikit-learn 1.9.1 module comes from the v57 runtime.
-The deployment adds a bounded, hash-checked compressed suffix and reuses
-the existing immutable v56 R2 objects, with no upload endpoint or new
-executable WASM. For a new private Site seed the recovered v56 Python parts,
-the v43 fonts, and the required legacy objects as before, not new v58 parts.
-This is not the full preprocessing namespace, Sparse OneHotEncoder has not
-been verified, and scikit-learn KMeans remains out of scope.
-
-## L1 v59: held-out classification evaluation
-
-`bash recovery/restore-v59.sh YOUR_PRIVATE_SITE_PROJECT_ID NEW_EMPTY_DIRECTORY`
-restores the v59 Worker and runs one classification job: dense OneHotEncoder,
-DecisionTreeClassifier, and accuracy, confusion matrix and binary F1 from
-scikit-learn 1.9.1. The synthetic held-out example reports 3/4 correct,
-accuracy 0.75, confusion matrix [[1,0],[1,2]] and binary F1 0.8; these
-are smoke-test expectations, not a quality benchmark. The deployment
-reuses the same native WASM and pinned R2 objects as v58. No storage
-uploads, package-wide compatibility or sparse/large-input claims.
-
-## L1 v61: private PNG job artifact
-
-`bash recovery/restore-v61.sh YOUR_PRIVATE_SITE_PROJECT_ID NEW_EMPTY_DIRECTORY`
-restores the v61 Worker. It reuses v59's exact CPython archive and R2 objects.
-For a Site-WASI job, pass `inputs: {"artifact":"png"}`, generate one PNG in
-memory, and write its bytes with `os.write(int(os.environ["L1_ARTIFACT_FD"]), png)`.
-The opt-in sink accepts at most 64 KiB. It does not enable normal file writes.
-`runner_result` returns metadata and the authenticated embedded resource, and
-`runner_artifact_read` returns the authenticated embedded resource; reads
-do not execute the program. A result aged out of the job ledger is not
-readable even if its underlying object has not been physically removed.
-There is no public artifact URL. The visible tool list does not imply that
-every client automatically materializes an embedded resource as a file.
-
-## L1–L10 private fleet
-
-[Private Sites restoration, dispatch, and live acceptance](dispatch/FLEET.md). Use `dispatch/fleet.py` with a verified Site registry and private local ledger. No shared CPU-throughput claim.
+公開コードには資格情報、実ジョブの台帳やバックアップを含めません。第三者のランタイム・同梱物はそれぞれのライセンスを確認してください。

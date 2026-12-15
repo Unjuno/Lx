@@ -1,0 +1,57 @@
+{
+  "actual_wasi": {
+    "clean_installation_invocations": 1,
+    "full_binary_readback_bytes": 1048576,
+    "regression_invocations": 13,
+    "release_invocations": 8,
+    "repeated_result_extra_invocations": 0,
+    "total_invocations": 22,
+    "unexpected_failures": 0
+  },
+  "additional_recovery": {
+    "replayed": false,
+    "terminated_owner_processes": 2
+  },
+  "evidence": [
+    {
+      "bytes": 36492,
+      "path": "verification-native-jobs-v2.jsonl",
+      "sha256": "8f65e98d0a021a16a0e6b50fea381c8f6f8c653782d62f306004825ea88b0a88"
+    },
+    {
+      "bytes": 20859,
+      "path": "verification-native-release.jsonl",
+      "sha256": "65fd88f0bc39df3e3fed17af78da700ecce7ecb6204ce5f0186cbf9163a4b686"
+    },
+    {
+      "bytes": 4362,
+      "path": "verification-native-installation.json",
+      "sha256": "fa9242a4ebce63868bbc0dcafe9ffcd60f65bfd4e709a92ef94640ebcec64d39"
+    },
+    {
+      "bytes": 6801,
+      "path": "verification-native-process-recovery.json",
+      "sha256": "d8b5a7524eda90edcb29d61131223000eb25436c37a715587746983307df1faf"
+    }
+  ],
+  "host": {
+    "batch": 1,
+    "clock_and_contention": "uncontrolled",
+    "cpu_model": "AMD EPYC 9254 24-Core Processor",
+    "host_platform": "Linux-6.8.0-142-generic-x86_64-with-glibc2.39",
+    "host_python": "3.12.3",
+    "logical_cpus": 4,
+    "trials_per_case": 1
+  },
+  "runtime_build": "aa2316dfebd07df18f8ce7357df8ef8a8899fd2140545b04d7b65da00a0d7bef",
+  "schema": "lx.native.release/v1",
+  "scope": "native-local-v1; local development and installation; no hosted deployment",
+  "tested_at_utc": "2026-12-13T23:59:53.978171+00:00",
+  "unit_tests": {
+    "dispatch": 121,
+    "native_contract_subset": 67,
+    "source_overlays": 2,
+    "total": 123,
+    "unexpected_failures": 0
+  }
+}

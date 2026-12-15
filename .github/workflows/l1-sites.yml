@@ -1,0 +1,94 @@
+name: L1 Sites contract checks
+
+on:
+  push:
+    branches: [library-compat-wheel-bundles, main]
+    paths:
+      - "dispatch/**"
+      - "recovery/library-compat/**"
+      - "recovery/parity/**"
+      - "recovery/replica/test_l1_checkpoint.py"
+      - "recovery/replica/readiness/**"
+      - "recovery/replica/test_l1_recovery_view.mjs"
+      - "scripts/test-native.sh"
+      - ".github/workflows/l1-sites.yml"
+      - "docs/L1-SITES.md"
+      - "sites/l1/**"
+      - "l1-script.mjs"
+      - "multipart-probe.mjs"
+      - "numeric.mjs"
+      - "project-bundle.mjs"
+      - "research-runner.mjs"
+      - "test-execution-manifest.mjs"
+      - "test-runner.mjs"
+      - "test-start-ledger.mjs"
+      - "test-terminal-receipt.mjs"
+      - "transfer-session.mjs"
+      - "worker.mjs"
+      - "recovery/v6*/**"
+  pull_request:
+    paths:
+      - "dispatch/**"
+      - "recovery/library-compat/**"
+      - "recovery/parity/**"
+      - "recovery/replica/test_l1_checkpoint.py"
+      - "recovery/replica/readiness/**"
+      - "recovery/replica/test_l1_recovery_view.mjs"
+      - "scripts/test-native.sh"
+      - ".github/workflows/l1-sites.yml"
+      - "docs/L1-SITES.md"
+      - "sites/l1/**"
+      - "l1-script.mjs"
+      - "multipart-probe.mjs"
+      - "numeric.mjs"
+      - "project-bundle.mjs"
+      - "research-runner.mjs"
+      - "test-execution-manifest.mjs"
+      - "test-runner.mjs"
+      - "test-start-ledger.mjs"
+      - "test-terminal-receipt.mjs"
+      - "transfer-session.mjs"
+      - "worker.mjs"
+      - "recovery/v6*/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contract-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Read source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Test local contracts
+        run: bash scripts/test-native.sh
+      - name: Verify operation-scoped library catalog
+        run: |
+          python3 dispatch/library_catalog.py --check
+          cd dispatch
+          python3 -m unittest -v test_library_catalog test_portable_plan test_native_qualification
+      - name: Verify L1 output acceptance contracts
+        run: |
+          python3 -B dispatch/verify_text_result.py
+          python3 -B recovery/parity/test_l1_parity.py -v
+          python3 -B recovery/parity/fem/test_fem_p1.py -v
+          python3 -B -m unittest discover -s recovery/parity/science -p 'test_*.py' -v
+          (cd dispatch && python3 -B -m unittest -v test_l1_inline test_lx)
+      - name: Rehearse L1 checkpoint seal using synthetic data
+        run: python3 -I -S -B recovery/replica/test_l1_checkpoint.py -v
+      - name: Verify queued-build guard with local runner source
+        run: node recovery/library-compat/test_queue_hold_source.mjs
+      - name: Verify Sites-only Worker overlay from source (mock guest)
+        run: |
+          worker=recovery/library-compat/sites-only-worker
+          bash -n "$worker/build.sh"
+          node "$worker/test.mjs"
+      - name: Verify release staging and ledger checks (offline)
+        run: |
+          python3 -B -m unittest discover -s sites/l1 -p 'test_stage.py' -v
+          node --test recovery/replica/readiness/test_observe_l1_ledger.mjs
+          node --input-type=module -e 'import {checkSyntheticRestoration as check} from "./recovery/replica/test_l1_recovery_view.mjs"; console.log(await check());'

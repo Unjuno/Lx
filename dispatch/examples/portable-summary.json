@@ -1,0 +1,11 @@
+{
+  "schema": "lx.portable_job/v1",
+  "request_id": "portable-summary-001",
+  "code": "import json, numpy as np\nx = np.array([1, 2, 3], dtype=np.int64)\nlx_emit('summary', json.dumps({'sum': int(x.sum())}, separators=(',', ':')).encode())",
+  "requirements": [{"operation": "numpy.ndarray"}],
+  "inputs": [],
+  "outputs": [{"name": "summary", "max_bytes": 64}],
+  "minimum_guest_memory_bytes": 0,
+  "scratch_bytes": 0,
+  "allowed_targets": ["local-native"]
+}

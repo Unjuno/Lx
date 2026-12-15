@@ -1,0 +1,3044 @@
+{
+  "schema": "lx.scientific_examples/v1",
+  "mode": "advisory_only_existing_mcp_no_auto_run",
+  "repository": "Unjuno/Lx",
+  "fixture_commit": "c4e3431004a8fa725caa165f5d4a269670bb1782",
+  "source_of_truth": "sites/l1/examples/README.md",
+  "scope": "thirty-three documented hosted v70 scientific examples, thirty-four jobs; not package/API parity",
+  "observed_on_jst": "2026-12-15",
+  "provenance": {
+    "style_derived_from": "lx.library_evidence/v1",
+    "workflow_planner": "dispatch/workflow_plan.py",
+    "proof_limits": "Published fixture metrics only. Null means not reported in the selected public evidence; never fill from a different build or assume unresolved state is success. The packager does not operate the Site.",
+    "excluded": "Workloads added after the pinned c4e3431 example matrix are outside this extension.",
+    "prior_catalog": {
+      "path": "sites/l1/examples/catalog-v70-28.json",
+      "guide_path": "sites/l1/examples/CATALOG-28.md",
+      "fixture_commit": "26be4baede494e92d504079175428e8bba0f5523",
+      "examples": 28,
+      "hosted_jobs": 29,
+      "catalog_sha256": "7d139c939af9030785b1a9f7414828c0ca14d699e0c33a0321f8d2dc0f8ed2e1",
+      "guide_publication_commit": "11acada7de4456b13b5d4422dd25d58939ed8856"
+    },
+    "additional_immutable_baseline": {
+      "path": "sites/l1/examples/catalog.json",
+      "guide_path": "sites/l1/examples/CATALOG.md",
+      "fixture_commit": "0a25d915a43d6a2ff27d6c41ef932730d26f462f",
+      "catalog_publication_commit": "baeaaeaae148d4bebfe5943569896c439db93a82",
+      "guide_publication_commit": "242b16a81ff4ea2314aa4fb2a79f23dc59862d5e",
+      "examples": 19,
+      "hosted_jobs": 20
+    },
+    "intermediate_immutable_baseline": {
+      "path": "sites/l1/examples/catalog-v70-24.json",
+      "guide_path": "sites/l1/examples/CATALOG-24.md",
+      "fixture_commit": "544b75de7707b4c13a8d0fe41e9b6b92e43d4173",
+      "examples": 24,
+      "hosted_jobs": 25,
+      "catalog_sha256": "5e31aa5ac83f41b63996236c69e9c1d9ae76a936f8f227232b288eee2effcc0d"
+    }
+  },
+  "authorized_target": {
+    "runtime": "site-wasi-python",
+    "python": "3.15.2",
+    "observed_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+    "site_version": 70,
+    "access": "owner/private/authorized only; repository access is not Site access",
+    "runtime_limits": {
+      "source_bytes": 16384,
+      "guest_linear_memory_bytes": 100663296,
+      "fuel_per_job_max": 650000000,
+      "active_slots": 1,
+      "stdout_bytes": 4000,
+      "stderr_bytes": 2000,
+      "named_inputs": {
+        "count": 4,
+        "range_bytes_each": 262144,
+        "total_bytes": 1048576
+      },
+      "named_outputs": {
+        "count": 4,
+        "max_bytes_each": 262144,
+        "max_total_bytes": 1048576,
+        "read_range_bytes": 8192
+      },
+      "guest_network": false,
+      "runtime_install": false,
+      "guest_shell": false
+    },
+    "protocol": {
+      "capability_tool": "runner_capabilities",
+      "submit_tool": "runner_submit_site_wasi",
+      "lookup_tool": "runner_request_receipt",
+      "result_tool": "runner_result",
+      "named_read_tool": "runner_output_read",
+      "after_timeout": "read original pinned request/fingerprint only; no new ID or replay",
+      "recovery": "retain validated receipt privately, wait after unconfirmed stop",
+      "first_step": "Confirm authorized connection and live build; compare exact source and input hashes before any call."
+    },
+    "cross_site_note": "The documented observation belongs to the authenticated owner-only Site. For another authorized Site, verify its own build, imports and assets; do not inherit the observed result."
+  },
+  "pinned_artifacts": {
+    "lxscience_0_1_0": {
+      "kind": "dependency_zip",
+      "distribution": "lxscience",
+      "version": "0.1.0",
+      "bytes": 2381,
+      "sha256": "6bbc83e03fa9e85ba889162a5255a5742553e31e9cac9c8ef7c793976a9660f9",
+      "input_field": "inputs.dependency_ids",
+      "register_tool": "runner_dataset_put",
+      "staging": "rebuild_locally_then_register_if_absent",
+      "builder": {
+        "path": "dispatch/build_lxscience.py",
+        "bytes": 931,
+        "sha256": "2082ded42c716fa80b1be9048f9e7ac67d4a0db92cec67f47391e66ee6ef3a64"
+      },
+      "source": {
+        "path": "dispatch/lxscience/__init__.py",
+        "bytes": 5660,
+        "sha256": "6193915d023d06028e45a11e6f3a78b973522889af9d9f5a6e8429bc9eae7ff9"
+      },
+      "builder_args": [
+        "<unused-output.zip>"
+      ],
+      "requires_bundled": {
+        "numpy": "2.5.4",
+        "mpmath": "1.3.0"
+      }
+    },
+    "emcee_3_1_6": {
+      "kind": "dependency_zip",
+      "distribution": "emcee",
+      "version": "3.1.6",
+      "path": "recovery/research-pack-20261212/emcee-3.1.6.zip",
+      "bytes": 43190,
+      "sha256": "319b8b3b75f1500e6fe32fa145472f66889d87abbec468ccb6d71a44d588b744",
+      "input_field": "inputs.dependency_ids",
+      "register_tool": "runner_dataset_put",
+      "staging": "register_exact_repo_asset_if_absent"
+    },
+    "skfem_11_0_0": {
+      "kind": "directory_dependency",
+      "distribution": "scikit-fem",
+      "version": "11.0.0",
+      "bytes": 622809,
+      "files": 141,
+      "sha256": "e8ec14e6a05b0831308b20525ef344a640f0e10fcf66a39f6b8766d7a9006a00",
+      "wheel_sha256": "cc9f2f2ab0f608f228a72f1eb53e0efb93c900991aad0ca355d9355b5034fe5f",
+      "input_field": "inputs.directory_dependency_id",
+      "register_tool": "runner_transfer_start",
+      "staging": "rebuild_from_exact_pinned_wheel_then_complete_private_transfer",
+      "builder": {
+        "path": "dispatch/prepare_directory.py",
+        "bytes": 3951,
+        "sha256": "5f468a76e0d88e9add9a2e41d7319ff1f4475c360e8ca7007d4c1e8be2843289"
+      },
+      "builder_args": [
+        "--require",
+        "scikit-fem==11.0.0",
+        "--wheel",
+        "cc9f2f2ab0f608f228a72f1eb53e0efb93c900991aad0ca355d9355b5034fe5f",
+        "<locked-wheel>",
+        "--base",
+        "<pinned-base-versions.json>",
+        "--output",
+        "<unused-output>"
+      ],
+      "requires_bundled": {
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "required_api": [
+        "scipy.sparse.csgraph.reverse_cuthill_mckee"
+      ],
+      "register_tools": [
+        "runner_transfer_start",
+        "runner_transfer_append",
+        "runner_transfer_status",
+        "runner_transfer_finish"
+      ]
+    },
+    "forest_model": {
+      "kind": "named_input",
+      "bytes": 33408,
+      "sha256": "83e355f388147f68dd7aaf7d0d90fd2ae656ccfc211be8078dc1fdec198fdd54",
+      "path": "sites/l1/examples/forest/forest.b64",
+      "file_encoding": "base64_whitespace_removed",
+      "file_bytes": 45131,
+      "file_sha256": "1c781500cbc2a5e9acea2ad36518cb1fe01d65a71a00b24e738faf5303ed1446",
+      "input_field": "inputs.datasets",
+      "input_name": "forest",
+      "register_tool": "runner_dataset_put",
+      "staging": "decode_exact_repo_asset_then_register_if_absent"
+    },
+    "calibration_measurements": {
+      "kind": "named_input",
+      "path": "sites/l1/examples/calibration/measurements.csv",
+      "bytes": 137,
+      "sha256": "7dd850835b61380de500f761ce4f8dc58df1743a6b2f75b1b397e44199228234",
+      "input_field": "inputs.datasets",
+      "input_name": "measurements",
+      "register_tool": "runner_dataset_put",
+      "staging": "register_exact_repo_asset_if_absent"
+    },
+    "calibration_blind": {
+      "kind": "named_input",
+      "path": "sites/l1/examples/calibration/blind.csv",
+      "bytes": 54,
+      "sha256": "606069d795b50a51920b4b8195944b702d20610f9eacb0c2c103c510179b8997",
+      "input_field": "inputs.datasets",
+      "input_name": "blind",
+      "register_tool": "runner_dataset_put",
+      "staging": "register_exact_repo_asset_if_absent"
+    },
+    "multipledispatch": {
+      "kind": "dependency_zip",
+      "distribution": "multipledispatch",
+      "version": "1.0.0",
+      "sha256": "c9bc6311e306b689147e811529d8d2df550df5ebd4acd515e07ee2c680eb9d63",
+      "bytes": null,
+      "wheel_sha256": "0c53cd8b077546da4e48869f49b13164bebafd0c2a5afceb6bb6a316e7fb46e4",
+      "wheel_bytes": 12818,
+      "wheel_filename": "multipledispatch-1.0.0-py3-none-any.whl",
+      "lock": {
+        "path": "recovery/library-compat/extra-wheel-lock.json",
+        "bytes": 6960,
+        "sha256": "e5eaa74cbafba9ed5dbd8bfdd7e2ced14eb6b9bbdcd1613671aaba57f7d6073a"
+      },
+      "file_bytes_status": "not_reported_in_selected_evidence",
+      "input_field": "inputs.dependency_ids",
+      "register_tool": "runner_dataset_put",
+      "staging": "rebuild_from_exact_pinned_wheel_then_register_if_absent",
+      "builder": {
+        "path": "recovery/library-compat/prepare_extra_canaries.py",
+        "bytes": 6111,
+        "sha256": "c3e105573bfe65fab98e2c404f77bffe57fcbf3770ffb06d1fe52ac3857886bb"
+      },
+      "builder_args": [
+        "--wheel-dir",
+        "<directory containing all 19 pinned extra-wheel-lock.json wheels>",
+        "--output",
+        "<unused-output>"
+      ],
+      "generated_case": {
+        "file": "extra-cases.json",
+        "name": "multipledispatch",
+        "bundle_field": "bundles"
+      }
+    },
+    "munkres": {
+      "kind": "dependency_zip",
+      "distribution": "munkres",
+      "version": "1.1.4",
+      "sha256": "f7353079fc65cf6b2a05307da94657bbf2bb90488fcceeb0e4e66a2523bbf696",
+      "bytes": null,
+      "wheel_sha256": "6b01867d4a8480d865aea2326e4b8f7c46431e9e55b4a2e32d989307d7bced2a",
+      "wheel_bytes": 7015,
+      "wheel_filename": "munkres-1.1.4-py2.py3-none-any.whl",
+      "lock": {
+        "path": "recovery/library-compat/extra-wheel-lock.json",
+        "bytes": 6960,
+        "sha256": "e5eaa74cbafba9ed5dbd8bfdd7e2ced14eb6b9bbdcd1613671aaba57f7d6073a"
+      },
+      "file_bytes_status": "not_reported_in_selected_evidence",
+      "input_field": "inputs.dependency_ids",
+      "register_tool": "runner_dataset_put",
+      "staging": "rebuild_from_exact_pinned_wheel_then_register_if_absent",
+      "builder": {
+        "path": "recovery/library-compat/prepare_extra_canaries.py",
+        "bytes": 6111,
+        "sha256": "c3e105573bfe65fab98e2c404f77bffe57fcbf3770ffb06d1fe52ac3857886bb"
+      },
+      "builder_args": [
+        "--wheel-dir",
+        "<directory containing all 19 pinned extra-wheel-lock.json wheels>",
+        "--output",
+        "<unused-output>"
+      ],
+      "generated_case": {
+        "file": "extra-cases.json",
+        "name": "munkres",
+        "bundle_field": "bundles"
+      }
+    },
+    "ase_3_25_0_cu_emt": {
+      "kind": "directory_dependency",
+      "distribution": "ase",
+      "version": "3.25.0",
+      "bytes": 1008949,
+      "files": 76,
+      "sha256": "075c7081831df5d277256baaf96b4238c9b95c5aa845d38b5ca53a908d35b216",
+      "wheel_sha256": "f9a5295e1154da355af04726d001fa76a311c076616d98e49cd9f34fc3afe188",
+      "wheel_bytes": 2951559,
+      "wheel_filename": "ase-3.25.0-py3-none-any.whl",
+      "input_field": "inputs.directory_dependency_id",
+      "register_tool": "runner_transfer_start",
+      "staging": "rebuild_from_exact_pinned_wheel_and_source_manifest_then_complete_private_transfer",
+      "builder": {
+        "path": "sites/l1/examples/build_ase_cu_closure.py",
+        "bytes": 2499,
+        "sha256": "e97a0ee4b4f150534b2d6eaa20e656f6c170d6fda1900f3032d4fb262288095a"
+      },
+      "encoder": {
+        "path": "dispatch/prepare_directory.py",
+        "bytes": 3951,
+        "sha256": "5f468a76e0d88e9add9a2e41d7319ff1f4475c360e8ca7007d4c1e8be2843289"
+      },
+      "closure_manifest": {
+        "path": "sites/l1/examples/ase-cu-closure.json",
+        "bytes": 10056,
+        "sha256": "473e127a264da427aa32c7c14a2ad9a1618cc4dee65bc8f9bdc569e01b98530e",
+        "source_files": 71
+      },
+      "builder_environment": {
+        "PYTHONPATH": "dispatch"
+      },
+      "builder_args": [
+        "<locked-wheel>",
+        "sites/l1/examples/ase-cu-closure.json",
+        "<unused-output.lxdir>"
+      ],
+      "requires_bundled": {
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "required_api": [
+        "scipy.sparse",
+        "scipy.sparse.csgraph",
+        "scipy.spatial.cKDTree",
+        "scipy.integrate.trapezoid"
+      ],
+      "register_tools": [
+        "runner_transfer_start",
+        "runner_transfer_append",
+        "runner_transfer_status",
+        "runner_transfer_finish"
+      ],
+      "packaging_note": "Fixed official source closure: 71 pinned package files plus 2 wheel metadata files and 3 license files. Verify the entire directory digest. Do not expand guest mounts, set a host HOME, or try to load the full wheel as this artifact."
+    },
+    "patsy_1_0_2": {
+      "kind": "dependency_zip",
+      "distribution": "patsy",
+      "version": "1.0.2",
+      "profile": "resources",
+      "bytes": 230504,
+      "sha256": "7dee73872d12c3999a6398d6e15b494722d8523162c58f9c04f969b81505e484",
+      "wheel_bytes": 233301,
+      "wheel_filename": "patsy-1.0.2-py2.py3-none-any.whl",
+      "wheel_sha256": "37bfddbc58fcf0362febb5f54f10743f8b21dd2aa73dec7e7ef59d1b02ae668a",
+      "archive_entries": 34,
+      "expanded_bytes": 749050,
+      "input_field": "inputs.dependency_ids",
+      "register_tool": "runner_transfer_start",
+      "register_tools": [
+        "runner_transfer_start",
+        "runner_transfer_append",
+        "runner_transfer_status",
+        "runner_transfer_finish"
+      ],
+      "staging": "rebuild_from_exact_pinned_wheel_then_complete_private_segmented_transfer",
+      "lock": {
+        "path": "recovery/library-compat/wheel-lock.json",
+        "bytes": 5815,
+        "sha256": "c84108c9b74dd25a8e49193c2d381ab64ba29a4b89d40f223c7039112ff89ab2"
+      },
+      "builder": {
+        "path": "dispatch/resolve_wheels.py",
+        "bytes": 9723,
+        "sha256": "7ad653a43a5e225bb768b6ebe0faa45056260ce231a63b3a594ea5f38a097696"
+      },
+      "builder_helper": {
+        "path": "dispatch/prepare_wheels.py",
+        "bytes": 8569,
+        "sha256": "ebb808287aa66af2c0451d0cede75b69f2cff671bdd482c4de63b2307d8657d2"
+      },
+      "builder_args": [
+        "--profile",
+        "resources",
+        "--require",
+        "patsy",
+        "--wheel",
+        "37bfddbc58fcf0362febb5f54f10743f8b21dd2aa73dec7e7ef59d1b02ae668a",
+        "<locked-wheel>",
+        "--base",
+        "<pinned-numpy-2.5.4-base.json>",
+        "--output",
+        "<unused-output-directory>"
+      ],
+      "builder_base_versions": {
+        "numpy": "2.5.4"
+      },
+      "builder_dependencies": {
+        "packaging": "host requirement; not guest staging"
+      },
+      "rebuilt_manifest_reference": {
+        "path": "plan.json",
+        "bytes": 1598,
+        "sha256": "ef8735d5bdd2f82da74aec1b23b4f4132ab70bfa02fa6ad2bdc163bcf82f156e",
+        "scope": "exact existing local resolver manifest; use the listed `--require patsy` spelling with the single hash-pinned wheel"
+      },
+      "segmented_chunks": [
+        {
+          "offset_bytes": 0,
+          "bytes": 65536,
+          "sha256": "b7d07f3cdae48bf4cd935db5d99ab78b9b4aa53d94bd5adf3c959f6314880a99"
+        },
+        {
+          "offset_bytes": 65536,
+          "bytes": 65536,
+          "sha256": "39205fced6ddaeb2b38c0ae1c7ab4f90418faef3b361e0a1c8022d551722ce9e"
+        },
+        {
+          "offset_bytes": 131072,
+          "bytes": 65536,
+          "sha256": "0598b0d399e43292ab13ab8614dab581d96e62c9ec03884ad3b932823dba7d34"
+        },
+        {
+          "offset_bytes": 196608,
+          "bytes": 33896,
+          "sha256": "22aabb7183cd38b4ba12f57bbbe6971015bd67d7b8dac0ec2d6653aae3fef89b"
+        }
+      ],
+      "registration_note": "The direct upload exceeded the request-body limit for this ZIP. Use normal private segmented transfer with fixed whole SHA-256; confirm its durable offset after an interrupted append and verify the published digest before use. Do not switch to another dependency version or bypass limits."
+    },
+    "patsy_1_0_3": {
+      "kind": "dependency_zip",
+      "distribution": "patsy",
+      "version": "1.0.3",
+      "profile": "resources",
+      "bytes": 230520,
+      "sha256": "b9e8efdd04c8f4bd9e8a9dcfb72a2f6ebfce70632618d56d478f137e56f3f19b",
+      "wheel_bytes": 233318,
+      "wheel_filename": "patsy-1.0.3-py2.py3-none-any.whl",
+      "wheel_sha256": "d3dbebe8fd5f46e29912d030b63c6268647b59bf788a99e2af28a30234cf357c",
+      "input_field": "inputs.dependency_ids",
+      "register_tool": "runner_transfer_start",
+      "register_tools": [
+        "runner_transfer_start",
+        "runner_transfer_append",
+        "runner_transfer_status",
+        "runner_transfer_finish"
+      ],
+      "staging": "rebuild_from_exact_pinned_wheels_then_complete_private_segmented_transfer",
+      "lock": {
+        "path": "recovery/linux-cpu/engineering-lock.json",
+        "bytes": 17848,
+        "sha256": "8374ef0d6e7be561e46f0c7fefaf78fb3b1e663150a73492d311f89430c90638",
+        "commit": "eb36f74e482edd41fbb5911754a28160037a12a3"
+      },
+      "build_group": {
+        "id": "patsy_1_0_3_packaging_26_4_resources",
+        "profile": "resources",
+        "requires_bundled": {
+          "numpy": "2.5.4"
+        },
+        "builder": {
+          "path": "dispatch/resolve_wheels.py",
+          "bytes": 9723,
+          "sha256": "7ad653a43a5e225bb768b6ebe0faa45056260ce231a63b3a594ea5f38a097696"
+        },
+        "builder_helper": {
+          "path": "dispatch/prepare_wheels.py",
+          "bytes": 8569,
+          "sha256": "ebb808287aa66af2c0451d0cede75b69f2cff671bdd482c4de63b2307d8657d2"
+        },
+        "builder_args": [
+          "--profile",
+          "resources",
+          "--require",
+          "patsy",
+          "--require",
+          "packaging",
+          "--wheel",
+          "d3dbebe8fd5f46e29912d030b63c6268647b59bf788a99e2af28a30234cf357c",
+          "<locked-patsy-wheel>",
+          "--wheel",
+          "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+          "<locked-packaging-wheel>",
+          "--base",
+          "<pinned-numpy-2.5.4-base.json>",
+          "--output",
+          "<unused-output-directory>"
+        ],
+        "required_outputs": [
+          "patsy_1_0_3",
+          "packaging_26_4"
+        ],
+        "builder_base_versions": {
+          "numpy": "2.5.4"
+        },
+        "note": "Keep both resolver output ZIPs separate. Confirm each complete byte count and SHA-256; do not substitute the 1.0.2 ZIP or infer acceptance from the common stdout hash."
+      },
+      "segmented_chunk_max_bytes": 65536,
+      "proposed_segment_bytes": [
+        65536,
+        65536,
+        65536,
+        33912
+      ],
+      "complete_artifact_evidence": {
+        "file": "sites/l1/examples/README.md",
+        "line": 55,
+        "scope": "published accepted hosted artifact pin; per-chunk receipt hashes not in this snapshot"
+      }
+    },
+    "packaging_26_4": {
+      "kind": "dependency_zip",
+      "distribution": "packaging",
+      "version": "26.4",
+      "profile": "resources",
+      "bytes": 137668,
+      "sha256": "733325b4e7b2a30dea92861d448ec4fb58ab497b7dd018ae8d61a1fd7a3fc48e",
+      "wheel_bytes": 140049,
+      "wheel_filename": "packaging-26.4-py3-none-any.whl",
+      "wheel_sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+      "input_field": "inputs.dependency_ids",
+      "register_tool": "runner_transfer_start",
+      "register_tools": [
+        "runner_transfer_start",
+        "runner_transfer_append",
+        "runner_transfer_status",
+        "runner_transfer_finish"
+      ],
+      "staging": "rebuild_from_exact_pinned_wheels_then_complete_private_segmented_transfer",
+      "lock": {
+        "path": "recovery/linux-cpu/engineering-lock.json",
+        "bytes": 17848,
+        "sha256": "8374ef0d6e7be561e46f0c7fefaf78fb3b1e663150a73492d311f89430c90638",
+        "commit": "eb36f74e482edd41fbb5911754a28160037a12a3"
+      },
+      "build_group": {
+        "id": "patsy_1_0_3_packaging_26_4_resources",
+        "profile": "resources",
+        "requires_bundled": {
+          "numpy": "2.5.4"
+        },
+        "builder": {
+          "path": "dispatch/resolve_wheels.py",
+          "bytes": 9723,
+          "sha256": "7ad653a43a5e225bb768b6ebe0faa45056260ce231a63b3a594ea5f38a097696"
+        },
+        "builder_helper": {
+          "path": "dispatch/prepare_wheels.py",
+          "bytes": 8569,
+          "sha256": "ebb808287aa66af2c0451d0cede75b69f2cff671bdd482c4de63b2307d8657d2"
+        },
+        "builder_args": [
+          "--profile",
+          "resources",
+          "--require",
+          "patsy",
+          "--require",
+          "packaging",
+          "--wheel",
+          "d3dbebe8fd5f46e29912d030b63c6268647b59bf788a99e2af28a30234cf357c",
+          "<locked-patsy-wheel>",
+          "--wheel",
+          "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+          "<locked-packaging-wheel>",
+          "--base",
+          "<pinned-numpy-2.5.4-base.json>",
+          "--output",
+          "<unused-output-directory>"
+        ],
+        "required_outputs": [
+          "patsy_1_0_3",
+          "packaging_26_4"
+        ],
+        "builder_base_versions": {
+          "numpy": "2.5.4"
+        },
+        "note": "Keep both resolver output ZIPs separate. Confirm each complete byte count and SHA-256; do not substitute the 1.0.2 ZIP or infer acceptance from the common stdout hash."
+      },
+      "segmented_chunk_max_bytes": 65536,
+      "proposed_segment_bytes": [
+        65536,
+        65536,
+        6596
+      ],
+      "complete_artifact_evidence": {
+        "file": "sites/l1/examples/README.md",
+        "line": 55,
+        "scope": "published accepted hosted artifact pin; per-chunk receipt hashes not in this snapshot"
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "numpy-spectrum",
+      "source": {
+        "kind": "source_file",
+        "path": "sites/l1/examples/wasi_spectrum.py",
+        "bytes": 723,
+        "sha256": "cb30d71cfb91f2c912c0471a415496c512d2df07bb574876e5ecc3b924e94b24"
+      },
+      "builtins": {
+        "numpy": "2.5.4"
+      },
+      "required_artifacts": [],
+      "expect": {
+        "metrics": {
+          "peak_hz": [
+            7,
+            19
+          ],
+          "amplitudes": [
+            2,
+            0.75
+          ]
+        },
+        "stdout_reference": {
+          "text": "{\"amplitude\":[2.0,0.75],\"hz\":[7.0,19.0]}\n",
+          "sha256": "56e385239e220c030dd7223a9fc3712ae24799ae85d8e85a9b4db82c15f5074a",
+          "bytes": 41,
+          "proof": "source_determined_reference"
+        }
+      },
+      "limits": null,
+      "label": "NumPy spectrum",
+      "run": {
+        "tool": "runner_submit_site_wasi",
+        "execution_plan": "single_reviewed_submit",
+        "staging": "no_extra_asset_registration",
+        "expected_state": "succeeded",
+        "expected_stop_observed": true,
+        "expected_exit_code": 0,
+        "expected_complete_stdout": true
+      },
+      "evidence": {
+        "scope": "hosted_exact_fixture_observed",
+        "evidence_file": "sites/l1/examples/README.md",
+        "evidence_line": 7,
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "statement": "Peaks at 7 Hz and 19 Hz; amplitudes 2 and .75",
+        "guest_ms": 1503,
+        "observed_fuel": 205154468,
+        "stage_observations": null,
+        "stdout_bytes": null,
+        "stdout_sha256": null,
+        "observed_checks": {
+          "terminal_success": true,
+          "stdout_truncated": false,
+          "receipt_same_attempt": true,
+          "stop_observed": null
+        }
+      }
+    },
+    {
+      "id": "linear-interpolation-boundaries",
+      "source": {
+        "kind": "source_file",
+        "path": "sites/l1/examples/wasi_interpolation_boundaries.py",
+        "bytes": 865,
+        "sha256": "bbaf6ab78a36dce806c181031554dd10ba8bd8f721edfe561349568c7f5a4118"
+      },
+      "builtins": {
+        "numpy": "2.5.4",
+        "mpmath": "1.3.0"
+      },
+      "required_artifacts": [
+        "lxscience_0_1_0"
+      ],
+      "expect": {
+        "metrics": {
+          "values": [
+            5,
+            6,
+            3,
+            1.25,
+            2,
+            2,
+            -1
+          ],
+          "invalid_outside_queries_rejected": 4
+        },
+        "stdout_reference": {
+          "text": "interp bounds ok\n",
+          "sha256": "a1aa5ee6dc2886525b370799bac7921bb6e830bfda27e0c19f592775bc41a8ed",
+          "bytes": 17,
+          "proof": "source_determined_reference"
+        }
+      },
+      "limits": "Uses lxscience.linear_interp, not scipy.interpolate.",
+      "label": "Piecewise linear interpolation",
+      "run": {
+        "tool": "runner_submit_site_wasi",
+        "execution_plan": "single_reviewed_submit",
+        "staging": "verify_or_register_exact_assets_on_authorized_site",
+        "expected_state": "succeeded",
+        "expected_stop_observed": true,
+        "expected_exit_code": 0,
+        "expected_complete_stdout": true
+      },
+      "evidence": {
+        "scope": "hosted_exact_fixture_observed",
+        "evidence_file": "sites/l1/examples/README.md",
+        "evidence_line": 8,
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "statement": "Fixed values, knots, endpoints and both sides of range checked",
+        "guest_ms": 2293,
+        "observed_fuel": 132246322,
+        "stage_observations": null,
+        "stdout_bytes": null,
+        "stdout_sha256": null,
+        "observed_checks": {
+          "terminal_success": true,
+          "stdout_truncated": false,
+          "receipt_same_attempt": true,
+          "stop_observed": null
+        }
+      }
+    },
+    {
+      "id": "normal-mean-inference",
+      "source": {
+        "kind": "source_file",
+        "path": "sites/l1/examples/wasi_normal_mean.py",
+        "bytes": 3502,
+        "sha256": "f823f831e47a3493149e74e33eb584c8c3b18aa057ff48c465f12d63d54c14a7"
+      },
+      "builtins": {},
+      "required_artifacts": [],
+      "expect": {
+        "metrics": {
+          "n": 2,
+          "posterior_mean": 0.2,
+          "posterior_variance": 0.3333333333333333,
+          "p_two_sided": 0.671373240541
+        },
+        "metrics_kind": "named_reference_values",
+        "display_absolute_tolerance": 5e-12
+      },
+      "limits": "Conjugate normal-mean case, not PyMC/ArviZ API coverage.",
+      "label": "Normal-mean inference",
+      "run": {
+        "tool": "runner_submit_site_wasi",
+        "execution_plan": "single_reviewed_submit",
+        "staging": "no_extra_asset_registration",
+        "expected_state": "succeeded",
+        "expected_stop_observed": true,
+        "expected_exit_code": 0,
+        "expected_complete_stdout": true
+      },
+      "evidence": {
+        "scope": "hosted_exact_fixture_observed",
+        "evidence_file": "sites/l1/examples/README.md",
+        "evidence_line": 9,
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "statement": "Prior and data from the old PyMC fixture; same joint log density, posterior mean .2, variance 1/3, two-sided z-test p=.671373240541",
+        "guest_ms": 2078,
+        "observed_fuel": 69960060,
+        "stage_observations": null,
+        "stdout_bytes": null,
+        "stdout_sha256": null,
+        "observed_checks": {
+          "terminal_success": true,
+          "stdout_truncated": false,
+          "receipt_same_attempt": true,
+          "stop_observed": null
+        }
+      }
+    },
+    {
+      "id": "bounded-lp-qp",
+      "source": {
+        "kind": "source_file",
+        "path": "sites/l1/examples/wasi_constrained_2d.py",
+        "bytes": 4467,
+        "sha256": "a1af110ac09d50c298fd4026d6e7bd8f883f32a29f9bf1904fff52db62aa95d1"
+      },
+      "builtins": {},
+      "required_artifacts": [],
+      "expect": {
+        "metrics": {
+          "lp": {
+            "point": [
+              2,
+              2
+            ],
+            "value": -10
+          },
+          "qp": {
+            "point": [
+              "7/3",
+              "2/3"
+            ],
+            "value": "8/3"
+          },
+          "old_optima_matched": 3,
+          "contradictory_rows": "infeasible",
+          "degenerate_segment": "exact"
+        },
+        "stdout_reference": {
+          "text": null,
+          "sha256": "dd2739690652127a3953c6cfe42a2aecd73e6d25ff8d2f39ecca4ca602bab3ef",
+          "bytes": 572,
+          "proof": "recorded_local_exact_reference"
+        }
+      },
+      "limits": "Two variables, bounded finite boxes, at most eight added inequality rows. Not general CVXPY/OSQP/HiGHS.",
+      "label": "Bounded 2-variable LP/QP",
+      "run": {
+        "tool": "runner_submit_site_wasi",
+        "execution_plan": "single_reviewed_submit",
+        "staging": "no_extra_asset_registration",
+        "expected_state": "succeeded",
+        "expected_stop_observed": true,
+        "expected_exit_code": 0,
+        "expected_complete_stdout": true
+      },
+      "evidence": {
+        "scope": "hosted_exact_fixture_observed",
+        "evidence_file": "sites/l1/examples/README.md",
+        "evidence_line": 10,
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "statement": "Verified fixed LP/QP examples, 3 old fixture optima (with documented bounded adaptation), infeasible and exact-degeneracy checks",
+        "guest_ms": 719,
+        "observed_fuel": 46106020,
+        "stage_observations": null,
+        "stdout_bytes": null,
+        "stdout_sha256": null,
+        "observed_checks": {
+          "terminal_success": true,
+          "stdout_truncated": false,
+          "receipt_same_attempt": true,
+          "stop_observed": null
+        }
+      }
+    },
+    {
+      "id": "binary-logistic-fit",
+      "source": {
+        "kind": "source_file",
+        "path": "sites/l1/examples/wasi_logistic.py",
+        "bytes": 3475,
+        "sha256": "7103175767101ed59f996bf72e04aeee86951dfa0b85cd24b5872d397d7179f7"
+      },
+      "builtins": {
+        "numpy": "2.5.4"
+      },
+      "required_artifacts": [],
+      "expect": {
+        "metrics": {
+          "heldout_probabilities": [
+            0.9,
+            0.5,
+            0.1,
+            0.5
+          ],
+          "loss": 0.425009
+        },
+        "metrics_kind": "rounded_observed"
+      },
+      "limits": "Fixed data and small fit; no scikit-learn/PyTorch/JAX API.",
+      "label": "Binary logistic regression",
+      "run": {
+        "tool": "runner_submit_site_wasi",
+        "execution_plan": "single_reviewed_submit",
+        "staging": "no_extra_asset_registration",
+        "expected_state": "succeeded",
+        "expected_stop_observed": true,
+        "expected_exit_code": 0,
+        "expected_complete_stdout": true
+      },
+      "evidence": {
+        "scope": "hosted_exact_fixture_observed",
+        "evidence_file": "sites/l1/examples/README.md",
+        "evidence_line": 11,
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "statement": "Fits a new small model; held-out probabilities [.9,.5,.1,.5] and loss .425009",
+        "guest_ms": 605,
+        "observed_fuel": 103094338,
+        "stage_observations": null,
+        "stdout_bytes": null,
+        "stdout_sha256": null,
+        "observed_checks": {
+          "terminal_success": true,
+          "stdout_truncated": false,
+          "receipt_same_attempt": true,
+          "stop_observed": null
+        }
+      }
+    },
+    {
+      "id": "welch-unequal-variance",
+      "source": {
+        "kind": "source_file",
+        "path": "sites/l1/examples/wasi_welch.py",
+        "bytes": 2048,
+        "sha256": "ff074b68c612164e0c300eb92f0fe3260506268477508638ec6af62883d3eab2"
+      },
+      "builtins": {
+        "numpy": "2.5.4",
+        "mpmath": "1.3.0"
+      },
+      "required_artifacts": [
+        "lxscience_0_1_0"
+      ],
+      "expect": {
+        "metrics": {
+          "two_sided_p": 0.037432832625,
+          "invariance_checks": 2,
+          "minimum_n_checks": 1,
+          "invalid_inputs_rejected": true
+        },
+        "metrics_kind": "rounded_observed"
+      },
+      "limits": "Uses lxscience.welch_ttest, not scipy.stats.",
+      "label": "Unequal-variance Welch test",
+      "run": {
+        "tool": "runner_submit_site_wasi",
+        "execution_plan": "single_reviewed_submit",
+        "staging": "verify_or_register_exact_assets_on_authorized_site",
+        "expected_state": "succeeded",
+        "expected_stop_observed": true,
+        "expected_exit_code": 0,
+        "expected_complete_stdout": true
+      },
+      "evidence": {
+        "scope": "hosted_exact_fixture_observed",
+        "evidence_file": "sites/l1/examples/README.md",
+        "evidence_line": 12,
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "statement": "Two-sided p=.037432832625; fractional degrees of freedom; invariance and invalid-input checks",
+        "guest_ms": 2076,
+        "observed_fuel": 145501494,
+        "stage_observations": null,
+        "stdout_bytes": null,
+        "stdout_sha256": null,
+        "observed_checks": {
+          "terminal_success": true,
+          "stdout_truncated": false,
+          "receipt_same_attempt": true,
+          "stop_observed": null
+        }
+      }
+    },
+    {
+      "id": "sensor-coherence",
+      "source": {
+        "kind": "source_file",
+        "path": "sites/l1/examples/wasi_coherence.py",
+        "bytes": 1877,
+        "sha256": "bccac85fb66c01855b4f9249bf3561039f4ca9fe1dbe6a878cb72359b3302c9f"
+      },
+      "builtins": {
+        "numpy": "2.5.4",
+        "mpmath": "1.3.0"
+      },
+      "required_artifacts": [
+        "lxscience_0_1_0"
+      ],
+      "expect": {
+        "metrics": {
+          "bins_hz": [
+            8,
+            24
+          ],
+          "coherence": [
+            1,
+            0
+          ],
+          "segments": 4,
+          "overlap_samples": 0
+        }
+      },
+      "limits": "Fixed four-segment calculation rather than scipy.signal.coherence API.",
+      "label": "Two-sensor coherence",
+      "run": {
+        "tool": "runner_submit_site_wasi",
+        "execution_plan": "single_reviewed_submit",
+        "staging": "verify_or_register_exact_assets_on_authorized_site",
+        "expected_state": "succeeded",
+        "expected_stop_observed": true,
+        "expected_exit_code": 0,
+        "expected_complete_stdout": true
+      },
+      "evidence": {
+        "scope": "hosted_exact_fixture_observed",
+        "evidence_file": "sites/l1/examples/README.md",
+        "evidence_line": 13,
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "statement": "Coherence 1 at common 8 Hz and 0 for the phase-alternating 24 Hz component",
+        "guest_ms": 2148,
+        "observed_fuel": 132774499,
+        "stage_observations": null,
+        "stdout_bytes": null,
+        "stdout_sha256": null,
+        "observed_checks": {
+          "terminal_success": true,
+          "stdout_truncated": false,
+          "receipt_same_attempt": true,
+          "stop_observed": null
+        }
+      }
+    },
+    {
+      "id": "poisson-fem-2d",
+      "source": {
+        "kind": "source_file",
+        "path": "sites/l1/examples/wasi_fem_2d.py",
+        "bytes": 3944,
+        "sha256": "5792d968c1fd015a667e11012c45f7a10a4dc1c24aae8c5c5f81982d64e08009"
+      },
+      "builtins": {
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "required_artifacts": [],
+      "expect": {
+        "metrics": {
+          "dofs": 289,
+          "interior_dofs": 225,
+          "triangles": 512,
+          "l2_display": 0.00537749
+        },
+        "stdout_reference": {
+          "text": "{\"dofs\":289,\"l2_error\":0.00537749}",
+          "sha256": "3f9ca46e94bdbf848247d06434f456dbc5a22f275ff7ef89205b0108208f29d3",
+          "bytes": 34,
+          "proof": "legacy_reference_bytes_match_as_documented"
+        }
+      },
+      "limits": "Fixed mesh, quadrature, and sparse solver, not all SciPy/engineering workloads.",
+      "label": "2D finite-element Poisson solve",
+      "run": {
+        "tool": "runner_submit_site_wasi",
+        "execution_plan": "single_reviewed_submit",
+        "staging": "no_extra_asset_registration",
+        "expected_state": "succeeded",
+        "expected_stop_observed": true,
+        "expected_exit_code": 0,
+        "expected_complete_stdout": true
+      },
+      "evidence": {
+        "scope": "hosted_exact_fixture_observed",
+        "evidence_file": "sites/l1/examples/README.md",
+        "evidence_line": 14,
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "statement": "Same mesh and quadrature as the old Linux fixture: 289 DOFs, L² error .00537749, old result bytes identical",
+        "guest_ms": 624,
+        "observed_fuel": 373548449,
+        "stage_observations": null,
+        "stdout_bytes": 34,
+        "stdout_sha256": "3f9ca46e94bdbf848247d06434f456dbc5a22f275ff7ef89205b0108208f29d3",
+        "observed_checks": {
+          "terminal_success": true,
+          "stdout_truncated": false,
+          "receipt_same_attempt": true,
+          "stop_observed": null
+        }
+      }
+    },
+    {
+      "id": "autograd-pair",
+      "source": {
+        "kind": "source_file",
+        "path": "sites/l1/examples/wasi_autograd_pair.py",
+        "bytes": 1315,
+        "sha256": "cea5ed95c6c4b18756f41161486c3d48c335c12257960a9cc56486745edb8034"
+      },
+      "builtins": {
+        "autograd": null,
+        "numpy": "2.5.4"
+      },
+      "required_artifacts": [],
+      "expect": {
+        "metrics": {
+          "legacy_gradient": [
+            2,
+            4
+          ],
+          "legacy_dtype": "float32",
+          "coupled_gradient": [
+            17,
+            -14
+          ],
+          "coupled_dtype": "float64",
+          "coupled_directional": 29
+        },
+        "stdout_reference": {
+          "text": "{\"coupled\":{\"direction\":[1.5,-0.25],\"directional\":29.0,\"dtype\":\"float64\",\"gradient\":[17.0,-14.0],\"input\":[2.0,-1.0],\"input_dtype\":\"float64\",\"objective\":24.0,\"shape\":[2]},\"legacy\":{\"dtype\":\"float32\",\"gradient\":[2.0,4.0],\"input\":[1.0,2.0],\"input_dtype\":\"float32\",\"objective\":5.0,\"shape\":[2]}}\n",
+          "sha256": "88f0dbfa5f138188bc429d48ef027ace196bedc32ef46886195a5d4077ce4bdf",
+          "bytes": 291,
+          "proof": "recorded_local_exact_reference"
+        }
+      },
+      "limits": "Fixed gradient reproduction using Autograd; no JAX/JIT package or dtype parity claim.",
+      "label": "Autograd gradients",
+      "run": {
+        "tool": "runner_submit_site_wasi",
+        "execution_plan": "single_reviewed_submit",
+        "staging": "no_extra_asset_registration",
+        "expected_state": "succeeded",
+        "expected_stop_observed": true,
+        "expected_exit_code": 0,
+        "expected_complete_stdout": true
+      },
+      "evidence": {
+        "scope": "hosted_exact_fixture_observed",
+        "evidence_file": "sites/l1/examples/README.md",
+        "evidence_line": 15,
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "statement": "Same two-element quadratic from the old JAX fixture: gradient [2,4]; additionally a coupled quadratic and direction derivative checked in float64",
+        "guest_ms": 627,
+        "observed_fuel": 128839559,
+        "stage_observations": null,
+        "stdout_bytes": null,
+        "stdout_sha256": null,
+        "observed_checks": {
+          "terminal_success": true,
+          "stdout_truncated": false,
+          "receipt_same_attempt": true,
+          "stop_observed": null
+        }
+      }
+    },
+    {
+      "id": "multipledispatch-integer-and-string",
+      "source": {
+        "kind": "generated_case_source",
+        "bytes": 234,
+        "sha256": "a88060fda2948f641a9b5ae6c395f994d818f89137301b507fd36301ac20ca74",
+        "generator": {
+          "path": "recovery/library-compat/prepare_extra_canaries.py",
+          "bytes": 6111,
+          "sha256": "c3e105573bfe65fab98e2c404f77bffe57fcbf3770ffb06d1fe52ac3857886bb"
+        },
+        "generated_case": {
+          "file": "extra-cases.json",
+          "name": "multipledispatch",
+          "field": "code"
+        },
+        "append_trailing_lf": false
+      },
+      "builtins": {},
+      "required_artifacts": [
+        "multipledispatch"
+      ],
+      "expect": {
+        "metrics": {
+          "integer_sum": 42,
+          "string_concat": "ab"
+        },
+        "stdout_reference": {
+          "text": "multipledispatch ok\n",
+          "sha256": "fb250bc81a1e04aa8fc0b83628d29a979199a0e84ed498179ad9e823707b6d99",
+          "bytes": 20,
+          "proof": "hosted_fixed"
+        }
+      },
+      "limits": "Exact wheel and pure-Python ZIP; not all APIs.",
+      "label": "Fixed multipledispatch 1.0.0",
+      "run": {
+        "tool": "runner_submit_site_wasi",
+        "execution_plan": "single_reviewed_submit",
+        "staging": "verify_or_register_exact_assets_on_authorized_site",
+        "expected_state": "succeeded",
+        "expected_stop_observed": true,
+        "expected_exit_code": 0,
+        "expected_complete_stdout": true
+      },
+      "evidence": {
+        "scope": "hosted_exact_fixture_observed",
+        "evidence_file": "sites/l1/examples/README.md",
+        "evidence_line": 16,
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "statement": "Same official wheel as the old Linux bundle; integer and string dispatch via exact ZIP `c9bc6311e306b689147e811529d8d2df550df5ebd4acd515e07ee2c680eb9d63`",
+        "guest_ms": 1050,
+        "observed_fuel": 94155529,
+        "stage_observations": null,
+        "stdout_bytes": 20,
+        "stdout_sha256": "fb250bc81a1e04aa8fc0b83628d29a979199a0e84ed498179ad9e823707b6d99",
+        "observed_checks": {
+          "terminal_success": true,
+          "stdout_truncated": false,
+          "receipt_same_attempt": true,
+          "stop_observed": true
+        }
+      }
+    },
+    {
+      "id": "frozen-random-forest-explanation",
+      "source": {
+        "kind": "source_file",
+        "path": "sites/l1/examples/forest/explain.py",
+        "bytes": 1724,
+        "sha256": "4334a99bd99cca90cf51c69ea32b6c981ebb07048f6d0bb77a447157921e5529"
+      },
+      "builtins": {},
+      "required_artifacts": [
+        "forest_model"
+      ],
+      "expect": {
+        "metrics": {
+          "heldout_rows": 16,
+          "features": 3,
+          "shapley_values": 48,
+          "trees": 24,
+          "nodes": 1442
+        },
+        "reference": {
+          "path": "sites/l1/examples/forest/expected.json",
+          "bytes": 3280,
+          "sha256": "16649da802faf09ddf5867f4a190e9bf7109947b50909fad8fa0c80f5e5dad93"
+        },
+        "oracle": {
+          "kind": "existing_offline_checker",
+          "path": "sites/l1/examples/forest/verify.py",
+          "bytes": 4605,
+          "sha256": "9ad5263a95ac086280e70933807c653342753dbdda0e917f19062b3879303f11",
+          "args": [
+            "--result",
+            "<verified-stdout.json>"
+          ]
+        },
+        "stdout_reference": {
+          "text": null,
+          "sha256": "8d98842cb95b67e15b903c73e981cf3a2db57fbe46e3c9fe2e0da6397520ed69",
+          "bytes": 1587,
+          "proof": "hosted_recorded"
+        }
+      },
+      "limits": "Frozen inference/attribution only; not training, old serialized model identity or the SHAP API.",
+      "named_inputs": [
+        {
+          "name": "forest",
+          "dataset_id": "83e355f388147f68dd7aaf7d0d90fd2ae656ccfc211be8078dc1fdec198fdd54",
+          "offset": 0,
+          "length": 33408,
+          "sha256": "83e355f388147f68dd7aaf7d0d90fd2ae656ccfc211be8078dc1fdec198fdd54"
+        }
+      ],
+      "recipe_path": "sites/l1/examples/forest/README.md",
+      "label": "Fixed Random Forest explanation",
+      "run": {
+        "tool": "runner_submit_site_wasi",
+        "execution_plan": "single_reviewed_submit",
+        "staging": "verify_or_register_exact_assets_on_authorized_site",
+        "expected_state": "succeeded",
+        "expected_stop_observed": true,
+        "expected_exit_code": 0,
+        "expected_complete_stdout": true
+      },
+      "evidence": {
+        "scope": "hosted_exact_fixture_observed",
+        "evidence_file": "sites/l1/examples/README.md",
+        "evidence_line": 17,
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "statement": "Named 33,408-byte model input; 16 predictions and 48 Shapley values, checked independently",
+        "guest_ms": 2081,
+        "observed_fuel": 50343741,
+        "stage_observations": null,
+        "stdout_bytes": 1587,
+        "stdout_sha256": "8d98842cb95b67e15b903c73e981cf3a2db57fbe46e3c9fe2e0da6397520ed69",
+        "observed_checks": {
+          "terminal_success": true,
+          "stdout_truncated": false,
+          "receipt_same_attempt": true,
+          "stop_observed": true
+        }
+      }
+    },
+    {
+      "id": "emcee-normal-mcmc",
+      "source": {
+        "kind": "source_file",
+        "path": "sites/l1/examples/wasi_emcee_normal.py",
+        "bytes": 2849,
+        "sha256": "8fd6e02ac85e86f6f4ecdb54bbb47802c7ecaf529e8a42a3c095d30837f7be94"
+      },
+      "builtins": {
+        "numpy": "2.5.4"
+      },
+      "required_artifacts": [
+        "emcee_3_1_6"
+      ],
+      "expect": {
+        "metrics": {
+          "seed": 113,
+          "chain_shape": [
+            128,
+            12,
+            1
+          ],
+          "retained": 1152,
+          "posterior_mean_display": 0.26253111,
+          "posterior_variance_display": 0.36459894
+        },
+        "metrics_kind": "rounded_observed"
+      },
+      "limits": "One fixed chain; not a general convergence demonstration.",
+      "label": "emcee 3.1.6 normal-model MCMC",
+      "run": {
+        "tool": "runner_submit_site_wasi",
+        "execution_plan": "single_reviewed_submit",
+        "staging": "verify_or_register_exact_assets_on_authorized_site",
+        "expected_state": "succeeded",
+        "expected_stop_observed": true,
+        "expected_exit_code": 0,
+        "expected_complete_stdout": true
+      },
+      "evidence": {
+        "scope": "hosted_exact_fixture_observed",
+        "evidence_file": "sites/l1/examples/README.md",
+        "evidence_line": 18,
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "statement": "Exact recorded ZIP; seed 113; 128 × 12 × 1 draws, 1,152 retained; mean .26253111, variance .36459894",
+        "guest_ms": 2195,
+        "observed_fuel": 192100024,
+        "stage_observations": null,
+        "stdout_bytes": null,
+        "stdout_sha256": null,
+        "observed_checks": {
+          "terminal_success": true,
+          "stdout_truncated": false,
+          "receipt_same_attempt": true,
+          "stop_observed": null
+        }
+      }
+    },
+    {
+      "id": "scikit-fem-11-poisson",
+      "source": {
+        "kind": "source_file",
+        "path": "sites/l1/examples/wasi_skfem_11_poisson.py",
+        "bytes": 1043,
+        "sha256": "bd9d1ce61f64e5855f56b48bf9221b0d1098980530f264cdb4334c3ca4474143"
+      },
+      "builtins": {
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "required_artifacts": [
+        "skfem_11_0_0"
+      ],
+      "expect": {
+        "metrics": {
+          "dofs": 289,
+          "l2_display": 0.00537749
+        },
+        "stdout_reference": {
+          "text": "{\"dofs\":289,\"l2_error\":0.00537749}",
+          "sha256": "3f9ca46e94bdbf848247d06434f456dbc5a22f275ff7ef89205b0108208f29d3",
+          "bytes": 34,
+          "proof": "hosted_fixed"
+        }
+      },
+      "limits": "One original scikit-fem API fixture staged as the fixed read-only directory.",
+      "label": "Original scikit-fem 11.0.0 API",
+      "run": {
+        "tool": "runner_submit_site_wasi",
+        "execution_plan": "single_reviewed_submit",
+        "staging": "verify_or_register_exact_assets_on_authorized_site",
+        "expected_state": "succeeded",
+        "expected_stop_observed": true,
+        "expected_exit_code": 0,
+        "expected_complete_stdout": true
+      },
+      "evidence": {
+        "scope": "hosted_exact_fixture_observed",
+        "evidence_file": "sites/l1/examples/README.md",
+        "evidence_line": 19,
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "statement": "Exact old wheel source in a read-only directory; 289 DOFs and L² .00537749, 34 bytes match the old result",
+        "guest_ms": 2658,
+        "observed_fuel": 461334416,
+        "stage_observations": null,
+        "stdout_bytes": 34,
+        "stdout_sha256": "3f9ca46e94bdbf848247d06434f456dbc5a22f275ff7ef89205b0108208f29d3",
+        "observed_checks": {
+          "terminal_success": true,
+          "stdout_truncated": false,
+          "receipt_same_attempt": true,
+          "stop_observed": true
+        }
+      }
+    },
+    {
+      "id": "bounded-hdbscan-small",
+      "source": {
+        "kind": "source_file",
+        "path": "sites/l1/examples/wasi_hdbscan_small.py",
+        "bytes": 4864,
+        "sha256": "61909631a3ef1bdeb97e740fc935460d7e890fdd312ed3f53a984e79dd518561"
+      },
+      "builtins": {
+        "numpy": "2.5.4"
+      },
+      "required_artifacts": [],
+      "expect": {
+        "metrics": {
+          "input_shape": [
+            96,
+            2
+          ],
+          "clusters": 3,
+          "noise": 0,
+          "label_and_strength_reference": "independently matched per README",
+          "seed": 8
+        },
+        "metrics_kind": "observed"
+      },
+      "limits": "Small Euclidean reimplementation, not the HDBSCAN library.",
+      "label": "Bounded HDBSCAN fixture",
+      "run": {
+        "tool": "runner_submit_site_wasi",
+        "execution_plan": "single_reviewed_submit",
+        "staging": "no_extra_asset_registration",
+        "expected_state": "succeeded",
+        "expected_stop_observed": true,
+        "expected_exit_code": 0,
+        "expected_complete_stdout": true
+      },
+      "evidence": {
+        "scope": "hosted_exact_fixture_observed",
+        "evidence_file": "sites/l1/examples/README.md",
+        "evidence_line": 20,
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "statement": "Old 96×2 Euclidean input; 3 clusters, no noise, all labels and strengths match independent reference. This is a small reimplementation, not the library.",
+        "guest_ms": 616,
+        "observed_fuel": 114336889,
+        "stage_observations": null,
+        "stdout_bytes": null,
+        "stdout_sha256": null,
+        "observed_checks": {
+          "terminal_success": true,
+          "stdout_truncated": false,
+          "receipt_same_attempt": true,
+          "stop_observed": null
+        }
+      }
+    },
+    {
+      "id": "umap-fuzzy-graph-only",
+      "source": {
+        "kind": "source_file",
+        "path": "sites/l1/examples/wasi_umap_fuzzy_graph.py",
+        "bytes": 3273,
+        "sha256": "3d40078edae73b52af5166569a166f2364cd542a081afd48e62a879e200a6808"
+      },
+      "builtins": {
+        "numpy": "2.5.4"
+      },
+      "required_artifacts": [],
+      "expect": {
+        "metrics": {
+          "input_shape": [
+            96,
+            6
+          ],
+          "directed_graph_entries": 1180,
+          "canonical_graph_sha256": null,
+          "n_neighbors": 10,
+          "seed": 11
+        },
+        "metrics_kind": "observed",
+        "unreported": [
+          "canonical_graph_sha256"
+        ]
+      },
+      "limits": "Only the graph, not an embedding or UMAP API.",
+      "label": "UMAP fuzzy graph stage",
+      "run": {
+        "tool": "runner_submit_site_wasi",
+        "execution_plan": "single_reviewed_submit",
+        "staging": "no_extra_asset_registration",
+        "expected_state": "succeeded",
+        "expected_stop_observed": true,
+        "expected_exit_code": 0,
+        "expected_complete_stdout": true
+      },
+      "evidence": {
+        "scope": "hosted_exact_fixture_observed",
+        "evidence_file": "sites/l1/examples/README.md",
+        "evidence_line": 21,
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "statement": "Fixed 96×6 input, 1,180 directed entries, canonical graph digest independently matched. Graph only; not an embedding.",
+        "guest_ms": 2105,
+        "observed_fuel": 116151338,
+        "stage_observations": null,
+        "stdout_bytes": null,
+        "stdout_sha256": null,
+        "observed_checks": {
+          "terminal_success": true,
+          "stdout_truncated": false,
+          "receipt_same_attempt": true,
+          "stop_observed": null
+        }
+      }
+    },
+    {
+      "id": "bounded-umap-hdbscan-pipeline",
+      "source": {
+        "kind": "source_file",
+        "path": "sites/l1/examples/wasi_umap_hdbscan_fixture.py",
+        "bytes": 12154,
+        "sha256": "371405fbc15539455b2f3c3c1fc797625bd4f072857585e2cacb37e5b065af80"
+      },
+      "builtins": {
+        "numpy": "2.5.4"
+      },
+      "required_artifacts": [],
+      "expect": {
+        "metrics": {
+          "embedding_shape": [
+            96,
+            2
+          ],
+          "epochs": 80,
+          "trustworthiness_display": 0.9426373,
+          "legacy_display": 0.950071,
+          "clusters": 3,
+          "ari": 1,
+          "noise": 0
+        },
+        "metrics_kind": "rounded_observed"
+      },
+      "limits": "Bounded reproduction, not bit parity or UMAP/HDBSCAN package/API equivalence.",
+      "label": "Bounded UMAP → HDBSCAN",
+      "run": {
+        "tool": "runner_submit_site_wasi",
+        "execution_plan": "single_reviewed_submit",
+        "staging": "no_extra_asset_registration",
+        "expected_state": "succeeded",
+        "expected_stop_observed": true,
+        "expected_exit_code": 0,
+        "expected_complete_stdout": true
+      },
+      "evidence": {
+        "scope": "hosted_exact_fixture_observed",
+        "evidence_file": "sites/l1/examples/README.md",
+        "evidence_line": 22,
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "statement": "Same legacy synthetic input; 80 epochs, output 96×2, trustworthiness .9426373, 3 clusters, ARI 1, noise 0. Legacy trustworthiness was .9500710, so neither bit parity nor library/API equivalence is claimed.",
+        "guest_ms": 671,
+        "observed_fuel": 416583748,
+        "stage_observations": null,
+        "stdout_bytes": null,
+        "stdout_sha256": null,
+        "observed_checks": {
+          "terminal_success": true,
+          "stdout_truncated": false,
+          "receipt_same_attempt": true,
+          "stop_observed": null
+        }
+      }
+    },
+    {
+      "id": "normal-variational-objective",
+      "source": {
+        "kind": "source_file",
+        "path": "sites/l1/examples/wasi_normal_vi.py",
+        "bytes": 2060,
+        "sha256": "f92c317669bde2503f39bd4e7c79709e224c3118dcaffc75a625bfc3b5ef34c6"
+      },
+      "builtins": {
+        "scipy": "1.18.1"
+      },
+      "required_artifacts": [],
+      "expect": {
+        "metrics": {
+          "mean": 0.25,
+          "variance": 0.5,
+          "elbo_display": -1.328012123485
+        },
+        "metrics_kind": "rounded_observed"
+      },
+      "limits": "Fixed Gaussian objective only; not a NumPyro/JAX port.",
+      "label": "Fixed normal variational objective",
+      "run": {
+        "tool": "runner_submit_site_wasi",
+        "execution_plan": "single_reviewed_submit",
+        "staging": "no_extra_asset_registration",
+        "expected_state": "succeeded",
+        "expected_stop_observed": true,
+        "expected_exit_code": 0,
+        "expected_complete_stdout": true
+      },
+      "evidence": {
+        "scope": "hosted_exact_fixture_observed",
+        "evidence_file": "sites/l1/examples/README.md",
+        "evidence_line": 23,
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "statement": "Same Gaussian objective from the old NumPyro fixture; analytic and searched optimum agree: mean .25, variance .5, ELBO −1.328012123485. Not a NumPyro/JAX runtime.",
+        "guest_ms": 619,
+        "observed_fuel": 393071049,
+        "stage_observations": null,
+        "stdout_bytes": null,
+        "stdout_sha256": null,
+        "observed_checks": {
+          "terminal_success": true,
+          "stdout_truncated": false,
+          "receipt_same_attempt": true,
+          "stop_observed": null
+        }
+      }
+    },
+    {
+      "id": "two-stage-calibration",
+      "source": {
+        "kind": "offline_workflow_source",
+        "path": "sites/l1/examples/calibration/calibration.py",
+        "bytes": 5890,
+        "sha256": "b090f4b69aeef1aad983856ac0606b3e21131c2bff3e951bf05e8189ccb7aa7b",
+        "spec_builder": {
+          "path": "sites/l1/examples/calibration/make_workflow.py",
+          "bytes": 2235,
+          "sha256": "8f9fce69aa643700960769bd6a5a9f9dd3d36aa5c6992dbbe96cbee900fe9e1e"
+        },
+        "planner": {
+          "path": "dispatch/workflow_plan.py",
+          "bytes": 20193,
+          "sha256": "948dfaa61089afb19514e8efe3cd0752826357597baaeaaf764278380fc11c6f"
+        },
+        "source_suffixes": [
+          {
+            "step": "fit",
+            "suffix": "\nfit()\n",
+            "source_sha256": "08e3b8792ecc867553438a1385e0a51d3c299259de8328aee99103d1515b764c",
+            "bytes": 5897
+          },
+          {
+            "step": "predict",
+            "suffix": "\npredict()\n",
+            "source_sha256": "03a54793d2ab1ee25a46f04a39fb21d7e200c261dc5502788346989ef6f2c0cb",
+            "bytes": 5901
+          }
+        ]
+      },
+      "builtins": {},
+      "required_artifacts": [
+        "calibration_measurements",
+        "calibration_blind"
+      ],
+      "expect": {
+        "metrics": {
+          "calibration_samples": 12,
+          "blind_points": 3,
+          "outside_individual_prediction95": 1,
+          "fit_replays_observed": 0
+        },
+        "named_outputs": [
+          {
+            "step": "fit",
+            "name": "moments",
+            "bytes": 88,
+            "sha256": "5db4d6ab1ad2e0dfae436050079a46cd22074fd7244905befdd311d9cde675e2"
+          },
+          {
+            "step": "fit",
+            "name": "fit",
+            "bytes": 305,
+            "sha256": "71cffe632c4dcd08e14e4971539054f9cb4e4ab6aa2b9d4f7deb0a09f2e75930"
+          },
+          {
+            "step": "predict",
+            "name": "validation",
+            "bytes": 808,
+            "sha256": "a77ad35d28ee15cf713cf9d30184c170e1dfc891c93bbb7c6674664c24765ae8"
+          }
+        ]
+      },
+      "limits": "Second job reuses exact named outputs; not VM snapshot/resume or general sensor failure detection.",
+      "recipe_path": "sites/l1/examples/calibration/README.md",
+      "workflow": {
+        "steps": [
+          {
+            "id": "fit",
+            "named_inputs": [
+              {
+                "name": "measurements",
+                "dataset_id": "7dd850835b61380de500f761ce4f8dc58df1743a6b2f75b1b397e44199228234",
+                "offset": 0,
+                "length": 137,
+                "sha256": "7dd850835b61380de500f761ce4f8dc58df1743a6b2f75b1b397e44199228234"
+              }
+            ],
+            "outputs": [
+              {
+                "name": "moments",
+                "max_bytes": 88
+              },
+              {
+                "name": "fit",
+                "max_bytes": 512
+              }
+            ]
+          },
+          {
+            "id": "predict",
+            "needs": [
+              "fit"
+            ],
+            "named_inputs": [
+              {
+                "name": "moments",
+                "from_step": "fit",
+                "output": "moments"
+              },
+              {
+                "name": "fit",
+                "from_step": "fit",
+                "output": "fit"
+              },
+              {
+                "name": "blind",
+                "dataset_id": "606069d795b50a51920b4b8195944b702d20610f9eacb0c2c103c510179b8997",
+                "offset": 0,
+                "length": 54,
+                "sha256": "606069d795b50a51920b4b8195944b702d20610f9eacb0c2c103c510179b8997"
+              }
+            ],
+            "outputs": [
+              {
+                "name": "validation",
+                "max_bytes": 2048
+              }
+            ]
+          }
+        ],
+        "staging": "persist verified first receipt and retrieve/hash both named outputs before planning second submission"
+      },
+      "label": "Two-stage calibration",
+      "run": {
+        "tool": "runner_submit_site_wasi",
+        "execution_plan": "existing_workflow_plan",
+        "staging": "verify_or_register_exact_assets_on_authorized_site",
+        "expected_state": "succeeded",
+        "expected_stop_observed": true,
+        "expected_exit_code": 0,
+        "expected_complete_stdout": true
+      },
+      "evidence": {
+        "scope": "hosted_exact_fixture_observed",
+        "evidence_file": "sites/l1/examples/README.md",
+        "evidence_line": 24,
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "statement": "Fit 12 points and preserve 2 named files. A new job without the original measurements reused their exact bytes to compute 3 prediction intervals and flag 1 outside; 808-byte validation matched the independent oracle.",
+        "guest_ms": null,
+        "observed_fuel": null,
+        "stage_observations": [
+          {
+            "step": "fit",
+            "observed_fuel": 46249999,
+            "guest_ms": null
+          },
+          {
+            "step": "predict",
+            "observed_fuel": 46263918,
+            "guest_ms": null
+          }
+        ],
+        "stdout_bytes": null,
+        "stdout_sha256": null,
+        "observed_checks": {
+          "terminal_success": true,
+          "stdout_truncated": false,
+          "receipt_same_attempt": true,
+          "stop_observed": true
+        }
+      }
+    },
+    {
+      "id": "munkres-minimum-assignment",
+      "source": {
+        "kind": "generated_case_source",
+        "bytes": 198,
+        "sha256": "389f8785ecc7b31850fd7e0e886c76492afd820e27302d60e2634613cc1332c3",
+        "generator": {
+          "path": "recovery/library-compat/prepare_extra_canaries.py",
+          "bytes": 6111,
+          "sha256": "c3e105573bfe65fab98e2c404f77bffe57fcbf3770ffb06d1fe52ac3857886bb"
+        },
+        "generated_case": {
+          "file": "extra-cases.json",
+          "name": "munkres",
+          "field": "code"
+        },
+        "append_trailing_lf": false
+      },
+      "builtins": {},
+      "required_artifacts": [
+        "munkres"
+      ],
+      "expect": {
+        "metrics": {
+          "minimum_assignment_cost": 9
+        },
+        "stdout_reference": {
+          "text": "munkres ok\n",
+          "sha256": "aff784456a274f735c75769397e3d04ad92844f50cbd2c0fcc739b736daa1c20",
+          "bytes": 11,
+          "proof": "hosted_fixed"
+        }
+      },
+      "limits": "Exact 3x3 fixture only, not a general max-size assessment.",
+      "label": "Fixed Munkres 1.1.4 assignment",
+      "run": {
+        "tool": "runner_submit_site_wasi",
+        "execution_plan": "single_reviewed_submit",
+        "staging": "verify_or_register_exact_assets_on_authorized_site",
+        "expected_state": "succeeded",
+        "expected_stop_observed": true,
+        "expected_exit_code": 0,
+        "expected_complete_stdout": true
+      },
+      "evidence": {
+        "scope": "hosted_exact_fixture_observed",
+        "evidence_file": "sites/l1/examples/README.md",
+        "evidence_line": 39,
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "statement": "Same historical input and exact bundle `f7353079fc65cf6b2a05307da94657bbf2bb90488fcceeb0e4e66a2523bbf696`; minimum cost 9",
+        "guest_ms": 2735,
+        "observed_fuel": 81341733,
+        "stage_observations": null,
+        "stdout_bytes": 11,
+        "stdout_sha256": "aff784456a274f735c75769397e3d04ad92844f50cbd2c0fcc739b736daa1c20",
+        "observed_checks": {
+          "terminal_success": true,
+          "stdout_truncated": false,
+          "receipt_same_attempt": true,
+          "stop_observed": true
+        }
+      }
+    },
+    {
+      "id": "arviz-shortest-sample-interval",
+      "source": {
+        "kind": "source_file",
+        "path": "sites/l1/examples/wasi_hdi_shortest.py",
+        "bytes": 2011,
+        "sha256": "59edff4c4dc0ed665855caa85bce2dd756e49040ed30286de9811234e2b52aa1"
+      },
+      "builtins": {},
+      "required_artifacts": [],
+      "expect": {
+        "metrics": {
+          "arviz_0_21_0_historical": [
+            0,
+            8
+          ],
+          "irregular": [
+            0,
+            1
+          ],
+          "single": [
+            7,
+            7
+          ]
+        },
+        "metrics_kind": "fixed_fixture_reference",
+        "stdout_reference": {
+          "text": "{\"arviz_0_21_0_historical\":[0.0,8.0],\"irregular\":[0.0,1.0],\"single\":[7.0,7.0]}\n",
+          "bytes": 79,
+          "sha256": "127e1a661f0d55314f9cd4221e57453548aca8c35658509c8a98ed5c70864ff6",
+          "proof": "local_reference"
+        },
+        "fixture_inputs": {
+          "historical": {
+            "samples": "integers 0 through 9, cast to float",
+            "mass": 0.8
+          },
+          "irregular": {
+            "samples": [
+              9,
+              0,
+              0.25,
+              1,
+              0.5,
+              10
+            ],
+            "mass": 0.5
+          },
+          "singleton": {
+            "samples": [
+              7
+            ],
+            "mass": 0.8
+          }
+        }
+      },
+      "limits": "Finite scalar noncircular one-interval case only, 1–4,096 samples; first equal-width sorted interval. Not an ArviZ package port.",
+      "label": "Fixed ArviZ HDI workload",
+      "run": {
+        "tool": "runner_submit_site_wasi",
+        "execution_plan": "single_reviewed_submit",
+        "staging": "no_extra_asset_registration",
+        "expected_state": "succeeded",
+        "expected_stop_observed": true,
+        "expected_exit_code": 0,
+        "expected_complete_stdout": true
+      },
+      "evidence": {
+        "scope": "hosted_exact_fixture_observed",
+        "evidence_file": "sites/l1/examples/README.md",
+        "evidence_line": 25,
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "statement": "Old ArviZ 0.21.0 shortest-interval fixture returns [0,8] for [0,…,9]; tie and irregular/singleton cases checked. Not ArviZ package parity.",
+        "guest_ms": 2657,
+        "observed_fuel": 41348795,
+        "stage_observations": null,
+        "stdout_bytes": null,
+        "stdout_sha256": null,
+        "observed_checks": {
+          "terminal_success": true,
+          "stdout_truncated": false,
+          "receipt_same_attempt": true,
+          "stop_observed": null
+        }
+      }
+    },
+    {
+      "id": "neutral-h2-sto3g-rhf",
+      "source": {
+        "kind": "source_file",
+        "path": "sites/l1/examples/wasi_rhf_h2.py",
+        "bytes": 5099,
+        "sha256": "1e40066e420419674e1a4218f66161ec8b1e7ec31c9193107c9548bb1ebe9c75"
+      },
+      "builtins": {},
+      "required_artifacts": [],
+      "expect": {
+        "metrics": {
+          "angstrom": 0.74,
+          "basis": "STO-3G",
+          "basis_functions": 2,
+          "charge": 0,
+          "spin": 0,
+          "converged": true,
+          "cycles": 47,
+          "energy_hartree": -1.1167593073964
+        },
+        "metrics_kind": "fixed_input_and_rounded_observed_metrics",
+        "display_absolute_tolerance": 5e-12,
+        "stdout_reference": {
+          "text": "{\"angstrom\":0.74,\"basis\":\"STO-3G\",\"basis_functions\":2,\"charge\":0,\"converged\":true,\"core_00\":-1.1209594562921,\"cycles\":47,\"density_residual\":9e-13,\"distance_bohr\":1.3983973321781,\"electronic_hartree\":-1.8318636464775,\"electrons\":2.0,\"energy_hartree\":-1.1167593073964,\"eri_independent\":[0.7746059439199,0.5699948822432,0.4445911237331,0.2975905509492],\"idempotency_2P\":0.0,\"method\":\"RHF\",\"mo_energy\":[-0.5785538598315,0.6711434919142],\"molecule\":\"H2\",\"nuclear_hartree\":0.7151043390811,\"overlap_01\":0.6598731217727,\"residual_fps_spf\":1e-13,\"spin\":0}\n",
+          "bytes": 547,
+          "sha256": "2db2b1bdbf6c52c992ff5f433d7b47fcb4e49ee707d7084b6aaad823a9d9e8aa",
+          "proof": "local_reference"
+        }
+      },
+      "limits": "Neutral H₂, two contracted orbitals; bounded 0.35–1.40 Å domain and at most 96 SCF cycles. Not PySCF package/API parity or general electronic structure.",
+      "label": "H₂ STO-3G RHF",
+      "run": {
+        "tool": "runner_submit_site_wasi",
+        "execution_plan": "single_reviewed_submit",
+        "staging": "no_extra_asset_registration",
+        "expected_state": "succeeded",
+        "expected_stop_observed": true,
+        "expected_exit_code": 0,
+        "expected_complete_stdout": true
+      },
+      "evidence": {
+        "scope": "hosted_exact_fixture_observed",
+        "evidence_file": "sites/l1/examples/README.md",
+        "evidence_line": 26,
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "statement": "Old 0.74 Å neutral H₂ fixture, actual Gaussian integrals and 47 SCF updates; energy −1.1167593073964 Hartree. No PySCF API claim.",
+        "guest_ms": 1487,
+        "observed_fuel": 43240784,
+        "stage_observations": null,
+        "stdout_bytes": null,
+        "stdout_sha256": null,
+        "observed_checks": {
+          "terminal_success": true,
+          "stdout_truncated": false,
+          "receipt_same_attempt": true,
+          "stop_observed": null
+        }
+      }
+    },
+    {
+      "id": "emcee-fixed-metropolis",
+      "source": {
+        "kind": "source_file",
+        "path": "sites/l1/examples/wasi_emcee_metropolis.py",
+        "bytes": 2817,
+        "sha256": "30992b3f3e28353e4661f7f21e1742133285cf1614cbe8a0d24601b03847f2c8"
+      },
+      "builtins": {
+        "numpy": "2.5.4"
+      },
+      "required_artifacts": [
+        "emcee_3_1_6"
+      ],
+      "expect": {
+        "metrics": {
+          "version": "3.1.6",
+          "kernel": "unit_gaussian_random_walk_mh",
+          "warmup": 20,
+          "retained_shape": [
+            1,
+            20
+          ],
+          "seed": 12,
+          "accepted": 24,
+          "rejected": 16,
+          "retained_f64le_bytes": 160
+        },
+        "metrics_kind": "fixed_input_and_observed_counts",
+        "validation": "Recompute SHA-256 from all 20 retained draws encoded as one row of contiguous little-endian float64, compare to the printed digest. The published matrix does not give the digest value.",
+        "retained_f64le_sha256_reference": null
+      },
+      "limits": "One fixed seed, unit symmetric proposal, and one chain; not PyMC package/API or convergence for other settings.",
+      "label": "Fixed random-walk Metropolis",
+      "run": {
+        "tool": "runner_submit_site_wasi",
+        "execution_plan": "single_reviewed_submit",
+        "staging": "verify_or_register_exact_assets_on_authorized_site",
+        "expected_state": "succeeded",
+        "expected_stop_observed": true,
+        "expected_exit_code": 0,
+        "expected_complete_stdout": true
+      },
+      "evidence": {
+        "scope": "hosted_exact_fixture_observed",
+        "evidence_file": "sites/l1/examples/README.md",
+        "evidence_line": 27,
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "statement": "Exact emcee 3.1.6 ZIP; 20 warmup + 20 retained, 24 accepts/16 rejects; recomputed SHA-256 of all 160 retained bytes. Kernel reproduction, not PyMC compatibility.",
+        "guest_ms": 2743,
+        "observed_fuel": 186137210,
+        "stage_observations": null,
+        "stdout_bytes": null,
+        "stdout_sha256": null,
+        "observed_checks": {
+          "terminal_success": true,
+          "stdout_truncated": false,
+          "receipt_same_attempt": true,
+          "stop_observed": null
+        }
+      }
+    },
+    {
+      "id": "web-mercator-rectangle-overlap",
+      "source": {
+        "kind": "source_file",
+        "path": "sites/l1/examples/wasi_webmerc_rectangle.py",
+        "bytes": 1951,
+        "sha256": "694895a5a7d92a8200c2363b7f6bb223186488a2ebc64234a8318b041dc4a489"
+      },
+      "builtins": {},
+      "required_artifacts": [],
+      "expect": {
+        "metrics": {
+          "source_crs": "EPSG:4326",
+          "target_crs": "EPSG:3857",
+          "axis_order": "longitude,latitude",
+          "input_degrees": [
+            1,
+            0
+          ],
+          "xy_m": [
+            111319.49079327357,
+            0
+          ],
+          "rectangle_overlap_area": 1,
+          "non_equatorial_control": {
+            "input_degrees": [
+              2,
+              49
+            ],
+            "xy_m": [
+              222638.98158655,
+              6274861.39400658
+            ]
+          }
+        },
+        "metrics_kind": "fixed_observed_fixture_plus_local_non_equatorial_numeric_reference",
+        "meter_absolute_tolerance": 0.000001,
+        "stdout_reference": {
+          "text": "{\"axis_order\":\"longitude,latitude\",\"input_degrees\":[1,0],\"non_equatorial_control\":{\"input_degrees\":[2,49],\"xy_m\":[222638.98158655,6274861.39400658]},\"rectangle_overlap_area\":1,\"scope\":\"bounded_spherical_web_mercator_and_planar_rectangle\",\"source_crs\":\"EPSG:4326\",\"target_crs\":\"EPSG:3857\",\"xy_m\":[111319.49079327357,0.0]}\n",
+          "bytes": 321,
+          "sha256": "204c31575fa2235ac0fa3f0a9482b956153fa5688f44befe0cc47c2e89b6d6a6",
+          "proof": "local_reference"
+        }
+      },
+      "limits": "Longitude-first 4326→3857 inside square web-map domain and planar axis-aligned rectangle intersection only, not arbitrary CRS, general geometry, or PROJ/Shapely/GEOS APIs.",
+      "label": "Web Mercator and rectangle intersection",
+      "run": {
+        "tool": "runner_submit_site_wasi",
+        "execution_plan": "single_reviewed_submit",
+        "staging": "no_extra_asset_registration",
+        "expected_state": "succeeded",
+        "expected_stop_observed": true,
+        "expected_exit_code": 0,
+        "expected_complete_stdout": true
+      },
+      "evidence": {
+        "scope": "hosted_exact_fixture_observed",
+        "evidence_file": "sites/l1/examples/README.md",
+        "evidence_line": 28,
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "statement": "Legacy EPSG:4326→EPSG:3857 [111319.49079327357, 0] m and exact overlap 1; independent control at 49°N. Not generic CRS/GEOS/PROJ compatibility.",
+        "guest_ms": 2889,
+        "observed_fuel": 41366533,
+        "stage_observations": null,
+        "stdout_bytes": null,
+        "stdout_sha256": null,
+        "observed_checks": {
+          "terminal_success": true,
+          "stdout_truncated": false,
+          "receipt_same_attempt": true,
+          "stop_observed": null
+        }
+      }
+    },
+    {
+      "id": "ase-325-cu-fcc-emt",
+      "source": {
+        "kind": "source_file",
+        "path": "sites/l1/examples/wasi_ase_cu_emt.py",
+        "bytes": 1338,
+        "sha256": "3ca64ff6665d329d54140d2b2db966d293dea671915fa1652f2a42fa8cd01419"
+      },
+      "builtins": {
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "required_artifacts": [
+        "ase_3_25_0_cu_emt"
+      ],
+      "expect": {
+        "metrics": {
+          "atoms": 4,
+          "energy_ev": -0.02675507,
+          "max_force_ev_a": 0,
+          "mic_a": 2.54558441,
+          "pbc": [
+            true,
+            true,
+            true
+          ],
+          "volume_a3": 46.656
+        },
+        "metrics_kind": "rounded_observed_and_source_invariants",
+        "validation": "Verify exact directory payload digest and in-guest ASE version/path/__init__.py SHA before accepting the recorded fixed Cu fcc EMT outcome. No host paths mounted.",
+        "stdout_reference": {
+          "text": "{\"atoms\":4,\"energy_ev\":-0.02675507,\"max_force_ev_a\":0.0,\"mic_a\":2.54558441,\"pbc\":[true,true,true],\"volume_a3\":46.656}",
+          "sha256": "6cf87cfafffe292ba00409ab1681a92b25ccc9cfc333c01870b9b7c016de7bbd",
+          "bytes": 117,
+          "proof": "hosted_fixed"
+        }
+      },
+      "limits": "Official ASE 3.25.0 sources for a specific Cu fcc EMT fixture, not the full distribution or a general ASE/API parity claim.",
+      "label": "Official ASE 3.25.0 Cu EMT",
+      "run": {
+        "tool": "runner_submit_site_wasi",
+        "execution_plan": "single_reviewed_submit",
+        "staging": "verify_or_register_exact_assets_on_authorized_site",
+        "expected_state": "succeeded",
+        "expected_stop_observed": true,
+        "expected_exit_code": 0,
+        "expected_complete_stdout": true
+      },
+      "evidence": {
+        "scope": "hosted_exact_fixture_observed",
+        "evidence_file": "sites/l1/examples/README.md",
+        "evidence_line": 29,
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "statement": "Old `bulk('Cu','fcc',a=3.6,cubic=True)` + EMT; four Cu atoms, E −0.02675507 eV, force zero at reported precision, MIC 2.54558441 Å, volume 46.656 Å³.",
+        "guest_ms": 726,
+        "observed_fuel": 567818797,
+        "stage_observations": null,
+        "stdout_bytes": 117,
+        "stdout_sha256": "6cf87cfafffe292ba00409ab1681a92b25ccc9cfc333c01870b9b7c016de7bbd",
+        "observed_checks": {
+          "terminal_success": true,
+          "stdout_truncated": false,
+          "receipt_same_attempt": true,
+          "stop_observed": true
+        },
+        "exact_output_evidence": {
+          "path": "docs/lx-compatibility.json",
+          "json_pointer": "/hosted_fixture_evidence/3"
+        }
+      }
+    },
+    {
+      "id": "closed-two-level-state-evolution",
+      "source": {
+        "kind": "source_file",
+        "path": "sites/l1/examples/wasi_qubit_fixed.py",
+        "bytes": 1459,
+        "sha256": "d970139dfaebd12928d8b0906ecbffa8bcbf7de2ff8afe7b3a648f433c6f037a"
+      },
+      "builtins": {},
+      "required_artifacts": [],
+      "expect": {
+        "metrics": {
+          "scope": "original_constant_hamiltonian_closed_two_level_case",
+          "hbar": 1,
+          "h_matrix": [
+            [
+              0,
+              0.5
+            ],
+            [
+              0.5,
+              0
+            ]
+          ],
+          "observable_z_matrix": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              -1
+            ]
+          ],
+          "times": [
+            0,
+            3.141592653589793
+          ],
+          "z_expect": [
+            1,
+            -1
+          ],
+          "state_norm_squared": [
+            1,
+            1
+          ],
+          "state_at_pi_re_im": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              -1
+            ]
+          ],
+          "midpoint_re_im": [
+            [
+              0.70710678118655,
+              0
+            ],
+            [
+              0,
+              -0.70710678118655
+            ]
+          ]
+        },
+        "metrics_kind": "fixed_fixture_observed_and_byte_verified",
+        "stdout_reference": {
+          "text": "{\"h_matrix\":[[0.0,0.5],[0.5,0.0]],\"hbar\":1,\"midpoint_re_im\":[[0.70710678118655,0.0],[0.0,-0.70710678118655]],\"observable_z_matrix\":[[1.0,0.0],[0.0,-1.0]],\"scope\":\"original_constant_hamiltonian_closed_two_level_case\",\"state_at_pi_re_im\":[[0.0,0.0],[0.0,-1.0]],\"state_norm_squared\":[1.0,1.0],\"times\":[0.0,3.141592653589793],\"z_expect\":[1.0,-1.0]}\n",
+          "bytes": 345,
+          "sha256": "80362eb899ef18b95a24180a6cfbd33b2dc50a3a8915a4ca19b8ad45e8a5ccb1",
+          "proof": "hosted_fixed"
+        }
+      },
+      "limits": "Time-independent H=σx/2 and pure starting state |0> for t∈[0,π] in units ℏ=1. Not a solver for general Hamiltonians, open-system dynamics, or the QuTiP API.",
+      "label": "Closed two-level state evolution",
+      "run": {
+        "tool": "runner_submit_site_wasi",
+        "execution_plan": "single_reviewed_submit",
+        "staging": "no_extra_asset_registration",
+        "expected_state": "succeeded",
+        "expected_stop_observed": true,
+        "expected_exit_code": 0,
+        "expected_complete_stdout": true
+      },
+      "evidence": {
+        "scope": "hosted_exact_fixture_observed",
+        "evidence_file": "sites/l1/examples/README.md",
+        "evidence_line": 30,
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "statement": "Old constant H=σx/2 with initial state ∣0⟩ reproduces σz expectation [1,−1]; midpoint amplitudes and norm checked. Not the QuTiP solver API.",
+        "guest_ms": 1451,
+        "observed_fuel": 41419086,
+        "stage_observations": null,
+        "stdout_bytes": 345,
+        "stdout_sha256": "80362eb899ef18b95a24180a6cfbd33b2dc50a3a8915a4ca19b8ad45e8a5ccb1",
+        "observed_checks": {
+          "terminal_success": true,
+          "stdout_truncated": false,
+          "receipt_same_attempt": true,
+          "stop_observed": true
+        },
+        "exact_output_evidence": {
+          "scope": "original read-only hosted receipt verified; exact retained byte count and SHA-256 match an independent local run of the full pinned fixture source",
+          "raw_receipt_included": false
+        }
+      }
+    },
+    {
+      "id": "full-factorial-two-factor",
+      "source": {
+        "kind": "source_file",
+        "path": "sites/l1/examples/wasi_doe_fullfact_fixed.py",
+        "bytes": 883,
+        "sha256": "31fe9af2b53c5d603374006187560bd6b10860784baeb828e23f4bd52e866f71"
+      },
+      "builtins": {},
+      "required_artifacts": [],
+      "expect": {
+        "metrics": {
+          "shape": [
+            6,
+            2
+          ],
+          "rows": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "f64le_bytes": 96,
+          "f64le_sha256": "4e09fca913200e58ebba20334e6c1fa560fd1b11601874406853613a7637f8a7"
+        },
+        "metrics_kind": "fixed_fixture_observed_and_byte_verified",
+        "stdout_reference": {
+          "text": "{\"f64le_bytes\":96,\"f64le_sha256\":\"4e09fca913200e58ebba20334e6c1fa560fd1b11601874406853613a7637f8a7\",\"rows\":[[0.0,0.0],[1.0,0.0],[0.0,1.0],[1.0,1.0],[0.0,2.0],[1.0,2.0]],\"shape\":[6,2]}\n",
+          "bytes": 184,
+          "sha256": "71068d4d2d7d53f6d41bf8b278834f9a1dc8189a1edb51a06b1a3df60ed4ef90",
+          "proof": "hosted_fixed"
+        },
+        "validation": "Serialize the six rows in their stated order as row-major little-endian float64. Factor 0 varies fastest; compare all 96 bytes via the recorded SHA-256."
+      },
+      "limits": "Fixed two-factor [2,3] grid and legacy order only; not a general pyDOE3 module.",
+      "label": "Two-factor full factorial design",
+      "run": {
+        "tool": "runner_submit_site_wasi",
+        "execution_plan": "single_reviewed_submit",
+        "staging": "no_extra_asset_registration",
+        "expected_state": "succeeded",
+        "expected_stop_observed": true,
+        "expected_exit_code": 0,
+        "expected_complete_stdout": true
+      },
+      "evidence": {
+        "scope": "hosted_exact_fixture_observed",
+        "evidence_file": "sites/l1/examples/README.md",
+        "evidence_line": 31,
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "statement": "All six ordered rows match the prior pyDOE3 `[2,3]` fixture, 96 canonical bytes.",
+        "guest_ms": 727,
+        "observed_fuel": 41870578,
+        "stage_observations": null,
+        "stdout_bytes": 184,
+        "stdout_sha256": "71068d4d2d7d53f6d41bf8b278834f9a1dc8189a1edb51a06b1a3df60ed4ef90",
+        "observed_checks": {
+          "terminal_success": true,
+          "stdout_truncated": false,
+          "receipt_same_attempt": true,
+          "stop_observed": true
+        },
+        "exact_output_evidence": {
+          "scope": "original read-only hosted receipt verified; exact retained byte count and SHA-256 match an independent local run of the full pinned fixture source",
+          "raw_receipt_included": false
+        }
+      }
+    },
+    {
+      "id": "classic-latin-hypercube-seed4",
+      "source": {
+        "kind": "source_file",
+        "path": "sites/l1/examples/wasi_doe_lhs_fixed.py",
+        "bytes": 1515,
+        "sha256": "5db1d400fa9313e0ac28c5f335bad561640bc4c6d30e92328c4dd69491262c3f"
+      },
+      "builtins": {
+        "numpy": "2.5.4"
+      },
+      "required_artifacts": [],
+      "expect": {
+        "metrics": {
+          "shape": [
+            8,
+            3
+          ],
+          "seed": 4,
+          "f64le_bytes": 192,
+          "f64le_sha256": "d9eaa362e54cdb8ac670e774e0cf2e34330467286eeb6c918a21becd17678efe"
+        },
+        "metrics_kind": "fixed_fixture_observed_and_byte_verified",
+        "stdout_reference": {
+          "text": "{\"f64le_bytes\":192,\"f64le_sha256\":\"d9eaa362e54cdb8ac670e774e0cf2e34330467286eeb6c918a21becd17678efe\",\"rows\":[[0.4293489415505557,0.06840403114696529,0.6733214103304537],[0.6078741544499028,0.6229250846469141,0.9832861623227123],[0.7555200072414374,0.21221610307465885,0.3997106343250316],[0.9936221633476954,0.6261232622084444,0.5204802801755873],[0.12087872987670958,0.8695816209642795,0.8045183308599747],[0.2143519992092956,0.9732882482418826,0.12158554499561054],[0.6996667429916074,0.25077878190057373,0.15201118694754706],[0.3720343068470302,0.47242286522421906,0.2816227952979305]],\"seed\":4,\"shape\":[8,3]}\n",
+          "bytes": 613,
+          "sha256": "7fbd2e25eeaf107d6a9ade0c2d1ab0efd807385f56b6bf1d3efbce1d2a917b37",
+          "proof": "hosted_fixed"
+        },
+        "validation": "Read the 8×3 rows; each column must fill eight unique strata in [0,1), and the row-major little-endian float64 representation must give the recorded 192-byte digest."
+      },
+      "limits": "Exact NumPy MT19937 RandomState seed=4 classical LHS for eight samples and three variables; not other pyDOE3 algorithms, criteria, or APIs.",
+      "label": "Classic Latin hypercube",
+      "run": {
+        "tool": "runner_submit_site_wasi",
+        "execution_plan": "single_reviewed_submit",
+        "staging": "no_extra_asset_registration",
+        "expected_state": "succeeded",
+        "expected_stop_observed": true,
+        "expected_exit_code": 0,
+        "expected_complete_stdout": true
+      },
+      "evidence": {
+        "scope": "hosted_exact_fixture_observed",
+        "evidence_file": "sites/l1/examples/README.md",
+        "evidence_line": 32,
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "statement": "Old pyDOE3 seed 4 fixture: all 24 coordinates and eight strata per column match, 192 canonical bytes. This does not import pyDOE3.",
+        "guest_ms": 2172,
+        "observed_fuel": 112301491,
+        "stage_observations": null,
+        "stdout_bytes": 613,
+        "stdout_sha256": "7fbd2e25eeaf107d6a9ade0c2d1ab0efd807385f56b6bf1d3efbce1d2a917b37",
+        "observed_checks": {
+          "terminal_success": true,
+          "stdout_truncated": false,
+          "receipt_same_attempt": true,
+          "stop_observed": true
+        },
+        "exact_output_evidence": {
+          "scope": "original read-only hosted receipt verified; exact retained byte count and SHA-256 match an independent local run of the full pinned fixture source",
+          "raw_receipt_included": false
+        }
+      }
+    },
+    {
+      "id": "gaussian-reflect-and-fixed-derivative",
+      "source": {
+        "kind": "source_file",
+        "path": "sites/l1/examples/wasi_gaussian_fixed.py",
+        "bytes": 1288,
+        "sha256": "9619e404fcfbf9bf3ea4709f7c848f4234d7e343e1af8b9403a04f59c2628a0f"
+      },
+      "builtins": {
+        "numpy": "2.5.4"
+      },
+      "required_artifacts": [],
+      "expect": {
+        "metrics": {
+          "derivative": 4,
+          "constant": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "edge": [
+            0.640914915013,
+            0.295962573077,
+            0.058422989041,
+            0.004565692245,
+            0.000133830625
+          ]
+        },
+        "metrics_kind": "fixed_fixture_observed_and_byte_verified",
+        "stdout_reference": {
+          "text": "{\"constant\":[1.0,1.0,1.0,1.0,1.0],\"derivative\":4.0,\"edge\":[0.640914915013,0.295962573077,0.058422989041,0.004565692245,0.000133830625]}",
+          "bytes": 135,
+          "sha256": "adc823437ee816eb8c8ac29fc8c9b7ce8e65254ad1dae63951c4e12a385710a2",
+          "proof": "hosted_fixed"
+        },
+        "fixture_inputs": {
+          "sigma": 1,
+          "radius": 4,
+          "truncate": 4,
+          "derivative_function": "x^2",
+          "derivative_at_x": 2,
+          "central_half_step": 0.5,
+          "boundary": "endpoint-duplicating reflection (NumPy symmetric, not NumPy reflect)"
+        }
+      },
+      "limits": "Only one-dimensional order-0 sigma=1, truncate=4 reflection on finite vectors up to 4,096, plus one centered derivative fixture. Not scipy.ndimage or numdifftools API parity.",
+      "label": "Gaussian filter and numeric derivative",
+      "run": {
+        "tool": "runner_submit_site_wasi",
+        "execution_plan": "single_reviewed_submit",
+        "staging": "no_extra_asset_registration",
+        "expected_state": "succeeded",
+        "expected_stop_observed": true,
+        "expected_exit_code": 0,
+        "expected_complete_stdout": true
+      },
+      "evidence": {
+        "scope": "hosted_exact_fixture_observed",
+        "evidence_file": "sites/l1/examples/README.md",
+        "evidence_line": 33,
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "statement": "Fixed sigma=1 reflection and x² derivative at 2=4; five constant samples plus a boundary impulse checked. Uses NumPy, not the ndimage or numdifftools APIs.",
+        "guest_ms": 2147,
+        "observed_fuel": 102659255,
+        "stage_observations": null,
+        "stdout_bytes": 135,
+        "stdout_sha256": "adc823437ee816eb8c8ac29fc8c9b7ce8e65254ad1dae63951c4e12a385710a2",
+        "observed_checks": {
+          "terminal_success": true,
+          "stdout_truncated": false,
+          "receipt_same_attempt": true,
+          "stop_observed": true
+        },
+        "exact_output_evidence": {
+          "scope": "original read-only hosted receipt verified; exact retained byte count and SHA-256 match an independent local run of the full pinned fixture source",
+          "raw_receipt_included": false
+        }
+      }
+    },
+    {
+      "id": "official-patsy-102-design-matrix",
+      "source": {
+        "kind": "source_file",
+        "path": "sites/l1/examples/wasi_patsy_fixed.py",
+        "bytes": 467,
+        "sha256": "ae8586018a06741a20e0b4aad77e14c973279689a665080d0fc3bc1964eb132b"
+      },
+      "builtins": {
+        "numpy": "2.5.4"
+      },
+      "required_api": [
+        "patsy.dmatrix"
+      ],
+      "required_artifacts": [
+        "patsy_1_0_2"
+      ],
+      "expect": {
+        "metrics": {
+          "columns": [
+            "Intercept",
+            "x"
+          ],
+          "matrix": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        "metrics_kind": "fixed_fixture_observed_and_byte_verified",
+        "fixture_inputs": {
+          "formula": "1+x",
+          "x": [
+            1,
+            2,
+            3
+          ]
+        },
+        "validation": "Verify the exact official Patsy ZIP and package version. The expected result has an intercept column followed by x.",
+        "stdout_reference": {
+          "text": "{\"columns\":[\"Intercept\",\"x\"],\"matrix\":[[1.0,1.0],[1.0,2.0],[1.0,3.0]]}",
+          "bytes": 70,
+          "sha256": "a0c2728662a566fee4b3105e53cc8a68a3b5bb0934a36342a6290b53bb7d8653",
+          "proof": "hosted_fixed"
+        }
+      },
+      "limits": "One official Patsy 1.0.2 formula on a three-row numeric dict with the NumPy base. The separate 1.0.3 case covers the older engineering pin; neither tests general Patsy formula/data/plugin APIs.",
+      "label": "Patsy design matrix",
+      "run": {
+        "tool": "runner_submit_site_wasi",
+        "execution_plan": "single_reviewed_submit",
+        "staging": "verify_or_register_exact_assets_on_authorized_site",
+        "expected_state": "succeeded",
+        "expected_stop_observed": true,
+        "expected_exit_code": 0,
+        "expected_complete_stdout": true
+      },
+      "evidence": {
+        "scope": "hosted_exact_fixture_observed",
+        "evidence_file": "sites/l1/examples/README.md",
+        "evidence_line": 34,
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "statement": "Official Patsy 1.0.2 pure-Python wheel bundle; `dmatrix('1+x', …)` returns columns `Intercept`, `x` and all six entries of the old 3×2 matrix.",
+        "guest_ms": 1023,
+        "observed_fuel": 340140069,
+        "stage_observations": null,
+        "stdout_bytes": 70,
+        "stdout_sha256": "a0c2728662a566fee4b3105e53cc8a68a3b5bb0934a36342a6290b53bb7d8653",
+        "observed_checks": {
+          "terminal_success": true,
+          "stdout_truncated": false,
+          "receipt_same_attempt": true,
+          "stop_observed": true
+        },
+        "exact_output_evidence": {
+          "scope": "original read-only hosted receipt verified; exact retained byte count and SHA-256 match a separate local reference run",
+          "raw_receipt_included": false
+        }
+      }
+    },
+    {
+      "id": "scipy-four-point-kmeans",
+      "source": {
+        "kind": "source_file",
+        "path": "sites/l1/examples/wasi_kmeans_fixed.py",
+        "bytes": 817,
+        "sha256": "b9bab222897f3ccfac956ece2e59b57b9b26d5bb672a35e7e2cd75aed5abc99d"
+      },
+      "builtins": {
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "required_api": [
+        "scipy.cluster.vq.kmeans2",
+        "scipy.cluster.vq.vq"
+      ],
+      "required_artifacts": [],
+      "expect": {
+        "metrics": {
+          "centers": [
+            [
+              0,
+              0.5
+            ],
+            [
+              10,
+              10.5
+            ]
+          ],
+          "fixed_point": true,
+          "inertia": 1,
+          "labels": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "requested_lloyd_steps": 2,
+          "scope": "scipy_vq_bounded_same_legacy_fixture"
+        },
+        "metrics_kind": "fixed_fixture_observed_and_byte_verified",
+        "fixture_inputs": {
+          "rows": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              10,
+              10
+            ],
+            [
+              10,
+              11
+            ]
+          ],
+          "initial_centers": [
+            [
+              0,
+              0
+            ],
+            [
+              10,
+              10
+            ]
+          ],
+          "requested_lloyd_steps": 2
+        },
+        "validation": "For each point, its assignment is the nearest listed center; each center must be its assigned-point mean. The squared-distance sum is exactly one.",
+        "stdout_reference": {
+          "text": "{\"centers\":[[0.0,0.5],[10.0,10.5]],\"fixed_point\":true,\"inertia\":1.0,\"labels\":[0,0,1,1],\"requested_lloyd_steps\":2,\"scope\":\"scipy_vq_bounded_same_legacy_fixture\"}\n",
+          "bytes": 161,
+          "sha256": "1bc90b2034c2829a6d0576e406ed91e811fe4becc1e1ee774c220146d8f5f39e",
+          "proof": "hosted_fixed"
+        }
+      },
+      "limits": "One fixed four-point case with matrix initialization, two requested iterations and explicit empty-cluster policy, not the scikit-learn KMeans API or general convergence.",
+      "label": "Four-point K-means",
+      "run": {
+        "tool": "runner_submit_site_wasi",
+        "execution_plan": "single_reviewed_submit",
+        "staging": "no_extra_asset_registration",
+        "expected_state": "succeeded",
+        "expected_stop_observed": true,
+        "expected_exit_code": 0,
+        "expected_complete_stdout": true
+      },
+      "evidence": {
+        "scope": "hosted_exact_fixture_observed",
+        "evidence_file": "sites/l1/examples/README.md",
+        "evidence_line": 35,
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "statement": "Actual bundled SciPy `cluster.vq.kmeans2` and `vq` reproduce the old scikit-learn fixture: centers [[0,.5],[10,10.5]], labels [0,0,1,1], inertia 1. Not scikit-learn KMeans API.",
+        "guest_ms": 1828,
+        "observed_fuel": 373693190,
+        "stage_observations": null,
+        "stdout_bytes": 161,
+        "stdout_sha256": "1bc90b2034c2829a6d0576e406ed91e811fe4becc1e1ee774c220146d8f5f39e",
+        "observed_checks": {
+          "terminal_success": true,
+          "stdout_truncated": false,
+          "receipt_same_attempt": true,
+          "stop_observed": true
+        },
+        "exact_output_evidence": {
+          "scope": "original read-only hosted receipt verified; exact retained byte count and SHA-256 match a separate local reference run",
+          "raw_receipt_included": false
+        }
+      }
+    },
+    {
+      "id": "numpy-four-trial-finite-grid",
+      "source": {
+        "kind": "source_file",
+        "path": "sites/l1/examples/wasi_optuna_grid_fixed.py",
+        "bytes": 2406,
+        "sha256": "9bcc3528b79309e15fbd682cbc73d6710c7a720c582e152b28898a59d31321a5"
+      },
+      "builtins": {
+        "numpy": "2.5.4"
+      },
+      "required_api": [
+        "numpy.random.RandomState"
+      ],
+      "required_artifacts": [],
+      "expect": {
+        "metrics": {
+          "best": {
+            "params": {
+              "x": 2
+            },
+            "value": 0
+          },
+          "seed": 4,
+          "strategy": "finite_grid",
+          "trial_count": 4,
+          "trials": [
+            {
+              "params": {
+                "x": 0
+              },
+              "value": 4
+            },
+            {
+              "params": {
+                "x": 1
+              },
+              "value": 1
+            },
+            {
+              "params": {
+                "x": 3
+              },
+              "value": 1
+            },
+            {
+              "params": {
+                "x": 2
+              },
+              "value": 0
+            }
+          ]
+        },
+        "metrics_kind": "fixed_fixture_observed_and_byte_verified",
+        "fixture_inputs": {
+          "search_space": {
+            "x": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "seed": 4,
+          "budget": 4,
+          "objective": "(x-2)^2"
+        },
+        "validation": "Check all four parameter values occur exactly once in order [0,1,3,2], objective values are [4,1,1,0], and best returned trial is x=2.",
+        "stdout_reference": {
+          "text": "{\"best\":{\"params\":{\"x\":2},\"value\":0},\"seed\":4,\"strategy\":\"finite_grid\",\"trial_count\":4,\"trials\":[{\"params\":{\"x\":0},\"value\":4},{\"params\":{\"x\":1},\"value\":1},{\"params\":{\"x\":3},\"value\":1},{\"params\":{\"x\":2},\"value\":0}]}\n",
+          "bytes": 215,
+          "sha256": "4c1c64837869f60eac2f83143177809449f2c0fc1ff8d71662888d4db8aa7c95",
+          "proof": "hosted_fixed"
+        }
+      },
+      "limits": "Bounded sequential Cartesian search on 1–4 axes of integer choices, at most 64 total trials. Not Optuna, pruning, adaptive search, or a distributed scheduler.",
+      "label": "Four-trial finite grid",
+      "run": {
+        "tool": "runner_submit_site_wasi",
+        "execution_plan": "single_reviewed_submit",
+        "staging": "no_extra_asset_registration",
+        "expected_state": "succeeded",
+        "expected_stop_observed": true,
+        "expected_exit_code": 0,
+        "expected_complete_stdout": true
+      },
+      "evidence": {
+        "scope": "hosted_exact_fixture_observed",
+        "evidence_file": "sites/l1/examples/README.md",
+        "evidence_line": 36,
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "statement": "Using NumPy seed 4, scores each candidate exactly once in old order [0,1,3,2]. Same best x=2, loss 0; no Optuna API claim.",
+        "guest_ms": 629,
+        "observed_fuel": 111860911,
+        "stage_observations": null,
+        "stdout_bytes": 215,
+        "stdout_sha256": "4c1c64837869f60eac2f83143177809449f2c0fc1ff8d71662888d4db8aa7c95",
+        "observed_checks": {
+          "terminal_success": true,
+          "stdout_truncated": false,
+          "receipt_same_attempt": true,
+          "stop_observed": true
+        },
+        "exact_output_evidence": {
+          "scope": "original read-only hosted receipt verified; exact retained byte count and SHA-256 match a separate local reference run",
+          "raw_receipt_included": false
+        }
+      }
+    },
+    {
+      "id": "scikit-learn-v59-one-hot-held-out-tree",
+      "source": {
+        "kind": "source_file",
+        "path": "recovery/v59/canary.py",
+        "bytes": 1253,
+        "sha256": "84a53cbe028e88fe20a5783e6ef1197afd1800b57360045823b7b126071c7eab"
+      },
+      "builtins": {
+        "numpy": "2.5.4",
+        "scikit-learn": "1.9.1"
+      },
+      "required_api": [
+        "sklearn.preprocessing.OneHotEncoder",
+        "sklearn.tree.DecisionTreeClassifier",
+        "sklearn.metrics.accuracy_score",
+        "sklearn.metrics.confusion_matrix",
+        "sklearn.metrics.f1_score"
+      ],
+      "required_artifacts": [],
+      "expect": {
+        "metrics": {
+          "confusion": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "binary_f1": 0.8,
+          "train_rows": 4,
+          "held_out_rows": 4,
+          "predicted": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "metrics_kind": "fixed_fixture_observed_and_byte_verified",
+        "fixture_inputs": {
+          "sparse_output": false,
+          "handle_unknown": "ignore",
+          "unknown_category": "green",
+          "expected_unknown_encoding": [
+            0,
+            0
+          ],
+          "max_depth": 1,
+          "random_state": 0,
+          "disjoint_training_and_held_out_rows": true
+        },
+        "stdout_reference": {
+          "text": "{'confusion': [[1, 0], [1, 2]], 'binary_f1': 0.8}\n{'train_rows': 4, 'held_out_rows': 4, 'predicted': [0, 1, 0, 1], 'correct': 3, 'accuracy': 0.75}\n",
+          "bytes": 147,
+          "sha256": "dd44971837417bf80b56af8d247961ccb214faa650bea662bc57a7970c93cbcf",
+          "proof": "hosted_fixed",
+          "serialization": "two Python repr records separated by newline; not JSON"
+        }
+      },
+      "limits": "Exact historical v59 synthetic fixture on the current bundled scikit-learn subset. Verifies dense encoding with ignored unknown category, depth-1 classifier, disjoint held-out metrics. Not general scikit-learn coverage or legacy native-wheel equivalence.",
+      "label": "One-hot encoding and held-out decision tree",
+      "run": {
+        "tool": "runner_submit_site_wasi",
+        "execution_plan": "single_reviewed_submit",
+        "staging": "no_extra_asset_registration",
+        "expected_state": "succeeded",
+        "expected_stop_observed": true,
+        "expected_exit_code": 0,
+        "expected_complete_stdout": true
+      },
+      "evidence": {
+        "scope": "hosted_exact_fixture_observed",
+        "evidence_file": "sites/l1/examples/README.md",
+        "evidence_line": 37,
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "statement": "Exact historical v59 source on the bundled scikit-learn subset: 3/4 correct, accuracy .75, F1 .8, confusion [[1,0],[1,2]]; verifies unknown categories and a disjoint split. Identical 147 B stdout, not general API compatibility.",
+        "guest_ms": 1556,
+        "observed_fuel": 558345119,
+        "stage_observations": null,
+        "stdout_bytes": 147,
+        "stdout_sha256": "dd44971837417bf80b56af8d247961ccb214faa650bea662bc57a7970c93cbcf",
+        "observed_checks": {
+          "terminal_success": true,
+          "stdout_truncated": false,
+          "receipt_same_attempt": true,
+          "stop_observed": true
+        },
+        "exact_output_evidence": {
+          "scope": "original read-only hosted receipt verified; complete retained hash matches an isolated host reference on a different scikit-learn version",
+          "raw_receipt_included": false
+        },
+        "bundled_version_evidence": {
+          "path": "docs/lx-compatibility.json",
+          "distribution": "scikit-learn",
+          "scope": "advertised subset, tested only as covered in this workload"
+        }
+      }
+    },
+    {
+      "id": "official-patsy-103-packaging-264-design-matrix",
+      "source": {
+        "kind": "source_file",
+        "path": "sites/l1/examples/wasi_patsy_103_matrix.py",
+        "bytes": 547,
+        "sha256": "43cd0afb58d911ba3d5f2554e1a58d65c8fd24b9503ba1c68a7d31bab8fbabdd"
+      },
+      "builtins": {
+        "numpy": "2.5.4"
+      },
+      "required_api": [
+        "patsy.dmatrix"
+      ],
+      "required_artifacts": [
+        "patsy_1_0_3",
+        "packaging_26_4"
+      ],
+      "expect": {
+        "metrics": {
+          "columns": [
+            "Intercept",
+            "x"
+          ],
+          "matrix": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        "metrics_kind": "fixed_fixture_observed_and_published_byte_verified",
+        "fixture_inputs": {
+          "formula": "1+x",
+          "x": [
+            1,
+            2,
+            3
+          ]
+        },
+        "validation": "Both imported wheel versions and their path under the read-only guest dependency resources must be checked before accepting the 70-byte design result. Check both artifact pins and the source fingerprint; the output alone cannot distinguish this run from 1.0.2.",
+        "stdout_reference": {
+          "text": "{\"columns\":[\"Intercept\",\"x\"],\"matrix\":[[1.0,1.0],[1.0,2.0],[1.0,3.0]]}",
+          "bytes": 70,
+          "sha256": "a0c2728662a566fee4b3105e53cc8a68a3b5bb0934a36342a6290b53bb7d8653",
+          "proof": "hosted_fixed"
+        }
+      },
+      "limits": "The exact 1.0.3 legacy-engineering wheel with packaging 26.4 for this one formula. It gives the same bytes as the separate 1.0.2 fixture, not general version or Patsy API equivalence.",
+      "label": "Patsy exact old version",
+      "run": {
+        "tool": "runner_submit_site_wasi",
+        "execution_plan": "single_reviewed_submit",
+        "staging": "verify_or_register_exact_assets_on_authorized_site",
+        "expected_state": "succeeded",
+        "expected_stop_observed": true,
+        "expected_exit_code": 0,
+        "expected_complete_stdout": true
+      },
+      "evidence": {
+        "scope": "hosted_exact_fixture_observed",
+        "evidence_file": "sites/l1/examples/README.md",
+        "evidence_line": 38,
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "statement": "Official Patsy 1.0.3 plus packaging 26.4 from the old engineering lock. Both load from verified read-only resources; 3×2 design matrix is identical to 1.0.2 at all 70 output bytes.",
+        "guest_ms": 1427,
+        "observed_fuel": 342892910,
+        "stage_observations": null,
+        "stdout_bytes": 70,
+        "stdout_sha256": "a0c2728662a566fee4b3105e53cc8a68a3b5bb0934a36342a6290b53bb7d8653",
+        "observed_checks": {
+          "terminal_success": true,
+          "stdout_truncated": false,
+          "receipt_same_attempt": true,
+          "stop_observed": true
+        },
+        "exact_output_evidence": {
+          "path": "sites/l1/examples/README.md",
+          "line": 55,
+          "scope": "original read-only hosted receipt verified; exact output hash published in the dependency recipe and matched to the separate 1.0.2 output",
+          "raw_receipt_included": false
+        }
+      }
+    }
+  ]
+}

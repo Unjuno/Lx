@@ -1,0 +1,8 @@
+[
+  {
+    "name": "tqdm",
+    "version": "4.67.1",
+    "status": "preparation_rejected",
+    "reason": "unsupported package resource: tqdm/completion.sh"
+  }
+]

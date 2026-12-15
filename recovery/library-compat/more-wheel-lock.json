@@ -1,0 +1,186 @@
+[
+  {
+    "name": "geographiclib",
+    "version": "2.1",
+    "filename": "geographiclib-2.1-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/31/b3/802576f2ea5dcb48501bb162e4c7b7b3ca5654a42b2c968ef98a797a4c79/geographiclib-2.1-py3-none-any.whl",
+    "sha256": "e2a873b9b9e7fc38721ad73d5f4e6c9ed140d428a339970f505c07056997d40b",
+    "bytes": 40740
+  },
+  {
+    "name": "colorspacious",
+    "version": "1.1.2",
+    "filename": "colorspacious-1.1.2-py2.py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/ab/a1/318b9aeca7b9856410ededa4f52d6f82174d1a41e64bdd70d951e532675a/colorspacious-1.1.2-py2.py3-none-any.whl",
+    "sha256": "c78befa603cea5dccb332464e7dd29e96469eebf6cd5133029153d1e69e3fd6f",
+    "bytes": 37735
+  },
+  {
+    "name": "svgpathtools",
+    "version": "1.7.1",
+    "filename": "svgpathtools-1.7.1-py2.py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/a6/00/c23f53a9e91092239ff6f1fcc39463626e293f6b24898739996fe2a6eebd/svgpathtools-1.7.1-py2.py3-none-any.whl",
+    "sha256": "3cbb8ba0e8d200f9639034608d9c55b68efbc1bef99ea99559a3e7cb024fb738",
+    "bytes": 68280
+  },
+  {
+    "name": "numpy-financial",
+    "version": "1.0.0",
+    "filename": "numpy_financial-1.0.0-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/6a/be/d07585e440d58835bad8f1c9ca7823b5252ffeda4c797e653a20215fca65/numpy_financial-1.0.0-py3-none-any.whl",
+    "sha256": "bae534b357516f12258862d1f0181d911032d0467f215bfcd1c264b4da579047",
+    "bytes": 14025
+  },
+  {
+    "name": "pyformlang",
+    "version": "1.0.11",
+    "filename": "pyformlang-1.0.11-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/6a/fe/e26ea3b233672c7a89642b0615e2c44905578a4889eb00b06a358d8ab8c5/pyformlang-1.0.11-py3-none-any.whl",
+    "sha256": "a8d76481e4d76e4df1c00cd5c5fce61969635900ef521ad182a07a61ca1c070e",
+    "bytes": 128508
+  },
+  {
+    "name": "imageio",
+    "version": "2.37.0",
+    "filename": "imageio-2.37.0-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/cb/bd/b394387b598ed84d8d0fa90611a90bee0adc2021820ad5729f7ced74a8e2/imageio-2.37.0-py3-none-any.whl",
+    "sha256": "11efa15b87bc7871b61590326b2d635439acc321cf7f8ce996f812543ce10eed",
+    "bytes": 315796
+  },
+  {
+    "name": "pygeoif",
+    "version": "1.5.1",
+    "filename": "pygeoif-1.5.1-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/ea/16/58211b90cc314f7fa4f7d7124c770a6ca67ffd57e2b3937ed557f9ac9f57/pygeoif-1.5.1-py3-none-any.whl",
+    "sha256": "2210cca8707c2858885525330db2164321218bb676fe0900123eed94624aab34",
+    "bytes": 28075
+  },
+  {
+    "name": "anytree",
+    "version": "2.13.0",
+    "filename": "anytree-2.13.0-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/7b/98/f6aa7fe0783e42be3093d8ef1b0ecdc22c34c0d69640dfb37f56925cb141/anytree-2.13.0-py3-none-any.whl",
+    "sha256": "4cbcf10df36b1f1cba131b7e487ff3edafc9d6e932a3c70071b5b768bab901ff",
+    "bytes": 45077
+  },
+  {
+    "name": "pygtrie",
+    "version": "2.5.0",
+    "filename": "pygtrie-2.5.0-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/ec/cd/bd196b2cf014afb1009de8b0f05ecd54011d881944e62763f3c1b1e8ef37/pygtrie-2.5.0-py3-none-any.whl",
+    "sha256": "8795cda8105493d5ae159a5bef313ff13156c5d4d72feddefacaad59f8c8ce16",
+    "bytes": 25099
+  },
+  {
+    "name": "json5",
+    "version": "0.12.1",
+    "filename": "json5-0.12.1-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/85/e2/05328bd2621be49a6fed9e3030b1e51a2d04537d3f816d211b9cc53c5262/json5-0.12.1-py3-none-any.whl",
+    "sha256": "d9c9b3bc34a5f54d43c35e11ef7cb87d8bdd098c6ace87117a7b7e83e705c1d5",
+    "bytes": 36119
+  },
+  {
+    "name": "xmltodict",
+    "version": "0.14.2",
+    "filename": "xmltodict-0.14.2-py2.py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/d6/45/fc303eb433e8a2a271739c98e953728422fa61a3c1f36077a49e395c972e/xmltodict-0.14.2-py2.py3-none-any.whl",
+    "sha256": "20cc7d723ed729276e808f26fb6b3599f786cbc37e06c65e192ba77c40f20aac",
+    "bytes": 9981
+  },
+  {
+    "name": "marshmallow",
+    "version": "4.0.1",
+    "filename": "marshmallow-4.0.1-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/cc/18/297efc62b3539b9cd379fc49be3740a02e4c8a43e486f50322cfe0b9568a/marshmallow-4.0.1-py3-none-any.whl",
+    "sha256": "72f14ef346f81269dbddee891bac547dda1501e9e08b6a809756ea3dbb7936a1",
+    "bytes": 48414
+  },
+  {
+    "name": "pycparser",
+    "version": "2.23",
+    "filename": "pycparser-2.23-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/a0/e3/59cd50310fc9b59512193629e1984c1f95e5c8ae6e5d8c69532ccc65a7fe/pycparser-2.23-py3-none-any.whl",
+    "sha256": "e5c6e8d3fbad53479cab09ac03729e0a9faf2bee3db8208a550daf5af81a5934",
+    "bytes": 118140
+  },
+  {
+    "name": "sqlparse",
+    "version": "0.5.3",
+    "filename": "sqlparse-0.5.3-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/a9/5c/bfd6bd0bf979426d405cc6e71eceb8701b148b16c21d2dc3c261efc61c7b/sqlparse-0.5.3-py3-none-any.whl",
+    "sha256": "cf2196ed3418f3ba5de6af7e82c694a9fbdbfecccdfc72e281548517081f16ca",
+    "bytes": 44415
+  },
+  {
+    "name": "cachetools",
+    "version": "6.2.0",
+    "filename": "cachetools-6.2.0-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/6c/56/3124f61d37a7a4e7cc96afc5492c78ba0cb551151e530b54669ddd1436ef/cachetools-6.2.0-py3-none-any.whl",
+    "sha256": "1c76a8960c0041fcc21097e357f882197c79da0dbff766e7317890a65d7d8ba6",
+    "bytes": 11276
+  },
+  {
+    "name": "boltons",
+    "version": "25.0.0",
+    "filename": "boltons-25.0.0-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/45/7f/0e961cf3908bc4c1c3e027de2794f867c6c89fb4916fc7dba295a0e80a2d/boltons-25.0.0-py3-none-any.whl",
+    "sha256": "dc9fb38bf28985715497d1b54d00b62ea866eca3938938ea9043e254a3a6ca62",
+    "bytes": 194210
+  },
+  {
+    "name": "unidecode",
+    "version": "1.4.0",
+    "filename": "Unidecode-1.4.0-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/8f/b7/559f59d57d18b44c6d1250d2eeaa676e028b9c527431f5d0736478a73ba1/Unidecode-1.4.0-py3-none-any.whl",
+    "sha256": "c3c7606c27503ad8d501270406e345ddb480a7b5f38827eafe4fa82a137f0021",
+    "bytes": 235837
+  },
+  {
+    "name": "tqdm",
+    "version": "4.67.1",
+    "filename": "tqdm-4.67.1-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/d0/30/dc54f88dd4a2b5dc8a0279bdd7270e735851848b762aeb1c1184ed1f6b14/tqdm-4.67.1-py3-none-any.whl",
+    "sha256": "26445eca388f82e72884e0d580d5464cd801a3ea01e63e5601bdff9ba6a48de2",
+    "bytes": 78540
+  },
+  {
+    "name": "tomli-w",
+    "version": "1.2.0",
+    "filename": "tomli_w-1.2.0-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/c7/18/c86eb8e0202e32dd3df50d43d7ff9854f8e0603945ff398974c1d91ac1ef/tomli_w-1.2.0-py3-none-any.whl",
+    "sha256": "188306098d013b691fcadc011abd66727d3c414c571bb01b1a174ba8c983cf90",
+    "bytes": 6675
+  },
+  {
+    "name": "webcolors",
+    "version": "24.11.1",
+    "filename": "webcolors-24.11.1-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/60/e8/c0e05e4684d13459f93d312077a9a2efbe04d59c393bc2b8802248c908d4/webcolors-24.11.1-py3-none-any.whl",
+    "sha256": "515291393b4cdf0eb19c155749a096f779f7d909f7cceea072791cb9095b92e9",
+    "bytes": 14934
+  },
+  {
+    "name": "pyparsing",
+    "version": "3.2.5",
+    "filename": "pyparsing-3.2.5-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/10/5e/1aa9a93198c6b64513c9d7752de7422c06402de6600a8767da1524f9570b/pyparsing-3.2.5-py3-none-any.whl",
+    "sha256": "e38a4f02064cf41fe6593d328d0512495ad1f3d8a91c4f73fc401b3079a59a5e",
+    "bytes": 113890
+  },
+  {
+    "name": "pydot",
+    "version": "4.0.1",
+    "filename": "pydot-4.0.1-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/7e/32/a7125fb28c4261a627f999d5fb4afff25b523800faed2c30979949d6facd/pydot-4.0.1-py3-none-any.whl",
+    "sha256": "869c0efadd2708c0be1f916eb669f3d664ca684bc57ffb7ecc08e70d5e93fee6",
+    "bytes": 37087
+  },
+  {
+    "name": "typing-extensions",
+    "version": "4.15.0",
+    "filename": "typing_extensions-4.15.0-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/18/67/36e9267722cc04a6b9f15c7f3441c2363321a3ea07da7ae0c0707beb2a9c/typing_extensions-4.15.0-py3-none-any.whl",
+    "sha256": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548",
+    "bytes": 44614
+  }
+]

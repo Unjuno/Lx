@@ -1,0 +1,128 @@
+{
+  "decoded_summary": {
+    "count": 4,
+    "mean": 5.0,
+    "normal_cdf_at_zero": 0.5,
+    "standard_deviation": 2.581988897471611
+  },
+  "example_result": {
+    "attempt_id": "b721da3156bd4f2498e600be1905b330",
+    "automatically_replayed": false,
+    "execution_manifest": {
+      "abi": "wasm32-wasip1-reactor",
+      "execution_profile": "native-local-v1",
+      "fuel_metric": "wasmtime_instruction_fuel",
+      "limits": {
+        "fuel": 30000000000,
+        "guest_deadline_s": 30,
+        "guest_linear_memory_bytes": 536870912,
+        "scratch_bytes": 0,
+        "stderr_bytes": 2000,
+        "stdout_bytes": 4000
+      },
+      "origin": "local:ef636501df954f188be69d4b5f92ae47",
+      "outputs": [
+        {
+          "max_bytes": 8192,
+          "mime_type": "application/octet-stream",
+          "name": "summary"
+        }
+      ],
+      "python_version": "3.15.2",
+      "request_fingerprint": "3d307346d8ba8f42e63adc1dccb2a70f966022ddf12ad024067a05be25d0838d",
+      "result_retention": "archived",
+      "runtime": "local-wasmtime",
+      "runtime_build": "aa2316dfebd07df18f8ce7357df8ef8a8899fd2140545b04d7b65da00a0d7bef",
+      "schema": "lx.native.execution/v1",
+      "source_bytes": 522,
+      "source_sha256": "5c51422b53a13acc1272ef3e208772d7e20b3761c0ea7c4414115b003b5da509"
+    },
+    "execution_profile": "native-local-v1",
+    "execution_started": true,
+    "finished_at": 1797206031145,
+    "job_id": "451fc67582134681acc2acc596f90b82",
+    "origin": "local:ef636501df954f188be69d4b5f92ae47",
+    "result": {
+      "binary_outputs": [
+        {
+          "bytes": 93,
+          "dataset_id": "4db857bea7e3a1f13dc41df99aed3f99569756c0ff51b9d7acdccf611935c57e",
+          "mime_type": "application/octet-stream",
+          "name": "summary",
+          "sha256": "4db857bea7e3a1f13dc41df99aed3f99569756c0ff51b9d7acdccf611935c57e"
+        }
+      ],
+      "call_elapsed_s": 41.621,
+      "execution_profile": "native-local-v1",
+      "exit_code": 0,
+      "fuel_metric": "wasmtime_instruction_fuel",
+      "fuel_used": 9125727500,
+      "runtime": "local-wasmtime",
+      "stderr": "",
+      "stderr_truncated": false,
+      "stdout": "summary ready\n",
+      "stdout_truncated": false,
+      "termination": null
+    },
+    "result_sha256": "f29fbdbb171b7829d506080ddb8ce1c1b69e2451f2676938c43d94b97adb5026",
+    "started_at": 1797205989314,
+    "state": "succeeded",
+    "stop_observed": true,
+    "submitted_at": 1797205988952
+  },
+  "export": {
+    "bytes": 93,
+    "execution_started": false,
+    "job_id": "451fc67582134681acc2acc596f90b82",
+    "name": "summary",
+    "origin": "local:ef636501df954f188be69d4b5f92ae47",
+    "path": "/workspace/lx-native-v1/summary.json",
+    "sha256": "4db857bea7e3a1f13dc41df99aed3f99569756c0ff51b9d7acdccf611935c57e",
+    "state": "exported"
+  },
+  "installation": {
+    "created_at": "2026-12-13T23:51:25.532314+00:00",
+    "database": "/workspace/lx-native-v1/jobs.db",
+    "downloads": true,
+    "execution_profile": "native-local-v1",
+    "guest_starts": 0,
+    "host_platform": "linux-x86_64",
+    "host_python": "3.12.3",
+    "launcher": "/workspace/lx-native-v1/lx",
+    "origin": "local:ef636501df954f188be69d4b5f92ae47",
+    "runtime_build": "aa2316dfebd07df18f8ce7357df8ef8a8899fd2140545b04d7b65da00a0d7bef",
+    "runtime_directory": "/workspace/lx-native-v1/runtime",
+    "runtime_expanded_bytes": 345503670,
+    "runtime_files": 204,
+    "schema": "lx.native.installation/v1",
+    "source_directory": "/workspace/lx-complete-20261214",
+    "state": "initialized"
+  },
+  "kind": "clean_installation_acceptance",
+  "readback_identical": true,
+  "repeat_additional_execution": false,
+  "repeat_identical": true,
+  "status": {
+    "automatic_replay": false,
+    "blob_count": 1,
+    "current_build_matches": true,
+    "execution_profile": "native-local-v1",
+    "jobs_by_state": {
+      "succeeded": 1
+    },
+    "jobs_max": 512,
+    "logical_blob_bytes": 93,
+    "origin": "local:ef636501df954f188be69d4b5f92ae47",
+    "pinned_blob_count": 0,
+    "queue_max": 32,
+    "receipt_count": 1,
+    "receipt_history_max": 65536,
+    "retained_jobs": 1,
+    "retired_receipts": 0,
+    "runtime_build": "aa2316dfebd07df18f8ce7357df8ef8a8899fd2140545b04d7b65da00a0d7bef",
+    "schema_version": 2,
+    "slot_held": false,
+    "sqlite_file_bytes": 69632,
+    "store_bytes_max": 134217728
+  }
+}

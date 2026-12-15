@@ -1,0 +1,154 @@
+[
+  {
+    "name": "munkres",
+    "version": "1.1.4",
+    "filename": "munkres-1.1.4-py2.py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/90/ab/0301c945a704218bc9435f0e3c88884f6b19ef234d8899fb47ce1ccfd0c9/munkres-1.1.4-py2.py3-none-any.whl",
+    "sha256": "6b01867d4a8480d865aea2326e4b8f7c46431e9e55b4a2e32d989307d7bced2a",
+    "bytes": 7015
+  },
+  {
+    "name": "hilbertcurve",
+    "version": "2.0.5",
+    "filename": "hilbertcurve-2.0.5-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/9a/ce/b5b18c87a6f02057fe5b2d0638cac0d097de983f560a53213d94e6352907/hilbertcurve-2.0.5-py3-none-any.whl",
+    "sha256": "dbaad510237d3cd4355c189f00e8dbe66a9e66e03af37f9d3f257799292da363",
+    "bytes": 8595
+  },
+  {
+    "name": "pyquaternion",
+    "version": "0.9.9",
+    "filename": "pyquaternion-0.9.9-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/49/b3/d8482e8cacc8ea15a356efea13d22ce1c5914a9ee36622ba250523240bf2/pyquaternion-0.9.9-py3-none-any.whl",
+    "sha256": "e65f6e3f7b1fdf1a9e23f82434334a1ae84f14223eee835190cd2e841f8172ec",
+    "bytes": 14361
+  },
+  {
+    "name": "multipledispatch",
+    "version": "1.0.0",
+    "filename": "multipledispatch-1.0.0-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/51/c0/00c9809d8b9346eb238a6bbd5f83e846a4ce4503da94a4c08cb7284c325b/multipledispatch-1.0.0-py3-none-any.whl",
+    "sha256": "0c53cd8b077546da4e48869f49b13164bebafd0c2a5afceb6bb6a316e7fb46e4",
+    "bytes": 12818
+  },
+  {
+    "name": "pypng",
+    "version": "0.20220715.0",
+    "filename": "pypng-0.20220715.0-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/3e/b9/3766cc361d93edb2ce81e2e1f87dd98f314d7d513877a342d31b30741680/pypng-0.20220715.0-py3-none-any.whl",
+    "sha256": "4a43e969b8f5aaafb2a415536c1a8ec7e341cd6a3f957fd5b5f32a4cfeed902c",
+    "bytes": 58057
+  },
+  {
+    "name": "jsonpatch",
+    "version": "1.33",
+    "filename": "jsonpatch-1.33-py2.py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/73/07/02e16ed01e04a374e644b575638ec7987ae846d25ad97bcc9945a3ee4b0e/jsonpatch-1.33-py2.py3-none-any.whl",
+    "sha256": "0ae28c0cd062bbd8b8ecc26d7d164fbbea9652a1a3693f3b956c1eae5145dade",
+    "bytes": 12898
+  },
+  {
+    "name": "jsonpointer",
+    "version": "3.0.0",
+    "filename": "jsonpointer-3.0.0-py2.py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/71/92/5e77f98553e9e75130c78900d000368476aed74276eb8ae8796f65f00918/jsonpointer-3.0.0-py2.py3-none-any.whl",
+    "sha256": "13e088adc14fca8b6aa8177c044e12701e6ad4b28ff10e65f2267a90109c9942",
+    "bytes": 7595
+  },
+  {
+    "name": "markdown-it-py",
+    "version": "3.0.0",
+    "filename": "markdown_it_py-3.0.0-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/42/d7/1ec15b46af6af88f19b8e5ffea08fa375d433c998b8a7639e76935c14f1f/markdown_it_py-3.0.0-py3-none-any.whl",
+    "sha256": "355216845c60bd96232cd8d8c40e8f9765cc86f46880e43a8fd22dc1a1a8cab1",
+    "bytes": 87528
+  },
+  {
+    "name": "mdurl",
+    "version": "0.1.2",
+    "filename": "mdurl-0.1.2-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl",
+    "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+    "bytes": 9979
+  },
+  {
+    "name": "natsort",
+    "version": "8.4.0",
+    "filename": "natsort-8.4.0-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/ef/82/7a9d0550484a62c6da82858ee9419f3dd1ccc9aa1c26a1e43da3ecd20b0d/natsort-8.4.0-py3-none-any.whl",
+    "sha256": "4732914fb471f56b5cce04d7bae6f164a592c7712e1c85f9ef585e197299521c",
+    "bytes": 38268
+  },
+  {
+    "name": "textdistance",
+    "version": "4.6.3",
+    "filename": "textdistance-4.6.3-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/c6/c2/c62601c858010b0513a6434b9be19bd740533a6e861eddfd30b7258d92a0/textdistance-4.6.3-py3-none-any.whl",
+    "sha256": "0cb1b2cc8e3339ddc3e0f8c870e49fb49de6ecc42a718917308b3c971f34aa56",
+    "bytes": 31263
+  },
+  {
+    "name": "cma",
+    "version": "4.4.0",
+    "filename": "cma-4.4.0-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/1e/b4/b3c1258c014cb18fdc1920f08bada2eccb7a49e39b9f68c3552ec8acfadf/cma-4.4.0-py3-none-any.whl",
+    "sha256": "46da7f95056b02496f4117269026dce3953ef0ae89717267540566effb85b052",
+    "bytes": 303789
+  },
+  {
+    "name": "pygad",
+    "version": "3.4.0",
+    "filename": "pygad-3.4.0-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/76/6f/34abfc976dbe4f11d533e9363f91e767f81d0a49b36186abcb52d6a27896/pygad-3.4.0-py3-none-any.whl",
+    "sha256": "e6b5315e3bdc7fc7f2a1d18cc71ab7592f026f9c249ffe8a8c0d4bb6b0e91127",
+    "bytes": 86775
+  },
+  {
+    "name": "asteval",
+    "version": "1.0.6",
+    "filename": "asteval-1.0.6-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/13/ac/19dbba27e891f39feb4170b884da449ee2699ef4ebb88eefeda364bbbbcf/asteval-1.0.6-py3-none-any.whl",
+    "sha256": "5e119ed306e39199fd99c881cea0e306b3f3807f050c9be79829fe274c6378dc",
+    "bytes": 22406
+  },
+  {
+    "name": "affine",
+    "version": "2.4.0",
+    "filename": "affine-2.4.0-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/0b/f7/85273299ab57117850cc0a936c64151171fac4da49bc6fba0dad984a7c5f/affine-2.4.0-py3-none-any.whl",
+    "sha256": "8a3df80e2b2378aef598a83c1392efd47967afec4242021a0b06b4c7cbc61a92",
+    "bytes": 15662
+  },
+  {
+    "name": "geojson",
+    "version": "3.2.0",
+    "filename": "geojson-3.2.0-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/18/67/a7fa2d650602731c90e0a86279841b4586e14228199e8c09165ba4863e29/geojson-3.2.0-py3-none-any.whl",
+    "sha256": "69d14156469e13c79479672eafae7b37e2dcd19bdfd77b53f74fa8fe29910b52",
+    "bytes": 15040
+  },
+  {
+    "name": "periodictable",
+    "version": "2.0.2",
+    "filename": "periodictable-2.0.2-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/82/e4/f2a338abfb5a6b9e2a48dc4acaa9df0bd94126df336ab403178f6a7a901a/periodictable-2.0.2-py3-none-any.whl",
+    "sha256": "7d0680baf758715dd66bdac733de82dcb976aa03981fbd6d75a84213fb3b5f86",
+    "bytes": 811077
+  },
+  {
+    "name": "pyDOE3",
+    "version": "1.0.4",
+    "filename": "pydoe3-1.0.4-py2.py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/4e/c4/adf186c5d61793230e50027feb70b187dd82352112cec48a9d9ff0daedb1/pydoe3-1.0.4-py2.py3-none-any.whl",
+    "sha256": "233b15a2191c70a0d35a1306d23c45423b2995472c2c1402a60fdf4408caf3dd",
+    "bytes": 25649
+  },
+  {
+    "name": "SALib",
+    "version": "1.5.1",
+    "filename": "salib-1.5.1-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/e1/40/393b381779d379afbb0e281d9f69cb511022e41a726f7871a929faec2b11/salib-1.5.1-py3-none-any.whl",
+    "sha256": "a978b619c5a93eb14dd8c527f12e22d354b02f1f7143aba3cb84c1c7bc1382e5",
+    "bytes": 778858
+  }
+]

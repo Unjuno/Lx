@@ -1,0 +1,186 @@
+{
+  "cases": [
+    {
+      "test": "regression-final",
+      "replayed": false,
+      "result": {
+        "origin": "local:0cebe4cef4124c2db3dbf3a2ae7dba96",
+        "execution_profile": "native-local-v1",
+        "job_id": "434efc97188848b69ea79099f85574c5",
+        "state": "failed",
+        "submitted_at": 1797205879845,
+        "execution_manifest": {
+          "abi": "wasm32-wasip1-reactor",
+          "datasets": [
+            {
+              "dataset_id": "17ec0c346922df8a32b8fee47a41171e9d6fddd3b46b04f9c3a70d9eb7b14af7",
+              "length_bytes": 13,
+              "name": "x",
+              "offset_bytes": 0,
+              "sha256": "17ec0c346922df8a32b8fee47a41171e9d6fddd3b46b04f9c3a70d9eb7b14af7"
+            },
+            {
+              "dataset_id": "51fa5fe4e72535fe1769dabb089970b24187ed807c3bd80883b8674ef697c6db",
+              "length_bytes": 15,
+              "name": "y",
+              "offset_bytes": 0,
+              "sha256": "51fa5fe4e72535fe1769dabb089970b24187ed807c3bd80883b8674ef697c6db"
+            }
+          ],
+          "execution_profile": "native-local-v1",
+          "fuel_metric": "wasmtime_instruction_fuel",
+          "limits": {
+            "fuel": 30000000000,
+            "guest_deadline_s": 30,
+            "guest_linear_memory_bytes": 536870912,
+            "scratch_bytes": 0,
+            "stderr_bytes": 2000,
+            "stdout_bytes": 4000
+          },
+          "origin": "local:0cebe4cef4124c2db3dbf3a2ae7dba96",
+          "outputs": [
+            {
+              "max_bytes": 8192,
+              "mime_type": "application/octet-stream",
+              "name": "coeffs"
+            },
+            {
+              "max_bytes": 8192,
+              "mime_type": "application/octet-stream",
+              "name": "metrics"
+            }
+          ],
+          "python_version": "3.15.2",
+          "request_fingerprint": "ed352bb7e10b2cf12ecb8a1273968216eb6ba012f1f22548244f088d98470520",
+          "result_retention": "archived",
+          "runtime": "local-wasmtime",
+          "runtime_build": "aa2316dfebd07df18f8ce7357df8ef8a8899fd2140545b04d7b65da00a0d7bef",
+          "schema": "lx.native.execution/v1",
+          "source_bytes": 474,
+          "source_sha256": "eaf9ac3eb3a36a7e424807eb49954faffc8be5665fa7be4d11947ccb8e962479"
+        },
+        "stop_observed": true,
+        "automatically_replayed": false,
+        "execution_started": true,
+        "attempt_id": "6383c8a16ea74ba7a3b348ee4fe8d2d3",
+        "started_at": 1797205879851,
+        "finished_at": 1797206060940,
+        "error": "host_process_ended",
+        "result": {
+          "execution_started": true,
+          "exit_code": null,
+          "stderr": "",
+          "stderr_truncated": false,
+          "stdout": "",
+          "stdout_truncated": false,
+          "stop_evidence": {
+            "kind": "owner_process_absent",
+            "observed_at": 1797206060940,
+            "owner": {
+              "boot_id": "f5c50e61-cc88-4120-b932-326847280c2f",
+              "pid": 75329,
+              "pid_namespace": 4026531836,
+              "start_ticks": 83703213
+            }
+          },
+          "termination": "owner_process_ended"
+        },
+        "result_sha256": "0540ea5935b4f4f601742755bf0e149a5dbe92480b893ea2c604f95d60563bdb"
+      }
+    },
+    {
+      "test": "release-final",
+      "replayed": false,
+      "result": {
+        "origin": "local:98d09a50ddb542b49f985d52ca03dbe3",
+        "execution_profile": "native-local-v1",
+        "job_id": "17cf30bd7ba4462e860129b1bb1a51ef",
+        "state": "failed",
+        "submitted_at": 1797205879840,
+        "execution_manifest": {
+          "abi": "wasm32-wasip1-reactor",
+          "dependencies": [
+            {
+              "bytes": 163,
+              "dataset_id": "c2452f03c2cef776d05e09602bc1a932d00f3cbd4e54c89c4f6513cad60a75ca",
+              "expanded_bytes": 25,
+              "file_count": 1,
+              "format": "zip",
+              "mount": "/deps/bundle-0",
+              "sha256": "c2452f03c2cef776d05e09602bc1a932d00f3cbd4e54c89c4f6513cad60a75ca"
+            }
+          ],
+          "execution_profile": "native-local-v1",
+          "fuel_metric": "wasmtime_instruction_fuel",
+          "limits": {
+            "fuel": 30000000000,
+            "guest_deadline_s": 30,
+            "guest_linear_memory_bytes": 536870912,
+            "scratch_bytes": 4096,
+            "stderr_bytes": 2000,
+            "stdout_bytes": 4000
+          },
+          "origin": "local:98d09a50ddb542b49f985d52ca03dbe3",
+          "outputs": [
+            {
+              "max_bytes": 4096,
+              "mime_type": "application/octet-stream",
+              "name": "answer"
+            }
+          ],
+          "project": {
+            "bytes": 303,
+            "dataset_id": "76aba224d0a12c700dc5a263e3e81537f025e72647612b18f2cbea4947d18e30",
+            "expanded_bytes": 160,
+            "file_count": 2,
+            "format": "directory",
+            "mount": "/project",
+            "sha256": "76aba224d0a12c700dc5a263e3e81537f025e72647612b18f2cbea4947d18e30"
+          },
+          "python_version": "3.15.2",
+          "request_fingerprint": "94c985dde80fbf75dc5da7b9111b16702a29d09eed989ad07a536ced5e4e49ee",
+          "result_retention": "archived",
+          "runtime": "local-wasmtime",
+          "runtime_build": "aa2316dfebd07df18f8ce7357df8ef8a8899fd2140545b04d7b65da00a0d7bef",
+          "schema": "lx.native.execution/v1",
+          "scratch": {
+            "fresh_per_job": true,
+            "host_staging_bytes_max": 536870912,
+            "max_stored_bytes": 4096,
+            "mount": "/scratch"
+          },
+          "source_bytes": 377,
+          "source_sha256": "59b290ab02eb8ea6f2f63a4c38d321fd57408bfcd1133e2c81cb7b98d21e6db3"
+        },
+        "stop_observed": true,
+        "automatically_replayed": false,
+        "execution_started": true,
+        "attempt_id": "79da88eddb5645fdb460fb6732438845",
+        "started_at": 1797205879846,
+        "finished_at": 1797206060944,
+        "error": "host_process_ended",
+        "result": {
+          "execution_started": true,
+          "exit_code": null,
+          "stderr": "",
+          "stderr_truncated": false,
+          "stdout": "",
+          "stdout_truncated": false,
+          "stop_evidence": {
+            "kind": "owner_process_absent",
+            "observed_at": 1797206060944,
+            "owner": {
+              "boot_id": "f5c50e61-cc88-4120-b932-326847280c2f",
+              "pid": 75330,
+              "pid_namespace": 4026531836,
+              "start_ticks": 83703213
+            }
+          },
+          "termination": "owner_process_ended"
+        },
+        "result_sha256": "f888d42704bbed73b184c48d8b9cf41f7b5c35bfb540573bb9738ca27a504a79"
+      }
+    }
+  ],
+  "expected_stopped_failed": 2
+}

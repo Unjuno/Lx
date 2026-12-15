@@ -1,0 +1,1379 @@
+{
+  "entries": [
+    {
+      "bundle_ids": [
+        "51ba720bea82f433c1e1b0b10c36261e2f9d93ffd00b963d566e408105385e16"
+      ],
+      "distribution": "affine",
+      "evidence_file": "verification-outputs-extra-regression.jsonl",
+      "evidence_line": 12,
+      "lockfile": "extra-wheel-lock.json",
+      "observed_fuel": 73669396,
+      "operation": "affine transform inverse",
+      "probe": "affine",
+      "role": "primary_operation",
+      "route": "zip",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "6f4774fd9de96ef35edd95704dfa7518bae73155329a1a669ad3679b0fcd7b4a",
+      "verdict": "pass",
+      "version": "2.4.0",
+      "wheel_sha256": "8a3df80e2b2378aef598a83c1392efd47967afec4242021a0b06b4c7cbc61a92"
+    },
+    {
+      "bundle_ids": [
+        "854881ba3f6d1746b71f73634c42ded973e5db2fca64d245b973b5f9fa7802f3"
+      ],
+      "directory_bytes": 146717,
+      "distribution": "anytree",
+      "evidence_file": "verification-more-libraries.jsonl",
+      "evidence_line": 16,
+      "lockfile": "more-wheel-lock.json",
+      "observed_fuel": 76213726,
+      "operation": "tree traversal",
+      "probe": "anytree",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "462814c1cc4ede553fedafd5b8c7a4170bddc66dafd648af1a7e59e881c0fcb6",
+      "verdict": "pass",
+      "version": "2.13.0",
+      "wheel_sha256": "4cbcf10df36b1f1cba131b7e487ff3edafc9d6e932a3c70071b5b768bab901ff"
+    },
+    {
+      "bundle_ids": [
+        "01f4c2e9e8cfb135aac67e5f4b2976694194fd18d95e98b567840016c8ee2f2f"
+      ],
+      "distribution": "asteval",
+      "evidence_file": "verification-outputs-extra-regression.jsonl",
+      "evidence_line": 11,
+      "lockfile": "extra-wheel-lock.json",
+      "observed_fuel": 137985072,
+      "operation": "arithmetic expression",
+      "probe": "asteval",
+      "role": "primary_operation",
+      "route": "zip",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "5a27726046fbfecb375e44e45cbcd854677026d1445a2eab843879763b74412a",
+      "verdict": "pass",
+      "version": "1.0.6",
+      "wheel_sha256": "5e119ed306e39199fd99c881cea0e306b3f3807f050c9be79829fe274c6378dc"
+    },
+    {
+      "bundle_ids": [
+        "ca5d570284347faf438f230d7e936b393096b3c2721c921c1d8602f79c2b8a41"
+      ],
+      "distribution": "attrs",
+      "evidence_file": "verification-outputs-regression.jsonl",
+      "evidence_line": 6,
+      "lockfile": "wheel-lock.json",
+      "observed_fuel": 118987324,
+      "operation": "define and asdict",
+      "probe": "attrs",
+      "role": "primary_operation",
+      "route": "zip",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "dd675dd099d28cd0e61fd352b3366843c4a15b687b7f1a7c918d890f48289db0",
+      "verdict": "pass",
+      "version": "25.4.0",
+      "wheel_sha256": "adcf7e2a1fb3b36ac48d97835bb6d8ade15b8dcce26aba8bf1d14847b57a3373"
+    },
+    {
+      "bundle_ids": [
+        "1a837fad5b04c502304f0f9a6f123b28b36d433fbdb11a593f4caf262e85d9f9"
+      ],
+      "directory_bytes": 609998,
+      "distribution": "boltons",
+      "evidence_file": "verification-more-libraries.jsonl",
+      "evidence_line": 32,
+      "lockfile": "more-wheel-lock.json",
+      "observed_fuel": 77529645,
+      "operation": "chunked",
+      "probe": "boltons",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "77f4a15c951393c3d7cbdc3fc2fde0edbcc77c4335a66718381f1f5dab603054",
+      "verdict": "pass",
+      "version": "25.0.0",
+      "wheel_sha256": "dc9fb38bf28985715497d1b54d00b62ea866eca3938938ea9043e254a3a6ca62"
+    },
+    {
+      "bundle_ids": [
+        "b81cae64e3016005ad537f41305f40071f58a5834987408236f6df41140b0dcd"
+      ],
+      "directory_bytes": 42792,
+      "distribution": "cachetools",
+      "evidence_file": "verification-more-libraries.jsonl",
+      "evidence_line": 30,
+      "lockfile": "more-wheel-lock.json",
+      "observed_fuel": 74851350,
+      "operation": "LRU eviction",
+      "probe": "cachetools",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "517beb0c3895e68bf454d4bac0e0c711ecc79289e6d97bacfe5f2b3c7e9d8742",
+      "verdict": "pass",
+      "version": "6.2.0",
+      "wheel_sha256": "1c76a8960c0041fcc21097e357f882197c79da0dbff766e7317890a65d7d8ba6"
+    },
+    {
+      "bundle_ids": [
+        "834ea3d5c07ff70388a085da66c54b0955b212abf0aeccc378becdc9a72f1f78"
+      ],
+      "directory_bytes": 68814,
+      "distribution": "cloudpickle",
+      "evidence_file": "verification-outputs-directory-regression.jsonl",
+      "evidence_line": 10,
+      "lockfile": "directory-wheel-lock.json",
+      "observed_fuel": 127973849,
+      "operation": "serialize test callable",
+      "probe": "cloudpickle",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "ad4e38d9cf9a340b3c994c7fb468874aec8b82d7c7bffc95c67558271866492c",
+      "verdict": "pass",
+      "version": "3.1.2",
+      "wheel_sha256": "9acb47f6afd73f60dc1df93bb801b472f05ff42fa6c84167d25cb206be1fbf4a"
+    },
+    {
+      "bundle_ids": [
+        "4531c50f7a479d2ae2cf2114f08f2e51a9f0f6deb3bf9342d6ad0181790039d9"
+      ],
+      "directory_bytes": 1085776,
+      "distribution": "cma",
+      "evidence_file": "verification-outputs-directory-regression.jsonl",
+      "evidence_line": 6,
+      "lockfile": "directory-wheel-lock.json",
+      "observed_fuel": 543116645,
+      "operation": "short CMA-ES ask/tell",
+      "probe": "cma",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "368de4c781ad66d57cd0542af77fb91d1866d50e2ee7c40351209021c39b78d6",
+      "verdict": "pass",
+      "version": "4.4.0",
+      "wheel_sha256": "46da7f95056b02496f4117269026dce3953ef0ae89717267540566effb85b052"
+    },
+    {
+      "distribution": "cma",
+      "evidence_file": "extra-preparation-screen.json",
+      "lockfile": "extra-wheel-lock.json",
+      "operation": "bundle preparation",
+      "reason": "individual wheel exceeds L1 compressed limit: cma",
+      "role": "preparation",
+      "route": "zip",
+      "runtime_build": null,
+      "verdict": "preparation_rejected",
+      "version": "4.4.0",
+      "wheel_sha256": "46da7f95056b02496f4117269026dce3953ef0ae89717267540566effb85b052"
+    },
+    {
+      "bundle_ids": [
+        "4753fc78add49ca220f1f26a9228bad7c0dbdd94d58a03228a8bae8a5acb546c"
+      ],
+      "directory_bytes": 108745,
+      "distribution": "colorspacious",
+      "evidence_file": "verification-more-libraries.jsonl",
+      "evidence_line": 4,
+      "lockfile": "more-wheel-lock.json",
+      "observed_fuel": 139374527,
+      "operation": "sRGB/CIELab roundtrip",
+      "probe": "colorspacious",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "42c628944b8553b55ba8d5baa15efb5e2b61399600b72a5e907cf81b27e65384",
+      "verdict": "pass",
+      "version": "1.1.2",
+      "wheel_sha256": "c78befa603cea5dccb332464e7dd29e96469eebf6cd5133029153d1e69e3fd6f"
+    },
+    {
+      "bundle_ids": [
+        "399b742a038039b51224088c69e6d60ea967ab74b7be3f0dbb552b4367ff2926"
+      ],
+      "directory_bytes": 305944,
+      "distribution": "construct",
+      "evidence_file": "verification-extended-libraries.jsonl",
+      "evidence_line": 10,
+      "lockfile": "extended-wheel-lock.json",
+      "observed_fuel": 251838572,
+      "operation": "binary struct roundtrip",
+      "probe": "construct",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "69606447887315c294a1423bd67d3eef3d0e89281b5d74add3d57aeb85b3d6ed",
+      "verdict": "pass",
+      "version": "2.10.70",
+      "wheel_sha256": "c80be81ef595a1a821ec69dc16099550ed22197615f4320b57cc9ce2a672cb30"
+    },
+    {
+      "bundle_ids": [
+        "2a211ad8799603c09e69371af1eee17a7b2f427dcd9ce28c695773d2fd31bb38"
+      ],
+      "distribution": "decorator",
+      "evidence_file": "verification-outputs-regression.jsonl",
+      "evidence_line": 3,
+      "lockfile": "wheel-lock.json",
+      "observed_fuel": 92652976,
+      "operation": "decorator wrapper",
+      "probe": "decorator",
+      "role": "primary_operation",
+      "route": "zip",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "d7794f09eb9fb22c916ebbe45fcad225ee47f603bbceebc89d619cccb1e301ee",
+      "verdict": "pass",
+      "version": "5.2.1",
+      "wheel_sha256": "d316bb415a2d9e2d2b3abcc4084c6502fc09240e292cd76a76afc106a1c8e04a"
+    },
+    {
+      "bundle_ids": [
+        "28923e4e3dc36221cd728c047cb630bd17695109a6d173612caee9c9b6f37c20"
+      ],
+      "distribution": "emcee",
+      "evidence_file": "verification-outputs-regression.jsonl",
+      "evidence_line": 16,
+      "lockfile": "wheel-lock.json",
+      "observed_fuel": 181353256,
+      "operation": "short ensemble MCMC",
+      "probe": "emcee",
+      "role": "primary_operation",
+      "route": "zip",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "1abc3130ad7125964995739a0777db54692a431b59feb7029bcc8d2b8b466116",
+      "verdict": "pass",
+      "version": "3.1.6",
+      "wheel_sha256": "f2d63752023bdccf744461450e512a5b417ae7d28f18e12acd76a33de87580cb"
+    },
+    {
+      "bundle_ids": [
+        "1f784436e78630b45f87399089714a4409613f3270ed82009911da242743ee1a"
+      ],
+      "directory_bytes": 80198,
+      "distribution": "fastjsonschema",
+      "evidence_file": "verification-extended-libraries.jsonl",
+      "evidence_line": 12,
+      "lockfile": "extended-wheel-lock.json",
+      "observed_fuel": 109089986,
+      "operation": "schema validation",
+      "probe": "fastjsonschema",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "82096646a339260b491fcce4d499c5260c7e7152f1ead081df55731fc87b8243",
+      "verdict": "pass",
+      "version": "2.21.2",
+      "wheel_sha256": "1c797122d0a86c5cace2e54bf4e819c36223b552017172f32c5c024a6b77e463"
+    },
+    {
+      "bundle_ids": [
+        "f8f954de982fd8fd8537e81ee1f42aefb7b8ea1c742ffc3a9a9987b301ff259c"
+      ],
+      "directory_bytes": 150622,
+      "distribution": "geographiclib",
+      "evidence_file": "verification-more-libraries.jsonl",
+      "evidence_line": 2,
+      "lockfile": "more-wheel-lock.json",
+      "observed_fuel": 72471267,
+      "operation": "WGS84 inverse geodesic",
+      "probe": "geographiclib",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "0aca1d493aa80de6c9626bd0ffaf43ec33509b978b4ff771694ea4dc018c4617",
+      "verdict": "pass",
+      "version": "2.1",
+      "wheel_sha256": "e2a873b9b9e7fc38721ad73d5f4e6c9ed140d428a339970f505c07056997d40b"
+    },
+    {
+      "bundle_ids": [
+        "3e8bb48bafa89df60bce24fa7ae900128d41a1ecad8ea500d4661845f88b5f8c"
+      ],
+      "distribution": "geojson",
+      "evidence_file": "verification-outputs-extra-regression.jsonl",
+      "evidence_line": 13,
+      "lockfile": "extra-wheel-lock.json",
+      "observed_fuel": 93915337,
+      "operation": "feature roundtrip",
+      "probe": "geojson",
+      "role": "primary_operation",
+      "route": "zip",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "f000252ba043a64f829c07d8d0a964fb51335ff3cf180194a3c27ac9cbf4ba17",
+      "verdict": "pass",
+      "version": "3.2.0",
+      "wheel_sha256": "69d14156469e13c79479672eafae7b37e2dcd19bdfd77b53f74fa8fe29910b52"
+    },
+    {
+      "bundle_ids": [
+        "f099fc7314aef9b6c6260e65fa139822086e1d1b7cdf12edb6d8d80fe88b6d6e"
+      ],
+      "distribution": "hilbertcurve",
+      "evidence_file": "verification-outputs-extra-regression.jsonl",
+      "evidence_line": 3,
+      "lockfile": "extra-wheel-lock.json",
+      "observed_fuel": 135233614,
+      "operation": "point/distance inverse",
+      "probe": "hilbertcurve",
+      "role": "primary_operation",
+      "route": "zip",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "35002a10f3fbf2b82bdc8eb2764e5677e2dfa59e5fd5f0f162be3eca2506bd27",
+      "verdict": "pass",
+      "version": "2.0.5",
+      "wheel_sha256": "dbaad510237d3cd4355c189f00e8dbe66a9e66e03af37f9d3f257799292da363"
+    },
+    {
+      "bundle_ids": [
+        "746b76614ab4632cc810757d01bdc61490566ec49b0fb98b62c6aa5db62c9010"
+      ],
+      "directory_bytes": 1158337,
+      "distribution": "imageio",
+      "evidence_file": "verification-more-libraries.jsonl",
+      "evidence_line": 12,
+      "lockfile": "more-wheel-lock.json",
+      "observed_fuel": 187478702,
+      "operation": "PNG bytes roundtrip",
+      "probe": "imageio",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "d48e76e2c9731eff1992023eea6195e423985c0b10e82c927c204ceea3823461",
+      "verdict": "pass",
+      "version": "2.37.0",
+      "wheel_sha256": "11efa15b87bc7871b61590326b2d635439acc321cf7f8ce996f812543ce10eed"
+    },
+    {
+      "bundle_ids": [
+        "2199258bab87481a504370868e994f636fe6a6498bc2a4006912be802144f228"
+      ],
+      "directory_bytes": 105063,
+      "distribution": "importlib-resources",
+      "evidence_file": "verification-outputs-directory-regression.jsonl",
+      "evidence_line": 12,
+      "lockfile": "directory-wheel-lock.json",
+      "observed_fuel": 112375649,
+      "operation": "package resource read",
+      "probe": "importlib-resources",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "f74c122dee4eb2dd4067cee7976364a81da74f7a349a6e14552e6bc9d24905bf",
+      "verdict": "pass",
+      "version": "6.5.2",
+      "wheel_sha256": "789cfdc3ed28c78b67a06acb8126751ced69a3d5f79c095a98298cd8a760ccec"
+    },
+    {
+      "bundle_ids": [
+        "0b9974472ce74421af32c2b07add445dfbb051fa8d2c5e743b4b11d56bc7de80"
+      ],
+      "distribution": "iniconfig",
+      "evidence_file": "verification-outputs-regression.jsonl",
+      "evidence_line": 4,
+      "lockfile": "wheel-lock.json",
+      "observed_fuel": 85585272,
+      "operation": "INI parse",
+      "probe": "iniconfig",
+      "role": "primary_operation",
+      "route": "zip",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "36f66215b1b96cb426a1a9140d972ed9523dd86e00370134b92ee1a031ddf2be",
+      "verdict": "pass",
+      "version": "2.1.0",
+      "wheel_sha256": "9deba5723312380e77435581c6bf4935c94cbfab9b1ed33ef8d238ea168eb760"
+    },
+    {
+      "bundle_ids": [
+        "3aebfe071a63c68f37df3a2ecdb3c6eaf5f264ba7190b1510fe726b569dc90fd"
+      ],
+      "directory_bytes": 133659,
+      "distribution": "json5",
+      "evidence_file": "verification-more-libraries.jsonl",
+      "evidence_line": 20,
+      "lockfile": "more-wheel-lock.json",
+      "observed_fuel": 84506600,
+      "operation": "JSON5 parse",
+      "probe": "json5",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "50a1d493ac83344753d431abc80a77a971d14e5cca4a6660a8077b019f238287",
+      "verdict": "pass",
+      "version": "0.12.1",
+      "wheel_sha256": "d9c9b3bc34a5f54d43c35e11ef7cb87d8bdd098c6ace87117a7b7e83e705c1d5"
+    },
+    {
+      "bundle_ids": [
+        "66e9cdab7c7f392f3878e5ffc923e6c8f66310d3139b8eb29cf781795cde29e6"
+      ],
+      "distribution": "jsonpatch",
+      "evidence_file": "verification-outputs-extra-regression.jsonl",
+      "evidence_line": 7,
+      "lockfile": "extra-wheel-lock.json",
+      "observed_fuel": 76828145,
+      "operation": "JSON patch",
+      "probe": "jsonpatch",
+      "role": "primary_operation",
+      "route": "zip",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "6ce62ee6d7d76a8d17b410af1cd5b5d600f7c29b77819ba5c7651dc79c08ffc6",
+      "verdict": "pass",
+      "version": "1.33",
+      "wheel_sha256": "0ae28c0cd062bbd8b8ecc26d7d164fbbea9652a1a3693f3b956c1eae5145dade"
+    },
+    {
+      "bundle_ids": [
+        "66e9cdab7c7f392f3878e5ffc923e6c8f66310d3139b8eb29cf781795cde29e6"
+      ],
+      "distribution": "jsonpointer",
+      "evidence_file": "verification-outputs-extra-regression.jsonl",
+      "evidence_line": 7,
+      "lockfile": "extra-wheel-lock.json",
+      "observed_fuel": 76828145,
+      "operation": "pointer resolution",
+      "probe": "jsonpatch",
+      "role": "dependency_operation",
+      "route": "zip",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "6ce62ee6d7d76a8d17b410af1cd5b5d600f7c29b77819ba5c7651dc79c08ffc6",
+      "verdict": "pass",
+      "version": "3.0.0",
+      "wheel_sha256": "13e088adc14fca8b6aa8177c044e12701e6ad4b28ff10e65f2267a90109c9942"
+    },
+    {
+      "bundle_ids": [
+        "8594c7b0a01c3201458e022cbf43715a43761c8631416adb78b23a04ec7ec7af"
+      ],
+      "distribution": "lark",
+      "evidence_file": "verification-outputs-regression.jsonl",
+      "evidence_line": 17,
+      "lockfile": "wheel-lock.json",
+      "observed_fuel": 210634875,
+      "operation": "grammar resource and parse",
+      "probe": "lark-resources",
+      "role": "primary_operation",
+      "route": "zip",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "1f3fc86572ea9f924468de4dadaa74e55c8921985f91cb485bb2fda0ef4c8b20",
+      "verdict": "pass",
+      "version": "1.3.1",
+      "wheel_sha256": "c629b661023a014c37da873b4ff58a817398d12635d3bbb2c5a03be7fe5d1e12"
+    },
+    {
+      "bundle_ids": [
+        "da11826af8e7c5a174c8a17a9f4442712367b00f86462130caacbe85fcb971a2"
+      ],
+      "distribution": "markdown-it-py",
+      "evidence_file": "verification-outputs-extra-regression.jsonl",
+      "evidence_line": 8,
+      "lockfile": "extra-wheel-lock.json",
+      "observed_fuel": 162301274,
+      "operation": "Markdown render",
+      "probe": "markdown-it-py",
+      "role": "primary_operation",
+      "route": "zip",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "92b9b966b0958763203d811bae5e77f0ea37b6721bfbad62e5e2e022c2adc13b",
+      "verdict": "pass",
+      "version": "3.0.0",
+      "wheel_sha256": "355216845c60bd96232cd8d8c40e8f9765cc86f46880e43a8fd22dc1a1a8cab1"
+    },
+    {
+      "bundle_ids": [
+        "8e7ec8ce46f6fdb5dcf74ea9c0b261ede1625c0e705b0463da9fb09b8fd519cf"
+      ],
+      "directory_bytes": 185924,
+      "distribution": "marshmallow",
+      "evidence_file": "verification-more-libraries.jsonl",
+      "evidence_line": 24,
+      "lockfile": "more-wheel-lock.json",
+      "observed_fuel": 151608078,
+      "operation": "schema load and reject",
+      "probe": "marshmallow",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "e0ff9f3934ecf533434b2fcc106eff44e69dd5caccab7ef3106e3bcbbfb0354e",
+      "verdict": "pass",
+      "version": "4.0.1",
+      "wheel_sha256": "72f14ef346f81269dbddee891bac547dda1501e9e08b6a809756ea3dbb7936a1"
+    },
+    {
+      "bundle_ids": [
+        "da11826af8e7c5a174c8a17a9f4442712367b00f86462130caacbe85fcb971a2"
+      ],
+      "distribution": "mdurl",
+      "evidence_file": "verification-outputs-extra-regression.jsonl",
+      "evidence_line": 8,
+      "lockfile": "extra-wheel-lock.json",
+      "observed_fuel": 162301274,
+      "operation": "import in rendering probe",
+      "probe": "markdown-it-py",
+      "role": "dependency_import",
+      "route": "zip",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "92b9b966b0958763203d811bae5e77f0ea37b6721bfbad62e5e2e022c2adc13b",
+      "verdict": "pass",
+      "version": "0.1.2",
+      "wheel_sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8"
+    },
+    {
+      "bundle_ids": [
+        "4e2b0335344b4f976d540213a093ecaf9b7314a74466da00c12e3eb430de427d"
+      ],
+      "distribution": "more-itertools",
+      "evidence_file": "verification-outputs-regression.jsonl",
+      "evidence_line": 5,
+      "lockfile": "wheel-lock.json",
+      "observed_fuel": 90410499,
+      "operation": "chunked",
+      "probe": "more-itertools",
+      "role": "primary_operation",
+      "route": "zip",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "d2ac17be0221d8a870a43570d98e237ab195f950308c29d9b1d0a7d98768705f",
+      "verdict": "pass",
+      "version": "10.8.0",
+      "wheel_sha256": "52d4362373dcf7c52546bc4af9a86ee7c4579df9a8dc268be0a2f949d376cc9b"
+    },
+    {
+      "bundle_ids": [
+        "c9bc6311e306b689147e811529d8d2df550df5ebd4acd515e07ee2c680eb9d63"
+      ],
+      "distribution": "multipledispatch",
+      "evidence_file": "verification-outputs-extra-regression.jsonl",
+      "evidence_line": 5,
+      "lockfile": "extra-wheel-lock.json",
+      "observed_fuel": 94086169,
+      "operation": "typed dispatch",
+      "probe": "multipledispatch",
+      "role": "primary_operation",
+      "route": "zip",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "a88060fda2948f641a9b5ae6c395f994d818f89137301b507fd36301ac20ca74",
+      "verdict": "pass",
+      "version": "1.0.0",
+      "wheel_sha256": "0c53cd8b077546da4e48869f49b13164bebafd0c2a5afceb6bb6a316e7fb46e4"
+    },
+    {
+      "bundle_ids": [
+        "f7353079fc65cf6b2a05307da94657bbf2bb90488fcceeb0e4e66a2523bbf696"
+      ],
+      "distribution": "munkres",
+      "evidence_file": "verification-outputs-extra-regression.jsonl",
+      "evidence_line": 2,
+      "lockfile": "extra-wheel-lock.json",
+      "observed_fuel": 81347855,
+      "operation": "assignment cost",
+      "probe": "munkres",
+      "role": "primary_operation",
+      "route": "zip",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "389f8785ecc7b31850fd7e0e886c76492afd820e27302d60e2634613cc1332c3",
+      "verdict": "pass",
+      "version": "1.1.4",
+      "wheel_sha256": "6b01867d4a8480d865aea2326e4b8f7c46431e9e55b4a2e32d989307d7bced2a"
+    },
+    {
+      "bundle_ids": [
+        "d5d74bbd70e2ff933dafb3c4df41111a387f02545a7dd0121aed2a3db1fead47"
+      ],
+      "distribution": "natsort",
+      "evidence_file": "verification-outputs-extra-regression.jsonl",
+      "evidence_line": 9,
+      "lockfile": "extra-wheel-lock.json",
+      "observed_fuel": 97792554,
+      "operation": "natural sort",
+      "probe": "natsort",
+      "role": "primary_operation",
+      "route": "zip",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "cf49de26cedff40487a2e848432d9b7ad8727c041b609ded389d2326063787d2",
+      "verdict": "pass",
+      "version": "8.4.0",
+      "wheel_sha256": "4732914fb471f56b5cce04d7bae6f164a592c7712e1c85f9ef585e197299521c"
+    },
+    {
+      "bundle_ids": [
+        "3cf3e699b49fd80a61f12e3a374a4ae49e36f58df1fe29d6b044aed3947d4400"
+      ],
+      "directory_bytes": 344139,
+      "distribution": "numdifftools",
+      "evidence_file": "verification-extended-libraries.jsonl",
+      "evidence_line": 18,
+      "lockfile": "extended-wheel-lock.json",
+      "observed_fuel": 333618502,
+      "operation": "numerical derivative",
+      "probe": "numdifftools",
+      "reason": "scipy.ndimage missing",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "47d746ff94bf4f164f82e9044220d8fd58f9f354514eeb35698a91bb9e358acb",
+      "verdict": "fail",
+      "version": "0.9.41",
+      "wheel_sha256": "a8b162e06889ea73643a47b84935a63d8214d4b4b0805d36a3c28c56379b3e51"
+    },
+    {
+      "bundle_ids": [
+        "04ba773c1d2acfb425851ade0bc9f51f7e0e7d3ad176fa52d6e8f9327913de3e"
+      ],
+      "directory_bytes": 49985,
+      "distribution": "numpy-financial",
+      "evidence_file": "verification-more-libraries.jsonl",
+      "evidence_line": 8,
+      "lockfile": "more-wheel-lock.json",
+      "observed_fuel": 146794493,
+      "operation": "NPV and payment",
+      "probe": "numpy-financial",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "1917ffc71a94e7bc0cb08a0336db4ed6c22a50e3fdd9c473915d323fcb57c1a2",
+      "verdict": "pass",
+      "version": "1.0.0",
+      "wheel_sha256": "bae534b357516f12258862d1f0181d911032d0467f215bfcd1c264b4da579047"
+    },
+    {
+      "bundle_ids": [
+        "c9ffa57a77f4a9f1a7f5723e4f6e2c732969f40cff69762cc5e3ca9976dd4165"
+      ],
+      "directory_bytes": 1747755,
+      "distribution": "openpyxl",
+      "evidence_file": "verification-extended-libraries.jsonl",
+      "evidence_line": 4,
+      "lockfile": "extended-wheel-lock.json",
+      "observed_fuel": 312822614,
+      "operation": "XLSX read-only",
+      "probe": "openpyxl-read",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "086663bd971a7735834ad4bc51f423391e9ff6a6e9d403d556a33d3ce362fc4e",
+      "verdict": "pass",
+      "version": "3.1.5",
+      "wheel_sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2"
+    },
+    {
+      "bundle_ids": [
+        "8f37273047574dde7487f751406371ab6f6eda3557d6ce8125e198266c9f6be1"
+      ],
+      "directory_bytes": 899386,
+      "distribution": "openpyxl",
+      "evidence_file": "verification-extended-libraries.jsonl",
+      "evidence_line": 2,
+      "lockfile": "extended-wheel-lock.json",
+      "observed_fuel": 267113429,
+      "operation": "XLSX write",
+      "probe": "openpyxl",
+      "reason": "temporary file required; read-only profile",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "330718ae3a80f5d37a541f0d4b2daf721b9c749b07bc6da18c04eda254f02d62",
+      "verdict": "fail",
+      "version": "3.1.5",
+      "wheel_sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2"
+    },
+    {
+      "bundle_ids": [
+        "f73739e25565f49b28287bc95f92286cab6c0ff8344ce6317f22837eb16422d6"
+      ],
+      "distribution": "packaging",
+      "evidence_file": "verification-outputs-regression.jsonl",
+      "evidence_line": 8,
+      "lockfile": "wheel-lock.json",
+      "observed_fuel": 131528941,
+      "operation": "version specifier",
+      "probe": "packaging",
+      "role": "primary_operation",
+      "route": "zip",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "41057ac62f3ee33d8a68bf3d6d781d2f2909f9b5bfff823a04b5707d63c92a3f",
+      "verdict": "pass",
+      "version": "25.0",
+      "wheel_sha256": "29572ef2b1f17581046b3a2227d5c611fb25ec70ca1ba8554b24b0e69331a484"
+    },
+    {
+      "bundle_ids": [
+        "7dee73872d12c3999a6398d6e15b494722d8523162c58f9c04f969b81505e484"
+      ],
+      "distribution": "patsy",
+      "evidence_file": "verification-outputs-regression.jsonl",
+      "evidence_line": 15,
+      "lockfile": "wheel-lock.json",
+      "observed_fuel": 340073715,
+      "operation": "design matrix",
+      "probe": "patsy",
+      "role": "primary_operation",
+      "route": "zip",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "9de9b2d3734c2d6d7bd7251f4a4b162107aa27066c66f5bb7f781ff1c4c9f488",
+      "verdict": "pass",
+      "version": "1.0.2",
+      "wheel_sha256": "37bfddbc58fcf0362febb5f54f10743f8b21dd2aa73dec7e7ef59d1b02ae668a"
+    },
+    {
+      "bundle_ids": [
+        "3b082f3649d8b7f3be9a3704424573ccfaf361d0e5b10816df671845eef64c13",
+        "55f3537a8bc673e212690e53174f32795c0457609287640d112b5350ce67de34"
+      ],
+      "directory_bytes": 2033360,
+      "distribution": "periodictable",
+      "evidence_file": "verification-outputs-directory-regression.jsonl",
+      "evidence_line": 4,
+      "lockfile": "directory-wheel-lock.json",
+      "observed_fuel": 203800500,
+      "operation": "element mass and X-ray factors",
+      "probe": "periodictable",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "f67b2f74aea358105cacf4c00595cfabe3e3404002ceeb3d0f6b3ab576ec6d9b",
+      "verdict": "pass",
+      "version": "2.0.2",
+      "wheel_sha256": "7d0680baf758715dd66bdac733de82dcb976aa03981fbd6d75a84213fb3b5f86"
+    },
+    {
+      "distribution": "periodictable",
+      "evidence_file": "extra-preparation-screen.json",
+      "lockfile": "extra-wheel-lock.json",
+      "operation": "bundle preparation",
+      "reason": "unsupported package resource: periodictable/activation.dat",
+      "role": "preparation",
+      "route": "zip",
+      "runtime_build": null,
+      "verdict": "preparation_rejected",
+      "version": "2.0.2",
+      "wheel_sha256": "7d0680baf758715dd66bdac733de82dcb976aa03981fbd6d75a84213fb3b5f86"
+    },
+    {
+      "bundle_ids": [
+        "083ed78af0f8d96dffb9e841d0d1ab1bbce03a0ab973d33f7093fa82032d241d"
+      ],
+      "directory_bytes": 471072,
+      "distribution": "platypus-opt",
+      "evidence_file": "verification-extended-libraries.jsonl",
+      "evidence_line": 16,
+      "lockfile": "extended-wheel-lock.json",
+      "observed_fuel": 151225547,
+      "operation": "short NSGA-II",
+      "probe": "platypus-opt",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "dbfd385543f56337a1048af5c45f92d411a782ada61da2a237fbe1985490708e",
+      "verdict": "pass",
+      "version": "1.4.1",
+      "wheel_sha256": "9c22883a3ffd91bd3a6dfb75412fc6b80368850fdb9b24f9e301a8cbf160fdda"
+    },
+    {
+      "bundle_ids": [
+        "4d3e115416f214db2fda1f13b3326a9872ec3375ceb0f4a6eb167fe29621b60e"
+      ],
+      "directory_bytes": 616420,
+      "distribution": "pycparser",
+      "evidence_file": "verification-more-libraries.jsonl",
+      "evidence_line": 26,
+      "lockfile": "more-wheel-lock.json",
+      "observed_fuel": 172313642,
+      "operation": "C function AST",
+      "probe": "pycparser",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "ddd7e11489994762abdb52276b6bf42e462a048923f45259b8e3a119ef21d90a",
+      "verdict": "pass",
+      "version": "2.23",
+      "wheel_sha256": "e5c6e8d3fbad53479cab09ac03729e0a9faf2bee3db8208a550daf5af81a5934"
+    },
+    {
+      "bundle_ids": [
+        "9afb2c4423694c4d7ea6268a24cdb38b999e13d52eb6cbb4f269947065698bbb"
+      ],
+      "distribution": "pydoe3",
+      "evidence_file": "verification-outputs-extra-regression.jsonl",
+      "evidence_line": 14,
+      "lockfile": "extra-wheel-lock.json",
+      "observed_fuel": 392288862,
+      "operation": "factorial design",
+      "probe": "pyDOE3",
+      "reason": "scipy.stats missing",
+      "role": "primary_operation",
+      "route": "zip",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "9c4a35918b229a6248806f47e1e0a4bd3144ab8ff0057dd2e2fdecafd295bb28",
+      "verdict": "fail",
+      "version": "1.0.4",
+      "wheel_sha256": "233b15a2191c70a0d35a1306d23c45423b2995472c2c1402a60fdf4408caf3dd"
+    },
+    {
+      "bundle_ids": [
+        "2c78ffa9bdbd6b9d3831c61c7edab3aab5dd54957b9dc8756cb2bd642a00982a"
+      ],
+      "distribution": "pydot",
+      "evidence_file": "verification-outputs-regression.jsonl",
+      "evidence_line": 11,
+      "lockfile": "wheel-lock.json",
+      "observed_fuel": 251159371,
+      "operation": "DOT edge parse",
+      "probe": "pydot",
+      "role": "primary_operation",
+      "route": "zip",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "bed3e106dc76a570063e8af2371e63f3881c12f15f8402ffec1ed1a872ff1dae",
+      "verdict": "pass",
+      "version": "4.0.1",
+      "wheel_sha256": "869c0efadd2708c0be1f916eb669f3d664ca684bc57ffb7ecc08e70d5e93fee6"
+    },
+    {
+      "bundle_ids": [
+        "bcec0b647b61cdf4581f4f7434d1999937616ee9268ba0173ad453e2a85b9b2f"
+      ],
+      "directory_bytes": 1130201,
+      "distribution": "pyformlang",
+      "evidence_file": "verification-more-libraries.jsonl",
+      "evidence_line": 10,
+      "lockfile": "more-wheel-lock.json",
+      "observed_fuel": 479468070,
+      "operation": "DFA acceptance",
+      "probe": "pyformlang",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "233172b8f635d5f56ef15b0d016fb2a8a4e2fdea6ac879cac68a21d1c973b313",
+      "verdict": "pass",
+      "version": "1.0.11",
+      "wheel_sha256": "a8d76481e4d76e4df1c00cd5c5fce61969635900ef521ad182a07a61ca1c070e"
+    },
+    {
+      "bundle_ids": [
+        "4ce0523759ac77fd0291cd4996151d36484444b3be3056a5c817101aa25c1699"
+      ],
+      "directory_bytes": 596301,
+      "distribution": "pygad",
+      "evidence_file": "verification-outputs-directory-regression.jsonl",
+      "evidence_line": 8,
+      "lockfile": "directory-wheel-lock.json",
+      "observed_fuel": 176484079,
+      "operation": "two generations",
+      "probe": "pygad",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "d6eeea3954b6b450b2d421d346cf20e11c1ee3d4abc97ee4cbd09cbd0359b4a9",
+      "verdict": "pass",
+      "version": "3.4.0",
+      "wheel_sha256": "e6b5315e3bdc7fc7f2a1d18cc71ab7592f026f9c249ffe8a8c0d4bb6b0e91127"
+    },
+    {
+      "distribution": "pygad",
+      "evidence_file": "extra-preparation-screen.json",
+      "lockfile": "extra-wheel-lock.json",
+      "operation": "bundle preparation",
+      "reason": "missing pinned dependency cloudpickle (from pygad)",
+      "role": "preparation",
+      "route": "zip",
+      "runtime_build": null,
+      "verdict": "preparation_rejected",
+      "version": "3.4.0",
+      "wheel_sha256": "e6b5315e3bdc7fc7f2a1d18cc71ab7592f026f9c249ffe8a8c0d4bb6b0e91127"
+    },
+    {
+      "bundle_ids": [
+        "e1d40e25c4d35a33392f153330becc29c4d14807db93a5c285e9a0fc36fcb569"
+      ],
+      "directory_bytes": 281213,
+      "distribution": "pygeoif",
+      "evidence_file": "verification-more-libraries.jsonl",
+      "evidence_line": 14,
+      "lockfile": "more-wheel-lock.json",
+      "observed_fuel": 118579269,
+      "operation": "polygon bounds",
+      "probe": "pygeoif",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "939487b80def0c3c074c2d9994c3a6e08c26d4cf08b2d36da988b04fe376ff30",
+      "verdict": "pass",
+      "version": "1.5.1",
+      "wheel_sha256": "2210cca8707c2858885525330db2164321218bb676fe0900123eed94624aab34"
+    },
+    {
+      "bundle_ids": [
+        "3bbbcbbf3500874815721a9d1a3304e7255c8a029285d36bf5f3a39deb096f2a"
+      ],
+      "directory_bytes": 89948,
+      "distribution": "pygtrie",
+      "evidence_file": "verification-more-libraries.jsonl",
+      "evidence_line": 18,
+      "lockfile": "more-wheel-lock.json",
+      "observed_fuel": 72741349,
+      "operation": "longest prefix",
+      "probe": "pygtrie",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "31e5e931562ac1a5042294ddda9a88b15b2447806587111e070ea5a564f92428",
+      "verdict": "pass",
+      "version": "2.5.0",
+      "wheel_sha256": "8795cda8105493d5ae159a5bef313ff13156c5d4d72feddefacaad59f8c8ce16"
+    },
+    {
+      "bundle_ids": [
+        "55f3537a8bc673e212690e53174f32795c0457609287640d112b5350ce67de34"
+      ],
+      "distribution": "pyparsing",
+      "evidence_file": "verification-outputs-regression.jsonl",
+      "evidence_line": 9,
+      "lockfile": "wheel-lock.json",
+      "observed_fuel": 155088198,
+      "operation": "numeric token parse",
+      "probe": "pyparsing",
+      "role": "primary_operation",
+      "route": "zip",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "82b3e54ce016de07a2eabe0070593931522166ceb215fc36090a94116a0c988b",
+      "verdict": "pass",
+      "version": "3.2.5",
+      "wheel_sha256": "e38a4f02064cf41fe6593d328d0512495ad1f3d8a91c4f73fc401b3079a59a5e"
+    },
+    {
+      "bundle_ids": [
+        "1eb7acae290eb389e7952b2b6c8102d994314ec4f521dd0f1fbb4d001cf979ab"
+      ],
+      "directory_bytes": 1394468,
+      "distribution": "pypdf",
+      "evidence_file": "verification-extended-libraries.jsonl",
+      "evidence_line": 8,
+      "lockfile": "extended-wheel-lock.json",
+      "observed_fuel": 250814930,
+      "operation": "blank page write/read",
+      "probe": "pypdf",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "df3862540f54dd4a9bef12c0107b6cd6f32341f962db79ebd6c65261adede6c4",
+      "verdict": "pass",
+      "version": "6.1.3",
+      "wheel_sha256": "eb049195e46f014fc155f566fa20e09d70d4646a9891164ac25fa0cbcfcdbcb5"
+    },
+    {
+      "bundle_ids": [
+        "8d61a77c43b1013f9914e9d5a251d38306e912faddf7a7ae1f8d98de5a9aed5c"
+      ],
+      "distribution": "pypng",
+      "evidence_file": "verification-outputs-extra-regression.jsonl",
+      "evidence_line": 6,
+      "lockfile": "extra-wheel-lock.json",
+      "observed_fuel": 77181828,
+      "operation": "PNG bytes roundtrip",
+      "probe": "pypng",
+      "role": "primary_operation",
+      "route": "zip",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "8e83cc544349bf5bb12921a2aa98446c8dbb9c35f467453c35a8a217b233322f",
+      "verdict": "pass",
+      "version": "0.20220715.0",
+      "wheel_sha256": "4a43e969b8f5aaafb2a415536c1a8ec7e341cd6a3f957fd5b5f32a4cfeed902c"
+    },
+    {
+      "bundle_ids": [
+        "9d3537639c03717f2f1f93d062187b27b4453d02a312534a23b3076d2f6c384a"
+      ],
+      "distribution": "pyquaternion",
+      "evidence_file": "verification-outputs-extra-regression.jsonl",
+      "evidence_line": 4,
+      "lockfile": "extra-wheel-lock.json",
+      "observed_fuel": 132368169,
+      "operation": "3D rotation",
+      "probe": "pyquaternion",
+      "role": "primary_operation",
+      "route": "zip",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "b184c88089cad6e125f3a171c6437f500151e391b046c74a62ebb673902b1927",
+      "verdict": "pass",
+      "version": "0.9.9",
+      "wheel_sha256": "e65f6e3f7b1fdf1a9e23f82434334a1ae84f14223eee835190cd2e841f8172ec"
+    },
+    {
+      "bundle_ids": [
+        "e7d472d78319f642143aa00fd5448d02efa49fb58f6659a464077570112677f6"
+      ],
+      "distribution": "quantities",
+      "evidence_file": "verification-outputs-regression.jsonl",
+      "evidence_line": 12,
+      "lockfile": "wheel-lock.json",
+      "observed_fuel": 164390848,
+      "operation": "unit rescale",
+      "probe": "quantities",
+      "role": "primary_operation",
+      "route": "zip",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "71e3e6226c4fb61a701e34a8f06b2ac95c18704dbfe829e1cc41041b3e361d1e",
+      "verdict": "pass",
+      "version": "0.17.0",
+      "wheel_sha256": "6894d0dcdcd7d83d2a894f1775579d699ffb11bf2815bd2b47373c397ca17223"
+    },
+    {
+      "distribution": "salib",
+      "evidence_file": "extra-preparation-screen.json",
+      "lockfile": "extra-wheel-lock.json",
+      "operation": "bundle preparation",
+      "reason": "wheel member too large",
+      "role": "preparation",
+      "route": "zip",
+      "runtime_build": null,
+      "verdict": "preparation_rejected",
+      "version": "1.5.1",
+      "wheel_sha256": "a978b619c5a93eb14dd8c527f12e22d354b02f1f7143aba3cb84c1c7bc1382e5"
+    },
+    {
+      "bundle_ids": [
+        "26292723049eefef247273955eda8de5db1d69053644911e45363dd1f7a0d8ba"
+      ],
+      "directory_bytes": 1420515,
+      "distribution": "scikit-fuzzy",
+      "evidence_file": "verification-extended-libraries.jsonl",
+      "evidence_line": 20,
+      "lockfile": "extended-wheel-lock.json",
+      "observed_fuel": 378851264,
+      "operation": "triangular membership",
+      "probe": "scikit-fuzzy",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "1743160bfd9efb295354de8d082834efa2f6551b621382b4b1f7953e32349964",
+      "verdict": "pass",
+      "version": "0.5.0",
+      "wheel_sha256": "e456c365146bc5c58d9f593f4127ac783112e2daf89f87b12c6ef3c38e4087dd"
+    },
+    {
+      "bundle_ids": [
+        "7a3aceb98e2ef5b251a521b7db1b433712cdfbb3560aada4275ef4f08cb82688"
+      ],
+      "directory_bytes": 99587,
+      "distribution": "scikit-opt",
+      "evidence_file": "verification-extended-libraries.jsonl",
+      "evidence_line": 14,
+      "lockfile": "extended-wheel-lock.json",
+      "observed_fuel": 326497763,
+      "operation": "short genetic algorithm",
+      "probe": "scikit-opt",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "4252bab6607de1803a24002bf4d77d81684c74cd29a8bc0accf76bb9dbf69519",
+      "verdict": "pass",
+      "version": "0.6.6",
+      "wheel_sha256": "dd83d33d6748a0c8d4962c241493875f7e1b39eeea17251c6b1f94d5bff79069"
+    },
+    {
+      "bundle_ids": [
+        "895c02f3a9c8ea805e325c5aa7e6e12678c46198b957df217ebb9f42fa93e851"
+      ],
+      "distribution": "simpy",
+      "evidence_file": "verification-outputs-regression.jsonl",
+      "evidence_line": 10,
+      "lockfile": "wheel-lock.json",
+      "observed_fuel": 138093907,
+      "operation": "event timeout",
+      "probe": "simpy",
+      "role": "primary_operation",
+      "route": "zip",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "5358646d794ee8e0af7278ac66548f699791ee114c92816e654d792556568d7d",
+      "verdict": "pass",
+      "version": "4.1.1",
+      "wheel_sha256": "7c5ae380240fd2238671160e4830956f8055830a8317edf5c05e495b3823cd88"
+    },
+    {
+      "bundle_ids": [
+        "78b4383ee3b519f71d8000492b35c7ee2e77120ab3a4b11549ea18e2eba9f48e"
+      ],
+      "distribution": "six",
+      "evidence_file": "verification-outputs-regression.jsonl",
+      "evidence_line": 2,
+      "lockfile": "wheel-lock.json",
+      "observed_fuel": 72891723,
+      "operation": "ensure_text",
+      "probe": "six",
+      "role": "primary_operation",
+      "route": "zip",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "5f44382c995656d1f7e8d11f8f52368c0c5224bf0df886e2af71598464849c92",
+      "verdict": "pass",
+      "version": "1.17.0",
+      "wheel_sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274"
+    },
+    {
+      "bundle_ids": [
+        "7825bae699e1d5816009c07767fd40dcee36e3dad571ff5715bb516987ef6d22"
+      ],
+      "directory_bytes": 140755,
+      "distribution": "sqlparse",
+      "evidence_file": "verification-more-libraries.jsonl",
+      "evidence_line": 28,
+      "lockfile": "more-wheel-lock.json",
+      "observed_fuel": 93544062,
+      "operation": "SQL statement parse",
+      "probe": "sqlparse",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "f27d44ebf96d6bceaf9ca4a83b8a0a490ea96304df6776fe61cf21e0fee3955a",
+      "verdict": "pass",
+      "version": "0.5.3",
+      "wheel_sha256": "cf2196ed3418f3ba5de6af7e82c694a9fbdbfecccdfc72e281548517081f16ca"
+    },
+    {
+      "bundle_ids": [
+        "1b9f7e76aafdfef851a4dd8c0939ac8e4beda3e8e5114eef73e2b72c77048a54"
+      ],
+      "directory_bytes": 249661,
+      "distribution": "svgpathtools",
+      "evidence_file": "verification-more-libraries.jsonl",
+      "evidence_line": 6,
+      "lockfile": "more-wheel-lock.json",
+      "observed_fuel": 537730435,
+      "operation": "SVG line length and midpoint",
+      "probe": "svgpathtools",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "dc4c2d7a1dc626fc59ee8143bc3c2ae0e0384f7f7497aa00185903d294d6dbde",
+      "verdict": "pass",
+      "version": "1.7.1",
+      "wheel_sha256": "3cbb8ba0e8d200f9639034608d9c55b68efbc1bef99ea99559a3e7cb024fb738"
+    },
+    {
+      "bundle_ids": [
+        "f35578bb0d5ceeaf1db7793874845efb8e8c2104455ad887f1efcb50d0ed29b6"
+      ],
+      "directory_bytes": 103658,
+      "distribution": "textdistance",
+      "evidence_file": "verification-outputs-directory-regression.jsonl",
+      "evidence_line": 2,
+      "lockfile": "directory-wheel-lock.json",
+      "observed_fuel": 147993193,
+      "operation": "Levenshtein",
+      "probe": "textdistance",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "7af7b7e63963110f093a5133dd611f0b0861e53760f1c001b6157bacbaaa29d3",
+      "verdict": "pass",
+      "version": "4.6.3",
+      "wheel_sha256": "0cb1b2cc8e3339ddc3e0f8c870e49fb49de6ecc42a718917308b3c971f34aa56"
+    },
+    {
+      "bundle_ids": [
+        "9b3a631c2eed4fbf5be66075c8fc6f2764d122b1d199acc1a270abe6cd71752c"
+      ],
+      "distribution": "textdistance",
+      "evidence_file": "verification-outputs-extra-regression.jsonl",
+      "evidence_line": 10,
+      "lockfile": "extra-wheel-lock.json",
+      "observed_fuel": 120413050,
+      "operation": "Levenshtein",
+      "probe": "textdistance",
+      "reason": "requires a real resource path",
+      "role": "primary_operation",
+      "route": "zip",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "721920f534fe08fba7a3e2fc4d5ecc7be669a5d190088d96263a84bfb5d41384",
+      "verdict": "fail",
+      "version": "4.6.3",
+      "wheel_sha256": "0cb1b2cc8e3339ddc3e0f8c870e49fb49de6ecc42a718917308b3c971f34aa56"
+    },
+    {
+      "bundle_ids": [
+        "990368ea3b8564cc6d998a0dc0cac38e8e762440434e281efab65bbcad1a8752"
+      ],
+      "directory_bytes": 14345,
+      "distribution": "tomli-w",
+      "evidence_file": "verification-more-libraries.jsonl",
+      "evidence_line": 36,
+      "lockfile": "more-wheel-lock.json",
+      "observed_fuel": 72800650,
+      "operation": "TOML roundtrip",
+      "probe": "tomli-w",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "5941ecf0bc24d4bbb501d1d5636cff133be2bcdf9dff4e078964d04afae924ef",
+      "verdict": "pass",
+      "version": "1.2.0",
+      "wheel_sha256": "188306098d013b691fcadc011abd66727d3c414c571bb01b1a174ba8c983cf90"
+    },
+    {
+      "bundle_ids": [
+        "bf0f16aaa02fb239f51f9e52b13040fc7db302829d312e95c9aae83f068c0cf2"
+      ],
+      "distribution": "tomlkit",
+      "evidence_file": "verification-outputs-regression.jsonl",
+      "evidence_line": 13,
+      "lockfile": "wheel-lock.json",
+      "observed_fuel": 109451705,
+      "operation": "TOML parse",
+      "probe": "tomlkit",
+      "role": "primary_operation",
+      "route": "zip",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "d1cf7b78064eb7ce7d9c2d3affb615c7f85b6ce1d2eb88dbf76a1c12fa2bfdfd",
+      "verdict": "pass",
+      "version": "0.13.3",
+      "wheel_sha256": "c89c649d79ee40629a9fda55f8ace8c6a1b42deb912b2a8fd8d942ddadb606b0"
+    },
+    {
+      "bundle_ids": [
+        "f44d00cdda997621d3bdfdd424ecd9ae6cfd3b0d00dc63a6605a7eeb1cc43c05"
+      ],
+      "distribution": "toolz",
+      "evidence_file": "verification-outputs-regression.jsonl",
+      "evidence_line": 7,
+      "lockfile": "wheel-lock.json",
+      "observed_fuel": 103581167,
+      "operation": "pipe",
+      "probe": "toolz",
+      "role": "primary_operation",
+      "route": "zip",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "ac27b209aeac00980ca6d65cf26af803eb06094102f85960d0c0c89ced6191a1",
+      "verdict": "pass",
+      "version": "1.0.0",
+      "wheel_sha256": "292c8f1c4e7516bf9086f8850935c799a874039c8bcf959d47b600e4c44a6236"
+    },
+    {
+      "distribution": "tqdm",
+      "evidence_file": "more-preparation-screen.json",
+      "lockfile": "more-wheel-lock.json",
+      "operation": "bundle preparation",
+      "reason": "unsupported package resource: tqdm/completion.sh",
+      "role": "preparation",
+      "route": "directory",
+      "runtime_build": null,
+      "verdict": "preparation_rejected",
+      "version": "4.67.1",
+      "wheel_sha256": "26445eca388f82e72884e0d580d5464cd801a3ea01e63e5601bdff9ba6a48de2"
+    },
+    {
+      "bundle_ids": [
+        "438a9051b5bde1afa1403fe975401dfaf82ec41bbe98c8e117ab21086562c486"
+      ],
+      "distribution": "typing-extensions",
+      "evidence_file": "verification-outputs-regression.jsonl",
+      "evidence_line": 14,
+      "lockfile": "wheel-lock.json",
+      "observed_fuel": 113152475,
+      "operation": "Annotated origin",
+      "probe": "typing-extensions",
+      "role": "primary_operation",
+      "route": "zip",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "11c06b8dd6fb928e3cb7cd499cab0e88440c6acd53dc0b5c55c93b59404f29bf",
+      "verdict": "pass",
+      "version": "4.15.0",
+      "wheel_sha256": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548"
+    },
+    {
+      "bundle_ids": [
+        "4ec829a0696ca344e48b06e954d1b4d4bd738606db312b4e8a6cada44d94b075"
+      ],
+      "directory_bytes": 897042,
+      "distribution": "unidecode",
+      "evidence_file": "verification-more-libraries.jsonl",
+      "evidence_line": 34,
+      "lockfile": "more-wheel-lock.json",
+      "observed_fuel": 80967077,
+      "operation": "transliteration",
+      "probe": "unidecode",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "c2791cfa8d1f9cdaa17aa66b8f39e41f293147fef665bfbae19e4221cbb1550b",
+      "verdict": "pass",
+      "version": "1.4.0",
+      "wheel_sha256": "c3c7606c27503ad8d501270406e345ddb480a7b5f38827eafe4fa82a137f0021"
+    },
+    {
+      "bundle_ids": [
+        "08d8781fd6105e8a2d886d05c2ca7bb2f4eeba0fc606958169da1ec961db6f99"
+      ],
+      "directory_bytes": 45286,
+      "distribution": "webcolors",
+      "evidence_file": "verification-more-libraries.jsonl",
+      "evidence_line": 38,
+      "lockfile": "more-wheel-lock.json",
+      "observed_fuel": 85789443,
+      "operation": "color name and RGB",
+      "probe": "webcolors",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "d9a55c81e1e6ab948ab7ba7950b4c9543f11c9e7f53f533321e4890efa0493a9",
+      "verdict": "pass",
+      "version": "24.11.1",
+      "wheel_sha256": "515291393b4cdf0eb19c155749a096f779f7d909f7cceea072791cb9095b92e9"
+    },
+    {
+      "bundle_ids": [
+        "0b63e0a417abd28a659b2a96c083f578a2ea056b0d987d05f8f4af37e1fed69d"
+      ],
+      "directory_bytes": 848419,
+      "distribution": "xlsxwriter",
+      "evidence_file": "verification-extended-libraries.jsonl",
+      "evidence_line": 6,
+      "lockfile": "extended-wheel-lock.json",
+      "observed_fuel": 172707219,
+      "operation": "in-memory XLSX write",
+      "probe": "xlsxwriter",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "1e636969d3a41ce9456dd8102104e06426b81fccbb163b7e61197ce07237c393",
+      "verdict": "pass",
+      "version": "3.2.9",
+      "wheel_sha256": "9a5db42bc5dff014806c58a20b9eae7322a134abb6fce3c92c181bfb275ec5b3"
+    },
+    {
+      "bundle_ids": [
+        "8fdb5f867e589bdb140ff8e201647318f74d9ae37aeedcfb6b5f2d7c6c91dd14"
+      ],
+      "directory_bytes": 27999,
+      "distribution": "xmltodict",
+      "evidence_file": "verification-more-libraries.jsonl",
+      "evidence_line": 22,
+      "lockfile": "more-wheel-lock.json",
+      "observed_fuel": 151297503,
+      "operation": "XML roundtrip",
+      "probe": "xmltodict",
+      "role": "primary_operation",
+      "route": "directory",
+      "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+      "source_sha256": "4f4a24972a9a582a23b737a8c7a68cb0a15a6d4a8a1f50bebdc586f70cc22397",
+      "verdict": "pass",
+      "version": "0.14.2",
+      "wheel_sha256": "20cc7d723ed729276e808f26fb6b3599f786cbc37e06c65e192ba77c40f20aac"
+    }
+  ],
+  "evidence_sha256": {
+    "extra-preparation-screen.json": "8c3950f3d6bde13cb04c7ad993b3affb43362995bf9ff695281b14e7a70e67e5",
+    "more-preparation-screen.json": "916aac41e7300d94e08e17b564f4c6195c67787ca826f5f5ab9c16ad38009df3",
+    "verification-extended-libraries.jsonl": "ab7eba41fca1a00fe32098c124d5efce077b8a9b1c074db001ad07891fc4086e",
+    "verification-more-libraries.jsonl": "0312c5556851171db31f606b05b77c6573097ea4b3ec5310e9fc5fe383ff0c9d",
+    "verification-outputs-directory-regression.jsonl": "4c2a480ece1738c3cb11a767bc09508f11cc928814b7f048bec8ee34808e8522",
+    "verification-outputs-extra-regression.jsonl": "3968edb91206af3b971f6e7dca66b73c6ee9a31ead44aaa05ce7096785100837",
+    "verification-outputs-regression.jsonl": "b66dc689b0d4624e731d1217d68c5a8c4fd22f40fbc7806f8dd508ebca27b4cb"
+  },
+  "hosted_verified": false,
+  "python_zip_sha256": "7e70ecf12328a7f7026fee3695ececf596727f310254aef23573efcae9fb1ea3",
+  "runtime_build": "a9b87adf13bd40c6cfded8b5fdfd5b3a53d0f691b58d48713952fc47b1f99ffa",
+  "schema": "lx.library_evidence/v1",
+  "scope": "local_worker_memory_storage_real_wasi",
+  "unique_passing_distributions": 62,
+  "wasm_sha256": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652"
+}

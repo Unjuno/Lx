@@ -1,0 +1,10 @@
+<section aria-labelledby="l1-purpose">
+  <h2 id="l1-purpose">L1の使い方</h2>
+  <p>L1は、エージェントから依頼された短いPythonの研究計算を、ChatGPT Sites内で1件ずつ実行する本人限定の環境です。この画面ではジョブの状態を確認できます。</p>
+  <ol>
+    <li>MCPで <code>runner_capabilities</code> を呼び、使えるライブラリと入出力の上限を確認します。</li>
+    <li><code>runner_submit_site_wasi</code> で計算を依頼し、元の要求IDを保存します。</li>
+    <li><code>runner_request_receipt</code> で受付を照会し、返されたジョブIDで <code>runner_result</code> を呼びます。</li>
+  </ol>
+  <p><strong>応答が途切れても、新しいIDで送り直さないでください。</strong> 元の要求IDで受付を調べ、結果と停止が確認できるまで待ちます。入力にはパスワードやAPIキーを含めないでください。</p>
+</section>

@@ -1,0 +1,25 @@
+{
+  "schema": "lx.native.preparation/v1",
+  "files": 204,
+  "expanded_bytes": 345503670,
+  "wheels": [
+    {
+      "name": "wasi-python",
+      "version": "0.1.7",
+      "filename": "wasi_python-0.1.7-py3-none-any.whl",
+      "sha256": "56422778418171b1020d01e822ecba2393e9fcab704e90ecf6ae098469aa74fe",
+      "bytes": 129422965,
+      "url": "https://files.pythonhosted.org/packages/cc/9b/cf4dd5f322536a22386b7e8c03bf70fdb064b9e75abb8433b53b5291b253/wasi_python-0.1.7-py3-none-any.whl"
+    },
+    {
+      "name": "wasmtime",
+      "version": "51.0.0",
+      "filename": "wasmtime-51.0.0-py3-none-manylinux1_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/37/86/b15ec450e98047a9a468f6c883ebe3fba259ea6ddd2503f20aa450c3e957/wasmtime-51.0.0-py3-none-manylinux1_x86_64.whl",
+      "sha256": "cb4a48bae3de3c0ca99a67e05debbe4bfe48bea7f25ac71ee42fb3fd681ef93c",
+      "bytes": 9533374
+    }
+  ],
+  "platform": "linux-x86_64",
+  "runtime_execution": false
+}

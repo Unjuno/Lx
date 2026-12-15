@@ -1,0 +1,165 @@
+{
+  "deterministic": true,
+  "plan": {
+    "base_used": {
+      "numpy": "2.5.4"
+    },
+    "bundles": [
+      {
+        "bytes": 241254,
+        "dataset_id": "593f3c0cfd9fd1cb86608b09ff4b23ea845a491abc289bec611e91f4d266fc01",
+        "expanded_bytes": 1098455,
+        "filename": "593f3c0cfd9fd1cb86608b09ff4b23ea845a491abc289bec611e91f4d266fc01.zip",
+        "files": 47,
+        "format": "zip",
+        "packages": [
+          {
+            "name": "numpy-financial",
+            "omitted_installer_scripts": [],
+            "omitted_typing_files": [],
+            "requires_dist": [
+              "numpy (>=1.15)"
+            ],
+            "requires_python": ">=3.5",
+            "version": "1.0.0",
+            "wheel": "numpy_financial-1.0.0-py3-none-any.whl",
+            "wheel_sha256": "bae534b357516f12258862d1f0181d911032d0467f215bfcd1c264b4da579047"
+          },
+          {
+            "name": "pycparser",
+            "omitted_installer_scripts": [],
+            "omitted_typing_files": [],
+            "requires_dist": [],
+            "requires_python": ">=3.8",
+            "version": "2.23",
+            "wheel": "pycparser-2.23-py3-none-any.whl",
+            "wheel_sha256": "e5c6e8d3fbad53479cab09ac03729e0a9faf2bee3db8208a550daf5af81a5934"
+          },
+          {
+            "name": "pyparsing",
+            "omitted_installer_scripts": [],
+            "omitted_typing_files": [],
+            "requires_dist": [
+              "railroad-diagrams ; extra == \"diagrams\"",
+              "jinja2 ; extra == \"diagrams\""
+            ],
+            "requires_python": ">=3.9",
+            "version": "3.2.5",
+            "wheel": "pyparsing-3.2.5-py3-none-any.whl",
+            "wheel_sha256": "e38a4f02064cf41fe6593d328d0512495ad1f3d8a91c4f73fc401b3079a59a5e"
+          }
+        ]
+      },
+      {
+        "bytes": 125531,
+        "dataset_id": "4c19e42d793f55f570bb06fe775dd0867eff85dcaf5b2c89a3f38536d02352fa",
+        "expanded_bytes": 433792,
+        "filename": "4c19e42d793f55f570bb06fe775dd0867eff85dcaf5b2c89a3f38536d02352fa.zip",
+        "files": 78,
+        "format": "zip",
+        "packages": [
+          {
+            "name": "anytree",
+            "omitted_installer_scripts": [],
+            "omitted_typing_files": [],
+            "requires_dist": [],
+            "requires_python": "<4.0,>=3.9.2",
+            "version": "2.13.0",
+            "wheel": "anytree-2.13.0-py3-none-any.whl",
+            "wheel_sha256": "4cbcf10df36b1f1cba131b7e487ff3edafc9d6e932a3c70071b5b768bab901ff"
+          },
+          {
+            "name": "geographiclib",
+            "omitted_installer_scripts": [],
+            "omitted_typing_files": [],
+            "requires_dist": [],
+            "requires_python": ">=3.7",
+            "version": "2.1",
+            "wheel": "geographiclib-2.1-py3-none-any.whl",
+            "wheel_sha256": "e2a873b9b9e7fc38721ad73d5f4e6c9ed140d428a339970f505c07056997d40b"
+          },
+          {
+            "name": "sqlparse",
+            "omitted_installer_scripts": [],
+            "omitted_typing_files": [],
+            "requires_dist": [
+              "build; extra == 'dev'",
+              "hatch; extra == 'dev'",
+              "sphinx; extra == 'doc'"
+            ],
+            "requires_python": ">=3.8",
+            "version": "0.5.3",
+            "wheel": "sqlparse-0.5.3-py3-none-any.whl",
+            "wheel_sha256": "cf2196ed3418f3ba5de6af7e82c694a9fbdbfecccdfc72e281548517081f16ca"
+          }
+        ]
+      },
+      {
+        "bytes": 2033360,
+        "dataset_id": "3b082f3649d8b7f3be9a3704424573ccfaf361d0e5b10816df671845eef64c13",
+        "expanded_bytes": 2027402,
+        "filename": "3b082f3649d8b7f3be9a3704424573ccfaf361d0e5b10816df671845eef64c13.lxdir",
+        "files": 117,
+        "format": "directory",
+        "packages": [
+          {
+            "name": "periodictable",
+            "omitted_installer_scripts": [],
+            "omitted_typing_files": [],
+            "requires_dist": [
+              "pyparsing",
+              "numpy",
+              "build; extra == \"dev\"",
+              "pytest; extra == \"dev\"",
+              "pytest-cov; extra == \"dev\"",
+              "matplotlib; extra == \"dev\"",
+              "sphinx; extra == \"dev\""
+            ],
+            "requires_python": ">=3.8",
+            "version": "2.0.2",
+            "wheel": "periodictable-2.0.2-py3-none-any.whl",
+            "wheel_sha256": "7d0680baf758715dd66bdac733de82dcb976aa03981fbd6d75a84213fb3b5f86"
+          }
+        ]
+      }
+    ],
+    "dependency_resolution": "closed_pinned_wheelhouse",
+    "directory_required": [
+      "periodictable"
+    ],
+    "inputs": {
+      "dependency_ids": [
+        "593f3c0cfd9fd1cb86608b09ff4b23ea845a491abc289bec611e91f4d266fc01",
+        "4c19e42d793f55f570bb06fe775dd0867eff85dcaf5b2c89a3f38536d02352fa"
+      ],
+      "directory_dependency_id": "3b082f3649d8b7f3be9a3704424573ccfaf361d0e5b10816df671845eef64c13"
+    },
+    "marker_environment": {
+      "implementation_name": "cpython",
+      "implementation_version": "3.15.2",
+      "os_name": "posix",
+      "platform_machine": "wasm32",
+      "platform_python_implementation": "CPython",
+      "platform_release": "0.0.0",
+      "platform_system": "wasi",
+      "platform_version": "0.0.0",
+      "python_full_version": "3.15.2",
+      "python_version": "3.15",
+      "sys_platform": "wasi"
+    },
+    "profile": "hybrid",
+    "requirements": [
+      "anytree",
+      "geographiclib",
+      "numpy-financial",
+      "periodictable",
+      "pycparser",
+      "pyparsing",
+      "sqlparse"
+    ],
+    "runtime_compatibility": "not_tested",
+    "schema": "lx.hybrid_dependency_plan/v1",
+    "search_states": 8
+  },
+  "single_directory_rejection": "directory container capacity"
+}

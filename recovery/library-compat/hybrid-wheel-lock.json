@@ -1,0 +1,58 @@
+[
+  {
+    "name": "anytree",
+    "version": "2.13.0",
+    "filename": "anytree-2.13.0-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/7b/98/f6aa7fe0783e42be3093d8ef1b0ecdc22c34c0d69640dfb37f56925cb141/anytree-2.13.0-py3-none-any.whl",
+    "sha256": "4cbcf10df36b1f1cba131b7e487ff3edafc9d6e932a3c70071b5b768bab901ff",
+    "bytes": 45077
+  },
+  {
+    "name": "geographiclib",
+    "version": "2.1",
+    "filename": "geographiclib-2.1-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/31/b3/802576f2ea5dcb48501bb162e4c7b7b3ca5654a42b2c968ef98a797a4c79/geographiclib-2.1-py3-none-any.whl",
+    "sha256": "e2a873b9b9e7fc38721ad73d5f4e6c9ed140d428a339970f505c07056997d40b",
+    "bytes": 40740
+  },
+  {
+    "name": "numpy-financial",
+    "version": "1.0.0",
+    "filename": "numpy_financial-1.0.0-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/6a/be/d07585e440d58835bad8f1c9ca7823b5252ffeda4c797e653a20215fca65/numpy_financial-1.0.0-py3-none-any.whl",
+    "sha256": "bae534b357516f12258862d1f0181d911032d0467f215bfcd1c264b4da579047",
+    "bytes": 14025
+  },
+  {
+    "name": "periodictable",
+    "version": "2.0.2",
+    "filename": "periodictable-2.0.2-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/82/e4/f2a338abfb5a6b9e2a48dc4acaa9df0bd94126df336ab403178f6a7a901a/periodictable-2.0.2-py3-none-any.whl",
+    "sha256": "7d0680baf758715dd66bdac733de82dcb976aa03981fbd6d75a84213fb3b5f86",
+    "bytes": 811077
+  },
+  {
+    "name": "pycparser",
+    "version": "2.23",
+    "filename": "pycparser-2.23-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/a0/e3/59cd50310fc9b59512193629e1984c1f95e5c8ae6e5d8c69532ccc65a7fe/pycparser-2.23-py3-none-any.whl",
+    "sha256": "e5c6e8d3fbad53479cab09ac03729e0a9faf2bee3db8208a550daf5af81a5934",
+    "bytes": 118140
+  },
+  {
+    "name": "pyparsing",
+    "version": "3.2.5",
+    "filename": "pyparsing-3.2.5-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/10/5e/1aa9a93198c6b64513c9d7752de7422c06402de6600a8767da1524f9570b/pyparsing-3.2.5-py3-none-any.whl",
+    "sha256": "e38a4f02064cf41fe6593d328d0512495ad1f3d8a91c4f73fc401b3079a59a5e",
+    "bytes": 113890
+  },
+  {
+    "name": "sqlparse",
+    "version": "0.5.3",
+    "filename": "sqlparse-0.5.3-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/a9/5c/bfd6bd0bf979426d405cc6e71eceb8701b148b16c21d2dc3c261efc61c7b/sqlparse-0.5.3-py3-none-any.whl",
+    "sha256": "cf2196ed3418f3ba5de6af7e82c694a9fbdbfecccdfc72e281548517081f16ca",
+    "bytes": 44415
+  }
+]
