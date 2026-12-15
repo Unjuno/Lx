@@ -1,0 +1,9 @@
+# Scoped PyTorch evidence
+
+ATen: actual offline WASI guest verified six binary32 words of genuine scalar strided multiplication, including untouched padding positions 1, 3, 5. This is not torch.Tensor, import, or autodiff compatibility. The compile recipe extracts the original Loops.h Git blob 5715fd8f047f29430ddf8becccb91666d1d0242a lines 46–60 and 84–128, and scalar multiplication lambda from BinaryOpsKernel.cpp Git blob 42a4d0b564baa7461728c111c88fad9bd9a2a850 lines 160–161. It uses distinct object translation units for kernel and probe, with `--target=wasm32-wasip1 -std=c++17 -O2 -DC10_USING_CUSTOM_GENERATED_MACROS`, pinned SDK34, and the original ATen/c10 headers recorded in the source pins. The manifest is a set of identity references; no upstream headers or any binaries are attached.
+
+## Smallest genuine torch._C configuration
+
+No upstream build option was found in the pinned v2.7.1 source that retains genuine torch._C and removes the mandatory process-fork registration on a non-Windows target. Module.cpp:1857 calls THPEngine_initModule unconditionally; python_engine.cpp:508–513 removes pthread_atfork only on the actual Windows platform. CPU-only, distributed-off, or changing BUILD_SHARED_LIBS do not change that guard. BUILD_PYTHON=OFF makes torch/CMakeLists.txt return before building torch_python; mobile additionally forces BUILD_PYTHON OFF in the top-level CMakeLists.txt at line 728. Those are real upstream options, but neither retains torch._C. Defining _WIN32 in a WASI build would misrepresent the ABI, not provide a supported configuration.
+
+The stock Python import's earlier ctypes load failure is separate. A genuine WASI port would need a reviewed upstream-compatible platform design for the autograd engine's process and threading requirements, plus the remaining native initialization closure. This audit did not compile the complete extension, add stubs, or attempt another guest.

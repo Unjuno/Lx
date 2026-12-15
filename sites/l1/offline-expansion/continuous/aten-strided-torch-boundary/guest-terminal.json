@@ -1,0 +1,30 @@
+{
+  "scope": "standalone genuine ATen strided multiplication slice, not torch.Tensor",
+  "node": "v24.24.0",
+  "module_sha256": "7bd32c305239fc48af6cd9a0eda2358a84e86377255b34f0dc49f51d926923a8",
+  "oracle_sha256": "ebb989640109ba9353b9e8799aded7041da69cbcd1baeca4603d9115c8c7cdf7",
+  "runner_sha256": "8d9e2a62ff45a45f905a032fe8e3465bc0d53285b7573de61a77ce0d1006e2bf",
+  "memory_pages": [
+    2,
+    256
+  ],
+  "fuel_cap": 2000000,
+  "exit_code": 0,
+  "stdout": "[1082130432,1120272384,1092616192,1120272384,3247439872,1120272384]\n",
+  "stderr": "",
+  "termination": null,
+  "fuel_used": 334,
+  "language": "site-wasi-python",
+  "runtime": "site_worker",
+  "python_version": "3.15.2",
+  "elapsed_ms": 5.150166000000013,
+  "instances": 1,
+  "stop_observed": true,
+  "pass": true,
+  "padding_indices": [
+    1,
+    3,
+    5
+  ],
+  "stdout_sha256": "012147edc831166a13e2a21fa8210135f82907152e96cf14fdb9ae76e58db9a6"
+}

@@ -1,0 +1,13 @@
+{
+  "scope": "standalone genuine ATen strided multiplication slice, not torch.Tensor",
+  "node": "v24.24.0",
+  "module_sha256": "7bd32c305239fc48af6cd9a0eda2358a84e86377255b34f0dc49f51d926923a8",
+  "oracle_sha256": "ebb989640109ba9353b9e8799aded7041da69cbcd1baeca4603d9115c8c7cdf7",
+  "runner_sha256": "8d9e2a62ff45a45f905a032fe8e3465bc0d53285b7573de61a77ce0d1006e2bf",
+  "memory_pages": [
+    2,
+    256
+  ],
+  "fuel_cap": 2000000,
+  "state": "pending_or_started"
+}

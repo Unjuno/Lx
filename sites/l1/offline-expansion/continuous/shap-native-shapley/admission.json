@@ -1,0 +1,1 @@
+{"metered_sha256":"fc005babdc74f4ef7607e5ebaa3e488d403d4517084b59d25781595924cf97fc","bytes":28824,"imports":["clock_time_get","fd_close","fd_fdstat_get","fd_seek","fd_write","proc_exit"],"loader":"4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5","guest_started":false,"admitted":true}

@@ -1,0 +1,54 @@
+{
+  "guest-1/attempt.json": {
+    "bytes": 467,
+    "sha256": "b2c2f9881a503c1e443347de1729b50d411e3724739d9163594c59283c88c45e"
+  },
+  "guest-1/terminal.json": {
+    "bytes": 917,
+    "sha256": "efb5368330f29fcc63a82fd9be07bb39ff88852c64cc92ee7183eed7e6973289"
+  },
+  "kernel.cc": {
+    "bytes": 2628,
+    "sha256": "34c009c6f243e6b94db217212801108468631f92e04ec5604b386106badb2285"
+  },
+  "kernel.o": {
+    "bytes": 703,
+    "sha256": "da22cdb302e8e7ae2dd7ad04896fcd12d4ce2a12237dbb57098ddeb71de4caeb"
+  },
+  "link-meter-1/meter-verification.json": {
+    "bytes": 197,
+    "sha256": "fac44393130275038f7b185921ec057a4f87679a6991b3dd045f2b6f35b9c96c"
+  },
+  "link-meter-1/meter/tree.metered.wasm": {
+    "bytes": 18397,
+    "sha256": "7bd32c305239fc48af6cd9a0eda2358a84e86377255b34f0dc49f51d926923a8"
+  },
+  "link-meter-1/raw.wasm": {
+    "bytes": 19168,
+    "sha256": "8b75c8c8b641d9aa3d219783cc7f6a274a3b2acec24c3c5b1af81b59fae64b10"
+  },
+  "link-meter-1/terminal.json": {
+    "bytes": 53,
+    "sha256": "434addae65e61387e9ee3430b1a1c43fb12b977de57ac27e0e5b18123d5eddc8"
+  },
+  "link-meter.sh": {
+    "bytes": 1349,
+    "sha256": "d8c32d424ffedfea9a77b292e469af0ed0644144d7e4cc0d375dc7890e83521f"
+  },
+  "oracle.json": {
+    "bytes": 153,
+    "sha256": "ebb989640109ba9353b9e8799aded7041da69cbcd1baeca4603d9115c8c7cdf7"
+  },
+  "probe.cc": {
+    "bytes": 525,
+    "sha256": "eaaa60018e6dc2584480a780426de901b3ab20d95770609b60f5201dd0e5c884"
+  },
+  "probe.o": {
+    "bytes": 1785,
+    "sha256": "2b19ddea4bc697e205f143e714c188d7d2e14bebaf3fe29ac4f26ce34d77cfbe"
+  },
+  "run-aten.mjs": {
+    "bytes": 3999,
+    "sha256": "8d9e2a62ff45a45f905a032fe8e3465bc0d53285b7573de61a77ce0d1006e2bf"
+  }
+}

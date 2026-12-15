@@ -1,0 +1,13 @@
+{
+  "torch/csrc/stub.c": "fb132203fb80a8db1765346e5e9318d6429dbb86",
+  "torch/csrc/Module.cpp": "fc6e10fbbc0652ba7e686c466c6c7c88008a3dd6",
+  "CMakeLists.txt": "f3fee2f7ffc2be3ee74b03124c654f9d06032412",
+  "torch/CMakeLists.txt": "8b8ebdc6e97678e14451f08508cbab378d360b22",
+  "cmake/Dependencies.cmake": "5227204b0410140c9c0b338747789bf21af2cfac",
+  "c10/core/impl/LocalDispatchKeySet.cpp": "0b3d87fce24107d8ce21884a5d972a6d9cb949bb",
+  "torch/csrc/autograd/python_engine.cpp": "60641f4403ba7c9b9a8aa9cad6778716e4e418cc",
+  "torch/csrc/autograd/engine.cpp": "a33fb25e500b4db0e5da9115fd81c9d2de47655c",
+  "torch/csrc/autograd/engine.h": "79ca41367e8bdd5822bb45d762aef6c12d3e5b8b",
+  "setup.py": "61ee9363fc26b4cefac4b8337f46bbdf6c83fc0a",
+  "torch/csrc/autograd/python_variable.cpp": "91dc82e62e4495e3fec26df5543392f7b9504cf1"
+}

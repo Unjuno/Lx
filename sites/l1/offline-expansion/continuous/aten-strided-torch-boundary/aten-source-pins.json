@@ -1,0 +1,19 @@
+{
+  "revision": "e2d141dbde55c2a4370fac5165b0561b6af4798b",
+  "meta": {
+    "torch/__init__.py": "a531f80bae0528edde1cc3545cdf5f46e24c5563",
+    "aten/src/ATen/native/cpu/moments_utils.h": "6f403d60ea7c09849e1ea9d48625532aa51117c3",
+    "aten/src/ATen/native/cpu/ReduceOpsKernel.cpp": "836628c8775ff89b4a9d83eeba296841822aed81",
+    "aten/src/ATen/native/cpu/Loops.h": "5715fd8f047f29430ddf8becccb91666d1d0242a",
+    "aten/src/ATen/native/cpu/utils.h": "3d4c39afe3c75c8887c34142fcefe63e7dc940cb",
+    "aten/src/ATen/native/cpu/BinaryOpsKernel.cpp": "42a4d0b564baa7461728c111c88fad9bd9a2a850",
+    "aten/src/ATen/detail/FunctionTraits.h": "c9212cb75a4d48e2db725e2d510adf2fdbbb5d98",
+    "c10/util/C++17.h": "359774b203aa13708a24d736a7b846f6c9d7113c",
+    "c10/util/Load.h": "d38b13457108432994851cea291c8af863194ac6",
+    "c10/util/irange.h": "f5310510099962bceb75158a5c537b1838ddff8e",
+    "c10/macros/Macros.h": "919eb6c85674b4f80df0bded1906b2a0dd392f59",
+    "c10/macros/Export.h": "21808de77a31e0f45f78e84d1d8e0613d6a1502c",
+    "c10/util/TypeSafeSignMath.h": "2853ff48d18310af70ce2108abb5e4cae1b79cc6"
+  },
+  "object_sha256": "c1485c3ddf3d95944f130e31b50ee6dd6984d5a264eafeb106572dbdfe5cb956"
+}

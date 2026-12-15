@@ -1,0 +1,19 @@
+{
+  "node": "v24.24.0",
+  "scope": "local WASI v56; upstream C++ TreeSHAP only; not Python SHAP",
+  "hosted": false,
+  "wasm_sha256": "fc005babdc74f4ef7607e5ebaa3e488d403d4517084b59d25781595924cf97fc",
+  "zip_sha256": "b318959a4af86e1dff1c9575d342e1b1107d670ad8e53d0395bc27a079f4c811",
+  "fonts_sha256": "4e7ca73111eb681e91889c923f5d646ea33d91a7356d8c3564e24522eadb8776",
+  "manifest_sha256": "4564d0d078787e2a80160853585b7f78c8d6763ada820f70cde593a3c948b038",
+  "loader_sha256": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5",
+  "shim_inventory_sha256": "699778ae49064945dae446582301c8b2b619b0dd1051fc2a3442506b70a8fea9",
+  "source_sha256": "3bda7ea6bc47bde1c996ad2e3860f77005b750af09a21257d50c75c256c9ce4e",
+  "verifier_sha256": "014fed78c30bb6b7e3ee552a9ef0d64d6f34556416bc888a04cba4ff7720179c",
+  "runner_sha256": "a70bb2b63587005b43fce65d5c8c19e7660025bac477ea043bc34d3533432a29",
+  "fuel_cap": 2000000,
+  "memory_cap_mib": 16,
+  "stdout_cap": 4000,
+  "stderr_cap": 2000,
+  "state": "pending_or_started"
+}
