@@ -26,6 +26,7 @@ JavaScript の修正後は `bash scripts/rebuild-from-baseline.sh` で既存の 
 
 - 復元版：v41、CPython 3.15.2、WASI
 - 主な操作：`runner_capabilities`、`runner_submit_site_wasi`、`runner_result`
+- 現行の計算経路は `runner_submit_site_wasi` → `runner_result` で確認します。`runner_probe_site_numpy` は旧JSPI専用です。GitHub復元版との同一出力確認は [固定入力の照合手順](recovery/parity/README.md) を使用してください。
 - 主なライブラリ：NumPy、pandas（CエンジンでのCSVとgroupbyを確認）、SciPy（一部、信号処理の窓関数9種を含む）、SymPy、NetworkX、Autograd、opt_einsum、transforms3d
 - PyTorch、1〜2 GB の入力、ネイティブ拡張の実行時インストールには未対応
 
