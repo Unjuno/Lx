@@ -74,17 +74,17 @@
     }
   },
   "counts": {
-    "migration_candidate": 60,
+    "migration_candidate": 59,
     "rebuild_or_alternative": 41,
-    "current": 13
+    "current": 14
   },
   "subcounts": {
-    "historical_local_other_version_pass": 12,
+    "historical_local_other_version_pass": 11,
     "no_local_pass_in_catalog_universal_wheel": 47,
     "legacy_platform_wheel_only": 41,
     "capability_advertised_bundled": 8,
     "historical_local_exact_wheel_pass": 1,
-    "hosted_exact_fixture_only": 3,
+    "hosted_exact_fixture_only": 4,
     "capability_advertised_subset": 2
   },
   "notes": {
@@ -1986,7 +1986,7 @@
       ],
       "historical_l1_nonpass": [],
       "hosted_exact_fixture": null,
-      "blocker_or_note": null
+      "blocker_or_note": "Official packaging 26.4 loaded as a dependency of hosted Patsy 1.0.3; no standalone packaging API fixture for this version."
     },
     {
       "distribution": "pandas",
@@ -2057,9 +2057,9 @@
     },
     {
       "distribution": "patsy",
-      "category": "migration_candidate",
-      "category_ja": "移植候補",
-      "evidence_status": "historical_local_other_version_pass",
+      "category": "current",
+      "category_ja": "現行",
+      "evidence_status": "hosted_exact_fixture_only",
       "legacy_versions": [
         "1.0.3"
       ],
@@ -2091,8 +2091,30 @@
         }
       ],
       "historical_l1_nonpass": [],
-      "hosted_exact_fixture": null,
-      "blocker_or_note": null
+      "hosted_exact_fixture": {
+        "distribution": "patsy",
+        "version": "1.0.3",
+        "operation": "official Patsy dmatrix('1+x') three-by-two matrix",
+        "scope": "hosted_exact_fixture_observed",
+        "site": "L1",
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "transport": "two verified read-only ZIPs: Patsy 1.0.3 and packaging 26.4",
+        "source_sha256": "43cd0afb58d911ba3d5f2554e1a58d65c8fd24b9503ba1c68a7d31bab8fbabdd",
+        "dependency_zip_sha256": [
+          "b9e8efdd04c8f4bd9e8a9dcfb72a2f6ebfce70632618d56d478f137e56f3f19b",
+          "733325b4e7b2a30dea92861d448ec4fb58ab497b7dd018ae8d61a1fd7a3fc48e"
+        ],
+        "expected_stdout": "{\"columns\":[\"Intercept\",\"x\"],\"matrix\":[[1.0,1.0],[1.0,2.0],[1.0,3.0]]}",
+        "stdout_sha256": "a0c2728662a566fee4b3105e53cc8a68a3b5bb0934a36342a6290b53bb7d8653",
+        "stdout_bytes": 70,
+        "measured_fuel": 342892910,
+        "terminal_success": true,
+        "stop_observed": true,
+        "same_job_attempt_fingerprint_readback": true,
+        "stock_package_install": false
+      },
+      "blocker_or_note": "Official exact Patsy 1.0.3 using packaging 26.4 as dependency; fixed dmatrix only, not stock install or full API."
     },
     {
       "distribution": "pillow",
@@ -3509,6 +3531,29 @@
       "stdout_sha256": "6cf87cfafffe292ba00409ab1681a92b25ccc9cfc333c01870b9b7c016de7bbd",
       "stdout_bytes": 117,
       "measured_fuel": 567818797,
+      "terminal_success": true,
+      "stop_observed": true,
+      "same_job_attempt_fingerprint_readback": true,
+      "stock_package_install": false
+    },
+    {
+      "distribution": "patsy",
+      "version": "1.0.3",
+      "operation": "official Patsy dmatrix('1+x') three-by-two matrix",
+      "scope": "hosted_exact_fixture_observed",
+      "site": "L1",
+      "site_version": 70,
+      "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+      "transport": "two verified read-only ZIPs: Patsy 1.0.3 and packaging 26.4",
+      "source_sha256": "43cd0afb58d911ba3d5f2554e1a58d65c8fd24b9503ba1c68a7d31bab8fbabdd",
+      "dependency_zip_sha256": [
+        "b9e8efdd04c8f4bd9e8a9dcfb72a2f6ebfce70632618d56d478f137e56f3f19b",
+        "733325b4e7b2a30dea92861d448ec4fb58ab497b7dd018ae8d61a1fd7a3fc48e"
+      ],
+      "expected_stdout": "{\"columns\":[\"Intercept\",\"x\"],\"matrix\":[[1.0,1.0],[1.0,2.0],[1.0,3.0]]}",
+      "stdout_sha256": "a0c2728662a566fee4b3105e53cc8a68a3b5bb0934a36342a6290b53bb7d8653",
+      "stdout_bytes": 70,
+      "measured_fuel": 342892910,
       "terminal_success": true,
       "stop_observed": true,
       "same_job_attempt_fingerprint_readback": true,
