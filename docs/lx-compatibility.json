@@ -74,17 +74,17 @@
     }
   },
   "counts": {
-    "migration_candidate": 61,
+    "migration_candidate": 60,
     "rebuild_or_alternative": 41,
-    "current": 12
+    "current": 13
   },
   "subcounts": {
     "historical_local_other_version_pass": 12,
-    "no_local_pass_in_catalog_universal_wheel": 48,
+    "no_local_pass_in_catalog_universal_wheel": 47,
     "legacy_platform_wheel_only": 41,
     "capability_advertised_bundled": 8,
     "historical_local_exact_wheel_pass": 1,
-    "hosted_exact_fixture_only": 2,
+    "hosted_exact_fixture_only": 3,
     "capability_advertised_subset": 2
   },
   "notes": {
@@ -183,9 +183,9 @@
     },
     {
       "distribution": "ase",
-      "category": "migration_candidate",
-      "category_ja": "移植候補",
-      "evidence_status": "no_local_pass_in_catalog_universal_wheel",
+      "category": "current",
+      "category_ja": "現行",
+      "evidence_status": "hosted_exact_fixture_only",
       "legacy_versions": [
         "3.25.0"
       ],
@@ -202,8 +202,27 @@
       "current_builtin": null,
       "historical_l1_pass": [],
       "historical_l1_nonpass": [],
-      "hosted_exact_fixture": null,
-      "blocker_or_note": "fixed H₂ RHF workload still needs PySCF; geometry ≠ electronic structure"
+      "hosted_exact_fixture": {
+        "distribution": "ase",
+        "version": "3.25.0",
+        "operation": "official bulk and EMT, old 4 Cu FCC cell, energy, force, MIC and PBC",
+        "scope": "hosted_exact_fixture_observed",
+        "site": "L1",
+        "site_version": 70,
+        "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+        "transport": "immutable read-only lx.directory/v1, 71 unmodified Python files plus metadata and licenses",
+        "source_sha256": "3ca64ff6665d329d54140d2b2db966d293dea671915fa1652f2a42fa8cd01419",
+        "directory_dependency_sha256": "075c7081831df5d277256baaf96b4238c9b95c5aa845d38b5ca53a908d35b216",
+        "expected_stdout": "{\"atoms\":4,\"energy_ev\":-0.02675507,\"max_force_ev_a\":0.0,\"mic_a\":2.54558441,\"pbc\":[true,true,true],\"volume_a3\":46.656}",
+        "stdout_sha256": "6cf87cfafffe292ba00409ab1681a92b25ccc9cfc333c01870b9b7c016de7bbd",
+        "stdout_bytes": 117,
+        "measured_fuel": 567818797,
+        "terminal_success": true,
+        "stop_observed": true,
+        "same_job_attempt_fingerprint_readback": true,
+        "stock_package_install": false
+      },
+      "blocker_or_note": "Official unmodified source closure for this fixture, guest-only HOME and existing read-only directory; not complete ASE."
     },
     {
       "distribution": "attrs",
@@ -3470,6 +3489,26 @@
       "stdout_sha256": "3f9ca46e94bdbf848247d06434f456dbc5a22f275ff7ef89205b0108208f29d3",
       "stdout_bytes": 34,
       "measured_fuel": 461334416,
+      "terminal_success": true,
+      "stop_observed": true,
+      "same_job_attempt_fingerprint_readback": true,
+      "stock_package_install": false
+    },
+    {
+      "distribution": "ase",
+      "version": "3.25.0",
+      "operation": "official bulk and EMT, old 4 Cu FCC cell, energy, force, MIC and PBC",
+      "scope": "hosted_exact_fixture_observed",
+      "site": "L1",
+      "site_version": 70,
+      "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+      "transport": "immutable read-only lx.directory/v1, 71 unmodified Python files plus metadata and licenses",
+      "source_sha256": "3ca64ff6665d329d54140d2b2db966d293dea671915fa1652f2a42fa8cd01419",
+      "directory_dependency_sha256": "075c7081831df5d277256baaf96b4238c9b95c5aa845d38b5ca53a908d35b216",
+      "expected_stdout": "{\"atoms\":4,\"energy_ev\":-0.02675507,\"max_force_ev_a\":0.0,\"mic_a\":2.54558441,\"pbc\":[true,true,true],\"volume_a3\":46.656}",
+      "stdout_sha256": "6cf87cfafffe292ba00409ab1681a92b25ccc9cfc333c01870b9b7c016de7bbd",
+      "stdout_bytes": 117,
+      "measured_fuel": 567818797,
       "terminal_success": true,
       "stop_observed": true,
       "same_job_attempt_fingerprint_readback": true,
