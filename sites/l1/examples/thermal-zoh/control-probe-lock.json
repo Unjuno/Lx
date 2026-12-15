@@ -1,0 +1,22 @@
+{
+  "upstream": "https://github.com/python-control/python-control",
+  "release": "0.10.2",
+  "commit": "abeb0e46a3d56c98b4534f73202a5a7ef5a0af87",
+  "scope": "unchanged startup module along the mandatory SciPy dependency boundary; not full control import",
+  "files": {
+    "control/statesp.py": {
+      "bytes": 92560,
+      "sha256": "5caee15a773aeb4b6956a5f497fcd9bb077d949b28b5776d362f2f63d740a29d",
+      "blob_sha1": "65529b99ddbba566eb84e6fb03bbe55214126aff"
+    },
+    "LICENSE": {
+      "bytes": 1642,
+      "sha256": "c60bd121183225d2e215b8a582b11da6012da70fd7e1bc9d647cda4dc3c71aa6",
+      "blob_sha1": "fbfc42c670132862f4d6998add25451214023574"
+    }
+  },
+  "zip": {
+    "bytes": 94450,
+    "sha256": "6e6c10a74e4aba7676a810fcb5ce74597fa4255803cb0eebffaa1c1dd51cf5a3"
+  }
+}
