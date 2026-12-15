@@ -1,0 +1,20 @@
+{
+  "scope": "archived local real WASI, one historical readonly project ZIP per calculation; not hosted",
+  "wasm_sha256": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652",
+  "stdlib_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+  "mode": "tqdm-no-monitor",
+  "results": [
+    {
+      "name": "tqdm",
+      "artifact_sha256": "36f4ac08ce22e7e236fdb7029db7e139c106ce97785dc86dd5d127c6c4158af0",
+      "source_sha256": "7f218c9e17ddcd33b4df2b4880548d841f93bdb5683831376e95233ca27758d8",
+      "status": "pass",
+      "exit_code": 0,
+      "termination": null,
+      "stderr": "",
+      "stdout": "tqdm ok\n",
+      "fuel": 151985617,
+      "python": "3.15.2"
+    }
+  ]
+}

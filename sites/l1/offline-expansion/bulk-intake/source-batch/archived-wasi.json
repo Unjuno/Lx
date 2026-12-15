@@ -1,0 +1,79 @@
+{
+  "scope": "archived local real WASI, one historical readonly project ZIP per calculation; not hosted",
+  "wasm_sha256": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652",
+  "stdlib_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+  "results": [
+    {
+      "name": "cachetools",
+      "artifact_sha256": "cbfe1fcc52dc1896fa0d4f1198e17420ed03f28b645846ceb7d2a1f1f7177fdb",
+      "source_sha256": "2c3fbc6ff2ba00b272200920bebfe8e3d94a2665dbc3b1c0f610d3aaf2aae579",
+      "status": "pass",
+      "exit_code": 0,
+      "termination": null,
+      "stderr": "",
+      "stdout": "cachetools ok\n",
+      "fuel": 26469826,
+      "python": "3.15.2"
+    },
+    {
+      "name": "cycler",
+      "artifact_sha256": "9e4e4978e729a73880528eadad522a9f8750d6bfa22486141126a3d231302610",
+      "source_sha256": "66ba3da937bec39396b595416f371c653218f0b7b55396f7d8e05e66a27221e6",
+      "status": "pass",
+      "exit_code": 0,
+      "termination": null,
+      "stderr": "",
+      "stdout": "cycler ok\n",
+      "fuel": 33970454,
+      "python": "3.15.2"
+    },
+    {
+      "name": "typing-extensions",
+      "artifact_sha256": "8abb3ccb2345df47e0c9edc029b4e657bb94f74504ca785f15923055164614ec",
+      "source_sha256": "73c3f3ad08d1419b6dafb8801825807d3b5357c96ac0b486a32bb62789c335d7",
+      "status": "pass",
+      "exit_code": 0,
+      "termination": null,
+      "stderr": "",
+      "stdout": "typing-extensions ok\n",
+      "fuel": 77915699,
+      "python": "3.15.2"
+    },
+    {
+      "name": "lazy-loader",
+      "artifact_sha256": "91012320e2c9298dbd1d0578256fa79092862ac68d1d64b8b727a18f075f6765",
+      "source_sha256": "26821a5430768a1856328e4dd85bff15b6a9eeb58f4db8394c65f0e7b569fc2f",
+      "status": "pass",
+      "exit_code": 0,
+      "termination": null,
+      "stderr": "",
+      "stdout": "lazy-loader ok\n",
+      "fuel": 42451759,
+      "python": "3.15.2"
+    },
+    {
+      "name": "click",
+      "artifact_sha256": "47cd596b5d8ff0675bf2a896cea9f2758db3debb9bb9697835a131b6f8b867c5",
+      "source_sha256": "ab9f5054032f15b8f10928b106696e26d875ec98e17f87fef4ae221749cdeccf",
+      "status": "pass",
+      "exit_code": 0,
+      "termination": null,
+      "stderr": "",
+      "stdout": "click ok\n",
+      "fuel": 234995286,
+      "python": "3.15.2"
+    },
+    {
+      "name": "tqdm",
+      "artifact_sha256": "36f4ac08ce22e7e236fdb7029db7e139c106ce97785dc86dd5d127c6c4158af0",
+      "source_sha256": "1f38af0a1ccc4472506fb3b34f4643eeb04e12fb900d1fff8b64594be9b6e846",
+      "status": "fail",
+      "exit_code": 0,
+      "termination": null,
+      "stderr": "<string>:7: TqdmMonitorWarning: tqdm:disabling monitor support (monitor_interval = 0) due to:\ncan't start new thread\n",
+      "stdout": "tqdm ok\n",
+      "fuel": 151973213,
+      "python": "3.15.2"
+    }
+  ]
+}
