@@ -1,0 +1,19 @@
+{
+  "scope": "older_metered_local_wasi_core_with_independent_supplied_bytes_not_named_fd",
+  "source_sha256": "48cfe89a26c0c241854501a99c29e5cb81c4885b861ce93f8db4fd845f5abd47",
+  "execution_source_sha256": "7b2e7708b97cd3c489ada4cb47bf0c4ca6a29f1445029770c68fe528887314de",
+  "wasm_sha256": "ce3c822011d6285e48d30f4c6949d0eee8e807b6f050fde83e8d39b417414477",
+  "zip_sha256": "a3afd208984ff8b233e08566627063dfa58cee1b8fa5f62fba9a755436006cdd",
+  "fuel_limit": 400000000,
+  "stdout_sha256": "fdb73df1c8f04b9f63fc44c047a1ac0ca8f93f14dd52b1fb858ecab7ece65182",
+  "result": {
+    "exit_code": 0,
+    "stdout": "{\"grid\":[32,32],\"max_reference_error\":2.35712893648099e-09,\"relative_residual\":4.2536001420574876e-10,\"rhs_sha256\":\"72ea23c39a29b670427c15061d2ff30e9e9f7612a8d3021e37adf1e2a5bcb2db\",\"schema\":\"lx.screened-diffusion/v1\",\"solution_bytes\":8192,\"solution_sha256\":\"15434202cc9a356cc55eedd4adb217ffdd71ef362a22e3a065d9073a7287ead4\",\"step_limit\":64,\"steps\":49,\"unknowns\":1024}\n",
+    "stderr": "",
+    "termination": null,
+    "fuel_used": 102750338,
+    "language": "site-wasi-python",
+    "runtime": "site_worker",
+    "python_version": "3.15.2"
+  }
+}
