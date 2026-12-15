@@ -1,0 +1,34 @@
+# LX WASI: tested scientific workloads, first port batch
+
+Live evidence, 2026-12-15 JST. The authorized owner-only Site ran these workloads on v70, build `7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84`. The Worker, store binding, visibility and built-in package inventory did not change. This is a tested set of workloads, not a claim of full Linux library/API parity.
+
+| Source / operation | Result observed on Sites | Guest time; fuel |
+| --- | --- | --- |
+| [NumPy spectrum](wasi_spectrum.py) | Peaks at 7 Hz and 19 Hz; amplitudes 2 and .75 | 1.503 s; 205,154,468 |
+| [Piecewise linear interpolation](wasi_interpolation_boundaries.py) | Fixed values, knots, endpoints and both sides of range checked | 2.293 s; 132,246,322 |
+| [Normal-mean inference](wasi_normal_mean.py) | Prior and data from the old PyMC fixture; same joint log density, posterior mean .2, variance 1/3, two-sided z-test p=.671373240541 | 2.078 s; 69,960,060 |
+| [Bounded 2-variable LP/QP](wasi_constrained_2d.py) | Verified fixed LP/QP examples, 3 old fixture optima (with documented bounded adaptation), infeasible and exact-degeneracy checks | 0.719 s; 46,106,020 |
+| [Binary logistic regression](wasi_logistic.py) | Fits a new small model; held-out probabilities [.9,.5,.1,.5] and loss .425009 | 0.605 s; 103,094,338 |
+| [Unequal-variance Welch test](wasi_welch.py) | Two-sided p=.037432832625; fractional degrees of freedom; invariance and invalid-input checks | 2.076 s; 145,501,494 |
+| [Two-sensor coherence](wasi_coherence.py) | Coherence 1 at common 8 Hz and 0 for the phase-alternating 24 Hz component | 2.148 s; 132,774,499 |
+| Fixed Munkres 1.1.4 assignment | Same historical input and exact bundle `f7353079fc65cf6b2a05307da94657bbf2bb90488fcceeb0e4e66a2523bbf696`; minimum cost 9 | 2.735 s; 81,341,733 |
+
+Every row reached terminal success without a truncated stdout. The corresponding receipts were read by their original IDs, with the recorded attempt preserved. Times measure guest work, not queueing or network. Tests use synthetic data.
+
+## Run on an authorized Site
+
+Confirm the live runtime and caps using `runner_capabilities`. The interpolation, Welch and coherence fixtures use a registered pure-Python bundle rather than a built-in `scipy.interpolate`, `scipy.stats` or `scipy.signal.coherence` API. From the repository root, regenerate the [lxscience bundle](../../../dispatch/build_lxscience.py) with:
+
+```sh
+python3 -I -S -B dispatch/build_lxscience.py /path/to/unused/lxscience.zip
+```
+
+Expected SHA-256: `6bbc83e03fa9e85ba889162a5255a5742553e31e9cac9c8ef7c793976a9660f9` (2,381 bytes). If not already present on your authorized Site, register the exact ZIP using `runner_dataset_put` with its expected SHA-256. Pass the returned ID in `inputs.dependency_ids` to the applicable fixture. Registration on one Site does not grant access or register objects on another Site.
+
+For Munkres use the [existing pinned wheel resolver and canary](../../../recovery/library-compat/prepare_extra_canaries.py) and check the reconstructed ZIP hash above before registration. The name or version alone is insufficient to claim parity. The remaining listed examples only need the advertised built-ins.
+
+Submit a reviewed fixture exactly once using `runner_submit_site_wasi`; retain the request ID; recover using `runner_request_receipt` and `runner_result` without resubmission. A failed or missing receipt is not authorization to replay. See [agent instructions](../../../AGENTS.md).
+
+## What this batch does not establish
+
+The closed-form statistical example is not a PyMC, ArviZ or NumPyro port. The constrained solver handles a bounded LP and a strictly positive diagonal convex QP in two variables, not general CVXPY/HiGHS/OSQP compatibility. The small logistic fit is not scikit-learn/PyTorch/JAX framework compatibility. Former Linux-only native dependencies, PySCF, general SHAP, UMAP and HDBSCAN are outside the evidence above. Older local acceptance of 62 distributions is an independent [operation catalog](../../../recovery/library-compat/LIBRARY-CATALOG.md), not this hosted matrix.
