@@ -1,0 +1,310 @@
+{
+  "scope": "genuine LightGBM numeric Tree API, static and host evidence only",
+  "upstream": {
+    "version": "4.6.0",
+    "source_url": "https://files.pythonhosted.org/packages/68/0b/a2e9f5c5da7ef047cc60cef37f86185088845e8433e54d2e7ed439cce8a3/lightgbm-4.6.0.tar.gz",
+    "source_tarball_sha256": "cb1c59720eb569389c0ba74d14f52351b573af489f230032a1c9f314f8bab7fe",
+    "tree.cpp_sha256": "0d5f59647140af32ddcb342a4780b0f6945df37eafe5abe3bfa12fb9278f33ba",
+    "tree.h_sha256": "40f4ea25d8bc082c84de2c9b8b1534878a1ab893c232da383ef9df4aa4d83fb2",
+    "host_oracle_wheel_sha256": "cb19b5afea55b5b61cbb2131095f50538bd608a00655f23ad5d25ae3e3bf1c8d"
+  },
+  "fixture": {
+    "input_dump_sha256": "ec17a3d719d55d38f359e1649775cbf8e0a50d0cb916e09d72bf4fdcc4b2e32a",
+    "generated_header": {
+      "bytes": 2801,
+      "sha256": "c2d7e9ece5169a6d31b963a2e1c6a95556653c350c7ea7df5381bc58c086bb2e"
+    },
+    "trees": 2,
+    "splits": 15,
+    "leaves": 17,
+    "rows": 9,
+    "features": 2,
+    "independent_host_check": "complete split and leaf structure, all per-row scores and leaf indices"
+  },
+  "toolchain": {
+    "sdk": "wasi-sdk-34.0",
+    "sdk_archive_sha256": "b761e3a0721dbae9c09a0059e5fdb2bf917d1b4a8a7b430fb3b5aafb0984b2c4",
+    "eh_libunwind_sha256": "7f54f7d31f7c31cf7921b7ea1c4addda6c72771eecf33a34cf491d8033d2feb9",
+    "wabt": "1.0.39",
+    "wabt_archive_sha256": "1df1254b6639f5f1f89665907ee8cd0cd30114f40483515e583cccb86240840f",
+    "node": "v24.24.0",
+    "lx_loader_sha256": "e549fe0e91cd3d6a0d76399a5d1e77589785e29cbf5d51d6cf1a3c86daa39ef3"
+  },
+  "link": {
+    "slot": "P29",
+    "terminal": {
+      "stop_observed": true,
+      "link_exit": 0,
+      "guest_started": false
+    },
+    "upstream_link_map_symbols": [
+      "LightGBM::Tree::Tree(int,bool,bool)",
+      "LightGBM::Tree::Split",
+      "LightGBM::Tree::GetLeaf(double const*)"
+    ]
+  },
+  "static_wasm_audit": {
+    "abi": "wasm32-wasip1 target; core v1 artifact",
+    "sha256": "8a8d4971da8aff515ccdc756b2c0c47b8d84fe8ebf3e0aac4e2cfcb5d8593f81",
+    "bytes": 69077,
+    "imports": [
+      {
+        "module": "wasi_snapshot_preview1",
+        "name": "environ_get",
+        "kind": "function",
+        "type_index": 0
+      },
+      {
+        "module": "wasi_snapshot_preview1",
+        "name": "environ_sizes_get",
+        "kind": "function",
+        "type_index": 0
+      },
+      {
+        "module": "wasi_snapshot_preview1",
+        "name": "clock_time_get",
+        "kind": "function",
+        "type_index": 11
+      },
+      {
+        "module": "wasi_snapshot_preview1",
+        "name": "fd_close",
+        "kind": "function",
+        "type_index": 8
+      },
+      {
+        "module": "wasi_snapshot_preview1",
+        "name": "fd_fdstat_get",
+        "kind": "function",
+        "type_index": 0
+      },
+      {
+        "module": "wasi_snapshot_preview1",
+        "name": "fd_prestat_get",
+        "kind": "function",
+        "type_index": 0
+      },
+      {
+        "module": "wasi_snapshot_preview1",
+        "name": "fd_prestat_dir_name",
+        "kind": "function",
+        "type_index": 9
+      },
+      {
+        "module": "wasi_snapshot_preview1",
+        "name": "fd_seek",
+        "kind": "function",
+        "type_index": 12
+      },
+      {
+        "module": "wasi_snapshot_preview1",
+        "name": "fd_write",
+        "kind": "function",
+        "type_index": 4
+      },
+      {
+        "module": "wasi_snapshot_preview1",
+        "name": "proc_exit",
+        "kind": "function",
+        "type_index": 1
+      }
+    ],
+    "memory": [
+      {
+        "min_pages": 2,
+        "max_pages": 256
+      }
+    ],
+    "eh_tags": [
+      {
+        "attribute": 0,
+        "type_index": 1
+      }
+    ],
+    "sections": {
+      "1": 167,
+      "2": 381,
+      "3": 395,
+      "4": 5,
+      "5": 5,
+      "13": 3,
+      "6": 18,
+      "7": 36,
+      "9": 161,
+      "10": 61615,
+      "11": 6254
+    },
+    "start_section_present": false,
+    "raw_sha256": "9907114e8ecdfacc0d7e5edb517b5d88d07441a56de779d8a7ce58652081a336",
+    "body_audit_sha256": "6a99eae8ca37b9646048c9c4fc059e3f43a65a9e87bf346f9827e00941278e22"
+  },
+  "metering": {
+    "functions": 392,
+    "inserted_calls": 599,
+    "loop_headers": 207,
+    "metered_wat_sha256": "fd0392931d123528bd952d174e36f21fba4ed25a7a4e4214bf0e718bcb47a7c7",
+    "raw_module_sha256": "9907114e8ecdfacc0d7e5edb517b5d88d07441a56de779d8a7ce58652081a336",
+    "raw_wat_sha256": "8be82095087e0597268048836de8fe8f0e3ed91a77e83518cde5d65dcf74b321"
+  },
+  "body_audit": {
+    "original_functions": 392,
+    "verified_loop_sites": 207,
+    "verified_call_sites": 599,
+    "meter_function_index": 402,
+    "meter_global_index": 2,
+    "body_unchanged_except_verified_charges": true
+  },
+  "node_preflight": {
+    "format": "PASS",
+    "import_policy": "PASS",
+    "node": "v24.24.0",
+    "profile_sha256": "7dd629a1892c3f2a811d850456a1aafea8dcf0b1987aabd9d76e994c079a208a",
+    "raw_sha256": "9907114e8ecdfacc0d7e5edb517b5d88d07441a56de779d8a7ce58652081a336",
+    "module_sha256": "8a8d4971da8aff515ccdc756b2c0c47b8d84fe8ebf3e0aac4e2cfcb5d8593f81",
+    "module_bytes": 69077,
+    "imports": [
+      {
+        "module": "wasi_snapshot_preview1",
+        "name": "environ_get",
+        "kind": "function"
+      },
+      {
+        "module": "wasi_snapshot_preview1",
+        "name": "environ_sizes_get",
+        "kind": "function"
+      },
+      {
+        "module": "wasi_snapshot_preview1",
+        "name": "clock_time_get",
+        "kind": "function"
+      },
+      {
+        "module": "wasi_snapshot_preview1",
+        "name": "fd_close",
+        "kind": "function"
+      },
+      {
+        "module": "wasi_snapshot_preview1",
+        "name": "fd_fdstat_get",
+        "kind": "function"
+      },
+      {
+        "module": "wasi_snapshot_preview1",
+        "name": "fd_prestat_get",
+        "kind": "function"
+      },
+      {
+        "module": "wasi_snapshot_preview1",
+        "name": "fd_prestat_dir_name",
+        "kind": "function"
+      },
+      {
+        "module": "wasi_snapshot_preview1",
+        "name": "fd_seek",
+        "kind": "function"
+      },
+      {
+        "module": "wasi_snapshot_preview1",
+        "name": "fd_write",
+        "kind": "function"
+      },
+      {
+        "module": "wasi_snapshot_preview1",
+        "name": "proc_exit",
+        "kind": "function"
+      }
+    ],
+    "guest_started": false
+  },
+  "local_link_receipts": {
+    "link-attempt.json": {
+      "bytes": 1580,
+      "sha256": "9a46605559524e313c32ec616068cc366cc3f4cade9e0e2d7b18466d5719ef43"
+    },
+    "link-terminal.json": {
+      "bytes": 59,
+      "sha256": "fbf7c962047fc03d4d900c2d6739b471f991ed6c7ff3c41e0f17e08276927c8e"
+    },
+    "link.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "link.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "link.map": {
+      "bytes": 197705,
+      "sha256": "2bd3a65a9c05eb168895904c437de1e4b09257e3459e043b11884328bc6057dc"
+    },
+    "tree.raw.wasm": {
+      "bytes": 73221,
+      "sha256": "9907114e8ecdfacc0d7e5edb517b5d88d07441a56de779d8a7ce58652081a336"
+    }
+  },
+  "meter_receipts": {
+    "meter.json": {
+      "bytes": 328,
+      "sha256": "399684987e1d165d0d915d214dee096bedc1f04f7fe734c5e0e66855e2f7a889"
+    },
+    "body-audit.json": {
+      "bytes": 200,
+      "sha256": "6a99eae8ca37b9646048c9c4fc059e3f43a65a9e87bf346f9827e00941278e22"
+    },
+    "static-audit.json": {
+      "bytes": 2036,
+      "sha256": "655ca0ed89c97b611b91a4e58d62407e6de655a3d2454e13ac14e405c0d1ace8"
+    },
+    "node-preflight.json": {
+      "bytes": 1501,
+      "sha256": "b3ac3a0afdc8f350495243a42f557dd2aa23c04aa3fd563e2aa5003fbbf1fc99"
+    },
+    "tree.metered.wasm": {
+      "bytes": 69077,
+      "sha256": "8a8d4971da8aff515ccdc756b2c0c47b8d84fe8ebf3e0aac4e2cfcb5d8593f81"
+    }
+  },
+  "source_receipts": {
+    "make_fixture.py": {
+      "bytes": 3427,
+      "sha256": "e32d083908fa314872f69f3ade3cee1d3effc9435e09182387c151920ee10dc5"
+    },
+    "predict.cc": {
+      "bytes": 1795,
+      "sha256": "f314a29149c6f44131cc30c515d522ec480d316bf8bf4a48099a0e3009895104"
+    },
+    "host_oracle.py": {
+      "bytes": 1146,
+      "sha256": "e1e4cc5dc12e5d4745a4d49c450fa20b93559770d3d0b12befb85eeadb3b261c"
+    },
+    "host.json": {
+      "bytes": 457,
+      "sha256": "dec59fd23419da00ce57c3b6bf28beafbff64a436f1392f1f6e4f9ab6ebc06ef"
+    },
+    "link.sh": {
+      "bytes": 2538,
+      "sha256": "9bd13922fb664c81019e764ef10866bc8b2ea63bf9796c4d6ad92511ffec290f"
+    },
+    "meter-once.sh": {
+      "bytes": 1246,
+      "sha256": "44880290da84018743980226190c35b9321aae0c607efc5d0403417e59115da3"
+    },
+    "meter.py": {
+      "bytes": 3505,
+      "sha256": "38ac16d0773837c2bf5c9f9d2e90e76281da696883b2a7409c6eb3a2539a9741"
+    },
+    "verify_meter.py": {
+      "bytes": 2797,
+      "sha256": "975723a4cd09681dde2798d1ba63d52336813257ddb3fe599ef699e2ba58bb37"
+    },
+    "run.mjs": {
+      "bytes": 3730,
+      "sha256": "debebb42fd7b2bb81a2c7a7abaa97aee0819033fa66f79e90c3968aab1d2ff7b"
+    }
+  },
+  "P13": {
+    "status": "UNCERTAIN",
+    "replayed": false
+  },
+  "production": false
+}

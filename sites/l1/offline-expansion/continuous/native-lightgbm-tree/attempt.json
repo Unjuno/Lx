@@ -1,0 +1,64 @@
+{
+  "format": "PASS",
+  "import_policy": "PASS",
+  "node": "v24.24.0",
+  "profile_sha256": "7dd629a1892c3f2a811d850456a1aafea8dcf0b1987aabd9d76e994c079a208a",
+  "raw_sha256": "9907114e8ecdfacc0d7e5edb517b5d88d07441a56de779d8a7ce58652081a336",
+  "module_sha256": "8a8d4971da8aff515ccdc756b2c0c47b8d84fe8ebf3e0aac4e2cfcb5d8593f81",
+  "module_bytes": 69077,
+  "imports": [
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "environ_get",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "environ_sizes_get",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "clock_time_get",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_close",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_fdstat_get",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_prestat_get",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_prestat_dir_name",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_seek",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_write",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "proc_exit",
+      "kind": "function"
+    }
+  ],
+  "oracle_sha256": "dec59fd23419da00ce57c3b6bf28beafbff64a436f1392f1f6e4f9ab6ebc06ef",
+  "fuel": 2000000,
+  "started_at_utc": "2026-12-15T19:52:59.142Z"
+}

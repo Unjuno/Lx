@@ -1,0 +1,17 @@
+{
+  "attempt_sha256": "323659f72c4cb129eec0f443f0da3219c7cae62214e7854f1b77f489df85aab8",
+  "stop_observed": true,
+  "guest_started": true,
+  "elapsed_ms": 9.276,
+  "exit_code": 0,
+  "stdout": "{\"rows\":[{\"leaf\":[0,0],\"score\":1.0530000090599061},{\"leaf\":[3,3],\"score\":1.6230000019073483},{\"leaf\":[2,2],\"score\":1.8130000114440912},{\"leaf\":[7,7],\"score\":0.86300001144409222},{\"leaf\":[4,4],\"score\":0.67300000190734921},{\"leaf\":[6,6],\"score\":2.0029999971389767},{\"leaf\":[4,4],\"score\":0.67300000190734921},{\"leaf\":[7,7],\"score\":0.86300001144409222},{\"leaf\":[1,1],\"score\":1.2429999977350237}]}\n",
+  "stderr": "",
+  "termination": null,
+  "fuel_used": 3222,
+  "language": "site-wasi-python",
+  "runtime": "site_worker",
+  "python_version": "3.15.2",
+  "matched_host_oracle": true,
+  "stdout_sha256": "2948f19de94cc61b46e45aa7ebd56e0b40af0c419df75fdc913d07196066128b",
+  "stdout_bytes": 393
+}
