@@ -1,0 +1,48 @@
+{
+  "scope": "Offline LX shim; fixed CVXPY/SCS SOC; not Sites",
+  "pins": {
+    "wasm": "23547b3420ac41798ddd39fc97fd8d1ee6ce90c907c732f3a82db24bfb15cf6c",
+    "stdlib": "3289ffc0378051d94210b8e4cdcc06ab7a3224b13088ac838d9c5fd54b5af29d",
+    "project": "ff3a57a55902af92e16b5a746c502f34812b79569f98f3b06facddc509807764",
+    "code": "d0cbf41851b9eecc986570fbee6df2d94aaff62d5029324de0bbeec2093cbfb8",
+    "fonts": "4e7ca73111eb681e91889c923f5d646ea33d91a7356d8c3564e24522eadb8776",
+    "table": "16323419eb3ed4ea0850370bcfcc28f357ec7119effbb23b22701430c6584cf8",
+    "imports": "fc079c149639d7091ea84f471049a33fef6e27acbe407dce793c278ce447def3"
+  },
+  "loader": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5",
+  "node": "v24.24.0",
+  "linear_memory_mib": 96,
+  "fuel_cap": 650000000,
+  "stdout_cap": 4000,
+  "stderr_cap": 2000,
+  "module_bytes": 32441945,
+  "project_bytes": 10786,
+  "exit_code": 0,
+  "stdout": "{\"backend\": \"sparse-direct-amd-qdldl\", \"cone_dual\": 0.9999999999999863, \"equality_dual\": -0.19999999937533555, \"iterations\": 75, \"max_error\": 2.999213322141259e-08, \"objective\": 4.999999970007867, \"solver\": \"SCS\", \"x\": [2.9999999999779168, 3.999999999970558]}\n",
+  "stderr": "",
+  "termination": null,
+  "fuel_used": 412833930,
+  "language": "site-wasi-python",
+  "runtime": "site_worker",
+  "python_version": "3.15.2",
+  "elapsed_ms": 3407.900905,
+  "stdout_sha256": "a510329e7187e7aecc67cdb6564b962bac531ca6983af0ddef9b8b2ff2ed083c",
+  "stdout_bytes": 260,
+  "stderr_bytes": 0,
+  "calls": 1,
+  "pass": true,
+  "max_error": 2.999213322141259e-8,
+  "report": {
+    "backend": "sparse-direct-amd-qdldl",
+    "cone_dual": 0.9999999999999863,
+    "equality_dual": -0.19999999937533555,
+    "iterations": 75,
+    "max_error": 2.999213322141259e-8,
+    "objective": 4.999999970007867,
+    "solver": "SCS",
+    "x": [
+      2.9999999999779168,
+      3.999999999970558
+    ]
+  }
+}

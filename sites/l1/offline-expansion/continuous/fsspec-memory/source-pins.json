@@ -1,0 +1,81 @@
+{
+  "commit": "0f76baaae4a227b085b18e8469e6cc1792a95ade",
+  "files": {
+    "LICENSE": {
+      "git_blob": "67590a5e5be5a5a2dde3fe53a7512e404a896c22",
+      "sha256": "2dc35496ce53a7307915c008a844aad53e772b49b34cdd00445067691407ec94"
+    },
+    "fsspec/__init__.py": {
+      "git_blob": "5de87eda16630e55f6a48eae3e145515c167d9cb",
+      "sha256": "c457281c10f5edf73929a98a510008034ade3c68cba8837558101df4d028022f"
+    },
+    "fsspec/caching.py": {
+      "git_blob": "5cf220067913029ea17149a76a7d14bbe07695eb",
+      "sha256": "57f1ebd4f8797381c5b08795afcd6745d8e99fe9a6ceb48d434191d1b158bd8f"
+    },
+    "fsspec/callbacks.py": {
+      "git_blob": "7ca99ca6ac3cd69b28bcd1550f6550e8e648c5fe",
+      "sha256": "0432302f32baaebff4579721e79edf4b3b22bc2125a5daa15ebe5d67d4def841"
+    },
+    "fsspec/compression.py": {
+      "git_blob": "11c2e3d3f142d95186663fa5a747911e66832266",
+      "sha256": "deffc57b7f60cd14567da797a733630063ea813ce61136110a8dea1d5a83de9a"
+    },
+    "fsspec/config.py": {
+      "git_blob": "19f68071ca026dc2bb11da70effb0c517de5380b",
+      "sha256": "9872b30208d76bf2f0aad3bf5684c9279ebc56ac1891b2b7814a7827a259269e"
+    },
+    "fsspec/core.py": {
+      "git_blob": "f1e7e7bbd0639e3607647b1cfe486405ce45c375",
+      "sha256": "9b98d959b4d178d355e8c5c564994a9c51c7fc822a63d45e1eb2fd3b20edd275"
+    },
+    "fsspec/dircache.py": {
+      "git_blob": "eca19566b135e5a7a4f6e7407d56411ec58bfe44",
+      "sha256": "633a20589ae111ab2d1d4eef5b3f9c26227bb1db4b5c55e112922718a77811c3"
+    },
+    "fsspec/exceptions.py": {
+      "git_blob": "ae8905475f02655f4fc5863931d99ca9da55db78",
+      "sha256": "a5ab922c3331cd324c3a3bd7d561142b470cc8592b171a5626cc85cb06afec0f"
+    },
+    "fsspec/implementations/__init__.py": {
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fsspec/implementations/local.py": {
+      "git_blob": "ec2dd42c8fd6858f47e92fd05312fe6e96f199c5",
+      "sha256": "a6f34906b3f1f4b517ea1d1e5be48017f0d4d1da3a4ecb407e7da42c05560bf6"
+    },
+    "fsspec/implementations/memory.py": {
+      "git_blob": "6d846ab91e433b1b9096b8537aac9cee1178244f",
+      "sha256": "f2dbdb7a9f9ba1d8b6320c37de3381542beb8b4db8634e4f42424ad30f0a55d5"
+    },
+    "fsspec/mapping.py": {
+      "git_blob": "41386ff30e827581563de87df562d88832eedf7c",
+      "sha256": "80b0b05fa2d9730d3db3aa9950a2e77378319b5241b6313a854ef46c4f293667"
+    },
+    "fsspec/registry.py": {
+      "git_blob": "305d1e8908504fb6c38e94708bd7f20dba722705",
+      "sha256": "29e0cd2fd1cec875ff0f80f8a9018023e6370d08622de502d552b623cd4d65a1"
+    },
+    "fsspec/spec.py": {
+      "git_blob": "3ec41353861f661f8d1dd8ee48df0ac9c252fe2f",
+      "sha256": "add54e74430d1167f8f9f5ac5349bebe811234f5055899dda3b4ac1c5b98603b"
+    },
+    "fsspec/transaction.py": {
+      "git_blob": "70c5c0c070e1e13c4a5705b05b8773673871def3",
+      "sha256": "6d2d724103c48079511104818f0fb50eb76a627dbb31d72d900e7913bf27b7db"
+    },
+    "fsspec/utils.py": {
+      "git_blob": "5691de229c85f39f6634e5a7eb84d5fab64b6e3e",
+      "sha256": "9d35d657dc441e8f4be75d542e48fc4432fe01fb06ab80a501581f19afd6b35d"
+    },
+    "pyproject.toml": {
+      "git_blob": "14573eef3c55b380c42332534c74afc9874e5bd0",
+      "sha256": "17e04f407fe8a958190e07ceb916067e5541dd554b58907aed3d13cd133c13ef"
+    }
+  },
+  "license": "BSD-3-Clause",
+  "project_sha256": "b5f35a19e0f94dbf2d1fd5ffb9d4a73f5d925a2205fbf72e652c1ee5e406977c",
+  "repository": "https://github.com/fsspec/filesystem_spec",
+  "tag": "2026.9.0"
+}
