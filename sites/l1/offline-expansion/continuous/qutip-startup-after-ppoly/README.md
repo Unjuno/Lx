@@ -1,0 +1,3 @@
+# QuTiP diagnostic after SciPy PPoly
+
+One offline archived LX startup probe loaded genuine `PPoly`, `BSpline` and `make_interp_spline`, then the original QuTiP 5.2.0 prefix stopped at `qutip/core/data/__init__.py:3`, reached via `qutip/core/coefficient.py:27`: the compiled `dense` member was unavailable. That is a property of this exact staged prefix, not proof of a circular import defect in upstream QuTiP. The diagnostic completed cleanly (2.441 s, 384,096,590 fuel); no Qobj or whole-package pass. See [terminal](guest-journal-1/terminal.json) and [verified PPoly test](../scipy-ppoly/). No Sites change.

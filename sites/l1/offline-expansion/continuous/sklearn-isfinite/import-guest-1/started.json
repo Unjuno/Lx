@@ -1,0 +1,17 @@
+{
+  "scope": "isolated_sklearn_1_6_1_builtin_isfinite_only",
+  "hosted": false,
+  "guest_limit": 1,
+  "fuel_cap": 150000000,
+  "memory_pages": [
+    640,
+    1536
+  ],
+  "project_files": 0,
+  "wasm_sha256": "ce30780e142b45951d69e6f67ddb84b8b06462e6f856b8b1b476807171edc365",
+  "probe_sha256": "2771de3c7cb0ea932c1eb5ac77c6939d320d99d44b178cc2c6e4b82ed171537e",
+  "stdlib_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+  "loader_sha256": "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83",
+  "runner_sha256": "e2eac82e5b25a706e9817de7d40d17c5c6a84920e61204bb32f6cb8b6d8c1e5c",
+  "node": "v24.24.0"
+}
