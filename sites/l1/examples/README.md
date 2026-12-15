@@ -34,6 +34,7 @@ Live evidence, 2026-12-15 JST. The authorized owner-only Site ran these workload
 | [Patsy design matrix](wasi_patsy_fixed.py) | Official Patsy 1.0.2 pure-Python wheel bundle; `dmatrix('1+x', …)` returns columns `Intercept`, `x` and all six entries of the old 3×2 matrix. | 1.023 s; 340,140,069 |
 | [Four-point K-means](wasi_kmeans_fixed.py) | Actual bundled SciPy `cluster.vq.kmeans2` and `vq` reproduce the old scikit-learn fixture: centers [[0,.5],[10,10.5]], labels [0,0,1,1], inertia 1. Not scikit-learn KMeans API. | 1.828 s; 373,693,190 |
 | [Four-trial finite grid](wasi_optuna_grid_fixed.py) | Using NumPy seed 4, scores each candidate exactly once in old order [0,1,3,2]. Same best x=2, loss 0; no Optuna API claim. | .629 s; 111,860,911 |
+| [One-hot encoding and held-out decision tree](../../../recovery/v59/canary.py) | Exact historical v59 source on the bundled scikit-learn subset: 3/4 correct, accuracy .75, F1 .8, confusion [[1,0],[1,2]]; verifies unknown categories and a disjoint split. Identical 147 B stdout, not general API compatibility. | 1.556 s; 558,345,119 |
 | Fixed Munkres 1.1.4 assignment | Same historical input and exact bundle `f7353079fc65cf6b2a05307da94657bbf2bb90488fcceeb0e4e66a2523bbf696`; minimum cost 9 | 2.735 s; 81,341,733 |
 
 Every row reached terminal success without a truncated stdout. The corresponding receipts were read by their original IDs, with the recorded attempt preserved. Times measure guest work, not queueing or network. Tests use synthetic data.
