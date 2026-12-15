@@ -1,0 +1,18 @@
+{
+  "revision": "fc3a7b169357b516608cb30f51dc2ad53f7c1343",
+  "pins": {
+    "numpyro/__init__.py": "a3990d13a502a1ee5d890e8b412bfe1a44435da8",
+    "numpyro/infer/__init__.py": "d44eadc201fd0b1ddaf7270c7b7b5b36a14788bf",
+    "numpyro/infer/mcmc.py": "af49f0d992964a854578cb87c02b45bb4bc43f70",
+    "numpyro/infer/hmc.py": "8a28dd1f0ffec9e9a684c66e1359803718e276a5",
+    "numpyro/util.py": "87f34065ab8abdc94318f977b584583f5e8f2460",
+    "pyproject.toml": "28947c4ad038512d4095ac4f8bd487a50e20db49",
+    "setup.py": "edc213064b8acd6ecd3e3c9cc6404507389cbe1d",
+    "numpyro/distributions/__init__.py": "50fe509832571c0ccdad78da180e8f474a924d68",
+    "numpyro/distributions/distribution.py": "3aa6e69a2daa428a523a13e4702aee67599669f9",
+    "numpyro/distributions/constraints.py": "f8a11e1bb2ff1f44548bccf476c57bd59e3477cf",
+    "numpyro/distributions/continuous.py": "50d8312483dd636bf4d62599be1dcec285e47148",
+    "numpyro/infer/hmc_util.py": "a21e7329e06b36d0766faf53628532aced0b0861",
+    "numpyro/distributions/conjugate.py": "d3d364da9c8de4162e97fbc0cb7f7119e1f912c4"
+  }
+}

@@ -1,0 +1,9 @@
+std::operator>>(std::__2::basic_istream<char, std::__2::char_traits<char>>&, std::__2::vector<int, std::__2::allocator<int>>&)
+xgboost::ConsoleLogger::ConsoleLogger(std::__2::basic_string<char, std::__2::char_traits<char>, std::__2::allocator<char>> const&, int, xgboost::ConsoleLogger::LogVerbosity)
+xgboost::ConsoleLogger::ShouldLog(xgboost::ConsoleLogger::LogVerbosity)
+xgboost::ConsoleLogger::~ConsoleLogger()
+xgboost::MultiTargetTree::MultiTargetTree(xgboost::TreeParam const*)
+xgboost::MultiTargetTree::NumTarget() const
+xgboost::MultiTargetTree::Size() const
+xgboost::common::EscapeU8(std::__2::basic_string<char, std::__2::char_traits<char>, std::__2::allocator<char>> const&, std::__2::basic_string<char, std::__2::char_traits<char>, std::__2::allocator<char>>*)
+xgboost::detail::FromCharFloatImpl(char const*, int, float*)

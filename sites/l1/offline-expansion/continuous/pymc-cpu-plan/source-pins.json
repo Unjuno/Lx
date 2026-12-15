@@ -1,0 +1,21 @@
+{
+  "pymc": "518eac9e272fe517b0fd518e6f10226de6da3bc4",
+  "pymc_blobs": {
+    "pyproject.toml": "a8ffb06eede00cfc1b70aa6fbc12f9e4126e8e36",
+    "requirements.txt": "c278ad691717827db7249dee80f84927650fb4fd",
+    "pymc/sampling/mcmc.py": "f2dfa6e9c228aaba7565198f40f8b7fc83908f7a",
+    "pymc/step_methods/metropolis.py": "70c650653d4a506548b4274f8b61d97966ef9b54",
+    "pymc/pytensorf.py": "82eca936b704c2d18c39287c58f0ac205e5a4d55",
+    "pymc/model/core.py": "87b4df23f08bc8e5ca7b692c9126b5f98da968c4",
+    "pymc/__init__.py": "684feac11f66a86400bd87b4ac621c7b538c2a25",
+    "pymc/distributions/continuous.py": "ca4fece1bacc3e1affd71dfa53a8997940538695",
+    "pymc/stats/__init__.py": "1ded55a5e2188e963510dfbe34aec6b025006450",
+    "pymc/sampling/parallel.py": "af2106ce6fe063fc09e7dc284ea3b7d5d9616f33"
+  },
+  "pytensor": "rel-2.30.2",
+  "pytensor_blobs": {
+    "pytensor/compile/mode.py": "f80dfaaf5c6c1449ef53c91ad9587d5856b99fff",
+    "pyproject.toml": "f37b3de84b7bed3b033981ea36297f91029e2129",
+    "pytensor/configdefaults.py": "ca3c44bf6dddfea95d52cb8731765404b7ffdd91"
+  }
+}
