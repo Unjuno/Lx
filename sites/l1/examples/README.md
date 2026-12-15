@@ -31,11 +31,13 @@ Live evidence, 2026-12-15 JST. The authorized owner-only Site ran these workload
 | [Two-factor full factorial design](wasi_doe_fullfact_fixed.py) | All six ordered rows match the prior pyDOE3 `[2,3]` fixture, 96 canonical bytes. | .727 s; 41,870,578 |
 | [Classic Latin hypercube](wasi_doe_lhs_fixed.py) | Old pyDOE3 seed 4 fixture: all 24 coordinates and eight strata per column match, 192 canonical bytes. This does not import pyDOE3. | 2.172 s; 112,301,491 |
 | [Gaussian filter and numeric derivative](wasi_gaussian_fixed.py) | Fixed sigma=1 reflection and x² derivative at 2=4; five constant samples plus a boundary impulse checked. Uses NumPy, not the ndimage or numdifftools APIs. | 2.147 s; 102,659,255 |
+| [Patsy design matrix](wasi_patsy_fixed.py) | Official Patsy 1.0.2 pure-Python wheel bundle; `dmatrix('1+x', …)` returns columns `Intercept`, `x` and all six entries of the old 3×2 matrix. | 1.023 s; 340,140,069 |
+| [Four-point K-means](wasi_kmeans_fixed.py) | Actual bundled SciPy `cluster.vq.kmeans2` and `vq` reproduce the old scikit-learn fixture: centers [[0,.5],[10,10.5]], labels [0,0,1,1], inertia 1. Not scikit-learn KMeans API. | 1.828 s; 373,693,190 |
 | Fixed Munkres 1.1.4 assignment | Same historical input and exact bundle `f7353079fc65cf6b2a05307da94657bbf2bb90488fcceeb0e4e66a2523bbf696`; minimum cost 9 | 2.735 s; 81,341,733 |
 
 Every row reached terminal success without a truncated stdout. The corresponding receipts were read by their original IDs, with the recorded attempt preserved. Times measure guest work, not queueing or network. Tests use synthetic data.
 
-For an agent, the [machine-readable catalog](CATALOG.md) fixes a 19-workflow baseline; later additions in this table are explicitly outside that snapshot.
+For an agent, the [28-workflow catalog](CATALOG-28.md) is an immutable earlier snapshot; see also the [24-workflow](CATALOG-24.md) and [19-workflow](CATALOG.md) editions. The two later additions above are documented in this matrix.
 
 ## Run on an authorized Site
 
@@ -46,6 +48,8 @@ python3 -I -S -B dispatch/build_lxscience.py /path/to/unused/lxscience.zip
 ```
 
 Expected SHA-256: `6bbc83e03fa9e85ba889162a5255a5742553e31e9cac9c8ef7c793976a9660f9` (2,381 bytes). If not already present on your authorized Site, register the exact ZIP using `runner_dataset_put` with its expected SHA-256. Pass the returned ID in `inputs.dependency_ids` to the applicable fixture. Registration on one Site does not grant access or register objects on another Site.
+
+For the Patsy example regenerate the `resources` ZIP for `patsy` 1.0.2 using [the wheel resolver](../../../dispatch/resolve_wheels.py) and [locked wheel](../../../recovery/library-compat/wheel-lock.json). Use NumPy 2.5.4 as the existing baseline. The ZIP is 230,504 bytes, SHA-256 `7dee73872d12c3999a6398d6e15b494722d8523162c58f9c04f969b81505e484`. Single-call upload was rejected by the transport body limit in this run. Register using the normal segmented transfer in four chunks, then pass the verified SHA-256 in `inputs.dependency_ids`. This test verifies the exact formula and not all Patsy API paths.
 
 For Munkres and multipledispatch use the [existing pinned wheel resolver and canary](../../../recovery/library-compat/prepare_extra_canaries.py) and check the relevant reconstructed ZIP hash above before registration. The name or version alone is insufficient to claim parity. Apart from the explicit dependency bundles above, [forest explanation](forest/README.md) needs its exact named model input, and [two-stage calibration](calibration/README.md) needs its fixed input files plus the first job’s actual saved outputs. The other single-job fixtures need just the advertised built-ins. Consult each row’s source and evidence before submitting.
 
