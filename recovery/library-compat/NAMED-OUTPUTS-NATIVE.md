@@ -1,5 +1,7 @@
 # L1 named outputs and native scientific reference profile
 
+> 現行の製品・配備対象は本人限定L1 Sitesのみです。以下のローカルWASIや他Siteの記録は検証用であり、導入依存関係・現行配備対象ではありません。
+
 The subsequent explicit local native job and workflow backend is documented in [NATIVE-LOCAL-JOBS.md](NATIVE-LOCAL-JOBS.md). Evidence below remains for the earlier L1 candidate and separate reactor reference.
 
 ## Status and scope
