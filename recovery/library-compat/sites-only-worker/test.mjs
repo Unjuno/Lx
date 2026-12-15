@@ -1,14 +1,14 @@
-// Independent of real storage. Run from a repository checkout with Node 20+ and Git.
+// From tracked sources only: Node 20+, Python 3 and Git. No packaged WASI or network.
 // Accept optional rebuilt Worker directories for a second, candidate-specific pass.
 import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
-import {cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs'
+import {cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join, resolve} from 'node:path'
 import {fileURLToPath, pathToFileURL} from 'node:url'
 import {checkQueueHold} from '../verify_queue_hold.mjs'
-import {retire} from './prepare.mjs'
+import {prepare, retire} from './prepare.mjs'
 import {checkRetirement} from './gate.mjs'
 
 const digest=s=>createHash('sha256').update(s).digest('hex')
@@ -17,26 +17,57 @@ const scratch=mkdtempSync(join(tmpdir(),'lx-retire-source-'))
 const runner='research-runner.mjs'
 const manifest='research-runner/v1/state.json'
 const read=(folder,file=runner)=>readFileSync(join(folder,file),'utf8')
-const copy=(a,b=a)=>cpSync(join(root,a),join(scratch,b),{recursive:true})
-const patch=(name,...files)=>execFileSync('git',['apply','--no-index',
-  ...files.map(f=>'--include='+f),join(root,'recovery',name+'.patch')],{cwd:scratch})
+function copy(folder,source,dest=source){
+  cpSync(join(root,source),join(folder,dest),{recursive:true})
+}
+function patch(folder,name,...files){
+  execFileSync('git',['apply','--no-index',...files.map(f=>'--include='+f),
+    join(root,'recovery',name+'.patch')],{cwd:folder})
+}
+function sourceStage(input, label){
+  const dir=join(scratch,label), stale='dist/server/index.js'
+  mkdirSync(join(input,'dist/server'),{recursive:true})
+  writeFileSync(join(input,stale),'// synthetic stale entrypoint\n',{flag:'wx'})
+  const before=read(input), tests=read(input,'test-runner.mjs')
+  assert.throws(()=>prepare(input,join(input,'nested')),/separate, new directory/)
+  prepare(input,dir)
+  assert.throws(()=>prepare(input,dir),{code:'EEXIST'})
+  assert.equal(read(input),before)
+  assert.equal(read(input,'test-runner.mjs'),tests)
+  assert.equal(read(input,stale),'// synthetic stale entrypoint\n')
+  assert(!existsSync(join(dir,stale)))
+  assert.notEqual(read(dir,'test-runner.mjs'),tests)
+  assert.match(read(dir,'test-runner.mjs'),/Retired external worker calls rejected/)
+  execFileSync(process.execPath,['--check','test-runner.mjs'],{cwd:dir})
+  return dir
+}
 const load=path=>import(pathToFileURL(path).href)
-const mock=(raw=null)=>{
+const mock=(raw=null,guest=()=>({}))=>{
   const map=new Map(); let writes=0, starts=0, scheduled=0
   if(raw!==null)map.set(manifest,{etag:'init',body:raw})
   const bucket={
-    async get(k){const v=map.get(k);return v?{etag:v.etag,json:async()=>JSON.parse(v.body)}:null},
+    async get(k,{range}={}){
+      const v=map.get(k)
+      if(!v)return null
+      if(typeof v.body==='string')return {etag:v.etag,json:async()=>JSON.parse(v.body)}
+      const {offset=0,length=v.size}=range??{}
+      const bytes=v.body.subarray(offset,offset+length)
+      return {etag:v.etag,size:bytes.length,body:new Response(bytes).body}
+    },
+    async head(k){const v=map.get(k);return v?{size:v.size}:null},
     async put(k,body,{onlyIf}){
       writes++
       const prev=map.get(k)
       if((onlyIf.has('If-None-Match')&&prev)||(onlyIf.has('If-Match')&&onlyIf.get('If-Match')!=='"'+prev?.etag+'"'))return null
-      const item={etag:String(writes),body};map.set(k,item);return item
+      const item={etag:String(writes),body:typeof body==='string'?body:new Uint8Array(body),
+        size:typeof body==='string'?Buffer.byteLength(body):body.byteLength}
+      map.set(k,item);return item
     }
   }
   const rawState=()=>map.get(manifest)?.body
   const ctx={waitUntil(){scheduled++}}
   const call=(engine,name,args,scope)=>engine.researchCall(bucket,name,args,scope,p=>{
-    starts++;return {exit_code:0,stdout:'fixture\n',stderr:'',language:p.language}
+    starts++;return {exit_code:0,stdout:'fixture\n',stderr:'',language:p.language,...guest(p)}
   })
   return {call,ctx,rawState,counts:()=>({writes,starts,scheduled})}
 }
@@ -156,36 +187,106 @@ async function verify(old,current,f){
     removedTools:retired.length,numericAndScript:2,siteRoutesMocked:b.counts().starts}
 }
 
+// Named I/O checks the real patched runner, not the WASI engine. The mock guest
+// only returns deterministic bytes; the runner does range/hash checks and storage/readback.
+async function verifyNamed(current){
+  assert(current.researchTools.some(t=>t.name==='runner_output_read'&&t.annotations.readOnlyHint===true))
+  const input=Uint8Array.of(0,31,255,127), dataset_id=digest(input)
+  const specs=[['alpha',8193],['beta',1],['gamma',2],['delta',3]]
+  const outputs=specs.map(([name,n],i)=>({name,data:Uint8Array.from({length:n},(_,j)=>(i*37+j)%256)}))
+  const b=mock(null,p=>{
+    assert.deepEqual(p.datasetFiles,[{name:'left',data:input.slice(1,3)},{name:'right',data:input.slice(3)}])
+    return {output_bytes:outputs}
+  })
+  const call=(tool,args)=>b.call(current,tool,args)
+  assert.equal((await call('runner_dataset_put',{base64:Buffer.from(input).toString('base64'),
+    expected_sha256:dataset_id})).dataset_id,dataset_id)
+  const args={request_id:'named-source-fixture',code:'print(42)',inputs:{
+    datasets:[['left',1,2],['right',3,1]].map(([name,offset,length])=>({name,dataset_id,offset,length,
+      sha256:digest(input.slice(offset,offset+length))})),
+    outputs:specs.map(([name,max_bytes])=>({name,max_bytes})),retain_result:true}}
+  const q=await call('runner_submit_site_wasi',args)
+  assert.equal(q.state,'queued')
+  const select={job_id:q.job_id}
+  assert.equal((await call('runner_continue',select)).state,'succeeded')
+  const completed=b.counts(), raw=b.rawState()
+  const reconnect=await call('runner_request_receipt',{request_id:args.request_id,
+    expected_fingerprint:q.execution_manifest.request_fingerprint})
+  const result=await call('runner_result',select)
+  assert.equal(reconnect.job_id,q.job_id)
+  assert.equal(reconnect.attempt_id,result.attempt_id)
+  assert.equal(result.stop_observed,true)
+  assert.deepEqual(result.result.binary_outputs.map(x=>x.name),specs.map(([name])=>name))
+  let chunks=0
+  for(const {name,data} of outputs){
+    const verified=[]
+    for(let offset=0;offset<data.length;offset+=8192){
+      const length=Math.min(data.length-offset,8192)
+      const reply=await call('runner_output_read',{...select,name,offset,length})
+      assert.deepEqual([reply.job_id,reply.attempt_id,reply.name,reply.offset,reply.length,
+        reply.bytes,reply.sha256,reply.dataset_id],[q.job_id,result.attempt_id,name,offset,length,
+        data.length,digest(data),digest(data)])
+      const bytes=Buffer.from(reply.base64,'base64')
+      assert.equal(bytes.length,length)
+      assert.equal(digest(bytes),reply.chunk_sha256)
+      verified.push(bytes);chunks++
+    }
+    assert.deepEqual(Buffer.concat(verified),Buffer.from(data))
+  }
+  assert.equal((await call('runner_output_read',{...select,name:'alpha',offset:0,length:8193})).code,'invalid_artifact_range')
+  assert.equal((await call('runner_output_read',{...select,name:'missing',offset:0,length:1})).code,'artifact_unavailable')
+  assert.equal((await call('runner_submit_site_wasi',args)).job_id,q.job_id)
+  assert.equal(completed.starts,1)
+  assert.deepEqual(b.counts(),completed)
+  assert.equal(b.rawState(),raw)
+  return {namedInputs:2,namedOutputs:outputs.length,outputChunks:chunks,readbackWrites:0,reconnectStarts:0}
+}
+
 try{
+  const v68=join(scratch,'v68'), named=join(scratch,'named')
+  mkdirSync(v68)
   for(const base of ['numeric','l1-script','multipart-probe','transfer-session','project-bundle',
-                     'test-execution-manifest','test-start-ledger','test-terminal-receipt'])copy(base+'.mjs')
-  for(const f of [runner,'runner-diagnostics.mjs'])copy('recovery/v61/source/'+f,f)
-  copy('recovery/v65/vendor','vendor/stablelib')
+                     'test-runner','test-execution-manifest','test-start-ledger','test-terminal-receipt'])copy(v68,base+'.mjs')
+  const runtime='fixtures/site-wasi/site-wasi-runtime.mjs', worker='worker.mjs'
+  for(const f of [runner,'runner-diagnostics.mjs',runtime,worker])copy(v68,'recovery/v61/source/'+f,f)
+  copy(v68,'recovery/v65/vendor','vendor/stablelib')
   for(const p of ['v62/receipt','v63/transfer','v64/raw','v65/index','v66/auto-index','v67/import','v68/ops'])
-    patch(p,runner,'runner-diagnostics.mjs','transfer-session.mjs','project-bundle.mjs','test-request-receipt.mjs')
-  const original=read(scratch)
+    patch(v68,p,runner,'runner-diagnostics.mjs','transfer-session.mjs','project-bundle.mjs','test-request-receipt.mjs',runtime,worker)
+  const original=read(v68)
   assert.equal(digest(original),'a113495b8092e66e25c29bdc25d9abac9526e5e5647dfc1abe5122c540727458')
   assert.throws(()=>retire(original))
-  async function variant(source,label){
-    const build='source-test-'+label, path=join(scratch,build+'.mjs')
+  cpSync(v68,named,{recursive:true})
+  async function variant(folder,source,label){
+    const build='source-test-'+label, path=join(folder,build+'.mjs')
     writeFileSync(path,'const l1BuildRuntimeDigest='+JSON.stringify(build)+';\n'+source,{flag:'wx'})
     const m=await load(path)
     return {...m,build,call:m.researchCall}
   }
-  const old=await variant(original,'historical'), f=await legacy(old)
+  const old=await variant(v68,original,'historical'), f=await legacy(old)
   const rejected=gateTest(f.done)
-  patch('library-compat/queue-hold')
-  const next=retire(read(scratch))
+  patch(v68,'library-compat/queue-hold')
+  const stagedV68=sourceStage(v68,'staged-v68'), next=read(stagedV68)
   assert.throws(()=>retire(next))
-  writeFileSync(join(scratch,runner),next)
   for(const name of ['execution-manifest','start-ledger','terminal-receipt','request-receipt'])
-    execFileSync(process.execPath,['test-'+name+'.mjs'],{cwd:scratch,stdio:'inherit'})
-  const a=await variant(next,'a'), b=await variant(next,'b')
+    execFileSync(process.execPath,['test-'+name+'.mjs'],{cwd:stagedV68,stdio:'inherit'})
+  const a=await variant(stagedV68,next,'v68-a'), b=await variant(stagedV68,next,'v68-b')
   for(const [from,to] of [[old,a],[a,b],[b,a]])await checkQueueHold(from,to)
-  console.log(JSON.stringify({scope:'source_only',negativeGateCases:rejected,queueHoldDirections:3,
+  console.log(JSON.stringify({scope:'source_only',variant:'v68',negativeGateCases:rejected,queueHoldDirections:3,
     runner:digest(next),...await verify(old,a,f)}))
+  for(const overlay of ['resources','dataset_dependencies','general_execution','named_io','directory_dependencies','named_outputs']){
+    const script=join(root,'recovery/library-compat/apply_'+overlay+'.py')
+    execFileSync('python3',['-I','-S','-B',script,named])
+  }
+  patch(named,'library-compat/queue-hold')
+  const stagedNamed=sourceStage(named,'staged-named'), namedSource=read(stagedNamed)
+  const n=await variant(stagedNamed,namedSource,'named')
+  for(const [from,to] of [[old,n],[a,n],[n,a]])await checkQueueHold(from,to)
+  console.log(JSON.stringify({scope:'source_only',variant:'named',queueHoldDirections:3,
+    runner:digest(namedSource),...await verify(old,n,f),...await verifyNamed(n)}))
   for(const arg of process.argv.slice(2)){
     const folder=resolve(arg), current=await load(join(folder,runner))
-    console.log(JSON.stringify({scope:'local_source_mock_guest',runner:digest(read(folder)),...await verify(old,current,f)}))
+    const namedChecks=current.researchTools.some(t=>t.name==='runner_output_read')?await verifyNamed(current):{}
+    console.log(JSON.stringify({scope:'local_source_mock_guest',runner:digest(read(folder)),
+      ...await verify(old,current,f),...namedChecks}))
   }
 }finally{rmSync(scratch,{recursive:true,force:true})}

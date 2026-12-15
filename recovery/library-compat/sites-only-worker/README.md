@@ -22,15 +22,19 @@ an ambiguous request.
 
 ## Reproduction
 
-From the repository root, use Node 24, Bash, Git and trusted, separately
+From the repository root, use Node 24, Python 3, Bash, Git and trusted, separately
 verified inputs. No network or Site access is needed. The two source digests in
 `prepare.mjs` pin only the known queue-held runner variants, **not** the rest of
-the package. Do not execute an unreviewed input tree. The source-only test
-reconstructs and verifies the frozen v68 runner before testing the overlay:
+the package. Do not execute an unreviewed input tree. The source-only CI step
+checks shell syntax for the build entrypoint and reconstructs both retired
+runner variants from tracked source. It checks that the preparatory copy does
+not retain the old entrypoint or overwrite its inputs. It uses no packaged
+WASI or downloads:
 
 ```sh
 p=recovery/library-compat
 s="$p/sites-only-worker"
+bash -n "$s/build.sh"
 node "$s/test.mjs"
 ```
 
@@ -49,7 +53,9 @@ node "$p/verify_queue_hold.mjs" "$WORK/sites-v68" "$WORK/sites-named" "$V68" "$N
 These tests use in-memory storage, actual numeric and script evaluation and a
 **synthetic** Site guest. They verify dropped RPCs, old result and receipt
 readback, no writes or new dispatch for held work, build mismatch and
-no duplicate starts. They are not WASI, storage, authentication, or live tests.
+no duplicate starts. With the named variant they also check two input ranges,
+four output names and five readback chunks across a receipt lookup. They are
+not WASI, remote storage, authentication, or live tests.
 Run actual scientific jobs and full named-output readback separately.
 
 ## Before a cutover

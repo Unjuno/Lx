@@ -12,7 +12,16 @@ on:
       - ".github/workflows/l1-sites.yml"
       - "docs/L1-SITES.md"
       - "sites/l1/**"
+      - "l1-script.mjs"
+      - "multipart-probe.mjs"
+      - "numeric.mjs"
+      - "project-bundle.mjs"
       - "research-runner.mjs"
+      - "test-execution-manifest.mjs"
+      - "test-runner.mjs"
+      - "test-start-ledger.mjs"
+      - "test-terminal-receipt.mjs"
+      - "transfer-session.mjs"
       - "worker.mjs"
       - "recovery/v6*/**"
   pull_request:
@@ -25,7 +34,16 @@ on:
       - ".github/workflows/l1-sites.yml"
       - "docs/L1-SITES.md"
       - "sites/l1/**"
+      - "l1-script.mjs"
+      - "multipart-probe.mjs"
+      - "numeric.mjs"
+      - "project-bundle.mjs"
       - "research-runner.mjs"
+      - "test-execution-manifest.mjs"
+      - "test-runner.mjs"
+      - "test-start-ledger.mjs"
+      - "test-terminal-receipt.mjs"
+      - "transfer-session.mjs"
       - "worker.mjs"
       - "recovery/v6*/**"
   workflow_dispatch:
@@ -60,3 +78,8 @@ jobs:
         run: python3 -I -S -B recovery/replica/test_l1_checkpoint.py -v
       - name: Verify queued-build guard with local runner source
         run: node recovery/library-compat/test_queue_hold_source.mjs
+      - name: Verify Sites-only Worker overlay from source (mock guest)
+        run: |
+          worker=recovery/library-compat/sites-only-worker
+          bash -n "$worker/build.sh"
+          node "$worker/test.mjs"
