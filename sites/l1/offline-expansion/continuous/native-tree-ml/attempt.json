@@ -1,0 +1,38 @@
+{
+  "scope": "archived-local-wasi",
+  "profile_sha256": "7dd629a1892c3f2a811d850456a1aafea8dcf0b1987aabd9d76e994c079a208a",
+  "code_sha256": "2769364b9efa17c4848a7f615505361f92267ab6dac6dd8f4c04afaa8d28d742",
+  "fuel": 650000000,
+  "workspace": [
+    {
+      "name": "lx_trees.py",
+      "bytes": 6365,
+      "sha256": "fdd0774148286ed1e7c5a95be364a9d8f8bc69e8bc4293afe3659c0925bf4e88"
+    },
+    {
+      "name": "tree_shap.py",
+      "bytes": 7734,
+      "sha256": "84c3e0382a459bed44474308c6d9f6acb224903b5d23a240fb99d03b8aaadc53"
+    },
+    {
+      "name": "xgb-legacy.json",
+      "bytes": 2951,
+      "sha256": "69351713f594cc228d736bb8aa2939b3917ca06644392fa4355212eee3491134"
+    },
+    {
+      "name": "xgb-interaction.json",
+      "bytes": 1640,
+      "sha256": "209d4eafeab43728d1ca65a943a54d40bf6d9378b817078a084242c5467869e1"
+    },
+    {
+      "name": "lgb-legacy.json",
+      "bytes": 2997,
+      "sha256": "1d5ccad98f153a90f9721259b87fafe474d1ee1ff781e965c885f9967f715acf"
+    },
+    {
+      "name": "lgb-interaction.json",
+      "bytes": 6041,
+      "sha256": "0761bdccc2df6db3af3a7582876a7f62a0620a40fefb182fa2361660968c4488"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "scope": "offline operation only",
+  "references": {
+    "legacy_commit": "eb36f74e482edd41fbb5911754a28160037a12a3",
+    "legacy_paths": [
+      "recovery/linux-cpu/wheel-lock.json",
+      "recovery/linux-cpu/verify_linux_cpu.py"
+    ],
+    "oracle_distribution_pins": [
+      {
+        "name": "lightgbm",
+        "version": "4.6.0",
+        "filename": "lightgbm-4.6.0-py3-none-manylinux_2_28_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/42/86/dabda8fbcb1b00bcfb0003c3776e8ade1aa7b413dff0a2c08f457dace22f/lightgbm-4.6.0-py3-none-manylinux_2_28_x86_64.whl",
+        "bytes": 3569831,
+        "sha256": "cb19b5afea55b5b61cbb2131095f50538bd608a00655f23ad5d25ae3e3bf1c8d"
+      },
+      {
+        "name": "xgboost-cpu",
+        "version": "3.0.2",
+        "filename": "xgboost_cpu-3.0.2-py3-none-manylinux_2_28_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/6f/01/4dbaccf7ca15ff8ab666562acf93e3dc74b3a7ed52596f1fe76d1ddeab60/xgboost_cpu-3.0.2-py3-none-manylinux_2_28_x86_64.whl",
+        "bytes": 4955587,
+        "sha256": "fdf04d1a0dcc85159cc60a736a9859cdf56ad40c3742efc9a6e39a02de2f43c0"
+      }
+    ],
+    "oracle_native_only": {
+      "xgboost/lib/libxgboost.so": {
+        "bytes": 14828209,
+        "format": "ELF64 little-endian x86-64"
+      },
+      "lightgbm/lib/lib_lightgbm.so": {
+        "bytes": 10116688,
+        "format": "ELF64 little-endian x86-64"
+      }
+    }
+  },
+  "kernel": {
+    "source": "https://github.com/shap/shap/blob/v0.47.2/shap/explainers/pytree.py",
+    "blob": "7394dd7d5338ce726ba0e41304497c74b204a992",
+    "source_sha256": "6268bb35cdc149256de1d379e1b8eda2ac431142f822abc313e917f222c56563",
+    "source_tag": "shap/shap v0.47.2",
+    "functions": [
+      "extend_path",
+      "unwind_path",
+      "unwound_path_sum",
+      "compute_expectations",
+      "tree_shap_recursive"
+    ],
+    "license": "MIT",
+    "license_file": "SHAP-LICENSE",
+    "license_sha256": "cf5c26305c632e5451b6eed7e0964a36c4cec1102f0c6467db063b3483a19127",
+    "extraction": "Top-level function definitions only, without source comments. No class, import or full package. Compare via ast.dump.",
+    "extracted_sha256": "84c3e0382a459bed44474308c6d9f6acb224903b5d23a240fb99d03b8aaadc53"
+  },
+  "host": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "guest": {
+    "profile": "profile.json",
+    "execution": "one historical LX CPython 3.15.2 WASI guest; inference only",
+    "production": false,
+    "full_package_import": false,
+    "terminal_sha256": "b95ada1d6df29f7afaa83462a7f128cea1622f3319980d6d0087e2b5b7a1f9f6"
+  },
+  "fixtures": {
+    "xgb-legacy.json": "22681a2b5fd9e3579ffa08a17a3ba746a701759ec7aac038e3e25ca8916161ce",
+    "xgb-interaction.json": "bbc99e55e7508e4e50a668f96e8e0b5e73ed20cfe4fde822cd3d4e0a6c18d18c",
+    "lgb-legacy.json": "a02a8bfe6fb011f79b50ae05895a3b5905baf959ea5fad0d5283abbf80e94c5d",
+    "lgb-interaction.json": "ec17a3d719d55d38f359e1649775cbf8e0a50d0cb916e09d72bf4fdcc4b2e32a"
+  }
+}

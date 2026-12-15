@@ -1,0 +1,74 @@
+{
+  "pymc": {
+    "upstream": "https://github.com/pymc-devs/pymc",
+    "tag": "v5.23.0",
+    "commit": "360cb6edde9ccba306c0e046d9576c936fa4e571",
+    "files": {
+      "pymc/step_methods/arraystep.py": {
+        "git_blob": "0c20e09a4746d7c3a2fbcc7a9a988f4e46265bc4",
+        "sha256": "0f3e4daa6fc4804dac61b26dd1aa3e058adc668c1600c5f66ba778d1e9d3f437"
+      },
+      "pymc/step_methods/metropolis.py": {
+        "git_blob": "70c650653d4a506548b4274f8b61d97966ef9b54",
+        "sha256": "eb8d85ed491737c06e378338a77fb01e9734079844613f5ae94f0675644c37f2"
+      },
+      "LICENSE": {
+        "git_blob": "8a53247c40c863c3abb13c2e9fb059af7c1e0e47",
+        "sha256": "7ff724eb577182bb98aedb227589dc71dd5111781a3698a84c1fffc2b63dd0eb"
+      }
+    }
+  },
+  "numpyro": {
+    "upstream": "https://github.com/pyro-ppl/numpyro",
+    "tag": "0.18.0",
+    "commit": "fc3a7b169357b516608cb30f51dc2ad53f7c1343",
+    "files": {
+      "numpyro/diagnostics.py": {
+        "git_blob": "746289f2e3c32c2d9ed8dd90afab8f35d60557b9",
+        "sha256": "9d792ed0be3d2b1fb61917741101efca54a8dead97883631d2cb76996f6676d9"
+      },
+      "LICENSE.md": {
+        "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      }
+    }
+  },
+  "umap": {
+    "upstream": "https://github.com/lmcinnes/umap",
+    "tag": "release-0.5.7",
+    "commit": "9fc083b71eb9c6879bf36aee9409bfa7d6881fe1",
+    "files": {
+      "umap/umap_.py": {
+        "git_blob": "f5fef0d2bc40634daa029310aa58602e63b1a2df",
+        "sha256": "8e856dc692e5925fba92a344fe4f08c73a53a4b2ddffea51eefe1b1c803f05cb"
+      },
+      "LICENSE.txt": {
+        "git_blob": "5e0d0b7ae409c33017451120ef17b44d3da0b1f6",
+        "sha256": "46fc974145ef85e0992ac3173d03ffe6cdf2611292950e323c5a69b9ca35ff1e"
+      }
+    }
+  },
+  "hdbscan": {
+    "upstream": "https://github.com/scikit-learn-contrib/hdbscan",
+    "tag": "release-0.8.40",
+    "commit": "f0285287a62084e3a796f3a34901181972966b72",
+    "files": {
+      "hdbscan/validity.py": {
+        "git_blob": "7b09c277344f917857c760227d1c469772cf997f",
+        "sha256": "802e7d7e03a7c0321da0a8fd0a88dc0eb64479a93c3e248068ec67f50b4f57b7"
+      },
+      "hdbscan/hdbscan_.py": {
+        "git_blob": "e87fb870a5b5cbd5d0891e66fca1e35faf2d68ea",
+        "sha256": "d78d9368c64b655d00168724d277d1516ec62a8df9507b5857cf491bde97b800"
+      },
+      "hdbscan/_hdbscan_linkage.pyx": {
+        "git_blob": "66152e38a6c9bf2ea59adef288cb9ed260ea1012",
+        "sha256": "d065199642e806d479c64b577ccbb381c790fd6df63be5ed9dc6fd71ff1da20e"
+      },
+      "LICENSE": {
+        "git_blob": "1e6b11eafc2d7bec313d967633603241f8dfb39f",
+        "sha256": "d5be17fef04ce2213c09a3fffec11021065eaff565733c46ef287248b353a081"
+      }
+    }
+  }
+}
