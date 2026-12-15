@@ -1,0 +1,7 @@
+{
+  "status": "FAIL",
+  "guest_started": false,
+  "raw_sha256": "7d55127272a2a7bf79c3cf2a7b7cf174681e50e896773ed608a9dc8be2d68a85",
+  "reason": "incomplete instrumentation",
+  "stop_observed": true
+}

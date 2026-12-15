@@ -1,0 +1,80 @@
+{
+  "format": "PASS",
+  "import_policy": "PASS",
+  "node": "v24.24.0",
+  "profile_sha256": "7dd629a1892c3f2a811d850456a1aafea8dcf0b1987aabd9d76e994c079a208a",
+  "raw_sha256": "7d55127272a2a7bf79c3cf2a7b7cf174681e50e896773ed608a9dc8be2d68a85",
+  "module_sha256": "e5075f118c22f22e89aa9a9722177494fcd0ecc077281ec3456f6b51b01ed5f9",
+  "module_bytes": 111923,
+  "imports": [
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "environ_get",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "environ_sizes_get",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "clock_time_get",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_close",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_fdstat_get",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_fdstat_set_flags",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_prestat_get",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_prestat_dir_name",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_read",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_seek",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_write",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "path_open",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "proc_exit",
+      "kind": "function"
+    }
+  ],
+  "oracle_sha256": "f09f18e3cd47080584f752ca0f34f8c1a89c66f383c330680578e2b47385f369",
+  "fixture_sha256": "72faf4cb2ae842d3ac052011e17890ed1c316e980b754c7368c51647084a6ad4",
+  "fuel": 2000000,
+  "started_at_utc": "2026-12-15T20:51:59.223Z"
+}

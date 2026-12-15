@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "guest_started": false,
+  "raw_sha256": "7d55127272a2a7bf79c3cf2a7b7cf174681e50e896773ed608a9dc8be2d68a85",
+  "metered_sha256": "e5075f118c22f22e89aa9a9722177494fcd0ecc077281ec3456f6b51b01ed5f9",
+  "bytes": 111923,
+  "body_audit": {
+    "original_functions": 527,
+    "verified_loop_sites": 291,
+    "verified_call_sites": 818,
+    "meter_function_index": 540,
+    "meter_global_index": 2,
+    "body_unchanged_except_verified_charges": true
+  },
+  "file_descriptor_policy": "unchanged; fd_fdstat_set_flags denied errno 76",
+  "stop_observed": true
+}
