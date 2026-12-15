@@ -1,0 +1,19 @@
+{
+  "node": "v24.24.0",
+  "scope": "local WASI v56; time vs depth components",
+  "hosted": false,
+  "wasm_sha256": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652",
+  "zip_sha256": "b318959a4af86e1dff1c9575d342e1b1107d670ad8e53d0395bc27a079f4c811",
+  "fonts_sha256": "4e7ca73111eb681e91889c923f5d646ea33d91a7356d8c3564e24522eadb8776",
+  "manifest_sha256": "4564d0d078787e2a80160853585b7f78c8d6763ada820f70cde593a3c948b038",
+  "loader_sha256": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5",
+  "shim_inventory_sha256": "699778ae49064945dae446582301c8b2b619b0dd1051fc2a3442506b70a8fea9",
+  "source_sha256": "dc906a0834e381ec4c8bd6bf9b93118d8d18791a227b4aaa47e90f0229402311",
+  "verifier_sha256": "148639bebd12f78c810b8ca94018bef74a0a485bcdfab7e4d9fad981cdb89361",
+  "runner_sha256": "aab1fbb584132584fe37fe2b8ff5fda01942048b759ea507ad2a10d943d539f3",
+  "fuel_cap": 650000000,
+  "memory_cap_mib": 96,
+  "stdout_cap": 4000,
+  "stderr_cap": 2000,
+  "state": "pending_or_started"
+}

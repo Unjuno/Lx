@@ -1,0 +1,24 @@
+{
+  "recipe_sha256": "ed21e20d72e93d0bc0064d39c61932a00f34d604ccfedf7c25b53474a884fc79",
+  "inputs_sha256": "75fcadb63eb921db03b4ff239f566f34072e08b94dfe2a39d3d881f787f0488e",
+  "archive_sha256": "d872c46f12992ff77f15f2eff478647526a217e28b5b0b938b07aef3ac697c3c",
+  "binding_sha256": "d9e5ea85c232e8d593363ea5852794d143a61af8b877606ed79738bb3ce3d34d",
+  "table_sha256": "9dd752f0813863645bfbe213fa98195dfd40f84432dea7a50f7bc5842a288193",
+  "binding": {
+    "exit_code": 0,
+    "stderr_bytes": 0,
+    "stdout_bytes": 0
+  },
+  "registration": {
+    "exit_code": 0,
+    "stderr_bytes": 0,
+    "stdout_bytes": 0
+  },
+  "link": {
+    "exit_code": 0,
+    "stderr_bytes": 0,
+    "stdout_bytes": 0
+  },
+  "module_sha256": "3b67bed2dbfa25047698a8caaaf8e72cf67a3375c5f0c0b271e3d75a852d47ec",
+  "module_bytes": 33790258
+}

@@ -1,0 +1,3 @@
+# Narrow HDBSCAN generic finite dense Euclidean host check
+
+The builder uses the pinned upstream Python source and the separately published P9 dense-fit base, with a limited functional six-return contract. In fixed host checks (96 rows and shuffled 99 rows), independent scikit-learn/SciPy comparisons agreed on partitions, membership strengths, and merge/spanning weights; unsupported options were rejected. This is not a local WASI receipt or a full import of the upstream HDBSCAN estimator. The [earlier scoped dense port](../hdbscan-dense-fit/) is the distinct WASI result. Upstream sources are not bundled.

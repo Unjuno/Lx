@@ -1,0 +1,217 @@
+{
+  "schema": 1,
+  "attempt_id": "P20",
+  "scope": "SDK-only C++ exception canary; one link and static inspection",
+  "status": "PASS",
+  "guest_started": false,
+  "model_linked": false,
+  "site_changed": false,
+  "independent_prior_attempt": {
+    "id": "P13",
+    "status": "UNCERTAIN",
+    "replayed": false
+  },
+  "started_utc": "2026-12-15T19:26:35.814798+00:00",
+  "terminal": {
+    "kind": "SDK EH canary, no model or guest",
+    "stop_observed": true,
+    "link_exit": 0,
+    "inspection_exit": 0,
+    "objdump_exit": 0
+  },
+  "budgets": {
+    "link_timeout_s": 40,
+    "kill_after_s": 3,
+    "linker_threads": 1,
+    "max_guest_memory_bytes": 16777216
+  },
+  "link_argv_normalized": [
+    "SDK/bin/clang++",
+    "--target=wasm32-wasip1",
+    "-fwasm-exceptions",
+    "-std=c++17",
+    "-O0",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "SOURCE/throw-catch.cc",
+    "SDK/share/wasi-sysroot/lib/wasm32-wasip1/eh/libunwind.a",
+    "-Wl,--threads=1,--gc-sections,--max-memory=16777216",
+    "-Wl,-Map,OUTPUT/canary.map",
+    "-o",
+    "OUTPUT/canary.wasm"
+  ],
+  "sdk": {
+    "release": "34",
+    "compiler": "23.1.0-wasi-sdk",
+    "archive_sha256": "b761e3a0721dbae9c09a0059e5fdb2bf917d1b4a8a7b430fb3b5aafb0984b2c4",
+    "component_receipts": {
+      "bin/clang-23": {
+        "byte_length": 118616,
+        "sha256": "061f88b9f4c48f3742434c2513d5038ab7fa4dc27abff5cb13b5eaedcb51d6ea"
+      },
+      "bin/wasm-ld": {
+        "byte_length": 4201984,
+        "sha256": "ec1daef61bc84256bf7c4a8491b3ea9abcc7163d9aaf6aa8e8bc6faa18f99043"
+      },
+      "bin/clang++.cfg": {
+        "byte_length": 60,
+        "sha256": "448584f518aaddf47a422a38c38653bae8589ec3f3e0794acc8600773ef07653"
+      },
+      "share/wasi-sysroot/lib/wasm32-wasip1/eh/libunwind.a": {
+        "byte_length": 13594,
+        "sha256": "7f54f7d31f7c31cf7921b7ea1c4addda6c72771eecf33a34cf491d8033d2feb9"
+      },
+      "share/wasi-sysroot/lib/wasm32-wasip1/eh/libc++abi.a": {
+        "byte_length": 1437874,
+        "sha256": "431a3d3f5f84121e58e918242d13a1931af17534125c997a48b95ff6f934f6c6"
+      }
+    }
+  },
+  "source_receipts": {
+    "throw-catch.cc": {
+      "byte_length": 299,
+      "sha256": "a1c40fe9b1d6c09598b47ffcf87673ffc348fc02415f8c6f2bfe216bb844b8c7"
+    },
+    "inspect_wasm.py": {
+      "byte_length": 3408,
+      "sha256": "8ef287464acc32d8b20cc60c4d41c6e53e35b1a58e499797f7e835d53e156797"
+    },
+    "link-once.sh": {
+      "byte_length": 2550,
+      "sha256": "5cd702aebc94e441df12dbed1a594fa047b30644e555ffa7ffa0433e20a62035"
+    }
+  },
+  "original_run_receipts": {
+    "attempt.json": {
+      "byte_length": 996,
+      "sha256": "ed2b2b731a2405bc7d02ce8720ebb4bac601e943750ed156ad69ac1f80f8cffe"
+    },
+    "terminal.json": {
+      "byte_length": 116,
+      "sha256": "6f167116ba71fc93dbb162febe0659fee7d58b98e08f32c778728d551f5b9e7f"
+    },
+    "compiler.stdout": {
+      "byte_length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compiler.stderr": {
+      "byte_length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "inspection.json": {
+      "byte_length": 1420,
+      "sha256": "e6a1db3086b8f6223ee4bfae5e859cd93136aba488b528dd48c4b8e6578c7df9"
+    },
+    "inspection.stderr": {
+      "byte_length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sections.txt": {
+      "byte_length": 928,
+      "sha256": "8e94c5196c03ed509c88052be1db2cddee67d512a01404de4864ff27b7a7cc57"
+    },
+    "sections.stderr": {
+      "byte_length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "canary.map": {
+      "byte_length": 60809,
+      "sha256": "1a13e3af42477424b157e40a49652e01afca3efbab45dc287d2a8bb8ffe29bc4"
+    },
+    "canary.wasm": {
+      "byte_length": 321772,
+      "sha256": "a959dcd46a8967f2f4d1e8a7dd403a667353c19802cf58d175dbe68f27205b9a"
+    }
+  },
+  "inspection": {
+    "abi": "wasm32-wasip1 target; core v1 artifact",
+    "bytes": 321772,
+    "eh_tags": [
+      {
+        "attribute": 0,
+        "type_index": 12
+      }
+    ],
+    "imports": [
+      {
+        "kind": "function",
+        "module": "wasi_snapshot_preview1",
+        "name": "environ_get",
+        "type_index": 8
+      },
+      {
+        "kind": "function",
+        "module": "wasi_snapshot_preview1",
+        "name": "environ_sizes_get",
+        "type_index": 8
+      },
+      {
+        "kind": "function",
+        "module": "wasi_snapshot_preview1",
+        "name": "clock_time_get",
+        "type_index": 9
+      },
+      {
+        "kind": "function",
+        "module": "wasi_snapshot_preview1",
+        "name": "fd_close",
+        "type_index": 5
+      },
+      {
+        "kind": "function",
+        "module": "wasi_snapshot_preview1",
+        "name": "fd_seek",
+        "type_index": 10
+      },
+      {
+        "kind": "function",
+        "module": "wasi_snapshot_preview1",
+        "name": "fd_write",
+        "type_index": 11
+      },
+      {
+        "kind": "function",
+        "module": "wasi_snapshot_preview1",
+        "name": "proc_exit",
+        "type_index": 12
+      }
+    ],
+    "memory": [
+      {
+        "max_pages": 256,
+        "min_pages": 2
+      }
+    ],
+    "sections": {
+      "1": 135,
+      "2": 257,
+      "3": 131,
+      "4": 5,
+      "5": 5,
+      "6": 13,
+      "7": 19,
+      "9": 26,
+      "10": 36593,
+      "11": 3582,
+      "13": 3
+    },
+    "sha256": "a959dcd46a8967f2f4d1e8a7dd403a667353c19802cf58d175dbe68f27205b9a"
+  },
+  "link_map": {
+    "_Unwind_RaiseException": "libunwind.a(Unwind-wasm.c.o)",
+    "__cxa_throw": "libc++abi.a(cxa_exception.cpp.o)"
+  },
+  "disassembly": {
+    "main": [
+      "try",
+      "catch 0",
+      "rethrow 1"
+    ],
+    "_Unwind_RaiseException": [
+      "throw 0"
+    ],
+    "try_table_count": 13,
+    "exception_handling_target_feature": true
+  },
+  "limits_of_claim": "static compile/link/import/structure only; runtime validation and scoring not performed"
+}
