@@ -1,0 +1,39 @@
+{
+  "base_commit": "ef673b7a5298699e452f434823231b21d6b450c5",
+  "patch": {
+    "bytes": 8002,
+    "sha256": "802a8f66d54f6f0b939faa0f5615094230df2568682cf9ab2339155dd10ca99a"
+  },
+  "files": {
+    "sites/l1/examples/wasi_fisher_exact_2x2.py": {
+      "bytes": 1829,
+      "sha256": "3fd328f8f78c817ca5a6524bddb20e5f1bc8fc4574452553aaea5dd8ca9476bb"
+    },
+    "sites/l1/examples/test_wasi_fisher_exact_2x2.py": {
+      "bytes": 3713,
+      "sha256": "9f55367cce16621b55a5962bce3b1b5f2d6002e2b0c8757ce2335b7340d62ebd"
+    },
+    "sites/l1/examples/FISHER-EXACT.md": {
+      "bytes": 1630,
+      "sha256": "0e378428f8f79fa98c3d8d2f7b8cd57c4fe2ce8e9b3eb7b912de1cbe33579eae"
+    }
+  },
+  "isolated_host_tests": {
+    "passed": 7,
+    "combinatorial_small_tables": 80
+  },
+  "fixed_stdout": {
+    "bytes": 135,
+    "sha256": "9bf89cc1a953dddcfab92ff5de1e7cba088c793f416bac7af9231661a1d14eda"
+  },
+  "separate_predecessor_local_wasi": {
+    "readback_agent": "independent_qa",
+    "identical_stdout": true,
+    "fuel": 40648149,
+    "budget": 100000000,
+    "exit_code": 0,
+    "empty_stderr": true,
+    "hosted": false
+  },
+  "claim": "Offline candidate; no Site/production test or writes."
+}

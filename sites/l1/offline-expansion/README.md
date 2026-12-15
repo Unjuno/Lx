@@ -9,7 +9,7 @@ acceptance records and do not cover any additions here.
 | --- | --- | --- |
 | cmaes 0.13.1 | Bounded derivative-free numerical calibration | Not tested on this branch |
 | sortedcontainers 2.4.0 | Sorted collections and range queries | Not tested on this branch |
-| Exact 2×2 Fisher test | Small-count contingency-table inference | Not tested on this branch; not a SciPy replacement |
+| Exact 2×2 Fisher test | Small-count contingency-table inference | [Local archived WASI PASS](../examples/FISHER-EXACT.md); 1,819 small tables matched an independent host oracle; not a SciPy replacement |
 | One-dimensional RBF Gaussian process | Small-sample regression and uncertainty | [Local archived WASI PASS](gp-rbf/wasi-acceptance.json), one fixed run; not a scikit-learn replacement |
 
 For a third-party dependency, record the exact upstream version, upstream
