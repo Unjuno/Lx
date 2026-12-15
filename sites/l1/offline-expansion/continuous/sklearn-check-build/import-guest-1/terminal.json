@@ -1,0 +1,29 @@
+{
+  "scope": "isolated_sklearn_1_6_1_builtin_check_build_only",
+  "hosted": false,
+  "guest_limit": 1,
+  "fuel_cap": 150000000,
+  "memory_pages": [
+    640,
+    1536
+  ],
+  "project_files": 0,
+  "wasm_sha256": "cc5775ed5108547ed176ed5562a7aa1b7ad52cf893e109e65c6b175d04635103",
+  "probe_sha256": "24c68e3cd7eee144a08fa24381653411d1ed08c2b986e367efcac6ff03c87398",
+  "stdlib_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+  "loader_sha256": "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83",
+  "runner_sha256": "4ab30d5b183c2ba0b03f6fc45135b01a71cbc5352dacd58f6ad38f7038d21466",
+  "node": "v24.24.0",
+  "wall_ms": 496,
+  "stdout_sha256": "8c670a0e08495c63ffbcac833bf13e47a52d6540ded57d3355970db2f418cb23",
+  "result": {
+    "exit_code": 0,
+    "stdout": "PASS: original sklearn 1.6.1 _check_build builtin only\n",
+    "stderr": "",
+    "termination": null,
+    "fuel_used": 12472548,
+    "language": "site-wasi-python",
+    "runtime": "site_worker",
+    "python_version": "3.15.2"
+  }
+}

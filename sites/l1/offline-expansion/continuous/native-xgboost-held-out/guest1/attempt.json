@@ -1,0 +1,44 @@
+{
+  "format": "PASS",
+  "import_policy": "PASS",
+  "node": "v24.24.0",
+  "profile_sha256": "7dd629a1892c3f2a811d850456a1aafea8dcf0b1987aabd9d76e994c079a208a",
+  "raw_sha256": "6b2dc0af05b9270306a225cbbe7d19e6f73505d8de904d67ed8a4ab84c8e38d6",
+  "module_sha256": "2ab398ae5b1d3ef7299a6b657a61fbb80b830004fe318c40e6792a18df01f3f4",
+  "module_bytes": 18532,
+  "imports": [
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "clock_time_get",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_close",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_fdstat_get",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_seek",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_write",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "proc_exit",
+      "kind": "function"
+    }
+  ],
+  "oracle_sha256": "0460dd85238e6bdcae1b147aad8573a55b9f30d9b2d750e48d73b157e9969c78",
+  "fuel": 2000000,
+  "started_at_utc": "2026-12-15T20:12:26.349Z"
+}

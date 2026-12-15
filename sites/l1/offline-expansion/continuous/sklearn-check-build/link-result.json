@@ -1,0 +1,15 @@
+{
+  "scope": "offline_link_meter_loader_admission_only",
+  "guest_count": 0,
+  "functions": 33777,
+  "loops": 72738,
+  "compact_sha256": "e294648bc4ad1124d2db0172b6830a9b554035ad4601da9995998fb128470b77",
+  "metered_sha256": "cc5775ed5108547ed176ed5562a7aa1b7ad52cf893e109e65c6b175d04635103",
+  "metered_bytes": 32377379,
+  "memory": [
+    640,
+    1536
+  ],
+  "status": "PASS",
+  "elapsed_s": 30.870035229000678
+}
