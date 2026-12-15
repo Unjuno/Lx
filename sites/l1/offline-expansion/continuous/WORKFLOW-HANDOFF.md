@@ -21,7 +21,10 @@ with this checkout.
 | Compressed NetCDF4 read | Old schema, signed i4, 3×4 → values 0–11, sum 66, applied zlib | [Archived NetCDF4 reader](../netcdf4/wasi-acceptance.json) fixed real regenerated HDF5 inputs; independent C reader and raw zlib confirm | Original file, arbitrary HDF5, guest write/API |
 | Compressed NetCDF4 write | Two 3×4 signed i4 grids → 8,819-byte files, sums 66 and 132480 | [Archived writer](../../examples/legacy-netcdf/README.md) and independent netCDF-C plus HDF5 decode confirm all values and applied filters | Fixed one-variable schema only; no generic netCDF4 API |
 | Symbolic join | `north → 2`, `south → 4`; contradictory input produces no bindings | [Archived seven-package Git-source closure](../bulk-intake/logic-stack/README.md) and missing dependency rejection | No official wheel or complete SymPy stack claim |
-| Native SciPy linear programming | Host HiGHS result `x=(3,0)`, objective 3, zero slack | [Archived registry checks](../native-linprog/README.md) identify absent HiGHS bindings; archived full import exhausted fuel | Native relink and result not yet verified |
+| Symbolic algebra | Factor an exact polynomial, definite integral 25/12, and √2 to 80 significant digits | [Archived SymPy acceptance](../bulk-intake/symbolic-acceptance/README.md) with independent exact and high-precision oracles; separately checks real missing-dependency rejection | Coverage is limited to fixed calls; no general API claim |
+| Labeled-array analysis | `cohort` and `feature` labeled groups give `[[18,6],[15,18]]`; reorder and selection preserved | [Archived xarray acceptance](../xarray/README.md) and independent full output comparison | Existing import-only mmap shim; actual memory mapping unsupported; selected historical dependency versions differ |
+| Graph path | NetworkX 3.7: 4-node path length 3, correct path, disconnected case raises `NetworkXNoPath` | [Archived NetworkX acceptance](../bulk-intake/networkx-legacy-path/README.md); wheel comparison 294/295 retained files identical | Existing lazy bz2 patch; codecs and optional backends untested |
+| Native SciPy linear programming | Host HiGHS result `x=(3,0)`, objective 3, zero slack | [Metered relink evidence](../native-linprog/relink/README.md): native HiGHS modules loaded; archived guest stopped before solve at `scipy.fft` import | FFT dependency, actual LP result and hosted readiness not verified |
 | Original sklearn KMeans | 4 old points, state=3 → two fixed centers and true package | [Exact-stage native registry](../native-kmeans/l1-kmeans-builtin-evidence.json) shows all four modules absent; the old host and separate larger reference are not LX passes | Native build and 96 MiB/650M actual run |
 
 For the next task provide only **Goal**, **Pass**, and **Handoff**. The
@@ -29,3 +32,5 @@ handoff row records exact input identity, expected value or tolerance,
 actual measured result, an evidence link, and the boundary. Do not rerun
 a completed fixture just to create a new row; test a missing operation,
 runtime limit, or native dependency instead.
+
+The [clean-checkout I/O replay](REPRODUCE-IO.md) documents four archived WASI replays and independent verification using pinned preexisting runtimes.
