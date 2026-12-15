@@ -1,0 +1,86 @@
+{
+  "repo": "scikit-learn/scikit-learn",
+  "tag": "1.9.1",
+  "annotated_tag_object": "f0668270731746c1b4517f0e9e2cd5b8c2ba3784",
+  "peeled_commit": "866c0f51e7560ef0303cbcc5f159df5382ea9e3f",
+  "blobs": [
+    {
+      "path": "sklearn/__init__.py",
+      "git_blob_sha1": "c1ac81c2726d294effafd6eef624018c17008f43",
+      "sha256": "66a78bb27706626c4cc8ef424a5479f6301204baacd85986e8002c16b751fef1",
+      "bytes": 4520
+    },
+    {
+      "path": "sklearn/cluster/__init__.py",
+      "git_blob_sha1": "34a0252ecc10a17a1ded02afec12e118f782ea29",
+      "sha256": "7de77bab2249ae98eae9471d0bb52f4774f45bc45418745f8fc926d3aa3f6a5f",
+      "bytes": 1675
+    },
+    {
+      "path": "sklearn/utils/__init__.py",
+      "git_blob_sha1": "ffe68252e0189aa6d18ada70ced257f849e84290",
+      "sha256": "aae3417c2a0a346061aa8ded1747b53f0e8f19d81a52a2a17ea13b9b40208d42",
+      "bytes": 2395
+    },
+    {
+      "path": "sklearn/cluster/_k_means_common.pyx",
+      "git_blob_sha1": "8293d182fd1b0c5e9ea74cfcc858b631a04109e5",
+      "sha256": "bb3d175ac372c108ff38ccddb3f9868fde0a68ed18bae45f22e13cd5d7b41e82",
+      "bytes": 10212
+    },
+    {
+      "path": "sklearn/cluster/_k_means_common.pxd",
+      "git_blob_sha1": "9a41ea68d1bafc0cad55c028e0413e463ddb6d2e",
+      "sha256": "e905b5f13b42d701a9c9377471d1bd3f14984e23f864dde18fa96d256add6a27",
+      "bytes": 887
+    },
+    {
+      "path": "sklearn/cluster/_k_means_elkan.pyx",
+      "git_blob_sha1": "7e1fe26a470955169609f2ada8c2b5a81a73d0e9",
+      "sha256": "cfbfc8f585eebdae05a2ac829a6458dd24515d78d9e96f4eacd35e03d6ce4cf7",
+      "bytes": 28305
+    },
+    {
+      "path": "sklearn/cluster/_k_means_lloyd.pyx",
+      "git_blob_sha1": "e6574fbefba74cea053002c01061f7945070cdfe",
+      "sha256": "8aa6c66d2ea790d420c4da001e44c75f941a69c45c5953f9989ca7b1ed99f894",
+      "bytes": 16580
+    },
+    {
+      "path": "sklearn/cluster/_k_means_minibatch.pyx",
+      "git_blob_sha1": "22ca5255e3889574d7155f1e077f84111832cf92",
+      "sha256": "cad94a00f42e2200b9e1673cb7c3a5cde4bcaa2e873002f229cba7e2558e8d1e",
+      "bytes": 8156
+    },
+    {
+      "path": "sklearn/utils/_cython_blas.pxd",
+      "git_blob_sha1": "1187eb49d25d4248cda1cc7d06f62583b1761f49",
+      "sha256": "2b1f9357e5b2dc90fc24044e99c001dfadb7b66934d569df7c28852d17ac5192",
+      "bytes": 1565
+    },
+    {
+      "path": "sklearn/utils/_openmp_helpers.pxd",
+      "git_blob_sha1": "a7694d0be2d93b77fc89e7c8eb8d15338fe3ebb4",
+      "sha256": "391b4d5e33d70c13a6a075bafbee78c30acc108669b42019e93f0224f0ae27ed",
+      "bytes": 1069
+    },
+    {
+      "path": "sklearn/meson.build",
+      "git_blob_sha1": "cce803dd668b6939ab555fd3f08b4dbbbfff93bc",
+      "sha256": "bac2cfdc4226d5d37b3fd59a1f26cf229f10cf957ea1939e842424169e5fb1ce",
+      "bytes": 9554
+    },
+    {
+      "path": "sklearn/cluster/meson.build",
+      "git_blob_sha1": "6c11619f3ca555c58ed43b1d579548d75cf6aea4",
+      "sha256": "501b47445a81ec9bd9437a3aacfe05b0b71c9cf95bb395986015cd94ed5d7e64",
+      "bytes": 975
+    },
+    {
+      "path": "meson.build",
+      "git_blob_sha1": "99dea014d880044096b6ffeccd8d57c1fa15df37",
+      "sha256": "83b8fb8f2861beaa42eaae6b7691a546a081ee42b5e41642e942761e8299931c",
+      "bytes": 1623
+    }
+  ]
+}
