@@ -2,12 +2,12 @@
 
 **Seven of the 19 requested libraries have a recorded computation using the actual library:** NumPy, SciPy, SymPy, pandas, scikit-learn, ASE and scikit-fem. Five of those seven have a hosted v70 computation. Only NumPy among the 19 is directly evidenced on v71 in the [targeted acceptance][71]. This is not a claim about what else might run.
 
-Across all 114 names, the records below support **39 imports**, **38 with a package operation** and **10 with a hosted v70 package operation**. Two further hosted imports were dependency checks only. This is an evidence count across different versions and runtime pairs, not the contents of one install, exact Linux parity, or a completion percentage.
+Across all 114 names, the records below support **47 imports**, **44 with a package operation** and **10 with a hosted v70 package operation**. Two further hosted imports were dependency checks only. This is an evidence count across different versions and runtime pairs, not the contents of one install, exact Linux parity, or a completion percentage.
 
 ## Read the table
 
-- **Legacy** is the version requested by the [four original locks](https://github.com/Unjuno/Lx/tree/eb36f74e482edd41fbb5911754a28160037a12a3/recovery/linux-cpu). All four Git blob IDs and all 150 lock entries matched the [historical crosswalk][inv]; normalized name, version, filename and wheel SHA-256 give 114 unique pins. The 19 priority names appear first. Of 38 package operations, 30 match the legacy version label; this does not establish identical artifacts. Distribution names follow the locks (PyTorch = `torch`, XGBoost = `xgboost-cpu`, UMAP = `umap-learn`).
-- **Packaging** records the LX version in the cited profile. B = [v70 built-in][arc] (a local example may use an earlier archived pair), B* = explicit subset, D = optional mounted v70 dependency, Z = separate archived source or dependency bundle, C = archived compiled package, R = scoped upstream-source WASI rebuild with a statically linked extension (not the legacy wheel), V56 = files present in the [v56 ZIP][td], not evidence of import. V56 versions below come from distribution metadata or static literals; the Kiwi binding version is not established. A **slice** is extracted or ported source, not a package installation; **probe** is a staged but unsuccessful test. **pin** and **ABI** mean only a legacy universal or platform-specific wheel pin is credited, respectively, not an LX package. Neither proves incompatibility with every possible port.
+- **Legacy** is the version requested by the [four original locks](https://github.com/Unjuno/Lx/tree/eb36f74e482edd41fbb5911754a28160037a12a3/recovery/linux-cpu). All four Git blob IDs and all 150 lock entries matched the [historical crosswalk][inv]; normalized name, version, filename and wheel SHA-256 give 114 unique pins. The 19 priority names appear first. Of 44 package operations, 34 match the legacy version label; this does not establish identical artifacts. Distribution names follow the locks (PyTorch = `torch`, XGBoost = `xgboost-cpu`, UMAP = `umap-learn`).
+- **Packaging** records the LX version in the cited profile. B = [v70 built-in][arc] (a local example may use an earlier archived pair), B* = explicit subset, D = optional mounted v70 dependency, Z = separate archived source or dependency bundle, C = archived compiled package, R = scoped upstream-source WASI rebuild with a statically linked extension (not the legacy wheel), V56 = package files in the archived v56 ZIP. The packaging label alone never proves import; the L checks are separately supported by the [direct-zone run][direct]. A **slice** is extracted or ported source, not a package installation; **probe** is a staged but unsuccessful test. **pin** and **ABI** mean only a legacy universal or platform-specific wheel pin is credited, respectively, not an LX package. Neither proves incompatibility with every possible port.
 - **Import** and **API** mark actual package import and actual package operation, respectively. L = local WASI; 70 or 71 = that owner-only hosted version. The columns show selected positive evidence, not every invocation. **Hosted** repeats the hosted scope explicitly; 70i = dependency import only. A dash means no qualifying evidence in this review, not a failed run. A substitute, native host oracle, model export, or isolated source slice never earns the original package a check.
 - These are historical records, not a live probe. Check the [exact runtime pairs][profiles] and [missing runtime assets][offline] before attempting reproduction. In particular, the offline classifier and statistical profiles are **not** additions to the deployed Site.
 
@@ -47,7 +47,7 @@ Across all 114 names, the records below support **39 imports**, **38 with a pack
 | cloudpickle | 3.1.3 | Z 3.1.2 | L | L | – | [Serialize a test callable][cp]. |
 | colorlog | 6.12.0 | pin | – | – | – | – |
 | cons | 0.4.7 | Z 0.4.7 | L | L | – | [List tail][logic] in a seven-source closure. |
-| contourpy | 1.4.0 | V56 1.4.0 | – | – | – | [No result before fuel stop][td]. |
+| contourpy | 1.4.0 | V56 1.4.0 | L | L | – | [Direct-zone receipt][direct]: Five level-set intersections for a time/depth grid. |
 | control | 0.10.2 | probe | – | – | – | [Probe ran out of fuel][probe]. A [step substitute][work] passed. |
 | crc32c | 2.9.post0 | ABI | – | – | – | – |
 | cycler | 0.12.1 | Z 0.12.1 | L | L | – | [Cartesian product][six]. |
@@ -57,7 +57,7 @@ Across all 114 names, the records below support **39 imports**, **38 with a pack
 | duckdb | 1.3.0 | ABI | – | – | – | – |
 | etuples | 0.3.10 | Z 0.3.10 | L | L | – | [Expression evaluation][logic] in a seven-source closure. |
 | filelock | 4.5.3 | pin | – | – | – | – |
-| fonttools | 4.69.1 | V56 4.67.0 | – | – | – | [No result before fuel stop][td]. |
+| fonttools | 4.69.1 | V56 4.67.0 | L | L | – | [Direct-zone receipt][direct]: Five plot coordinates and their inverse. |
 | fsspec | 2026.9.0 | pin | – | – | – | – |
 | gmpy2 | 2.2.1 | ABI | – | – | – | [Dyadic arithmetic][dyad], not MPFR. |
 | h5netcdf | 1.8.3 | pin | – | – | – | – |
@@ -66,8 +66,8 @@ Across all 114 names, the records below support **39 imports**, **38 with a pack
 | imageio | 2.38.2 | Z 2.38.2 | L | L | – | [Uncompressed 4×5 uint16 TIFF round-trip][tiff]. |
 | jaxlib | 0.5.3 | probe | – | – | – | [Staged source][adprobe] failed to load. [C object only][jaxobj], no XLA pass. |
 | jinja2 | 3.1.6 | pin | – | – | – | – |
-| joblib | 1.6.0 | V56 1.6.0 | – | – | – | [No result before fuel stop][td]. |
-| kiwisolver | 1.5.1 | V56 | – | – | – | [No result before fuel stop][td]. |
+| joblib | 1.6.0 | V56 1.6.0 | L | L | – | [Direct-zone receipt][direct]: Fixed 3×4 int32 matrix through trusted in-memory dump/load. |
+| kiwisolver | 1.5.1 | V56 1.5.1 | L | L | – | [Direct-zone receipt][direct]: Constrained chart geometry (40, 80, 180). |
 | lazy-loader | 0.6 | Z 0.6 | L | L | – | [Lazy stdlib import][six]. |
 | llvmlite | 0.44.0 | ABI | – | – | – | – |
 | locket | 1.0.0 | pin | – | – | – | – |
@@ -103,9 +103,9 @@ Across all 114 names, the records below support **39 imports**, **38 with a pack
 | pyparsing | 3.3.3 | Z 3.3.3 | L | L | – | [Bounded arithmetic parsing][wave], projected dependency. |
 | pyproj | 3.7.1 | ABI | – | – | – | [Web Mercator arithmetic][70], not PROJ. |
 | pytensor | 2.31.7 | ABI | – | – | – | – |
-| python-dateutil | 4.0.0 | V56 2.9.0.post0 | – | – | – | [No result before fuel stop][td]. |
+| python-dateutil | 4.0.0 | V56 2.9.0.post0 | L | L | – | [Direct-zone receipt][direct]: Repeated-hour ISO offsets to elapsed seconds. |
 | python-flint | 0.7.1 | ABI | – | – | – | [Dyadic enclosure][dyad], not Arb. |
-| pytz | 2026.6 | V56 2026.6 | – | – | – | [No result before fuel stop][td]. |
+| pytz | 2026.6 | V56 2026.6 | L | L | – | [Direct-zone receipt][direct]: Four UTC observations through a daylight transition from a single pinned TZif file. |
 | pywavelets | 1.8.0 | ABI | – | – | – | – |
 | pyyaml | 6.0.4 | Z 6.0.4 | L | L | – | [Safe configuration round trip][yaml]; no native libyaml. |
 | rasterio | 1.4.3 | ABI | – | – | – | [Scoped GeoTIFF][work], not Rasterio. |
@@ -118,12 +118,12 @@ Across all 114 names, the records below support **39 imports**, **38 with a pack
 | slicer | 0.0.8 | Z 0.0.8 | L | L | – | [Alias-based slicing][sl] only, not SHAP. |
 | sqlalchemy | 2.1.10 | ABI | – | – | – | – |
 | statsmodels | 0.14.5 | ABI | – | – | – | [OLS][work] without Statsmodels. |
-| threadpoolctl | 3.8.0 | V56 3.7.0 | – | – | – | [No result before fuel stop][td]. |
+| threadpoolctl | 3.8.0 | V56 3.7.0 | L | – | – | [Direct-zone receipt][direct]: Class import only; no controller or pool scan. |
 | tifffile | 2026.12.12 | Z 2026.12.12 | L | L | – | [Uncompressed 4×5 uint16 TIFF round-trip][tiff]. |
 | toolz | 1.2.0 | Z 1.2.0 | L | L | – | [Streaming partitions and totals][wave]. |
 | tqdm | 4.70.1 | Z 4.70.1 | L | L | – | [Disabled monitor and display; default warned][six]. |
 | typing-extensions | 4.16.0 | Z 4.16.0 | L | L | – | [Type alias][six]. |
-| tzdata | 2026.6 | V56 2026.6 | – | – | – | [No result before fuel stop][td]. |
+| tzdata | 2026.6 | V56 2026.6 | L | – | – | [Direct-zone receipt][direct]: ZoneInfo read NY transitions from a bundled TZif resource, not a tzdata computation. |
 | xarray | 2026.9.0 | C 2026.9.0 | L | L | – | [Labeled groupby and selection][xa] with a restricted mmap shim. |
 | xarray-einstats | 0.11.0 | pin | – | – | – | – |
 | zarr | 3.0.8 | pin | – | – | – | – |
@@ -141,7 +141,7 @@ The [baseline](https://github.com/Unjuno/Lx/tree/ab0d7f263c59285465bec51ac31cbc1
 - **Unlabelled dense fit.** [Two HDBSCAN port fixtures][hdbfit], receipt `559795c4…`. Both regenerated input digests, three groups of 32, and the noise masks (0 or 3 outliers) match. An independent all-pairs minimax path calculation matched all six persistence values to 4.45e−16 and both membership sums to 1.43e−14 using compensated summation. All 96 saved individual memberships agree within rounding; the 99-row case saves only their sum. This check applies to the separated, unsplit fixture groups.
 - **Screened Poisson.** [Official scikit-fem source][fem], tag 11.0.0, not a wheel (distribution metadata reports `unknown`). All 136 Git blobs match the recorded manifest. A second independent 4 × 4 Gauss rule on each Duffy-mapped triangle matched the 256 rounded matrix entries to 3.49e−13, 16 loads to 4.27e−14 and 16 solution values to 6.67e−16. The free residual with the independently assembled matrix was at most 1.43e−14.
 - **Graphics.** [Archived v56 heat diffusion][plot] used Matplotlib and Pillow directly. Independent weighted walks and standard-library PNG decoding matched every RGBA value of the 9,152 pixels, with total heat 3 and peak 1,358/4,096. This was not a hosted graphics test.
-- **Time and depth.** [One v56 run][td] reached the 650M fuel cap with empty stdout and stderr. All eight individual outcomes remain unknown. Host-only checks are not imports or computations in LX.
+- **Time and depth.** [The first v56 run][td] reached its fuel cap with empty output. [A distinct direct-zone probe][direct] printed individual start and result lines. Six package operations, the tzdata resource read, and the threadpoolctl import met independent references with 253,903,537 guest ticks. The earlier attempt was not replayed; host-only checks are excluded.
 - **Spin and elasticity.** [Separate upstream components][components] in one local guest. Independent fixed-M blocks and the polynomial H² + H/2 − 3I/2 gave a maximum absolute error of 2.23e−16 or less. All 81 stiffness entries, six stress components, energy 155/8,192 and 18 stress calls agreed exactly. Neither slice is a new package import.
 - **Damped qubit.** [Offline receipt][qd] SHA-256 `3626e81a…`, stdout `909c0f4e…`. Analytic amplitude damping and cumulative phase shifts match four states to 1.24e−13 in complex entries and 1.01e−13 in purity; final purity 29/32. The solver is separate from QuTiP.
 - **Python OSQP.** [One metered WASI receipt][osqpr] from the upstream 1.0.4 interface with its built-in binding. Solution (0, 7/5, 13/5), objective 26/5, 75 iterations; independent rational stationarity error under 1.12e−12. This is the same version label as the legacy Linux wheel, not that wheel. The [separate OSQP C 1.0.0 run][osqpc] does not count as a Python package operation.
@@ -197,3 +197,4 @@ The [baseline](https://github.com/Unjuno/Lx/tree/ab0d7f263c59285465bec51ac31cbc1
 [fem]: skfem-public-screened/
 [osqppy]: cvxpy-osqp/METERED-OSQP.md
 [osqpr]: cvxpy-osqp/lx-result.json
+[direct]: time-depth-direct/
