@@ -36,11 +36,13 @@ Live evidence, 2026-12-15 JST. The authorized owner-only Site ran these workload
 | [Four-trial finite grid](wasi_optuna_grid_fixed.py) | Using NumPy seed 4, scores each candidate exactly once in old order [0,1,3,2]. Same best x=2, loss 0; no Optuna API claim. | .629 s; 111,860,911 |
 | [One-hot encoding and held-out decision tree](../../../recovery/v59/canary.py) | Exact historical v59 source on the bundled scikit-learn subset: 3/4 correct, accuracy .75, F1 .8, confusion [[1,0],[1,2]]; verifies unknown categories and a disjoint split. Identical 147 B stdout, not general API compatibility. | 1.556 s; 558,345,119 |
 | [Patsy exact old version](wasi_patsy_103_matrix.py) | Official Patsy 1.0.3 plus packaging 26.4 from the old engineering lock. Both load from verified read-only resources; 3×2 design matrix is identical to 1.0.2 at all 70 output bytes. | 1.427 s; 342,892,910 |
+| [Screened diffusion (9,216 unknowns)](wasi_screened_cg.py) | Matrix-free conjugate gradient on a 96×96 grid. 49/64 iterations, relative residual 3.622×10⁻¹⁰, maximum true-solution error 3.713×10⁻⁹. Independently pinned right-hand side and exact reference. This is one synthetic workload, not a capacity limit. | 2.182 s; 108,039,567 |
+| [Official Affine 3.0.1 raster coordinates](wasi_affine_legacy_raster_center.py) | Official Affine plus attrs 26.1.0 in a verified ZIP. Old pixel center [10.25,19.75], far pixel [11.75,18.25] and inverse [3.5,3.5] all match. Not Rasterio/GDAL or GeoTIFF compatibility. | 1.094 s; 171,761,138 |
 | Fixed Munkres 1.1.4 assignment | Same historical input and exact bundle `f7353079fc65cf6b2a05307da94657bbf2bb90488fcceeb0e4e66a2523bbf696`; minimum cost 9 | 2.735 s; 81,341,733 |
 
 Every row reached terminal success without a truncated stdout. The corresponding receipts were read by their original IDs, with the recorded attempt preserved. Times measure guest work, not queueing or network. Tests use synthetic data.
 
-For an agent, the [28-workflow catalog](CATALOG-28.md) is an immutable earlier snapshot; see also the [24-workflow](CATALOG-24.md) and [19-workflow](CATALOG.md) editions. The later additions above are documented in this matrix.
+For an agent, the [33-workflow catalog](CATALOG-33.md) is an immutable earlier snapshot; see also the [28-workflow](CATALOG-28.md), [24-workflow](CATALOG-24.md) and [19-workflow](CATALOG.md) editions. The later additions above are documented in this matrix.
 
 ## Run on an authorized Site
 
@@ -51,6 +53,8 @@ python3 -I -S -B dispatch/build_lxscience.py /path/to/unused/lxscience.zip
 ```
 
 Expected SHA-256: `6bbc83e03fa9e85ba889162a5255a5742553e31e9cac9c8ef7c793976a9660f9` (2,381 bytes). If not already present on your authorized Site, register the exact ZIP using `runner_dataset_put` with its expected SHA-256. Pass the returned ID in `inputs.dependency_ids` to the applicable fixture. Registration on one Site does not grant access or register objects on another Site.
+
+The Affine 3.0.1 example uses an official Affine/attrs 26.1.0 `resources` ZIP (75,933 bytes, SHA-256 `1b01dad89b5bf867d7870a0c4834856c153610b39d40cddd7d82022fe4009026`) prepared with the same resolver and pinned old wheel sources. The existing recipient accepts this bundle through `runner_dataset_put` with the expected hash.
 
 For the exact Patsy 1.0.3 example use the [old engineering lock](https://github.com/Unjuno/Lx/blob/eb36f74e482edd41fbb5911754a28160037a12a3/recovery/linux-cpu/engineering-lock.json) and the same `resources` resolver with NumPy 2.5.4 as the existing base. Keep the two resulting ZIPs separate and register them using segmented transfer: Patsy 230,520 bytes `b9e8efdd04c8f4bd9e8a9dcfb72a2f6ebfce70632618d56d478f137e56f3f19b`; packaging 137,668 bytes `733325b4e7b2a30dea92861d448ec4fb58ab497b7dd018ae8d61a1fd7a3fc48e`. Submit both verified IDs. The fixed canonical output SHA-256 is `a0c2728662a566fee4b3105e53cc8a68a3b5bb0934a36342a6290b53bb7d8653`.
 
