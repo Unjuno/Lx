@@ -1,3 +1,4 @@
+import {checkRecoveryBoundaries} from "./test_l1_recovery_boundaries.mjs";
 // Offline verification only. No Sites calls, HTTP client, guest runs or hosted storage.
 // Read only the four exact reconstructed packages below. No arbitrary scripts.
 // Usage: node verify_l1_recovery_packages.mjs V68 HELD_V68 NAMED HELD_NAMED
@@ -128,7 +129,9 @@ async function main() {
   const results = [];
   for (const [i,[label,build,named]] of builds.entries()) {
     const mod = await load(packages[i]);
-    results.push({label,build,...await test(mod,named)});
+    const checks = await test(mod,named);
+    const boundaries = await checkRecoveryBoundaries(mod.default.fetch,named);
+    results.push({label,build,...checks,boundaries});
   }
   console.log(JSON.stringify({scope:"offline_sealed_synthetic_view",fixture,results,blocked}));
 }
