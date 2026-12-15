@@ -1,0 +1,1 @@
+{"new_cases":[{"boundary_max":0.0,"dofs":81,"interior":49,"l2_error":0.021133671333829023,"n":8,"relative_residual_l2":1.2905559224620759e-15,"triangles":128},{"boundary_max":0.0,"dofs":1089,"interior":961,"l2_error":0.001350439671663084,"n":32,"relative_residual_l2":2.3266632382501407e-14,"triangles":2048}]}

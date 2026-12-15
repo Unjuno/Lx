@@ -1,0 +1,37 @@
+{
+  "scope": "archived_local_wasi_missing_2d_poisson_refinements_only",
+  "guest_starts": 1,
+  "wasm_sha256": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652",
+  "python_zip_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+  "source_sha256": "883da60415510bf8f235f936a934093c7a9cc3f266c12a673c6f649c120631e9",
+  "fuel_cap": 450000000,
+  "stdout_sha256": "ab3117c40a4c4fdf055cfac5599d81267cf1336547af1f47fe89d9af8dd1366e",
+  "stdout_bytes": 311,
+  "exit_code": 0,
+  "stderr": "",
+  "termination": null,
+  "fuel_used": 99376188,
+  "language": "site-wasi-python",
+  "runtime": "site_worker",
+  "python_version": "3.15.2",
+  "outcome": "missing_sizes_local_pass",
+  "n16_reused_not_rerun": true,
+  "cross_evidence_ratios_lower": [
+    3.9300251736308214,
+    3.9820290966926097
+  ],
+  "n16_residual_l2_derived_upper": 5.85786437626905e-10,
+  "raw_stdout_file": "new-refinements.stdout.json",
+  "prior_retained_n16": {
+    "n": 16,
+    "provenance": "prior hosted v70 289-DOF fixture, not rerun",
+    "recorded_l2_error_rounded": 0.00537749,
+    "unrounded_error_guard_center": 0.005377490066390415,
+    "unrounded_error_guard_radius": 5e-13,
+    "residual_linf_relative_guard": 1e-10,
+    "residual_l2_relative_derived_upper": 5.85786437626905e-10,
+    "evidence": "https://github.com/Unjuno/Lx/blob/264763f/sites/l1/examples/README.md#L14",
+    "source": "https://github.com/Unjuno/Lx/blob/264763f/sites/l1/examples/wasi_fem_2d.py"
+  },
+  "sites_calls": 0
+}
