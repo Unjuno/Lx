@@ -1,0 +1,3 @@
+# Synthetic sensor-drift study: fixture staged, WASI untested
+
+A fixed 192-row training and 64-row later-batch test with six dense features, pinned independently evaluated by Decimal Newton optimization. The reference yields AUC 0.615835777, log loss 0.705470540 and 33/64 correct against the intercept-only comparator's identical accuracy. This directory freezes the generated input, exact reference, and guarded runner. These are design and host-reference results, not a recorded LX guest run. Use only the exact 140-registration runtime pair with the documented memory and fuel limits. No hosted deployment is implied.
