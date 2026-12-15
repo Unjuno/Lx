@@ -89,7 +89,7 @@
 "rasterio","再ビルド要","legacy_platform_wheel_only","1.4.3","","","","","",""
 "rich","移植候補","no_local_pass_in_catalog_universal_wheel","15.0.0","","","","","",""
 "salib","移植候補","no_local_pass_in_catalog_universal_wheel","1.5.1","","","1.5.1: preparation_rejected","","","older local ZIP preparation rejected, not current PASS"
-"scikit-fem","移植候補","no_local_pass_in_catalog_universal_wheel","11.0.0","","","","","","pure wheel but real backend/sparse integration and old outputs need separate verification"
+"scikit-fem","現行","hosted_exact_fixture_only","11.0.0","","","","11.0.0","old P1 triangular 2D Poisson API and exact legacy result",""
 "scikit-image","再ビルド要","legacy_platform_wheel_only","0.25.2","","","","","",""
 "scikit-learn","現行","capability_advertised_subset","1.6.1","1.9.1","","","","",""
 "scipy","現行","capability_advertised_subset","1.15.3","1.18.1","","","","",""
