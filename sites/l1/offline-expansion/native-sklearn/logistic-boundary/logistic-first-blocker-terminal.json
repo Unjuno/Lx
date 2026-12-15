@@ -1,0 +1,76 @@
+{
+  "scope": "one bounded local genuine LogisticRegression public export and guarded internal-import diagnostic on immutable reviewed v59 pair; new synthetic fixture, not a historical or hosted run",
+  "candidate_wasm": {
+    "bytes": 57189096,
+    "sha256": "0dbcff23143643751e658dc87a10aa9f998667e7c7644a226de20903072a0819"
+  },
+  "python_overlay": {
+    "bytes": 33429007,
+    "sha256": "12b6144deae974f6a89187b250455fdf76fb45093639d92ce83692579246decf"
+  },
+  "source_sha256": "dcd89adce004a862f8231cd2417863c596f52d85e65cc799d64e5a1dc6940d74",
+  "identity_gate_sha256": "6965c606b6e6af3f07ede3be1cd3779bb5a51178b28189013fc9f54d55027732",
+  "runtime_sha256": "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83",
+  "fuel_limit": 650000000,
+  "dataset_bytes": 174,
+  "dataset_sha256": "4ec8646cde7effb0400db935d0ba4d10be5772dbc3274f6b8a44b6198e9189ce",
+  "oracle_sha256": "729929b0da303512f68d6b4b51c76b67747a82c46383039365be1d609c594779",
+  "memory_initial_pages": 640,
+  "memory_max_bytes": 100663296,
+  "status": "TERMINAL_BLOCKED_IMPORT",
+  "guest_calls": 1,
+  "fit_observed": false,
+  "duration_ms": 9425,
+  "exit_code": 31,
+  "termination": null,
+  "fuel_used": 554880730,
+  "stdout_bytes": 735,
+  "stderr_bytes": 0,
+  "stdout_sha256": "0022fe4de204c51e3a85de60caf43f64e57ab15bc2d5aece182277030ae17fca",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "{\"fit_run\":false,\"platform\":\"wasi\",\"private_diagnostic_import\":false,\"private_diagnostic_import_error\":{\"frames\":[[\"<string>\",28],[\"/usr/local/lib/python315.zip/sklearn/linear_model/_logistic.py\",16],[\"/usr/local/lib/python315.zip/sklearn/_loss/__init__.py\",9],[\"/usr/local/lib/python315.zip/sklearn/_loss/loss.py\",27]],\"message\":\"No module named 'sklearn._loss._loss'\",\"name\":\"sklearn._loss._loss\",\"type\":\"ModuleNotFoundError\"},\"public_export\":false,\"public_export_error\":{\"frames\":[[\"<string>\",24]],\"message\":\"cannot import name 'LogisticRegression' from 'sklearn.linear_model' (/usr/local/lib/python315.zip/sklearn/linear_model/__init__.pyc)\",\"name\":\"sklearn.linear_model\",\"type\":\"ImportError\"},\"python\":\"3.15.2\",\"sklearn\":\"1.9.1\"}\n",
+  "stderr": "",
+  "admitted_result": {
+    "fit_run": false,
+    "platform": "wasi",
+    "private_diagnostic_import": false,
+    "private_diagnostic_import_error": {
+      "frames": [
+        [
+          "<string>",
+          28
+        ],
+        [
+          "/usr/local/lib/python315.zip/sklearn/linear_model/_logistic.py",
+          16
+        ],
+        [
+          "/usr/local/lib/python315.zip/sklearn/_loss/__init__.py",
+          9
+        ],
+        [
+          "/usr/local/lib/python315.zip/sklearn/_loss/loss.py",
+          27
+        ]
+      ],
+      "message": "No module named 'sklearn._loss._loss'",
+      "name": "sklearn._loss._loss",
+      "type": "ModuleNotFoundError"
+    },
+    "public_export": false,
+    "public_export_error": {
+      "frames": [
+        [
+          "<string>",
+          24
+        ]
+      ],
+      "message": "cannot import name 'LogisticRegression' from 'sklearn.linear_model' (/usr/local/lib/python315.zip/sklearn/linear_model/__init__.pyc)",
+      "name": "sklearn.linear_model",
+      "type": "ImportError"
+    },
+    "python": "3.15.2",
+    "sklearn": "1.9.1"
+  },
+  "acceptance_error": "cannot import name 'LogisticRegression' from 'sklearn.linear_model' (/usr/local/lib/python315.zip/sklearn/linear_model/__init__.pyc)"
+}

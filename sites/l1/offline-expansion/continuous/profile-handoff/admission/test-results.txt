@@ -1,0 +1,13 @@
+test_changed_payload_rejected_before_reserve (__main__.Handoff.test_changed_payload_rejected_before_reserve) ... ok
+test_concurrent_exact_admission_exclusive (__main__.Handoff.test_concurrent_exact_admission_exclusive) ... ok
+test_exact_producer_once (__main__.Handoff.test_exact_producer_once) ... ok
+test_forged_manifest_and_receipt_rejected_before_reserve (__main__.Handoff.test_forged_manifest_and_receipt_rejected_before_reserve) ... ok
+test_non_private_directory_holds_without_ticket (__main__.Handoff.test_non_private_directory_holds_without_ticket) ... ok
+test_partial_or_symlink_ticket_is_not_repaired (__main__.Handoff.test_partial_or_symlink_ticket_is_not_repaired) ... ok
+test_uncertain_fsync_is_held_never_retried (__main__.Handoff.test_uncertain_fsync_is_held_never_retried) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.055s
+
+OK
+{"bad_proofs_refused": 26, "concurrent_contenders": 24, "mock downstream admissions": 1, "passed": true, "real_guest_starts": 0, "tests": 7}

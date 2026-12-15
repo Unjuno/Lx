@@ -1,0 +1,3 @@
+# Archived scikit-learn LogisticRegression boundary
+
+The new synthetic input passes the independent numerical oracle and the host scikit-learn reference but **did not fit in LX**. The archived guest could not import the public `LogisticRegression` export. Its deliberately separate private-source diagnostic then identified missing `sklearn._loss._loss`. The [terminal receipt](logistic-first-blocker-terminal.json) records a known diagnostic failure before fit, not a silent numerical result. L-BFGS-B was identified statically as a later missing path, not observed at runtime. The previously proven KMeans profile was unchanged.

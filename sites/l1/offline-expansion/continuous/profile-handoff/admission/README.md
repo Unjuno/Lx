@@ -1,0 +1,3 @@
+# Fail-closed local handoff admission
+
+This verification-only tool pins the previously saved interpolation output and exact receipt, consumer identity, shape/type/coordinates, and read-only mount policy. A correct synthetic admission creates one exclusive durable ticket in a caller-supplied private local directory. Existing, partial, or uncertain tickets remain held; the gate never starts a guest, and no test replays the recorded producer or consumer. Run `python3 -B test_admit_handoff.py` in this directory for portable no-guest proof. This is not distributed exactly-once or a live dispatcher.
