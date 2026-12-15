@@ -14,6 +14,8 @@ on:
       - "recovery/CPU-RELEASE.md"
       - "recovery/verify_cpu_release.py"
       - "recovery/check_cpu_release.py"
+      - "recovery/check_linux_cpu_host.py"
+      - "recovery/test_linux_cpu_host.py"
       - "recovery/verification-cpu-release*"
       - "scripts/test-native.sh"
       - ".github/workflows/native-local.yml"
@@ -29,6 +31,8 @@ on:
       - "recovery/CPU-RELEASE.md"
       - "recovery/verify_cpu_release.py"
       - "recovery/check_cpu_release.py"
+      - "recovery/check_linux_cpu_host.py"
+      - "recovery/test_linux_cpu_host.py"
       - "recovery/verification-cpu-release*"
       - "scripts/test-native.sh"
       - ".github/workflows/native-local.yml"
@@ -59,5 +63,7 @@ jobs:
           python3 -B recovery/parity/test_l1_parity.py -v
           python3 -B recovery/parity/fem/test_fem_p1.py -v
           (cd dispatch && python3 -B -m unittest -v test_l1_inline)
+      - name: Test Linux host preflight without starting a guest
+        run: python3 -I -S -B recovery/test_linux_cpu_host.py -v
       - name: Check recorded CPU release evidence
         run: python3 recovery/check_cpu_release.py

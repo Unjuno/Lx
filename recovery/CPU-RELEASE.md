@@ -227,6 +227,16 @@ and data integrity, proof of no unresolved active job, and measured
 acceptance for the required workloads. The reviewed Linux profiles also
 need a separate approved isolated CPU execution environment. No unreviewed
 agent code, automatic external execution or blind retries are authorized.
+On an operator-approved host, run
+`python3 -I -S -B recovery/check_linux_cpu_host.py` first. The command verifies
+the recorded Linux environment and installation identity without installing or
+importing packages. Supply a private selected runtime directory with
+`--home VARIANT=PATH` per profile; opt into the fixed no-job namespace check
+with `--probe-namespace` only where authorized. A positive result covers
+prerequisites and isolation startup only, not installation, science accuracy,
+aggregate resources, or permission to deploy. A nonmatching host needs a
+separate qualification, not disabled isolation or copied old results.
+
 The archived checker `check_cpu_release.py --require-hosted` still returns
 exit code 3; no main merge or full production acceptance is asserted.
 
