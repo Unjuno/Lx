@@ -1,0 +1,1 @@
+{"b_norm_inf":25.5,"exact_manufactured_solution_sha256_f64le":"a3d2316dd7d08fa7225a47bf7637cce3608bf48d952f04087a56024887bfad1c","exact_residual_inf":0,"input_bytes":19156,"input_sha256":"dd4e620ec739d5e0725b72fd5f1c895af84e06a2c834528bd3239a91e8eb2ed6","matrix_shape":[512,512],"minimum_strict_diagonal_margin":2,"nnz":2508,"selected_exact_x":{"0":-1.5,"255":1.75,"511":-0.625}}

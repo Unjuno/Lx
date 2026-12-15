@@ -6,6 +6,8 @@ LXは、Dotなどのエージェントから渡された短いPythonをChatGPT S
 
 > 稼働中の本人限定Siteは **LX v71** です。[v71の配備・受入結果](sites/l1/production-acceptance-v71.md)と[v70の科学計算カタログ](sites/l1/examples/CATALOG-38.md)は別の証拠です。
 
+**まず試す:** [オフライン・クイックスタート](sites/l1/offline-expansion/continuous/README-QUICKSTART.md)では、Git と Node.js で保存済みの補間→積分結果を照合できます。新たな計算を起動せず、Sitesアカウントも使いません。[検証済みの実行環境と範囲](sites/l1/offline-expansion/continuous/EXACT-RUNTIME-MATRIX.md)も参照してください。
+
 ## 何に使うか
 
 | 向いている | 向いていない |

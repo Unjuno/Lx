@@ -1,0 +1,70 @@
+{
+  "guest_starts": 0,
+  "method": "fresh isolated directory populated with exact GitHub blobs; no remote clone claimed",
+  "oracle_expected_sha256": "adaf3037348c85849630cdb0425c9ecb834d4b7961909b6deb398d9164685a26",
+  "oracle_totals": [
+    44,
+    -72
+  ],
+  "pinned_snapshot": "2ca946818c1c72189f2b4efcb9fc0de801f4f358",
+  "published_links_verified": 5,
+  "selector": {
+    "consumer_receipt": {
+      "bytes": 1998,
+      "sha256": "8c39673925cee6a9fb08b418122c5df5dfd4605ab712c3ea2e5b694877b1a2ed"
+    },
+    "consumer_workload": "scipy-sparse-consume-interp-handoff",
+    "dataset": {
+      "bytes": 225,
+      "sha256": "de613806cde54654267cdb15b405cb43646ffa6a63abb5d83b021740742b5749"
+    },
+    "guest_execution": false,
+    "handoff_id": "compact-interp-axis1-to-sparse-trapezoid",
+    "hosted_transfer": false,
+    "mount": {
+      "limit_bytes": 262144,
+      "path": "/work/dataset.bin",
+      "read_only": true
+    },
+    "producer_receipt": {
+      "bytes": 1361,
+      "sha256": "6f13ba776051fd39e18fb4e6f719a08b616ba5b8675e402aeb4c00aa044c13e8"
+    },
+    "producer_workload": "scipy-interp1d-compact-axis1",
+    "status": "verified_saved_handoff_identities_only"
+  },
+  "source_suite": 10,
+  "wrong_same_size_input": {
+    "error": "artifact_hash_mismatch",
+    "guest_execution": false,
+    "role": "dataset"
+  },
+  "guide_sha256": "306ada6f6adab3694acbe7720c4eed291f5d250eadcef622e14151afd3c0a462",
+  "links": [
+    {
+      "path": "sites/l1/offline-expansion/offline-profiles/README.md",
+      "ref": "2ca946818c1c72189f2b4efcb9fc0de801f4f358",
+      "git_blob": "74a5b1b858ab7762ccffa3e54935f61ba480e825"
+    },
+    {
+      "path": "sites/l1/offline-expansion/scipy-interp/compact-linear-acceptance/guest-terminal.json",
+      "ref": "6ff7b52e59a7d6ce3de91b5225141a2d4356054a",
+      "git_blob": "41761f6576094cec3707c1969070a50bc06765a9"
+    },
+    {
+      "path": "sites/l1/offline-expansion/continuous/profile-handoff/consumer-terminal.json",
+      "ref": "5476285a6516bc69be31f5031b710b88d07b0781",
+      "git_blob": "b8b093b2e95ab4bda25a62c071ce7abb9f4023c9"
+    },
+    {
+      "path": "sites/l1/offline-expansion/continuous/EXACT-RUNTIME-MATRIX.md",
+      "ref": "2ca946818c1c72189f2b4efcb9fc0de801f4f358",
+      "git_blob": "ac9cd6b43760fe1566231f2d3b52d0a226388cca"
+    },
+    {
+      "path": "sites/l1/production-acceptance-v71.md",
+      "ref": "2ca946818c1c72189f2b4efcb9fc0de801f4f358",
+      "git_blob": "b22090066a70c0ebdce8c41ad285ae22eeb6c921"
+    }
+  ]
+}
