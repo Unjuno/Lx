@@ -1,0 +1,93 @@
+{
+  "extensions": {
+    "scipy.optimize._highspy._core": {
+      "bytes": 4836168,
+      "format": "static ar archive",
+      "initializer": "PyInit__core",
+      "path": "scipy/optimize/_highspy/_core.cpython-315-wasm32-wasi.so",
+      "sha256": "74b42609e3638da9ec50006a8ebd2d14bf6600aebd2c4aebb9f76205f4174720"
+    },
+    "scipy.optimize._highspy._highs_options": {
+      "bytes": 565292,
+      "format": "static ar archive",
+      "initializer": "PyInit__highs_options",
+      "path": "scipy/optimize/_highspy/_highs_options.cpython-315-wasm32-wasi.so",
+      "sha256": "9ba724a14b5d92d912079e6acb30e5e16a4b600a0930931b86e7a4c578b6386e"
+    },
+    "scipy.stats._ansari_swilk_statistics": {
+      "bytes": 68662,
+      "format": "static ar archive",
+      "initializer": "PyInit__ansari_swilk_statistics",
+      "path": "scipy/stats/_ansari_swilk_statistics.cpython-315-wasm32-wasi.so",
+      "sha256": "d3ccc04c0bac96a667cc84cd7ede380a746c23aec4b0dae12924b449e6eb2693"
+    },
+    "scipy.stats._biasedurn": {
+      "bytes": 198644,
+      "format": "static ar archive",
+      "initializer": "PyInit__biasedurn",
+      "path": "scipy/stats/_biasedurn.cpython-315-wasm32-wasi.so",
+      "sha256": "5767c8be912906f236039d0dd591968ee82ff15253d637f05856851c9a252d8b"
+    },
+    "scipy.stats._levy_stable.levyst": {
+      "bytes": 28600,
+      "format": "static ar archive",
+      "initializer": "PyInit_levyst",
+      "path": "scipy/stats/_levy_stable/levyst.cpython-315-wasm32-wasi.so",
+      "sha256": "d8293645ec69f9c69e1d8e4040c3fcbb4771687f4e8da8d55c7f536b9e2a2571"
+    },
+    "scipy.stats._qmc_cy": {
+      "bytes": 90318,
+      "format": "static ar archive",
+      "initializer": "PyInit__qmc_cy",
+      "path": "scipy/stats/_qmc_cy.cpython-315-wasm32-wasi.so",
+      "sha256": "a5e0647700152deca44f3ab15ff95dd40a53bda2919d8037f0c94c1881cd41db"
+    },
+    "scipy.stats._qmvnt_cy": {
+      "bytes": 89778,
+      "format": "static ar archive",
+      "initializer": "PyInit__qmvnt_cy",
+      "path": "scipy/stats/_qmvnt_cy.cpython-315-wasm32-wasi.so",
+      "sha256": "0143f6ecf021b6e36ae4b1d97e3648af08f93bbf35d88496a4e443e8b8a9c2f2"
+    },
+    "scipy.stats._rcont.rcont": {
+      "bytes": 74050,
+      "format": "static ar archive",
+      "initializer": "PyInit_rcont",
+      "path": "scipy/stats/_rcont/rcont.cpython-315-wasm32-wasi.so",
+      "sha256": "b71fe7b9d2150bb6ada121e39a2e88697231ab4e16a18d0fec084d2ae10524e7"
+    },
+    "scipy.stats._sobol": {
+      "bytes": 152392,
+      "format": "static ar archive",
+      "initializer": "PyInit__sobol",
+      "path": "scipy/stats/_sobol.cpython-315-wasm32-wasi.so",
+      "sha256": "70528b78c4418e73e49a197b789704ac7bf7b310be1aa96342fb4dfe23a5550f"
+    },
+    "scipy.stats._stats": {
+      "bytes": 493588,
+      "format": "static ar archive",
+      "initializer": "PyInit__stats",
+      "path": "scipy/stats/_stats.cpython-315-wasm32-wasi.so",
+      "sha256": "46bb0ad57ca13e1c7cba1686d5931307e3647538d6dc28ecec2e577a417ad36e"
+    },
+    "scipy.stats._unuran.unuran_wrapper": {
+      "bytes": 1518810,
+      "format": "static ar archive",
+      "initializer": "PyInit_unuran_wrapper",
+      "path": "scipy/stats/_unuran/unuran_wrapper.cpython-315-wasm32-wasi.so",
+      "sha256": "7b79ed53d66a9c9393a59835162033f3d53213b6e8f52c3e17c91ddc41dad850"
+    }
+  },
+  "highs": {
+    "object_bytes": 8249402,
+    "objects": 176,
+    "ordered_object_manifest_sha256": "9c62c581c36a8ddd8dfeafa69d878ba04f0f47d5fa1e3d1fb89e9a278391c810",
+    "thin_index_bytes": 517056,
+    "thin_index_sha256": "60514d2b58c512c4695635df7c4711fd2de5d6041c7dda1f0e430bef9d109a9a"
+  },
+  "scope": "native_build_inputs_not_executed",
+  "sdk_tools_sha256": {
+    "llvm-ar": "aff24388a6589b45837cff1b50c7efaa203efa0e5f1e5f679b70b2d8feded9cf",
+    "llvm-nm": "54cfa94e7cbf1e4c13b7be58c4df63c7d1981f69898187f9e289e44ce8f135f0"
+  }
+}

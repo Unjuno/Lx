@@ -1,0 +1,17 @@
+{
+  "scope": "one exact legacy KMeans fit on isolated metered candidate with paired v59 runtime ZIP; no hosted action",
+  "candidate_wasm_sha256": "0dbcff23143643751e658dc87a10aa9f998667e7c7644a226de20903072a0819",
+  "python_zip_sha256": "7e70ecf12328a7f7026fee3695ececf596727f310254aef23573efcae9fb1ea3",
+  "python_zip_bytes": 33388683,
+  "source_sha256": "e36a6f2eb43a1ed9db2853350d9c31c95c015330a600b17af2e9e2513ce77c5a",
+  "exit_code": 1,
+  "termination": null,
+  "fuel_used": 542897162,
+  "fuel_limit": 650000000,
+  "memory_max_bytes": 100663296,
+  "stdout_bytes": 0,
+  "stderr_bytes": 438,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 11, in <module>\n    from sklearn.cluster import KMeans\n  File \"/usr/local/lib/python315.zip/sklearn/cluster/__init__.py\", line 6, in <module>\n  File \"/usr/local/lib/python315.zip/sklearn/cluster/_affinity_propagation.py\", line 14, in <module>\nImportError: cannot import name 'euclidean_distances' from 'sklearn.metrics' (/usr/local/lib/python315.zip/sklearn/metrics/__init__.py)\n",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

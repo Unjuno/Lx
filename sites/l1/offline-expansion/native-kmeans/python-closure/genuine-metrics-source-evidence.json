@@ -1,0 +1,84 @@
+{
+  "classification_exports_preserved": [
+    "accuracy_score",
+    "confusion_matrix",
+    "f1_score"
+  ],
+  "cluster_public_exports_preserved": [
+    "DBSCAN",
+    "HDBSCAN",
+    "OPTICS",
+    "AffinityPropagation",
+    "AgglomerativeClustering",
+    "Birch",
+    "BisectingKMeans",
+    "FeatureAgglomeration",
+    "KMeans",
+    "MeanShift",
+    "MiniBatchKMeans",
+    "SpectralBiclustering",
+    "SpectralClustering",
+    "SpectralCoclustering",
+    "affinity_propagation",
+    "cluster_optics_dbscan",
+    "cluster_optics_xi",
+    "compute_optics_graph",
+    "dbscan",
+    "estimate_bandwidth",
+    "get_bin_seeds",
+    "k_means",
+    "kmeans_plusplus",
+    "linkage_tree",
+    "mean_shift",
+    "spectral_clustering",
+    "ward_tree"
+  ],
+  "estimator_fit_executed": false,
+  "exact_upstream_euclidean_functions": [
+    "_euclidean_distances",
+    "_euclidean_distances_upcast",
+    "_find_floating_dtype_allow_sparse",
+    "_return_float_dtype",
+    "check_pairwise_arrays",
+    "euclidean_distances"
+  ],
+  "function_dependencies": {
+    "_euclidean_distances": [
+      "_euclidean_distances_upcast"
+    ],
+    "_euclidean_distances_upcast": [],
+    "_find_floating_dtype_allow_sparse": [
+      "_return_float_dtype"
+    ],
+    "_return_float_dtype": [],
+    "check_pairwise_arrays": [
+      "_find_floating_dtype_allow_sparse"
+    ],
+    "euclidean_distances": [
+      "_euclidean_distances",
+      "check_pairwise_arrays"
+    ]
+  },
+  "genuine_import_symbols": [
+    "_fill_diagonal",
+    "_find_matching_floating_dtype",
+    "_is_numpy_namespace",
+    "_max_precision_float_dtype",
+    "_modify_in_place_if_numpy",
+    "check_array",
+    "gen_batches",
+    "get_namespace",
+    "get_namespace_and_device",
+    "issparse",
+    "math",
+    "np",
+    "row_norms",
+    "safe_sparse_dot",
+    "validate_params"
+  ],
+  "git_pairwise_sha256": "5dea05d1237d57d62f5235af78a3dec1b4f27c239c0adc3c2088a7eaf409600e",
+  "same_function_ast": true,
+  "scoped_pairwise_sha256": "335a9e4f5febeb08fba143b3df0ce14f0ce25325414fe7b04c7f2e9b2ee85403",
+  "selected_euclidean_math_ast_unchanged": true,
+  "version": "1.9.1"
+}
