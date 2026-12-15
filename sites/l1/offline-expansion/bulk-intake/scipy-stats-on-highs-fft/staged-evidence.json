@@ -1,0 +1,88 @@
+{
+  "baseline_constructor_entries": 137,
+  "baseline_inittab_sha256": "b0c2b64df03771bae25d6bb464e70226a788e9e1546c1b48d891b97cc8aa2cb9",
+  "baseline_registration_sha256": "9c54c6e07a7e22eaa2b55fc71a4b3dfeac155640982a56c44a42d1efd1457805",
+  "candidate_constructor_entries": 146,
+  "candidate_inittab_sha256": "7ed6d27ebcba673218ec86ff64573768462befde1adf177775883340fa5101d2",
+  "constructor_entries_unchanged": true,
+  "first_unmet_gate": "isolated whole-link with exact 137-profile argv, original HiGHS/FFT archives and nine stats archives; meter and verify ABI/order before any guest",
+  "native": {
+    "additional_thin_members": 1,
+    "baseline_highs_fft_preserved": [
+      "scipy.fft._duccfft.pyduccfft",
+      "scipy.optimize._bglu_dense",
+      "scipy.optimize._highspy._core",
+      "scipy.optimize._highspy._highs_options"
+    ],
+    "extension_archives_added": 9,
+    "levyst_index_sha256": "5c96800c0d1722a9be600b71468484e060a159192f269b86509dbbf478a5985a",
+    "levyst_member_sha256": "24e5362b3ed713983bcd89e7a308141c9ab687a5755d89225559e8061078bfb8",
+    "no_highs_recopied": true,
+    "staged_bytes": 2716599
+  },
+  "new_symbols": [
+    [
+      "scipy.stats._ansari_swilk_statistics",
+      "137",
+      "PyInit__ansari_swilk_statistics"
+    ],
+    [
+      "scipy.stats._biasedurn",
+      "138",
+      "PyInit__biasedurn"
+    ],
+    [
+      "scipy.stats._levy_stable.levyst",
+      "139",
+      "PyInit_levyst"
+    ],
+    [
+      "scipy.stats._qmc_cy",
+      "140",
+      "PyInit__qmc_cy"
+    ],
+    [
+      "scipy.stats._qmvnt_cy",
+      "141",
+      "PyInit__qmvnt_cy"
+    ],
+    [
+      "scipy.stats._rcont.rcont",
+      "142",
+      "PyInit_rcont"
+    ],
+    [
+      "scipy.stats._sobol",
+      "143",
+      "PyInit__sobol"
+    ],
+    [
+      "scipy.stats._stats",
+      "144",
+      "PyInit__stats"
+    ],
+    [
+      "scipy.stats._unuran.unuran_wrapper",
+      "145",
+      "PyInit_unuran_wrapper"
+    ]
+  ],
+  "python_zip": {
+    "added": 74,
+    "base_members": 2686,
+    "bytes": 18577324,
+    "changed": [
+      "scipy/optimize/__init__.py"
+    ],
+    "exact_upstream_added_files": 73,
+    "preserved_unchanged": 2685,
+    "retained_identical_overlaps": [
+      "scipy/optimize/_highspy/__init__.py",
+      "scipy/optimize/_highspy/_highs_wrapper.py",
+      "scipy/optimize/_linprog_highs.py"
+    ],
+    "sha256": "b4cb0875ee81b9d10a10eadd995f8ac07b613f2fa79b7a65f2882d80eb57f7ba"
+  },
+  "scope": "staged_only_no_link_no_guest_no_release",
+  "wasm_baseline_sha256": "57725f4dbeb6cff303383e0ed5823f57bd3b3c0298b915ee5d8c8e65370a7db7"
+}
