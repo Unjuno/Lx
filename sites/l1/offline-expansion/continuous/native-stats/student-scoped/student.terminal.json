@@ -1,0 +1,23 @@
+{
+  "pins": [
+    "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83",
+    "b57f044afec7fead569bba1f87a35d5c13529724ed2d1ed615cbe321d3388350",
+    "57c1202c690f6456dd70efc59d5fce4c65fe9ebe19b60abc68e6698a6dec5fb2",
+    "934e250dc4593e10da659358158448b21c37c9f1e63fea3f452587b1d518d56e"
+  ],
+  "fuel": 650000000,
+  "max_memory_bytes": 100663296,
+  "start_utc": "2026-12-15T17:26:49.703Z",
+  "scope": "single_offline_student_t",
+  "exit_code": 0,
+  "stdout": "{\"confidence\":0.959480673646166,\"df\":3,\"fixture\":\"student3-double-slope-v3\",\"input\":[0.0,1.0,3.0,4.0],\"oracle\":[-1.1622776601683795,5.16227766016838],\"phase\":\"start\"}\n{\"critical_t\":3.464101615137757,\"interval\":[-1.1622776601683786,5.162277660168382],\"max_abs_interval_error\":1.7763568394002505e-15,\"phase\":\"terminal\",\"same_public_objects\":{\"sem\":true,\"t\":true},\"scipy_version\":\"1.18.1\",\"sem\":0.9128709291752769,\"status\":\"pass\"}\n",
+  "stderr": "",
+  "termination": null,
+  "fuel_used": 612529329,
+  "language": "site-wasi-python",
+  "runtime": "site_worker",
+  "python_version": "3.15.2",
+  "finished_utc": "2026-12-15T17:26:57.910Z",
+  "wall_ms": 8202,
+  "stdout_sha256": "d0dcff8ce54a400522dc57d318494aca1005d421b9749bfd7b8afaa522457c7f"
+}
