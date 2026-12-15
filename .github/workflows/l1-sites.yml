@@ -54,6 +54,7 @@ jobs:
           python3 -B dispatch/verify_text_result.py
           python3 -B recovery/parity/test_l1_parity.py -v
           python3 -B recovery/parity/fem/test_fem_p1.py -v
+          python3 -B -m unittest discover -s recovery/parity/science -p 'test_*.py' -v
           (cd dispatch && python3 -B -m unittest -v test_l1_inline test_lx)
       - name: Rehearse L1 checkpoint seal using synthetic data
         run: python3 -I -S -B recovery/replica/test_l1_checkpoint.py -v
