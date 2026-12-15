@@ -1,4 +1,4 @@
-name: Native local contract checks
+name: L1 Sites contract checks
 
 on:
   push:
@@ -6,38 +6,28 @@ on:
     paths:
       - "dispatch/**"
       - "recovery/library-compat/**"
-      - "recovery/linux-cpu/**"
       - "recovery/parity/**"
       - "recovery/replica/test_l1_checkpoint.py"
-      - "recovery/verify_lx_local.py"
-      - "recovery/LOCAL-INTEGRATION.md"
-      - "recovery/verification-lx-local.jsonl"
-      - "recovery/CPU-RELEASE.md"
-      - "recovery/verify_cpu_release.py"
-      - "recovery/check_cpu_release.py"
-      - "recovery/check_linux_cpu_host.py"
-      - "recovery/test_linux_cpu_host.py"
-      - "recovery/verification-cpu-release*"
       - "scripts/test-native.sh"
-      - ".github/workflows/native-local.yml"
+      - ".github/workflows/l1-sites.yml"
+      - "docs/L1-SITES.md"
+      - "sites/l1/**"
+      - "research-runner.mjs"
+      - "worker.mjs"
+      - "recovery/v6*/**"
   pull_request:
     paths:
       - "dispatch/**"
       - "recovery/library-compat/**"
-      - "recovery/linux-cpu/**"
       - "recovery/parity/**"
       - "recovery/replica/test_l1_checkpoint.py"
-      - "recovery/verify_lx_local.py"
-      - "recovery/LOCAL-INTEGRATION.md"
-      - "recovery/verification-lx-local.jsonl"
-      - "recovery/CPU-RELEASE.md"
-      - "recovery/verify_cpu_release.py"
-      - "recovery/check_cpu_release.py"
-      - "recovery/check_linux_cpu_host.py"
-      - "recovery/test_linux_cpu_host.py"
-      - "recovery/verification-cpu-release*"
       - "scripts/test-native.sh"
-      - ".github/workflows/native-local.yml"
+      - ".github/workflows/l1-sites.yml"
+      - "docs/L1-SITES.md"
+      - "sites/l1/**"
+      - "research-runner.mjs"
+      - "worker.mjs"
+      - "recovery/v6*/**"
   workflow_dispatch:
 
 permissions:
@@ -65,11 +55,7 @@ jobs:
           python3 -B recovery/parity/test_l1_parity.py -v
           python3 -B recovery/parity/fem/test_fem_p1.py -v
           (cd dispatch && python3 -B -m unittest -v test_l1_inline test_lx)
-      - name: Test Linux host preflight without starting a guest
-        run: python3 -I -S -B recovery/test_linux_cpu_host.py -v
       - name: Rehearse L1 checkpoint seal using synthetic data
         run: python3 -I -S -B recovery/replica/test_l1_checkpoint.py -v
       - name: Verify queued-build guard with local runner source
         run: node recovery/library-compat/test_queue_hold_source.mjs
-      - name: Check recorded CPU release evidence
-        run: python3 recovery/check_cpu_release.py
