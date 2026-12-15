@@ -1,5 +1,9 @@
 ## LXをオフラインで試す
 
+### 一括照合
+
+このスクリプトを含むブランチの全ファイルをチェックアウトした場合は、`sh sites/l1/offline-expansion/continuous/verify-public-results.sh` で、補間・XLSX・NetCDF4・GeoTIFFの保存結果をまとめて照合できます。Node.js、Python 3標準ライブラリ、POSIX系シェルの基本コマンドが必要です。ゲストは起動しません。
+
 まず、**補間結果を別のLXプロファイルに渡した記録**を確かめます。SciPyで2系列を補間した225バイトを保存し、別のローカルWASIゲストが疎行列で積分しました。記録された合計は **[44, −72]** です。
 
 必要なのは Git（sparse checkout対応）、Node.js 24、POSIXシェルです。初回取得後はネット接続、Sitesアカウント、大きなWASM/Python実行ファイルは不要です。
@@ -93,3 +97,5 @@ python3 -I -B "$G/oracle_native_xyz.py" "$G/native_roi.xyz" > "$tmp" &&
 [補間の記録](https://github.com/Unjuno/Lx/blob/6ff7b52e59a7d6ce3de91b5225141a2d4356054a/sites/l1/offline-expansion/scipy-interp/compact-linear-acceptance/guest-terminal.json) · [積分の記録](https://github.com/Unjuno/Lx/blob/5476285a6516bc69be31f5031b710b88d07b0781/sites/l1/offline-expansion/continuous/profile-handoff/consumer-terminal.json) · [対応表](https://github.com/Unjuno/Lx/blob/2ca946818c1c72189f2b4efcb9fc0de801f4f358/sites/l1/offline-expansion/continuous/EXACT-RUNTIME-MATRIX.md)
 
 この例はローカルの固定検体です。Sitesへの配備やMCP接続は行わず、任意のPythonや古いライブラリ全体の動作を保証しません。[本人限定のLX v71の検証](https://github.com/Unjuno/Lx/blob/2ca946818c1c72189f2b4efcb9fc0de801f4f358/sites/l1/production-acceptance-v71.md)は別の記録です。
+
+GeoTIFFの後段解析に渡す606バイトは、[固定コミットの読取記録](https://github.com/Unjuno/Lx/blob/119bd399b07d8017bec8db77679e3d28c2aae2fa/sites/l1/offline-expansion/continuous/geotiff-fixed/guest-terminal.json)の `stdout` です。末尾改行を含めてUTF-8のまま抽出し、SHA-256 `fbf1a99c40c5f0c207a295bebab1c8c6b78588174e7dc1e3599ae1b242c9ef01` を照合してください。

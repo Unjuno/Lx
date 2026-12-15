@@ -1,0 +1,26 @@
+# Offline scikit-learn cold-import packing experiment
+
+Status: both exact arms passed preflight with zero guest starts; neither arm ran. An executor reset removed the staged binary, archives and runnable scripts. This is a reconstruction recipe, not a performance result or release change. Do not reconstruct the full 140 profile solely to run this experiment; continue if the exact pair is restored for another approved use.
+
+## Prerequisites
+
+- Local archived LX WASI with CPython 3.15.2 and genuine scikit-learn 1.9.1. Metered 140-registration Wasm: 58,285,865 bytes, SHA-256 `909985cec2a01ca8dbfdc8edea75c32d379bd9c5f7aef51e02e817df8cb74953`. Static receipt SHA-256 `deeacaef6b6dc8e722a5cc93fcf648f7a1b4c0e0414aa6f250724802a2cc4434`. Require V8 validation, same 43 typed imports and original fuel guard, one memory 640–1536 pages, 650M fuel. Never substitute a 138-registration KMeans binary.
+- Exact baseline 140 Python overlay: 33,486,304 bytes, SHA-256 `21d21bed218b8895e3ff289abbcf2fca1254989e3f7ebc84104f5c3beb90be56`.
+- Runtime `site-wasi-runtime.mjs` SHA-256 `a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83`; require all eight shim hashes pinned in archived [observer](https://github.com/Unjuno/Lx/blob/51b261659240b5721860daf83228cda75eae9759/sites/l1/offline-expansion/native-kmeans/fuel-profile/profile-kmeans-meter.mjs). Immutable reference is commit `51b261659240b5721860daf83228cda75eae9759`, path `sites/l1/offline-expansion/native-kmeans/fuel-profile/profile-kmeans-meter.mjs`. Its older pair pins and KMeans fit fixture are not this experiment.
+
+## Rebuild the optional ZIP without execution
+
+Verify the baseline full SHA first. Read its single-disk non-Zip64 central directory and require 5,490 unique names, increasing local offsets, no prefixes, and a valid EOCD. Walk local records and central-directory entries in original order. Copy each local record through the next indexed offset (or central-directory start at the end). Preserve padding, including 8 target records followed by opaque gaps.
+
+For names beginning `sklearn/` and ending `.py` or `.pyc` only, require DEFLATE, no encryption or descriptor, and supported local sizes. Replace just the compressed payload with CRC-checked decompressed bytes: local header method at byte 8 becomes 0 and compressed length at byte 18 becomes uncompressed length; update central method at byte 10 and compressed length at byte 20 equivalently. Retain name, CRC, uncompressed length, flags, extras and trailing gap. Keep other local records byte-for-byte. Update every central local-offset field (byte 42) and EOCD directory offset (byte 16); preserve all remaining metadata.
+
+Require 351 method changes, 5,490 unchanged ordered names, exact CRC and SHA-256 of every uncompressed member, and exact non-target local records. Two independent builds must be byte-identical. Observed exact output: 38,492,730 bytes (+5,006,426), SHA-256 `1af9f7925f9e8d72a2bf23619c6e758473bc791d9bed19cbced10745b73f5953`. Ordered JSON array of tuples [name, uncompressed size, SHA-256] with no whitespace had SHA-256 `5704110f2f1b5471801c3a439a188a4145667893677973e000a287d84f323a55`. A ZIP library that recompresses non-target members cannot stand in for this variant.
+
+## Preserve the measurement contract
+
+1. Reuse the archived fuel observer, with one per-arm exact ZIP pin and the 140 Wasm and static preflight pins above. Verify fixed runtime and transitive shim hashes before import; authenticate bounded read buffers, and use just those buffers. Validate four stdout checkpoints and sample the existing fuel global after each. Read the terminal Wasm memory byte length as its growth-only linear-memory high-water; it excludes host RSS. Reject any missing/out-of-order markers, failed import, stderr, malformed counters, or exceeded caps.
+2. Same guest code per arm: flushed markers before NumPy, after NumPy, after sklearn root package, after public KMeans and LogisticRegression plus their required native modules. Assert sklearn version 1.9.1, public estimator module identities, and built-in origins for sklearn.cluster._k_means_lloyd, sklearn._loss._loss and scipy.optimize._lbfgsb. Import only: no fitting and no dataset.
+3. Preflight alone may compile/validate but must not instantiate or start a guest. Running requires separate explicit authorization; use one fresh sequential process per arm, disjoint new receipt paths, and an exclusive .called sentinel before starting each guest. Never replay an unknown start. Save terminal state, full pins, total and per-phase fuel, memory bytes, stdout/stderr, wall time and observed stop.
+4. Both arms must pass. A stored candidate advances only if the sklearn import phase uses at least 20M less fuel, measured pages do not increase, and admissions are unchanged. Before any adoption, separately run functional KMeans and LogisticRegression regression checks. Do not infer speedup from compression method alone.
+
+Prior staged-source SHA-256 (for matching recovered bytes only): raw packer `dbce46505ac4ffa5496d49dfc3cc9ff7acf9e4936e98a6abe26610353ee65ef0`; import fixture `841d971de3bb2f00423dfc688eb6998e5dbdd47631bd0f9bd935c271457d15bb`; one-shot harness `579bc298ca97cb8532a7a031dab2889c0df7d6398b36beff93b36aaa66e07fe5`.
