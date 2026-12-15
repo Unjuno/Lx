@@ -56,3 +56,5 @@ The pinned build uses 32-bit indices (`OSQP_USE_LONG=OFF`); its
 reads scalar and index widths from the extension. A compatible WASI build plus
 the rest of the CVXPY import closure is needed. Removing a Python import, a
 HiGHS success, or solving this QP analytically cannot establish that compatibility.
+
+The later [metered LX OSQP Python run](METERED-OSQP.md) passed its fixed three-variable QP through the genuine public OSQP API. That result is separate from the CVXPY and Wasmtime boundaries above; no hosted support is claimed.
