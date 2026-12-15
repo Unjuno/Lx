@@ -1,7 +1,8 @@
 # LX CPU research release — fixed completion scope
 
-2026-12-14. GPU is excluded from the required release scope. The user-facing
-CPU baseline is the existing four independent local profiles plus the locally
+2026-12-15 update: the hosted target is L1 only. L2–L10 are out of scope.
+GPU is excluded from the required release scope. The user-facing
+CPU baseline is the existing five independent local profiles (large WASI and four Linux variants) plus the locally
 restored lightweight L1 candidate. Do not add more libraries merely to increase
 counts. Add a capability only for a concrete scientific requirement.
 
@@ -15,10 +16,11 @@ counts. Add a capability only for a concrete scientific requirement.
 | Recovery | Resume existing queued native receipt; collect terminal result; no re-send on missing/ambiguous evidence | PASS (local) |
 | Retention | Read-only reuse and export; previous databases unchanged | PASS (local) |
 | Regression | Dispatcher and overlay tests, exact restored L1 checks | PASS (recorded local tests) |
-| Hosted L1–L10 | Actual site identities/builds, deployment/rollback, data/history, numerical and performance acceptance | BLOCKED |
+| Current L1 WASI | Identify the running owner-only build; agent-facing actual calculation, readback and duplicate request behavior | PASS (limited to the reported workloads below) |
+| Hosted CPU v1.1 promotion | L1 candidate identity, deployment/rollback, history and data preservation, numerical and operational acceptance for the requested profiles | BLOCKED |
 
 This is a complete **reviewed-source local CPU v1 contract**, not completion of
-hosted L1–L10. The large WASI profile retains its existing restrictions. Linux
+hosted CPU v1.1 on L1. The large WASI profile retains its existing restrictions. Linux
 profiles remain for reviewed local source only; no unreviewed subagent code,
 public service, security certification or aggregate CPU/RSS guarantee. The
 single shared slot applies only to callers of one coordinator DB. Direct
@@ -191,22 +193,42 @@ and fixed outcomes, not current live execution or independent security testing.
 
 ## 5. Hosted promotion is a separate blocked gate
 
-Read-only connector capability observations dated 2026-12-14 are in
-`verification-cpu-release-hosted.json`. L1 returned build a8db995f... and
-256 MiB indexed transfer; L2/4/5/7/9/10 returned a393a872... and 64 MiB.
-All seven report site label L1, so these manifests are not proof of actual
-endpoint identity. L3/L6/L8 lack the equivalent read capability here.
-No Site deployment operation was discovered in available connectors.
-No live job or deployment was performed in this acceptance.
+The December 14 read-only fleet observations in
+`verification-cpu-release-hosted.json` are historical; the release checker
+still validates that file as recorded. Those manifests do not establish
+endpoint identity or the current L1 acceptance. Do not deploy or test
+replicas for this release.
 
-Before promoting L1, obtain authorized deployment/rollback access, exact site
-identity, rollback artifact, before/after history and data integrity, proof of
-no unresolved active job, candidate build acceptance and measured numerical
-correctness/non-regression against agreed baseline workload and thresholds.
-Then independently accept each replica; never infer the fleet from one Site.
-No main merge or production release is asserted while these gates remain held.
-`check_cpu_release.py --require-hosted` returns exit code 3 (blocked). GPU is
-not a blocker; missing real deployment and acceptance evidence is.
+The existing owner-only L1 v68 identifies its WASI build as
+`a8db995fed08c4f0b9e81fa763e44b929080354c929ce404053160c78712caaf`.
+Agent-facing production checks on that build observed:
+
+- Fixed numerical regression output matched the pinned expected output
+  byte-for-byte (88 bytes), including linear algebra, least-squares
+  fitting, root finding and automatic differentiation. See
+  [the parity check](parity/README.md).
+- An independent linear-fit request returned coefficients 2 and 3 with
+  residual sum of squares 0. The repeated request retained the same job
+  and attempt and the stored response was read back byte-for-byte.
+- A linear P1 finite-element solve of `-u''=2` with zero endpoints used
+  NumPy and the SciPy sparse subset. Refining 8 to 16 cells reduced the
+  L2 error from 0.00285272 to 0.00071318, matching the expected factor 4.
+  An independent native execution of the same fixed source matched the 316 output bytes. This is not a production scikit-fem or Linux-profile test.
+
+These are existing production checks, not a newly deployed Linux or large
+WASI runtime, a backup/restore of all history, or a qualification of every
+library and workload. The local acceptance build in
+`verification-cpu-release-l1.json` is separately identified as
+`a9b87adf...`; local checks on it do not certify the existing v68.
+
+Before promotion, require authorized deployment and rollback access, the
+exact L1 candidate identity and rollback artifact, before/after history
+and data integrity, proof of no unresolved active job, and measured
+acceptance for the required workloads. The reviewed Linux profiles also
+need a separate approved isolated CPU execution environment. No unreviewed
+agent code, automatic external execution or blind retries are authorized.
+The archived checker `check_cpu_release.py --require-hosted` still returns
+exit code 3; no main merge or full production acceptance is asserted.
 
 ## 6. Analysis extension (CPU v1.1)
 

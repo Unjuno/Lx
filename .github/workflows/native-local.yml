@@ -7,6 +7,7 @@ on:
       - "dispatch/**"
       - "recovery/library-compat/**"
       - "recovery/linux-cpu/**"
+      - "recovery/parity/**"
       - "recovery/verify_lx_local.py"
       - "recovery/LOCAL-INTEGRATION.md"
       - "recovery/verification-lx-local.jsonl"
@@ -21,6 +22,7 @@ on:
       - "dispatch/**"
       - "recovery/library-compat/**"
       - "recovery/linux-cpu/**"
+      - "recovery/parity/**"
       - "recovery/verify_lx_local.py"
       - "recovery/LOCAL-INTEGRATION.md"
       - "recovery/verification-lx-local.jsonl"
@@ -51,5 +53,9 @@ jobs:
           python3 dispatch/library_catalog.py --check
           cd dispatch
           python3 -m unittest -v test_library_catalog test_portable_plan test_native_qualification
+      - name: Verify L1 output acceptance contracts
+        run: |
+          python3 -B dispatch/verify_text_result.py
+          python3 -B recovery/parity/test_l1_parity.py -v
       - name: Check recorded CPU release evidence
         run: python3 recovery/check_cpu_release.py
