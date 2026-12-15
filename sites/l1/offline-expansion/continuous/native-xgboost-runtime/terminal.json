@@ -1,0 +1,17 @@
+{
+  "attempt_sha256": "cd52129dbef956a282c39513f7b459837ec28882b751116be6e7ccabcae4ef00",
+  "stop_observed": true,
+  "guest_started": true,
+  "elapsed_ms": 41.714,
+  "exit_code": 0,
+  "stdout": "0.00205761334\n0.00205761334\n0.997942388\n0.997942388\n0.997942388\n",
+  "stderr": "",
+  "termination": null,
+  "fuel_used": 53450,
+  "language": "site-wasi-python",
+  "runtime": "site_worker",
+  "python_version": "3.15.2",
+  "matched_host_oracle": true,
+  "stdout_sha256": "10cbceef24f61503618eae0316e550d4e8a1360199fd33598e4c4dd281e51236",
+  "stdout_bytes": 64
+}

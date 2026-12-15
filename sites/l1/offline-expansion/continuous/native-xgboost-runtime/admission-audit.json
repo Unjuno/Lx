@@ -1,0 +1,16 @@
+{
+  "streaming_meter": {
+    "state": "PASS",
+    "scheduler_anomaly": "Started before explicit scheduler GO. Terminal was observed; no replay.",
+    "artifact": "963f4a1965a455ed29e3a5e933cf9aee34f467b877fd45e21bbd57dc695b682c",
+    "body_audit_sha256": "8fb4294df2807af14d949a41f8a599d55a9e7fcc6745a55c99db5d3d6055da4d"
+  },
+  "admission": {
+    "state": "PASS",
+    "instantiated": false,
+    "wasi_start_called": false,
+    "preflight_sha256": "6c9a761228acedec48dc7a1ac128dd4ebac0aec9a3bce1988b4134bb19701918",
+    "fd_fdstat_set_flags_errno": 76
+  },
+  "guest": "HOLD"
+}

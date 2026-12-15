@@ -1,0 +1,7 @@
+# Archived LX runtime XGBoost model-loading check
+
+The reviewed read-only fixture is supplied as a workspace snapshot, not compiled into the module. The guest parses it with XGBoost 3.0.2 Json::Load, loads each numeric tree with RegTree::LoadModel, and uses upstream GetNextNode for decisions. This is a pinned fixture only, not general model intake, training, Python/C API, or production deployment.
+
+The upstream utility projection deletes the collective tracker logger and random engine plus their includes; retained logging and EscapeU8 bodies are unmodified. Run project.py with the pinned extracted source root and an empty scratch output, then add only #include "xgboost/string_view.h" immediately after #include "common.h" in the generated common-model.cc. The corrected file and logging projection are generated from pinned upstream sources and not distributed here; verify against pins.json. Link the driver with the two projected files, upstream json.cc, tree_model.cc, param.cc, multi_target_tree_model.cc, charconv.cc and WASI SDK 34 EH libunwind, using -iquote for src/common. Archived loader policy is unchanged.
+
+One observed run matched all five native host predictions bit-for-bit (including null): 3b06d906, 3b06d906, 3f7f7927, 3f7f7927, 3f7f7927. Exit 0, no trap/stderr; 41.714 ms inside loader and 53,450 of 2M fuel charges. The legacy site-wasi-python metadata is not the executed language. admission-audit.json records the early streaming-meter scheduling anomaly, terminal observed, no replay.

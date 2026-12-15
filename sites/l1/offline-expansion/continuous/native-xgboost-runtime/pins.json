@@ -1,0 +1,38 @@
+{
+  "upstream": "XGBoost 3.0.2 source archive",
+  "source_archive_sha256": "0ea95fef12313f8563458bbf49458db434d620af27b1991ddb8f46806cb305a5",
+  "upstream_files": {
+    "src/common/json.cc": "1b55b32c5d08b38c40b24d8ff9863575a04eb65a42f60ee00cb7487e30d4e75b",
+    "src/tree/tree_model.cc": "23b9e4e093f54c3d13ca6336222766df907b26c3e232e240ca49e77e6899707e",
+    "src/common/common.cc": "2e07f815752a334f652ed95942cb5896aedd6b2f9bf9e515fb0d71724cc672ea",
+    "src/logging.cc": "295afd48e83d0a1740cabc002a235bd7a4196d9352cf50589014782a789ce60e",
+    "src/tree/param.cc": "622be69ccb656ed3ab5f7bb8ba90f377952be06d1524a8e3b91e6625409bc59a",
+    "src/tree/multi_target_tree_model.cc": "8c3a2aafcc20227a4a0406615b7e9ef407e49aa810995cdb5293ff52f79e51b6",
+    "src/common/charconv.cc": "042519d24d7f48ab3b838d0fc65e4a53d993929e518457590827fee4b5d393f9",
+    "include/xgboost/string_view.h": "0aae2e8c5aa442fc6a1fa07536a7ba3c0771ada63ec0a6b4e521507c33e24ae7",
+    "src/predictor/predict_fn.h": "9e66b6921a25e381e65546a38a3abf5384fdcef580af55189b6fc6f4996cda76"
+  },
+  "local_text": {
+    "admission-audit.json": "047efcb58bbed32d6fbcd4d3f061f96bde60d56c1c0d440040102f57655a596d",
+    "attempt.json": "cd52129dbef956a282c39513f7b459837ec28882b751116be6e7ccabcae4ef00",
+    "body-audit.json": "8fb4294df2807af14d949a41f8a599d55a9e7fcc6745a55c99db5d3d6055da4d",
+    "common-model-stringview.cc": "a136cb98591ee1e11a352d804920bdcb6943bd0fb2825a29241b3a3290d8ebe2",
+    "counts.json": "26213a6e0b31f7c420f8978afbbc410fe3cb10c04d2ee688323678bd8a0327ea",
+    "heldout.json": "26fc02684b4af55235010287905931f97a15c71f332ca8935ef741987f311d05",
+    "load.cc": "a73891e59f5fcc0f0e8e6ef10050af0eddd2a6c197747b1a867ed74d9e3ef693",
+    "logging-model.cc": "161413f94754d28efe9662ac1cbf8a1acccd01ff3a54f9fb8950f03fc1c84679",
+    "oracle.json": "b567a4c6694eb911be3adfdeaef38d7c94d3ada463aab592c6d6611ce962e68b",
+    "preflight.json": "6c9a761228acedec48dc7a1ac128dd4ebac0aec9a3bce1988b4134bb19701918",
+    "project.py": "4e71902ff95865354bd9e3137e2227f369045d0a665d1919e7d5ff779a22ed11",
+    "run.mjs": "4c0aa956d90ef3d918021fb81a3afd4af47ea5f0adddd33dbd3190009f13f9d2",
+    "terminal.json": "443a5713480ceacb4f8cf4bd92acd510d480eabed6a329f6957db51daf6078b1"
+  },
+  "raw_wasm": "66329de7f7344e206957b6ef29762b442631ee3f33607169c8cccd3dfa12eb1d",
+  "metered_wasm": "963f4a1965a455ed29e3a5e933cf9aee34f467b877fd45e21bbd57dc695b682c",
+  "entry_points": [
+    "Json::Load",
+    "RegTree::LoadModel",
+    "predictor::GetNextNode<true,false>"
+  ],
+  "scope": "one archived local metered run, hash-pinned runtime workspace fixture, no Python/C API or Sites"
+}
