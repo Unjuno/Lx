@@ -1,0 +1,18 @@
+{
+  "scope": "archived_local_wasi_exact_budgeted_QP_standard_library",
+  "guest_starts": 1,
+  "wasm_sha256": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652",
+  "python_zip_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+  "source_sha256": "7c6a61fc2d98241e944c73ab6184d3dd14b91adf4f98ac4e16239a9a21823c96",
+  "fuel_cap": 160000000,
+  "stdout_sha256": "5ccc85629f2cd7e6abccadbdeb94691938932358f392aa865132ed4027bc4ddb",
+  "stdout_bytes": 177,
+  "exit_code": 0,
+  "stdout": "{\"budget\":\"29/8\",\"equality_dual\":\"1\",\"feasibility_residual\":\"0\",\"lower_dual\":[\"0\",\"3\",\"0\",\"0\"],\"objective\":\"91/16\",\"point\":[\"1\",\"0\",\"7/4\",\"7/8\"],\"upper_dual\":[\"2\",\"0\",\"0\",\"0\"]}\n",
+  "stderr": "",
+  "termination": null,
+  "fuel_used": 41167101,
+  "language": "site-wasi-python",
+  "runtime": "site_worker",
+  "python_version": "3.15.2"
+}
