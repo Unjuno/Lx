@@ -33,11 +33,12 @@ Live evidence, 2026-12-15 JST. The authorized owner-only Site ran these workload
 | [Gaussian filter and numeric derivative](wasi_gaussian_fixed.py) | Fixed sigma=1 reflection and x² derivative at 2=4; five constant samples plus a boundary impulse checked. Uses NumPy, not the ndimage or numdifftools APIs. | 2.147 s; 102,659,255 |
 | [Patsy design matrix](wasi_patsy_fixed.py) | Official Patsy 1.0.2 pure-Python wheel bundle; `dmatrix('1+x', …)` returns columns `Intercept`, `x` and all six entries of the old 3×2 matrix. | 1.023 s; 340,140,069 |
 | [Four-point K-means](wasi_kmeans_fixed.py) | Actual bundled SciPy `cluster.vq.kmeans2` and `vq` reproduce the old scikit-learn fixture: centers [[0,.5],[10,10.5]], labels [0,0,1,1], inertia 1. Not scikit-learn KMeans API. | 1.828 s; 373,693,190 |
+| [Four-trial finite grid](wasi_optuna_grid_fixed.py) | Using NumPy seed 4, scores each candidate exactly once in old order [0,1,3,2]. Same best x=2, loss 0; no Optuna API claim. | .629 s; 111,860,911 |
 | Fixed Munkres 1.1.4 assignment | Same historical input and exact bundle `f7353079fc65cf6b2a05307da94657bbf2bb90488fcceeb0e4e66a2523bbf696`; minimum cost 9 | 2.735 s; 81,341,733 |
 
 Every row reached terminal success without a truncated stdout. The corresponding receipts were read by their original IDs, with the recorded attempt preserved. Times measure guest work, not queueing or network. Tests use synthetic data.
 
-For an agent, the [28-workflow catalog](CATALOG-28.md) is an immutable earlier snapshot; see also the [24-workflow](CATALOG-24.md) and [19-workflow](CATALOG.md) editions. The two later additions above are documented in this matrix.
+For an agent, the [28-workflow catalog](CATALOG-28.md) is an immutable earlier snapshot; see also the [24-workflow](CATALOG-24.md) and [19-workflow](CATALOG.md) editions. The later additions above are documented in this matrix.
 
 ## Run on an authorized Site
 
