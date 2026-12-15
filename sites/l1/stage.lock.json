@@ -13,6 +13,14 @@
     "recovered/v43/fonts.bin": [
       4688955,
       "6a1ea438ca01ac19595bcd6452daa034eb68d487dc27143c3b275f6dcf9c14f8"
+    ],
+    "recovered/v45/cpython-stdlib.bin": [
+      2545550,
+      "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+    ],
+    "recovered/v45/numpy-wheel.bin": [
+      2960568,
+      "a292c1f5d7d8a2208cd5e94fc467604c131cabcd2fc14fed6eefde121e7fabdf"
     ]
   },
   "holds_sha256": "57396c89e948b212213789f0600da74b89b19dd1250c6be9b8176f4df16a03ed",
@@ -78,5 +86,12 @@
   },
   "final_holds_sha256": "853545e79491b361329fc5390b7700a7244b5b7feedb2b836f702c0f179e83b2",
   "wasm_sha256": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652",
-  "python_zip_sha256": "7e70ecf12328a7f7026fee3695ececf596727f310254aef23573efcae9fb1ea3"
+  "python_zip_sha256": "7e70ecf12328a7f7026fee3695ececf596727f310254aef23573efcae9fb1ea3",
+  "lightweight": {
+    "miss": "legacy_stdlib_missing",
+    "python": "cpython 3.14.2 45",
+    "badWheel": "legacy_numpy_wheel_hash_mismatch",
+    "numpy": "2.4.6 14",
+    "legacyJob": "14.0\n"
+  }
 }

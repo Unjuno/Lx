@@ -19,7 +19,8 @@ FAKE = "appgprj_" + "0" * 32
 HOSTING = (json.dumps({"project_id": FAKE, "capabilities": ["mcp"], "r2": "PROBE_LOG"},
                       indent=2) + "\n").encode()
 MARKER = re.compile(rb'^const l1BuildRuntimeDigest = "([0-9a-f]{64})";\n')
-ASSETS = ("recovered/v56/zip-head.bin", "recovered/v56/zip-tail.bin", "recovered/v43/fonts.bin")
+ASSETS = ("recovered/v56/zip-head.bin", "recovered/v56/zip-tail.bin", "recovered/v43/fonts.bin",
+          "recovered/v45/cpython-stdlib.bin", "recovered/v45/numpy-wheel.bin")
 
 
 def check(ok, message):
@@ -186,10 +187,18 @@ def build(out, commit):
     # Retire the external dispatch routes last. Neither queue-held predecessor is a release.
     overlay = COMPAT / "sites-only-worker"
     sites, final = out / "final-v68", out / "final-named"
+    lightweight = {}
     for source, target in ((bridge, sites), (candidate, final)):
         run(target.name + ".log", "bash", overlay / "build.sh", source, target)
         results[target.name] = inspect(target, target.name)
         assets(target)
+        log = target.name + "-lightweight.json"
+        run(log, "node", ROOT / "recovery/v45/test-legacy.mjs",
+            target / "dist/server", target / "recovered/v45")
+        raw = (out / log).read_bytes()
+        check(json.loads(raw) == LOCK["lightweight"], "lightweight WASI regression differs")
+        lightweight[target.name] = {"runtime": results[target.name]["runtime"],
+                                    "evidence_sha256": sha(raw)}
     run("retirement.log", "node", overlay / "test.mjs", sites, final)
     run("final-holds.jsonl", "node", COMPAT / "verify_queue_hold.mjs",
         sites, final, base, named, bridge, candidate)
@@ -210,6 +219,7 @@ def build(out, commit):
     clean(commit)
     report = {"scope": "offline_worker_memory_storage_real_wasi", "hosted_verified": False,
               "github_commit": commit, "builds": results, "named": proofs,
+              "lightweight": lightweight, "immutable_assets": LOCK["assets"],
               "holds_sha256": LOCK["holds_sha256"], "final_holds_sha256": LOCK["final_holds_sha256"]}
     (out / "evidence.json").write_text(json.dumps(report, indent=2) + "\n")
     return report

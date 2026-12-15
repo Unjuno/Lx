@@ -68,6 +68,23 @@ class LocalStage(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "mismatch"):
             stage.assets(self.root)
 
+    def test_lightweight_storage_is_independently_required(self):
+        expected = ("recovered/v45/cpython-stdlib.bin", "recovered/v45/numpy-wheel.bin")
+        self.assertEqual(set(stage.ASSETS), set(stage.LOCK["assets"]))
+        self.assertTrue(set(expected).issubset(stage.ASSETS))
+        with patch.object(stage, "ASSETS", expected):
+            with self.assertRaisesRegex(ValueError, "missing.*cpython-stdlib"):
+                stage.assets(self.root)
+            first = self.root / expected[0]
+            first.parent.mkdir(parents=True)
+            first.write_bytes(b"synthetic")
+            with patch.dict(stage.LOCK["assets"], {expected[0]: [9, stage.sha(b"synthetic")]}):
+                with self.assertRaisesRegex(ValueError, "missing.*numpy-wheel"):
+                    stage.assets(self.root)
+                (self.root / expected[1]).write_bytes(b"corrupt")
+                with self.assertRaisesRegex(ValueError, "mismatch.*numpy-wheel"):
+                    stage.assets(self.root)
+
     def test_refuse_existing_destination(self):
         with patch.object(stage, "clean"), self.assertRaises(FileExistsError):
             stage.build(self.root, "0" * 40)

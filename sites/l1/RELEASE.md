@@ -4,7 +4,7 @@
 
 ## 再現
 
-固定入力は `stage.lock.json` の6ビルド、R2相当の3オブジェクト、受付保留と出力の検証値です。復元チェーンに `801058c8ff4e4492f7699700694d8a25708c5ba1` で導入された[外部実行経路の撤去](../../recovery/library-compat/sites-only-worker/README.md)を最後に適用します。検証には、この手順を含むレビュー済みコミットを全ファイル取得し、その40桁のSHAを渡します。対象は L1 の `unjuno.chatgpt.site` suffix に固定しています。別の suffix では同じコードでもビルドが変わります。
+固定入力は `stage.lock.json` の6ビルド、R2相当の5オブジェクト、受付保留と出力の検証値です。復元チェーンに `801058c8ff4e4492f7699700694d8a25708c5ba1` で導入された[外部実行経路の撤去](../../recovery/library-compat/sites-only-worker/README.md)を最後に適用します。検証には、この手順を含むレビュー済みコミットを全ファイル取得し、その40桁のSHAを渡します。対象は L1 の `unjuno.chatgpt.site` suffix に固定しています。別の suffix では同じコードでもビルドが変わります。
 
 Node 24、Python 3.12、Git、Bash、GNU coreutils、tar、zstd が必要です。出力先はリポジトリの外の未作成パスにしてください。ネットワークを必要とする部分クローンは使いません。
 
@@ -32,6 +32,8 @@ python3 -B sites/l1/stage.py inspect final-named "$WORK/stage/final-named"
 | `final-named` | 外部実行経路なし、受付保留と名前付き出力を備えた本命候補 | `321c07b2` |
 
 [復元処理](../../recovery/restore-v68.sh)が固定ファイルを復元し、候補ごとに別の作業コピーをビルドします。`holds.jsonl` は従来の6方向、`final-holds.jsonl` は最終版2系統間と中間生成物からの計10方向について、受付保留を模擬ストレージ・ゲストで確認します。`retirement.log` は外部実行経路がなくなったことと、古い受付の保護を調べます。
+
+`final-v68-lightweight.json` と `final-named-lightweight.json` は、各版で軽量WASIのCPython 3.14.2、NumPy 2.4.6、正常な計算、標準ライブラリ欠損と破損ホイールの拒否を確認します。軽量版の2ファイルは科学計算用の3ファイルとは別です。計5ファイル（42,915,488バイト）はWorker本体に含めず、配備前に同じ保存先での一致も確認します。
 
 `held-named.jsonl` と `final-named.jsonl` は、それぞれ独立した記憶領域とローカルの実WASIで4出力、合計1 MiBの128分割読出し、次の計算への受渡し、異常系と履歴退避後の再取得を検査します。異なるビルドの結果や重複ジョブでは合格にしません。外部保存に相当するZIP先頭・末尾とフォントは個別の長さとSHA-256を照合します。ZIP末尾には出力側のサイズではなく、固定 `suffix_overlay.parts` の実際の保存サイズを使います。
 
