@@ -64,7 +64,7 @@ jobs:
           python3 -B dispatch/verify_text_result.py
           python3 -B recovery/parity/test_l1_parity.py -v
           python3 -B recovery/parity/fem/test_fem_p1.py -v
-          (cd dispatch && python3 -B -m unittest -v test_l1_inline)
+          (cd dispatch && python3 -B -m unittest -v test_l1_inline test_lx)
       - name: Test Linux host preflight without starting a guest
         run: python3 -I -S -B recovery/test_linux_cpu_host.py -v
       - name: Rehearse L1 checkpoint seal using synthetic data
