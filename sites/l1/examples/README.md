@@ -27,6 +27,10 @@ Live evidence, 2026-12-15 JST. The authorized owner-only Site ran these workload
 | [Fixed random-walk Metropolis](wasi_emcee_metropolis.py) | Exact emcee 3.1.6 ZIP; 20 warmup + 20 retained, 24 accepts/16 rejects; recomputed SHA-256 of all 160 retained bytes. Kernel reproduction, not PyMC compatibility. | 2.743 s; 186,137,210 |
 | [Web Mercator and rectangle intersection](wasi_webmerc_rectangle.py) | Legacy EPSG:4326→EPSG:3857 [111319.49079327357, 0] m and exact overlap 1; independent control at 49°N. Not generic CRS/GEOS/PROJ compatibility. | 2.889 s; 41,366,533 |
 | [Official ASE 3.25.0 Cu EMT](wasi_ase_cu_emt.py) | Old `bulk('Cu','fcc',a=3.6,cubic=True)` + EMT; four Cu atoms, E −0.02675507 eV, force zero at reported precision, MIC 2.54558441 Å, volume 46.656 Å³. | .726 s; 567,818,797 |
+| [Closed two-level state evolution](wasi_qubit_fixed.py) | Old constant H=σx/2 with initial state ∣0⟩ reproduces σz expectation [1,−1]; midpoint amplitudes and norm checked. Not the QuTiP solver API. | 1.451 s; 41,419,086 |
+| [Two-factor full factorial design](wasi_doe_fullfact_fixed.py) | All six ordered rows match the prior pyDOE3 `[2,3]` fixture, 96 canonical bytes. | .727 s; 41,870,578 |
+| [Classic Latin hypercube](wasi_doe_lhs_fixed.py) | Old pyDOE3 seed 4 fixture: all 24 coordinates and eight strata per column match, 192 canonical bytes. This does not import pyDOE3. | 2.172 s; 112,301,491 |
+| [Gaussian filter and numeric derivative](wasi_gaussian_fixed.py) | Fixed sigma=1 reflection and x² derivative at 2=4; five constant samples plus a boundary impulse checked. Uses NumPy, not the ndimage or numdifftools APIs. | 2.147 s; 102,659,255 |
 | Fixed Munkres 1.1.4 assignment | Same historical input and exact bundle `f7353079fc65cf6b2a05307da94657bbf2bb90488fcceeb0e4e66a2523bbf696`; minimum cost 9 | 2.735 s; 81,341,733 |
 
 Every row reached terminal success without a truncated stdout. The corresponding receipts were read by their original IDs, with the recorded attempt preserved. Times measure guest work, not queueing or network. Tests use synthetic data.
