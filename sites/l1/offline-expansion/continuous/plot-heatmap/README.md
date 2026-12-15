@@ -22,7 +22,7 @@ bytes but the same decoded RGBA digest.
 **Scope:** one archived, local CPython 3.15.2 WASI v56 test, not a hosted
 Sites result. No GUI, installation, network or external compute is needed
 inside the guest. This does not certify arbitrary chart types, image codecs
-or distributed packages. The historical [Agg canary](../../../../recovery/v43/matplotlib-canary.py)
+or distributed packages. The historical [Agg canary](../../../../../recovery/v43/matplotlib-canary.py)
 used a different line plot. This example computes a field rather than
 reusing that plot or its saved results.
 
