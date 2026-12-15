@@ -1,0 +1,26 @@
+{
+  "autostart": false,
+  "fuel_global_mutable_i32": true,
+  "instrumented": {
+    "functions": 34543,
+    "loop_headers": 75010
+  },
+  "max_fuel": 650000000,
+  "memory_pages": [
+    640,
+    1536
+  ],
+  "metered_bytes": 33695738,
+  "metered_sha256": "f24ffd11ca110521150101e81823a6305943456e2765ff49b4d1262e7aa468c7",
+  "previous_runs_replayed": 0,
+  "program_imports": {
+    "count": 43,
+    "fd_renumber_denied_errno": 76,
+    "identical_to_raw": true,
+    "loader_sha256": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5"
+  },
+  "raw_source_sha256": "39d66a65b3aa26d4b7f8b2ae8b258e572fcbc397a902f3a6b1018607b8fc9c86",
+  "source_sha256": "9cc2d650383cbd7c649461195fd8a66c0f008460d7b926e258e115b34a627bad",
+  "static_gate": "PASS_NO_GUEST",
+  "zip_sha256": "5b5769f8f255cb6ee2cf6ac0c07be4dea0220958cbf6ced6bb93acab5dc3e295"
+}
