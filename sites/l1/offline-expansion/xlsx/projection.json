@@ -1,0 +1,10 @@
+{
+  "added_entries": 197,
+  "added_inventory_sha256": "2c5e9e76b444627596beb2c252e739eae3047e906d53f1b51efa6a77e16e7f86",
+  "added_raw_bytes": 1158688,
+  "base_entries": 1733,
+  "base_sha256": "6c5c01c14bfffc7cbc2a7031b0806f40bef814069a5d9dc2eca417ef6bd58276",
+  "donor_sha256": "fe65b62b1742c8368a1b669bc8d11fd9ad85515efaa8d4456bb88aeaa6416be4",
+  "schema": "lx.test-stdlib-projection/v1",
+  "sha256": "c49f9af89766a5d5a7705414110f8cba8f1262df83ccc333a0bc8ed0d8f8221b"
+}

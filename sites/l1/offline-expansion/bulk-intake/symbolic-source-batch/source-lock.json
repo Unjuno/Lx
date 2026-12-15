@@ -1,0 +1,159 @@
+{
+  "schema": "lx.upstream_source_recipe/v1",
+  "branch_base": "264763f76943dd7d9b805a05a9b2c4278458a63f",
+  "scope": "Exact Git tags, selected tracked Python sources and upstream licenses. Any historical PyPI wheel metadata are references only. No declared dependency is implied present at runtime.",
+  "packages": [
+    {
+      "name": "cons",
+      "upstream": "https://github.com/pythological/python-cons",
+      "tag": "v0.4.7",
+      "commit": "9189904439f9aa1220139f9ee3fffb432996f29a",
+      "version": "0.4.7",
+      "source": "cons",
+      "license": "LGPL-3.0-text",
+      "licenses": [
+        "LICENSE.txt"
+      ],
+      "metadata_path": "pyproject.toml",
+      "metadata_git_blob": "307c2718352a2c79bd83a1f98c3e6f49d9439881",
+      "requires": [
+        "logical-unification>=0.4.0"
+      ],
+      "historical_wheel_pin": {
+        "filename": "cons-0.4.7-py3-none-any.whl",
+        "version": "0.4.7",
+        "bytes": 8603,
+        "sha256": "e38ee12cf703559ea744c94f725bee0e2329f32daf0249b49db1b0437cc6cb94",
+        "legacy_locks": [
+          "recovery/linux-cpu/science-extra-lock.json"
+        ]
+      }
+    },
+    {
+      "name": "etuples",
+      "upstream": "https://github.com/pythological/etuples",
+      "tag": "v0.3.10",
+      "commit": "04ebce26e9f2f3c13300bed81e183ac0bd92a7ed",
+      "version": "0.3.10",
+      "source": "etuples",
+      "license": "Apache-2.0",
+      "licenses": [
+        "LICENSE"
+      ],
+      "metadata_path": "pyproject.toml",
+      "metadata_git_blob": "3a82983cb08c72f03e33a2497724094ad9aa5d53",
+      "requires": [
+        "cons",
+        "multipledispatch"
+      ],
+      "historical_wheel_pin": {
+        "filename": "etuples-0.3.10-py3-none-any.whl",
+        "version": "0.3.10",
+        "bytes": 12201,
+        "sha256": "4408c7940ef06af52dbbea0954a8a1817ed5750ce905ff48091ac3cd3aeb720b",
+        "legacy_locks": [
+          "recovery/linux-cpu/science-extra-lock.json"
+        ]
+      }
+    },
+    {
+      "name": "logical-unification",
+      "upstream": "https://github.com/pythological/unification",
+      "tag": "v0.4.7",
+      "commit": "e9dc56fcb8db53c36c27116982b1b85d2e1f974f",
+      "version": "0.4.7",
+      "source": "unification",
+      "license": "BSD-3-Clause",
+      "licenses": [
+        "LICENSE.txt"
+      ],
+      "metadata_path": "pyproject.toml",
+      "metadata_git_blob": "9e7366d6649676fc7b59ff5e654956bd008c4167",
+      "requires": [
+        "toolz",
+        "multipledispatch"
+      ],
+      "historical_wheel_pin": {
+        "filename": "logical_unification-0.4.7-py3-none-any.whl",
+        "version": "0.4.7",
+        "bytes": 13469,
+        "sha256": "077f49e32693bc66a418f08c1de540f55b5a20f237ffb80ea85d99bfc6139c3b",
+        "legacy_locks": [
+          "recovery/linux-cpu/science-extra-lock.json"
+        ]
+      }
+    },
+    {
+      "name": "minikanren",
+      "upstream": "https://github.com/pythological/kanren",
+      "tag": "v1.0.5",
+      "commit": "48cc456d19e15754df697713365c20c45ec45e91",
+      "version": "1.0.5",
+      "source": "kanren",
+      "license": "BSD-3-Clause",
+      "licenses": [
+        "LICENSE.txt"
+      ],
+      "metadata_path": "pyproject.toml",
+      "metadata_git_blob": "f79fa090a50a1b8c88fd8246a2d1ff31ccbcd971",
+      "requires": [
+        "cons>=0.4.0",
+        "etuples>=0.3.1",
+        "logical-unification>=0.4.1",
+        "multipledispatch",
+        "toolz",
+        "typing_extensions"
+      ],
+      "historical_wheel_pin": {
+        "filename": "minikanren-1.0.5-py3-none-any.whl",
+        "version": "1.0.5",
+        "bytes": 24072,
+        "sha256": "22c24f4fdf009a56e30655787af45c90f0704bcc24e8d3e651378675b4bccb21",
+        "legacy_locks": [
+          "recovery/linux-cpu/science-extra-lock.json"
+        ]
+      }
+    },
+    {
+      "name": "multipledispatch",
+      "upstream": "https://github.com/mrocklin/multipledispatch",
+      "tag": "1.0.0",
+      "commit": "f91547f9936e5ed368ab151c1060ee7cfe67ab79",
+      "version": "1.0.0",
+      "source": "multipledispatch",
+      "license": "BSD-3-Clause",
+      "licenses": [
+        "LICENSE.txt"
+      ],
+      "metadata_path": "setup.py",
+      "metadata_git_blob": "d2a3a8bb951cc13e295dc9194705ff4314685552",
+      "requires": [],
+      "classification": "supplemental_dependency_not_a_new_legacy_pin",
+      "historical_wheel_pin": null
+    },
+    {
+      "name": "slicer",
+      "upstream": "https://github.com/interpretML/slicer",
+      "tag": "v0.0.8",
+      "commit": "d40d0358a501d6dc84dbfe942854c82d4182c152",
+      "version": "0.0.8",
+      "source": "slicer",
+      "license": "MIT",
+      "licenses": [
+        "LICENSE"
+      ],
+      "metadata_path": "setup.py",
+      "requires": [],
+      "historical_wheel_pin": {
+        "filename": "slicer-0.0.8-py3-none-any.whl",
+        "version": "0.0.8",
+        "bytes": 15251,
+        "sha256": "6c206258543aecd010d497dc2eca9d2805860a0b3758673903456b7df7934dc3",
+        "legacy_locks": [
+          "recovery/linux-cpu/analysis-lock.json"
+        ]
+      },
+      "metadata_git_blob": "72b3ec9c9e7e317f2ceff5cc0ee6d9f1061f9a92"
+    }
+  ]
+}
