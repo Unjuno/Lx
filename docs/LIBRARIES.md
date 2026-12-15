@@ -1,0 +1,16 @@
+# LXのライブラリと用途
+
+スナップショット: **Sites v70 / CPython 3.15.2 (WASI)**、実行ビルド `7ee6bae9`。所有者限定の本番MCPが返した `runner_capabilities` に基づきます。「同梱」はすべての関数を本番で検証したという意味ではありません。作業前に、接続先の能力一覧と使うAPIを確認してください。
+
+| 用途 | v70の同梱状況と範囲 |
+| --- | --- |
+| 数値計算、行列、検算 | **NumPy 2.5.4**。小さい内積を本番で確認。別の制限付き数値プロファイルは2.4.6で、汎用Pythonではありません。 |
+| 数式、任意精度、単位と誤差 | **SymPy 1.14.0**、**mpmath 1.3.0**、**Pint 0.25.2**、**uncertainties 3.2.3**。Pintのディスクキャッシュ不可。 |
+| 表データ、図、画像 | **pandas 3.1.0**：CSV・groupby、オプションI/Oエンジンやメモリマップなし。**matplotlib 3.11.2**：Agg、GUI・TeX・日本語フォントなし。**Pillow 13.0.0**：PNG/JPEG。**svgwrite 1.4.3**、**tabulate 0.10.0**。 |
+| 数値積分、線形代数、根探索、最適化 | **SciPy 1.18.1の一部のみ**：`linalg`、`sparse`、`special`、`integrate`、`optimize`、一部の窓関数、`cKDTree`（1ワーカー）、一部距離計算、`cluster.vq`。例：`solve`、`spsolve`、`quad`、`solve_ivp`、`brentq`、`fminbound`。`minimize`、`linprog`、`stats`、`fft`は非同梱。 |
+| 回帰、小さな分類、自動微分 | **scikit-learn 1.9.1の一部のみ**：密行列の `LinearRegression`、`DecisionTreeClassifier`、`OneHotEncoder`、`accuracy_score`、`confusion_matrix`、二値の `f1_score`。**Autograd 1.9.1** はNumPy向け。SciPy連携は未確認。 |
+| グラフ、テンソル操作、補助 | **NetworkX 3.7**（コアのみ）、**einops 0.8.2**・**opt_einsum 3.4.0**（NumPy）、**transforms3d 0.4.2**、**portion 2.6.3**、**sortedcontainers 2.4.0**、**array_api_compat 1.16.0**（オプションのバックエンドなし）。 |
+
+**対象外・未確認:** GPU、PyTorch、任意のネイティブライブラリ、実行時のpip、外部ネットワーク。JAX、SHAP、UMAP、HDBSCANや大きなモデルを本番で使えるとは確認していません。ローカルで検証した2変数Shapley計算は、SHAPライブラリの動作確認ではありません。
+
+[本番で何を実測したか](../sites/l1/production-acceptance-v70.md) · [エージェント向け運用手順](../AGENTS.md)
