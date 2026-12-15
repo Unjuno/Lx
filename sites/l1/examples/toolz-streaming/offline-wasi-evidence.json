@@ -1,0 +1,18 @@
+{
+  "scope": "local_wasi_legacy_project_mount_no_plot",
+  "wasm_sha256": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652",
+  "python_zip_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+  "dependency_sha256": "f8f0f097c2be0793d53796d09e3495c9bfb111f0cd289ffdf7b1a5fa0bbca7bc",
+  "original_source_sha256": "5b94c0570c1ab3052a66f38c60f5dbb0cbfdfd5758b6a387bc7fb5bf8681bea1",
+  "invoked_source_sha256": "62cc7b1df1fa30496496c505aed5ccd2c6570b3fe46a800251c3cc5ae53abf34",
+  "stdout_sha256": "4456959c087172eb6f2948b9b0de739c2b26553bb91801bcc95c66d76f948569",
+  "stdout_bytes": 237,
+  "exit_code": 0,
+  "stdout": "{\"at_cap_energy_ws\":23040000000,\"boundary_rejections\":4,\"empty_rows\":0,\"sample\":{\"batch_sizes\":[3,3,2],\"duration_s\":28,\"energy_ws\":172,\"groups\":{\"a\":[3,11,100,20],\"b\":[3,7,31,12],\"c\":[2,10,41,5]},\"order\":[\"a\",\"|\",\"b\",\"|\",\"c\"],\"rows\":8}}\n",
+  "stderr": "",
+  "termination": null,
+  "fuel_used": 69877505,
+  "language": "site-wasi-python",
+  "runtime": "site_worker",
+  "python_version": "3.15.2"
+}

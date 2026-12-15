@@ -1,0 +1,126 @@
+{
+  "schema": "lx.upstream-source-closure/v1",
+  "distribution": "toolz",
+  "source_release": "1.2.0",
+  "upstream": "https://github.com/pytoolz/toolz",
+  "commit": "451af60dec590a6010e2babdbf391ea8f815122f",
+  "license": "BSD-3-Clause",
+  "scope": "unmodified toolz Python source closure; no wheel metadata or bundled distribution claim",
+  "legacy_wheel_reference": {
+    "filename": "toolz-1.2.0-py3-none-any.whl",
+    "bytes": 60789,
+    "sha256": "890f820b1cb8152785aaf9386d8707770110809035800985ca65cb24ce1120ef",
+    "used_for_test": false
+  },
+  "archive": {
+    "bytes": 108164,
+    "sha256": "f8f0f097c2be0793d53796d09e3495c9bfb111f0cd289ffdf7b1a5fa0bbca7bc"
+  },
+  "members": [
+    {
+      "source": "toolz/__init__.py",
+      "member": "toolz/__init__.py",
+      "bytes": 543,
+      "blob_sha1": "f94d38986e5e7dee34a305d47536f2cd10f2a7d6",
+      "sha256": "f7d49e00a3888d25c2b691aae94aff3d87d55e65a38e1e9ad553fdc622129c8f"
+    },
+    {
+      "source": "toolz/_signatures.py",
+      "member": "toolz/_signatures.py",
+      "bytes": 20644,
+      "blob_sha1": "a14ca33af94f65d476f1d9a2325a16ccb7f2887b",
+      "sha256": "3e64c279860119baa807cade3940daa1e9bd8e121de29f626b7116f869807061"
+    },
+    {
+      "source": "toolz/compatibility.py",
+      "member": "toolz/compatibility.py",
+      "bytes": 997,
+      "blob_sha1": "28bef91dc80cbbe412da6d860904f23561705f3d",
+      "sha256": "822398730bf54da3960df07e0b624fda91482796195fd68fd6ce143f30909f0e"
+    },
+    {
+      "source": "toolz/dicttoolz.py",
+      "member": "toolz/dicttoolz.py",
+      "bytes": 8955,
+      "blob_sha1": "457bc2692862782e5b2db4dee16e3a123b19ba8d",
+      "sha256": "b04f3094634b7b385d9a446a07681073149bc1b3baf9cfb84956d8fb2163ba81"
+    },
+    {
+      "source": "toolz/functoolz.py",
+      "member": "toolz/functoolz.py",
+      "bytes": 33647,
+      "blob_sha1": "b4cacac45643a186d84d8a32537432a715e265af",
+      "sha256": "029b6879a9f4256e4c97a83619fa0953f3f6aaefcc738175150ac6c685e3cf66"
+    },
+    {
+      "source": "toolz/itertoolz.py",
+      "member": "toolz/itertoolz.py",
+      "bytes": 27800,
+      "blob_sha1": "05c36cca8ca1ebf242486ec4a3fbd578c6b3009a",
+      "sha256": "93e4d79bc7c6d68250657846454303ba95c0694c9ef165cb7a8e0bdf150711c6"
+    },
+    {
+      "source": "toolz/recipes.py",
+      "member": "toolz/recipes.py",
+      "bytes": 1256,
+      "blob_sha1": "89de88db2b46d9a50231ffdf18aa0aa280f051f0",
+      "sha256": "aff8fbd35520dbfa0ee1b1ee9e8cb5c62ce4d0dfa6f5007039bc8221326e1742"
+    },
+    {
+      "source": "toolz/utils.py",
+      "member": "toolz/utils.py",
+      "bytes": 139,
+      "blob_sha1": "1002c4649f8dc114f55e1169e3ad5ff23599e256",
+      "sha256": "24b957b7cc7f26a4957af98b64f9ede5b649b1d28c0498096f923095c7ce9ec7"
+    },
+    {
+      "source": "toolz/curried/__init__.py",
+      "member": "toolz/curried/__init__.py",
+      "bytes": 2700,
+      "blob_sha1": "356eddbd3ba311e4841b6baed4e50913b15075c4",
+      "sha256": "53f7749c594e5983750c97399f9276ad3a1ab8753b4047b8e42304d6344b4f56"
+    },
+    {
+      "source": "toolz/curried/exceptions.py",
+      "member": "toolz/curried/exceptions.py",
+      "bytes": 337,
+      "blob_sha1": "75a52bbbf27ee0779edcef942a58d9268c3eaf92",
+      "sha256": "df543d23e468f88300dde46e0c2e704905d0058969771a279c9af8169d21aae2"
+    },
+    {
+      "source": "toolz/curried/operator.py",
+      "member": "toolz/curried/operator.py",
+      "bytes": 515,
+      "blob_sha1": "5ffa2c3fce4d0c8b0ca4e6898de4bc6e830f4748",
+      "sha256": "6f700bd66102db994ec0917ef184fc7074341e8fe1822da3bca614278740ee1f"
+    },
+    {
+      "source": "toolz/sandbox/__init__.py",
+      "member": "toolz/sandbox/__init__.py",
+      "bytes": 68,
+      "blob_sha1": "0abda1cb427ed8f070a7f02e638f35191861013c",
+      "sha256": "cac01821a1913a96cdcb6fa56047a255f9490aa10e5fd31620700847d05ce800"
+    },
+    {
+      "source": "toolz/sandbox/core.py",
+      "member": "toolz/sandbox/core.py",
+      "bytes": 4327,
+      "blob_sha1": "5a5e66ba3b363499abcfe9611b970a22e71e2c5e",
+      "sha256": "90a6eb5f3a1a29433980e9b63624b88b52287251cc6082bb9b8736b7e13baab4"
+    },
+    {
+      "source": "toolz/sandbox/parallel.py",
+      "member": "toolz/sandbox/parallel.py",
+      "bytes": 2966,
+      "blob_sha1": "e47a12408af19cd06ef53f953c66e03c96f7e886",
+      "sha256": "045b5e798b9d471d654040280f1b169724823ebc891dd7257671e9c42aab6e37"
+    },
+    {
+      "source": "LICENSE.txt",
+      "member": "toolz/LICENSE.txt",
+      "bytes": 1492,
+      "blob_sha1": "eeb91b202ca96aebc14d8d1ea5630e6e6212711f",
+      "sha256": "053664057b295b2f0c1332291a77102f01a099d87926e449e08a117eea9660bf"
+    }
+  ]
+}
