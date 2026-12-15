@@ -1,0 +1,39 @@
+{
+  "attempt": "lx-qutip-convert-recovery-journal-2",
+  "scope": "sanitized observed receipt; object only; no link, import, guest or deployment",
+  "status": "wasm_object_verified",
+  "utc": "2026-12-15T23:04:27.742916Z",
+  "started_sha256": "f02a5608b335362bd51d086bb7b204e61bfcc86aa4b7a725005614e6323aedfa",
+  "terminal_sha256": "72b23f90c5de15b61d5239eb682148547ed54c84817ab7bf33f6a489d8019b23",
+  "source": {
+    "bytes": 21843,
+    "sha256": "9110eb68e9df471d5893d36db7882581836f884cc70ed0981b46b106f620489a"
+  },
+  "generated_cpp": {
+    "bytes": 1260045,
+    "sha256": "8a495a31f05cce477ea1e5b59ea0856f5fe8c5856e17317205f09b0703e85187"
+  },
+  "object": {
+    "bytes": 359386,
+    "sha256": "87c98bc4a12f4e6417da1258ceaf359e714425d4143896ea68f61ad2183468dc",
+    "initializer": "PyInit_convert",
+    "sections": [
+      "linking",
+      "reloc.CODE",
+      "reloc.DATA"
+    ]
+  },
+  "dispatch_rehashed_immediately_before_convert": "bdeca0f19fb511d985f9f2d4345c03ebe5a62cb08666d1733e9bb8c2582fdea8",
+  "prior_convert_journal_observed": false,
+  "exit_codes": {
+    "cython": 0,
+    "clang": 0,
+    "nm": 0
+  },
+  "limits": {
+    "cython_s": 45,
+    "clang_s": 45,
+    "nm_s": 5,
+    "per_file_bytes": 8388608
+  }
+}
