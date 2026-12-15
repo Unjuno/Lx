@@ -43,7 +43,7 @@ Live evidence, 2026-12-15 JST. The authorized owner-only Site ran these workload
 | [Named-input screened diffusion](screened-diffusion/screened_cg_rhs.md) | Two named inputs on a manufactured 32×32 grid; 47 iterations, relative residual 4.09×10⁻¹⁰. Read all 8,192 archived bytes back, matched SHA-256 and independent field (max error 1.686×10⁻⁹). Bounded reusable source; this test does not certify all sizes. | 5.200 s; 104,796,249 |
 | Fixed Munkres 1.1.4 assignment | Same historical input and exact bundle `f7353079fc65cf6b2a05307da94657bbf2bb90488fcceeb0e4e66a2523bbf696`; minimum cost 9 | 2.735 s; 81,341,733 |
 
-Every row reached terminal success without a truncated stdout. The corresponding receipts were read by their original IDs, with the recorded attempt preserved. Times measure guest work, not queueing or network. Tests use synthetic data.
+Every row reached terminal success without a truncated stdout. The corresponding receipts were read by their original IDs, with the recorded attempt preserved. Times exclude queueing and network. Where an archived-result example lists a lifecycle time (including the named-input diffusion solve), that interval is observed from the committed start to finish and includes result handling; it is not isolated guest compute time. Tests use synthetic data.
 
 For an agent, the [36-workflow catalog](CATALOG-36.md) is an immutable earlier snapshot; see also the [33-workflow](CATALOG-33.md), [28-workflow](CATALOG-28.md), [24-workflow](CATALOG-24.md) and [19-workflow](CATALOG.md) editions. The later additions above are documented in this matrix.
 
