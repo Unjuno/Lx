@@ -1,0 +1,51 @@
+{
+  "scope": "One offline metered LX guest; no Sites deployment or blanket CVXPY compatibility",
+  "source": "cvxpy/cvxpy@855923ca93d8d28342e2c6340bdbe3790981198f",
+  "source_lock": "19358979bb3a05e1150fe0c88d3152b3fb82431c76f0326588bbaa5757801393",
+  "builder": "481cbbc47679c961ba0dd9d8a0e49d5a437e1852b71115b484bbe526f01a92c4",
+  "build_receipt": "705b0e9bd9612f580b73ebe2bf7b6cadd3d5c69bff57d4aa07c9e6ac3ff14e39",
+  "runner": "1b03a531b9402e30f2e172abdea624cb507a49683b14a06a7b78b254701a1a65",
+  "fixture": "cd35c1e4e2f804ee988d7d60fd362e34fd43421444d3b280aceb28648be1aada",
+  "bundle": "3289ffc0378051d94210b8e4cdcc06ab7a3224b13088ac838d9c5fd54b5af29d",
+  "relocated_imports": {
+    "scipy.signal.convolve": "canon_backend.py: convolution callback",
+    "scipy.signal.fftconvolve": "tree_mat.py: conv_mul",
+    "scipy.stats.entropy": "quantum_rel_entr.py: numeric",
+    "ctypes.c_double and c_int": "daqp_qpif.py: DAQP.solve_via_data"
+  },
+  "static_checks": {
+    "upstream_blob_count": 347,
+    "baseline_members_unchanged": 1988,
+    "ast_equal_after_removing_matched_import": 4,
+    "host_analytic_certificate_exact": "PASS",
+    "host_reject_controls": 6
+  },
+  "predeclared": {
+    "api": "CVXPY Problem.solve(solver=cp.OSQP, canon_backend=cp.SCIPY_CANON_BACKEND)",
+    "versions": {
+      "cvxpy": "1.6.5",
+      "osqp": "1.0.4"
+    },
+    "required_solver_extension": "osqp.ext_builtin",
+    "status": "optimal",
+    "max_abs_certificate_error": 0.000001,
+    "oracle": {
+      "x": [
+        2,
+        4
+      ],
+      "objective": 5,
+      "inequality_dual": 2
+    },
+    "iteration_limit": 1000,
+    "exit_code": 0,
+    "termination": null,
+    "max_guest_ticks": 650000000,
+    "linear_memory_mib": 96,
+    "stdout_bytes": 4000,
+    "stderr_bytes": 2000,
+    "outer_timeout_s": 20,
+    "understood_unknown": "If no terminal receipt or process state is unclear, do not retry",
+    "failure_output": "One bounded JSON error record containing stage and last six frames"
+  }
+}
