@@ -1,0 +1,14 @@
+{
+  "scope": "exact fixture on archived local WASI; real bundled Autograd 1.9.1; PyTorch not loaded; no production",
+  "source_sha256": "7feab84d6fac5d645aec9c98a0ee189653ab6e5a8d620a769c2ab1e2ee9322ca",
+  "stdout_bytes": 294,
+  "stdout_sha256": "5beb280dedae7c46a312e2a7128dfcde8556fa2889fc09e7d9c538d135d56e2c",
+  "stdout": "{\"autograd\":\"1.9.1\",\"legacy\":{\"dtype\":\"float32\",\"gradient\":[[2.0,4.0],[6.0,8.0]],\"loss\":30.0,\"shape\":[2,2]},\"mixed\":{\"directional\":-27.0,\"dtype\":\"float64\",\"gradient\":[[-14.0,16.0],[14.0,4.0]],\"hvp\":[[86.0,-74.0],[-55.0,26.0]],\"loss\":34.0,\"shape\":[2,2]},\"scope\":\"matrix_backward_and_mixed_hvp\"}\n",
+  "fuel_used": 198092636,
+  "fuel_budget": 350000000,
+  "exit_code": 0,
+  "stderr_empty": true,
+  "shim_verified_count": 8,
+  "runtime_wasm_sha256": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652",
+  "runtime_zip_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1"
+}
