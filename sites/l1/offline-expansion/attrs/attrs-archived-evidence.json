@@ -1,0 +1,22 @@
+{
+  "scope": "older local archived WASI via readonly project ZIP; no hosted run",
+  "canonical_source_sha256": "ac97dc575efd4cc336b7fcc434e7c012d1b295c2bde8c9b28279547741ad4f68",
+  "adapted_source_sha256": "f0fc8b8660a05ea8c00229bae851a716ec5fa9ccced76681d9030db242e6f244",
+  "payload_sha256": "9b5b8ea908db7bfbac84116a7714d3f230988ae4dd00c8f91d654a537591ffe8",
+  "fuel_budget": 350000000,
+  "transitive_shim_files_verified": 8,
+  "runtime_wasm_sha256": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652",
+  "runtime_zip_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+  "stdout_bytes": 204,
+  "stdout_sha256": "42ff83c294451507f0e8803dd8918c1610fa82ee2d85fc162d81f7b3367b32e8",
+  "guest_result": {
+    "exit_code": 0,
+    "stdout": "{\"attrs\":\"26.1.0\",\"evolved\":{\"batch\":\"cal\",\"sensor\":{\"count\":7,\"name\":\"bench\"}},\"original\":{\"batch\":\"cal\",\"sensor\":{\"count\":3,\"name\":\"bench\"}},\"validator_rejections\":[\"bool\",\"above_range\",\"below_range\"]}\n",
+    "stderr": "",
+    "termination": null,
+    "fuel_used": 162281985,
+    "language": "site-wasi-python",
+    "runtime": "site_worker",
+    "python_version": "3.15.2"
+  }
+}
