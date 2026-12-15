@@ -1,0 +1,18 @@
+linked.wasm 62156145
+Original direct metering, without the previously timed-out optional optimizer
+raw-direct.wat 1025924144
+meter-direct.sh: line 29:   206 Killed                  timeout 85s python -B "$p/../.sites-checkout/fixtures/site-wasi/meter-wat.py" raw-direct.wat metered-direct.wat
+Full prior exact parity certificate accepted; applying shared original fuel instrumentation to pinned FFT virgin link
+Traceback (most recent call last):
+  File "meter-wat-stream-diagnostic.py", line 71, in <module>
+    meter(Path(sys.argv[1]),Path(sys.argv[2]))
+  File "meter-wat-stream-diagnostic.py", line 62, in meter
+    raise ValueError("missing final module closer")
+ValueError: missing final module closer
+Full prior exact parity certificate accepted; serial verified full WAT → unchanged shared meter → assembly
+complete-direct.wat: OK
+{'functions': 65859, 'loop_headers': 105192}
+metered.wasm 59621439
+3b078b16a22d3df651194cad9e05f2f19911c44fef87d8c5d09dfef85737a1c9  unmetered.wasm
+e307749493b2b4787940203edf423f7f6ee1edb705c803eb60a2414dfb0cbd2e  linked.wasm
+57725f4dbeb6cff303383e0ed5823f57bd3b3c0298b915ee5d8c8e65370a7db7  metered.wasm

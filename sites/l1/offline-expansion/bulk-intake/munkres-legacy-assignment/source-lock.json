@@ -1,0 +1,28 @@
+{
+  "upstream": "https://github.com/bmc/munkres",
+  "tag": "release-1.1.4",
+  "commit": "ac8af9e3b6093e4be8e3935829bc7d7fc45a84d2",
+  "version": "1.1.4",
+  "legacy_wheel": {
+    "name": "munkres",
+    "version": "1.1.4",
+    "filename": "munkres-1.1.4-py2.py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/90/ab/0301c945a704218bc9435f0e3c88884f6b19ef234d8899fb47ce1ccfd0c9/munkres-1.1.4-py2.py3-none-any.whl",
+    "sha256": "6b01867d4a8480d865aea2326e4b8f7c46431e9e55b4a2e32d989307d7bced2a",
+    "bytes": 7015
+  },
+  "members": [
+    {
+      "name": "munkres.py",
+      "blob": "2f2edbc575fcaeeaea4c2be86dc9410193b34fc0"
+    },
+    {
+      "name": "LICENSE.md",
+      "blob": "3aad37b8a0a3d589f6fc87be34925a604e5534ae"
+    },
+    {
+      "name": "setup.py",
+      "blob": "f3ead93e9fc24fd092a9b8af423f18f511197f81"
+    }
+  ]
+}

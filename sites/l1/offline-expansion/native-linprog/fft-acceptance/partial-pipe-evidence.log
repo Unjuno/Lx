@@ -1,0 +1,5 @@
+metered-shared.wat 621593993
+cbd6c56f8394b8bb089105de4f734fa39f33fe14a481d04e0e29a25269826031  metered-shared.wat
+                            end
+                                                        block  ;; label = @27
+                                                          local.get 1

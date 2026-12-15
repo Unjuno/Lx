@@ -1,0 +1,12 @@
+{
+  "comparison": "all section payloads identical except redundant DataCount",
+  "whole_file_byte_equal_after_dropping_reference_only_datacount": true,
+  "excluded_section_id": 12,
+  "excluded_section_bytes": 5,
+  "reference_data_segments": 19408,
+  "reference_sha256": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652",
+  "binary_reference_with_datacount_sha256": "8407ca7ca4ac795e08f002f99cc176728225dfb6060d7af69de493c9e1395489",
+  "validated_exec_sections_identical": true,
+  "reference_functions": 36911,
+  "reference_loops": 82242
+}

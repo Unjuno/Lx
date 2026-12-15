@@ -1,0 +1,33 @@
+{
+  "additions": {
+    "scipy/fft/__init__.py": "179e9c790cd3099e4c110146ea8924cb613cf3cc7288111571aaa61ac56e0a6a",
+    "scipy/fft/_backend.py": "cd75d48ed4b5743cbc306c32240c06e0b76f0df4b06bec7a52d01814c0fa6c74",
+    "scipy/fft/_basic.py": "9c34135d3b4c385336b709ed8389000836d324ca26bb83880dd73856d861bf1e",
+    "scipy/fft/_basic_backend.py": "79dd71754fe19520cc4963c9e774bb6bc939795e451624bec104597e335c1b8c",
+    "scipy/fft/_debug_backends.py": "465bf2ba764da9a0c3b08dfe23a407e86481cff7da4fa10de0e38d5acbccb51f",
+    "scipy/fft/_duccfft/LICENSE.md": "c254b2b5fd30ae3c89d36ba061730563b9760fca04f1b746a1b2c3157da2c789",
+    "scipy/fft/_duccfft/NOTICE-vendored-duccfft.md": "c254b2b5fd30ae3c89d36ba061730563b9760fca04f1b746a1b2c3157da2c789",
+    "scipy/fft/_duccfft/__init__.py": "2a6f2d9ae3ba21b77fd3d63c45931f6fc6a012858263af9c4f914a452e6ff30b",
+    "scipy/fft/_duccfft/basic.py": "ccfc7b2ebc2e47cd0232910230c40bd8d2ecc0e80277183a4af4995882b6b5a7",
+    "scipy/fft/_duccfft/helper.py": "0d9c409a6dcf9cdb85cbc67aa203f7b80907036b23735f1fdceb7af1268ee9c5",
+    "scipy/fft/_duccfft/realtransforms.py": "5ee42da9f742509a1f988b4dfe3dbca12782479152dadfd777a4eae6497a5b44",
+    "scipy/fft/_fftlog.py": "0ad87ca2164d5ed67c42eaca1be3996c8e55c5e25385cacf3ce8ca35ccc422c3",
+    "scipy/fft/_fftlog_backend.py": "9f540d0cbd4ff11e10fe37ae15ecef9e360d1688d1bf1096787eaf944e5bd40a",
+    "scipy/fft/_helper.py": "b4f6716e49421afc39e64cce559caefdd655941e00f18ffbfdb780b5f65c6f61",
+    "scipy/fft/_realtransforms.py": "44c54bf35b7cf923bf85da2aa679e8cbfeeb3970f7bc402fe756029421d97315",
+    "scipy/fft/_realtransforms_backend.py": "eb5de2df62c3713125f58bac1a1e5d7f89be1157fcc9528bda71f7ca23116b5e"
+  },
+  "candidate_entries": 2686,
+  "candidate_gz_bytes": 16922644,
+  "candidate_gz_sha256": "b4ae65c80a80c7bf134a2a473f6c93770dfb749b4f7e0c4fd23369e313191471",
+  "candidate_zip_bytes": 17167873,
+  "candidate_zip_sha256": "0de7855f5eee7fd9ea4c7bdefccd970d0a3b60b53079126ffdcfaf61b81a752d",
+  "previous_zip_bytes": 17133191,
+  "previous_zip_sha256": "83bf0c84bc7fcd23f26b7fc6cb35cb08490194ef91975382566252ce406d9634",
+  "unchanged_existing_entries": 2670,
+  "versions": {
+    "python_pack": "3.12.16",
+    "scipy": "1.18.1",
+    "zlib_pack": "1.4"
+  }
+}
