@@ -1,0 +1,119 @@
+{
+  "cases": [
+    {
+      "bytes": 8783,
+      "data": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          8,
+          9,
+          10,
+          11
+        ]
+      ],
+      "dims": [
+        "x",
+        "y"
+      ],
+      "fixture": "legacy-shape.nc",
+      "level": 4,
+      "sha256": "f6868cfa8a9a95e0298ea143d79cae4ca510143269597b48759291e1c54cd5e2",
+      "shape": [
+        3,
+        4
+      ],
+      "shuffle": true,
+      "sum": 66,
+      "superblock": 2,
+      "zlib": true
+    },
+    {
+      "bytes": 8789,
+      "data": [
+        [
+          -3,
+          2,
+          5,
+          7
+        ],
+        [
+          11,
+          -13,
+          17,
+          -19
+        ],
+        [
+          23,
+          -29,
+          31,
+          -37
+        ]
+      ],
+      "dims": [
+        "x",
+        "y"
+      ],
+      "fixture": "signed-synthetic.nc",
+      "level": 4,
+      "sha256": "4fdd844381ca736c30c4c13e158e2ed4e6e1ed7ebf708711cf12984c0262c538",
+      "shape": [
+        3,
+        4
+      ],
+      "shuffle": true,
+      "sum": -5,
+      "superblock": 2,
+      "zlib": true
+    },
+    {
+      "bytes": 6192,
+      "data": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          8,
+          9,
+          10,
+          11
+        ]
+      ],
+      "dims": [
+        "x",
+        "y"
+      ],
+      "fixture": "uncompressed-control.nc",
+      "level": 0,
+      "sha256": "64357b36b322c8abb21b32639a7fc085c1e14681180a2658bd156a4b1aa3a6d7",
+      "shape": [
+        3,
+        4
+      ],
+      "shuffle": false,
+      "sum": 66,
+      "superblock": 2,
+      "zlib": false
+    }
+  ],
+  "native_netcdf": "4.9.3 of Feb 14 2025 11:24:29 $"
+}

@@ -1,0 +1,89 @@
+{
+  "schema": "lx.sklearn-kmeans-build-inputs/v1",
+  "baseline": "264763f76943dd7d9b805a05a9b2c4278458a63f",
+  "target": {
+    "abi": "wasm32-wasip1",
+    "python_extension_suffix": ".cpython-315-wasm32-wasi.so",
+    "memory_limit_bytes": 100663296,
+    "l1_fuel_limit": 650000000,
+    "current_wasm": {
+      "sha256": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652",
+      "bytes": 44926129
+    }
+  },
+  "upstream_source_readback": {
+    "statements": "hash pins from the existing upstream download ledger, not a new full build",
+    "inputs": [
+      {
+        "artifact": "scikit_learn-1.9.1.tar.gz",
+        "sha256": "629cada3e33e2b9bf376cdc7614a47a4140b8aedc1d836579e359736fbd82977",
+        "url": "https://files.pythonhosted.org/packages/d2/eb/eaf5e07fcc0da7149b0e084f24e54edd7441b9a89ce7e034032ae97fe3a0/scikit_learn-1.9.1.tar.gz",
+        "current_local_availability": "missing"
+      },
+      {
+        "artifact": "Python-3.15.2.tar.xz",
+        "sha256": "8b5536d280142ecf6cdfe15d12a21ba1c65e300bbf7b28a8d0cdb849575797de"
+      },
+      {
+        "artifact": "wasi-sdk-34.0-x86_64-linux.tar.gz",
+        "sha256": "b761e3a0721dbae9c09a0059e5fdb2bf917d1b4a8a7b430fb3b5aafb0984b2c4"
+      },
+      {
+        "artifact": "numpy-2.5.4.tar.gz",
+        "sha256": "9a94cf751c9ad8ebaa835bcd3d40dacf8534ad086b88c38029b65123c7999d2a"
+      },
+      {
+        "artifact": "scipy-1.18.1.tar.gz",
+        "sha256": "52c4b7422442aba924d03ad4019852b08a92e64ea187b933135687bfe2747307"
+      },
+      {
+        "artifact": "OpenBLAS-0.3.34.tar.gz",
+        "sha256": "cd7e129868320cc2d033afa920e31202dfe0b8066a5b66661900ccc0f197dfed"
+      },
+      {
+        "artifact": "zlib-1.3.2.tar.gz",
+        "sha256": "bb329a0a2cd0274d05519d61c667c062e06990d72e125ee2dfa8de64f0119d16"
+      },
+      {
+        "artifact": "cython-3.3.0-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "sha256": "b447f6906e0555f05dc4742ef1f99091b1e5d9aa9f16616e772fbf9ff6271616"
+      },
+      {
+        "artifact": "meson-1.12.1-py3-none-any.whl",
+        "sha256": "930bc7542cbd9f57009e182fd014eba48cf1a0180a7b9006d2d32d8f168d8b02"
+      },
+      {
+        "artifact": "ninja-1.13.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "sha256": "65a24341b5ac09fcadcc37082660be40a94174e51a937fabf6e2cae26225fa2c"
+      }
+    ]
+  },
+  "build_steps": {
+    "setup": "existing matched L1 scikit-learn Meson cross-configuration; build.ninja not present",
+    "configure_script": "recovery/v47/l1-58-sklearn-linear.sh",
+    "targeted_module_pattern": "recovery/v49/l1-58-sklearn-tree.sh",
+    "static_link_script": "recovery/v49/l1-link-sklearn-tree.sh",
+    "shortest_missing_dependency": "sklearn.cluster._k_means_common",
+    "initial_archive_targets": [
+      "sklearn/cluster/_k_means_common",
+      "sklearn/cluster/_k_means_elkan",
+      "sklearn/cluster/_k_means_lloyd",
+      "sklearn/cluster/_k_means_minibatch"
+    ],
+    "does_not_establish_complete_link_closure": true
+  },
+  "evidence": {
+    "l1_builtin_probe_sha256": "8a8f7501ce4d605871e34097ca54da33c65945134b02fdca768f96f6c2dbb38c",
+    "official_upstream_zip_sha256": "fe65b62b1742c8368a1b669bc8d11fd9ad85515efaa8d4456bb88aeaa6416be4",
+    "official_upstream_kmeans_pyc_sha256": "71c80877dcead403e2eed4dbd925553723b96cf6ccd26f84a18bbb660d5e3d12",
+    "exact_guest_fixture_sha256": "dd7e9456ab6d5826edd626141814f01d6f00ee0c5f997ad983a4258206b4b0cd",
+    "attempted_separate_512m_reference": {
+      "scope": "not L1",
+      "outer_wall_timeout_s": 90,
+      "outer_exit_code": 124,
+      "report_bytes": 0,
+      "guest_outcome": "unobserved"
+    },
+    "actual_kmeans_on_l1": "blocked"
+  }
+}

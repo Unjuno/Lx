@@ -18,6 +18,9 @@ with this checkout.
 | Geographic TIFF | 16 Int16 pixels, EPSG:4326, first center (10.25,19.75) | [Independent GDAL read](../../examples/legacy-geotiff/gdal-verification.json) of the [guest TIFF](../../examples/legacy-geotiff/legacy-raster.tif) | Rasterio/GDAL in guest, generic CRS and TIFF |
 | Numeric TIFF | Independent official source ZIPs; uncompressed 4×5 uint16 → all 20 values | [ImageIO/tifffile](../bulk-intake/imageio-tiff/wasi-acceptance.json), constrained archived round-trip | Official wheels, native codecs, generic formats |
 
+| Compressed NetCDF4 read | Old schema, signed i4, 3×4 → values 0–11, sum 66, applied zlib | [Archived NetCDF4 reader](../netcdf4/wasi-acceptance.json) fixed real regenerated HDF5 inputs; independent C reader and raw zlib confirm | Original file, arbitrary HDF5, guest write/API |
+| Original sklearn KMeans | 4 old points, state=3 → two fixed centers and true package | [Exact-stage native registry](../native-kmeans/l1-kmeans-builtin-evidence.json) shows all four modules absent; the old host and separate larger reference are not LX passes | Native build and 96 MiB/650M actual run |
+
 For the next task provide only **Goal**, **Pass**, and **Handoff**. The
 handoff row records exact input identity, expected value or tolerance,
 actual measured result, an evidence link, and the boundary. Do not rerun

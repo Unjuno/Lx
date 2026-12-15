@@ -1,0 +1,1 @@
+{"centers":[[0.0,0.5],[10.0,10.5]],"engine":"sklearn.cluster._kmeans.KMeans","inertia":1.0,"labels":[0,0,1,1],"numpy":"2.3.5","profile":"native-host-not-lx","random_state":3,"scikit_learn":"1.8.0","scikit_learn_distribution":"1.8.0"}

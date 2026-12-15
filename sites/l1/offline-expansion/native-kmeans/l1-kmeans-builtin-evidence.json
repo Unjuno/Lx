@@ -1,0 +1,14 @@
+{
+  "scope": "exact L1-stage Wasm built-in registry under archived boot-only ZIP; no estimator execution or production",
+  "source_sha256": "f09618c368ea48202d964f4a68498d49d9e1440c3b9c32d47fa30982daa73d19",
+  "stdout_bytes": 302,
+  "stdout_sha256": "b7f3c79fa2cad85e4db55d97edef22122acc292a5f6d40fa073586d5ecf7b77f",
+  "stdout": "{\"builtin\":{\"scipy.cluster.vq._vq\":true,\"sklearn.cluster._k_means_common\":false,\"sklearn.cluster._k_means_elkan\":false,\"sklearn.cluster._k_means_lloyd\":false,\"sklearn.cluster._k_means_minibatch\":false,\"sklearn.tree._tree\":true,\"sklearn.utils._openmp_helpers\":true},\"kind\":\"lx.builtin-registration/v1\"}\n",
+  "fuel_used": 39919690,
+  "fuel_budget": 100000000,
+  "exit_code": 0,
+  "stderr_empty": true,
+  "shim_verified_count": 8,
+  "runtime_wasm_sha256": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652",
+  "runtime_zip_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1"
+}

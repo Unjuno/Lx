@@ -1,0 +1,15 @@
+{
+  "base": "6c5c01c14bfffc7cbc2a7031b0806f40bef814069a5d9dc2eca417ef6bd58276",
+  "members": {
+    "pyfive/__init__.py": "92278132d373bd2da9b9927bce20dd9e73aa2acc1b07dfa9b4c1e7c0f1d37031",
+    "pyfive/btree.py": "ebf6f7e97d5f2ae346810d12a19e0750990a0b3a10c227885ad2de9df4979a9b",
+    "pyfive/core.py": "a35d627de0ad3e9f3d32ed0da3806d142807c14bb484acf828cdab65d2962124",
+    "pyfive/dataobjects.py": "ec9f7232d832c6a2243765653aa8ee79d16135373ae45c5b76ce036557dd3032",
+    "pyfive/datatype_msg.py": "b351123d2158af74a40014cf77ebb2f98eaf2b5b63d40a182c0c3146d43dabaa",
+    "pyfive/high_level.py": "28918583af01c2542c8ab640aa34fc781e7f74619c78f49af1c35b9629b038bb",
+    "pyfive/misc_low_level.py": "bb4b8a017a86616b615d99d78ba0a849a235fb20acb8e579821169b217af72b9"
+  },
+  "original_files": 1733,
+  "pyfive_commit": "f693c130712371094f5bf92ec62bc9363f2c074c",
+  "sha256": "ddc2d57a498082cea15ac3ae46e1954889d18bc367d0cf18024e011cb28bd3ba"
+}
