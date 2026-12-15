@@ -1,0 +1,38 @@
+{
+  "scope": "Offline syntax check only: no object emission, link, module import or solve.",
+  "osqp_python": "a8b8eaefc3bb3bccaa992e2b2e456bd6cc8fcfaa",
+  "osqp": "236713ce9a56c182ac3230d52108f952afce1523",
+  "qdldl_required_for_link_not_built": "138fdac58b9cd1c4137ff1b99152c8108a6cff5b",
+  "source_blobs": {
+    "LICENSE": "999bae3fc54f9afbdaf1c5968f11044a9329c1a0",
+    "configure/osqp_configure.h.in": "e24cecd3984d11077677a05771d83026d2cf6f53",
+    "include/public/osqp.h": "62e1de011017d37a3022d26e8466079a7bde0b99",
+    "include/public/osqp_api_constants.h": "11eb3a8ec2f9dbce21ecd802017a60f74f764a2f",
+    "include/public/osqp_api_functions.h": "526ce76dc8651d4a1bb77dbb63395abf07d137f8",
+    "include/public/osqp_api_types.h": "94d8755205952d69a7eefd5e6c608e5c804eedd5",
+    "include/public/osqp_api_utils.h": "f9e9fbe342e693ba75d328332da80fb159e6f4ea",
+    "include/public/osqp_export_define.h": "7e813022b35792a469162bec440e32b5ee29744b",
+    "src/bindings.cpp.in": "4ceac544d289cdd4ed974ac317825b3528f0643c"
+  },
+  "host_files": {
+    "tools/wasi-sdk-34.0-x86_64-linux/bin/clang++": "061f88b9f4c48f3742434c2513d5038ab7fa4dc27abff5cb13b5eaedcb51d6ea",
+    "scipy-tools/pybind11/pybind11/include/pybind11/pybind11.h": "ba323b835ef91eb85342057db2353cbac3da9040eac9f0b83891a3ce66911a75",
+    "scipy-tools/pybind11/pybind11/include/pybind11/numpy.h": "a9bba1f0976acd7e7597daef1abd398a1e0b81213747278cffef6b325979fee1",
+    "Python-3.15.2/cross-build/wasm32-wasip1/pyconfig.h": "cd3cc769fbf9af8c64e327b6f0e24fb24ea44e375a047a661ae606b2b3ed2456",
+    "Python-3.15.2/Include/Python.h": "16a0a81c86d9483bab034b94686cdba00ce49ed7332e6409ce7177382b4516c5"
+  },
+  "target": "wasm32-wasip1",
+  "pybind11": "3.1.0",
+  "python": "3.15.2",
+  "abi_asserted_bytes": {
+    "pointer": 4,
+    "OSQPInt": 4,
+    "OSQPFloat": 8
+  },
+  "cpp_bytes": 67994,
+  "cpp_sha256": "d9e5ea85c232e8d593363ea5852794d143a61af8b877606ed79738bb3ce3d34d",
+  "config_sha256": "1e7326c61914eeb84a8f73062f3e4f5ca0e17bb47fea5b0143605d9b59085cbb",
+  "exit_code": 0,
+  "stderr_bytes": 0,
+  "elapsed_s": 10.184204322000028
+}

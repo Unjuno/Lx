@@ -1,0 +1,17 @@
+{
+  "defined": "PyInit_cpu_feature_guard",
+  "guard_object_bytes": 1185,
+  "guard_object_sha256": "02e9b2e11b264c776910c7ff8ff270f9d1a8b6a7b69629b35a0514c9e150f226",
+  "guest_calls": 0,
+  "linked": false,
+  "revision": "c8032a9904eeb2410995425f817929f507fe22d5",
+  "target": "wasm32-wasip1",
+  "unresolved": [
+    "PyModule_Create2",
+    "_Py_NoneStruct",
+    "__indirect_function_table",
+    "__memory_base"
+  ],
+  "utils_exit": 1,
+  "utils_first_diagnostic": "<stdin>:22:10: fatal error: 'nanobind/nanobind.h' file not found"
+}

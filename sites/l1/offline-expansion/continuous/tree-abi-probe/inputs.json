@@ -1,0 +1,40 @@
+{
+  "source": {
+    "filename": "lightgbm-4.6.0.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/68/0b/a2e9f5c5da7ef047cc60cef37f86185088845e8433e54d2e7ed439cce8a3/lightgbm-4.6.0.tar.gz",
+    "digests": {
+      "blake2b_256": "680ba2e9f5c5da7ef047cc60cef37f86185088845e8433e54d2e7ed439cce8a3",
+      "md5": "35c499b5ff697a91cf5ffce0af26e4aa",
+      "sha256": "cb1c59720eb569389c0ba74d14f52351b573af489f230032a1c9f314f8bab7fe"
+    },
+    "size": 1703705
+  },
+  "toolchain": {
+    "release": "wasi-sdk-34",
+    "name": "wasi-sdk-34.0-x86_64-linux.tar.gz",
+    "sha256": "b761e3a0721dbae9c09a0059e5fdb2bf917d1b4a8a7b430fb3b5aafb0984b2c4",
+    "compiler": "clang version 23.1.0-wasi-sdk (https://github.com/llvm/llvm-project 895aa2c896ada719451be2e3673c83da8ddf1141)",
+    "target": "wasm32-wasip1",
+    "release_url": "https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-34/wasi-sdk-34.0-x86_64-linux.tar.gz"
+  },
+  "alternative_xgb_source": {
+    "filename": "xgboost-3.0.2.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/29/42/e6abc9e8c65033e5ff4117efc765e3d670c81c64ebd40ca6283bf4536994/xgboost-3.0.2.tar.gz",
+    "digests": {
+      "blake2b_256": "2942e6abc9e8c65033e5ff4117efc765e3d670c81c64ebd40ca6283bf4536994",
+      "md5": "1fa4db990317acb42dbf1934d790e1f5",
+      "sha256": "0ea95fef12313f8563458bbf49458db434d620af27b1991ddb8f46806cb305a5"
+    },
+    "size": 1159083
+  },
+  "native_pins": {
+    "LightGBM 4.6.0/src/io/tree.cpp": "0d5f59647140af32ddcb342a4780b0f6945df37eafe5abe3bfa12fb9278f33ba",
+    "LightGBM 4.6.0/include/LightGBM/tree.h": "40f4ea25d8bc082c84de2c9b8b1534878a1ab893c232da383ef9df4aa4d83fb2",
+    "LightGBM 4.6.0/src/c_api.cpp": "2117b97c301f0d565159cca968d161e7a8c1981bfdae57eb098cc37fa85d80e7",
+    "XGBoost 3.0.2/cpp_src/src/predictor/cpu_predictor.cc": "39177e17c7aff57e7a02420dd93e4b86b5b475f6583e26870b8973926bfa470b",
+    "XGBoost 3.0.2/cpp_src/include/xgboost/collective/socket.h": "b43a5c39ed6f23ba4ea0ca8b08009a4c25f18b91d8098eac89683cb7ed158f89",
+    "SDK/share/wasi-sysroot/lib/wasm32-wasip1/eh/libunwind.a": "7f54f7d31f7c31cf7921b7ea1c4addda6c72771eecf33a34cf491d8033d2feb9",
+    "model.txt": "26c6a1dd1d10372f726855a50870287345aa589ba12b6f857ea773cd3f4d6100",
+    "probe.cc": "18c09c2679c6490a9708a23edcf76795b6ffd5f02dac620e9572e9b228ee8744"
+  }
+}

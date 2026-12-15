@@ -1,0 +1,49 @@
+{
+  "scope": "static component and linker probe; no guest execution",
+  "input_manifest_sha256": "614bd26330759eeaf04773cda23c6d8bc35d28019cfdf5689a39e66116e41022",
+  "lightgbm": {
+    "syntax_only": {"src/io/tree.cpp": 0, "src/c_api.cpp": 0},
+    "link_attempts": [
+      {
+        "id": "P10",
+        "flags": "default exception configuration",
+        "script_sha256": "bed93913fec5ff50e2320573e7f5d5136df1d4eff5bdeb7db9822ae39a635b5e",
+        "status": "FAIL",
+        "exit_code": 1,
+        "linker_undefined": ["__cxa_allocate_exception", "__cxa_throw"]
+      },
+      {
+        "id": "P11",
+        "flags": "-fwasm-exceptions",
+        "script_sha256": "01d4d3641d3be69213b2cf7e2e8d6fefdcab041cf11a263af0b747d48c306e04",
+        "status": "FAIL",
+        "exit_code": 1,
+        "linker_undefined": ["__cpp_exception", "_Unwind_RaiseException"]
+      },
+      {
+        "id": "P13",
+        "flags": "-fwasm-exceptions -lunwind -Wl,--max-memory=16777216",
+        "script_sha256": "d066ac02d82077c8ac4223279fb7d5d3726da8527665443adecab2788fca400d",
+        "generated_model_include_sha256": "377d0af666de4fcc50711b708cc92ad15f8a11c073905b12ab7f9c9f4ffad226",
+        "status": "UNCERTAIN",
+        "exit_code": null,
+        "reason": "Worker connection lost before terminal. On reconnect the generated include was present but no tree.wasm was observed.",
+        "automatic_replay": false,
+        "wasm_sha256": null
+      }
+    ],
+    "llvm_nm_defined_in_eh_libunwind": ["_Unwind_RaiseException", "__cpp_exception"],
+    "oracle_input": [0, 1, 2, 3],
+    "host_oracle_only": [0.29524500072002413, 0.29524500072002413, 0.7047549992799756, 0.7047549992799756]
+  },
+  "xgboost": {
+    "translation_unit": "src/predictor/cpu_predictor.cc",
+    "probe_script_sha256": "fba7f8eec9cb4e24fba8ad50a817bb230201e3a679293c71a5fe27998b9b4962",
+    "header": "include/xgboost/collective/socket.h",
+    "undeclared_identifiers": {"341": "SO_ERROR", "402": "SO_RCVTIMEO", "412": "SO_SNDBUF"},
+    "status": "FAIL",
+    "exit_code": 1
+  },
+  "guest_execution": false,
+  "production": false
+}

@@ -6,8 +6,8 @@ Across all 114 names, the records below support **36 imports**, **35 with a pack
 
 ## Read the table
 
-- **Legacy** is the version requested by the [four original locks](https://github.com/Unjuno/Lx/tree/eb36f74e482edd41fbb5911754a28160037a12a3/recovery/linux-cpu). All four Git blob IDs and all 150 lock entries matched the [historical crosswalk][inv]; normalized name, version, filename and wheel SHA-256 give 114 unique pins. The 19 priority names appear first. Distribution names follow the locks (PyTorch = `torch`, XGBoost = `xgboost-cpu`, UMAP = `umap-learn`).
-- **Packaging** records the LX version in the cited profile. B = [v70 built-in][arc], B* = explicit subset, D = optional mounted v70 dependency, Z = separate archived source or dependency bundle, C = archived compiled package. A **slice** is extracted source only; **probe** is a staged but unsuccessful test. **pin** and **ABI** mean only a legacy universal or platform-specific wheel pin is credited, respectively, not an LX package. Neither proves incompatibility with every possible port.
+- **Legacy** is the version requested by the [four original locks](https://github.com/Unjuno/Lx/tree/eb36f74e482edd41fbb5911754a28160037a12a3/recovery/linux-cpu). All four Git blob IDs and all 150 lock entries matched the [historical crosswalk][inv]; normalized name, version, filename and wheel SHA-256 give 114 unique pins. The 19 priority names appear first. Of 35 package operations, 28 match the legacy version label; this does not establish identical artifacts. Distribution names follow the locks (PyTorch = `torch`, XGBoost = `xgboost-cpu`, UMAP = `umap-learn`).
+- **Packaging** records the LX version in the cited profile. B = [v70 built-in][arc], B* = explicit subset, D = optional mounted v70 dependency, Z = separate archived source or dependency bundle, C = archived compiled package. A **slice** is extracted or ported source, not a package installation; **probe** is a staged but unsuccessful test. **pin** and **ABI** mean only a legacy universal or platform-specific wheel pin is credited, respectively, not an LX package. Neither proves incompatibility with every possible port.
 - **Import** and **API** mark actual package import and actual package operation, respectively. L = local WASI; 70 or 71 = that owner-only hosted version. The columns show selected positive evidence, not every invocation. **Hosted** repeats the hosted scope explicitly; 70i = dependency import only. A dash means no qualifying evidence in this review, not a failed run. A substitute, native host oracle, model export, or isolated source slice never earns the original package a check.
 - These are historical records, not a live probe. Check the [exact runtime pairs][profiles] and [missing runtime assets][offline] before attempting reproduction. In particular, the offline classifier and statistical profiles are **not** additions to the deployed Site.
 
@@ -18,20 +18,20 @@ Across all 114 names, the records below support **36 imports**, **35 with a pack
 | sympy | 1.14.0 | B 1.14.0 | L | L | – | [Polynomial factorization, integral 25/12 and 80-digit root][sym]. |
 | pandas | 2.2.3 | B 3.1.0 | L | L | – | [Seven-row left join, groups and nullable sums][pd]. |
 | torch | 2.7.1+cpu | probe | – | – | – | [PyTorch import][adprobe]: ctypes unavailable. [Autograd matrix][ad] is an alternative. |
-| jax | 0.5.3 | probe | – | – | – | [JAX import][adprobe]: missing jaxlib.cpu_feature_guard. [Autograd gradient][70] is separate. |
+| jax | 0.5.3 | probe | – | – | – | [JAX import][adprobe]: missing jaxlib.cpu_feature_guard. [Autograd Hessian][autograd] is separate. |
 | scikit-learn | 1.6.1 | B* 1.9.1 | L,70 | L,70 | 70 | [One-hot + held-out tree][70]. Offline only: [KMeans][km], [binary logistic regression][lr]. |
 | xgboost-cpu | 3.0.2 | ABI | – | – | – | [Offline export inference][tree], not XGBoost training. [Residual stumps][boost] are separate. |
 | lightgbm | 4.6.0 | ABI | – | – | – | [Offline export inference][tree] only; no booster import or training. |
 | pymc | 5.23.0 | slice 5.23.0 | – | – | – | [NormalProposal and metrop_select][bayes] in an LX loop, not PyTensor or pm.sample. |
 | numpyro | 0.18.0 | slice 0.18.0 | – | – | – | [R-hat and HPDI][bayes], not JAX or SVI. [Variational objective][70] is a substitute. |
-| cvxpy | 1.6.5 | probe | – | – | – | Import stopped at scipy.signal (receipt `d8695dba…`). [Bounded LP/QP][70] does not use CVXPY. |
-| qutip | 5.2.0 | slice 5.2.0 | – | – | – | PreSetWiener and Verner 7 table only (receipt `3626e81a…`); [closed evolution][70] uses math. |
+| cvxpy | 1.6.5 | probe | – | – | – | [Import probes][cvx] stopped at scipy.signal, then scipy.stats. [Bounded LP/QP][70] does not use CVXPY. |
+| qutip | 5.2.0 | slice 5.2.0 | – | – | – | [PreSetWiener and Verner 7 table][qd] only; [closed evolution][70] uses math. |
 | ase | 3.25.0 | D 3.25.0 | 70 | 70 | 70 | [Official Cu EMT subset][70]: four atoms, −0.02675507 eV. |
 | pyscf | 2.8.0 | ABI | – | – | – | [H₂ STO-3G][70] uses stdlib; observed energy, local byte reference only. |
 | scikit-fem | 11.0.0 | D 11.0.0 | 70 | 70 | 70 | [Original P1 solve][70]: 289 DOF, L² error 0.00537749. [New offline example][heat] uses a renamed basis slice. |
 | shap | 0.47.2 | slice 0.47.2 | – | – | – | [TreeSHAP functions][tree] under another module name. [Original fixed forest][70] used a separate implementation. |
 | umap-learn | 0.5.7 | slice 0.5.7 | – | – | – | [Fuzzy graph][bayes] with supplied neighbours, no layout or JIT. [96-row pipeline][70] is separate. |
-| hdbscan | 0.8.40 | slice 0.8.40 | – | – | – | [Precomputed validity][bayes] with supplied labels, not fit. [Three clusters][70] are separate. |
+| hdbscan | 0.8.40 | slice 0.8.40 | – | – | – | [Unlabelled fit][hdbfit] in lx_dense, not the estimator API. [Validity][bayes] uses supplied labels. |
 | affine | 3.0.1 | D 3.0.1 | 70 | 70 | 70 | [Raster pixel centers and inverse][70]. |
 | alembic | 1.20.1 | pin | – | – | – | – |
 | arviz | 0.21.0 | pin | – | – | – | [Shortest-interval arithmetic][70] only. |
@@ -89,7 +89,7 @@ Across all 114 names, the records below support **36 imports**, **35 with a pack
 | numcodecs | 0.17.1 | ABI | – | – | – | – |
 | opt-einsum | 3.4.0 | B 3.4.0 | 70 | 70 | 70 | [Integer contraction, all 80 values][70]. |
 | optuna | 4.3.0 | pin | – | – | – | [Four-trial grid][70] only. |
-| osqp | 1.0.4 | ABI | – | – | – | CVXPY probe stopped before OSQP import or solve. |
+| osqp | 1.0.4 | ABI | – | – | – | [Both CVXPY probes][cvx] stopped before OSQP import or solve. |
 | packaging | 26.4 | Z, D 26.4 | L,70 | L | 70i | [Requirement markers][wave]; [Patsy imports packaging][70]. |
 | partd | 1.4.2 | pin | – | – | – | – |
 | patsy | 1.0.3 | D 1.0.3 | 70 | 70 | 70 | [3×2 design matrix][70]; separate [1.0.2 case][pa]. |
@@ -138,8 +138,9 @@ The [baseline](https://github.com/Unjuno/Lx/tree/ab0d7f263c59285465bec51ac31cbc1
 - **New layered conduction.** [Pinned thermal receipt][heat], stdout SHA-256 `d2154160…`. Series resistance gives 16 W and the seven column temperatures 10, 12, 18, 26, 27, 29, 30 °C. A separate dual-strip flux balance on all 35 nodal values gave maximum error 3.59e−13 K, maximum interior residual 6.05e−12 W or less, boundary rates +16 and −16 W, and Dirichlet integral 320 W·K. The reference basis was extracted under a different namespace.
 - **New tree inference.** [Four exported models][tree], stdout SHA-256 `1686a710…`. Independent leaf-path weighting and exhaustive feature permutations checked 26 scores and 70 contributions including bias. Maximum absolute differences versus the guest: 1.20e−7 for scores, 4.45e−16 for contributions. Versus native references: 1.20e−7 and 2.18e−7, respectively. This tests export inference and the extracted algorithm, not a full SHAP installation or LX training on either booster.
 - **Bayesian and exploratory kernels.** [Saved results][bayes], stdout SHA-256 `984f59c1…`. Two chains of 20 retained samples give R-hat 1.158418 and split R-hat 1.153277. The minimum-width 80% interval by the saved index convention is [−0.41618, 0.55116]. This is not evidence of convergence. Cluster scores weighted by their sizes reproduce both totals, with noise included in the denominator. Independent fuzzy unions matched all 36 graph entries within 5.97e−8.
-- **Damped qubit.** Offline receipt SHA-256 `3626e81a…`, stdout `909c0f4e…`. Analytic amplitude damping and cumulative phase shifts match four states to 1.24e−13 in complex entries and 1.01e−13 in purity; final purity 29/32. The solver is separate from QuTiP.
-- **Import boundaries.** The [torch/JAX probe][adprobe] exited normally because it caught the errors; both imports were blocked. The CVXPY probe (`d8695dba…`, code `e85d02b1…` including the two-line project import prefix) exited 1 before solving. These are bounds for particular staged source trees and runtime pairs, not universal impossibility claims.
+- **Unlabelled dense fit.** [Two HDBSCAN port fixtures][hdbfit], receipt `559795c4…`. Both regenerated input digests, three groups of 32, and the noise masks (0 or 3 outliers) match. An independent all-pairs minimax path calculation matched all six persistence values to 4.45e−16 and both membership sums to 1.43e−14 using compensated summation. All 96 saved individual memberships agree within rounding; the 99-row case saves only their sum. This check applies to the separated, unsplit fixture groups.
+- **Damped qubit.** [Offline receipt][qd] SHA-256 `3626e81a…`, stdout `909c0f4e…`. Analytic amplitude damping and cumulative phase shifts match four states to 1.24e−13 in complex entries and 1.01e−13 in purity; final purity 29/32. The solver is separate from QuTiP.
+- **Import boundaries.** The [torch/JAX probe][adprobe] exited normally because it caught the errors; both imports were blocked. [Autograd 1.9.1][autograd], outside the original 114, returned loss 149/16, gradient (67/4, −13/4) and Hessian ((57/2, −3), (−3, 29/2)), independently verified by analytic differentiation. [Both CVXPY probes][cvx] (`d8695dba…`, `e4a5f522…`; same prefixed code `e85d02b1…`) exited 1 before solving. These are bounds for particular staged source trees and runtime pairs, not universal impossibility claims.
 
 [70]: ../../examples/catalog-v70-38.json
 [71]: ../../production-acceptance-v71.md
@@ -178,3 +179,7 @@ The [baseline](https://github.com/Unjuno/Lx/tree/ab0d7f263c59285465bec51ac31cbc1
 [tree]: native-tree-ml/
 [bayes]: bayes-exploratory-kernels/
 [adprobe]: autodiff-source-boundary/receipt.json
+[hdbfit]: hdbscan-dense-fit/
+[autograd]: autograd-nonlinear/receipt.json
+[cvx]: cvxpy-osqp/
+[qd]: qt-damped-components/damped-terminal.json
