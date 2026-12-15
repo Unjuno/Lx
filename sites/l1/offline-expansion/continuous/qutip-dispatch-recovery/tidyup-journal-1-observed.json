@@ -1,0 +1,13 @@
+{
+  "scope": "observed QuTiP 5.2.0 tidyup Cython-only phase; no object or guest",
+  "attempt": "tidyup-journal-1",
+  "status": "blocked_before_clang",
+  "started_sha256": "3346f20a07ad898e7300a3fa34d5ab0c4e2ed107ab1e3f4800e33ab996fdb6e3",
+  "terminal_sha256": "0109c4b19ed9721b09819ba1c04c333e76274148767a35e8543f88ef9617d7dd",
+  "source_sha256": "e81c264b0f6ecf0c4bc28f852dba108f8ae87db2b504018b5cf3f9b0e1d629f8",
+  "generated_cpp_sha256": "025e3218636077adcc303f4032077ec7c48e99d427ed1cff356427cdc7c24d74",
+  "cython_exit": 0,
+  "clang_started": false,
+  "reason": "Cython depfile lists scipy.linalg/__init__.pxd but omits cython_blas.pxd; the generated C++ names the original declaration and zcopy capsule. A separate validation would be needed before using the retained C++.",
+  "retained_original_blas_declaration_sha256": "9474f9b84246a25a446892917b9bd90b90cd2e8c5f4e1fa364381bcbfbaeab2a"
+}
