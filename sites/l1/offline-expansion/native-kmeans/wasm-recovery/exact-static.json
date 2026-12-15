@@ -1,0 +1,24 @@
+{
+  "candidate_bytes": 57189096,
+  "candidate_sha256": "0dbcff23143643751e658dc87a10aa9f998667e7c7644a226de20903072a0819",
+  "changed_section_ids": [
+    3,
+    6,
+    7,
+    10
+  ],
+  "fuel_initial_value": 5000000,
+  "function_entry_hooks_independently_checked": 53425,
+  "guest_instantiated": false,
+  "guest_memory_cap_bytes": 100663296,
+  "imports_unchanged": 43,
+  "initial_pages": 640,
+  "kmeans_fit_run": false,
+  "loop_hook_count_from_body_deltas": 96360,
+  "max_pages": 1536,
+  "meter_helper_bytes_exact": true,
+  "original_exports_preserved": true,
+  "original_sha256": "94e4bf9a0bee61247223f275fe922e82684960e23cf5f82fe4b829cf6ed059f6",
+  "runner_default_fuel_limit_unchanged": 650000000,
+  "scope": "statically checked only; no workload"
+}

@@ -1,0 +1,31 @@
+{
+  "added_file": "sklearn/metrics/_lx_pairwise_full.pyc",
+  "added_member_sha256": "5c4bd8e687777cfee3e0ff2157e495207a4c40954dd4a7913873967b4c07a309",
+  "baseline_sha256": "7e70ecf12328a7f7026fee3695ececf596727f310254aef23573efcae9fb1ea3",
+  "byte_identical_independent_process_outputs": true,
+  "changed_members": {
+    "sklearn/cluster/__init__.pyc": {
+      "after": "ca2d8154ded1a674e9a82120f5e039d528bed1012fb9746297de0773ba249507",
+      "before": "0c1e3539cdf4893903598729632ffc6266742f83b043598ee6fe113f52ec0bfc"
+    },
+    "sklearn/metrics/__init__.py": {
+      "after": "39d48ec48fde303eea98420a0035104bf331ef58bbb05016561dd79c5ad37176",
+      "before": "41fc8b9299b7115531eafe96f2e8709fc6b43ad19a1101a08d342e6e799b80cc"
+    },
+    "sklearn/metrics/pairwise.pyc": {
+      "after": "62db345e53e93b450a6f64ea9cda2e51c837f3800e130d32f841cfb24c07557e",
+      "before": "5c4bd8e687777cfee3e0ff2157e495207a4c40954dd4a7913873967b4c07a309"
+    }
+  },
+  "delta_bytes": 40324,
+  "estimator_sha256": "4eac941f6aee8df980f3cc9ed4a24d70a32da06d5be854383feaa06387e16cdb",
+  "guest_starts": 0,
+  "overlay_bytes": 33429007,
+  "overlay_sha256": "12b6144deae974f6a89187b250455fdf76fb45093639d92ce83692579246decf",
+  "present_original_names": 5486,
+  "production_action": false,
+  "retained_raw_original_file_region_bytes": 32973241,
+  "retained_unrelated_files_content_and_metadata_exact": 5483,
+  "wasm_changed": false,
+  "zip_crc": "all_pass"
+}

@@ -1,0 +1,21 @@
+Recovering the two previously accepted byte strings, not executing a guest
+HiGHS thin-archive 176 object digests captured
+Registration check: all 133 mapping+init symbols preserved, exactly three added
+prior-hash-locked/registration.json: OK
+prior-hash-locked/python-lib-candidate.zip: OK
+prior-hash-locked/python-lib-candidate.zip.gz: OK
+python-lib-candidate.zip: OK
+python-lib-candidate.zip.gz: OK
+Exact historical Python ZIP recovered; native relink next
+HiGHS thin-archive 176 object digests captured
+Registration check: all 133 mapping+init symbols preserved, exact original 133 plus prior three and one new FFT registration; original uarray was already present
+weak duplicates: 163 archives, 18968 weak names, 0 unreviewed, 0 stale patterns
+Static native link passed; JIT execution still forbidden until original meter applied
+linked.wasm: OK
+Exact historical stripped Wasm input recovered; serial metering next
+complete-direct.wat: OK
+{'functions': 65859, 'loop_headers': 105192}
+metered.wasm: OK
+lx-highs-fft-57725f4d.wasm.gz: OK
+lx-highs-fft-0de7855f.zip.gz: OK
+RECOVERY_PASS: both exact previously verified bits recovered and statically validated; zero guest dispatches.

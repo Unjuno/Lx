@@ -1,0 +1,99 @@
+{
+  "baseline_sha256": "7e70ecf12328a7f7026fee3695ececf596727f310254aef23573efcae9fb1ea3",
+  "candidate_bytes": 33429007,
+  "candidate_sha256": "12b6144deae974f6a89187b250455fdf76fb45093639d92ce83692579246decf",
+  "changed_members": {
+    "sklearn/cluster/__init__.pyc": "ca2d8154ded1a674e9a82120f5e039d528bed1012fb9746297de0773ba249507",
+    "sklearn/metrics/__init__.py": "39d48ec48fde303eea98420a0035104bf331ef58bbb05016561dd79c5ad37176",
+    "sklearn/metrics/pairwise.pyc": "62db345e53e93b450a6f64ea9cda2e51c837f3800e130d32f841cfb24c07557e"
+  },
+  "classification_exports_preserved": [
+    "accuracy_score",
+    "confusion_matrix",
+    "f1_score"
+  ],
+  "cluster_public_exports_preserved": [
+    "DBSCAN",
+    "HDBSCAN",
+    "OPTICS",
+    "AffinityPropagation",
+    "AgglomerativeClustering",
+    "Birch",
+    "BisectingKMeans",
+    "FeatureAgglomeration",
+    "KMeans",
+    "MeanShift",
+    "MiniBatchKMeans",
+    "SpectralBiclustering",
+    "SpectralClustering",
+    "SpectralCoclustering",
+    "affinity_propagation",
+    "cluster_optics_dbscan",
+    "cluster_optics_xi",
+    "compute_optics_graph",
+    "dbscan",
+    "estimate_bandwidth",
+    "get_bin_seeds",
+    "k_means",
+    "kmeans_plusplus",
+    "linkage_tree",
+    "mean_shift",
+    "spectral_clustering",
+    "ward_tree"
+  ],
+  "estimator_fit_executed": false,
+  "exact_upstream_euclidean_functions": [
+    "_euclidean_distances",
+    "_euclidean_distances_upcast",
+    "_find_floating_dtype_allow_sparse",
+    "_return_float_dtype",
+    "check_pairwise_arrays",
+    "euclidean_distances"
+  ],
+  "function_dependencies": {
+    "_euclidean_distances": [
+      "_euclidean_distances_upcast"
+    ],
+    "_euclidean_distances_upcast": [],
+    "_find_floating_dtype_allow_sparse": [
+      "_return_float_dtype"
+    ],
+    "_return_float_dtype": [],
+    "check_pairwise_arrays": [
+      "_find_floating_dtype_allow_sparse"
+    ],
+    "euclidean_distances": [
+      "_euclidean_distances",
+      "check_pairwise_arrays"
+    ]
+  },
+  "genuine_import_symbols": [
+    "_fill_diagonal",
+    "_find_matching_floating_dtype",
+    "_is_numpy_namespace",
+    "_max_precision_float_dtype",
+    "_modify_in_place_if_numpy",
+    "check_array",
+    "gen_batches",
+    "get_namespace",
+    "get_namespace_and_device",
+    "issparse",
+    "math",
+    "np",
+    "row_norms",
+    "safe_sparse_dot",
+    "validate_params"
+  ],
+  "git_pairwise_sha256": "5dea05d1237d57d62f5235af78a3dec1b4f27c239c0adc3c2088a7eaf409600e",
+  "original_estimator_member_sha256": "4eac941f6aee8df980f3cc9ed4a24d70a32da06d5be854383feaa06387e16cdb",
+  "preserved_full_pairwise_fallback_sha256": "5c4bd8e687777cfee3e0ff2157e495207a4c40954dd4a7913873967b4c07a309",
+  "production_action": false,
+  "python_zip_member_count": 5487,
+  "same_function_ast": true,
+  "scope": "independent local candidate overlay on exact v59",
+  "scoped_pairwise_sha256": "335a9e4f5febeb08fba143b3df0ce14f0ce25325414fe7b04c7f2e9b2ee85403",
+  "selected_euclidean_math_ast_unchanged": true,
+  "unchanged_archive_members": 5483,
+  "version": "1.9.1",
+  "wasi_wasm_changed": false
+}
