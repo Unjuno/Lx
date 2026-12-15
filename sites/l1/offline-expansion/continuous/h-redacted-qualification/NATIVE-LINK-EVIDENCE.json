@@ -1,0 +1,66 @@
+{
+  "schema": "lx.h.native-link-evidence.v1",
+  "verdict": "hold",
+  "stages": [
+    {
+      "role": "recorded_narrow_unstripped_link",
+      "bytes": 55454644,
+      "logged_modules": 41,
+      "log_sha256": "db6f419df2c10c97fe2ef7576cfd8ade1e9bbf52db35f90308c3e2001ae6cab1",
+      "sha256": null,
+      "availability": "not_found_by_exact_size_in_workspace",
+      "is_h_parent": "unproven"
+    },
+    {
+      "role": "retained_narrow_stripped_candidate",
+      "bytes": 28518772,
+      "sha256": "199e0da3e34aa63172c9295283d84fd12625f1ee585f08bdd920a219b8e54f23",
+      "is_h_parent": "unproven"
+    },
+    {
+      "role": "retained_sizeopt_intermediate",
+      "bytes": 26214189,
+      "sha256": "76f9136539bf543fb45ec78cc9a1180c7dc57b220b5dedcb277f082f24ca2825",
+      "lineage": "filename_only"
+    },
+    {
+      "role": "retained_abi_pre_meter",
+      "bytes": 26934418,
+      "sha256": "93be471644804c61c25a373c353e33fabc0ad2cabb4d5aa31b4bec82e024c107",
+      "code_functions": 24453,
+      "data_segments": 15582,
+      "custom_sections": 0
+    },
+    {
+      "role": "retained_final_metered",
+      "bytes": 27280433,
+      "sha256": "bb878c60818deec9fc1fccbba1879b1a72ace341633ad28131740086095d2066",
+      "code_functions": 24454,
+      "data_segments": 15582,
+      "custom_sections": 0,
+      "raw_metered_copy_hash_equal": true
+    }
+  ],
+  "retained_wat_sha256": {
+    "abi_before_meter": "7d539ef9fb799ed722871d40deffae3ba3097ba7e593d3b7230e44ad6c9af474",
+    "after_meter": "e7137937291aa27be7e8ea5627cab1e342ff44747c25c8568437f877db2e8e0e"
+  },
+  "optimizer_logs_bytes": [
+    0,
+    0
+  ],
+  "actual_linked_objects": [],
+  "predecessor_archive_log": {
+    "sha256": "1f2856864edf3d87cea744a2ed207b50205c828c101ae1ab1ea32e7dbb1dc040",
+    "archives_named": 76,
+    "previously_rehashed": 69,
+    "qualifies_h": false
+  },
+  "first_missing_dependency": "Historical H input to size optimization, identified by byte hash and exact linker response plus retained-member map (or reproducible link and optimization sequence). The narrow link image is a candidate predecessor only.",
+  "next": "Find contemporaneous linker response and map, or reproduce exact final bytes from a traceable pre-strip link while recording resolved archive/member hashes; then map those members to pinned source and notices. No guest required.",
+  "gates": {
+    "published": false,
+    "guest_started": false,
+    "notice_closure": false
+  }
+}
