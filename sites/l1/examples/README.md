@@ -22,6 +22,7 @@ Live evidence, 2026-12-15 JST. The authorized owner-only Site ran these workload
 | [Bounded UMAP → HDBSCAN](wasi_umap_hdbscan_fixture.py) | Same legacy synthetic input; 80 epochs, output 96×2, trustworthiness .9426373, 3 clusters, ARI 1, noise 0. Legacy trustworthiness was .9500710, so neither bit parity nor library/API equivalence is claimed. | .671 s; 416,583,748 |
 | [Fixed normal variational objective](wasi_normal_vi.py) | Same Gaussian objective from the old NumPyro fixture; analytic and searched optimum agree: mean .25, variance .5, ELBO −1.328012123485. Not a NumPyro/JAX runtime. | .619 s; 393,071,049 |
 | [Two-stage calibration](calibration/README.md) | Fit 12 points and preserve 2 named files. A new job without the original measurements reused their exact bytes to compute 3 prediction intervals and flag 1 outside; 808-byte validation matched the independent oracle. | 2 jobs; 46,249,999 + 46,263,918 |
+| [Fixed ArviZ HDI workload](wasi_hdi_shortest.py) | Old ArviZ 0.21.0 shortest-interval fixture returns [0,8] for [0,…,9]; tie and irregular/singleton cases checked. Not ArviZ package parity. | 2.657 s; 41,348,795 |
 | Fixed Munkres 1.1.4 assignment | Same historical input and exact bundle `f7353079fc65cf6b2a05307da94657bbf2bb90488fcceeb0e4e66a2523bbf696`; minimum cost 9 | 2.735 s; 81,341,733 |
 
 Every row reached terminal success without a truncated stdout. The corresponding receipts were read by their original IDs, with the recorded attempt preserved. Times measure guest work, not queueing or network. Tests use synthetic data.
