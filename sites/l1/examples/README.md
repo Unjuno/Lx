@@ -11,6 +11,7 @@ Live evidence, 2026-12-15 JST. The authorized owner-only Site ran these workload
 | [Binary logistic regression](wasi_logistic.py) | Fits a new small model; held-out probabilities [.9,.5,.1,.5] and loss .425009 | 0.605 s; 103,094,338 |
 | [Unequal-variance Welch test](wasi_welch.py) | Two-sided p=.037432832625; fractional degrees of freedom; invariance and invalid-input checks | 2.076 s; 145,501,494 |
 | [Two-sensor coherence](wasi_coherence.py) | Coherence 1 at common 8 Hz and 0 for the phase-alternating 24 Hz component | 2.148 s; 132,774,499 |
+| [2D finite-element Poisson solve](wasi_fem_2d.py) | Same mesh and quadrature as the old Linux fixture: 289 DOFs, L² error .00537749, old result bytes identical | .624 s; 373,548,449 |
 | Fixed Munkres 1.1.4 assignment | Same historical input and exact bundle `f7353079fc65cf6b2a05307da94657bbf2bb90488fcceeb0e4e66a2523bbf696`; minimum cost 9 | 2.735 s; 81,341,733 |
 
 Every row reached terminal success without a truncated stdout. The corresponding receipts were read by their original IDs, with the recorded attempt preserved. Times measure guest work, not queueing or network. Tests use synthetic data.
