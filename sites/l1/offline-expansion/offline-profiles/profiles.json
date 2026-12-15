@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "scope": "offline_known_fixture_only",
+  "evidence_commit": "8b799f88ef2001baf7cfcf63fcc9d6b44758a4eb",
+  "shim_sha256": {
+    "dist/debug.js": "a91848ee180529e2a60c05dfb9584cad19cd4e1c6f391fdb76a938bcae4c0328",
+    "dist/fd.js": "9e82e1fc1bfd3e3573f64349dc42b4b624ed61d24e5c553f2bb4d041444f166c",
+    "dist/fs_mem.js": "85dbc9e0ee784d9ff8b55452644e00bf7058e32355aab974f8b71d7d85772324",
+    "dist/fs_opfs.js": "4b96aaeb5ac5986cf802cbf22b975c656682d22a38248160c96fc2ded5644869",
+    "dist/index.js": "7e2fd52ee3f728bb0b1d6e449724e0f13e3d586bb25bde6e02a66366175b5605",
+    "dist/strace.js": "ece435d3784d928d02bff4d015b7cb686f8c06de8536ff9f8ebc38a8f403a3be",
+    "dist/wasi.js": "168eb977a826f75ab0c39f9322f78cc58dbd5b233019ad1d6a7e940af8a7c4aa",
+    "dist/wasi_defs.js": "0db0f42ba330749a7b05095ea1fd0ff63fd2b30e84cead30fe4c28359d15f194",
+    "package.json": "4025e157abfadd44037158899001a4ea0407651c2ee9c8a9f51d5c9d0ecf613c"
+  },
+  "profiles": [
+    {
+      "id": "K",
+      "artifacts": {
+        "wasm": {
+          "bytes": 57189096,
+          "sha256": "0dbcff23143643751e658dc87a10aa9f998667e7c7644a226de20903072a0819"
+        },
+        "python_zip": {
+          "bytes": 33429007,
+          "sha256": "12b6144deae974f6a89187b250455fdf76fb45093639d92ce83692579246decf"
+        },
+        "runner": {
+          "sha256": "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83"
+        }
+      },
+      "fuel_ceiling": 650000000,
+      "memory_ceiling_bytes": 100663296
+    },
+    {
+      "id": "S",
+      "artifacts": {
+        "wasm": {
+          "bytes": 59621439,
+          "sha256": "57725f4dbeb6cff303383e0ed5823f57bd3b3c0298b915ee5d8c8e65370a7db7"
+        },
+        "python_zip": {
+          "bytes": 17167873,
+          "sha256": "0de7855f5eee7fd9ea4c7bdefccd970d0a3b60b53079126ffdcfaf61b81a752d"
+        },
+        "runner": {
+          "sha256": "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83"
+        }
+      },
+      "fuel_ceiling": 650000000,
+      "memory_ceiling_bytes": 100663296
+    },
+    {
+      "id": "T",
+      "artifacts": {
+        "wasm": {
+          "bytes": 59621439,
+          "sha256": "57725f4dbeb6cff303383e0ed5823f57bd3b3c0298b915ee5d8c8e65370a7db7"
+        },
+        "python_zip": {
+          "bytes": 17168097,
+          "sha256": "17e4ab661d118734e07537a1113f74bebb1fdeaa1f06d87e392cfe861e48a79e"
+        },
+        "runner": {
+          "sha256": "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83"
+        }
+      },
+      "fuel_ceiling": 650000000,
+      "memory_ceiling_bytes": 100663296
+    },
+    {
+      "id": "I",
+      "artifacts": {
+        "wasm": {
+          "bytes": 33695738,
+          "sha256": "f24ffd11ca110521150101e81823a6305943456e2765ff49b4d1262e7aa468c7"
+        },
+        "python_zip": {
+          "bytes": 15190176,
+          "sha256": "5b5769f8f255cb6ee2cf6ac0c07be4dea0220958cbf6ced6bb93acab5dc3e295"
+        },
+        "runner": {
+          "sha256": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5"
+        }
+      },
+      "fuel_ceiling": 650000000,
+      "memory_ceiling_bytes": 100663296
+    }
+  ],
+  "workloads": [
+    {
+      "id": "sklearn-kmeans-4point-fit-predict",
+      "profile_id": "K",
+      "acceptance": "local_wasi_terminal_pass",
+      "one_guest_combined": false,
+      "source_sha256": "b574196f80313b5ce73524a2546559ee7d577da83584f16a88c0616e85605f3d",
+      "receipt_path": "sites/l1/offline-expansion/native-kmeans/reviewed-fit/kmeans-reviewed-fit-terminal.json",
+      "receipt_sha256": "9328441e17ba1ae788be6dcd33cfa4a1cd6f870b2d8872ab8e005064c5ab1c78"
+    },
+    {
+      "id": "scipy-highs-legacy-lp",
+      "profile_id": "S",
+      "acceptance": "local_wasi_terminal_pass",
+      "one_guest_combined": false,
+      "source_sha256": "0eb9ed06005d70de5be0b60075dd18ac760d2de6bb475d1657e8d30c00c96f50",
+      "receipt_path": "sites/l1/offline-expansion/native-linprog/fft-acceptance/lp-result.log",
+      "receipt_sha256": "b0aa8c020357546ae7da1700482f1e1afa9fdab3bd6eaa39030a05c4ea22f2bb"
+    },
+    {
+      "id": "scipy-duccfft-fixed-suite",
+      "profile_id": "S",
+      "acceptance": "local_wasi_terminal_pass",
+      "one_guest_combined": false,
+      "source_sha256": "d016ac5263a020724a689e35116c9593fdc60724f2f696347c86e925470324e2",
+      "receipt_path": "sites/l1/offline-expansion/native-linprog/fft-probe/fft-result.json",
+      "receipt_sha256": "8b240026b22766c92ce509e40f00c7200a7658bd3f3d43c493b278dd47aefcce"
+    },
+    {
+      "id": "scipy-highs-status-suite",
+      "profile_id": "S",
+      "acceptance": "local_wasi_terminal_pass",
+      "one_guest_combined": false,
+      "source_sha256": "3e259b129bed18e4abfc010e084f2dca26dbc7efaacf4453c7a11ad596df067e",
+      "receipt_path": "sites/l1/offline-expansion/native-linprog/status-probe/highs-status-result.json",
+      "receipt_sha256": "01b58b6b0eab3554190584fad72605a18a5ebde8dfcabf9231bb34a2b870c7e1"
+    },
+    {
+      "id": "scipy-ckdtree-3d-topk",
+      "profile_id": "T",
+      "acceptance": "local_wasi_terminal_pass",
+      "one_guest_combined": false,
+      "source_sha256": "d22f0e0833974965039891d0d5fdc93cf161a274ab2470f669f31da8e2fd3fdc",
+      "receipt_path": "sites/l1/offline-expansion/native-scipy/ckdtree-new-3d/knn-3d-result.json",
+      "receipt_sha256": "e937b3caf15f96da29c1ed5322f04d4dc6927180bd6fe603ca3b0d389ba481f6"
+    },
+    {
+      "id": "scipy-combined-lp-fft-ckdtree",
+      "profile_id": "T",
+      "acceptance": "local_wasi_terminal_pass",
+      "one_guest_combined": true,
+      "source_sha256": "43b1ab71e0c8f15853ef9c1697d1188a6b9057855604ca5d0e4dbe95d9d6e5e3",
+      "receipt_path": "sites/l1/offline-expansion/native-scipy/combined-native/combined-result.json",
+      "receipt_sha256": "e73284887fa8477239e7b34f45f8e8c54f2662992421d76fc576fd72b99a7aa7"
+    },
+    {
+      "id": "scipy-interp1d-linear",
+      "profile_id": "I",
+      "acceptance": "local_wasi_terminal_pass",
+      "one_guest_combined": false,
+      "source_sha256": "9cc2d650383cbd7c649461195fd8a66c0f008460d7b926e258e115b34a627bad",
+      "receipt_path": "sites/l1/offline-expansion/scipy-interp/metered-linear-acceptance/guest-terminal.json",
+      "receipt_sha256": "54058f910a4399abe09b44b9eb79ffe033b30ba9257265dbf2667417e00eeedf"
+    }
+  ],
+  "unsupported": [
+    "unknown workload IDs and free-form Python",
+    "new Sites or hosted submissions",
+    "automatic reruns of missing-terminal jobs",
+    "original unoverlaid v59 KMeans",
+    "previous unmetered interpolation and non-linear interpolation",
+    "separate highspy, scipy.stats and MILP",
+    "archived matrix rows not explicitly enrolled; see accompanying README",
+    "generic library/API support, arbitrary input or profile mixing"
+  ]
+}

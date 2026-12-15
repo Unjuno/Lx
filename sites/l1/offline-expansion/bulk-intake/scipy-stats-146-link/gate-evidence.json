@@ -1,0 +1,9 @@
+{
+  "archive_gate": "weak duplicates: 173 archives, 18978 weak names, 0 unreviewed, 0 stale patterns",
+  "baseline_entries": 137,
+  "candidate_entries": 146,
+  "compiled_inittab_sha256": "23cf28ca675a12287f6b9f5e8dfcac2a1e1505176c2093c07c9fe4c3b2320402",
+  "input_files": 416,
+  "link_input_manifest_sha256": "f6fe6c981dba1ddc66f7e69ada8bc7b651ce61c47417723ecbea69039b3b544d",
+  "no_guest": true
+}

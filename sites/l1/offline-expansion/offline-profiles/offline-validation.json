@@ -1,0 +1,66 @@
+{
+  "evidence_commit": "8b799f88ef2001baf7cfcf63fcc9d6b44758a4eb",
+  "scope": "offline identity-only; no WebAssembly compile/instantiate or job submission",
+  "node": "v24.24.0",
+  "unit_tests": 7,
+  "guest_starts": 0,
+  "manifest_sha256": "f3104dee193ad9470c00359580c3a8510181143dd64b519cef592979604153a7",
+  "negative_cases": [
+    {
+      "case": "cross",
+      "error": "artifact_size_mismatch",
+      "guest_execution": false,
+      "role": "python_zip"
+    },
+    {
+      "case": "mutation",
+      "error": "artifact_hash_mismatch",
+      "guest_execution": false,
+      "role": "python_zip"
+    }
+  ],
+  "positives": [
+    {
+      "artifacts_verified": 13,
+      "profile": "K",
+      "selector_output_sha256": "6a18c3d74b44bbf839dab043e82da1c1a9298a870e7b1e20d0cbf5fcd882658e",
+      "workload": "sklearn-kmeans-4point-fit-predict"
+    },
+    {
+      "artifacts_verified": 13,
+      "profile": "S",
+      "selector_output_sha256": "e52cec5facd7e1017b7ca60955fa9d3ce2c5c152ff2ec1a8c13c021435aff592",
+      "workload": "scipy-highs-legacy-lp"
+    },
+    {
+      "artifacts_verified": 13,
+      "profile": "S",
+      "selector_output_sha256": "7ca69ba4a50aa45059b109f0b078d4fd49f396debf26cf32ab775626e22450d7",
+      "workload": "scipy-duccfft-fixed-suite"
+    },
+    {
+      "artifacts_verified": 13,
+      "profile": "S",
+      "selector_output_sha256": "a3232e1a6c019d3e25cd4129a1e15a54c4ed4de6d0bc4927aa2ac7feca2985a3",
+      "workload": "scipy-highs-status-suite"
+    },
+    {
+      "artifacts_verified": 13,
+      "profile": "T",
+      "selector_output_sha256": "107215f7b06f856ed6c75d6abad44f15d10a5876eeab6230756e6f5de54c373a",
+      "workload": "scipy-ckdtree-3d-topk"
+    },
+    {
+      "artifacts_verified": 13,
+      "profile": "T",
+      "selector_output_sha256": "cf3c6435c17b8f7a4ff22877ebe54f73b0e209960b721c106977d31eff1442e8",
+      "workload": "scipy-combined-lp-fft-ckdtree"
+    },
+    {
+      "artifacts_verified": 13,
+      "profile": "I",
+      "selector_output_sha256": "edad25cfc465ba3bc67a7aff85c36d86cda0cfd51d831f31ee097014fe935ec8",
+      "workload": "scipy-interp1d-linear"
+    }
+  ]
+}

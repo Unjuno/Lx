@@ -1,0 +1,29 @@
+{
+  "no_guest": true,
+  "previous_inputs_unchanged": true,
+  "resource_flags": [
+    "-z",
+    "stack-size=16777216",
+    "-Wl,--stack-first",
+    "-Wl,--initial-memory=41943040",
+    "-fwasm-exceptions",
+    "-Wl,--max-memory=100663296"
+  ],
+  "unmetered_bytes": 99379854,
+  "unmetered_sha256": "85c8112099fbebbce9987123ff6d624eac77b3593aa8ed9e9f74d1b78097f656",
+  "verified_init_symbols": [
+    "PyInit__ansari_swilk_statistics",
+    "PyInit__bglu_dense",
+    "PyInit__biasedurn",
+    "PyInit__core",
+    "PyInit__highs_options",
+    "PyInit__qmc_cy",
+    "PyInit__qmvnt_cy",
+    "PyInit__sobol",
+    "PyInit__stats",
+    "PyInit_levyst",
+    "PyInit_pyduccfft",
+    "PyInit_rcont",
+    "PyInit_unuran_wrapper"
+  ]
+}
