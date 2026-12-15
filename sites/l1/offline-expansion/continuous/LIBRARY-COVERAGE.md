@@ -2,12 +2,12 @@
 
 **Seven of the 19 requested libraries have a recorded computation using the actual library:** NumPy, SciPy, SymPy, pandas, scikit-learn, ASE and scikit-fem. Five of those seven have a hosted v70 computation. Only NumPy among the 19 is directly evidenced on v71 in the [targeted acceptance][71]. This is not a claim about what else might run.
 
-Across all 114 names, the records below support **36 imports**, **35 with a package operation** and **10 with a hosted v70 package operation**. Two further hosted imports were dependency checks only. This is an evidence count across different versions and runtime pairs, not the contents of one install, exact Linux parity, or a completion percentage.
+Across all 114 names, the records below support **38 imports**, **37 with a package operation** and **10 with a hosted v70 package operation**. Two further hosted imports were dependency checks only. This is an evidence count across different versions and runtime pairs, not the contents of one install, exact Linux parity, or a completion percentage.
 
 ## Read the table
 
-- **Legacy** is the version requested by the [four original locks](https://github.com/Unjuno/Lx/tree/eb36f74e482edd41fbb5911754a28160037a12a3/recovery/linux-cpu). All four Git blob IDs and all 150 lock entries matched the [historical crosswalk][inv]; normalized name, version, filename and wheel SHA-256 give 114 unique pins. The 19 priority names appear first. Of 35 package operations, 28 match the legacy version label; this does not establish identical artifacts. Distribution names follow the locks (PyTorch = `torch`, XGBoost = `xgboost-cpu`, UMAP = `umap-learn`).
-- **Packaging** records the LX version in the cited profile. B = [v70 built-in][arc], B* = explicit subset, D = optional mounted v70 dependency, Z = separate archived source or dependency bundle, C = archived compiled package. A **slice** is extracted or ported source, not a package installation; **probe** is a staged but unsuccessful test. **pin** and **ABI** mean only a legacy universal or platform-specific wheel pin is credited, respectively, not an LX package. Neither proves incompatibility with every possible port.
+- **Legacy** is the version requested by the [four original locks](https://github.com/Unjuno/Lx/tree/eb36f74e482edd41fbb5911754a28160037a12a3/recovery/linux-cpu). All four Git blob IDs and all 150 lock entries matched the [historical crosswalk][inv]; normalized name, version, filename and wheel SHA-256 give 114 unique pins. The 19 priority names appear first. Of 37 package operations, 29 match the legacy version label; this does not establish identical artifacts. Distribution names follow the locks (PyTorch = `torch`, XGBoost = `xgboost-cpu`, UMAP = `umap-learn`).
+- **Packaging** records the LX version in the cited profile. B = [v70 built-in][arc] (a local example may use an earlier archived pair), B* = explicit subset, D = optional mounted v70 dependency, Z = separate archived source or dependency bundle, C = archived compiled package. A **slice** is extracted or ported source, not a package installation; **probe** is a staged but unsuccessful test. **pin** and **ABI** mean only a legacy universal or platform-specific wheel pin is credited, respectively, not an LX package. Neither proves incompatibility with every possible port.
 - **Import** and **API** mark actual package import and actual package operation, respectively. L = local WASI; 70 or 71 = that owner-only hosted version. The columns show selected positive evidence, not every invocation. **Hosted** repeats the hosted scope explicitly; 70i = dependency import only. A dash means no qualifying evidence in this review, not a failed run. A substitute, native host oracle, model export, or isolated source slice never earns the original package a check.
 - These are historical records, not a live probe. Check the [exact runtime pairs][profiles] and [missing runtime assets][offline] before attempting reproduction. In particular, the offline classifier and statistical profiles are **not** additions to the deployed Site.
 
@@ -20,14 +20,14 @@ Across all 114 names, the records below support **36 imports**, **35 with a pack
 | torch | 2.7.1+cpu | probe | – | – | – | [PyTorch import][adprobe]: ctypes unavailable. [Autograd matrix][ad] is an alternative. |
 | jax | 0.5.3 | probe | – | – | – | [JAX import][adprobe]: missing jaxlib.cpu_feature_guard. [Autograd Hessian][autograd] is separate. |
 | scikit-learn | 1.6.1 | B* 1.9.1 | L,70 | L,70 | 70 | [One-hot + held-out tree][70]. Offline only: [KMeans][km], [binary logistic regression][lr]. |
-| xgboost-cpu | 3.0.2 | ABI | – | – | – | [Offline export inference][tree], not XGBoost training. [Residual stumps][boost] are separate. |
-| lightgbm | 4.6.0 | ABI | – | – | – | [Offline export inference][tree] only; no booster import or training. |
+| xgboost-cpu | 3.0.2 | ABI | – | – | – | [Offline export inference][tree], not [native execution][treeabi] or training. [Residual stumps][boost] are separate. |
+| lightgbm | 4.6.0 | ABI | – | – | – | [Offline export inference][tree] only; no [native guest pass][treeabi] or training. |
 | pymc | 5.23.0 | slice 5.23.0 | – | – | – | [NormalProposal and metrop_select][bayes] in an LX loop, not PyTensor or pm.sample. |
 | numpyro | 0.18.0 | slice 0.18.0 | – | – | – | [R-hat and HPDI][bayes], not JAX or SVI. [Variational objective][70] is a substitute. |
 | cvxpy | 1.6.5 | probe | – | – | – | [Import probes][cvx] stopped at scipy.signal, then scipy.stats. [Bounded LP/QP][70] does not use CVXPY. |
 | qutip | 5.2.0 | slice 5.2.0 | – | – | – | [PreSetWiener and Verner 7 table][qd] only; [closed evolution][70] uses math. |
-| ase | 3.25.0 | D 3.25.0 | 70 | 70 | 70 | [Official Cu EMT subset][70]: four atoms, −0.02675507 eV. |
-| pyscf | 2.8.0 | ABI | – | – | – | [H₂ STO-3G][70] uses stdlib; observed energy, local byte reference only. |
+| ase | 3.25.0 | D 3.25.0 | 70 | 70 | 70 | [Official Cu EMT subset][70]: four atoms, −0.02675507 eV. [Elasticity][components] uses a source slice. |
+| pyscf | 2.8.0 | slice 2.8.0 | – | – | – | [Spin–orbit matrix][components] uses cg_spin, not SCF. [H₂ STO-3G][70] uses stdlib. |
 | scikit-fem | 11.0.0 | D 11.0.0 | 70 | 70 | 70 | [Original P1 solve][70]: 289 DOF, L² error 0.00537749. [New offline example][heat] uses a renamed basis slice. |
 | shap | 0.47.2 | slice 0.47.2 | – | – | – | [TreeSHAP functions][tree] under another module name. [Original fixed forest][70] used a separate implementation. |
 | umap-learn | 0.5.7 | slice 0.5.7 | – | – | – | [Fuzzy graph][bayes] with supplied neighbours, no layout or JIT. [96-row pipeline][70] is separate. |
@@ -64,7 +64,7 @@ Across all 114 names, the records below support **36 imports**, **35 with a pack
 | h5py | 3.13.0 | ABI | – | – | – | [Pyfive reader][nc], not h5py. |
 | highspy | 1.10.0 | ABI | – | – | – | [SciPy HiGHS][sc], not standalone highspy. |
 | imageio | 2.38.2 | Z 2.38.2 | L | L | – | [Uncompressed 4×5 uint16 TIFF round-trip][tiff]. |
-| jaxlib | 0.5.3 | probe | – | – | – | [Staged source][adprobe], no native CPU feature guard or XLA pass. |
+| jaxlib | 0.5.3 | probe | – | – | – | [Staged source][adprobe] failed to load. [C object only][jaxobj], no XLA pass. |
 | jinja2 | 3.1.6 | pin | – | – | – | – |
 | joblib | 1.6.0 | pin | – | – | – | – |
 | kiwisolver | 1.5.1 | ABI | – | – | – | – |
@@ -75,7 +75,7 @@ Across all 114 names, the records below support **36 imports**, **35 with a pack
 | mako | 1.4.3 | pin | – | – | – | – |
 | markdown-it-py | 4.3.0 | Z 3.0.0 | L | L | – | [Markdown rendering][md]. |
 | markupsafe | 3.0.4 | ABI | – | – | – | – |
-| matplotlib | 3.10.3 | B 3.11.2 | – | – | – | [Capability listing only][inv] in this audit. |
+| matplotlib | 3.10.3 | B 3.11.2 | L | L | – | [Agg heat map][plot]: 104 × 88 PNG on archived v56. |
 | mdurl | 0.1.2 | Z 0.1.2 | L | – | – | [Dependency import only][md]. |
 | meshio | 5.3.5 | pin | – | – | – | [Restricted VTU][work] uses a separate implementation. |
 | minikanren | 1.0.5 | Z 1.0.5 | L | L | – | [Finite join][logic] in a seven-source closure. |
@@ -93,7 +93,7 @@ Across all 114 names, the records below support **36 imports**, **35 with a pack
 | packaging | 26.4 | Z, D 26.4 | L,70 | L | 70i | [Requirement markers][wave]; [Patsy imports packaging][70]. |
 | partd | 1.4.2 | pin | – | – | – | – |
 | patsy | 1.0.3 | D 1.0.3 | 70 | 70 | 70 | [3×2 design matrix][70]; separate [1.0.2 case][pa]. |
-| pillow | 13.0.0 | B 13.0.0 | – | – | – | [Capability listing only][inv] in this audit. |
+| pillow | 13.0.0 | B 13.0.0 | L | L | – | [Decode and compare all pixels][plot] against Agg on archived v56. |
 | polars | 1.30.0 | ABI | – | – | – | – |
 | pyamg | 5.3.0 | ABI | – | – | – | [64×64 Poisson][work] via a different solver. |
 | pyarrow | 20.0.0 | ABI | – | – | – | – |
@@ -139,6 +139,8 @@ The [baseline](https://github.com/Unjuno/Lx/tree/ab0d7f263c59285465bec51ac31cbc1
 - **New tree inference.** [Four exported models][tree], stdout SHA-256 `1686a710…`. Independent leaf-path weighting and exhaustive feature permutations checked 26 scores and 70 contributions including bias. Maximum absolute differences versus the guest: 1.20e−7 for scores, 4.45e−16 for contributions. Versus native references: 1.20e−7 and 2.18e−7, respectively. This tests export inference and the extracted algorithm, not a full SHAP installation or LX training on either booster.
 - **Bayesian and exploratory kernels.** [Saved results][bayes], stdout SHA-256 `984f59c1…`. Two chains of 20 retained samples give R-hat 1.158418 and split R-hat 1.153277. The minimum-width 80% interval by the saved index convention is [−0.41618, 0.55116]. This is not evidence of convergence. Cluster scores weighted by their sizes reproduce both totals, with noise included in the denominator. Independent fuzzy unions matched all 36 graph entries within 5.97e−8.
 - **Unlabelled dense fit.** [Two HDBSCAN port fixtures][hdbfit], receipt `559795c4…`. Both regenerated input digests, three groups of 32, and the noise masks (0 or 3 outliers) match. An independent all-pairs minimax path calculation matched all six persistence values to 4.45e−16 and both membership sums to 1.43e−14 using compensated summation. All 96 saved individual memberships agree within rounding; the 99-row case saves only their sum. This check applies to the separated, unsplit fixture groups.
+- **Graphics.** [Archived v56 heat diffusion][plot] used Matplotlib and Pillow directly. Independent weighted walks and standard-library PNG decoding matched every RGBA value of the 9,152 pixels, with total heat 3 and peak 1,358/4,096. This was not a hosted graphics test.
+- **Spin and elasticity.** [Separate upstream components][components] in one local guest. Independent fixed-M blocks and the polynomial H² + H/2 − 3I/2 gave a maximum absolute error of 2.23e−16 or less. All 81 stiffness entries, six stress components, energy 155/8,192 and 18 stress calls agreed exactly. Neither slice is a new package import.
 - **Damped qubit.** [Offline receipt][qd] SHA-256 `3626e81a…`, stdout `909c0f4e…`. Analytic amplitude damping and cumulative phase shifts match four states to 1.24e−13 in complex entries and 1.01e−13 in purity; final purity 29/32. The solver is separate from QuTiP.
 - **Import boundaries.** The [torch/JAX probe][adprobe] exited normally because it caught the errors; both imports were blocked. [Autograd 1.9.1][autograd], outside the original 114, returned loss 149/16, gradient (67/4, −13/4) and Hessian ((57/2, −3), (−3, 29/2)), independently verified by analytic differentiation. [Both CVXPY probes][cvx] (`d8695dba…`, `e4a5f522…`; same prefixed code `e85d02b1…`) exited 1 before solving. These are bounds for particular staged source trees and runtime pairs, not universal impossibility claims.
 
@@ -183,3 +185,7 @@ The [baseline](https://github.com/Unjuno/Lx/tree/ab0d7f263c59285465bec51ac31cbc1
 [autograd]: autograd-nonlinear/receipt.json
 [cvx]: cvxpy-osqp/
 [qd]: qt-damped-components/damped-terminal.json
+[plot]: plot-heatmap/
+[components]: pyscf-ase-components/
+[jaxobj]: jaxlib-native-prefix/
+[treeabi]: tree-abi-probe/
