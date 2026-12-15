@@ -1,0 +1,3 @@
+# Fixed genuine GeoTIFF read on offline LX
+
+One bounded local WASI run read the [GDAL int16 fixture](https://github.com/OSGeo/gdal/blob/ed29baf16d20bccbe331d809e0bafd7afde03360/autotest/gcore/data/int16.tif). All 400 signed int16 pixels and the coordinate mapping were compared to a native GDAL 3.10.3 oracle. EPSG:26711; the fixed world-coordinate 4×4 ROI sums to 1,941 and has mean 121.3125. The guest output equals the 606-byte reference, with exit 0 and no stderr. The attempt records runtime pins because the terminal uses a runtime display label. The fixed noncompressed single-strip TIFF reader is not GDAL or Rasterio, and this check is not evidence of compressed or tiled formats, reprojection, or hosted execution.

@@ -1,0 +1,29 @@
+{
+  "df": 3,
+  "expected_missing_wasm_sha256": "b57f044afec7fead569bba1f87a35d5c13529724ed2d1ed615cbe321d3388350",
+  "expected_missing_zip_sha256": "57c1202c690f6456dd70efc59d5fce4c65fe9ebe19b60abc68e6698a6dec5fb2",
+  "expected_sem": 0.9128709291752769,
+  "facade_sha256": "a845274baacf8ecc971929bb97fec87c69d94065ad04df0bd2ecbc53ef633feb",
+  "fixture_confidence": 0.959480673646166,
+  "fixture_input": [
+    0,
+    1,
+    3,
+    4
+  ],
+  "fixture_source_sha256": "934e250dc4593e10da659358158448b21c37c9f1e63fea3f452587b1d518d56e",
+  "guest_starts": 0,
+  "independent_interval": [
+    -1.1622776601683795,
+    5.16227766016838
+  ],
+  "independent_simpson_confidence": 0.9594806736461661,
+  "original_budget": {
+    "fuel": 650000000,
+    "max_memory_bytes": 100663296
+  },
+  "original_sdist_sha256": "52c4b7422442aba924d03ad4019852b08a92e64ea187b933135687bfe2747307",
+  "remaining_withheld_count": 305,
+  "scope": "exact_text_recovered_no_runtime_pair_no_guest_dispatch",
+  "source_diff_sha256": "b5c31d6ee021a77ac9bc28946ce0c23a7f593622257c5691cd4dc590e566eb08"
+}
