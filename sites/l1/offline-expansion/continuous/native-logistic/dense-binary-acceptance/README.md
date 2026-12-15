@@ -1,0 +1,3 @@
+# Real binary logistic regression in local LX WASI
+
+One fixed synthetic dense 8-training / 6-held-out case ran via public scikit-learn 1.9.1 `LogisticRegression` with native L-BFGS-B and loss functions. Exit 0, six iterations, six labels matched an independent oracle; maximum probability error about 3.23e-12. This was one local guest, 13.009 s, 592,645,123 of 650,000,000 fuel, 96 MiB memory cap. Fixed runtime identities and full recorded output are in the terminal receipt. No Site evaluation, KMeans regression, unsupported solver, cross-validation, multi-class, sparse input or general package parity is certified by this report. The binaries are not included.

@@ -1,0 +1,26 @@
+{
+  "all_original_new_candidate_bodies_recovered": 53819,
+  "changed_sections_due_to_meter": [
+    3,
+    6,
+    7,
+    10
+  ],
+  "entry_meter_calls": 53819,
+  "exact_lx_guard": true,
+  "fuel_global_init": 5000000,
+  "guest_starts": 0,
+  "identical_typed_imports": 43,
+  "loop_meter_calls": 97103,
+  "memory_max_bytes": 100663296,
+  "metered_candidate_bytes": 58285865,
+  "metered_candidate_sha256": "909985cec2a01ca8dbfdc8edea75c32d379bd9c5f7aef51e02e817df8cb74953",
+  "original_kmeans_sha256": "0dbcff23143643751e658dc87a10aa9f998667e7c7644a226de20903072a0819",
+  "runtime_fuel_cap_unchanged_by_candidate": 650000000,
+  "same_memory_min_max_pages": [
+    640,
+    1536
+  ],
+  "scope": "static offline; no guest instance",
+  "stripped_new_native_sha256": "662d1ac832d2b346d4fc903265f7dff7a2296ed35aed152d3c1dd2c46d6b3cb3"
+}

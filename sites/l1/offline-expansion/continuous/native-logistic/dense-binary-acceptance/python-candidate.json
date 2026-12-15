@@ -1,0 +1,54 @@
+{
+  "candidate_bytes": 33486304,
+  "candidate_members": 5490,
+  "candidate_sha256": "21d21bed218b8895e3ff289abbcf2fca1254989e3f7ebc84104f5c3beb90be56",
+  "original_member_count": 5487,
+  "original_zip_sha256": "12b6144deae974f6a89187b250455fdf76fb45093639d92ce83692579246decf",
+  "prepared": [
+    {
+      "archive_member": "scipy/optimize/__init__.py",
+      "bytes": 534,
+      "sha256": "74bd16a991879cfb171e0b241a4410e80b16fa316d63b0d3efa1c4ef534ca1d5",
+      "source": "scipy/optimize/__init__.py"
+    },
+    {
+      "archive_member": "scipy/optimize/_minimize.py",
+      "bytes": 53122,
+      "sha256": "a9f6df0b4b808e4e418cb1ae82bea8ea89632a810c0c5065d39a2b5ea1fa450c",
+      "source": "scipy/optimize/_minimize.py"
+    },
+    {
+      "archive_member": "scipy/optimize/_constraints.py",
+      "bytes": 25257,
+      "sha256": "e21fc8656f6aee10f789a5d206186d32cdc4fd417993ab09318b4407696e364b",
+      "source": "scipy/optimize/_constraints.py"
+    },
+    {
+      "archive_member": "scipy/optimize/_lbfgsb_py.py",
+      "bytes": 21077,
+      "sha256": "61b69554f33a210284d4ae3de7da282152f9302b428eeb16984498b54e381d57",
+      "source": "scipy/optimize/_lbfgsb_py.py"
+    },
+    {
+      "archive_member": "sklearn/_loss/link.pyc",
+      "bytes": 10615,
+      "sha256": "96e2ffd4b2d4af4f526be42a076bd7a9a73d9ce41e659c8b7c7d4ea2f5e836a3",
+      "source": "sklearn/_loss/link.py"
+    },
+    {
+      "archive_member": "sklearn/linear_model/__init__.pyc",
+      "bytes": 608,
+      "sha256": "f70e38e537638b79bec462e7da626f8cc41721f56f442a0afb249522e601296b",
+      "source": "sklearn/linear_model/__init__.py"
+    },
+    {
+      "archive_member": "sklearn/linear_model/_logistic.pyc",
+      "bytes": 56165,
+      "sha256": "bdee9342de83f11de8650aacd1defd0b2b2f29d80d8c7ea0f50e7e41e4ab9172",
+      "source": "sklearn/linear_model/_logistic.py"
+    }
+  ],
+  "scope": "separate candidate only; all other member payloads, headers and metadata checked; no guest",
+  "source_report_sha256": "3b9b39c54b95e5d2b2dcd6a64c722bc0c2b59b183730b25be4c0710ac6170ff4",
+  "untouched_member_count": 5483
+}

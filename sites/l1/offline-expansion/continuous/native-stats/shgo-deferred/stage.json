@@ -1,0 +1,41 @@
+{
+  "apis_not_qualified": [
+    "scipy.stats.sem",
+    "scipy.stats.t.interval",
+    "scipy.stats.t.ppf",
+    "scipy.stats.barnard_exact (nondegenerate requires SHGO)",
+    "scipy.stats.boschloo_exact (nondegenerate requires SHGO)"
+  ],
+  "baseline_zip_sha256": "138418f6e7ff380309f35d04ee5cf0e2f93a13d31b00fe350f79465095a222f2",
+  "candidate_native_registrations": 151,
+  "candidate_zip_bytes": 18674326,
+  "candidate_zip_sha256": "730141a502e2b7f6fc1a1c3a6926264c02d5471a09d762034e062aeef3697397",
+  "changed_member": "scipy/stats/_hypotests.py",
+  "combined_wasm_unchanged_sha256": "b57f044afec7fead569bba1f87a35d5c13529724ed2d1ed615cbe321d3388350",
+  "confirmed_two_exact_reconstructions": true,
+  "diff_sha256": "f70b41f1f06f97168778d866d8b2898afdb70c47c4677a69bc7eb4715891b988",
+  "fuel_cap": 650000000,
+  "genuine_shgo_call_sites": {
+    "barnard_exact": {
+      "original_call_line": 1269,
+      "staged_call_line": 1269,
+      "staged_import_line": 1268
+    },
+    "boschloo_exact": {
+      "original_call_line": 1485,
+      "staged_call_line": 1486,
+      "staged_import_line": 1485
+    }
+  },
+  "guest_starts": 0,
+  "memory_cap_bytes": 100663296,
+  "new_source_sha256": "b7569ce099ec154b32ac0ba4014c5c1c8fe958be58c3d33ce322b4ab082c6fe6",
+  "official_sdist_sha256": "52c4b7422442aba924d03ad4019852b08a92e64ea187b933135687bfe2747307",
+  "old_source_sha256": "dd8520a88d5dc6d59dfca0c8b077f068dde674af1917272c6e6b5356a63e9161",
+  "same_permissions_loader_sha256": "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83",
+  "scope": "staged_paired_zip_only_no_guest",
+  "tampered_source_refused": true,
+  "unchanged_logical_code_after_import_move": true,
+  "unchanged_other_zip_metadata_except_local_offsets": true,
+  "unchanged_raw_zip_members": 2766
+}

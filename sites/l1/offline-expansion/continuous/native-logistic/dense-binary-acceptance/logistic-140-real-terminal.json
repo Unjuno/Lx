@@ -1,0 +1,84 @@
+{
+  "scope": "one bounded local public scikit-learn LogisticRegression L-BFGS-B fit and held-out predictions on verified 140-registration pair; synthetic fixture; no hosted or legacy rerun",
+  "candidate_wasm": {
+    "bytes": 58285865,
+    "sha256": "909985cec2a01ca8dbfdc8edea75c32d379bd9c5f7aef51e02e817df8cb74953"
+  },
+  "python_overlay": {
+    "bytes": 33486304,
+    "sha256": "21d21bed218b8895e3ff289abbcf2fca1254989e3f7ebc84104f5c3beb90be56"
+  },
+  "source_sha256": "3baa063a6ac07a20bbfd244b5571d572bbdb80512a86fadbfc1e5876836d35ba",
+  "preflight_static_receipt_sha256": "deeacaef6b6dc8e722a5cc93fcf648f7a1b4c0e0414aa6f250724802a2cc4434",
+  "runtime_sha256": "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83",
+  "fuel_limit": 650000000,
+  "dataset_bytes": 174,
+  "dataset_sha256": "4ec8646cde7effb0400db935d0ba4d10be5772dbc3274f6b8a44b6198e9189ce",
+  "oracle_sha256": "729929b0da303512f68d6b4b51c76b67747a82c46383039365be1d609c594779",
+  "memory_initial_pages": 640,
+  "memory_max_bytes": 100663296,
+  "status": "TERMINAL_PASS",
+  "guest_calls": 1,
+  "stages_observed": [
+    "sklearn_ready",
+    "public_estimator_ready",
+    "real_loss_and_solver_ready",
+    "fit_begin",
+    "fit_complete",
+    "predict_complete"
+  ],
+  "first_blocker": null,
+  "fit_observed": true,
+  "predicted": true,
+  "duration_ms": 13009,
+  "exit_code": 0,
+  "termination": null,
+  "fuel_used": 592645123,
+  "stdout_bytes": 740,
+  "stderr_bytes": 0,
+  "stdout_sha256": "e26b996c35009e00dbe93613a8598568c78a27f60e1aff4a971c7a29c4bf4555",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "LX_LOGISTIC_PHASE:sklearn_ready\nLX_LOGISTIC_PHASE:public_estimator_ready\nLX_LOGISTIC_PHASE:real_loss_and_solver_ready\nLX_LOGISTIC_PHASE:fit_begin\nLX_LOGISTIC_PHASE:fit_complete\nLX_LOGISTIC_PHASE:predict_complete\n{\"classes\":[0,1],\"coef\":[1.0065943148580343,-1.0065943148580343],\"estimator_module\":\"sklearn.linear_model._logistic\",\"fit_run\":true,\"heldout_labels\":[0,1,1,0,1,0],\"intercept\":0.0,\"iterations\":[6],\"loss_origin\":\"built-in\",\"optimizer_module\":\"scipy.optimize._minimize\",\"platform\":\"wasi\",\"predict_run\":true,\"probability_class_1\":[0.11782513995814488,0.8821748600418551,0.7323531224700276,0.2676468775299724,0.562582230615167,0.43741776938483296],\"public_export\":true,\"python\":\"3.15.2\",\"sklearn\":\"1.9.1\",\"solver_origin\":\"built-in\"}\n",
+  "stderr": "",
+  "admitted_result": {
+    "classes": [
+      0,
+      1
+    ],
+    "coef": [
+      1.0065943148580343,
+      -1.0065943148580343
+    ],
+    "estimator_module": "sklearn.linear_model._logistic",
+    "fit_run": true,
+    "heldout_labels": [
+      0,
+      1,
+      1,
+      0,
+      1,
+      0
+    ],
+    "intercept": 0,
+    "iterations": [
+      6
+    ],
+    "loss_origin": "built-in",
+    "optimizer_module": "scipy.optimize._minimize",
+    "platform": "wasi",
+    "predict_run": true,
+    "probability_class_1": [
+      0.11782513995814488,
+      0.8821748600418551,
+      0.7323531224700276,
+      0.2676468775299724,
+      0.562582230615167,
+      0.43741776938483296
+    ],
+    "public_export": true,
+    "python": "3.15.2",
+    "sklearn": "1.9.1",
+    "solver_origin": "built-in"
+  },
+  "acceptance_error": null
+}

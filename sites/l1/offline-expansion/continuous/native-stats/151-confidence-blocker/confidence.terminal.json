@@ -1,0 +1,88 @@
+{
+  "scope": "bounded_local_wasi_only_151",
+  "new_apis": [
+    "scipy.stats.sem",
+    "scipy.stats.t.interval",
+    "scipy.stats.t.ppf"
+  ],
+  "prior_baseline_regressions_retested": false,
+  "ambient_filesystem_open": false,
+  "network_access": false,
+  "wasm_sha256": "b57f044afec7fead569bba1f87a35d5c13529724ed2d1ed615cbe321d3388350",
+  "stdlib_sha256": "138418f6e7ff380309f35d04ee5cf0e2f93a13d31b00fe350f79465095a222f2",
+  "source_sha256": "9dc959423683e296b058c992292cd04b80aadbaa069c9ee4a2cc927ac0397bd3",
+  "loader_sha256": "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83",
+  "memory_cap_bytes": 100663296,
+  "stdout_cap_bytes": 4000,
+  "stderr_cap_bytes": 2000,
+  "fuel_cap": 650000000,
+  "node_version": "v24.24.0",
+  "start_utc": "2026-12-15T16:26:44.470Z",
+  "finished_utc": "2026-12-15T16:26:59.161Z",
+  "wall_ms": 14671,
+  "exit_code": 1,
+  "stdout": "{\"confidence\":0.8183098861837907,\"df\":3,\"expected_interval\":[-2.192582403567252,3.192582403567252],\"fixture\":\"student3-closed-form-central-v1\",\"input\":[-3.0,-1.0,2.0,4.0],\"phase\":\"start\"}\n{\"class\":\"ImportError\",\"frames\":[[\"<string>\",24,\"<module>\"],[\"/usr/local/lib/python315.zip/scipy/stats/__init__.py\",603,\"<module>\"],[\"/usr/local/lib/python315.zip/scipy/stats/_morestats.py\",35,\"<module>\"],[\"/usr/local/lib/python315.zip/scipy/stats/_wilcoxon.py\",7,\"<module>\"],[\"/usr/local/lib/python315.zip/scipy/stats/_hypotests.py\",8,\"<module>\"]],\"message\":\"cannot import name 'shgo' from 'scipy.optimize' (/usr/local/lib/python315.zip/scipy/optimize/__init__.py)\",\"missing_name\":\"scipy.optimize\",\"phase\":\"terminal\",\"status\":\"blocked\"}\n",
+  "stderr": "",
+  "termination": null,
+  "fuel_used": 628103171,
+  "language": "site-wasi-python",
+  "runtime": "site_worker",
+  "python_version": "3.15.2",
+  "stdout_bytes": 726,
+  "stderr_bytes": 0,
+  "stdout_sha256": "dfb0693468e667e82b091f415784787c02774ed22e05aad8fdffe4c8cad87d53",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "cases": [
+    {
+      "confidence": 0.8183098861837907,
+      "df": 3,
+      "expected_interval": [
+        -2.192582403567252,
+        3.192582403567252
+      ],
+      "fixture": "student3-closed-form-central-v1",
+      "input": [
+        -3,
+        -1,
+        2,
+        4
+      ],
+      "phase": "start"
+    },
+    {
+      "class": "ImportError",
+      "frames": [
+        [
+          "<string>",
+          24,
+          "<module>"
+        ],
+        [
+          "/usr/local/lib/python315.zip/scipy/stats/__init__.py",
+          603,
+          "<module>"
+        ],
+        [
+          "/usr/local/lib/python315.zip/scipy/stats/_morestats.py",
+          35,
+          "<module>"
+        ],
+        [
+          "/usr/local/lib/python315.zip/scipy/stats/_wilcoxon.py",
+          7,
+          "<module>"
+        ],
+        [
+          "/usr/local/lib/python315.zip/scipy/stats/_hypotests.py",
+          8,
+          "<module>"
+        ]
+      ],
+      "message": "cannot import name 'shgo' from 'scipy.optimize' (/usr/local/lib/python315.zip/scipy/optimize/__init__.py)",
+      "missing_name": "scipy.optimize",
+      "phase": "terminal",
+      "status": "blocked"
+    }
+  ],
+  "result_status": "blocked"
+}
