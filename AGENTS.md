@@ -13,4 +13,4 @@ Start with [the README](README.md) and the [runtime/library matrix](docs/LIBRARI
 
 ## When asked to develop or deploy
 
-Use [the local rebuild guide](sites/l1/RELEASE.md) and [v70 evidence](sites/l1/production-acceptance-v70.md). A source commit or passing CI is not a deployment. A deployed Worker is not proof that an experimental computation succeeded. Do not change Site access, stored history, or deployment settings merely because a user provided a repository link. Do not use a paid or external backend as a substitute for LX without an explicit request.
+Use [the local rebuild guide](sites/l1/RELEASE.md), [v71 deployment acceptance](sites/l1/production-acceptance-v71.md), and the [v70 scientific catalog](sites/l1/examples/CATALOG-38.md). A source commit or passing CI is not a deployment. A deployed Worker is not proof that an experimental computation succeeded. Do not change Site access, stored history, or deployment settings merely because a user provided a repository link. Do not use a paid or external backend as a substitute for LX without an explicit request.
