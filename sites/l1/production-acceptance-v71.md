@@ -1,0 +1,10 @@
+# LX v71: production deployment and targeted acceptance
+
+The existing owner-only ChatGPT Site LX switched from v70 (`7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84`) to v71 (`08ec5f41e0b16f93dea6e54ca09d8927d490da8d43c7c63b470d25090e5a183e`) on 2026-12-15 JST. Site URL, access scope, MCP capability, and existing storage binding were preserved. This repository does not convey Site access.
+
+- Verified the pristine v70 runtime byte inventory and candidate. All 104 server files except `index.js` and the semantic hosting manifest were unchanged. The index adds a read-only `optional_verified_dependencies` catalog plus the necessary new build identifier. It is evidence about eight bounded v70 fixture groups and nine bundle hashes, not a package installer or a storage-presence check. No execution or storage logic was changed.
+- Native private deployment completed. The actual MCP `runner_capabilities` returned the full expected v71 build digest and eight optional groups after the switch.
+- One fresh v71 WASI smoke calculated an integer inner product. `-84\n` was captured exactly, with exit 0, observed stop, zero stderr and no truncation. Measured fuel was 12,296,168 under a 64M request cap. Its original receipt referred to the same attempt without causing dispatch.
+- Two previously archived v70 receipts were looked up before and after the switch: the [named-grid solve](examples/screened-diffusion/screened_cg_rhs.md) and [capacity allocation verifier](examples/allocation/README.md). Both retained the same original attempt and outputs. The complete 8,192-byte stored solution was read again and matched the pre-deployment bytes (SHA-256 `b4c49edcf6911d50bad0b21dad42764269e22ab0e08e4724a79ebac28b6ea31c`). Neither prior calculation was rerun.
+
+The [38-workflow catalog](examples/CATALOG-38.md) preserves the v70 scientific evidence (40 hosted jobs). Only the smoke above was newly executed on v71 in this acceptance. No claim is made that all workloads were rerun, that every historical record is retained, that all data can be restored, or that unauthorized third parties can connect.
