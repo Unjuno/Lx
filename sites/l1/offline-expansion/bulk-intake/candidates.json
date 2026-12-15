@@ -1,0 +1,1264 @@
+{
+  "schema": "lx.bulk_wheel_intake/v1",
+  "basis": {
+    "repository": "Unjuno/Lx",
+    "commit": "6de7270afd67236f78dfdad760458b7309843aa1",
+    "path": "docs/lx-compatibility.json",
+    "legacy_distributions": 114
+  },
+  "scope": "legacy wheel pins only; files may be unavailable; no preparation, dependency compatibility, execution or hosted support inferred",
+  "counts": {
+    "pin_only": 58
+  },
+  "candidates": [
+    {
+      "name": "alembic",
+      "versions": [
+        "1.20.1"
+      ],
+      "wheels": [
+        {
+          "filename": "alembic-1.20.1-py3-none-any.whl",
+          "version": "1.20.1",
+          "bytes": 270355,
+          "sha256": "9970712cfb81ea26c8658d378aaa5b8f6ff9146e5bb111d70497c164016cf598",
+          "legacy_locks": [
+            "recovery/linux-cpu/wheel-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "arviz",
+      "versions": [
+        "0.21.0"
+      ],
+      "wheels": [
+        {
+          "filename": "arviz-0.21.0-py3-none-any.whl",
+          "version": "0.21.0",
+          "bytes": 1667842,
+          "sha256": "fee1008af6d10c35dbd6b3335569d46a685d87be1b23e17f1fd0ef673aae5623",
+          "legacy_locks": [
+            "recovery/linux-cpu/science-extra-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": "transitive SciPy/other optional native libraries and I/O do not follow from wheel tag"
+    },
+    {
+      "name": "attrs",
+      "versions": [
+        "26.1.0"
+      ],
+      "wheels": [
+        {
+          "filename": "attrs-26.1.0-py3-none-any.whl",
+          "version": "26.1.0",
+          "bytes": 67548,
+          "sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309",
+          "legacy_locks": [
+            "recovery/linux-cpu/engineering-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [
+        {
+          "version": "25.4.0",
+          "operation": "define and asdict",
+          "scope": "historical_local_only"
+        }
+      ],
+      "known_limit": "Official attrs 26.1.0 loaded as part of hosted Affine dependency; no standalone 26.1.0 API fixture."
+    },
+    {
+      "name": "cachetools",
+      "versions": [
+        "8.0.5"
+      ],
+      "wheels": [
+        {
+          "filename": "cachetools-8.0.5-py3-none-any.whl",
+          "version": "8.0.5",
+          "bytes": 19843,
+          "sha256": "bfde872a3964b249d4d8ff61a426010e44b2fa95c1984685831f84ceb678dca6",
+          "legacy_locks": [
+            "recovery/linux-cpu/science-extra-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [
+        {
+          "version": "6.2.0",
+          "operation": "LRU eviction",
+          "scope": "historical_local_only"
+        }
+      ],
+      "known_limit": null
+    },
+    {
+      "name": "certifi",
+      "versions": [
+        "2026.11.20"
+      ],
+      "wheels": [
+        {
+          "filename": "certifi-2026.11.20-py3-none-any.whl",
+          "version": "2026.11.20",
+          "bytes": 127913,
+          "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+          "legacy_locks": [
+            "recovery/linux-cpu/science-extra-lock.json",
+            "recovery/linux-cpu/engineering-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "click",
+      "versions": [
+        "8.5.1"
+      ],
+      "wheels": [
+        {
+          "filename": "click-8.5.1-py3-none-any.whl",
+          "version": "8.5.1",
+          "bytes": 126163,
+          "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+          "legacy_locks": [
+            "recovery/linux-cpu/engineering-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "click-plugins",
+      "versions": [
+        "1.1.1.2"
+      ],
+      "wheels": [
+        {
+          "filename": "click_plugins-1.1.1.2-py2.py3-none-any.whl",
+          "version": "1.1.1.2",
+          "bytes": 11051,
+          "sha256": "008d65743833ffc1f5417bf0e78e8d2c23aab04d9745ba817bd3e71b0feb6aa6",
+          "legacy_locks": [
+            "recovery/linux-cpu/engineering-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "cligj",
+      "versions": [
+        "0.7.2"
+      ],
+      "wheels": [
+        {
+          "filename": "cligj-0.7.2-py3-none-any.whl",
+          "version": "0.7.2",
+          "bytes": 7069,
+          "sha256": "c1ca117dbce1fe20a5809dc96f01e1c2840f6dcc939b3ddbb1111bf330ba82df",
+          "legacy_locks": [
+            "recovery/linux-cpu/engineering-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "cloudpickle",
+      "versions": [
+        "3.1.3"
+      ],
+      "wheels": [
+        {
+          "filename": "cloudpickle-3.1.3-py3-none-any.whl",
+          "version": "3.1.3",
+          "bytes": 22399,
+          "sha256": "1654f4f18e416447210a63c5c25a135d65a292156aa5fa519dfa4baf7726dddb",
+          "legacy_locks": [
+            "recovery/linux-cpu/wheel-lock.json",
+            "recovery/linux-cpu/engineering-lock.json",
+            "recovery/linux-cpu/analysis-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [
+        {
+          "version": "3.1.2",
+          "operation": "serialize test callable",
+          "scope": "historical_local_only"
+        }
+      ],
+      "known_limit": null
+    },
+    {
+      "name": "colorlog",
+      "versions": [
+        "6.12.0"
+      ],
+      "wheels": [
+        {
+          "filename": "colorlog-6.12.0-py3-none-any.whl",
+          "version": "6.12.0",
+          "bytes": 12239,
+          "sha256": "30d392604e9110045a2c2aeefc27d7a017abbab63f3a8aee594eac0801df784e",
+          "legacy_locks": [
+            "recovery/linux-cpu/wheel-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "cons",
+      "versions": [
+        "0.4.7"
+      ],
+      "wheels": [
+        {
+          "filename": "cons-0.4.7-py3-none-any.whl",
+          "version": "0.4.7",
+          "bytes": 8603,
+          "sha256": "e38ee12cf703559ea744c94f725bee0e2329f32daf0249b49db1b0437cc6cb94",
+          "legacy_locks": [
+            "recovery/linux-cpu/science-extra-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "control",
+      "versions": [
+        "0.10.2"
+      ],
+      "wheels": [
+        {
+          "filename": "control-0.10.2-py3-none-any.whl",
+          "version": "0.10.2",
+          "bytes": 578274,
+          "sha256": "8f7b5c58f5ccd761a6c070e3dedceca4c53c7a9cf105fcc22caba7a67f99025a",
+          "legacy_locks": [
+            "recovery/linux-cpu/engineering-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "cycler",
+      "versions": [
+        "0.12.1"
+      ],
+      "wheels": [
+        {
+          "filename": "cycler-0.12.1-py3-none-any.whl",
+          "version": "0.12.1",
+          "bytes": 8321,
+          "sha256": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30",
+          "legacy_locks": [
+            "recovery/linux-cpu/science-extra-lock.json",
+            "recovery/linux-cpu/engineering-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "dask",
+      "versions": [
+        "2025.5.1"
+      ],
+      "wheels": [
+        {
+          "filename": "dask-2025.5.1-py3-none-any.whl",
+          "version": "2025.5.1",
+          "bytes": 1474226,
+          "sha256": "3b85fdaa5f6f989dde49da6008415b1ae996985ebdfb1e40de2c997d9010371d",
+          "legacy_locks": [
+            "recovery/linux-cpu/engineering-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "dill",
+      "versions": [
+        "0.4.1"
+      ],
+      "wheels": [
+        {
+          "filename": "dill-0.4.1-py3-none-any.whl",
+          "version": "0.4.1",
+          "bytes": 120019,
+          "sha256": "1e1ce33e978ae97fcfcff5638477032b801c46c7c65cf717f95fbc2248f79a9d",
+          "legacy_locks": [
+            "recovery/linux-cpu/engineering-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "donfig",
+      "versions": [
+        "0.8.1.post1"
+      ],
+      "wheels": [
+        {
+          "filename": "donfig-0.8.1.post1-py3-none-any.whl",
+          "version": "0.8.1.post1",
+          "bytes": 21592,
+          "sha256": "2a3175ce74a06109ff9307d90a230f81215cbac9a751f4d1c6194644b8204f9d",
+          "legacy_locks": [
+            "recovery/linux-cpu/science-extra-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "etuples",
+      "versions": [
+        "0.3.10"
+      ],
+      "wheels": [
+        {
+          "filename": "etuples-0.3.10-py3-none-any.whl",
+          "version": "0.3.10",
+          "bytes": 12201,
+          "sha256": "4408c7940ef06af52dbbea0954a8a1817ed5750ce905ff48091ac3cd3aeb720b",
+          "legacy_locks": [
+            "recovery/linux-cpu/science-extra-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "filelock",
+      "versions": [
+        "4.5.3"
+      ],
+      "wheels": [
+        {
+          "filename": "filelock-4.5.3-py3-none-any.whl",
+          "version": "4.5.3",
+          "bytes": 249744,
+          "sha256": "06886998a31a109eba424856c325ba935bc3a3d4c78e902b64a0179780f33ea9",
+          "legacy_locks": [
+            "recovery/linux-cpu/wheel-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "fsspec",
+      "versions": [
+        "2026.9.0"
+      ],
+      "wheels": [
+        {
+          "filename": "fsspec-2026.9.0-py3-none-any.whl",
+          "version": "2026.9.0",
+          "bytes": 221738,
+          "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f",
+          "legacy_locks": [
+            "recovery/linux-cpu/wheel-lock.json",
+            "recovery/linux-cpu/engineering-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "h5netcdf",
+      "versions": [
+        "1.8.3"
+      ],
+      "wheels": [
+        {
+          "filename": "h5netcdf-1.8.3-py3-none-any.whl",
+          "version": "1.8.3",
+          "bytes": 65286,
+          "sha256": "767a61acaf0a2a2a99937ecd92c496c78dd54ad207b693c57211c466a975c75b",
+          "legacy_locks": [
+            "recovery/linux-cpu/science-extra-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": "actual HDF5 use needs h5py/native dependencies"
+    },
+    {
+      "name": "imageio",
+      "versions": [
+        "2.38.2"
+      ],
+      "wheels": [
+        {
+          "filename": "imageio-2.38.2-py3-none-any.whl",
+          "version": "2.38.2",
+          "bytes": 328689,
+          "sha256": "d71174e7af8369a4f73525c5b1c0d2621eb2827ed3cfd7327560be02ac1b4084",
+          "legacy_locks": [
+            "recovery/linux-cpu/wheel-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [
+        {
+          "version": "2.37.0",
+          "operation": "PNG bytes roundtrip",
+          "scope": "historical_local_only"
+        }
+      ],
+      "known_limit": null
+    },
+    {
+      "name": "jax",
+      "versions": [
+        "0.5.3"
+      ],
+      "wheels": [
+        {
+          "filename": "jax-0.5.3-py3-none-any.whl",
+          "version": "0.5.3",
+          "bytes": 2406371,
+          "sha256": "1483dc237b4f47e41755d69429e8c3c138736716147cd43bb2b99b259d4e3c41",
+          "legacy_locks": [
+            "recovery/linux-cpu/wheel-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": "jaxlib native dependency, XLA and JIT unverified"
+    },
+    {
+      "name": "jinja2",
+      "versions": [
+        "3.1.6"
+      ],
+      "wheels": [
+        {
+          "filename": "jinja2-3.1.6-py3-none-any.whl",
+          "version": "3.1.6",
+          "bytes": 134899,
+          "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+          "legacy_locks": [
+            "recovery/linux-cpu/wheel-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "joblib",
+      "versions": [
+        "1.6.0"
+      ],
+      "wheels": [
+        {
+          "filename": "joblib-1.6.0-py3-none-any.whl",
+          "version": "1.6.0",
+          "bytes": 306115,
+          "sha256": "3dbbf9f6e4b592a2357b854608e980fe6390d131d7a82f011a377ef2ebef7aba",
+          "legacy_locks": [
+            "recovery/linux-cpu/wheel-lock.json",
+            "recovery/linux-cpu/analysis-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "lazy-loader",
+      "versions": [
+        "0.6"
+      ],
+      "wheels": [
+        {
+          "filename": "lazy_loader-0.6-py3-none-any.whl",
+          "version": "0.6",
+          "bytes": 8791,
+          "sha256": "77253be3391b06124a0e16105bd663b6c54470af1a9ca8e1cf026f38d58ed056",
+          "legacy_locks": [
+            "recovery/linux-cpu/wheel-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "locket",
+      "versions": [
+        "1.0.0"
+      ],
+      "wheels": [
+        {
+          "filename": "locket-1.0.0-py2.py3-none-any.whl",
+          "version": "1.0.0",
+          "bytes": 4398,
+          "sha256": "b6c819a722f7b6bd955b80781788e4a66a55628b858d347536b7e81325a3a5e3",
+          "legacy_locks": [
+            "recovery/linux-cpu/engineering-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "logical-unification",
+      "versions": [
+        "0.4.7"
+      ],
+      "wheels": [
+        {
+          "filename": "logical_unification-0.4.7-py3-none-any.whl",
+          "version": "0.4.7",
+          "bytes": 13469,
+          "sha256": "077f49e32693bc66a418f08c1de540f55b5a20f237ffb80ea85d99bfc6139c3b",
+          "legacy_locks": [
+            "recovery/linux-cpu/science-extra-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "mako",
+      "versions": [
+        "1.4.3"
+      ],
+      "wheels": [
+        {
+          "filename": "mako-1.4.3-py3-none-any.whl",
+          "version": "1.4.3",
+          "bytes": 80164,
+          "sha256": "723296007c870bfd6b3f0c3230dba7198096e5269297ebf5e4eff9e7ffa39d4f",
+          "legacy_locks": [
+            "recovery/linux-cpu/wheel-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "markdown-it-py",
+      "versions": [
+        "4.3.0"
+      ],
+      "wheels": [
+        {
+          "filename": "markdown_it_py-4.3.0-py3-none-any.whl",
+          "version": "4.3.0",
+          "bytes": 96951,
+          "sha256": "7aa1511a46c39138de78d9eba92ce47e63124d8003fc98b3a351909e04239efa",
+          "legacy_locks": [
+            "recovery/linux-cpu/science-extra-lock.json",
+            "recovery/linux-cpu/engineering-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [
+        {
+          "version": "3.0.0",
+          "operation": "Markdown render",
+          "scope": "historical_local_only"
+        }
+      ],
+      "known_limit": null
+    },
+    {
+      "name": "mdurl",
+      "versions": [
+        "0.1.2"
+      ],
+      "wheels": [
+        {
+          "filename": "mdurl-0.1.2-py3-none-any.whl",
+          "version": "0.1.2",
+          "bytes": 9979,
+          "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+          "legacy_locks": [
+            "recovery/linux-cpu/science-extra-lock.json",
+            "recovery/linux-cpu/engineering-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [
+        {
+          "version": "0.1.2",
+          "operation": "import in rendering probe",
+          "scope": "historical_local_only"
+        }
+      ],
+      "known_limit": null
+    },
+    {
+      "name": "meshio",
+      "versions": [
+        "5.3.5"
+      ],
+      "wheels": [
+        {
+          "filename": "meshio-5.3.5-py3-none-any.whl",
+          "version": "5.3.5",
+          "bytes": 166162,
+          "sha256": "0736c6e34ecc768f62f2cde5d8233a3529512a9399b25c68ea2ca0d5900cdc10",
+          "legacy_locks": [
+            "recovery/linux-cpu/engineering-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": "pure wheel; scratch/format behavior needs a separate fixture"
+    },
+    {
+      "name": "minikanren",
+      "versions": [
+        "1.0.5"
+      ],
+      "wheels": [
+        {
+          "filename": "minikanren-1.0.5-py3-none-any.whl",
+          "version": "1.0.5",
+          "bytes": 24072,
+          "sha256": "22c24f4fdf009a56e30655787af45c90f0704bcc24e8d3e651378675b4bccb21",
+          "legacy_locks": [
+            "recovery/linux-cpu/science-extra-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "multiprocess",
+      "versions": [
+        "0.70.19"
+      ],
+      "wheels": [
+        {
+          "filename": "multiprocess-0.70.19-py312-none-any.whl",
+          "version": "0.70.19",
+          "bytes": 150281,
+          "sha256": "3a56c0e85dd5025161bac5ce138dcac1e49174c7d8e74596537e729fd5c53c28",
+          "legacy_locks": [
+            "recovery/linux-cpu/engineering-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "numpyro",
+      "versions": [
+        "0.18.0"
+      ],
+      "wheels": [
+        {
+          "filename": "numpyro-0.18.0-py3-none-any.whl",
+          "version": "0.18.0",
+          "bytes": 365835,
+          "sha256": "b7cc96c59b55a0bc254ca365c68057840ae0a358b99ace288eaceb7cf199f762",
+          "legacy_locks": [
+            "recovery/linux-cpu/science-extra-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": "JAX and jaxlib native dependencies"
+    },
+    {
+      "name": "optuna",
+      "versions": [
+        "4.3.0"
+      ],
+      "wheels": [
+        {
+          "filename": "optuna-4.3.0-py3-none-any.whl",
+          "version": "4.3.0",
+          "bytes": 386567,
+          "sha256": "0ea1a01c99c09cbdf3e2dcd9af01dea86778d9fa20ca26f0238a98e7462d8dcb",
+          "legacy_locks": [
+            "recovery/linux-cpu/wheel-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "packaging",
+      "versions": [
+        "26.4"
+      ],
+      "wheels": [
+        {
+          "filename": "packaging-26.4-py3-none-any.whl",
+          "version": "26.4",
+          "bytes": 140049,
+          "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+          "legacy_locks": [
+            "recovery/linux-cpu/wheel-lock.json",
+            "recovery/linux-cpu/engineering-lock.json",
+            "recovery/linux-cpu/analysis-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [
+        {
+          "version": "25.0",
+          "operation": "version specifier",
+          "scope": "historical_local_only"
+        }
+      ],
+      "known_limit": "Official packaging 26.4 loaded as a dependency of hosted Patsy 1.0.3; no standalone packaging API fixture for this version."
+    },
+    {
+      "name": "partd",
+      "versions": [
+        "1.4.2"
+      ],
+      "wheels": [
+        {
+          "filename": "partd-1.4.2-py3-none-any.whl",
+          "version": "1.4.2",
+          "bytes": 18905,
+          "sha256": "978e4ac767ec4ba5b86c6eaa52e5a2a3bc748a2ca839e8cc798f1cc6ce6efb0f",
+          "legacy_locks": [
+            "recovery/linux-cpu/engineering-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "pycparser",
+      "versions": [
+        "3.12"
+      ],
+      "wheels": [
+        {
+          "filename": "pycparser-3.12-py3-none-any.whl",
+          "version": "3.12",
+          "bytes": 62600,
+          "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+          "legacy_locks": [
+            "recovery/linux-cpu/wheel-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [
+        {
+          "version": "2.23",
+          "operation": "C function AST",
+          "scope": "historical_local_only"
+        }
+      ],
+      "known_limit": null
+    },
+    {
+      "name": "pygments",
+      "versions": [
+        "2.21.0"
+      ],
+      "wheels": [
+        {
+          "filename": "pygments-2.21.0-py3-none-any.whl",
+          "version": "2.21.0",
+          "bytes": 1250147,
+          "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+          "legacy_locks": [
+            "recovery/linux-cpu/science-extra-lock.json",
+            "recovery/linux-cpu/engineering-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "pymc",
+      "versions": [
+        "5.23.0"
+      ],
+      "wheels": [
+        {
+          "filename": "pymc-5.23.0-py3-none-any.whl",
+          "version": "5.23.0",
+          "bytes": 519595,
+          "sha256": "4c157d76cbdac88fff629652a8aac527f66ca568db706a4008ba35fe4c88d79c",
+          "legacy_locks": [
+            "recovery/linux-cpu/science-extra-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": "PyTensor and other compiled dependencies"
+    },
+    {
+      "name": "pynndescent",
+      "versions": [
+        "0.8.0"
+      ],
+      "wheels": [
+        {
+          "filename": "pynndescent-0.8.0-py3-none-any.whl",
+          "version": "0.8.0",
+          "bytes": 157136,
+          "sha256": "a6333b8c4bea053c8ee5aee20f7b54f3f0e99b1e81b86c6f65c31c6638f39a74",
+          "legacy_locks": [
+            "recovery/linux-cpu/analysis-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "pyparsing",
+      "versions": [
+        "3.3.3"
+      ],
+      "wheels": [
+        {
+          "filename": "pyparsing-3.3.3-py3-none-any.whl",
+          "version": "3.3.3",
+          "bytes": 126420,
+          "sha256": "ece8c00a69cf01b45d0b1dedabb469c90d8caf996d4fda40f147627a122849a4",
+          "legacy_locks": [
+            "recovery/linux-cpu/science-extra-lock.json",
+            "recovery/linux-cpu/engineering-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [
+        {
+          "version": "3.2.5",
+          "operation": "numeric token parse",
+          "scope": "historical_local_only"
+        }
+      ],
+      "known_limit": null
+    },
+    {
+      "name": "python-dateutil",
+      "versions": [
+        "4.0.0"
+      ],
+      "wheels": [
+        {
+          "filename": "python_dateutil-4.0.0-py3-none-any.whl",
+          "version": "4.0.0",
+          "bytes": 92853,
+          "sha256": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c",
+          "legacy_locks": [
+            "recovery/linux-cpu/wheel-lock.json",
+            "recovery/linux-cpu/engineering-lock.json",
+            "recovery/linux-cpu/analysis-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "pytz",
+      "versions": [
+        "2026.6"
+      ],
+      "wheels": [
+        {
+          "filename": "pytz-2026.6-py2.py3-none-any.whl",
+          "version": "2026.6",
+          "bytes": 506321,
+          "sha256": "7fed3fee8fd6bd4a2b7b75a8d56021d0624127bf69bd5691f115db929ac570b3",
+          "legacy_locks": [
+            "recovery/linux-cpu/wheel-lock.json",
+            "recovery/linux-cpu/engineering-lock.json",
+            "recovery/linux-cpu/analysis-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "rich",
+      "versions": [
+        "15.0.0"
+      ],
+      "wheels": [
+        {
+          "filename": "rich-15.0.0-py3-none-any.whl",
+          "version": "15.0.0",
+          "bytes": 310654,
+          "sha256": "33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb",
+          "legacy_locks": [
+            "recovery/linux-cpu/science-extra-lock.json",
+            "recovery/linux-cpu/engineering-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "salib",
+      "versions": [
+        "1.5.1"
+      ],
+      "wheels": [
+        {
+          "filename": "salib-1.5.1-py3-none-any.whl",
+          "version": "1.5.1",
+          "bytes": 778858,
+          "sha256": "a978b619c5a93eb14dd8c527f12e22d354b02f1f7143aba3cb84c1c7bc1382e5",
+          "legacy_locks": [
+            "recovery/linux-cpu/engineering-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": "older local ZIP preparation rejected, not current PASS"
+    },
+    {
+      "name": "setuptools",
+      "versions": [
+        "84.2.1"
+      ],
+      "wheels": [
+        {
+          "filename": "setuptools-84.2.1-py3-none-any.whl",
+          "version": "84.2.1",
+          "bytes": 876263,
+          "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+          "legacy_locks": [
+            "recovery/linux-cpu/wheel-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "slicer",
+      "versions": [
+        "0.0.8"
+      ],
+      "wheels": [
+        {
+          "filename": "slicer-0.0.8-py3-none-any.whl",
+          "version": "0.0.8",
+          "bytes": 15251,
+          "sha256": "6c206258543aecd010d497dc2eca9d2805860a0b3758673903456b7df7934dc3",
+          "legacy_locks": [
+            "recovery/linux-cpu/analysis-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "threadpoolctl",
+      "versions": [
+        "3.8.0"
+      ],
+      "wheels": [
+        {
+          "filename": "threadpoolctl-3.8.0-py3-none-any.whl",
+          "version": "3.8.0",
+          "bytes": 32091,
+          "sha256": "f1b49c82704d50f13ffae019c727b0fa4f6791a58f48f06a09c45face1be66da",
+          "legacy_locks": [
+            "recovery/linux-cpu/wheel-lock.json",
+            "recovery/linux-cpu/analysis-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "tifffile",
+      "versions": [
+        "2026.12.12"
+      ],
+      "wheels": [
+        {
+          "filename": "tifffile-2026.12.12-py3-none-any.whl",
+          "version": "2026.12.12",
+          "bytes": 283049,
+          "sha256": "3330e1fcafb4ac7f00f0519195fde10943bd2f35615b6ef3985a79e6ddbb5fb2",
+          "legacy_locks": [
+            "recovery/linux-cpu/wheel-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "toolz",
+      "versions": [
+        "1.2.0"
+      ],
+      "wheels": [
+        {
+          "filename": "toolz-1.2.0-py3-none-any.whl",
+          "version": "1.2.0",
+          "bytes": 60789,
+          "sha256": "890f820b1cb8152785aaf9386d8707770110809035800985ca65cb24ce1120ef",
+          "legacy_locks": [
+            "recovery/linux-cpu/science-extra-lock.json",
+            "recovery/linux-cpu/engineering-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [
+        {
+          "version": "1.0.0",
+          "operation": "pipe",
+          "scope": "historical_local_only"
+        }
+      ],
+      "known_limit": null
+    },
+    {
+      "name": "tqdm",
+      "versions": [
+        "4.70.1"
+      ],
+      "wheels": [
+        {
+          "filename": "tqdm-4.70.1-py3-none-any.whl",
+          "version": "4.70.1",
+          "bytes": 80199,
+          "sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73",
+          "legacy_locks": [
+            "recovery/linux-cpu/wheel-lock.json",
+            "recovery/linux-cpu/analysis-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": "older local preparation rejected for unsupported payload"
+    },
+    {
+      "name": "typing-extensions",
+      "versions": [
+        "4.16.0"
+      ],
+      "wheels": [
+        {
+          "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+          "version": "4.16.0",
+          "bytes": 45571,
+          "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+          "legacy_locks": [
+            "recovery/linux-cpu/wheel-lock.json",
+            "recovery/linux-cpu/analysis-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [
+        {
+          "version": "4.15.0",
+          "operation": "Annotated origin",
+          "scope": "historical_local_only"
+        }
+      ],
+      "known_limit": null
+    },
+    {
+      "name": "tzdata",
+      "versions": [
+        "2026.6"
+      ],
+      "wheels": [
+        {
+          "filename": "tzdata-2026.6-py2.py3-none-any.whl",
+          "version": "2026.6",
+          "bytes": 348210,
+          "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+          "legacy_locks": [
+            "recovery/linux-cpu/wheel-lock.json",
+            "recovery/linux-cpu/engineering-lock.json",
+            "recovery/linux-cpu/analysis-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "umap-learn",
+      "versions": [
+        "0.5.7"
+      ],
+      "wheels": [
+        {
+          "filename": "umap_learn-0.5.7-py3-none-any.whl",
+          "version": "0.5.7",
+          "bytes": 88815,
+          "sha256": "6a7e0be2facfa365a5ed6588447102bdbef32a0ef449535c25c97ea7e680073c",
+          "legacy_locks": [
+            "recovery/linux-cpu/analysis-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": "Numba/llvmlite/native scikit-learn dependency chain; UMAP absent"
+    },
+    {
+      "name": "xarray",
+      "versions": [
+        "2026.9.0"
+      ],
+      "wheels": [
+        {
+          "filename": "xarray-2026.9.0-py3-none-any.whl",
+          "version": "2026.9.0",
+          "bytes": 1445445,
+          "sha256": "fe349fa871628b1a0a5217af3fe1283a2862d5485156e6eda354fffb81c3bb7c",
+          "legacy_locks": [
+            "recovery/linux-cpu/science-extra-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "xarray-einstats",
+      "versions": [
+        "0.11.0"
+      ],
+      "wheels": [
+        {
+          "filename": "xarray_einstats-0.11.0-py3-none-any.whl",
+          "version": "0.11.0",
+          "bytes": 39828,
+          "sha256": "9dc8372aeb5db233054ddde4e57cbbcd1eee6c2e1b6bbe85863881c09b4421b3",
+          "legacy_locks": [
+            "recovery/linux-cpu/science-extra-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": null
+    },
+    {
+      "name": "zarr",
+      "versions": [
+        "3.0.8"
+      ],
+      "wheels": [
+        {
+          "filename": "zarr-3.0.8-py3-none-any.whl",
+          "version": "3.0.8",
+          "bytes": 205364,
+          "sha256": "7f81e7aec086437d98882aa432209107114bd7f3a9f4958b2af9c6b5928a70a7",
+          "legacy_locks": [
+            "recovery/linux-cpu/science-extra-lock.json"
+          ]
+        }
+      ],
+      "status": "pin_only",
+      "archived_operation_evidence": [],
+      "known_limit": "codecs/Numcodecs/CRC dependencies need separate ABI and storage checks"
+    }
+  ]
+}
