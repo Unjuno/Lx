@@ -1,0 +1,23 @@
+--- spline/inittab.c
++++ ppoly/inittab.c
+@@ -473,6 +473,13 @@
+     _PyImport_SwapPackageContext(old);
+     return result;
+ }
++extern PyObject *PyInit__ppoly(void);
++static PyObject *extra_2(void) {
++    const char *old = _PyImport_SwapPackageContext("scipy.interpolate._ppoly");
++    PyObject *result = PyInit__ppoly();
++    _PyImport_SwapPackageContext(old);
++    return result;
++}
+ __attribute__((constructor)) static void
+ register_builtin_extensions(void)
+ {
+@@ -531,4 +538,5 @@
+     PyImport_AppendInittab("scipy.special.cython_special", ctx_54);
+     PyImport_AppendInittab("scipy.interpolate._dierckx", extra_0);
+     PyImport_AppendInittab("scipy.interpolate._fitpack", extra_1);
+-}
++    PyImport_AppendInittab("scipy.interpolate._ppoly", extra_2);
++}
