@@ -1,0 +1,16 @@
+{
+  "scope": "isolated metered local candidate, archived boot ZIP, native capsule only; no estimator / production",
+  "candidate_wasm_sha256": "0dbcff23143643751e658dc87a10aa9f998667e7c7644a226de20903072a0819",
+  "candidate_wasm_bytes": 57189096,
+  "boot_zip_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+  "source_sha256": "3bf39c47b250df3b473e2d5a87921aa67e16d11df4d084255286b8814b4bf323",
+  "exit_code": 0,
+  "term": null,
+  "fuel_used": 101987688,
+  "fuel_limit": 650000000,
+  "stdout_bytes": 551,
+  "stderr_bytes": 0,
+  "stdout": "{\"baseline_preserved\":133,\"gemm\":{\"d\":[[19.0,22.0],[43.0,50.0]],\"f\":[[19.0,22.0],[43.0,50.0]]},\"kmeans_fit_run\":false,\"new_native_registrations\":[\"sklearn.utils._cython_blas\",\"sklearn.cluster._k_means_common\",\"sklearn.cluster._k_means_elkan\",\"sklearn.cluster._k_means_lloyd\",\"sklearn.cluster._k_means_minibatch\"],\"package_scaffolding\":\"empty parent namespaces\",\"registry_count\":138,\"scipy_capsule\":\"built-in\",\"scope\":\"native-registry-and-capsule-not-estimator\",\"sklearn_capsule\":\"built-in\",\"sklearn_package_in_boot_zip\":false,\"status\":\"capsule_pass\"}\n",
+  "stderr": "",
+  "stdout_sha256": "c9824d09c1c0fe681f87e5454a7de432707d20532dcf5e4ee9b7028d039171eb"
+}

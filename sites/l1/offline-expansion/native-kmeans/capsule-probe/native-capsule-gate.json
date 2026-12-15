@@ -1,0 +1,18 @@
+{
+  "schema": "lx.kmeans-linked-native-diagnostic/v1",
+  "pass": true,
+  "compiled_modules": 138,
+  "scikit_blas_called": true,
+  "scipy_blas_called_via_capsule": true,
+  "hosted_call": false,
+  "estimator_fit_included": false,
+  "failed_first_overload_probe_sha256": "880d3075c2d8102618872cdbeb6665283b062821483cedb0c7781a665ed2e6da",
+  "succeeded_explicit_overload_probe_sha256": "3cbcdb9ca37da118b9a1759a7b0f6e865fd855f694fe9553be4b85fe75967318",
+  "native_stdout_sha256": "c9824d09c1c0fe681f87e5454a7de432707d20532dcf5e4ee9b7028d039171eb",
+  "native_source_sha256": "3bf39c47b250df3b473e2d5a87921aa67e16d11df4d084255286b8814b4bf323",
+  "native_fuel_used": 101987688,
+  "native_fuel_limit": 650000000,
+  "required_exact_fit_input_zip_sha256": "7e70ecf12328a7f7026fee3695ececf596727f310254aef23573efcae9fb1ea3",
+  "guarded_fit_replay_sha256": "7cac959860371120ce7d9ff7ec9e97a1ca685943b854977b496104f7c9084c12",
+  "incorrect_zip_negative_host_precheck": "rejected wrong length before WebAssembly compilation"
+}

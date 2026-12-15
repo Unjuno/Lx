@@ -1,0 +1,1 @@
+{"asymmetric_fill":[59.5,6.0,-101.25,5.0],"boundary_rejections":["lower","upper","mixed_lower","mixed_upper"],"high_ulp":4.000000000000001,"in_range":[5.0,6.0,3.0,1.25,2.0,2.0,-1.0],"low_ulp":-2.0000000000000004,"package":{"numpy":"2.3.5","scipy":"1.17.0"},"platform":"linux"}

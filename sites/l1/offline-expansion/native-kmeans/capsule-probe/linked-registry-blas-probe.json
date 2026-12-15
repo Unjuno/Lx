@@ -1,0 +1,16 @@
+{
+  "scope": "isolated metered local candidate, archived boot ZIP, native capsule only; no estimator / production",
+  "candidate_wasm_sha256": "0dbcff23143643751e658dc87a10aa9f998667e7c7644a226de20903072a0819",
+  "candidate_wasm_bytes": 57189096,
+  "boot_zip_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+  "source_sha256": "428a84bf6818417d5ac22ea3460f8c45e61a58c8ea6c35b64f67abe1d6c60b16",
+  "exit_code": 1,
+  "term": null,
+  "fuel_used": 127529029,
+  "fuel_limit": 650000000,
+  "stdout_bytes": 0,
+  "stderr_bytes": 414,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 42, in <module>\n    wrapper._gemm_memview(trans, trans, 1.0, a, b, 0.0, c)\n    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"sklearn/utils/_cython_blas.pyx\", line 230, in sklearn.utils._cython_blas.__pyx_fuse_1__pyx_f_7sklearn_5utils_12_cython_blas__gemm_memview\nValueError: Buffer dtype mismatch, expected 'const double' but got 'float'\n",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

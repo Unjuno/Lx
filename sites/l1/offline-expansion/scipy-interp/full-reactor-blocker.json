@@ -1,0 +1,30 @@
+[
+  {
+    "source_sha256": "aae60eaf2cef25885c9e8658864fe3f39099271fdb878e5c0c4df41363c3ed4a",
+    "input_sha256": "fb42c6e46733e25feb4e71911e64814893f3cf9797ea33478647bf69d042e289",
+    "wasmtime_fuel_limit": 650000000,
+    "linear_memory_limit_bytes": 100663296,
+    "wasm_timeout_seconds": 20,
+    "elapsed_s_including_compile": 56.11519903300041,
+    "cli_exit_code": 134,
+    "stdout_bytes": 0,
+    "verified": false,
+    "blocked_at": "_initialize",
+    "observed_error": "wasm trap: interrupt",
+    "cause": "unresolved"
+  },
+  {
+    "source_sha256": "aae60eaf2cef25885c9e8658864fe3f39099271fdb878e5c0c4df41363c3ed4a",
+    "input_sha256": "fb42c6e46733e25feb4e71911e64814893f3cf9797ea33478647bf69d042e289",
+    "wasmtime_fuel_limit": 650000000,
+    "linear_memory_limit_bytes": 100663296,
+    "wasm_timeout_seconds": 90,
+    "elapsed_s_including_compile": 56.4643809600002,
+    "cli_exit_code": 134,
+    "stdout_bytes": 0,
+    "verified": false,
+    "blocked_at": "_initialize",
+    "observed_error": "wasm trap: interrupt",
+    "cause": "unresolved"
+  }
+]
