@@ -1,0 +1,31 @@
+{
+  "scope": "offline LightGBM 4.6.0 serial training probe, standalone relocatable object only",
+  "source_sdist": {
+    "bytes": 1703705,
+    "sha256": "cb1c59720eb569389c0ba74d14f52351b573af489f230032a1c9f314f8bab7fe"
+  },
+  "probe_sha256": "374eb785cffd6438a9297c03a69d50c377151b9dcc6c1de7668e1adbc9022a0c",
+  "recipe_sha256": "c24b2a37d3a4f1b39880e02fd903119852d5a4c38f1fb64c003bbba9d1a23a62",
+  "terminal_sha256": "3a50f60345fc9b6b815285e805280793ec831d35c40bcf36bbc4221831852fb9",
+  "attempts": 1,
+  "compiler_exit": 0,
+  "compiler_stderr_empty": true,
+  "postcheck_exit": 1,
+  "postcheck_note": "llvm-objdump -f refused the format flag despite identifying Wasm. No replay. Separate read-only inspection saw linking/reloc.CODE/reloc.DATA and llvm-nm examined the undefined references.",
+  "object": {
+    "bytes": 33721,
+    "sha256": "a7d341e0f5b9aa96c3f9bfc1295f30f8d71298b2acef8f788c4a9f8a5d663550",
+    "sections": [
+      "linking",
+      "reloc.CODE",
+      "reloc.DATA"
+    ]
+  },
+  "undefined_scope": [
+    "Dataset C API (three functions)",
+    "Config Set/Str2Map",
+    "SerialTreeLearner constructor/destructor/Init/Train"
+  ],
+  "comprehensive_gate_pass": false,
+  "link_or_guest": false
+}
