@@ -1,0 +1,8 @@
+{
+  "original_functions": 51,
+  "verified_loop_sites": 68,
+  "verified_call_sites": 119,
+  "meter_function_index": 57,
+  "meter_global_index": 2,
+  "body_unchanged_except_verified_charges": true
+}
