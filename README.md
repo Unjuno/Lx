@@ -4,6 +4,8 @@ LXは、Dotなどのエージェントから渡された短いPythonをChatGPT S
 
 > 公開しているのはこのリポジトリと検証記録です。検証用の稼働Siteは所有者限定で、第三者がそのまま接続できる公開サービスではありません。L1は検証用Siteの識別子で、製品名はLXです。
 
+> 稼働中の本人限定Siteは **LX v71** です。[v71の配備・受入結果](sites/l1/production-acceptance-v71.md)と[v70の科学計算カタログ](sites/l1/examples/CATALOG-38.md)は別の証拠です。
+
 ## 何に使うか
 
 | 向いている | 向いていない |
@@ -24,7 +26,7 @@ Python / WASIと、NumPy、SymPy、SciPyの一部などを使えます。[利用
 
 ## Sites・MCPから使う
 
-1. **確認:** `runner_capabilities` で稼働ビルドとライブラリ・上限を確認します。Site画面は案内・ログを見るためのもので、入力フォームではありません。
+1. **確認:** `runner_capabilities` で稼働ビルドとライブラリ・上限を確認します。v71の `optional_verified_dependencies` は固定検体の情報で、依存データの存在や自動インストールを示しません。Site画面は案内・ログを見るためのもので、入力フォームではありません。
 2. **依頼:** `runner_submit_site_wasi` にPythonソースと新しい `request_id` を渡します。後で照会できるように、そのIDを控えます。
 3. **回収:** `runner_request_receipt` と `runner_result` で元のジョブを読み出し、終了状態・標準出力・切り詰めの有無を確認します。状態が不明なら元の受付を照会し、再送しません。
 4. **再利用:** 名前付き出力は `runner_output_read` で短い範囲に分けて取得し、全体のSHA-256を照合します。保存済みデータのIDを次の要求の入力に指定できます。
