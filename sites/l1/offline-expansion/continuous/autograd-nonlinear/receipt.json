@@ -1,0 +1,18 @@
+{
+  "scope": "archived-local-WASI-Autograd-interaction",
+  "node": "v24.24.0",
+  "pins_sha256": "d33e02b82eb5477e7c1a5b5b7f43c3054e1a561d17c13ea451b8412537e52b15",
+  "fuel_cap": 350000000,
+  "guest_calls": 1,
+  "stop_observed": true,
+  "local_guest_ms": 1909.12,
+  "stdout_sha256": "c910b34a42a6de46ffda6fff8c445e6766a1267850e490fbf43565a37b5f085e",
+  "exit_code": 0,
+  "stdout": "{\"autograd\":\"1.9.1\",\"observed\":[9.3125,[16.75,-3.25],[[28.5,-3.0],[-3.0,14.5]]]}\n",
+  "stderr": "",
+  "termination": null,
+  "fuel_used": 198203375,
+  "language": "site-wasi-python",
+  "runtime": "site_worker",
+  "python_version": "3.15.2"
+}
