@@ -1,0 +1,3 @@
+# Bounded dense-generic HDBSCAN in offline LX WASI
+
+One archived WASI guest used a narrow source-faithful implementation of the six-return dense Euclidean contract. The fixed 96-point and 99-point fixtures produced the verified memberships and 0 and 3 noise points. Normalized linkage, condensed branches and minimum-spanning-tree weights were compared. Cluster persistence comparison was on the host only; raw edge ordering, other metrics, sparse inputs, and a complete upstream estimator import are explicitly not claimed. 122,281,568 of 650M fuel, 1.295 s including compile, exit 0. No Sites validation.

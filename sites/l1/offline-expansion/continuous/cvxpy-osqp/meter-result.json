@@ -1,0 +1,20 @@
+{
+  "source_module": "3b67bed2dbfa25047698a8caaaf8e72cf67a3375c5f0c0b271e3d75a852d47ec",
+  "wasm_limit": 33554432,
+  "cap_pages": [
+    640,
+    1536
+  ],
+  "compact": {
+    "sha256": "a5e5cf84edd1e5651af0f01369e4fc1282523367dfefd745e029771fe56d3e5c",
+    "bytes": 32407090
+  },
+  "functions": 36694,
+  "loop_headers": 73247,
+  "metered": {
+    "sha256": "9014215437871724f946421266839b674ef2c598a4d0876b504cdedd728bb981",
+    "bytes": 32847111
+  },
+  "status": "PASS",
+  "elapsed_s": 30.18381516699992
+}

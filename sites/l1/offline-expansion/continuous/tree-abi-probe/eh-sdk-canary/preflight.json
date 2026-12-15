@@ -1,0 +1,83 @@
+{
+  "artifact_sha256": "a959dcd46a8967f2f4d1e8a7dd403a667353c19802cf58d175dbe68f27205b9a",
+  "bytes": 321772,
+  "profile_sha256": "7dd629a1892c3f2a811d850456a1aafea8dcf0b1987aabd9d76e994c079a208a",
+  "node": "v24.24.0",
+  "node_binary_sha256": "564f3d4289b0ce68b048c6ec3555e7b37154ff4419409c7f1319ab211609d9cd",
+  "loader_sha256": "e549fe0e91cd3d6a0d76399a5d1e77589785e29cbf5d51d6cf1a3c86daa39ef3",
+  "format_valid": true,
+  "compile": "PASS",
+  "policy_import_check": "PASS",
+  "exports": [
+    {
+      "name": "memory",
+      "kind": "memory"
+    },
+    {
+      "name": "_start",
+      "kind": "function"
+    }
+  ],
+  "instantiate_called": false,
+  "wasi_start_called": false,
+  "guest_started": false,
+  "imports": [
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "environ_get",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "environ_sizes_get",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "clock_time_get",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_close",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_seek",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_write",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "proc_exit",
+      "kind": "function"
+    }
+  ],
+  "meter_present": false,
+  "refusal": "unmetered_wasi_module",
+  "refusal_basis": "original loader source and exact module export inspection; run closure not invoked",
+  "result": "REFUSED_BEFORE_EXECUTION",
+  "preflight_source_sha256": "fc10a51cb26db5a8105db0791b3fdd00f81c1e8c3aec90905448a99c09cdce49",
+  "static_evidence_sha256": "ea77c3ba6eae45cca89f5a4f42efb62bce92290eab9275b6c8d9f6b29da2dd26",
+  "checked_memory": [
+    {
+      "max_pages": 256,
+      "min_pages": 2
+    }
+  ],
+  "start_section_present": false,
+  "defined_functions": 129,
+  "original_meter_script": {
+    "sha256": "de214b5d87e5417ac125d0aec8a3e9cc00e3c0970fea64447596d29bb1fd4503",
+    "requires_more_than_functions": 500,
+    "requires_more_than_loop_headers": 500,
+    "applied": false
+  },
+  "p13_replayed": false,
+  "site_changed": false
+}
