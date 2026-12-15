@@ -7,7 +7,7 @@
 ```sh
 git clone -c core.autocrlf=false --filter=blob:none --sparse --branch lx-wasi-library-expansion-offline https://github.com/Unjuno/Lx.git
 cd Lx
-git checkout --detach f653f7705756a6bfd0e53b7b00751b9faa0078e1
+git checkout --detach 119bd399b07d8017bec8db77679e3d28c2aae2fa
 LX=sites/l1/offline-expansion
 C="$LX/scipy-interp/compact-linear-acceptance"
 H="$LX/continuous/profile-handoff"
@@ -70,6 +70,23 @@ PY
 ```
 
 [XLSX](../xlsx/analysis-handoff/README.md)は3,080バイトの固定ブックから文字列4・整数8セルを読み直し、傾き2・切片0・残差平方和0を独立に検算します。[NetCDF4](../netcdf4/writer-reader-handoff/README.md)は固定ファイル内の23バイトの実チャンクを展開し、シャッフルを戻して値0〜11と合計66を再計算します。次元名と圧縮レベルは保存済み読取記録との照合です。任意のXLSXやNetCDF4に使える汎用リーダーではありません。
+
+### GeoTIFFの領域を疎行列で解析した結果を検算する
+
+上の固定コミットから、保存済みの4×4領域（EPSG:26711）について、Python標準ライブラリだけで検算できます。GeoTIFFの読み手も解析ゲストも起動しません。
+
+```sh
+G=sites/l1/offline-expansion/continuous/geotiff-sparse-handoff
+git sparse-checkout add "$G"  # 必要なファイルを含む git archive では不要
+tmp="$(mktemp)"
+python3 -I -B "$G/oracle_native_xyz.py" "$G/native_roi.xyz" > "$tmp" &&
+  cmp "$tmp" "$G/expected-result.json" &&
+  python3 -I -c 'import hashlib,json,sys; from pathlib import Path; b=Path(sys.argv[1]).read_bytes(); r=Path(sys.argv[2]).read_bytes(); assert hashlib.sha256(r).hexdigest()=="4ae52bd29d7aa92ef021ee69ffad9274597bc16aa903c0d3185e2ed8f237e88a"; assert json.loads(r)["stdout"].encode()==b' "$tmp" "$G/downstream-one/terminal.json"
+```
+
+東・北の傾きはそれぞれ **13/480、17/800**（画素値/m）、60 mのセミバリアンスは **4453/12、5255/24** です。[実行記録と範囲](geotiff-sparse-handoff/README.md)。
+
+解析だけを実WASIで再実行するには、保存済みの読取出力606 B、固定解析ソースに加え、アーカイブのSciPy WASM（`bb878c60…`）、Python ZIP（`1f9ebd36…`）、読み取り専用データ領域を提供するランナーとshimが別途必要です。GeoTIFFの再読取や本番接続は不要です。
 
 **他の固定検体**は `node "$P/verify-profile.mjs" list` で確認できます。実WASIをローカルで再現するには、選んだ検体に対応する生のWASM、Python ZIP、ランナーとshim、固定ソースが別途必要です。[プロファイル手順](https://github.com/Unjuno/Lx/blob/2ca946818c1c72189f2b4efcb9fc0de801f4f358/sites/l1/offline-expansion/offline-profiles/README.md)の `describe` と `verify` で揃えたファイルを照合し、検体ごとの再現手順に進みます。大きな実行資材はこの手順では取得せず、一部の復旧には元のアーカイブが必要です。
 
