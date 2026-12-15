@@ -1,0 +1,38 @@
+{
+  "attempt": "lx-qutip-dispatch-recovery-journal-2",
+  "scope": "sanitized observed receipt; object only; no guest or link",
+  "status": "wasm_object_verified",
+  "utc": "2026-12-15T23:03:36.240758Z",
+  "started_sha256": "45302b0c497967dc9d5c23d50360a872ee5d8ec41e3226e3185f9a3e4a8752cd",
+  "terminal_sha256": "e1c5216abf30c5bbc1f6a0150a9cc0e34c408c5098fbfbaeeafdff1b616aade7",
+  "source": {
+    "bytes": 19178,
+    "sha256": "1f43ff4ff3d4da36b00782e3456083b1b033c561ae4fde539617eda5930f2d18"
+  },
+  "generated_cpp": {
+    "bytes": 1318610,
+    "sha256": "9fe8f8fe77f58127e8a48ce7d27ed5321eaa9eb5d73baa57f584fdb469686e0b"
+  },
+  "object": {
+    "bytes": 337144,
+    "sha256": "bdeca0f19fb511d985f9f2d4345c03ebe5a62cb08666d1733e9bb8c2582fdea8",
+    "initializer": "PyInit_dispatch",
+    "sections": [
+      "linking",
+      "reloc.CODE",
+      "reloc.DATA"
+    ]
+  },
+  "exit_codes": {
+    "cython": 0,
+    "clang": 0,
+    "nm": 0
+  },
+  "convert_started_at_dispatch_terminal": false,
+  "limits": {
+    "cython_s": 45,
+    "clang_s": 45,
+    "nm_s": 5,
+    "per_file_bytes": 8388608
+  }
+}
