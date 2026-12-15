@@ -1,0 +1,325 @@
+{
+  "packages": [
+    {
+      "commit": "9189904439f9aa1220139f9ee3fffb432996f29a",
+      "members": [
+        {
+          "archive": "licenses/cons/LICENSE.txt",
+          "bytes": 7651,
+          "git_blob": "65c5ca88a67c30becee01c5a8816d964b03862f9",
+          "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
+          "source": "LICENSE.txt"
+        },
+        {
+          "archive": "cons/__init__.py",
+          "bytes": 152,
+          "git_blob": "1c8d6db65a5b04a136c0b39874a1fead5b207e66",
+          "sha256": "7def7f4ce79f6bc02e5539cb30b42551a6fb3d253f0850409e76ed512a9ef133",
+          "source": "cons/__init__.py"
+        },
+        {
+          "archive": "cons/core.py",
+          "bytes": 7712,
+          "git_blob": "88a23c5740a70a376915620f30ae350a5bff0e7c",
+          "sha256": "bbb99440343bb99d539072dfdd57ed617c939bf7f947a8dadb383509ed5abc53",
+          "source": "cons/core.py"
+        },
+        {
+          "archive": "cons/unify.py",
+          "bytes": 968,
+          "git_blob": "02384a70ec61bedee04a1f77ddd2cb698d33fc09",
+          "sha256": "5881f9d791f08c566275defc241c7e80d2ec346840fddb0f19057486a56ddca5",
+          "source": "cons/unify.py"
+        }
+      ],
+      "metadata_source": {
+        "bytes": 1305,
+        "git_blob": "307c2718352a2c79bd83a1f98c3e6f49d9439881",
+        "sha256": "d696f48bef60fca3090d84f993475106ae679c0cc9f75e85f3426de4edf1efcd",
+        "source": "pyproject.toml"
+      },
+      "name": "cons",
+      "repository": "pythological/python-cons",
+      "tag": "v0.4.7",
+      "version": "0.4.7"
+    },
+    {
+      "commit": "04ebce26e9f2f3c13300bed81e183ac0bd92a7ed",
+      "metadata_source": {
+        "bytes": 2430,
+        "git_blob": "3a82983cb08c72f03e33a2497724094ad9aa5d53",
+        "sha256": "a8977e8a6e8de6e9f324fe77d1bbdbd68eb06e60030782903c5e32766ed4e347",
+        "source": "pyproject.toml"
+      },
+      "name": "etuples",
+      "prior_zip_bytes": 27848,
+      "prior_zip_sha256": "36a51135ffda25ffdef01baffa2a1bae9d0b6bbe15d36a6a14de664c1f7eba8b",
+      "repository": "pythological/etuples",
+      "tag": "v0.3.10",
+      "version": "0.3.10"
+    },
+    {
+      "commit": "e9dc56fcb8db53c36c27116982b1b85d2e1f974f",
+      "metadata_source": {
+        "bytes": 2010,
+        "git_blob": "9e7366d6649676fc7b59ff5e654956bd008c4167",
+        "sha256": "18e00f02831accc1653ba9e0a14058523f6ad0d6fc9a4d0774c72a24f637d1b7",
+        "source": "pyproject.toml"
+      },
+      "name": "logical-unification",
+      "prior_zip_bytes": 20936,
+      "prior_zip_sha256": "2f2ff63b5dce99e3c351457788fe9307ec0b717cae0d011b9082cdaa1ef0655b",
+      "repository": "pythological/unification",
+      "tag": "v0.4.7",
+      "version": "0.4.7"
+    },
+    {
+      "commit": "48cc456d19e15754df697713365c20c45ec45e91",
+      "members": [
+        {
+          "archive": "licenses/minikanren/LICENSE.txt",
+          "bytes": 1531,
+          "git_blob": "2ecff862db42e684621778733855e71c5299d84c",
+          "sha256": "d79b45445a611b4820cf6deb714ba1c9bbdd00708bc893065756df671a2f71d8",
+          "source": "LICENSE.txt"
+        },
+        {
+          "archive": "kanren/__init__.py",
+          "bytes": 543,
+          "git_blob": "3006ad72b24bbb96df1dea897bde30634017c17f",
+          "sha256": "db6d0404d2be28f679d845e0302329a8ab0a5f88b2794edab3af15e174d5bfaa",
+          "source": "kanren/__init__.py"
+        },
+        {
+          "archive": "kanren/assoccomm.py",
+          "bytes": 8899,
+          "git_blob": "bacd0701b83fe3d80dedfe469b47fcd72d5234cb",
+          "sha256": "ed6cebacde4c5150589c76cc9a08763b72718ed6355563730c6ae2cdbd15d036",
+          "source": "kanren/assoccomm.py"
+        },
+        {
+          "archive": "kanren/constraints.py",
+          "bytes": 15582,
+          "git_blob": "317b676a9baae5c745b66cb2b9f9e66d747e9291",
+          "sha256": "7ed410a5eb95b564dcf1bbda9131a06c0697a58a0a2fd34254ad6c9b900a862c",
+          "source": "kanren/constraints.py"
+        },
+        {
+          "archive": "kanren/core.py",
+          "bytes": 6782,
+          "git_blob": "6e44c176b55fbb2dbc60745a67db2cb18fd7e374",
+          "sha256": "1e3cdb7ce4401272bce9157b95dcb49e7c3f922a46f4bae6b481a356f3dcdd71",
+          "source": "kanren/core.py"
+        },
+        {
+          "archive": "kanren/facts.py",
+          "bytes": 2802,
+          "git_blob": "0e80fa19f93dcb28e9fb5303649926970ff22677",
+          "sha256": "b9e847b0162b07e6e652ae83f9131a7760f9046cf6673875f639a78295e81d91",
+          "source": "kanren/facts.py"
+        },
+        {
+          "archive": "kanren/goals.py",
+          "bytes": 9812,
+          "git_blob": "ff1311c9e4bdf97581ac4f47890d900c28be9545",
+          "sha256": "9629ab6becec4a62b74372ed5a1ccc203733a47dd82141a0aad032355ff7d538",
+          "source": "kanren/goals.py"
+        },
+        {
+          "archive": "kanren/graph.py",
+          "bytes": 9084,
+          "git_blob": "3fad1953c742d0e22bc74ef44357103989cd60a6",
+          "sha256": "6d2ac682343bc5c0ea3c923d32483d2ed4884cc6cca23747a4297a7d7365f87c",
+          "source": "kanren/graph.py"
+        },
+        {
+          "archive": "kanren/py.typed",
+          "bytes": 0,
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "source": "kanren/py.typed"
+        },
+        {
+          "archive": "kanren/term.py",
+          "bytes": 2819,
+          "git_blob": "6c6a0949b1b0e6161e12c98d8e2e02e4403a7c95",
+          "sha256": "582845575a37d8ac41191d7ac9e7cb20ff2dd32f28182e0b8497f8c4aac36c43",
+          "source": "kanren/term.py"
+        },
+        {
+          "archive": "kanren/util.py",
+          "bytes": 4575,
+          "git_blob": "df52a2a93abb17a9e76aebb345ab84a807dd6c4b",
+          "sha256": "37f93f0e083748d23251253dc14ec9f76fac5e28fb97667b3b4a5e9b904709c7",
+          "source": "kanren/util.py"
+        }
+      ],
+      "metadata_source": {
+        "bytes": 1544,
+        "git_blob": "f79fa090a50a1b8c88fd8246a2d1ff31ccbcd971",
+        "sha256": "db8699e4b516cddbf393faef35d4be636263b3fe44bff777d638f3475db9b5d2",
+        "source": "pyproject.toml"
+      },
+      "name": "minikanren",
+      "repository": "pythological/kanren",
+      "tag": "v1.0.5",
+      "version": "1.0.5"
+    },
+    {
+      "commit": "f91547f9936e5ed368ab151c1060ee7cfe67ab79",
+      "name": "multipledispatch",
+      "prior_zip_bytes": 48361,
+      "prior_zip_sha256": "a039fea6cb79643613d0e2aacc47151692527c984fd4b2c485fe4b9052f176b6",
+      "repository": "mrocklin/multipledispatch",
+      "tag": "1.0.0",
+      "version": "1.0.0"
+    },
+    {
+      "commit": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "members": [
+        {
+          "archive": "toolz/LICENSE.txt",
+          "bytes": 1492,
+          "git_blob": "eeb91b202ca96aebc14d8d1ea5630e6e6212711f",
+          "sha256": "053664057b295b2f0c1332291a77102f01a099d87926e449e08a117eea9660bf",
+          "source": "LICENSE.txt"
+        },
+        {
+          "archive": "toolz/__init__.py",
+          "bytes": 543,
+          "git_blob": "f94d38986e5e7dee34a305d47536f2cd10f2a7d6",
+          "sha256": "f7d49e00a3888d25c2b691aae94aff3d87d55e65a38e1e9ad553fdc622129c8f",
+          "source": "toolz/__init__.py"
+        },
+        {
+          "archive": "toolz/_signatures.py",
+          "bytes": 20644,
+          "git_blob": "a14ca33af94f65d476f1d9a2325a16ccb7f2887b",
+          "sha256": "3e64c279860119baa807cade3940daa1e9bd8e121de29f626b7116f869807061",
+          "source": "toolz/_signatures.py"
+        },
+        {
+          "archive": "toolz/compatibility.py",
+          "bytes": 997,
+          "git_blob": "28bef91dc80cbbe412da6d860904f23561705f3d",
+          "sha256": "822398730bf54da3960df07e0b624fda91482796195fd68fd6ce143f30909f0e",
+          "source": "toolz/compatibility.py"
+        },
+        {
+          "archive": "toolz/curried/__init__.py",
+          "bytes": 2700,
+          "git_blob": "356eddbd3ba311e4841b6baed4e50913b15075c4",
+          "sha256": "53f7749c594e5983750c97399f9276ad3a1ab8753b4047b8e42304d6344b4f56",
+          "source": "toolz/curried/__init__.py"
+        },
+        {
+          "archive": "toolz/curried/exceptions.py",
+          "bytes": 337,
+          "git_blob": "75a52bbbf27ee0779edcef942a58d9268c3eaf92",
+          "sha256": "df543d23e468f88300dde46e0c2e704905d0058969771a279c9af8169d21aae2",
+          "source": "toolz/curried/exceptions.py"
+        },
+        {
+          "archive": "toolz/curried/operator.py",
+          "bytes": 515,
+          "git_blob": "5ffa2c3fce4d0c8b0ca4e6898de4bc6e830f4748",
+          "sha256": "6f700bd66102db994ec0917ef184fc7074341e8fe1822da3bca614278740ee1f",
+          "source": "toolz/curried/operator.py"
+        },
+        {
+          "archive": "toolz/dicttoolz.py",
+          "bytes": 8955,
+          "git_blob": "457bc2692862782e5b2db4dee16e3a123b19ba8d",
+          "sha256": "b04f3094634b7b385d9a446a07681073149bc1b3baf9cfb84956d8fb2163ba81",
+          "source": "toolz/dicttoolz.py"
+        },
+        {
+          "archive": "toolz/functoolz.py",
+          "bytes": 33647,
+          "git_blob": "b4cacac45643a186d84d8a32537432a715e265af",
+          "sha256": "029b6879a9f4256e4c97a83619fa0953f3f6aaefcc738175150ac6c685e3cf66",
+          "source": "toolz/functoolz.py"
+        },
+        {
+          "archive": "toolz/itertoolz.py",
+          "bytes": 27800,
+          "git_blob": "05c36cca8ca1ebf242486ec4a3fbd578c6b3009a",
+          "sha256": "93e4d79bc7c6d68250657846454303ba95c0694c9ef165cb7a8e0bdf150711c6",
+          "source": "toolz/itertoolz.py"
+        },
+        {
+          "archive": "toolz/recipes.py",
+          "bytes": 1256,
+          "git_blob": "89de88db2b46d9a50231ffdf18aa0aa280f051f0",
+          "sha256": "aff8fbd35520dbfa0ee1b1ee9e8cb5c62ce4d0dfa6f5007039bc8221326e1742",
+          "source": "toolz/recipes.py"
+        },
+        {
+          "archive": "toolz/sandbox/__init__.py",
+          "bytes": 68,
+          "git_blob": "0abda1cb427ed8f070a7f02e638f35191861013c",
+          "sha256": "cac01821a1913a96cdcb6fa56047a255f9490aa10e5fd31620700847d05ce800",
+          "source": "toolz/sandbox/__init__.py"
+        },
+        {
+          "archive": "toolz/sandbox/core.py",
+          "bytes": 4327,
+          "git_blob": "5a5e66ba3b363499abcfe9611b970a22e71e2c5e",
+          "sha256": "90a6eb5f3a1a29433980e9b63624b88b52287251cc6082bb9b8736b7e13baab4",
+          "source": "toolz/sandbox/core.py"
+        },
+        {
+          "archive": "toolz/sandbox/parallel.py",
+          "bytes": 2966,
+          "git_blob": "e47a12408af19cd06ef53f953c66e03c96f7e886",
+          "sha256": "045b5e798b9d471d654040280f1b169724823ebc891dd7257671e9c42aab6e37",
+          "source": "toolz/sandbox/parallel.py"
+        },
+        {
+          "archive": "toolz/utils.py",
+          "bytes": 139,
+          "git_blob": "1002c4649f8dc114f55e1169e3ad5ff23599e256",
+          "sha256": "24b957b7cc7f26a4957af98b64f9ede5b649b1d28c0498096f923095c7ce9ec7",
+          "source": "toolz/utils.py"
+        }
+      ],
+      "metadata_source": {
+        "bytes": 2384,
+        "git_blob": "e7d6716d4a0db48c883d0c67e8d1a38be9fa3435",
+        "sha256": "e855bb1ce35a1bd7f720a873fd6724cbc8baa01424b4b243b5818d586487a2bd",
+        "source": "pyproject.toml"
+      },
+      "name": "toolz",
+      "recorded_source_zip_sha256": "f8f0f097c2be0793d53796d09e3495c9bfb111f0cd289ffdf7b1a5fa0bbca7bc",
+      "repository": "pytoolz/toolz",
+      "tag": "1.2.0",
+      "version": "1.2.0"
+    },
+    {
+      "commit": "f29cd28d8ed7642cafb1d18daf5aa41be6a5c0aa",
+      "members": [
+        {
+          "archive": "licenses/typing-extensions/LICENSE.txt",
+          "bytes": 13936,
+          "git_blob": "f26bcf4d2de6eb136e31006ca3ab447d5e488adf",
+          "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+          "source": "LICENSE"
+        },
+        {
+          "archive": "typing_extensions.py",
+          "bytes": 165012,
+          "git_blob": "ced78373258ef307c9a94ef15286e6da359e7a80",
+          "sha256": "4040ca1a1ecbee00d1385c12a93084d1c5bd46f0b774f07e5ae7e91c4f55e696",
+          "source": "src/typing_extensions.py"
+        }
+      ],
+      "name": "typing-extensions",
+      "recorded_source_zip_sha256": "8abb3ccb2345df47e0c9edc029b4e657bb94f74504ca785f15923055164614ec",
+      "repository": "python/typing_extensions",
+      "tag": "4.16.0",
+      "version": "4.16.0"
+    }
+  ],
+  "schema": "lx.logic_stack_source_lock/v1",
+  "scope": "exact unmodified package code from fixed Git releases; five identity metadata records derived, not wheel bytes"
+}

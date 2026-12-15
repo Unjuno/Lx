@@ -1,0 +1,26 @@
+{
+  "scope": "offline archived real LX WASI write; native NetCDF4 Python package and Sites did not run",
+  "runtime_sha256": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652",
+  "stdlib_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+  "source_sha256": "a82b6b5a8e0d1b8ec4e9d94ccf0b0f78a09090b2497bc9e1400571f68c24e871",
+  "stdout_sha256": "680b8e1c65e5317d318f3a6685f3164e8653ad7bd15809e3e5c7738380aae0c9",
+  "stdout_bytes": 2251,
+  "exit_code": 0,
+  "termination": null,
+  "stderr": "",
+  "guest_starts": 1,
+  "elapsed_ms": 1909,
+  "fuel_cap": 160000000,
+  "fuel_used": 39154379,
+  "python": "3.15.2",
+  "legacy": {
+    "filename": "legacy-array.nc",
+    "bytes": 8819,
+    "sha256": "6a85047495da2aff70902b4b8e9ea93ee073a5ff6dbdc331f61117406b50f424"
+  },
+  "signed": {
+    "filename": "signed-array.nc",
+    "bytes": 8819,
+    "sha256": "ad4f6cfdaa0d51004b7f4889445d43c4d06d38725820c534dc319113945888e1"
+  }
+}

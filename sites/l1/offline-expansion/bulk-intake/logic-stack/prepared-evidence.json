@@ -1,0 +1,92 @@
+{
+  "archive_preparation": {
+    "closure": {
+      "bytes": 133518,
+      "entries": 62,
+      "expanded_bytes": 458731,
+      "sha256": "a4bafb01d145a3b2dd2e39c5af9d81003e1b9b8ebd8ce4a1739d1c24bcda2a0f",
+      "status": "prepared"
+    },
+    "packages": [
+      {
+        "entries": 5,
+        "name": "cons",
+        "official_wheel_verified": false,
+        "sha256": "7c5460527e1f51b5dcd5133f9361cf6afce2bc698c524c995bc07179734eb308",
+        "status": "exact_source_archive_prepared",
+        "version": "0.4.7"
+      },
+      {
+        "entries": 5,
+        "name": "etuples",
+        "official_wheel_verified": false,
+        "sha256": "36a51135ffda25ffdef01baffa2a1bae9d0b6bbe15d36a6a14de664c1f7eba8b",
+        "status": "prior_exact_archive_read",
+        "version": "0.3.10"
+      },
+      {
+        "entries": 9,
+        "name": "logical-unification",
+        "official_wheel_verified": false,
+        "sha256": "2f2ff63b5dce99e3c351457788fe9307ec0b717cae0d011b9082cdaa1ef0655b",
+        "status": "prior_exact_archive_read",
+        "version": "0.4.7"
+      },
+      {
+        "entries": 12,
+        "name": "minikanren",
+        "official_wheel_verified": false,
+        "sha256": "64b2a76f0e401d369b42c7dcdf54f6d8a5f62cfa92fbaa807e879f60c67fea33",
+        "status": "exact_source_archive_prepared",
+        "version": "1.0.5"
+      },
+      {
+        "entries": 13,
+        "name": "multipledispatch",
+        "official_wheel_verified": false,
+        "sha256": "a039fea6cb79643613d0e2aacc47151692527c984fd4b2c485fe4b9052f176b6",
+        "status": "prior_exact_archive_read",
+        "version": "1.0.0"
+      },
+      {
+        "entries": 16,
+        "name": "toolz",
+        "official_wheel_verified": false,
+        "sha256": "f8f0f097c2be0793d53796d09e3495c9bfb111f0cd289ffdf7b1a5fa0bbca7bc",
+        "status": "prior_source_archive_reproduced",
+        "version": "1.2.0"
+      },
+      {
+        "entries": 2,
+        "name": "typing-extensions",
+        "official_wheel_verified": false,
+        "sha256": "8abb3ccb2345df47e0c9edc029b4e657bb94f74504ca785f15923055164614ec",
+        "status": "prior_source_archive_reproduced",
+        "version": "4.16.0"
+      }
+    ],
+    "runtime_execution": "not_performed",
+    "schema": "lx.logic_stack_stage/v1",
+    "zlib": "1.4"
+  },
+  "host_scope": "CPython 3.12 isolated from ambient site-packages; all seven modules originate in exact ZIP; expected stdout matched",
+  "hosted": false,
+  "initial_runtime_blocker": "toolz lazy importlib.metadata version lookup; repaired with pinned, derived metadata, no Python source changed",
+  "negative_missing_support": {
+    "missing_packages": [
+      "typing-extensions"
+    ],
+    "status": "not_prepared"
+  },
+  "original_source_transports": {
+    "cons": "official GitHub fixed-tag file blobs",
+    "minikanren": "official GitHub fixed-tag file blobs"
+  },
+  "repeat_build_files_identical": 5,
+  "schema": "lx.logic_stack_evidence/v1",
+  "unchanged_partial": [
+    "cons.zip",
+    "minikanren.zip",
+    "toolz.zip"
+  ]
+}

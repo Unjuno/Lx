@@ -1,0 +1,51 @@
+{
+  "schema": "lx.kmeans-wasi-kernels-source-availability/v1",
+  "status": "blocked_before_configuration",
+  "source": {
+    "name": "scikit_learn-1.9.1.tar.gz",
+    "version": "1.9.1",
+    "sha256_expected": "629cada3e33e2b9bf376cdc7614a47a4140b8aedc1d836579e359736fbd82977",
+    "sha256_observed": null,
+    "upstream_url": "https://files.pythonhosted.org/packages/d2/eb/eaf5e07fcc0da7149b0e084f24e54edd7441b9a89ce7e034032ae97fe3a0/scikit_learn-1.9.1.tar.gz",
+    "available_locally": false,
+    "retrieval": {
+      "mode": "direct HTTPS; one ordinary attempt",
+      "exit_code": 28,
+      "stderr": "curl: (28) Connection timed out after 8003 milliseconds",
+      "bytes_written": 0
+    }
+  },
+  "first_failing_step": {
+    "command": "env -i PATH=/usr/bin:/bin HOME=<isolated-home> LC_ALL=C sh scripts/steps/58_sklearn.sh",
+    "script_sha256": "d4e5edef448a4dced6b52c5d87011cb4665a532b8ffb863fc1e30d58e3b2f14f",
+    "common_sha256": "73fcdcdd0a369c75dcfb814dfe488f6d7d326e4c445c7971420f120d91e761c4",
+    "exact_stderr": "ERROR: downloads/scikit_learn-1.9.1.tar.gz is missing: run scripts/00_download.sh\n",
+    "exit_code": 1,
+    "stderr_sha256": "6ab7e59f041bdd00e37f5098795d86886c1075202b9c1572e47c6fa71718e9e9",
+    "stdout_bytes": 0,
+    "build_directory_empty": true
+  },
+  "next_targets": [
+    {
+      "ninja_target": "sklearn/cluster/_k_means_common.cpython-315-wasm32-wasi.so",
+      "result": "not_run",
+      "archive_sha256": null
+    },
+    {
+      "ninja_target": "sklearn/cluster/_k_means_elkan.cpython-315-wasm32-wasi.so",
+      "result": "not_run",
+      "archive_sha256": null
+    },
+    {
+      "ninja_target": "sklearn/cluster/_k_means_lloyd.cpython-315-wasm32-wasi.so",
+      "result": "not_run",
+      "archive_sha256": null
+    },
+    {
+      "ninja_target": "sklearn/cluster/_k_means_minibatch.cpython-315-wasm32-wasi.so",
+      "result": "not_run",
+      "archive_sha256": null
+    }
+  ],
+  "no_guest_or_deployment": true
+}

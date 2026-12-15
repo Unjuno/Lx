@@ -1,0 +1,95 @@
+{
+  "status": "blocked_archived_LX_not_a_pass",
+  "legacy": {
+    "source": "https://github.com/Unjuno/Lx/blob/eb36f74e482edd41fbb5911754a28160037a12a3/recovery/linux-cpu/verify_linux_cpu.py#L14",
+    "scipy": "1.15.3",
+    "separate_highspy": "1.10.0",
+    "expected": {
+      "x": [
+        3,
+        0
+      ],
+      "fun": 3,
+      "slack": 0,
+      "absolute_tolerance": 1e-9
+    }
+  },
+  "host": {
+    "scipy": "1.17.0",
+    "x": [
+      3,
+      0
+    ],
+    "fun": 3,
+    "slack": 0,
+    "status": 0,
+    "not_LX": true
+  },
+  "diagnostic": {
+    "scope": "archived_local_LX_WASI",
+    "guest_starts": 1,
+    "source_sha256": "0eb9ed06005d70de5be0b60075dd18ac760d2de6bb475d1657e8d30c00c96f50",
+    "wasm_sha256": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652",
+    "stdlib_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+    "fuel_cap": 350000000,
+    "guest_wall_ms": 3783,
+    "stdout_sha256": "ae8147125733f2db3b012049611a0ab62533a1a4ab04b2f7cac263c5b24df232",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 114,
+    "stderr_bytes": 0,
+    "exit_code": 124,
+    "stdout": "{\"native\":{\"scipy.linalg._fblas\":1,\"scipy.optimize._highspy._core\":0,\"scipy.optimize._highspy._highs_options\":0}}\n",
+    "stderr": "",
+    "termination": "fuel_exhausted",
+    "fuel_used": 350000000,
+    "language": "site-wasi-python",
+    "runtime": "site_worker",
+    "python_version": "3.15.2"
+  },
+  "runtime_zip_optimize_entries": 9,
+  "missing_zip_prefixes": [
+    "scipy/optimize/_linprog",
+    "scipy/optimize/_highspy/"
+  ],
+  "scipy_wasi_source": {
+    "scipy": "1.18.1",
+    "scipy_commit": "e4e854eaa8f18d807cd3496028e257e36caa93cc",
+    "tar_sha256": "52c4b7422442aba924d03ad4019852b08a92e64ea187b933135687bfe2747307",
+    "highs": "1.12.0",
+    "submodule_commit": "4f96ee8f40b2d3a46e00d6137d5eb31044680776",
+    "wasi_sdk": "34.0"
+  },
+  "compiled_not_delivered": {
+    "_highspy/_core": {
+      "bytes": 4836168,
+      "sha256": "74b42609e3638da9ec50006a8ebd2d14bf6600aebd2c4aebb9f76205f4174720"
+    },
+    "_highspy/_highs_options": {
+      "bytes": 565292,
+      "sha256": "9ba724a14b5d92d912079e6acb30e5e16a4b600a0930931b86e7a4c578b6386e"
+    },
+    "libhighs.a": {
+      "index_bytes": 517056,
+      "sha256": "60514d2b58c512c4695635df7c4711fd2de5d6041c7dda1f0e430bef9d109a9a",
+      "thin": true,
+      "note": "thin index digest alone does not pin member objects"
+    },
+    "_bglu_dense": {
+      "bytes": 186618,
+      "sha256": "13d032b218d2d1b8deb06881b6c14d30d44d558e9a44ce338e9326d9256b53f8"
+    },
+    "_decomp_interpolative": {
+      "bytes": 715420,
+      "sha256": "8cb51e042032b970652a416ed6c05ee3898c00dc4fe02181e0e89f9515f54ed6"
+    }
+  },
+  "full_unmetered_command": {
+    "bytes": 84743394,
+    "sha256": "0cc2cb0d034817abc042ae8439ebf408fbe9b2bbf402773018a3be62a4bf89c5",
+    "noncustom_section_bytes": 46674573,
+    "initial_wasm_pages": 640,
+    "max_wasm_pages": 1536,
+    "fuel_export": false
+  },
+  "production_checked": false
+}
