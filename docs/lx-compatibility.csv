@@ -2,7 +2,7 @@
 "affine","移植候補","historical_local_other_version_pass","3.0.1","","2.4.0: affine transform inverse","","","",""
 "alembic","移植候補","no_local_pass_in_catalog_universal_wheel","1.20.1","","","","","",""
 "arviz","移植候補","no_local_pass_in_catalog_universal_wheel","0.21.0","","","","","","transitive SciPy/other optional native libraries and I/O do not follow from wheel tag"
-"ase","移植候補","no_local_pass_in_catalog_universal_wheel","3.25.0","","","","","","fixed H₂ RHF workload still needs PySCF; geometry ≠ electronic structure"
+"ase","現行","hosted_exact_fixture_only","3.25.0","","","","3.25.0","official bulk and EMT 4 Cu FCC","Official bounded source closure; not complete ASE"
 "attrs","移植候補","historical_local_other_version_pass","26.1.0","","25.4.0: define and asdict","","","",""
 "cachetools","移植候補","historical_local_other_version_pass","8.0.5","","6.2.0: LRU eviction","","","",""
 "certifi","移植候補","no_local_pass_in_catalog_universal_wheel","2026.11.20","","","","","",""
