@@ -1,0 +1,1 @@
+{"records":{"run":[101,103,107,111,113,127,131],"station":["s2","s1","s2","roaming","s3","s1",null],"reading":[2,10,null,5,null,-4,7]},"lookup":{"station":["s1","s2","s3"],"region":["north","south","west"]}}
