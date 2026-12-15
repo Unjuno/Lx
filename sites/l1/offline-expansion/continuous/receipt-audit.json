@@ -1,0 +1,77 @@
+{
+  "scope": "existing terminal evidence and matrix linkage only; no fresh guest, CI, or Sites",
+  "git_commit": "8b799f88ef2001baf7cfcf63fcc9d6b44758a4eb",
+  "links_verified": 48,
+  "receipts": {
+    "K": {
+      "file": "sites/l1/offline-expansion/native-kmeans/reviewed-fit/kmeans-reviewed-fit-terminal.json",
+      "sha": "9328441e17ba1ae788be6dcd33cfa4a1cd6f870b2d8872ab8e005064c5ab1c78",
+      "fuel": 568377476,
+      "rows": null
+    },
+    "LP": {
+      "file": "sites/l1/offline-expansion/native-linprog/fft-acceptance/lp-result.log",
+      "sha": "b0aa8c020357546ae7da1700482f1e1afa9fdab3bd6eaa39030a05c4ea22f2bb",
+      "fuel": 435944636,
+      "rows": null
+    },
+    "FFT": {
+      "file": "sites/l1/offline-expansion/native-linprog/fft-probe/fft-result.json",
+      "sha": "8b240026b22766c92ce509e40f00c7200a7658bd3f3d43c493b278dd47aefcce",
+      "fuel": 337029668,
+      "rows": null
+    },
+    "ST": {
+      "file": "sites/l1/offline-expansion/native-linprog/status-probe/highs-status-result.json",
+      "sha": "01b58b6b0eab3554190584fad72605a18a5ebde8dfcabf9231bb34a2b870c7e1",
+      "fuel": 436432563,
+      "rows": null
+    },
+    "CT": {
+      "file": "sites/l1/offline-expansion/native-scipy/ckdtree-new-3d/knn-3d-result.json",
+      "sha": "e937b3caf15f96da29c1ed5322f04d4dc6927180bd6fe603ca3b0d389ba481f6",
+      "fuel": 310850947,
+      "rows": null
+    },
+    "I": {
+      "file": "sites/l1/offline-expansion/scipy-interp/narrow-link/evidence-static.json",
+      "sha": "9060e383b45abae1699bf1d284ed5ce257d78ad1294398b152590b1eb20bc4e1",
+      "fuel": null,
+      "rows": null
+    },
+    "K0": {
+      "file": "sites/l1/offline-expansion/native-kmeans/python-closure/verified-v59-original-fit-terminal.json",
+      "sha": "dd060d82270a8256f4821618b43575ebbeb84136392956c455e876e24be8887f",
+      "fuel": 542897162,
+      "rows": null
+    },
+    "L0": {
+      "file": "sites/l1/offline-expansion/native-linprog/relink/lp-result-v2.log",
+      "sha": "e60551d27440f16130431a327b4d3b872b0bd020deea4091ca091a06f64afa5b",
+      "fuel": 415997882,
+      "rows": null
+    },
+    "FEM": {
+      "file": "sites/l1/examples/legacy-poisson-convergence/offline-wasi-evidence.json",
+      "sha": "7b82fe610ccec9d9a5fe1cbd85ef0a49fe7c6609ca01efe87df4f45efd51f969",
+      "fuel": 99376188,
+      "rows": "missing_sizes_local_pass"
+    },
+    "STEP": {
+      "file": "sites/l1/examples/legacy-first-order-step/offline-wasi-evidence.json",
+      "sha": "45b7f4ac8a73234e626b889b1719e3884ca1afd24a76ef1f633a064ef64dc5e5",
+      "fuel": 37007845,
+      "rows": null
+    },
+    "COMBO": {
+      "file": "sites/l1/offline-expansion/native-scipy/combined-native/combined-result.json",
+      "sha": "e73284887fa8477239e7b34f45f8e8c54f2662992421d76fc576fd72b99a7aa7",
+      "fuel": 436479415
+    },
+    "INTERP": {
+      "file": "sites/l1/offline-expansion/scipy-interp/metered-linear-acceptance/guest-terminal.json",
+      "sha": "54058f910a4399abe09b44b9eb79ffe033b30ba9257265dbf2667417e00eeedf",
+      "fuel": 376378402
+    }
+  }
+}

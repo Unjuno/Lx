@@ -1,0 +1,96 @@
+{
+  "scope": "one new bounded 17-row batch versus 17 one-row predictions on the same genuine KMeans model in a fresh local metered WASI instance; no cross-job state or hosted run",
+  "candidate_wasm": {
+    "bytes": 57189096,
+    "sha256": "0dbcff23143643751e658dc87a10aa9f998667e7c7644a226de20903072a0819"
+  },
+  "python_overlay": {
+    "bytes": 33429007,
+    "sha256": "12b6144deae974f6a89187b250455fdf76fb45093639d92ce83692579246decf"
+  },
+  "source_sha256": "47c4fa5670d068e7fbb36f5c3015500730c813aa8512586901dc0ffb2f027615",
+  "identity_gate_sha256": "6965c606b6e6af3f07ede3be1cd3779bb5a51178b28189013fc9f54d55027732",
+  "runtime_sha256": "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83",
+  "fuel_limit": 650000000,
+  "dataset_bytes": 560,
+  "dataset_sha256": "ff793321b7e901a114602ccdaa1f3ea8ff08727ad89a3444856f92ba7ea9cb57",
+  "oracle_sha256": "db6287095655017fa2d02af00e3d6f750f55fc719c737a9407a49100c543f359",
+  "memory_initial_pages": 640,
+  "memory_max_bytes": 100663296,
+  "observer_runtime_sha256": "829f064c17930496e83eb04ccbd10b9f9a6a536e7226ba0ee51c25a69c2d39ca",
+  "guest_calls": 1,
+  "status": "TERMINAL_PASS",
+  "duration_ms": 13480,
+  "exit_code": 0,
+  "termination": null,
+  "fuel_used": 569006457,
+  "fuel_headroom": 80993543,
+  "fuel_checkpoints": [
+    {
+      "phase": "00",
+      "used": 11966255
+    },
+    {
+      "phase": "01",
+      "used": 11966595
+    },
+    {
+      "phase": "02",
+      "used": 69249521
+    },
+    {
+      "phase": "03",
+      "used": 112750591
+    },
+    {
+      "phase": "04",
+      "used": 520785773
+    },
+    {
+      "phase": "05",
+      "used": 521673880
+    },
+    {
+      "phase": "06",
+      "used": 521700115
+    },
+    {
+      "phase": "07",
+      "used": 555370114
+    },
+    {
+      "phase": "08",
+      "used": 555397412
+    },
+    {
+      "phase": "09",
+      "used": 555815808
+    },
+    {
+      "phase": "10",
+      "used": 555823785
+    }
+  ],
+  "phase_fuel": {
+    "boot_parse_first_marker": 11966255,
+    "adjacent_marker_control": 340,
+    "stdlib_imports_and_platform_check": 57282926,
+    "numpy_import": 43501070,
+    "sklearn_base_import": 408035182,
+    "sklearn_cluster_import": 888107,
+    "metadata_and_dataset_preparation": 26235,
+    "KMeans_constructor_and_fit": 33669999,
+    "one_batch_prediction": 27298,
+    "seventeen_individual_predictions": 418396,
+    "result_validation_JSON_and_last_marker": 7977,
+    "process_finalize": 13182672
+  },
+  "regular_stdout_bytes": 493,
+  "stderr_bytes": 0,
+  "regular_stdout_sha256": "93f884f24ccc1596a15871305db6a198d3171a8c6fb0952768a0e20ea6481d24",
+  "instrumented_stdout_sha256": "84387c16eeb374f6e7bff953abbc7535990dd1fe8530d4b71a88109cad63e606",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "regular_stdout": "{\"batch_calls\":1,\"centers\":[[1.0,0.0,0.0],[11.0,1.0,2.0],[0.0,11.0,-2.0]],\"estimator\":\"sklearn.cluster.KMeans\",\"estimator_module\":\"sklearn.cluster._kmeans\",\"individual_calls\":17,\"individual_predictions\":[0,1,2,0,1,0,2,2,1,0,1,0,1,2,0,1,1],\"inertia\":36.0,\"iterations\":2,\"lloyd_kernel\":\"built-in\",\"numpy\":\"2.5.4\",\"platform\":\"wasi\",\"predictions\":[0,1,2,0,1,0,2,2,1,0,1,0,1,2,0,1,1],\"python\":\"3.15.2\",\"scikit_learn_distribution\":null,\"sklearn\":\"1.9.1\",\"training_labels\":[0,0,0,0,1,1,1,1,2,2,2,2]}\n",
+  "stderr": "",
+  "acceptance_error": null
+}

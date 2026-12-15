@@ -1,0 +1,83 @@
+{
+  "after": {
+    "bytes": 33461406,
+    "sha256": "d78784c3d9e733141adbd942b012e9ec2073c3191089df4ffe20947b271a8a4a"
+  },
+  "after_segments": 11,
+  "all_non_data_sections_exact": true,
+  "artifact_limit_bytes": 33554432,
+  "autostart": false,
+  "before": {
+    "bytes": 33695738,
+    "sha256": "f24ffd11ca110521150101e81823a6305943456e2765ff49b4d1262e7aa468c7"
+  },
+  "before_segments": 2,
+  "data_count": false,
+  "initial_memory_sha256": "f225081c678242941d4824311fe5cd8548d7695ed32ce46069ae00ede3de33e0",
+  "memory_pages": [
+    640,
+    1536
+  ],
+  "omitted_zero_bytes": 234419,
+  "omitted_zero_runs": 9,
+  "original_numerical_receipt": {
+    "fresh_compact_guest_starts": 0,
+    "fuel_used": 376378402,
+    "reused_semantically_via_size_only_equivalence": true,
+    "sha256": "54058f910a4399abe09b44b9eb79ffe033b30ba9257265dbf2667417e00eeedf",
+    "stdout_sha256": "bdbcb546efd0e82e0c4cf3d6f6b541f8ea5f710c46bd76601952e14448455f31",
+    "wasm_sha256": "f24ffd11ca110521150101e81823a6305943456e2765ff49b4d1262e7aa468c7"
+  },
+  "readable_initial_memory_bytes": 41943040,
+  "saved_bytes": 234332,
+  "scope": "offline static equivalence; not production packaging/deployment",
+  "strictly_below": true,
+  "unchanged_section_ids": {
+    "1": {
+      "bytes": 6763,
+      "sha256": "c1ebebbced38d7d5dad6395adff3e798dca4bba17935661d3fe02a652796c748"
+    },
+    "10": {
+      "bytes": 27298375,
+      "sha256": "335a15a1e8989e68ebc2990172a4932551462283947d94d29af371155920386e"
+    },
+    "13": {
+      "bytes": 7,
+      "sha256": "1bdb61b0ae9354bb1c6f9d977d39f5ccaff70783c25c353be02709a9184e9a5c"
+    },
+    "2": {
+      "bytes": 1667,
+      "sha256": "2929e08907e379961bce8ed512d148d340b6f00acbe303f200e745031b3057cd"
+    },
+    "3": {
+      "bytes": 37527,
+      "sha256": "5eaeff8e34863e6c3b8854fbc4343b0dc713bb5ae415ce1cad8752d7f23197b7"
+    },
+    "4": {
+      "bytes": 11,
+      "sha256": "51a5aa50b09a4cfc277c539a68d263dc940380323251389da31d2034630d4638"
+    },
+    "5": {
+      "bytes": 8,
+      "sha256": "8d52b3cae9d57830e1c69678395739d6c2ac573e346ea8491155e7a70bc5c8c3"
+    },
+    "6": {
+      "bytes": 37,
+      "sha256": "98565e3adad40e4a78eb253dd0916785735d06c031a160f5b28292ee30d368d8"
+    },
+    "7": {
+      "bytes": 38,
+      "sha256": "2b2a9f3954cb12f798e462086d38a4e066bf51f09942a7b8fbcc20ee98695fe9"
+    },
+    "9": {
+      "bytes": 45394,
+      "sha256": "ce418f552c0ef44c8fbba32672b09b6d0cc14769345a5f457275945878409e66"
+    }
+  },
+  "unshared_local_memory": true,
+  "validator_blocks_missing_DataCount": {
+    "data.drop": true,
+    "memory.init": true
+  },
+  "validator_sha256": "7b00c92f24233ac8b4a9b5b6415124c2f5464830ee458788c89571dc07f4828c"
+}
