@@ -1,0 +1,97 @@
+{
+  "scope": "bounded_local_wasi_only_146",
+  "new_apis": [
+    "scipy.stats.sem",
+    "scipy.stats.t.interval",
+    "scipy.optimize.milp"
+  ],
+  "prior_baseline_regressions_retested": false,
+  "ambient_filesystem_open": false,
+  "network_access": false,
+  "wasm_sha256": "d175dfc58a1d8bd594d89c0ca06baa54c30502fef005547234953f115b98d003",
+  "stdlib_sha256": "b4cb0875ee81b9d10a10eadd995f8ac07b613f2fa79b7a65f2882d80eb57f7ba",
+  "source_sha256": "80b2ad6ff9b5351ce18fba13a0d5351e93c8402faac928d3a45eb6bf344c8f77",
+  "loader_sha256": "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83",
+  "memory_cap_bytes": 100663296,
+  "stdout_cap_bytes": 4000,
+  "stderr_cap_bytes": 2000,
+  "fuel_cap": 650000000,
+  "node_version": "v24.24.0",
+  "start_utc": "2026-12-15T16:09:19.246Z",
+  "finished_utc": "2026-12-15T16:09:34.037Z",
+  "wall_ms": 14774,
+  "exit_code": 1,
+  "stdout": "{\"case\":\"stats\",\"class\":\"ModuleNotFoundError\",\"frames\":[[\"/usr/local/lib/python315.zip/scipy/stats/__init__.py\",600,\"<module>\"],[\"/usr/local/lib/python315.zip/scipy/stats/_stats_py.py\",50,\"<module>\"],[\"/usr/local/lib/python315.zip/scipy/stats/distributions.py\",10,\"<module>\"],[\"/usr/local/lib/python315.zip/scipy/stats/_continuous_distns.py\",13,\"<module>\"]],\"message\":\"No module named 'scipy.interpolate'\",\"missing_name\":\"scipy.interpolate\",\"status\":\"blocked\"}\n{\"case\":\"milp\",\"status\":\"pass\",\"values\":{\"api\":\"scipy.optimize._milp\",\"continuous_objective_lower_bound\":-10.5,\"feasible_integer_points\":8,\"highs_init\":\"built-in\",\"inequality_lhs\":7.0,\"integrality\":[1,1],\"mip_gap\":0.0,\"objective\":-10.0,\"oracle\":[-10,[1,2]],\"scipy\":\"1.18.1\",\"status_code\":0,\"x\":[1.0,2.0]}}\n",
+  "stderr": "",
+  "termination": null,
+  "fuel_used": 524857153,
+  "language": "site-wasi-python",
+  "runtime": "site_worker",
+  "python_version": "3.15.2",
+  "stdout_bytes": 767,
+  "stderr_bytes": 0,
+  "stdout_sha256": "8be1d6cad99635a126b67d3df9d31e503823a3101882fe2e57cc7726fc7234af",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "cases": [
+    {
+      "case": "stats",
+      "class": "ModuleNotFoundError",
+      "frames": [
+        [
+          "/usr/local/lib/python315.zip/scipy/stats/__init__.py",
+          600,
+          "<module>"
+        ],
+        [
+          "/usr/local/lib/python315.zip/scipy/stats/_stats_py.py",
+          50,
+          "<module>"
+        ],
+        [
+          "/usr/local/lib/python315.zip/scipy/stats/distributions.py",
+          10,
+          "<module>"
+        ],
+        [
+          "/usr/local/lib/python315.zip/scipy/stats/_continuous_distns.py",
+          13,
+          "<module>"
+        ]
+      ],
+      "message": "No module named 'scipy.interpolate'",
+      "missing_name": "scipy.interpolate",
+      "status": "blocked"
+    },
+    {
+      "case": "milp",
+      "status": "pass",
+      "values": {
+        "api": "scipy.optimize._milp",
+        "continuous_objective_lower_bound": -10.5,
+        "feasible_integer_points": 8,
+        "highs_init": "built-in",
+        "inequality_lhs": 7,
+        "integrality": [
+          1,
+          1
+        ],
+        "mip_gap": 0,
+        "objective": -10,
+        "oracle": [
+          -10,
+          [
+            1,
+            2
+          ]
+        ],
+        "scipy": "1.18.1",
+        "status_code": 0,
+        "x": [
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "result_status": "blocked"
+}
