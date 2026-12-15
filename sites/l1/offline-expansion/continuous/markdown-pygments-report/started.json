@@ -1,0 +1,19 @@
+{
+  "node": "v24.24.0",
+  "scope": "local WASI v56; upstream Markdown parser and Pygments scientific report; no SQL execution/Sites",
+  "hosted": false,
+  "wasm_sha256": "bb878c60818deec9fc1fccbba1879b1a72ace341633ad28131740086095d2066",
+  "zip_sha256": "dd754d7bff2e91c392d05e0a2413c1440dece63858d4a6dbfe24bc9ed0475864",
+  "fonts_sha256": "4e7ca73111eb681e91889c923f5d646ea33d91a7356d8c3564e24522eadb8776",
+  "manifest_sha256": "4564d0d078787e2a80160853585b7f78c8d6763ada820f70cde593a3c948b038",
+  "loader_sha256": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5",
+  "shim_inventory_sha256": "699778ae49064945dae446582301c8b2b619b0dd1051fc2a3442506b70a8fea9",
+  "source_sha256": "790bdb5471600ed94fffcdb51b1094126edcbb4e4987ff0c4d5c4459ddb2a14b",
+  "verifier_sha256": "25f8b0edee739d37c0805ab76ca1f2001a87df45489475750273a7f81edc40a7",
+  "runner_sha256": "1e8dd66a9b2556c2fe892a58858f9578a2f583f07aff68faed56aa5ed9555ca9",
+  "fuel_cap": 250000000,
+  "memory_cap_mib": 96,
+  "stdout_cap": 4000,
+  "stderr_cap": 2000,
+  "state": "pending_or_started"
+}

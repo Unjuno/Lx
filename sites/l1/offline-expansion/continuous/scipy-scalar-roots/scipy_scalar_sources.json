@@ -1,0 +1,26 @@
+{
+  "version": "1.18.1",
+  "source_archive": "52c4b7422442aba924d03ad4019852b08a92e64ea187b933135687bfe2747307",
+  "source": {
+    "_root_scalar.py": "6cdf5ac7ee0f63934739800ad462b2a0ec70b9d400e805e87b5bf13e248a88d3",
+    "_zeros_py.py": "a281c978f88f495b29e268392c8edeb3bc82503590d88f18da95a04ec0072f1d",
+    "_elementwise.py": "8c5d257af8eb3693ef6e0d5aec92a58b9d279422ac33db4e704cd0fba25995f3",
+    "_chandrupatla.py": "d43936b7803730d04e24378eeae16bd47b3d9ab1efd0b63cd2e6ba9b81d0e486",
+    "_bracket.py": "d5c563f56b74a3313bb67c4a3711cb923a2b224619165741cf996b72b3c295fb",
+    "_numdiff.py": "280ba3142f5280b19de590302732e830303589072e7b414ee00b8341ba613a84",
+    "elementwise.py": "f1e1105bf3de364af8f5805344eaf9c560cb81e25deebc6d750937b55b841024",
+    "_optimize.py": "f5ad5bc0ec01d9f0adafad622631a59ab8efc90019f41efbbef19c8b2feaf430",
+    "_zerosmodule.c": "fd2d59f75c956d473ced0596a38e3cbe34bb18b5b209b4bc00fc456d1452a4d4",
+    "_group_columns.pyx": "e53936f51e36a65f881c6dfce57a6c15800e749c142ed4ad8fe92974c8298d7a",
+    "Zeros/zeros.h": "4767894ad6c9c6a60d273b340c1a0936720541f556412ad0dfe872a24002f73a",
+    "Zeros/brentq.c": "58fb9d770b98a45822f90a6e58ddecc14000a6443917215199b6d4e5bd12361e",
+    "Zeros/brenth.c": "292ad9fd72a371d57a565c907533c7975f8180181f779c8800dba6ec63116ace",
+    "Zeros/bisect.c": "0d2539874a05ac8c4ff7cdaf258969b1c418e854309aefd95fe53e40e6187c6d",
+    "Zeros/ridder.c": "0dfc988f0c113323a513e8b23722bb56f262094a529358571bbfbf32ca8bdb1d"
+  },
+  "native_objects": {
+    "librootfind.a": "bf79b503e1cb4810cc8e9ace6344031a153bd9a11ba19a64600fb25c3cddff5f",
+    "_zeros.cpython-315-wasm32-wasi.so.p/_zerosmodule.c.o": "1345fcb1f513bbdf53a8082c91336933c45f50549268b311e80a4b77bd7684f5",
+    "_group_columns.cpython-315-wasm32-wasi.so.p/meson-generated__group_columns.c.o": "5fe5430cfc317f31db1e5e81549dead420c5c7f63818e26c645054e260ac1f02"
+  }
+}
