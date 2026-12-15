@@ -1,0 +1,47 @@
+{
+  "host_build_and_integrity_tests": "3/3",
+  "hosted": "not_performed",
+  "integration_base": "e74f325947254f51191d07da789555139685201d",
+  "pypi_wheel_status": "cdn_timeout_not_verified",
+  "schema": "lx.offline_wasi_acceptance/v1",
+  "source_commit": "19a13d0652ab358ac6be3f069a7fb2f1b304ac73",
+  "source_tag": "26.4",
+  "wasi_runs": [
+    {
+      "canary_sha256": "792996ac136d6aa0479fe2d62873f9c55b8c54ed02c89fde175e53fe300a11a0",
+      "elapsed_ms": 2635,
+      "exact_zip_import": true,
+      "exit_code": 0,
+      "fuel": 94494470,
+      "guest_source_sha256": "2a395c3573eaaa9067a32286446d4d2260f5de98c63db4a207585a1fd884778b",
+      "origin": "upstream_release_source",
+      "python": "3.15.2",
+      "scope": "archived_real_wasi_local_readonly_source_zip_not_hosted",
+      "stderr_bytes": 0,
+      "stdout_bytes": 273,
+      "stdout_sha256": "e791d5036e75541d1f42a6f10ad2e7b7de68070e1be899f0813d21726bf68b16",
+      "version": "26.4",
+      "wheel_verified": false,
+      "zip_bytes": 135907,
+      "zip_sha256": "c62d37163e0d1ba34ba53cadbad8178121646b757cba04f7b1d18e26e6405cc0"
+    },
+    {
+      "canary_sha256": "792996ac136d6aa0479fe2d62873f9c55b8c54ed02c89fde175e53fe300a11a0",
+      "elapsed_ms": 2248,
+      "exact_zip_import": true,
+      "exit_code": 0,
+      "fuel": 94497914,
+      "guest_source_sha256": "2a395c3573eaaa9067a32286446d4d2260f5de98c63db4a207585a1fd884778b",
+      "origin": "upstream_release_source",
+      "python": "3.15.2",
+      "scope": "archived_real_wasi_local_readonly_source_zip_not_hosted",
+      "stderr_bytes": 0,
+      "stdout_bytes": 273,
+      "stdout_sha256": "e791d5036e75541d1f42a6f10ad2e7b7de68070e1be899f0813d21726bf68b16",
+      "version": "26.4",
+      "wheel_verified": false,
+      "zip_bytes": 135907,
+      "zip_sha256": "c62d37163e0d1ba34ba53cadbad8178121646b757cba04f7b1d18e26e6405cc0"
+    }
+  ]
+}

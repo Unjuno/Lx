@@ -1,0 +1,1 @@
+{"bad_input":[true,true,true],"bounds":[false,true,true,false,true,false],"canonical_name":"science-kit","compatible":[false,true,true,false],"extras":["fast"],"marker":[true,false,false],"normalization":[true,true],"prerelease":[true,false,true,false,["1.8"],["1.9rc1"]]}
