@@ -1,0 +1,48 @@
+{
+  "python": "3.12.16",
+  "results": [
+    {
+      "exit_code": 0,
+      "failure": [],
+      "name": "cachetools",
+      "status": "pass",
+      "zip_sha256": "cbfe1fcc52dc1896fa0d4f1198e17420ed03f28b645846ceb7d2a1f1f7177fdb"
+    },
+    {
+      "exit_code": 0,
+      "failure": [],
+      "name": "cycler",
+      "status": "pass",
+      "zip_sha256": "9e4e4978e729a73880528eadad522a9f8750d6bfa22486141126a3d231302610"
+    },
+    {
+      "exit_code": 0,
+      "failure": [],
+      "name": "typing-extensions",
+      "status": "pass",
+      "zip_sha256": "8abb3ccb2345df47e0c9edc029b4e657bb94f74504ca785f15923055164614ec"
+    },
+    {
+      "exit_code": 0,
+      "failure": [],
+      "name": "lazy-loader",
+      "status": "pass",
+      "zip_sha256": "91012320e2c9298dbd1d0578256fa79092862ac68d1d64b8b727a18f075f6765"
+    },
+    {
+      "exit_code": 0,
+      "failure": [],
+      "name": "click",
+      "status": "pass",
+      "zip_sha256": "47cd596b5d8ff0675bf2a896cea9f2758db3debb9bb9697835a131b6f8b867c5"
+    },
+    {
+      "exit_code": 0,
+      "failure": [],
+      "name": "tqdm",
+      "status": "pass",
+      "zip_sha256": "36f4ac08ce22e7e236fdb7029db7e139c106ce97785dc86dd5d127c6c4158af0"
+    }
+  ],
+  "scope": "isolated host subprocesses, no WASI or hosted execution; installed host transitive dependencies are not certified"
+}

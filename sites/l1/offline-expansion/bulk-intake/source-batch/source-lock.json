@@ -1,0 +1,11 @@
+{
+  "scope": "official release source candidates; never a PyPI wheel or production claim",
+  "packages": [
+    {"name":"cachetools","version":"8.0.5","upstream":"https://github.com/tkem/cachetools","tag":"v8.0.5","commit":"b8a9bd911937cfaa590fd9d5c768bcff72ccd4ae","source":"src/cachetools","licenses":["LICENSE"]},
+    {"name":"cycler","version":"0.12.1","upstream":"https://github.com/matplotlib/cycler","tag":"v0.12.1","commit":"6115d5c55d66cdedb67ec5a0d6b52b6df52fd9d2","source":"cycler","licenses":["LICENSE"]},
+    {"name":"typing-extensions","version":"4.16.0","upstream":"https://github.com/python/typing_extensions","tag":"4.16.0","commit":"f29cd28d8ed7642cafb1d18daf5aa41be6a5c0aa","source":"src/typing_extensions.py","licenses":["LICENSE"]},
+    {"name":"lazy-loader","version":"0.6","upstream":"https://github.com/scientific-python/lazy-loader","tag":"v0.6","commit":"9245da7b993149c76a21b56c2ecc95dacc3cbea6","source":"src/lazy_loader","licenses":["LICENSE.md"]},
+    {"name":"click","version":"8.5.1","upstream":"https://github.com/pallets/click","tag":"8.5.1","commit":"cf19179e8e2fd54c601378cec9e0d21bb12b6fb1","source":"src/click","licenses":["LICENSE.txt"]},
+    {"name":"tqdm","version":"4.70.1","upstream":"https://github.com/tqdm/tqdm","tag":"v4.70.1","commit":"9cf5a12b1f955468a17f0ba3c59092b23e4258ac","source":"tqdm","licenses":["LICENCE"]}
+  ]
+}
