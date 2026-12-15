@@ -1,0 +1,48 @@
+{
+  "scope": "isolated local raw WASI relink; not metered or fitted",
+  "baseline_link_log_sha256": "9d85c653117d2b53d94e160d5b37f423a8f4dc67dcb507231eb660bcc91d33ca",
+  "baseline_inittab_sha256": "6f174aaa627474c8998ec461cf1b947087770f5f1515fabdbe0f08d8bce2617d",
+  "candidate_inittab_sha256": "dbd8e9701920a35b249ce1f47dbd3cbc0d87fe8ad127d19f6a20389c640c186d",
+  "baseline_registrations_preserved": 133,
+  "new_registrations": [
+    "sklearn.utils._cython_blas",
+    "sklearn.cluster._k_means_common",
+    "sklearn.cluster._k_means_elkan",
+    "sklearn.cluster._k_means_lloyd",
+    "sklearn.cluster._k_means_minibatch"
+  ],
+  "memory_max_bytes": 100663296,
+  "raw_wasm": {
+    "bytes": 89887072,
+    "sha256": "aa7a51fec6d4e7baf7a9111b0f51809c9ace41f667a6806624d8911c69ab4bf4"
+  },
+  "link_exit_code": 0,
+  "link_stderr_bytes": 0,
+  "native_archives": [
+    {
+      "file": "_cython_blas.cpython-315-wasm32-wasi.so",
+      "bytes": 197174,
+      "sha256": "c350840054ff11de2e53c9dd51bd0b4b858d58a19086126660a2c254ae35032e"
+    },
+    {
+      "file": "_k_means_common.cpython-315-wasm32-wasi.so",
+      "bytes": 212692,
+      "sha256": "2aaaea0a00255d9cd3741208c8acea8d51dbed4d987736bb85570ad2b0210158"
+    },
+    {
+      "file": "_k_means_elkan.cpython-315-wasm32-wasi.so",
+      "bytes": 196788,
+      "sha256": "9447f86f8ae7a0a2ba1921664efc774fa6f1baa020bbf6376d82a0e37eea9096"
+    },
+    {
+      "file": "_k_means_lloyd.cpython-315-wasm32-wasi.so",
+      "bytes": 129852,
+      "sha256": "0f953573646b859f1aabcc13df72589c19d8e59e2a6b04dafe3d3bd4424ac608"
+    },
+    {
+      "file": "_k_means_minibatch.cpython-315-wasm32-wasi.so",
+      "bytes": 87806,
+      "sha256": "bbdd6a86829c52ac5c0de564b830a7b020bb6e900b408497a20a2de4df32032e"
+    }
+  ]
+}

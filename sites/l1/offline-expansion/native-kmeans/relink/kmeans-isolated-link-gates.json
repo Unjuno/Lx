@@ -1,0 +1,45 @@
+{
+  "schema": "lx.kmeans-isolated-link-gate/v1",
+  "raw_link_evidence_sha256": "75ea8416121c7821f763aacbac6f8d8f0dac2655df570eb5d5d6376ec0159c1c",
+  "raw_wasm_validation": "wabt wasm-validate --enable-all succeeded",
+  "raw_memory_pages": [
+    "-",
+    "memory[0]",
+    "pages:",
+    "initial=640",
+    "max=1536"
+  ],
+  "optimized_candidate": {
+    "step": "original wasm-opt -Oz",
+    "outer_limit_s": 150,
+    "exit_code": 124,
+    "output_status": "not produced"
+  },
+  "unoptimized_diagnostic": {
+    "raw_wat_bytes_human": "919 MiB",
+    "original_meter_exit_code": 137,
+    "streamed_meter_exit_code": 0,
+    "comparison_fixture": {
+      "functions": 521,
+      "loop_count": 520,
+      "original_and_stream_byte_equal": true,
+      "same_sha256": "6408f91eac6e5bc361b0d83d4c609c6c2c5d90f735ae01542c1dcfa4c056275e"
+    },
+    "real_streamed_wat": {
+      "function_hooks": 53425,
+      "loop_hooks": 96360,
+      "bytes": 967169950,
+      "sha256": "bb0f403d9b898987e048fe75c13a2a8c922bc3bef65ca406c19af3f0a521f612"
+    },
+    "streaming_script_sha256": "dfa8486d4f0791785d2780ef9e69b8fdbce362990628bcf67a0be9858dc9ae21",
+    "wat2wasm_exit_code": 137,
+    "metered_wasm": false
+  },
+  "required_paired_python_zip": {
+    "sha256": "7e70ecf12328a7f7026fee3695ececf596727f310254aef23573efcae9fb1ea3",
+    "available_in_this_attempt": false
+  },
+  "guest_capsule_probe_run": false,
+  "kmeans_fit_run": false,
+  "production_operation": false
+}
