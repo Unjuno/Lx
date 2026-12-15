@@ -1,0 +1,120 @@
+{
+  "scope": "archived local real LX WASI; deterministic substitute, Dask not run; no Sites",
+  "runtime_sha256": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652",
+  "stdlib_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+  "source_sha256": "e461e5cd219b422e7d1452a9e17a1b76640032374f9b8bc510ddcadcc73492a4",
+  "stdout_sha256": "4bcb9227c9cad5313bc8d7fb982e71169b27bd3bba9d001accaed701e48a58db",
+  "stdout_bytes": 995,
+  "exit_code": 0,
+  "termination": null,
+  "stderr": "",
+  "guest_starts": 1,
+  "elapsed_ms": 2889,
+  "fuel_cap": 130000000,
+  "fuel_used": 38297788,
+  "python": "3.15.2",
+  "dask_ran": false,
+  "receipts": [
+    {
+      "count": 1696,
+      "id": 12,
+      "start": 98304,
+      "stop": 100000,
+      "sum": 168160944
+    },
+    {
+      "count": 8192,
+      "id": 11,
+      "start": 90112,
+      "stop": 98304,
+      "sum": 771747840
+    },
+    {
+      "count": 8192,
+      "id": 10,
+      "start": 81920,
+      "stop": 90112,
+      "sum": 704638976
+    },
+    {
+      "count": 8192,
+      "id": 9,
+      "start": 73728,
+      "stop": 81920,
+      "sum": 637530112
+    },
+    {
+      "count": 8192,
+      "id": 8,
+      "start": 65536,
+      "stop": 73728,
+      "sum": 570421248
+    },
+    {
+      "count": 8192,
+      "id": 7,
+      "start": 57344,
+      "stop": 65536,
+      "sum": 503312384
+    },
+    {
+      "count": 8192,
+      "id": 6,
+      "start": 49152,
+      "stop": 57344,
+      "sum": 436203520
+    },
+    {
+      "count": 8192,
+      "id": 5,
+      "start": 40960,
+      "stop": 49152,
+      "sum": 369094656
+    },
+    {
+      "count": 8192,
+      "id": 4,
+      "start": 32768,
+      "stop": 40960,
+      "sum": 301985792
+    },
+    {
+      "count": 8192,
+      "id": 3,
+      "start": 24576,
+      "stop": 32768,
+      "sum": 234876928
+    },
+    {
+      "count": 8192,
+      "id": 2,
+      "start": 16384,
+      "stop": 24576,
+      "sum": 167768064
+    },
+    {
+      "count": 8192,
+      "id": 1,
+      "start": 8192,
+      "stop": 16384,
+      "sum": 100659200
+    },
+    {
+      "count": 8192,
+      "id": 0,
+      "start": 0,
+      "stop": 8192,
+      "sum": 33550336
+    }
+  ],
+  "rejected": [
+    "missing_chunk",
+    "duplicate_chunk",
+    "invalid_chunk"
+  ],
+  "summary": {
+    "chunks": 13,
+    "records": 100000,
+    "sum": 4999950000
+  }
+}
