@@ -1,0 +1,23 @@
+{
+  "scope": "independent read-only reconciliation; not acceptance, compilation, link or guest",
+  "reshape": {
+    "object_sha256": "5a0f27243e95a3bcaaa33b4ef4e045dcbef9079530ce8b138b02889968e1df9b",
+    "decoded_string_table_sha256": "e447209a13d19e9002fcc302daa89332303ce963c2f72a463759be3dac095a82",
+    "compressed_string_table_sha256": "3b8bdb0d2931949eac8cd7040a4fc4ed40e6a7b19a87377ee59582c8446b68f6",
+    "strong_symbol": "_idxint_size"
+  },
+  "provider": {
+    "object_sha256": "6ad0b24b6f928a701167ae0169ca1cd45a1737d13bbf882dfe29b66f04327d37",
+    "decoded_string_table_sha256": "92fa806140637ae8116dd3cc5be301de39d2e2f24fe25e49c2a2cb7a197daa8e",
+    "compressed_string_table_sha256": "adaeced35931d199df8986c1a00dd49e1fdeee6c0b8c94a381aec0ec7ca34979",
+    "exports_in_table": 148
+  },
+  "capsule": {
+    "module": "scipy.linalg.cython_blas",
+    "name": "zcopy",
+    "signature": "void (int *, __pyx_t_double_complex *, int *, __pyx_t_double_complex *, int *)",
+    "match": true
+  },
+  "depfile": "Both depfiles list the enclosing scipy.linalg package declaration but omit the leaf cython_blas.pxd. Decoding the actual held reshape object and genuine provider confirms the expected name and signature. Tidyup generated C++ expects the same capsule but has no object.",
+  "limits": "This supplements, not replaces, the depfile and does not prove runtime capsule loading. Reshape stays held pending acceptance. Check strong duplicate definitions before any link."
+}
