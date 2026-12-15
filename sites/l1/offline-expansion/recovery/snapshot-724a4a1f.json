@@ -1,0 +1,622 @@
+{
+  "branch_at_readback": "lx-wasi-library-expansion-offline",
+  "commit": "724a4a1f5efc12d6a1d6cc35ba2f60ecea0c4cd3",
+  "external": {
+    "legacy-wasi": {
+      "files": [
+        {
+          "bytes": 12120017,
+          "path": "python315-metered.wasm.gz",
+          "sha256": "e8e3fab422755004d4a48581a0098e03686de5aeeb2a697d40f04ce53c9d9770"
+        },
+        {
+          "bytes": 16817348,
+          "path": "research-integrated.zip.gz",
+          "sha256": "f6242f10e55055bb12d99aaf4e162f89f6b88509e98f0d1680ef64f1f97c0720"
+        },
+        {
+          "bytes": 414,
+          "path": "shim/dist/debug.js",
+          "sha256": "a91848ee180529e2a60c05dfb9584cad19cd4e1c6f391fdb76a938bcae4c0328"
+        },
+        {
+          "bytes": 1906,
+          "path": "shim/dist/fd.js",
+          "sha256": "9e82e1fc1bfd3e3573f64349dc42b4b624ed61d24e5c553f2bb4d041444f166c"
+        },
+        {
+          "bytes": 12206,
+          "path": "shim/dist/fs_mem.js",
+          "sha256": "85dbc9e0ee784d9ff8b55452644e00bf7058e32355aab974f8b71d7d85772324"
+        },
+        {
+          "bytes": 2280,
+          "path": "shim/dist/fs_opfs.js",
+          "sha256": "4b96aaeb5ac5986cf802cbf22b975c656682d22a38248160c96fc2ded5644869"
+        },
+        {
+          "bytes": 316,
+          "path": "shim/dist/index.js",
+          "sha256": "7e2fd52ee3f728bb0b1d6e449724e0f13e3d586bb25bde6e02a66366175b5605"
+        },
+        {
+          "bytes": 318,
+          "path": "shim/dist/strace.js",
+          "sha256": "ece435d3784d928d02bff4d015b7cb686f8c06de8536ff9f8ebc38a8f403a3be"
+        },
+        {
+          "bytes": 16429,
+          "path": "shim/dist/wasi.js",
+          "sha256": "168eb977a826f75ab0c39f9322f78cc58dbd5b233019ad1d6a7e940af8a7c4aa"
+        },
+        {
+          "bytes": 9027,
+          "path": "shim/dist/wasi_defs.js",
+          "sha256": "0db0f42ba330749a7b05095ea1fd0ff63fd2b30e84cead30fe4c28359d15f194"
+        },
+        {
+          "bytes": 1373,
+          "path": "shim/package.json",
+          "sha256": "4025e157abfadd44037158899001a4ea0407651c2ee9c8a9f51d5c9d0ecf613c"
+        },
+        {
+          "bytes": 8193,
+          "path": "site-wasi-runtime.mjs",
+          "sha256": "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83"
+        }
+      ],
+      "kind": "archived_runtime"
+    },
+    "preflight-shim": {
+      "files": [
+        {
+          "bytes": 414,
+          "path": "dist/debug.js",
+          "sha256": "a91848ee180529e2a60c05dfb9584cad19cd4e1c6f391fdb76a938bcae4c0328"
+        },
+        {
+          "bytes": 1906,
+          "path": "dist/fd.js",
+          "sha256": "9e82e1fc1bfd3e3573f64349dc42b4b624ed61d24e5c553f2bb4d041444f166c"
+        },
+        {
+          "bytes": 12206,
+          "path": "dist/fs_mem.js",
+          "sha256": "85dbc9e0ee784d9ff8b55452644e00bf7058e32355aab974f8b71d7d85772324"
+        },
+        {
+          "bytes": 2280,
+          "path": "dist/fs_opfs.js",
+          "sha256": "4b96aaeb5ac5986cf802cbf22b975c656682d22a38248160c96fc2ded5644869"
+        },
+        {
+          "bytes": 316,
+          "path": "dist/index.js",
+          "sha256": "7e2fd52ee3f728bb0b1d6e449724e0f13e3d586bb25bde6e02a66366175b5605"
+        },
+        {
+          "bytes": 318,
+          "path": "dist/strace.js",
+          "sha256": "ece435d3784d928d02bff4d015b7cb686f8c06de8536ff9f8ebc38a8f403a3be"
+        },
+        {
+          "bytes": 27190,
+          "path": "dist/tsconfig.tsbuildinfo",
+          "sha256": "9dd8d89f297d72ad251fef0f186b261c3bf47c7fd37eb2bf960448315a45aae0"
+        },
+        {
+          "bytes": 16429,
+          "path": "dist/wasi.js",
+          "sha256": "168eb977a826f75ab0c39f9322f78cc58dbd5b233019ad1d6a7e940af8a7c4aa"
+        },
+        {
+          "bytes": 9027,
+          "path": "dist/wasi_defs.js",
+          "sha256": "0db0f42ba330749a7b05095ea1fd0ff63fd2b30e84cead30fe4c28359d15f194"
+        },
+        {
+          "bytes": 1373,
+          "path": "package.json",
+          "sha256": "4025e157abfadd44037158899001a4ea0407651c2ee9c8a9f51d5c9d0ecf613c"
+        }
+      ],
+      "kind": "archived_runtime_shim_separate_root"
+    },
+    "preflight-wasi": {
+      "files": [
+        {
+          "bytes": 14766913,
+          "path": "l1-numpy-metered.wasm",
+          "sha256": "ff58ba1edd26d03dedc25d1e80399101f31c8b8e46236cf05133c0c76c60331f"
+        },
+        {
+          "bytes": 14055590,
+          "path": "python315-l1.zip",
+          "sha256": "6c5c01c14bfffc7cbc2a7031b0806f40bef814069a5d9dc2eca417ef6bd58276"
+        },
+        {
+          "bytes": 4192,
+          "path": "shim-candidate/runtime.mjs",
+          "sha256": "e549fe0e91cd3d6a0d76399a5d1e77589785e29cbf5d51d6cf1a3c86daa39ef3"
+        }
+      ],
+      "kind": "archived_runtime"
+    },
+    "pyparsing-origin": {
+      "files": [
+        {
+          "bytes": 78559022,
+          "path": "host/wasi_python/artifacts/python-stdlib.zip",
+          "sha256": "fe65b62b1742c8368a1b669bc8d11fd9ad85515efaa8d4456bb88aeaa6416be4"
+        }
+      ],
+      "kind": "archived_compiled_stdlib"
+    },
+    "sortedcontainers-wheel": {
+      "files": [
+        {
+          "bytes": 29575,
+          "path": "sortedcontainers-2.4.0-py2.py3-none-any.whl",
+          "sha256": "a163dcaede0f1c021485e957a39245190e74249897e2ae4b2aa38595db237ee0"
+        }
+      ],
+      "kind": "public_wheel_cached_outside_repo"
+    }
+  },
+  "pr1_head_separate_at_readback": "ef673b7a5298699e452f434823231b21d6b450c5",
+  "prior_offline_examples_commit": "6de7270afd67236f78dfdad760458b7309843aa1",
+  "repository": "Unjuno/Lx",
+  "schema": "lx.offline_recovery/v1",
+  "source": [
+    {
+      "bytes": 8569,
+      "git_blob": "16aa5feb8441d43b935118682e845c9b2e4ffd4a",
+      "path": "dispatch/prepare_wheels.py",
+      "sha256": "ebb808287aa66af2c0451d0cede75b69f2cff671bdd482c4de63b2307d8657d2"
+    },
+    {
+      "bytes": 95,
+      "git_blob": "308e074b808078164b19595114d77bac601e41b9",
+      "path": "dispatch/requirements-wheel-tools.txt",
+      "sha256": "a00f933e87f072bf26e880dce84cde64e6644fa273def55f54f47d3846212212"
+    },
+    {
+      "bytes": 7073,
+      "git_blob": "23a67ef502a6e247ca1b92816ebf32853b80eb44",
+      "path": "sites/l1/RELEASE.md",
+      "sha256": "38b974cdc0f543997cf2c10b08f3360cb16df9589d1f85521ef74bb54f73ec95"
+    },
+    {
+      "bytes": 1630,
+      "git_blob": "6ce136ded92b4f548a62334b7bd9a889ea8765a3",
+      "path": "sites/l1/examples/FISHER-EXACT.md",
+      "sha256": "0e378428f8f79fa98c3d8d2f7b8cd57c4fe2ce8e9b3eb7b912de1cbe33579eae"
+    },
+    {
+      "bytes": 5495,
+      "git_blob": "91448d75df10968e2192b2eaed68552cce5ffb91",
+      "path": "sites/l1/examples/allocation/README.md",
+      "sha256": "8bf51cb16d9c8794cdc5d65a68cde949fc3ffb369931008e0e43d176653f330d"
+    },
+    {
+      "bytes": 5261,
+      "git_blob": "6ef7de638c14fd9e0469b5ac94ea311660a5aa46",
+      "path": "sites/l1/examples/allocation/allocate.py",
+      "sha256": "c08000d17d7db2b91a93bb802a76c208c8cdc00563068effe34f3004e2baf4c9"
+    },
+    {
+      "bytes": 44,
+      "git_blob": "efeac2d9f3213c9a310672cbdc389783fca86489",
+      "path": "sites/l1/examples/allocation/capacity.csv",
+      "sha256": "85ddadd24b516e439de85e0662499bf6afc8be89f7a886279ab7e07170ba06bb"
+    },
+    {
+      "bytes": 478,
+      "git_blob": "b3c049a59591b277b0ae2c519d83b8e9a56d83e9",
+      "path": "sites/l1/examples/allocation/expected-certificate.json",
+      "sha256": "f31a822a500bfb20e157d42680fffcfaeaa73492bfc28db14aa32c53b9b294ac"
+    },
+    {
+      "bytes": 165,
+      "git_blob": "a501a4ee799ecf2beafda262c7dfb927d475f640",
+      "path": "sites/l1/examples/allocation/expected-plan.csv",
+      "sha256": "6ea7269abd1f01faf68f0c6b356d790523366186903a6bbe17e1c51f991ab437"
+    },
+    {
+      "bytes": 167,
+      "git_blob": "230b1e1a19e59ed18490c76f0ef02db1b56a703d",
+      "path": "sites/l1/examples/allocation/jobs.csv",
+      "sha256": "7c891cc3681f2b02c1bdf6fc0e0e3b85cd4b0c828e911862914d4af1f6230547"
+    },
+    {
+      "bytes": 2738,
+      "git_blob": "d144225313b5f00037b1c81d3e4bc3b492f9a20a",
+      "path": "sites/l1/examples/allocation/make_workflow.py",
+      "sha256": "466d0d4a7ded57bad51f81dd22c42bb09c88a77073120fca120a461155cbfb93"
+    },
+    {
+      "bytes": 2592,
+      "git_blob": "fcb7f8aeff4e908d9421b607d15560ffff3f3fce",
+      "path": "sites/l1/examples/allocation/test_offline.py",
+      "sha256": "232dda0775e5d4aebca69f89fd5715723d6b5d29f806a221da38f71de2441c3c"
+    },
+    {
+      "bytes": 5158,
+      "git_blob": "a80d9b23e25f1a54f3138a480fa32664eed8cdbd",
+      "path": "sites/l1/examples/allocation/test_reuse.py",
+      "sha256": "dd570742660ea5ed17da81cbaa63f42a87c83246b6b134ca058371d9314eee00"
+    },
+    {
+      "bytes": 5104,
+      "git_blob": "cdb1f510678f8390f74d9b13265405a9b98d1d03",
+      "path": "sites/l1/examples/allocation/verify_allocation.py",
+      "sha256": "fa77d73ddafc9da5c97cc7fe95bbf564fe045efdd99c8e7cdc6298a5cc838a1e"
+    },
+    {
+      "bytes": 142574,
+      "git_blob": "3bbe3ff9977d7d5f27c34a7229e4ae9d4b97ddcf",
+      "path": "sites/l1/examples/catalog-v70-38.json",
+      "sha256": "a15a40ee33c2ee6243dd1b8efcfbc9492c1c753bc4fb9ac462a2acdb123115f5"
+    },
+    {
+      "bytes": 5324,
+      "git_blob": "16ea9dbd5efe8ea3e472d95a211ebcf100f47b5f",
+      "path": "sites/l1/examples/cmaes-calibration/README.md",
+      "sha256": "ef90445bab3f9a417184d9ffc6dc06d0a96dc69f0afc1a96097704499ef53592"
+    },
+    {
+      "bytes": 2851,
+      "git_blob": "8c3bda06282b4cf5f119160d3119d4296d40f846",
+      "path": "sites/l1/examples/cmaes-calibration/build_cmaes_zip.py",
+      "sha256": "bf86ef42a661777329a6743e055298cda408a503561742b4cc9a227ef0a5ebb9"
+    },
+    {
+      "bytes": 4056,
+      "git_blob": "ba2e384e5128c6775452214bbda861ef0a735ecd",
+      "path": "sites/l1/examples/cmaes-calibration/cmaes-source-lock.json",
+      "sha256": "201ce6762f95e4c491e7cb9a26e6661bfaa076a1d7f74aeb7e8543b45f3203a2"
+    },
+    {
+      "bytes": 3895,
+      "git_blob": "19c7ac851fb3e023eb144724ce9fdb03688a1164",
+      "path": "sites/l1/examples/cmaes-calibration/test_cmaes_calibration.py",
+      "sha256": "a9323147d7eb2bae22f7f129388e4eeff19ecd68f9de8a422b53a72ebc5d197b"
+    },
+    {
+      "bytes": 3925,
+      "git_blob": "b72387dd89fced8167303bee788123d06b48efdf",
+      "path": "sites/l1/examples/cmaes-calibration/verify_legacy_wasi.mjs",
+      "sha256": "0fcc0d75b3c319d3d84043c3a6eb3bccb22d2a32389d2a990a9b3b05ba631f07"
+    },
+    {
+      "bytes": 2962,
+      "git_blob": "71950c957e5e86ab328906321c9eaf4df0ea6128",
+      "path": "sites/l1/examples/cmaes-calibration/wasi_cmaes_calibration.py",
+      "sha256": "fecc8f1df4ba0916b605d6b8e165743d1577351750268bec32bc6ed686bc2b9e"
+    },
+    {
+      "bytes": 3713,
+      "git_blob": "23ab060fb98b962ae085137a1d9b46b7a20e642a",
+      "path": "sites/l1/examples/test_wasi_fisher_exact_2x2.py",
+      "sha256": "9f55367cce16621b55a5962bce3b1b5f2d6002e2b0c8757ce2335b7340d62ebd"
+    },
+    {
+      "bytes": 4828,
+      "git_blob": "589425839fcfb97ba13d423392f0be9ac5ab5bea",
+      "path": "sites/l1/examples/toolz-streaming/README.md",
+      "sha256": "8326627d2d5f32cf118e73125a3ed52ea3c789a6a65a5d29fb7a4e3d50e88d4b"
+    },
+    {
+      "bytes": 2364,
+      "git_blob": "d5874d3956a86c871adcead965b8ece29b8909de",
+      "path": "sites/l1/examples/toolz-streaming/build_toolz_zip.py",
+      "sha256": "9f540832260bee386e4e826d5c384cbbce078912cc866dbcf70b2c89f6344fd6"
+    },
+    {
+      "bytes": 1089,
+      "git_blob": "3a8183b397a39d38667828e89acc18b054ca93b5",
+      "path": "sites/l1/examples/toolz-streaming/offline-wasi-evidence.json",
+      "sha256": "71c0e8270937619e5896ca2a2a64eaddf70e871780237c5f797a585613a88dd1"
+    },
+    {
+      "bytes": 3319,
+      "git_blob": "f6df8a0e81132f8e7a151f8001175a1b3a2ff113",
+      "path": "sites/l1/examples/toolz-streaming/test_toolz_streaming.py",
+      "sha256": "9e121d8134816f893027d7a62cd4c72a17d39f440b4b5bddfb56543fe65e4b50"
+    },
+    {
+      "bytes": 4600,
+      "git_blob": "ec2f82aa2d3256cacb0acea6767bc0c1bce1bf0e",
+      "path": "sites/l1/examples/toolz-streaming/toolz-source-lock.json",
+      "sha256": "182eb058f9b7e0a06ea6677137e0c23d110b2a7515f1a60bb0e7660eafa3e7a0"
+    },
+    {
+      "bytes": 3868,
+      "git_blob": "817fd2c052b05061ad2eccd72550deeca8699933",
+      "path": "sites/l1/examples/toolz-streaming/verify_legacy_wasi.mjs",
+      "sha256": "e7b553cdc62a5c9ca2ee9bc996c10d738d6e80071e8cbf9944ae68fbcc5e7f24"
+    },
+    {
+      "bytes": 4165,
+      "git_blob": "1b361f4b018d4da79f4c1d96d1c4c5f60da12d1d",
+      "path": "sites/l1/examples/toolz-streaming/wasi_toolz_streaming.py",
+      "sha256": "5b94c0570c1ab3052a66f38c60f5dbb0cbfdfd5758b6a387bc7fb5bf8681bea1"
+    },
+    {
+      "bytes": 1829,
+      "git_blob": "2ad5e2d38c5deee8b273fb2e3fba319659ced8c6",
+      "path": "sites/l1/examples/wasi_fisher_exact_2x2.py",
+      "sha256": "3fd328f8f78c817ca5a6524bddb20e5f1bc8fc4574452553aaea5dd8ca9476bb"
+    },
+    {
+      "bytes": 2003,
+      "git_blob": "9bb4888019d65c774402d419a037a1a019ba9f57",
+      "path": "sites/l1/offline-expansion/README.md",
+      "sha256": "120d414927e4acf981c56eb63fd2d62ab1e14d8f4d3895d9f77b2be0022af108"
+    },
+    {
+      "bytes": 2389,
+      "git_blob": "404ca5d74c06681d3ee096764d5b61562411ac19",
+      "path": "sites/l1/offline-expansion/attrs/ATTRS-26.1.0-OFFLINE.md",
+      "sha256": "d832060452871b1096daa87c32f7e543eea6ed252af6daecd593f6dee0448774"
+    },
+    {
+      "bytes": 1201,
+      "git_blob": "e0d0886302f5e63ec5190d935be6cd1f3b47d451",
+      "path": "sites/l1/offline-expansion/attrs/attrs-archived-evidence.json",
+      "sha256": "fe45eca013fe97caa683f4ac6a6988a3d0f56aed656904831dfb0f2c83561023"
+    },
+    {
+      "bytes": 3075,
+      "git_blob": "9053774224875ad5b3d3d2790998bdcc75affde9",
+      "path": "sites/l1/offline-expansion/attrs/build_attrs_stored.py",
+      "sha256": "cec95f93bfbfe59c736dc59e95b8abbd06faf709b28ce6535265b99345c56c86"
+    },
+    {
+      "bytes": 4423,
+      "git_blob": "cf5fb35615895a5c5dbcbb6a150daf9547a06276",
+      "path": "sites/l1/offline-expansion/attrs/replay_attrs_archived.mjs",
+      "sha256": "7662f5167336400a7bf629d8aa53f6d51fa045f052398ab5171655a863969eac"
+    },
+    {
+      "bytes": 2695,
+      "git_blob": "331c82741cbff9c0ea273e5f8283bcb8f4d1ecc2",
+      "path": "sites/l1/offline-expansion/attrs/test_wasi_attrs_2610_define.py",
+      "sha256": "f61a8ffbff930e0eed20b832a3a97459f963a9dda30339867853e915ebae6f51"
+    },
+    {
+      "bytes": 4851,
+      "git_blob": "db8155cc22eec4ad68e747e32cb3df707df38b1c",
+      "path": "sites/l1/offline-expansion/attrs/upstream-stored-bundle-evidence.json",
+      "sha256": "7f19ef0e3163822fa1a302bcd2e9f71443b08729b37377a11ef2db9b3a82c072"
+    },
+    {
+      "bytes": 2145,
+      "git_blob": "7342cd4d0b195e4a5d8317066593abe9b2b0cf3a",
+      "path": "sites/l1/offline-expansion/attrs/wasi_attrs_2610_define.py",
+      "sha256": "ac97dc575efd4cc336b7fcc434e7c012d1b295c2bde8c9b28279547741ad4f68"
+    },
+    {
+      "bytes": 34336,
+      "git_blob": "25dbb13c3fd5b0cee71d288ae7097efeb780a612",
+      "path": "sites/l1/offline-expansion/bulk-intake/candidates.json",
+      "sha256": "7ae68d07804da29d36a84982e1fbb65ae65f9cc34dfc89b4cac384ec3e936564"
+    },
+    {
+      "bytes": 1189,
+      "git_blob": "21c41661abff87df7fbe29fdbd672d28b9979709",
+      "path": "sites/l1/offline-expansion/fisher-verification.json",
+      "sha256": "d63ed0bd9610556e3db2ab7c377c89ffec11ae9ebec659579ce06af4d09f170c"
+    },
+    {
+      "bytes": 213,
+      "git_blob": "11369af4bb380d21f32c0b712888a72f481e6d7e",
+      "path": "sites/l1/offline-expansion/gp-rbf/expected-stdout.json",
+      "sha256": "1ab5249a70c90f6de1b9a2efe6ee243ab82989f0a468aa2dfcec01d2ed5c4ef9"
+    },
+    {
+      "bytes": 3120,
+      "git_blob": "7f204635b539a9fc4b581d5d3be421bd2b311ad0",
+      "path": "sites/l1/offline-expansion/gp-rbf/test_wasi_gp_rbf_1d.py",
+      "sha256": "6ef4e927974f38812b4cec843a5660dc4843ab9286cb3df815de096046533cdc"
+    },
+    {
+      "bytes": 802,
+      "git_blob": "fcb30c9c8c993638a7b9c052e012cb6fe114c478",
+      "path": "sites/l1/offline-expansion/gp-rbf/wasi-acceptance.json",
+      "sha256": "66a6df71630e3653c4f72938d43e6f46d98f6a534b44071d3f14434df3bd3a1a"
+    },
+    {
+      "bytes": 3976,
+      "git_blob": "6500030361823ab52bf63897c7c6b8273c032f78",
+      "path": "sites/l1/offline-expansion/gp-rbf/wasi_gp_rbf_1d.py",
+      "sha256": "577f54608c0ebb87521d40f714d6ad0859aeb726598a1f8817f8a8e3f6b69ef8"
+    },
+    {
+      "bytes": 3857,
+      "git_blob": "274710b3aefc81301c2ae459a415b566e5924bdb",
+      "path": "sites/l1/offline-expansion/packaging/README.md",
+      "sha256": "7720bacaee7bc5e6702097c2a9acb5d1f3e738949ffc63dfa234d348b74b431e"
+    },
+    {
+      "bytes": 2451,
+      "git_blob": "099bf2971a50c47e5bddd049facb0ebb1db1f8cc",
+      "path": "sites/l1/offline-expansion/packaging/SOURCE_RELEASE_SHA256SUMS",
+      "sha256": "c63bd437a93cc33171e8a8de72c979cbde915b7ce707b2b4875f1fc5384828d4"
+    },
+    {
+      "bytes": 674,
+      "git_blob": "cbbbff4b15de92db255ab3640bca1a6d01bdec68",
+      "path": "sites/l1/offline-expansion/packaging/SOURCE_SHA256SUMS",
+      "sha256": "2fe2a74652b68be2c7829ced3226fc9c1caf5a3d911f90421bfa18eeccd1c4e9"
+    },
+    {
+      "bytes": 1791,
+      "git_blob": "fbacdc6f1c0388195edc23e40efe58b501433bdb",
+      "path": "sites/l1/offline-expansion/packaging/canary.py",
+      "sha256": "792996ac136d6aa0479fe2d62873f9c55b8c54ed02c89fde175e53fe300a11a0"
+    },
+    {
+      "bytes": 273,
+      "git_blob": "416d97a66cf60f4ae04cb3e4e6521e1b207bc9c4",
+      "path": "sites/l1/offline-expansion/packaging/expected-stdout.json",
+      "sha256": "e791d5036e75541d1f42a6f10ad2e7b7de68070e1be899f0813d21726bf68b16"
+    },
+    {
+      "bytes": 4520,
+      "git_blob": "3e959df62f47e26ad3d504dda8a9a937a6c67e9d",
+      "path": "sites/l1/offline-expansion/packaging/prepare_source.py",
+      "sha256": "67539ec9130f290631a74d02ce2a170f32f294b14763087aa209f91131b32a09"
+    },
+    {
+      "bytes": 3770,
+      "git_blob": "7e4bbe4f893135ecc502b87044a5b801568117b3",
+      "path": "sites/l1/offline-expansion/packaging/test_candidate.py",
+      "sha256": "fd87ba92af83ebff1bf2078f9a20bfd918b593db4f4600555b82a453b76c5908"
+    },
+    {
+      "bytes": 3731,
+      "git_blob": "824c654f50b8431f2932f271e4b160ea7a32f702",
+      "path": "sites/l1/offline-expansion/packaging/verify_prior_wasi.mjs",
+      "sha256": "6857ff428df119cfd5dfe3c8f4d2e82cfaaff95ff79c39fbc8aa56e353f87055"
+    },
+    {
+      "bytes": 1867,
+      "git_blob": "6d3d575d00cc7d65be9e97da98714c6a6a8b151a",
+      "path": "sites/l1/offline-expansion/packaging/wasi-acceptance.json",
+      "sha256": "abff8e6ce5e1d3570cd2db0131527c4cf6b937f45dc4faea293a68666d24ff8a"
+    },
+    {
+      "bytes": 2323,
+      "git_blob": "354eff724176452fd42bbf344d11c7af264713d6",
+      "path": "sites/l1/offline-expansion/pyparsing/RUN-OFFLINE.md",
+      "sha256": "3a0497033282fddafa0774b1fdaafe4bf3d0c87ba60346d2b66b5f47ee9db960"
+    },
+    {
+      "bytes": 2520,
+      "git_blob": "ace06d48e3884fd8383e88b0a7d7a3bbe442b933",
+      "path": "sites/l1/offline-expansion/pyparsing/assemble_test_stdlib.py",
+      "sha256": "3e97a30564cbca9087a68115bbd6402b734a13f6667931039fc5689356c630a1"
+    },
+    {
+      "bytes": 67,
+      "git_blob": "1be15fca8ae5ebfe54de7a1382451207266695d8",
+      "path": "sites/l1/offline-expansion/pyparsing/expected-stdout.json",
+      "sha256": "3ec2293fb25d51f7ea40f6b9c1478e4671dba1fc2d346010c34726bbdab0e8dd"
+    },
+    {
+      "bytes": 3019,
+      "git_blob": "83c037ed448a9ad9b61fd5aa373d38f31183e07c",
+      "path": "sites/l1/offline-expansion/pyparsing/projection-manifest.json",
+      "sha256": "02119aabdc70a5e7194bea82ff674a33c4ac02c1e18653f6260543400ed6ec07"
+    },
+    {
+      "bytes": 3261,
+      "git_blob": "97ecc1cd8b3917a557272e49f5d736be8264162c",
+      "path": "sites/l1/offline-expansion/pyparsing/run_wasi_fixture.mjs",
+      "sha256": "408e62126a9db2efddcae7794f7518502bbc9fac71ee0c75215872aed96d03d3"
+    },
+    {
+      "bytes": 1520,
+      "git_blob": "9abe1d9ec9ed08c6e95a9c4329ec3ee0c9fd786d",
+      "path": "sites/l1/offline-expansion/pyparsing/test_wasi_pyparsing_expression.py",
+      "sha256": "0d7624b69fa21a3739f810bb72c944986990e4f8312dbfadce11e204f00f36db"
+    },
+    {
+      "bytes": 867,
+      "git_blob": "dc7842f3da6f0cb4b3c39a59d2bbbd428d41ce68",
+      "path": "sites/l1/offline-expansion/pyparsing/wasi-acceptance.json",
+      "sha256": "b62d62f7d0db02e3a3321503f6689dc9856d7c3be9301b666351a09ae26f720d"
+    },
+    {
+      "bytes": 3890,
+      "git_blob": "faa6332b9aa05d7500dc8fd8152f8662ccf4c0cc",
+      "path": "sites/l1/offline-expansion/pyparsing/wasi_pyparsing_expression.py",
+      "sha256": "0d3b33405aa93e38fb227c6f5622cb7d4c1623e69f31f63b0f87ec1d561ed418"
+    },
+    {
+      "bytes": 11358,
+      "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "path": "sites/l1/offline-expansion/sortedcontainers/Apache-2.0.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "bytes": 3297,
+      "git_blob": "95833219a1e20fa01149b6b3da651ead71221c4b",
+      "path": "sites/l1/offline-expansion/sortedcontainers/README.md",
+      "sha256": "4648c8ad3ee65244a5597786ab10dfcb1ceb9fc178002b2b510a91dca35861fb"
+    },
+    {
+      "bytes": 492,
+      "git_blob": "ad60a4bbeb23cbb545a01bb3b7b0028493f1592a",
+      "path": "sites/l1/offline-expansion/sortedcontainers/SOURCE_SHA256SUMS",
+      "sha256": "c3680023d51adf16726bacf9bcb9d7617c8bffbe1d0e33ed60424e2d132794ec"
+    },
+    {
+      "bytes": 1090,
+      "git_blob": "f30739a1be1996d53e4f10a241486145e55a8bff",
+      "path": "sites/l1/offline-expansion/sortedcontainers/canary.py",
+      "sha256": "322dbe8cc4d32c6fce9232ea7df0e64487fd621b6426af99981c7afef2d21c54"
+    },
+    {
+      "bytes": 6085,
+      "git_blob": "487f26b20ec06dab99790bd055d2f1c736371459",
+      "path": "sites/l1/offline-expansion/sortedcontainers/prepare_candidate.py",
+      "sha256": "8a7840a429511f82e9b058ccac88f789953f69ce32eee3cd8093f480b06c4abd"
+    },
+    {
+      "bytes": 2704,
+      "git_blob": "d25b1922854b6b74534b6bfff602899bb7a5aada",
+      "path": "sites/l1/offline-expansion/sortedcontainers/test_candidate.py",
+      "sha256": "db1d600f23a3cecb0b74a8dbec4963a53092ad3d9560f097433314ee300832d6"
+    },
+    {
+      "bytes": 3298,
+      "git_blob": "56c2a35139563f13379e61637910b05bc64d02d9",
+      "path": "sites/l1/offline-expansion/sortedcontainers/verify_prior_wasi.mjs",
+      "sha256": "64a1a5d238372d60908a2d6db66578052aaf6c4979c8521e4915ac3be0c3f0cd"
+    },
+    {
+      "bytes": 611,
+      "git_blob": "1cf8dd611b4b9bbc9e28d8ef6915d7f7874f3aa7",
+      "path": "sites/l1/offline-expansion/sortedcontainers/wasi-recheck.json",
+      "sha256": "084eb153fd71f52f774dd2952f27ae32fd0d7ef4135f4bdb4180f670814f03ca"
+    },
+    {
+      "bytes": 2030,
+      "git_blob": "6664964e78d2939cfe3a2d71d72eacf4339223c3",
+      "path": "sites/l1/offline-expansion/wave2/README.md",
+      "sha256": "581e61c6d88fcac78c250ba3a125d86b81bf8e38b9ae24c1ec1bb82550f446e1"
+    },
+    {
+      "bytes": 3789,
+      "git_blob": "a85cf00319fd5729403ce1622bba98d700ba16d8",
+      "path": "sites/l1/stage.lock.json",
+      "sha256": "ba307e1525e5cb7a18ef26db35ca537a4e441e2aeb084824a1b314150df6ab24"
+    },
+    {
+      "bytes": 11596,
+      "git_blob": "26b9d7a90a451a4f838be640e339bbddc780937e",
+      "path": "sites/l1/stage.py",
+      "sha256": "3fca5dd61f93d121685b35e613fb39183741bee8b97ca14c6be1b381ff3b2b88"
+    }
+  ],
+  "upstream_source_refs_not_vendored": {
+    "attrs": {
+      "commit": "7bfc49e9b22d5ba25b6e429524c3d49fee27cb36",
+      "repo": "python-attrs/attrs"
+    },
+    "cmaes": {
+      "commit": "f86f8b4b2eef8499ddd72ec749d4a4cdfbb37e19",
+      "repo": "CyberAgentAILab/cmaes"
+    },
+    "packaging": {
+      "commit": "19a13d0652ab358ac6be3f069a7fb2f1b304ac73",
+      "repo": "pypa/packaging"
+    },
+    "toolz": {
+      "commit": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "repo": "pytoolz/toolz"
+    }
+  }
+}

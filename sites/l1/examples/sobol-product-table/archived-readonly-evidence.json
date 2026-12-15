@@ -1,0 +1,32 @@
+{
+  "scope": "older pinned local WASI only; module specs, not package qualification; no production",
+  "source_sha256": "d4f752b317f35f564204f9532d147ac413a522fc6dd44dab96b36a08f2620347",
+  "composite_source_sha256": "761587128701c76814b2677161043a3968948d40e9c53d16003f58fa1d199310",
+  "stdout_bytes": 178,
+  "stdout_sha256": "b030ebdeecd0ae2697e8e00f4fbb63a7bcd8790b02e9b8c1b755b58f4166e86f",
+  "stdout": "{\"first_order\":[[4,29],[9,29]],\"interaction\":[16,29],\"mean\":[0,1],\"scope\":\"exact_two_axis_uniform_product_table\",\"shape\":[2,2],\"total_order\":[[20,29],[25,29]],\"variance\":[29,1]}\n",
+  "lookup": {
+    "module_specs": {
+      "SALib": "not_found",
+      "_ctypes": "not_found",
+      "cachetools": "not_found",
+      "joblib": "not_found",
+      "matplotlib": "not_found",
+      "multiprocess": "not_found",
+      "numpy": "present_spec_only",
+      "pandas": "not_found",
+      "scipy": "present_spec_only",
+      "scipy.stats": "not_found",
+      "threadpoolctl": "not_found"
+    },
+    "os_fork_available": false,
+    "platform": "wasi"
+  },
+  "fuel_used": 44050027,
+  "fuel_budget": 250000000,
+  "exit_code": 0,
+  "stderr_empty": true,
+  "shim_verified_count": 8,
+  "runtime_wasm_sha256": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652",
+  "runtime_zip_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1"
+}
