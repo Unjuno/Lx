@@ -44,7 +44,7 @@ Live evidence, 2026-12-15 JST. The authorized owner-only Site ran these workload
 
 Every row reached terminal success without a truncated stdout. The corresponding receipts were read by their original IDs, with the recorded attempt preserved. Times measure guest work, not queueing or network. Tests use synthetic data.
 
-For an agent, the [33-workflow catalog](CATALOG-33.md) is an immutable earlier snapshot; see also the [28-workflow](CATALOG-28.md), [24-workflow](CATALOG-24.md) and [19-workflow](CATALOG.md) editions. The later additions above are documented in this matrix.
+For an agent, the [36-workflow catalog](CATALOG-36.md) is an immutable earlier snapshot; see also the [33-workflow](CATALOG-33.md), [28-workflow](CATALOG-28.md), [24-workflow](CATALOG-24.md) and [19-workflow](CATALOG.md) editions. The later additions above are documented in this matrix.
 
 ## Run on an authorized Site
 
