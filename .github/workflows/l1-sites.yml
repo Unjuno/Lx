@@ -8,6 +8,8 @@ on:
       - "recovery/library-compat/**"
       - "recovery/parity/**"
       - "recovery/replica/test_l1_checkpoint.py"
+      - "recovery/replica/readiness/**"
+      - "recovery/replica/test_l1_recovery_view.mjs"
       - "scripts/test-native.sh"
       - ".github/workflows/l1-sites.yml"
       - "docs/L1-SITES.md"
@@ -30,6 +32,8 @@ on:
       - "recovery/library-compat/**"
       - "recovery/parity/**"
       - "recovery/replica/test_l1_checkpoint.py"
+      - "recovery/replica/readiness/**"
+      - "recovery/replica/test_l1_recovery_view.mjs"
       - "scripts/test-native.sh"
       - ".github/workflows/l1-sites.yml"
       - "docs/L1-SITES.md"
@@ -83,3 +87,8 @@ jobs:
           worker=recovery/library-compat/sites-only-worker
           bash -n "$worker/build.sh"
           node "$worker/test.mjs"
+      - name: Verify release staging and ledger checks (offline)
+        run: |
+          python3 -B -m unittest discover -s sites/l1 -p 'test_stage.py' -v
+          node --test recovery/replica/readiness/test_observe_l1_ledger.mjs
+          node --input-type=module -e 'import {checkSyntheticRestoration as check} from "./recovery/replica/test_l1_recovery_view.mjs"; console.log(await check());'
