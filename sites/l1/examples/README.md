@@ -17,6 +17,7 @@ Live evidence, 2026-12-15 JST. The authorized owner-only Site ran these workload
 | [Fixed Random Forest explanation](forest/README.md) | Named 33,408-byte model input; 16 predictions and 48 Shapley values, checked independently | 2.081 s; 50,343,741 |
 | [emcee 3.1.6 normal-model MCMC](wasi_emcee_normal.py) | Exact recorded ZIP; seed 113; 128 × 12 × 1 draws, 1,152 retained; mean .26253111, variance .36459894 | 2.195 s; 192,100,024 |
 | [Original scikit-fem 11.0.0 API](wasi_skfem_11_poisson.py) | Exact old wheel source in a read-only directory; 289 DOFs and L² .00537749, 34 bytes match the old result | 2.658 s; 461,334,416 |
+| [Bounded HDBSCAN fixture](wasi_hdbscan_small.py) | Old 96×2 Euclidean input; 3 clusters, no noise, all labels and strengths match independent reference. This is a small reimplementation, not the library. | .616 s; 114,336,889 |
 | Fixed Munkres 1.1.4 assignment | Same historical input and exact bundle `f7353079fc65cf6b2a05307da94657bbf2bb90488fcceeb0e4e66a2523bbf696`; minimum cost 9 | 2.735 s; 81,341,733 |
 
 Every row reached terminal success without a truncated stdout. The corresponding receipts were read by their original IDs, with the recorded attempt preserved. Times measure guest work, not queueing or network. Tests use synthetic data.
