@@ -39,6 +39,11 @@ PROFILE = {
     "libdl": "eca3a69d4b765c8074a7a24b23a0a32d2cab294a75443b4f5d57ac3445644ac1",
     "stdlib_ctypes": "0169e7476bd22f9d4c4f502219f1f0e6ba8ca963e3a7aa2401af6aefcaa71fbf",
     "numpy_ctypeslib": "739bd4529aa07a4f02f59a3464aad2f537dec1d4c9ce99d52f7be6845c1a0142",
+    "ctypes_shim_init": "ede1fbdbafc8255586bc4c65e1d445daf937741863b266143a2faf0d442285d8",
+    "ctypes_shim_types": "66b0d4baa95e222b428e3f10b3d45ccd274e7c072129019b7783c41f107b3d93",
+    "ctypes_shim_init_pyc": "e5f0042470acaea2c4015a6a24a79df80b73fcad9291996ec192af34ea57af77",
+    "ctypes_shim_types_pyc": "fb4beb09ff1ef78f30f6ede5e631e30dd3b45e56bf1ad882fde23952f1d3420b",
+    "archive_recipe_70": "2a96fc7d6d5f1d1322f8f823ee48eca487c9c93b1168cef7599850046ed3fec3",
 }
 
 
@@ -184,6 +189,17 @@ def audit(upstream, archive, runtime):
     setup = load(build/"Modules/Setup.stdlib", "setup_stdlib")
     ct = load(cpy/"Lib/ctypes/__init__.py", "stdlib_ctypes")
     np_ct = load(tools/"numpy-2.5.4/numpy/ctypeslib/_ctypeslib.py", "numpy_ctypeslib")
+    origin = archive/"upstream-src"
+    shim_init = load(origin/"recipes/ctypes_stand_in/__init__.py", "ctypes_shim_init")
+    shim_types = load(origin/"recipes/ctypes_stand_in/_types.py", "ctypes_shim_types")
+    archive_recipe = load(origin/"scripts/steps/70_zip.sh", "archive_recipe_70")
+    check(b"ctypes_stand_in/__init__.py=ctypes/__init__.py" in archive_recipe
+          and b"ctypes_stand_in/_types.py=ctypes/_types.py" in archive_recipe,
+          "archived recipe stand-in mappings")
+    check(all(word in shim_init for word in (b'"POINTER"', b'"CDLL"', b'"cdll"'))
+          and b"cdll = LibraryLoader(CDLL)" in shim_types
+          and re.search(rb"class CDLL:\s+def __init__\([^\n]+\n\s+raise OSError\(_MSG\)", shim_types),
+          "shim permits names, not native CDLL calls")
     symbols = parse_ar_symbols(load(build/"libpython3.15.a", "libpython"))
     dll = parse_ar_symbols(load(tools/"tools/wasi-sdk-34.0-x86_64-linux/share/wasi-sysroot/lib/wasm32-wasip1/libdl.a", "libdl"))
     check(b'{"_csv", PyInit__csv}' in config and b'{"zlib", PyInit_zlib}' in config
@@ -195,10 +211,10 @@ def audit(upstream, archive, runtime):
     check({b"dlopen", b"dlsym"} <= dll, "WASI libdl symbols")
     # The archived CPython 3.15 source uses lazy-import syntax unavailable
     # to host Python 3.11/3.12; inspect this exact insertion lexically.
-    eager["CPython ctypes imports missing _ctypes"] = next(
+    eager["unused stock CPython ctypes imports missing _ctypes"] = next(
         i for i, line in enumerate(ct.decode().splitlines(), 1)
         if line == "from _ctypes import Union, Structure, Array")
-    check(eager["CPython ctypes imports missing _ctypes"] == 9, "ctypes import route")
+    check(eager["unused stock CPython ctypes imports missing _ctypes"] == 9, "ctypes import route")
     check(b"return ctypes.cdll[libpath]" in np_ct and b"load_library = _dummy" in np_ct,
           "NumPy ctypes behavior")
 
@@ -218,6 +234,12 @@ def audit(upstream, archive, runtime):
     check(sha(library) == PROFILE["zip"], "stdlib ZIP hash")
     with zipfile.ZipFile(BytesIO(library)) as z:
         names = set(z.namelist())
+        wrapped_init = z.read("ctypes/__init__.pyc")
+        wrapped_types = z.read("ctypes/_types.pyc")
+    check(sha(wrapped_init) == PROFILE["ctypes_shim_init_pyc"]
+          and sha(wrapped_types) == PROFILE["ctypes_shim_types_pyc"]
+          and b"ctypes is unavailable on wasm32-wasi" in wrapped_init,
+          "exact archive packaged the ctypes stand-in")
     actual = {name: any(x.split("/")[0] in {name, name+".py", name+".pyc"} or
                         Path(x).name.startswith(name+".") for x in names)
               for name in ("pyscf", "h5py", "_ctypes", "libnp_helper", "libcgto", "libcint")}
@@ -231,8 +253,10 @@ def audit(upstream, archive, runtime):
         "eager_source_lines": eager,
         "installed_package_in_archive": actual,
         "bare_profile_missing": "pyscf",
-        "first_native_gate_if_pyscf_sources_supplied": "_ctypes",
-        "independent_next_dependency": "h5py",
+        "first_evidenced_missing_dependency_if_pyscf_sources_supplied": "h5py",
+        "ctypes_resolution": "archived stand-in supports imports and names; CDLL raises OSError",
+        "native_ctypes_initializer_available": False,
+        "native_shared_loading_supported": False,
         "required_shared_loader_route": "libnp_helper -> numpy.ctypeslib.load_library -> ctypes.cdll",
         "gto_follow_on": "libcgto links libcint and np_helper",
         "python_symbol_controls_present": ["PyInit__csv", "PyInit_zlib"],

@@ -11,28 +11,28 @@ isolated archive and default configuration, not every possible WASI build.
 ## First point of incompatibility
 
 1. The unmodified archived library ZIP does not contain `pyscf` at all.
-2. Providing the authentic Python package would not resolve the first native
-   dependency. The public [package initializer](https://github.com/pyscf/pyscf/blob/acfb757507f6697074cba1999da5376965d3f2d2/pyscf/__init__.py#L85-L100)
-   imports `pyscf.lib` at line 97;
-   [lib initialization](https://github.com/pyscf/pyscf/blob/acfb757507f6697074cba1999da5376965d3f2d2/pyscf/lib/__init__.py#L22-L35)
-   loads `numpy_helper` at line 24. Its first
-   [eager `ctypes` import](https://github.com/pyscf/pyscf/blob/acfb757507f6697074cba1999da5376965d3f2d2/pyscf/lib/numpy_helper.py#L23-L39)
-   reaches CPython's native `_ctypes`. The stdlib Python wrapper is bundled,
-   but the exact build has no compiled `PyInit__ctypes` or built-in
-   registration and no packaged extension. The empty `lib-dynload` mount
-   supplies no replacement. This is the first native gate identified by
-   the pinned source and archive, not an observed exception from running PySCF.
-3. Even if that gate were addressed, `misc.py:39` imports required `h5py`,
-   absent from this ZIP. Next the [native helper](https://github.com/pyscf/pyscf/blob/acfb757507f6697074cba1999da5376965d3f2d2/pyscf/lib/np_helper/CMakeLists.txt#L15-L21)
-   is a shared BLAS-linked C target, loaded eagerly by
-   `numpy_helper.py:38`. The [actual loader](https://github.com/pyscf/pyscf/blob/acfb757507f6697074cba1999da5376965d3f2d2/pyscf/lib/misc.py#L94-L106)
-   delegates through NumPy to `ctypes.cdll`, or raises ImportError when
-   `ctypes` is unavailable. Archive members `libnp_helper`, `libcgto`
-   and `libcint` are absent. The exact Wasm has only WASI function imports
-   and contains the linked `dlopen not implemented` / `dlsym not
-   implemented` strings. The pinned WASI SDK provides these symbols as
-   stubs: static disassembly of its `libdl.a` shows a null return in both
-   functions. The later `libcgto` target links both libcint and np_helper.
+2. For authentic Python source supplied on this exact profile, the first
+   independently evidenced missing dependency is `h5py`, imported eagerly
+   at [misc.py:39](https://github.com/pyscf/pyscf/blob/acfb757507f6697074cba1999da5376965d3f2d2/pyscf/lib/misc.py#L36-L41).
+   This is still a static PySCF finding, not an observed PySCF traceback.
+3. The public initializer reaches `lib/numpy_helper.py:23 import ctypes`.
+   The initially suspected `_ctypes` import blocker is **not** the first
+   gate: the archived library deliberately replaces stock `ctypes` with
+   a names-only stand-in. The compiled `PyInit__ctypes` is indeed absent,
+   but the stand-in provides symbols, plus `cdll`, `CDLL`, and
+   `POINTER` names. A separate original QuTiP startup probe passed its
+   own `from ctypes import cdll, CDLL` on this profile. The probe verifies
+   both the stand-in source recipe and the exact archived bytecode hashes.
+4. The [libnp_helper C target](https://github.com/pyscf/pyscf/blob/acfb757507f6697074cba1999da5376965d3f2d2/pyscf/lib/np_helper/CMakeLists.txt#L15-L21)
+   is a shared BLAS-linked object. `numpy_helper.py:38`
+   invokes the [native load route](https://github.com/pyscf/pyscf/blob/acfb757507f6697074cba1999da5376965d3f2d2/pyscf/lib/misc.py#L94-L106)
+   via NumPy to `ctypes.cdll`. The packaged stand-in raises OSError for
+   native CDLL loads; naming ctypes objects is not access to an ABI.
+   `libnp_helper`, `libcgto` and `libcint` are absent. The exact Wasm
+   exposes only WASI functions and contains the linked `dlopen not
+   implemented` and `dlsym not implemented` strings. Static disassembly
+   verifies the pinned WASI SDK symbols return null. The later libcgto
+   target depends on libcint and np_helper.
 
 The [official published 2.8.0 wheels](https://pypi.org/project/pyscf/2.8.0/#files)
 are desktop-platform artifacts, not a wasm32-wasip1 binary delivery route.
