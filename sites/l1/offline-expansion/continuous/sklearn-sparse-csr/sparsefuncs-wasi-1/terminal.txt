@@ -1,0 +1,2 @@
+scope=offline_object_only
+exit_code=0

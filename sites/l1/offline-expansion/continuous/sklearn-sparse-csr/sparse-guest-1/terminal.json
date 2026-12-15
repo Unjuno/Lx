@@ -1,0 +1,29 @@
+{
+  "scope": "isolated_sklearn_1_6_1_sparsefuncs_fast_csr_row_norms",
+  "hosted": false,
+  "guest_limit": 1,
+  "fuel_cap": 350000000,
+  "memory_pages": [
+    640,
+    1536
+  ],
+  "project_files": 0,
+  "wasm_sha256": "cef0d3879281d5156e655a136667854641328592d9c87616245e35dc5df0aa31",
+  "probe_sha256": "fcf117c0dbc185661ba10d1b6b2295f20ccad9a76b6bddafa6771cd56e8b3373",
+  "stdlib_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+  "loader_sha256": "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83",
+  "runner_sha256": "a789dc888558c93ed9032a120041ab89b6fec91951fc7f4a2fbb479ea493c177",
+  "node": "v24.24.0",
+  "wall_ms": 2345,
+  "stdout_sha256": "4c41960fc0bbfb27c569efd21acb61949f6e0dbd649134db27249c68e101c9cf",
+  "result": {
+    "exit_code": 0,
+    "stdout": "[[\"float32\",\"int32\",[25.0,0.0,4.0,14.0]],[\"float32\",\"int64\",[25.0,0.0,4.0,14.0]],[\"float64\",\"int32\",[25.0,0.0,4.0,14.0]],[\"float64\",\"int64\",[25.0,0.0,4.0,14.0]],[\"int32\",\"int32\",[25.0,0.0,4.0,14.0]],[\"int32\",\"int64\",[25.0,0.0,4.0,14.0]]]\n",
+    "stderr": "",
+    "termination": null,
+    "fuel_used": 308644943,
+    "language": "site-wasi-python",
+    "runtime": "site_worker",
+    "python_version": "3.15.2"
+  }
+}

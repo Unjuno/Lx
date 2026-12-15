@@ -1,0 +1,17 @@
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {pathToFileURL} from 'node:url';
+import {resolve} from 'node:path';
+import {gunzipSync} from 'node:zlib';
+import assert from 'node:assert/strict';
+const [wasm, donor] = process.argv.slice(2);
+const hash = b => createHash('sha256').update(b).digest('hex');
+const loader = resolve(donor,'site-wasi-runtime.mjs');
+assert.equal(hash(readFileSync(loader)),'a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83');
+const zip=gunzipSync(readFileSync(resolve(donor,'research-integrated.zip.gz')));
+assert.equal(hash(zip),'b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1');
+const {createWasiRunner}=await import(pathToFileURL(loader).href);
+const table=Object.fromEntries([['matplotlibrc',[0,0]],...Array.from({length:203},(_,i)=>['unused'+i,[0,0]])]);
+const runner=createWasiRunner(new WebAssembly.Module(readFileSync(wasm)),zip,new Uint8Array(0),table);
+assert.equal(typeof runner,'function');
+console.log('LX original loader admitted; no instance/guest created');
