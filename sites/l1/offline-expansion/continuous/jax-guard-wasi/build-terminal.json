@@ -1,0 +1,116 @@
+{
+  "adapter_sha256": "514287887f59da6955fdf65f1c5f4dbecc158ea4245a28b72554d8134488aa4f",
+  "compact": {
+    "bytes": 31937824,
+    "exports": [
+      [
+        "memory",
+        2
+      ],
+      [
+        "_start",
+        0
+      ]
+    ],
+    "import_count": 42,
+    "imports_sha256": "fc079c149639d7091ea84f471049a33fef6e27acbe407dce793c278ce447def3",
+    "memory_pages": [
+      640,
+      1536
+    ],
+    "sha256": "40b3d09edc5cd7b770c13e1fe4c818e6c5502c27484a1a8976cf67ef6e91e1a5"
+  },
+  "donor_312_objects_sha256": "75fcadb63eb921db03b4ff239f566f34072e08b94dfe2a39d3d881f787f0488e",
+  "donor_recipe_sha256": "ed21e20d72e93d0bc0064d39c61932a00f34d604ccfedf7c25b53474a884fc79",
+  "duration_s": 28.568175514999893,
+  "function_entries": 33726,
+  "generated_inittab_sha256": "18ee4510633e8e17a18f864b6354232354d9758505827a7a77a3f10b3679be64",
+  "guard_object": {
+    "bytes": 1128,
+    "sha256": "d9547dbe477d8010e1d137c891bddcfe826d02014b59c69f99f59f4c3b66bc0f",
+    "undefined": [
+      "PyModule_Create2",
+      "_Py_NoneStruct",
+      "__indirect_function_table"
+    ]
+  },
+  "guard_sha256": "72f0172a9810791f2364053148ad7b5568f4b0529a2a84078cac152ef6f04ffb",
+  "guest_calls": 0,
+  "jax_revision": "c8032a9904eeb2410995425f817929f507fe22d5",
+  "loop_headers": 72728,
+  "meter_origin_sha256": "de214b5d87e5417ac125d0aec8a3e9cc00e3c0970fea64447596d29bb1fd4503",
+  "metered": {
+    "bytes": 32363855,
+    "exports": [
+      [
+        "memory",
+        2
+      ],
+      [
+        "_start",
+        0
+      ],
+      [
+        "__l1_remaining",
+        3
+      ]
+    ],
+    "import_count": 42,
+    "imports_sha256": "fc079c149639d7091ea84f471049a33fef6e27acbe407dce793c278ce447def3",
+    "memory_pages": [
+      640,
+      1536
+    ],
+    "sha256": "a91dbb6f9463372285ce41dbff42664a7f47fafef752eee61947e86bbeda5cf7"
+  },
+  "phases": [
+    {
+      "exit_code": 0,
+      "phase": "cc:cpu_feature_guard",
+      "stderr": "",
+      "stderr_bytes": 0,
+      "stdout_bytes": 0
+    },
+    {
+      "exit_code": 0,
+      "phase": "cc:register",
+      "stderr": "",
+      "stderr_bytes": 0,
+      "stdout_bytes": 0
+    },
+    {
+      "exit_code": 0,
+      "phase": "symbols",
+      "stderr": "",
+      "stderr_bytes": 0,
+      "stdout_bytes": 286
+    },
+    {
+      "exit_code": 0,
+      "phase": "compact-link",
+      "stderr": "",
+      "stderr_bytes": 0,
+      "stdout_bytes": 0
+    },
+    {
+      "exit_code": 0,
+      "phase": "meter-assemble",
+      "stderr": "",
+      "stderr_bytes": 0,
+      "stdout_bytes": 0
+    },
+    {
+      "exit_code": 0,
+      "phase": "static-validate",
+      "stderr": "",
+      "stderr_bytes": 0,
+      "stdout_bytes": 0
+    }
+  ],
+  "scope": "Offline C guard only; no XLA or guest",
+  "status": "PASS",
+  "stop_observed": true,
+  "upstream_git_blob": "d18478eb57d56c73262c8c5984d47fff216ac3b1",
+  "verified_streaming_implementation_sha256": "9adb08a6f7ae981b5aaa57485e7b11148f1dd3941ac217614a33676cd2f30d2e",
+  "wasm_limit": 33554432
+}

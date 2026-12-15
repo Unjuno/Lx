@@ -1,0 +1,18 @@
+{
+  "scope": "offline LX; genuine JAX CPU guard and subsequent startup boundary",
+  "wasm_sha256": "a91dbb6f9463372285ce41dbff42664a7f47fafef752eee61947e86bbeda5cf7",
+  "stdlib_sha256": "1f9ebd363d980a52e0fa81c32ba31d5d13b6fc12cfe551f8d31b0024487b3362",
+  "loader_sha256": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5",
+  "shim_manifest_sha256": "721b3b9ddadd503f6623cbe9a43507ab1413cb7a1e829f334f05ae57c5a41335",
+  "source_sha256": "1cfc6ac2ab9589ba97c7dca0372b6f044d8bf5874f326ecc61b9a349fec43a61",
+  "project_sha256": "e16c5a09ea4d393e91fdf6bb3a84dc0911d77fb970a72d911798b76181460a17",
+  "fonts_sha256": "4e7ca73111eb681e91889c923f5d646ea33d91a7356d8c3564e24522eadb8776",
+  "font_manifest_sha256": "4564d0d078787e2a80160853585b7f78c8d6763ada820f70cde593a3c948b038",
+  "node": "v24.24.0",
+  "runner_sha256": "2096d1ce962ffd6756f4e94109431a1b8406f8b00b3d5559dc2a345606d55061",
+  "fuel_cap": 300000000,
+  "memory_mib": 96,
+  "stdout_cap": 4000,
+  "stderr_cap": 2000,
+  "state": "pending_or_started"
+}

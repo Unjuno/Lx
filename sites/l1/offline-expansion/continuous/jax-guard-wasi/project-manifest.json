@@ -1,0 +1,46 @@
+{
+  "jax/__init__.py": {
+    "bytes": 10192,
+    "sha256": "39329b698793f9e906d5830728c8cf041239d08ad3155b787523c882b4161363"
+  },
+  "jax/_src/__init__.py": {
+    "bytes": 581,
+    "sha256": "f4062f9ad8efc0e9a8b875ef4beb94d8877560113b0946d8544fff751d64a168"
+  },
+  "jax/_src/cloud_tpu_init.py": {
+    "bytes": 4807,
+    "sha256": "9c7368e99655eabde6beff2f083a7a0f3bdae9b862ae637e317a0087cbbc0e7b"
+  },
+  "jax/_src/config.py": {
+    "bytes": 69339,
+    "sha256": "b93636e0dc44394a6cbcb34e8b4821c7aab462ac6acbd49c358aa648b609bc27"
+  },
+  "jax/_src/lib/__init__.py": {
+    "bytes": 6621,
+    "sha256": "6fc42b0d520d4f116d6c47b94b350eb0aeaf3982de69fb944f212463b24056de"
+  },
+  "jax/version.py": {
+    "bytes": 6520,
+    "sha256": "c4fcbb49d2cc930c8734716f17c46969a1309e0eee165cb943cf80c3499832f1"
+  },
+  "jaxlib/__init__.py": {
+    "bytes": 629,
+    "sha256": "2a5b37b2bc9802769f45ca43de7cdc1a8b532f0afd2bf9542131ab68f649c4a3"
+  },
+  "jaxlib/version.py": {
+    "bytes": 6520,
+    "sha256": "c4fcbb49d2cc930c8734716f17c46969a1309e0eee165cb943cf80c3499832f1"
+  },
+  "licenses/jax.txt": {
+    "bytes": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "licenses/typing_extensions.txt": {
+    "bytes": 13936,
+    "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+  },
+  "typing_extensions.py": {
+    "bytes": 165012,
+    "sha256": "4040ca1a1ecbee00d1385c12a93084d1c5bd46f0b774f07e5ae7e91c4f55e696"
+  }
+}
