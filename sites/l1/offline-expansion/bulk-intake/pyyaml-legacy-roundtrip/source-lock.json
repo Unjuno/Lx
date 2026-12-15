@@ -1,0 +1,85 @@
+{
+  "name": "PyYAML",
+  "version": "6.0.4",
+  "source": "https://github.com/yaml/pyyaml",
+  "tag": "6.0.4",
+  "commit": "575f0e87bcc3b95f4df8da4aaddb0bef4e4553fc",
+  "members": [
+    {
+      "path": "LICENSE",
+      "git_blob": "2f1b8e15e5627d92f0521605c9870bc8e5505cb4"
+    },
+    {
+      "path": "setup.py",
+      "git_blob": "faa27fb726435a96c900d4e01fd3a90cebe9472b"
+    },
+    {
+      "path": "lib/yaml/__init__.py",
+      "git_blob": "7e211a83f4d1356d326bc7e3192322848a70b9f6"
+    },
+    {
+      "path": "lib/yaml/composer.py",
+      "git_blob": "6d15cb40e3b4198819c91c6f8d8b32807fcf53b2"
+    },
+    {
+      "path": "lib/yaml/constructor.py",
+      "git_blob": "97aa7b551f24c680b785aedb80474909f1e32736"
+    },
+    {
+      "path": "lib/yaml/cyaml.py",
+      "git_blob": "0c21345879b298bb8668201bebe7d289586b17f9"
+    },
+    {
+      "path": "lib/yaml/dumper.py",
+      "git_blob": "6aadba551f3836b02f4752277f4b3027073defad"
+    },
+    {
+      "path": "lib/yaml/emitter.py",
+      "git_blob": "a664d011162af69184df2f8e59ab7feec818f7c7"
+    },
+    {
+      "path": "lib/yaml/error.py",
+      "git_blob": "b796b4dc519512c4825ff539a2e6aa20f4d370d0"
+    },
+    {
+      "path": "lib/yaml/events.py",
+      "git_blob": "f79ad389cb6c9517e391dcd25534866bc9ccd36a"
+    },
+    {
+      "path": "lib/yaml/loader.py",
+      "git_blob": "e90c11224c38e559cdf0cb205f0692ebd4fb8681"
+    },
+    {
+      "path": "lib/yaml/nodes.py",
+      "git_blob": "c4f070c41e1fb1bc01af27d69329e92dded38908"
+    },
+    {
+      "path": "lib/yaml/parser.py",
+      "git_blob": "13a5995d292045d0f865a99abf692bd35dc87814"
+    },
+    {
+      "path": "lib/yaml/reader.py",
+      "git_blob": "774b0219b5932a0ee1c27e637371de5ba8d9cb16"
+    },
+    {
+      "path": "lib/yaml/representer.py",
+      "git_blob": "808ca06dfbd60c9a23eb079151b74a82ef688749"
+    },
+    {
+      "path": "lib/yaml/resolver.py",
+      "git_blob": "3522bdaaf6358110b608f4e6503b9d314c82d887"
+    },
+    {
+      "path": "lib/yaml/scanner.py",
+      "git_blob": "de925b07f1eaec33c9c305a8a69f9eb7ac5983c5"
+    },
+    {
+      "path": "lib/yaml/serializer.py",
+      "git_blob": "fe911e67ae7a739abb491fbbc6834b9c37bbda4b"
+    },
+    {
+      "path": "lib/yaml/tokens.py",
+      "git_blob": "4d0b48a394ac8c019b401516a12f688df361cf90"
+    }
+  ]
+}
