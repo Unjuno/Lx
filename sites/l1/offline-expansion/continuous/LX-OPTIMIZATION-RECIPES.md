@@ -12,6 +12,10 @@ production service guarantees.
 | Continuous convex exponential constraints | Same CVXPY/SCS profile; require explicitly counted exponential cones | [EXP](cvxpy-scs-abi/exponential/README.md): two exponential cones plus one equality, optimum 4, max error 2.14e−9, 2.98 s local. |
 | Coupled robust calibration with norm residuals | Same CVXPY/SCS profile; use sparse SOC formulation | [Calibration](cvxpy-scs-abi/calibration/README.md): 64 calibration parameters plus 191 epigraph variables, 191 SOCs and one equality, 574×255 canonical matrix, optimum 1396, max checked error 5.32e−8, 3.33 s local. |
 
+| Real symmetric 2×2 semidefinite cone | **Separate LAPACK/USE_LAPACK-enabled** CVXPY + SCS 3.3.2 direct AMD/QDLDL profile | [PSD](cvxpy-scs-abi/psd/README.md): one PSD cone and equality, optimum 2, max audited error 3.51e−10, 3.58 s local. Earlier non-LAPACK SCS profile cannot project PSD blocks larger than 1. |
+
+[Analytic scalar roots](scipy-scalar-roots/) and [finite QUADPACK integration](scipy-quad-finite/) were also verified separately. These are not evidence that either capability is co-installed with the optimization profiles.
+
 ## Reuse safely
 
 1. For a QP, explicitly choose `solver=cp.OSQP` and
@@ -35,7 +39,7 @@ production service guarantees.
 
 The 64-parameter model validates one coupled sparse structure;
 it does **not** establish a maximum size, general scaling, repeated
-latency, sparse fill-in tolerance, or mixed-integer/PSD capability.
+latency, sparse fill-in tolerance, general PSD scaling, or mixed-integer capability.
 Untested cone combinations, other solvers/backends, default CPP
 canonicalization and nonconvex problems are outside this evidence.
 No hosted chat, Sites, or production MCP support is implied. The
