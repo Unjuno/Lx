@@ -8,6 +8,8 @@ LXは、Dotなどのエージェントから渡された短いPythonをChatGPT S
 
 **まず試す:** [オフライン・クイックスタート](sites/l1/offline-expansion/continuous/README-QUICKSTART.md)では、Git と Node.js で保存済みの補間→積分結果を照合できます。新たな計算を起動せず、Sitesアカウントも使いません。[検証済みの実行環境と範囲](sites/l1/offline-expansion/continuous/EXACT-RUNTIME-MATRIX.md)も参照してください。
 
+[GitHubだけで再現できる範囲](sites/l1/offline-expansion/continuous/GITHUB-ONLY-REPRODUCIBILITY.md)では、検証済みプロファイルごとに不足する実行資材を確認できます。WASIゲストの再実行には、公開チェックアウトには含まれない、指定のWASM・Python ZIPなどが別途必要です。
+
 ## 何に使うか
 
 | 向いている | 向いていない |

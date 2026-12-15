@@ -1,0 +1,110 @@
+{
+  "snapshot": "cc1f050b39f32714a641da45c49350bd7bcad304",
+  "scope": "public GitHub exact refs only; no live Site or guest",
+  "verified_input_receipts_and_sources": [
+    [
+      "sklearn-kmeans-4point-fit-predict",
+      "K",
+      "9328441e17ba1ae788be6dcd33cfa4a1cd6f870b2d8872ab8e005064c5ab1c78",
+      "b574196f80313b5ce73524a2546559ee7d577da83584f16a88c0616e85605f3d",
+      "sites/l1/offline-expansion/native-kmeans/reviewed-fit/kmeans-reviewed-fit-terminal.json",
+      "sites/l1/offline-expansion/native-kmeans/reviewed-fit/wasi-kmeans-legacy-v59-reviewed.py"
+    ],
+    [
+      "scipy-highs-legacy-lp",
+      "S",
+      "b0aa8c020357546ae7da1700482f1e1afa9fdab3bd6eaa39030a05c4ea22f2bb",
+      "0eb9ed06005d70de5be0b60075dd18ac760d2de6bb475d1657e8d30c00c96f50",
+      "sites/l1/offline-expansion/native-linprog/fft-acceptance/lp-result.log",
+      "sites/l1/offline-expansion/native-linprog/fft-acceptance/legacy_linprog.py"
+    ],
+    [
+      "scipy-duccfft-fixed-suite",
+      "S",
+      "8b240026b22766c92ce509e40f00c7200a7658bd3f3d43c493b278dd47aefcce",
+      "d016ac5263a020724a689e35116c9593fdc60724f2f696347c86e925470324e2",
+      "sites/l1/offline-expansion/native-linprog/fft-probe/fft-result.json",
+      "sites/l1/offline-expansion/native-linprog/fft-probe/fft_guest.py"
+    ],
+    [
+      "scipy-highs-status-suite",
+      "S",
+      "01b58b6b0eab3554190584fad72605a18a5ebde8dfcabf9231bb34a2b870c7e1",
+      "3e259b129bed18e4abfc010e084f2dca26dbc7efaacf4453c7a11ad596df067e",
+      "sites/l1/offline-expansion/native-linprog/status-probe/highs-status-result.json",
+      "sites/l1/offline-expansion/native-linprog/status-probe/highs_status_guest.py"
+    ],
+    [
+      "scipy-ckdtree-3d-topk",
+      "T",
+      "e937b3caf15f96da29c1ed5322f04d4dc6927180bd6fe603ca3b0d389ba481f6",
+      "d22f0e0833974965039891d0d5fdc93cf161a274ab2470f669f31da8e2fd3fdc",
+      "sites/l1/offline-expansion/native-scipy/ckdtree-new-3d/knn-3d-result.json",
+      "sites/l1/offline-expansion/native-scipy/ckdtree-new-3d/knn_3d_guest.py"
+    ],
+    [
+      "scipy-combined-lp-fft-ckdtree",
+      "T",
+      "e73284887fa8477239e7b34f45f8e8c54f2662992421d76fc576fd72b99a7aa7",
+      "43b1ab71e0c8f15853ef9c1697d1188a6b9057855604ca5d0e4dbe95d9d6e5e3",
+      "sites/l1/offline-expansion/native-scipy/combined-native/combined-result.json",
+      "sites/l1/offline-expansion/native-scipy/combined-native/combined_guest.py"
+    ],
+    [
+      "scipy-interp1d-linear",
+      "I",
+      "54058f910a4399abe09b44b9eb79ffe033b30ba9257265dbf2667417e00eeedf",
+      "9cc2d650383cbd7c649461195fd8a66c0f008460d7b926e258e115b34a627bad",
+      "sites/l1/offline-expansion/scipy-interp/metered-linear-acceptance/guest-terminal.json",
+      "sites/l1/offline-expansion/scipy-interp/metered-linear-acceptance/verify_narrow_interp_guest.py"
+    ],
+    [
+      "scipy-interp1d-compact-axis1",
+      "C",
+      "6f13ba776051fd39e18fb4e6f719a08b616ba5b8675e402aeb4c00aa044c13e8",
+      "de47546d92ef31467eed6dedc746165cefb7ccb6f5014531b5e5422ddcbb267f",
+      "sites/l1/offline-expansion/scipy-interp/compact-linear-acceptance/guest-terminal.json",
+      "sites/l1/offline-expansion/scipy-interp/compact-linear-acceptance/fixture_axis1.py"
+    ],
+    [
+      "scipy-sparse-consume-interp-handoff",
+      "H",
+      "8c39673925cee6a9fb08b418122c5df5dfd4605ab712c3ea2e5b694877b1a2ed",
+      "1b6289124e8f5dda4fcd5d13f837d125d032159e9933170178970721cd929e66",
+      "sites/l1/offline-expansion/continuous/profile-handoff/consumer-terminal.json",
+      "sites/l1/offline-expansion/continuous/profile-handoff/sparse_consume.py"
+    ]
+  ],
+  "git_tree": {
+    "entries": 1548,
+    "truncated": false,
+    "blobs": 1362,
+    "largest_blob_bytes": 720000
+  },
+  "release_assets": 0,
+  "actions_artifacts": 0,
+  "loader_sources": [
+    [
+      "fixtures/site-wasi/shim/package.json",
+      "fd16dc994917a681f38bede5f7fa8347f3627452",
+      "4025e157abfadd44037158899001a4ea0407651c2ee9c8a9f51d5c9d0ecf613c"
+    ],
+    [
+      "fixtures/site-wasi/site-wasi-runtime.mjs",
+      "59728b792101aed46c2caff36703e00c4ae9d53a",
+      "10db98df3149ab8200c939926486459058529dc0575ddc60858b2b35bf2f46c1"
+    ],
+    [
+      "recovery/v43/source/fixtures/site-wasi/site-wasi-runtime.mjs",
+      "b72ca97fd60b4203c27babfa5b93ebf7cbaa90a4",
+      "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5"
+    ],
+    [
+      "recovery/v61/source/fixtures/site-wasi/site-wasi-runtime.mjs",
+      "c7c5b9a05fbd2e0a825417c1e3d6e9c5e99ac5c5",
+      "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83"
+    ]
+  ],
+  "verified_link_count": 16,
+  "guide_sha256": "1e971e37e8b66f452dc6cf19bb93f75f01086249832e3bcfaa72fbe8091f192e"
+}
