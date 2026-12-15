@@ -1,0 +1,50 @@
+{
+  "revisions": {
+    "Unjuno/Lx": "eb36f74e482edd41fbb5911754a28160037a12a3",
+    "jax-ml/jax": "c8032a9904eeb2410995425f817929f507fe22d5",
+    "pytorch/pytorch": "e2d141dbde55c2a4370fac5165b0561b6af4798b",
+    "python/typing_extensions": "f29cd28d8ed7642cafb1d18daf5aa41be6a5c0aa"
+  },
+  "legacy_sha256": {
+    "jax": "1483dc237b4f47e41755d69429e8c3c138736716147cd43bb2b99b259d4e3c41",
+    "jaxlib": "5a5e88ab1cd6fdf78d69abe3544e8f09cce200dd339bb85fbe3c2ea67f2a5e68",
+    "torch": "8f8b3cfc53010a4b4a3c7ecb88c212e9decc4f5eeb6af75c3c803937d2d60947",
+    "typing_extensions": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+  },
+  "git_blobs": {
+    "Unjuno/Lx/recovery/linux-cpu/verify_linux_cpu.py": "a9b74f42da4dac0622629972c12086c723a3c7e3",
+    "Unjuno/Lx/recovery/linux-cpu/wheel-lock.json": "827a8b235bffc118c8b850dcd80446a295c50963",
+    "jax-ml/jax/LICENSE": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+    "jax-ml/jax/jax/__init__.py": "ae3bac4ad3fabec490ef7904a690897578b3f996",
+    "jax-ml/jax/jax/_src/__init__.py": "60afaf5a8da1b6321f6896d22c92a8005f264c45",
+    "jax-ml/jax/jax/_src/cloud_tpu_init.py": "0539e4253063a805df7583c9b41b6b7dca70403d",
+    "jax-ml/jax/jax/_src/config.py": "cf6a07834a107bd554f898ae941c1361fe2425c9",
+    "jax-ml/jax/jax/_src/lib/__init__.py": "7933bb769733b6fc3dae05718b1d816ca5d8d84b",
+    "jax-ml/jax/jax/version.py": "13df5f00a11be58201b873e1d4da336f817212b0",
+    "jax-ml/jax/jaxlib/BUILD": "a35eabc9a5057a2906b07d872d7efa8b4b69fb75",
+    "jax-ml/jax/jaxlib/init.py": "e1404565419b66aa0fb641f87c6cef84acab4c65",
+    "jax-ml/jax/jaxlib/tools/build_wheel.py": "8632468acb976e3f3c66f449089c5bef6519d883",
+    "python/typing_extensions/LICENSE": "f26bcf4d2de6eb136e31006ca3ab447d5e488adf",
+    "python/typing_extensions/src/typing_extensions.py": "ced78373258ef307c9a94ef15286e6da359e7a80",
+    "pytorch/pytorch/LICENSE": "966a609b61e537d94133d6dfbcf9d0a9a1c04e5a",
+    "pytorch/pytorch/tools/generate_torch_version.py": "a33ea171edbb4cbfecff8b17312e3ed3da27aa46",
+    "pytorch/pytorch/torch/__init__.py": "a531f80bae0528edde1cc3545cdf5f46e24c5563",
+    "pytorch/pytorch/torch/_strobelight/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "pytorch/pytorch/torch/_strobelight/cli_function_profiler.py": "4fe133cafc03ed64ca6d60305b1fec35856d2fc8",
+    "pytorch/pytorch/torch/_strobelight/compile_time_profiler.py": "2677b75cbbe0591d8b6b12baea4b2e49e1ee9d92",
+    "pytorch/pytorch/torch/_utils.py": "449075adb23f72bf35e61f25e534f72355574bbe",
+    "pytorch/pytorch/torch/_utils_internal.py": "c6788e44bbad41b45b1ef0de70d576ce05949919",
+    "pytorch/pytorch/torch/_vendor/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "pytorch/pytorch/torch/_vendor/packaging/__init__.py": "22809cfd5dc25792d77070c269fc8d111a12eed0",
+    "pytorch/pytorch/torch/_vendor/packaging/_structures.py": "90a6465f9682c886363eea5327dac64bf623a6ff",
+    "pytorch/pytorch/torch/_vendor/packaging/version.py": "5faab9bd0dcf28847960162b2b4f13a8a556ef20",
+    "pytorch/pytorch/torch/torch_version.py": "0496a1b564feefe4a52280e2d7f268516f256a70"
+  },
+  "wasm_sha256": "ff58ba1edd26d03dedc25d1e80399101f31c8b8e46236cf05133c0c76c60331f",
+  "archive_sha256": "6c5c01c14bfffc7cbc2a7031b0806f40bef814069a5d9dc2eca417ef6bd58276",
+  "loader_sha256": "e549fe0e91cd3d6a0d76399a5d1e77589785e29cbf5d51d6cf1a3c86daa39ef3",
+  "shim_package_sha256": "4025e157abfadd44037158899001a4ea0407651c2ee9c8a9f51d5c9d0ecf613c",
+  "shim_inventory_sha256": "699778ae49064945dae446582301c8b2b619b0dd1051fc2a3442506b70a8fea9",
+  "source_sha256": "f7240b9f6816270a2239cf630dbe94dfe9ac48bd9b37dcabc68de38f5e68d650",
+  "overlay_sha256": "15fddb38db53e7a7d62c3217b80161dabb5d21b9d17cd5285542315a2a40cbfb"
+}

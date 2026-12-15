@@ -1,0 +1,18 @@
+{
+  "scope": "archived-local-WASI-source-import-prefix",
+  "node": "v24.24.0",
+  "pins_sha256": "68ad87947256c9f84c85e731f73acaa998644517fcb27d95e3cef8f1e9e1745b",
+  "fuel_cap": 650000000,
+  "guest_calls": 1,
+  "stop_observed": true,
+  "local_guest_ms": 1358.183,
+  "stdout_sha256": "1b39f78811759251eb6739a0592e8d777df65c73e4572299a98c228c9665de5a",
+  "exit_code": 0,
+  "stdout": "{\"jax\":{\"error\":\"ModuleNotFoundError\",\"message\":\"No module named 'jaxlib.cpu_feature_guard'\",\"missing\":\"jaxlib.cpu_feature_guard\",\"stage\":\"import\",\"state\":\"BLOCKED\",\"trace\":[[\"jax\",25],[\"jax._src.cloud_tpu_init\",20],[\"jax._src.config\",27],[\"jax._src.lib\",83]]},\"platform\":\"wasi\",\"python\":\"3.15.2\",\"torch\":{\"error\":\"OSError\",\"message\":\"ctypes is unavailable on wasm32-wasi\",\"missing\":null,\"stage\":\"import\",\"state\":\"BLOCKED\",\"trace\":[[\"torch\",408],[\"torch\",364],[\"torch\",312],[\"ctypes._types\",341]]}}\n",
+  "stderr": "",
+  "termination": null,
+  "fuel_used": 161390602,
+  "language": "site-wasi-python",
+  "runtime": "site_worker",
+  "python_version": "3.15.2"
+}
