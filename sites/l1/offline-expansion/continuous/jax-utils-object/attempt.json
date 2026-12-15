@@ -1,0 +1,28 @@
+{
+  "abseil": "fb3621f4f897824c0dbe0615fa94543df6192f30",
+  "compiler_calls": 1,
+  "compiler_flags": [
+    "--target=wasm32-wasip1",
+    "-std=c++17",
+    "-fwasm-exceptions",
+    "-DNB_BUILD=1",
+    "-DNB_SHARED=1",
+    "-fsyntax-only",
+    "-ferror-limit=1",
+    "-fno-color-diagnostics",
+    "-x",
+    "c++"
+  ],
+  "compiler_sha256": "061f88b9f4c48f3742434c2513d5038ab7fa4dc27abff5cb13b5eaedcb51d6ea",
+  "dependency_bundle_manifest_sha256": "4c966048ede31726254835404316e91568d743b1fdac4169afd540806a4a66be",
+  "fixture_sha256": "5c7241a31ef69cd66f65ace157f898a25ec09457dd163cc74247cdaeb69258bb",
+  "guest_calls": 0,
+  "jax": "c8032a9904eeb2410995425f817929f507fe22d5",
+  "linker_calls": 0,
+  "nanobind": "b4b933111fa61815f3f5b509fde80c24f029ac26",
+  "scope": "genuine JAX utils.cc C++ syntax only; no XLA implementation, linker, or guest",
+  "state": "pending_or_started",
+  "timeout_s": 35,
+  "verified_blobs": 150,
+  "xla_manifest_revision": "df971129bd82e381954da0185b534220e21798a4"
+}

@@ -1,0 +1,206 @@
+[
+  {
+    "repository": "wjakob/nanobind",
+    "ref": "b4b933111fa61815f3f5b509fde80c24f029ac26",
+    "path": "src/nb_combined.cpp",
+    "git_blob": "f565ce09f4a814f5dd8d3fbfbd2c1a21c14d2705"
+  },
+  {
+    "repository": "wjakob/nanobind",
+    "ref": "b4b933111fa61815f3f5b509fde80c24f029ac26",
+    "path": "src/nb_internals.cpp",
+    "git_blob": "660ea59a50132683f1e002c6822d9bba18838739"
+  },
+  {
+    "repository": "wjakob/nanobind",
+    "ref": "b4b933111fa61815f3f5b509fde80c24f029ac26",
+    "path": "src/nb_func.cpp",
+    "git_blob": "b8acaaa60e72bcbc619779958bc474c09e5483be"
+  },
+  {
+    "repository": "wjakob/nanobind",
+    "ref": "b4b933111fa61815f3f5b509fde80c24f029ac26",
+    "path": "src/nb_type.cpp",
+    "git_blob": "f60083d778c0306b4fafe352d28d40cfc93c33d7"
+  },
+  {
+    "repository": "wjakob/nanobind",
+    "ref": "b4b933111fa61815f3f5b509fde80c24f029ac26",
+    "path": "src/common.cpp",
+    "git_blob": "697c5e3afa654742e568ea01ee85f73484567160"
+  },
+  {
+    "repository": "wjakob/nanobind",
+    "ref": "b4b933111fa61815f3f5b509fde80c24f029ac26",
+    "path": "src/error.cpp",
+    "git_blob": "5d1d6666e49624b8d5e8aa440d33c43379121714"
+  },
+  {
+    "repository": "wjakob/nanobind",
+    "ref": "b4b933111fa61815f3f5b509fde80c24f029ac26",
+    "path": "CMakeLists.txt",
+    "git_blob": "f94783e210205c598db903c77a629613ebfe3f1d"
+  },
+  {
+    "repository": "abseil/abseil-cpp",
+    "ref": "fb3621f4f897824c0dbe0615fa94543df6192f30",
+    "path": "absl/synchronization/mutex.cc",
+    "git_blob": "3aa5560a32f2839c88478709b171838024fcf667"
+  },
+  {
+    "repository": "abseil/abseil-cpp",
+    "ref": "fb3621f4f897824c0dbe0615fa94543df6192f30",
+    "path": "absl/container/internal/raw_hash_set.cc",
+    "git_blob": "2ff95b61824798a0e0e303c416da0c9041cae65b"
+  },
+  {
+    "repository": "abseil/abseil-cpp",
+    "ref": "fb3621f4f897824c0dbe0615fa94543df6192f30",
+    "path": "absl/hash/internal/hash.cc",
+    "git_blob": "11451e575c0ab9cf7b7877f149b34d092dce6017"
+  },
+  {
+    "repository": "abseil/abseil-cpp",
+    "ref": "fb3621f4f897824c0dbe0615fa94543df6192f30",
+    "path": "absl/base/internal/raw_logging.cc",
+    "git_blob": "4c922ccf2c1e114308b0068ea49e4a4ff1575094"
+  },
+  {
+    "repository": "abseil/abseil-cpp",
+    "ref": "fb3621f4f897824c0dbe0615fa94543df6192f30",
+    "path": "absl/synchronization/CMakeLists.txt",
+    "git_blob": "a0f64e5ceaa220ee2132c065c17b67e981878ddd"
+  },
+  {
+    "repository": "wjakob/nanobind",
+    "ref": "b4b933111fa61815f3f5b509fde80c24f029ac26",
+    "path": "src/nb_enum.cpp",
+    "git_blob": "b09de007376056d91760c3f6cfc7f079e79fc269"
+  },
+  {
+    "repository": "wjakob/nanobind",
+    "ref": "b4b933111fa61815f3f5b509fde80c24f029ac26",
+    "path": "src/nb_ndarray.cpp",
+    "git_blob": "6cbb9e19aa78de89eb18467b0b0f77005a48f773"
+  },
+  {
+    "repository": "wjakob/nanobind",
+    "ref": "b4b933111fa61815f3f5b509fde80c24f029ac26",
+    "path": "src/nb_static_property.cpp",
+    "git_blob": "51be661010b4c3e2cf5da8df365b2fa5c7f8f3cb"
+  },
+  {
+    "repository": "wjakob/nanobind",
+    "ref": "b4b933111fa61815f3f5b509fde80c24f029ac26",
+    "path": "src/nb_ft.cpp",
+    "git_blob": "b19cb3553bffc61020fbeb3b91d3f4f844dd83bc"
+  },
+  {
+    "repository": "wjakob/nanobind",
+    "ref": "b4b933111fa61815f3f5b509fde80c24f029ac26",
+    "path": "src/implicit.cpp",
+    "git_blob": "10702a06a55cbf2667b9a3232a7976420a94ccfa"
+  },
+  {
+    "repository": "wjakob/nanobind",
+    "ref": "b4b933111fa61815f3f5b509fde80c24f029ac26",
+    "path": "src/trampoline.cpp",
+    "git_blob": "9671efd558fe6ee4f2c4d6c08eefa57f78cd0fee"
+  },
+  {
+    "repository": "wjakob/nanobind",
+    "ref": "b4b933111fa61815f3f5b509fde80c24f029ac26",
+    "path": "src/nb_internals.h",
+    "git_blob": "ca79920dd68fb97202f1ba7fe699be573dbe504d"
+  },
+  {
+    "repository": "wjakob/nanobind",
+    "ref": "b4b933111fa61815f3f5b509fde80c24f029ac26",
+    "path": "src/nb_abi.h",
+    "git_blob": "da704d99f2787a42d1b739b8dbabfbc4920a87c4"
+  },
+  {
+    "repository": "wjakob/nanobind",
+    "ref": "b4b933111fa61815f3f5b509fde80c24f029ac26",
+    "path": "src/nb_ft.h",
+    "git_blob": "74d54150538ad4eaab492481776336b71bfd688d"
+  },
+  {
+    "repository": "wjakob/nanobind",
+    "ref": "b4b933111fa61815f3f5b509fde80c24f029ac26",
+    "path": "include/nanobind/ndarray.h",
+    "git_blob": "6c56b23fe1fbc1ec7fe3d3ba68ed7386eb009a9f"
+  },
+  {
+    "repository": "Tessil/robin-map",
+    "ref": "v1.3.0",
+    "path": "include/tsl/robin_map.h",
+    "git_blob": "b594810e62e81efca828ffad609ed2fa128c4843"
+  },
+  {
+    "repository": "Tessil/robin-map",
+    "ref": "v1.3.0",
+    "path": "include/tsl/robin_hash.h",
+    "git_blob": "03d23a979007fde804e367df92bc2c728ebed607"
+  },
+  {
+    "repository": "Tessil/robin-map",
+    "ref": "v1.3.0",
+    "path": "include/tsl/robin_growth_policy.h",
+    "git_blob": "b100bfc2b8d85418c7a52e75c1bb1a6911b76bd4"
+  },
+  {
+    "repository": "Tessil/robin-map",
+    "ref": "v1.3.0",
+    "path": "LICENSE",
+    "git_blob": "e9c5ae95f36a6b4e4e9937adcc674b155f8011c8"
+  },
+  {
+    "repository": "abseil/abseil-cpp",
+    "ref": "fb3621f4f897824c0dbe0615fa94543df6192f30",
+    "path": "absl/synchronization/internal/futex_waiter.cc",
+    "git_blob": "87eb3b23cd2528dd1a63b4def03c3a6e93256e00"
+  },
+  {
+    "repository": "abseil/abseil-cpp",
+    "ref": "fb3621f4f897824c0dbe0615fa94543df6192f30",
+    "path": "absl/synchronization/internal/pthread_waiter.cc",
+    "git_blob": "bf700e95528c7245e7a5ff9f93f22e003596bce7"
+  },
+  {
+    "repository": "abseil/abseil-cpp",
+    "ref": "fb3621f4f897824c0dbe0615fa94543df6192f30",
+    "path": "absl/synchronization/internal/stdcpp_waiter.cc",
+    "git_blob": "355718a792b9c3f100dec5abdbbf76be57a1b81d"
+  },
+  {
+    "repository": "abseil/abseil-cpp",
+    "ref": "fb3621f4f897824c0dbe0615fa94543df6192f30",
+    "path": "absl/synchronization/internal/waiter_base.cc",
+    "git_blob": "46928b404e093e8de4cdbf487b446f608f2a6a95"
+  },
+  {
+    "repository": "abseil/abseil-cpp",
+    "ref": "fb3621f4f897824c0dbe0615fa94543df6192f30",
+    "path": "absl/synchronization/internal/per_thread_sem.cc",
+    "git_blob": "c9b8dc1eb561a917d37f15f8ca7dea4171bd7e2e"
+  },
+  {
+    "repository": "wjakob/nanobind",
+    "ref": "b4b933111fa61815f3f5b509fde80c24f029ac26",
+    "path": "src/buffer.h",
+    "git_blob": "2acce0eda69568010bdbd683a973df595af4c016"
+  },
+  {
+    "repository": "wjakob/nanobind",
+    "ref": "b4b933111fa61815f3f5b509fde80c24f029ac26",
+    "path": "src/hash.h",
+    "git_blob": "66877bb34e003d5505351c2aa6e774ad2884d52d"
+  },
+  {
+    "repository": "wjakob/nanobind",
+    "ref": "b4b933111fa61815f3f5b509fde80c24f029ac26",
+    "path": "include/nanobind/trampoline.h",
+    "git_blob": "2789e55569c796db6c3ca943b0dffc91dcc87207"
+  }
+]

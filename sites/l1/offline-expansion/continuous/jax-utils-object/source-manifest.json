@@ -1,0 +1,752 @@
+{
+  "abseil/LICENSE": {
+    "bytes": 11361,
+    "git_blob": "ccd61dcfe3dbcdf77a72794d7794b1e112a39e0b",
+    "sha256": "c79a7fea0e3cac04cd43f20e7b648e5a0ff8fa5344e644b0ee09ca1162b62747"
+  },
+  "abseil/absl/algorithm/algorithm.h": {
+    "bytes": 6293,
+    "git_blob": "e9b4733872788dc25ceaace921625209983c40a1",
+    "sha256": "d4a74d0b2ba6bd6131fb01924fe8fa1e7960948d8b5762a7cb64b40150405aa0"
+  },
+  "abseil/absl/algorithm/container.h": {
+    "bytes": 78150,
+    "git_blob": "679e02676c65b44ce0eb04ca1db82ba7d143011a",
+    "sha256": "8192389d4383a48c5aa64206ca0595538ed2139c9e8f7eb2ae27fe0cbbe91c61"
+  },
+  "abseil/absl/base/attributes.h": {
+    "bytes": 33872,
+    "git_blob": "a7f279a025344622a5c7c5cdb145e5441b837e4f",
+    "sha256": "3e0a7db7fb66b2a9b4a28e20d46cc77006ec80c57582451f62ad807e38e879a3"
+  },
+  "abseil/absl/base/casts.h": {
+    "bytes": 7084,
+    "git_blob": "d19588852fcfb149e2223bcc32ce9b2d6dc34570",
+    "sha256": "4d3936077c806360b2177017aed03af64516122f5f9bd5ebec0d3936cb679247"
+  },
+  "abseil/absl/base/config.h": {
+    "bytes": 36223,
+    "git_blob": "ff0c2978c24543bc8013f6660f3d796e144376b9",
+    "sha256": "2a26db4f165ae861e5cdd47c602eecd922ae22fa54d131e3f4ccbfb6924cd87a"
+  },
+  "abseil/absl/base/const_init.h": {
+    "bytes": 3431,
+    "git_blob": "16520b61d95b6ee0cb60e66ae7c7be4aeb40aa3d",
+    "sha256": "570a004baf8b9657bb4d6eaa3ca3b7122d0c03e086a7a52a58e739319694679a"
+  },
+  "abseil/absl/base/dynamic_annotations.h": {
+    "bytes": 19765,
+    "git_blob": "7ba8912ea6386f8892d9ff438c0bfdcefe8a1cbd",
+    "sha256": "d1638178c2018675fcba0d832432b40bfe319d4012dd398fba56a71b68bc60b1"
+  },
+  "abseil/absl/base/internal/atomic_hook.h": {
+    "bytes": 7511,
+    "git_blob": "ae21cd7fe50af011c94d73a0e848badd77d43ed5",
+    "sha256": "49fdbb61be568af48ba4cb460dc38b508e751197674495f58f58ea2693caf293"
+  },
+  "abseil/absl/base/internal/dynamic_annotations.h": {
+    "bytes": 15874,
+    "git_blob": "b23c5ec1c41ea140bfc7df65a4a3b67fd8ca0f7c",
+    "sha256": "e7d13740b5e834dabe914f2fd74a09c6ad56f9b37dcb1980027d8f5c3da267bf"
+  },
+  "abseil/absl/base/internal/endian.h": {
+    "bytes": 9261,
+    "git_blob": "50747d75ec0eef1f717906c2e81021900d87ced3",
+    "sha256": "4638a19545c7b498a48cc1512ecbd47bc95ca07b13459de1160fc03e6a63649a"
+  },
+  "abseil/absl/base/internal/identity.h": {
+    "bytes": 1012,
+    "git_blob": "a3154ed7bc592ebce69d733c7ef0aae3b5403e53",
+    "sha256": "84c8766036712570b6b94ef528be8386ffb45570d8b7ae878bfc5b37e570f20b"
+  },
+  "abseil/absl/base/internal/inline_variable.h": {
+    "bytes": 4679,
+    "git_blob": "df933faff50b96f3cf528feb0771a2b97d4e0df6",
+    "sha256": "293ddfd000874d7f5c8dd6ed25f22a2849f496f022e57234064767159b10d0db"
+  },
+  "abseil/absl/base/internal/invoke.h": {
+    "bytes": 9405,
+    "git_blob": "643c2a42f084662114ba3408029b1c426a94170b",
+    "sha256": "7691666a275acbb4c86126b3528881cec69b8057f489ca7939a32e275029ceff"
+  },
+  "abseil/absl/base/internal/low_level_alloc.h": {
+    "bytes": 4718,
+    "git_blob": "c2f1f25d8e3dea9437d3b493640989e211395dea",
+    "sha256": "01852293051647a19798fa0ef3da90e82e4ec8f899297a8d96072dc4bb7df2ab"
+  },
+  "abseil/absl/base/internal/low_level_scheduling.h": {
+    "bytes": 4827,
+    "git_blob": "9baccc0659beb4da0e9bd10ceb5282a522ce1aac",
+    "sha256": "81c291becefdfdfa55adc782a4b53bb1e133e5deee1dcf22c2759e0a89e303c6"
+  },
+  "abseil/absl/base/internal/per_thread_tls.h": {
+    "bytes": 1758,
+    "git_blob": "cf5e97a0470eb57c15862e0c24195ebbf783ac12",
+    "sha256": "e22d04465943f60511e1957fb47e570dd5ff53eb1e3385f084047d3881dcf3a3"
+  },
+  "abseil/absl/base/internal/raw_logging.h": {
+    "bytes": 10141,
+    "git_blob": "b79550b2b75c7573d9fd47582b4908f65a39c51c",
+    "sha256": "78e7ac682c06fbc0f63e279e14a161c1fa9a6dbce5021356d66d49f9dd387761"
+  },
+  "abseil/absl/base/internal/scheduling_mode.h": {
+    "bytes": 2410,
+    "git_blob": "8be5ab6dd3c00bd61ce847892e8434e467478fe8",
+    "sha256": "dd30f104eb676a1c75dde910d991792b8516a4dc83a6f008e8f2ff13a646077b"
+  },
+  "abseil/absl/base/internal/spinlock.h": {
+    "bytes": 9721,
+    "git_blob": "09ba5824b1c62719b4efbfd73881517703027997",
+    "sha256": "27d8a8f3695b33aa71e812fa6a136dfced121cedeb2fea7eaecea20117478c6b"
+  },
+  "abseil/absl/base/internal/thread_annotations.h": {
+    "bytes": 10851,
+    "git_blob": "8c5c67e0df2a9d45f877a7060f2846b16705b649",
+    "sha256": "ac8c31dd3ae097f8efe429700af60fa675706e50b1e9bf00cd143a2ebb8a1b99"
+  },
+  "abseil/absl/base/internal/thread_identity.h": {
+    "bytes": 11306,
+    "git_blob": "b6e917ce804ef965e2a51ddcd8a32349b468c440",
+    "sha256": "9be2eafd7aa904a9f4c656a7cc3641f870192a9be8f64bfbb0370693e373442a"
+  },
+  "abseil/absl/base/internal/throw_delegate.h": {
+    "bytes": 3331,
+    "git_blob": "075f5272543ab64d8c2e9a5ef7047c60f807f504",
+    "sha256": "262387ec0241ee1ccabaf7c77e2dd3c420435e40e2c3b5573bc09ea82dac5bab"
+  },
+  "abseil/absl/base/internal/tsan_mutex_interface.h": {
+    "bytes": 2521,
+    "git_blob": "39207d8a5c42890f4167bef6e98c4e164622f893",
+    "sha256": "99a9eef2a559df697297db9682fd873fa8c18d6c27c309f49d081af1a550eaa9"
+  },
+  "abseil/absl/base/internal/unaligned_access.h": {
+    "bytes": 2424,
+    "git_blob": "093dd9b499f099e51407e8189bd7039a84158550",
+    "sha256": "31cf2a919d5f07ffb0be224470b61e63fd7f592afc5bd4359307a94dce126ed2"
+  },
+  "abseil/absl/base/log_severity.h": {
+    "bytes": 6603,
+    "git_blob": "8bdca38b5fa0b348ba7acfb5c2f9f64a576cbc46",
+    "sha256": "99950576b50d83e112c60fee510c28aa0283c084514670af9ed1fd92f2fdf365"
+  },
+  "abseil/absl/base/macros.h": {
+    "bytes": 5162,
+    "git_blob": "f33cd1927bfda7058e11e414821c43d9c23a8b4a",
+    "sha256": "47e02360be6df1b17e449d002b3477c7b7babe1c0d7a7d7b978257b6dc772d47"
+  },
+  "abseil/absl/base/optimization.h": {
+    "bytes": 11790,
+    "git_blob": "ad0121ad3be5c22687749bdac397100275fd2edd",
+    "sha256": "712a824a386f0a1f27dfc48e2075c701c2e45348a15543f4a5b0e30464025c0c"
+  },
+  "abseil/absl/base/options.h": {
+    "bytes": 11409,
+    "git_blob": "f308e1bf8b9f7a73c7b43b250e8679f334b1370c",
+    "sha256": "738bf25b074b661888038af58318225905c384258209b89f456fab289866fb7c"
+  },
+  "abseil/absl/base/policy_checks.h": {
+    "bytes": 4284,
+    "git_blob": "372e848d8c191895870280bc0a8b05216fcb0a7a",
+    "sha256": "e5c9f859998cf881d951f9f1c0f3f2f019c65f209fdb712a609afc92edbf312a"
+  },
+  "abseil/absl/base/port.h": {
+    "bytes": 896,
+    "git_blob": "5bc4d6cd95d4954a4a3e09947499a9abdcda386c",
+    "sha256": "6d2a30c81a0b65ece88ce16086d9402913c5ed1cb8e42e28f508fcd1ba954d93"
+  },
+  "abseil/absl/base/prefetch.h": {
+    "bytes": 6808,
+    "git_blob": "de7a180d6079e7939fd2f121202071b0c47f0a17",
+    "sha256": "4e7154fce3a78b6e995207f527d6593d89db75af3b3ba431048eb02137df681d"
+  },
+  "abseil/absl/base/thread_annotations.h": {
+    "bytes": 12060,
+    "git_blob": "bc8a6203478bef0f609df5e5b18b36b003e33512",
+    "sha256": "6e1d773aef806511638ffedcf63f67df8c6bbd068510f48276b9f341041e39ee"
+  },
+  "abseil/absl/cleanup/cleanup.h": {
+    "bytes": 4642,
+    "git_blob": "960ccd080e0db4213c512ab1cf206d1ce448563e",
+    "sha256": "92f3cdf4abeea1767a21f7704e44ede188b668271a0702244892094dfc463ea3"
+  },
+  "abseil/absl/cleanup/internal/cleanup.h": {
+    "bytes": 2763,
+    "git_blob": "2783fcb7c16f2ef2445204e2bbd4698b5b7ca4b3",
+    "sha256": "f1d3c381119eab16e8a919563c60dea746f420ba42d902ac824a9792714d12b3"
+  },
+  "abseil/absl/container/fixed_array.h": {
+    "bytes": 20514,
+    "git_blob": "9f1c813dcac92a38ed772bff07d01ae28cd10091",
+    "sha256": "07b26b3c851075fbbb4d542a3102fccfdac2c282aa5d345d41cff99ff1644a3b"
+  },
+  "abseil/absl/container/flat_hash_map.h": {
+    "bytes": 24203,
+    "git_blob": "8f4d993911d5f4ce9c8f7d54b0975f5fb841c42b",
+    "sha256": "3defee387f3856833a3fb67eed77bd0438d327b9508af277bb6c9dbb3f532549"
+  },
+  "abseil/absl/container/flat_hash_set.h": {
+    "bytes": 19120,
+    "git_blob": "c789c7ef542c1955456f5eab5da92c4d1b27378a",
+    "sha256": "d0a3c4789684dfdceb1c706f9f3c9a1f545cc0e5fe18bed8a264285186ffcd45"
+  },
+  "abseil/absl/container/inlined_vector.h": {
+    "bytes": 39365,
+    "git_blob": "04e2c38567499b54d58b096dfa3029ee58f66cf3",
+    "sha256": "1787e2273b0011646b10a2c62cf13dd819ad35a380241801b12fe9f7cab87880"
+  },
+  "abseil/absl/container/internal/common.h": {
+    "bytes": 5639,
+    "git_blob": "9239bb4d0938ce2e7c6c1b16f3e536addf38dac8",
+    "sha256": "226e6835d99f0954b9aef90aa7f44db2cc6063bafebffddb51128314478f84e8"
+  },
+  "abseil/absl/container/internal/common_policy_traits.h": {
+    "bytes": 4840,
+    "git_blob": "3558a5439b1f5a42f4405e8948d779a260aa064f",
+    "sha256": "d3e6d2f40f757fd5d3ebd1321a1acd83b0c1a8d5e9567cc14682fd8e0ae0181e"
+  },
+  "abseil/absl/container/internal/compressed_tuple.h": {
+    "bytes": 10137,
+    "git_blob": "59e70eb21de0ab04d9b6762c08fe32e6456cfed9",
+    "sha256": "7484f3c9a9bdaf97017ec3a8f9ac19e59c65bcc012cb520608c4a7ebace51a6e"
+  },
+  "abseil/absl/container/internal/container_memory.h": {
+    "bytes": 17089,
+    "git_blob": "f59ca4ee22ddf8fd7f9098f3295de4a40930cfc8",
+    "sha256": "ef94fd56af05af79d750d1c9b166a45c31350c07d990c52a9f0188435839175a"
+  },
+  "abseil/absl/container/internal/hash_function_defaults.h": {
+    "bytes": 6740,
+    "git_blob": "a3613b4bc514a69ab88c2fe0d0c2446817e43235",
+    "sha256": "5548a453325a005b4383a8c6adf2eee00db9fdfad532a9b92418180bc0bea868"
+  },
+  "abseil/absl/container/internal/hash_policy_traits.h": {
+    "bytes": 6323,
+    "git_blob": "164ec123166d4152d97c0d1c105c8e3ef2a646c7",
+    "sha256": "4895b78299dd0a6ab598801a4decb3279ff2b1f6ac41ae76d859c24e7ba6e9d8"
+  },
+  "abseil/absl/container/internal/hashtable_debug_hooks.h": {
+    "bytes": 2976,
+    "git_blob": "3e9ea5954e0a19ba625d5af7398b6ac8117a7c23",
+    "sha256": "5057778a79e6675919aa11652a2de71ff76674f0fe0bd26ee43be87046b9772a"
+  },
+  "abseil/absl/container/internal/hashtablez_sampler.h": {
+    "bytes": 9792,
+    "git_blob": "d8fd8f34f97074a9bcb0c6f8a42d70624035c4d4",
+    "sha256": "26b3a8d69ee98212a9b3f2f4b8585609b9722ddd04095c421d09ab56837b15fa"
+  },
+  "abseil/absl/container/internal/inlined_vector.h": {
+    "bytes": 38754,
+    "git_blob": "b2a602db7e2de6a2284accedd7059c4bb2f4bccd",
+    "sha256": "30055d7e7f70b8c3649aa000f2ff9cd78dd149006fb808df39a96598a442a7cf"
+  },
+  "abseil/absl/container/internal/layout.h": {
+    "bytes": 27200,
+    "git_blob": "a59a2430591f8c1c1c0411e4b762aae54cfb1482",
+    "sha256": "83387cb4258156f89a79b05860db02447ad3fa7ec4ed4f7b240d5a04e3ee6320"
+  },
+  "abseil/absl/container/internal/raw_hash_map.h": {
+    "bytes": 8404,
+    "git_blob": "2d5a8710adc99ef59a2141b09e02621d38f8a2c2",
+    "sha256": "1bb73175192b2fa486f97e3e71111af8fc1cdbd9324b8c568df2576631df8b46"
+  },
+  "abseil/absl/container/internal/raw_hash_set.h": {
+    "bytes": 114392,
+    "git_blob": "5f89d8efee6f830e8b96a92f760b11976df4dc92",
+    "sha256": "be7c012ac0a412705bf0ea57e837241e689a65bccf1c8eef96db55e534160e60"
+  },
+  "abseil/absl/crc/crc32c.h": {
+    "bytes": 7258,
+    "git_blob": "362861e4a6dab925080d125dd9c42861bd7c3ca4",
+    "sha256": "1c47d7691194309ce306697a7cb0457ff9800e557942ac19802577c2ba3c8666"
+  },
+  "abseil/absl/crc/internal/crc32_x86_arm_combined_simd.h": {
+    "bytes": 8190,
+    "git_blob": "39e53dd08efbcd9e1da286d28d0212eb53810bcd",
+    "sha256": "2504f9ae58261ede8d76bcb812904f435b4fe909f78f112d5b8490e80a8fae55"
+  },
+  "abseil/absl/crc/internal/crc32c_inline.h": {
+    "bytes": 2108,
+    "git_blob": "6236c10b3b5e46439398ee389ad9c37e0cf33c6a",
+    "sha256": "5c6b58971ccd25ea76025fd19acb2458f96f259c97121371911c61a91a64db84"
+  },
+  "abseil/absl/crc/internal/crc_cord_state.h": {
+    "bytes": 5873,
+    "git_blob": "fbbb8c004c859cce70a026eaf06c2ff6cadef5fc",
+    "sha256": "3d6abd21c8c1192af6a524362de757ee09a8f2c6b6d9229f755dc3848349d255"
+  },
+  "abseil/absl/functional/any_invocable.h": {
+    "bytes": 12543,
+    "git_blob": "68d882532e1b231141772733ee05bf1516bc719f",
+    "sha256": "b64982274b004edd1cd483a861aaa0bb0e6e47c73e94fb7967255d6ddd08d783"
+  },
+  "abseil/absl/functional/function_ref.h": {
+    "bytes": 5805,
+    "git_blob": "2b9139d37417b438a4cee2d15a94c79408b3ae78",
+    "sha256": "0ce30e8dec8d915993b9a6f248e67acd79cc029cedcca01ddf38ab8ca144a2fc"
+  },
+  "abseil/absl/functional/internal/any_invocable.h": {
+    "bytes": 40183,
+    "git_blob": "f096bb02e1565e744ec83de8538af0d9659fbbde",
+    "sha256": "f539a8815edb3074825e47f98066fb4465a74bda2b3e2d8a6dce2492e5d6ac03"
+  },
+  "abseil/absl/functional/internal/function_ref.h": {
+    "bytes": 4075,
+    "git_blob": "1cd34a3c766e99aa461c210b08dce96ec73463ae",
+    "sha256": "f4ba4d95a0b4850d2b6029e5bb19b25cbb1fce42a0bc4d068eb7ed0d86d51294"
+  },
+  "abseil/absl/hash/hash.h": {
+    "bytes": 16831,
+    "git_blob": "470cca4837a25bfda5d69b6954430cf6c4ba8362",
+    "sha256": "e58408669a6b7ae5e25a27f8ad478037b424820bff01f7445911b7b2631312af"
+  },
+  "abseil/absl/hash/internal/city.h": {
+    "bytes": 3060,
+    "git_blob": "393da0b95d9f8c13fa5649234f686845fbd7b1ab",
+    "sha256": "e2cb4e6364f594daa0264510989a1d7827e0af247b9a5be64dc6a7f9180d8be2"
+  },
+  "abseil/absl/hash/internal/hash.h": {
+    "bytes": 51629,
+    "git_blob": "ef3f366471cbb5cae71d04d91d30909f0bfb41c0",
+    "sha256": "9e2138f8c9b497f18567f92e547465c3c0ac3fd3d01e54f2a1a36b59ce0899f1"
+  },
+  "abseil/absl/hash/internal/low_level_hash.h": {
+    "bytes": 1794,
+    "git_blob": "439968aa9808d7aaacb82de872b76c4fc8b5b261",
+    "sha256": "f89c301456221b4d624e46147a36353eaed2f9e866bd641e2cb4c19c55370364"
+  },
+  "abseil/absl/memory/memory.h": {
+    "bytes": 11324,
+    "git_blob": "3508135c3338bbb2c2d8b4aed5904b8b4b931d1b",
+    "sha256": "92e9ac99b4db0ed44b04b79ff509255c9fea321bda665f85e26fd2c13130ef0d"
+  },
+  "abseil/absl/meta/type_traits.h": {
+    "bytes": 20083,
+    "git_blob": "cf71164b3861322aee7b4332dc8df4dd39d7f262",
+    "sha256": "ef56ed5bffba065d33752ccf519edb87091394e1238b93063cbe17b381686eed"
+  },
+  "abseil/absl/numeric/bits.h": {
+    "bytes": 5602,
+    "git_blob": "5ed36f52964291880892ef2b9a319fce335c436d",
+    "sha256": "dfe4f95031bb9383b844eb8c732848d085efd9d2afd576f3fa8b70c30cefe51e"
+  },
+  "abseil/absl/numeric/int128.h": {
+    "bytes": 38829,
+    "git_blob": "7530a7934106420f81254c0de00140fb8f62d4a2",
+    "sha256": "c6c16b4d94f2a2852aeb25053e48bc1f52f900cb1cde8355b8aa1fd167c64e5f"
+  },
+  "abseil/absl/numeric/int128_have_intrinsic.inc": {
+    "bytes": 9218,
+    "git_blob": "6f1ac644141e937baaf8b95aa6662bba4cd0d36a",
+    "sha256": "d072386742d9c6dcadc1ca1963d5e1d1b65f966bff326669dd53ae09c86b4f26"
+  },
+  "abseil/absl/numeric/int128_no_intrinsic.inc": {
+    "bytes": 11303,
+    "git_blob": "6f5d83777c05578a705957e9f98b3798b6e45627",
+    "sha256": "d87e79bb3de3701bbd2f253d7cafeaec564859377a76e774f9c691309cb5833c"
+  },
+  "abseil/absl/numeric/internal/bits.h": {
+    "bytes": 12570,
+    "git_blob": "bfef06bce1ff0419064d84c4f52502caf1999b13",
+    "sha256": "647b89c9ae7c024e0c5a6df984112db07476a4aace96e2d226de263fa05de37c"
+  },
+  "abseil/absl/profiling/internal/sample_recorder.h": {
+    "bytes": 8276,
+    "git_blob": "371f6c473ffc0fb9050a48a4dc40d2db44abdc68",
+    "sha256": "c5abc33d802f8a729fbf259f721e9d0155db026299c31917c32e38dea1460c6a"
+  },
+  "abseil/absl/strings/cord.h": {
+    "bytes": 61439,
+    "git_blob": "457ccf0609a872fd9b4cdeccdd0305ba92074ee7",
+    "sha256": "bf351f95028b37dbde7b6edc119051acfb7e45482d2e10d8649f8fc80ef042e6"
+  },
+  "abseil/absl/strings/cord_analysis.h": {
+    "bytes": 2426,
+    "git_blob": "9b9527a57d94a29b604c826f66122308eff7da97",
+    "sha256": "6328110192403a0ea4d9bd77ff808bc02c7df97dce8c6662eb8ae17d6c3da328"
+  },
+  "abseil/absl/strings/cord_buffer.h": {
+    "bytes": 22786,
+    "git_blob": "bc0e4e45f4d9d332d98b54dc263c1d36dbce73b2",
+    "sha256": "c322a7b6529f8c7f36e0da03eff34705deb17f66562d27832544b29061cf6916"
+  },
+  "abseil/absl/strings/internal/cord_data_edge.h": {
+    "bytes": 2274,
+    "git_blob": "e18b33e1b0fb6ff13f7087f42876e48f6a67e69d",
+    "sha256": "a702428c024dea0917dfd744a744282716c72a17432418f1a7e5d6ed8910ec08"
+  },
+  "abseil/absl/strings/internal/cord_internal.h": {
+    "bytes": 32810,
+    "git_blob": "20dd008cfa457d503c23bd7940a3e5b76e098176",
+    "sha256": "9c1fc915c34eb426410b87cd0a0902656ac6ec5cd478f4516adc205c8074555c"
+  },
+  "abseil/absl/strings/internal/cord_rep_btree.h": {
+    "bytes": 41268,
+    "git_blob": "be94b62ec8e768b9709b12b061b0cfac11611d3d",
+    "sha256": "f5fb50778c73b4fd3b7141855500785400e3225567bf68e4c7c9cc9b0cac103e"
+  },
+  "abseil/absl/strings/internal/cord_rep_btree_navigator.h": {
+    "bytes": 10173,
+    "git_blob": "3d581c877e23c1b892eb63ab7f1b0ca752e968da",
+    "sha256": "dc1b79a7b4a8dc5c21c46b442473af4e35898016e2822a6a7e5a738601d0bfc1"
+  },
+  "abseil/absl/strings/internal/cord_rep_btree_reader.h": {
+    "bytes": 8620,
+    "git_blob": "8db8f8dd171845faa4a4b7d4ecad969acb232777",
+    "sha256": "913265d50edfe74bd6ff3202d73fac4d93dc813a8c3a1262d6064626cd8b98c4"
+  },
+  "abseil/absl/strings/internal/cord_rep_crc.h": {
+    "bytes": 3349,
+    "git_blob": "379d7a604e976708c490e7efba3fc44f4e03d53f",
+    "sha256": "abf52010f2e23ca0ba2451a52587c9c7782f56c8cfcb6bc47cca78e7379632eb"
+  },
+  "abseil/absl/strings/internal/cord_rep_flat.h": {
+    "bytes": 7758,
+    "git_blob": "27c4b21eb5f79250bcdb4c99c9524d927852e161",
+    "sha256": "edb57250ddc315c9b7a9f2e213f32b3f6d82dc250630d87fc771c696654c2292"
+  },
+  "abseil/absl/strings/internal/cord_rep_ring.h": {
+    "bytes": 26181,
+    "git_blob": "79a2fdb1c36a45fd2dbe50c47f4cfd1ac74b0ca8",
+    "sha256": "78c168e32365de7b8629ac228630ae9ecb5e2d42c529c059e41505927de26474"
+  },
+  "abseil/absl/strings/internal/cordz_functions.h": {
+    "bytes": 2611,
+    "git_blob": "ed108bf1b4430bbf324135ceb488990f409515c8",
+    "sha256": "91ac1e550b2c72b97f926f4f11b4149a13c984dbea29ae24805b96946738ea16"
+  },
+  "abseil/absl/strings/internal/cordz_handle.h": {
+    "bytes": 4079,
+    "git_blob": "08e3f0d3a63bc991899f270f67326864080b9cda",
+    "sha256": "8cd9f156b2e44f9e95548bc015c6e1e30a0e1e9f02658a27f785ad4f5de49b9d"
+  },
+  "abseil/absl/strings/internal/cordz_info.h": {
+    "bytes": 12620,
+    "git_blob": "17eaa91c77de5dedf4ee5a00ee9dcbea0d052f3e",
+    "sha256": "f11d5c47473432c61cb781dd893199b2429f65c50c4aab0593395b0cff35720e"
+  },
+  "abseil/absl/strings/internal/cordz_statistics.h": {
+    "bytes": 3451,
+    "git_blob": "9f558df49415dd4ecc43f8931fef8dd93cb5963f",
+    "sha256": "4108fc55b83dcce1d525e1135a946d4488a6be4d2399c01f38da05a80ecfcd21"
+  },
+  "abseil/absl/strings/internal/cordz_update_scope.h": {
+    "bytes": 2307,
+    "git_blob": "57ba75de93c850feabf21aa357d9373fa03225f7",
+    "sha256": "65439da7de0ca3c79e89eeb2e890e4b12db97037d6059738d05533cca68fabbe"
+  },
+  "abseil/absl/strings/internal/cordz_update_tracker.h": {
+    "bytes": 3857,
+    "git_blob": "c5170662bf4eac2b8a0c0a87521ed6c8f14ae4fc",
+    "sha256": "94562ed349ae1d48e0eb422d6462cda32a782bd355fcb1594453c4fd84d69af3"
+  },
+  "abseil/absl/strings/internal/has_absl_stringify.h": {
+    "bytes": 1746,
+    "git_blob": "55a08508296d90d158ce2d086de1dd052517725f",
+    "sha256": "aaeb545c4062ca9152a27b8ab4fc6543ec0033b4358c38af792dfeb9a73544e4"
+  },
+  "abseil/absl/strings/internal/resize_uninitialized.h": {
+    "bytes": 4426,
+    "git_blob": "49859dcc7d93750887db01e0ebb489dd20c6c787",
+    "sha256": "8f49086ff3834bd14931c2aa4421ef70f5fa57e5e4c306d37f2d869e2d715836"
+  },
+  "abseil/absl/strings/internal/str_format/arg.h": {
+    "bytes": 25488,
+    "git_blob": "3ce30feb49c287e3fa22f877a2ad9a34b571e2cc",
+    "sha256": "67a556c39fcc00a906d13b7862537e9ee36a2411383e45759332d091bbd2a46f"
+  },
+  "abseil/absl/strings/internal/str_format/bind.h": {
+    "bytes": 7987,
+    "git_blob": "5e2a43d5c9deef7f989fed53005bdc1b650973cd",
+    "sha256": "6ae903064e6c1c6d7046b7fb9de13441bda1a3134f5d154ae20b97344c3af7db"
+  },
+  "abseil/absl/strings/internal/str_format/checker.h": {
+    "bytes": 3175,
+    "git_blob": "eab6ab9d0096fa34cea14684e20b3dab706ad025",
+    "sha256": "5212731c07bd7757d5f2ae1d3b9c590430ecad7555bd978ad4f4e79a0683a014"
+  },
+  "abseil/absl/strings/internal/str_format/constexpr_parser.h": {
+    "bytes": 13425,
+    "git_blob": "b70a16e40c6398a0760c8a0f620af39d5c60bfae",
+    "sha256": "5cc97632fa51c7f4f77f74a8c43b78649dabbac1d84f48784d732d55bbc3b77b"
+  },
+  "abseil/absl/strings/internal/str_format/extension.h": {
+    "bytes": 14071,
+    "git_blob": "8de42d2cfc7cc29a817738f369c926129c4e2928",
+    "sha256": "3de5715bbf65cb1c8c7c8532a7e85e5979acdb6a0052d26506143a47622c9f59"
+  },
+  "abseil/absl/strings/internal/str_format/output.h": {
+    "bytes": 2916,
+    "git_blob": "15e751ab6f0c2603cd2b9b07d12656536ddcf51d",
+    "sha256": "a8c72004a2280585d696dbd5a5f60954fd7b201b87b90723e930188936fb465c"
+  },
+  "abseil/absl/strings/internal/str_format/parser.h": {
+    "bytes": 9842,
+    "git_blob": "35b6d49c148afa608f5688ccfb7367b73a0e4623",
+    "sha256": "02e0dbc7e179b9653149ef73919a734778c0d69a720b4917d28f9feded9946a4"
+  },
+  "abseil/absl/strings/internal/string_constant.h": {
+    "bytes": 2574,
+    "git_blob": "f68b17d75e84fd469c96cfe028bd4dbac9e05ea7",
+    "sha256": "ca9cb453457be383f04b04e34cf0fe1462f8354331b1faa11dbf405bdcbfd626"
+  },
+  "abseil/absl/strings/internal/stringify_sink.h": {
+    "bytes": 1526,
+    "git_blob": "fc3747bb724e028dfccc0ee9b30ede48d6883e58",
+    "sha256": "585bf8dc88079babb7aeca873df8c61cbbd59ddd5bc5ec8354d8a1fef445696f"
+  },
+  "abseil/absl/strings/numbers.h": {
+    "bytes": 12305,
+    "git_blob": "d7630cef9c1fc38d46624ee7e4564b84bf5dc036",
+    "sha256": "4750de15d7c0f0e387842f1faa2d1b9781674aa941f12a42b0b1d8b6af22abf7"
+  },
+  "abseil/absl/strings/str_cat.h": {
+    "bytes": 20246,
+    "git_blob": "d5f71ff003f419070f56265b5e3af71cfb2f92b9",
+    "sha256": "15aa01b6590ffd6f12cdfbeb12651400896eb59aacc4bd16e23ca13eaf9e53f1"
+  },
+  "abseil/absl/strings/str_format.h": {
+    "bytes": 35577,
+    "git_blob": "023e4350d378bcbfeb43a6ed151f87e82e46353d",
+    "sha256": "d6af9f4d34bc2959937501f8cc6e9070c5899afcf24fe9e8516a13c44e1c8484"
+  },
+  "abseil/absl/strings/string_view.h": {
+    "bytes": 26895,
+    "git_blob": "eae11b2ab676f9ab87c0c7fcca7afa7183257da2",
+    "sha256": "45ef5783546b35894dfd7a3d12da6b291180f1836c75a63d337d394d4383861a"
+  },
+  "abseil/absl/synchronization/internal/create_thread_identity.h": {
+    "bytes": 2160,
+    "git_blob": "4cfde0913c943704d9b607fb9e97e3060ac7dde3",
+    "sha256": "97d4b58dc2fc67ffb3388380499f421bbbea070d1d9f92c28a7d60fdb51827b3"
+  },
+  "abseil/absl/synchronization/internal/kernel_timeout.h": {
+    "bytes": 8236,
+    "git_blob": "06404a7566bbca30fbff3ab12eb9291f02ace1ca",
+    "sha256": "157e8288a2675431a39486876c2295ac66a12f958f0c785b7fc19485f2c1e426"
+  },
+  "abseil/absl/synchronization/internal/per_thread_sem.h": {
+    "bytes": 4897,
+    "git_blob": "144ab3cdd8c073b21931a13ad4ee1223867fe03d",
+    "sha256": "10725664afc1d045cb521263d46c1654dc64c91d2b15e4f1e2db18707d25be93"
+  },
+  "abseil/absl/synchronization/mutex.h": {
+    "bytes": 46904,
+    "git_blob": "645c26d9c3939c6fba5e7823cd7ca1c134a5fa62",
+    "sha256": "692357df5e5f97472669ac3ae4dba30a6eb4b3c3647729befeb83258dafad37c"
+  },
+  "abseil/absl/time/civil_time.h": {
+    "bytes": 22043,
+    "git_blob": "5855bc73a1a4942f5e34bda8dc887b98d363ceb5",
+    "sha256": "4e2dc657958f856855e499d4a405ada1c4101fca08d9702ef897066126e3a5c0"
+  },
+  "abseil/absl/time/clock.h": {
+    "bytes": 2714,
+    "git_blob": "5fe244d6381e356711ea66ee35d124b877d684b1",
+    "sha256": "3902d708926b0a7915b023ac044bba1e0389e14f7729aaa1ea9edd06e483b19b"
+  },
+  "abseil/absl/time/internal/cctz/include/cctz/civil_time.h": {
+    "bytes": 13616,
+    "git_blob": "d47ff86fe43e07f25cc665956468c994f4bd0f8d",
+    "sha256": "68f9179c20d49aff1a1e7f78476b83151e927c2a6ca1191fdf0a48345a156fe2"
+  },
+  "abseil/absl/time/internal/cctz/include/cctz/civil_time_detail.h": {
+    "bytes": 21679,
+    "git_blob": "a5b084e6be87b0dbfb1fe9ce007d45117d218628",
+    "sha256": "796e9092c069a8d3b88f3caa852a84c4493d7a373b2bdb12310e1e70683f4f51"
+  },
+  "abseil/absl/time/internal/cctz/include/cctz/time_zone.h": {
+    "bytes": 19731,
+    "git_blob": "b2b0cf6f511da81738fddf070715a13a15c19833",
+    "sha256": "8098a1ae78494b48f328e4f3c5ca30c34b5ff59cf3c40f1413a69a77156a2d0d"
+  },
+  "abseil/absl/time/time.h": {
+    "bytes": 72351,
+    "git_blob": "37580805e2cf2121e5c99ec57f15e69336dae04f",
+    "sha256": "d4b94355fe5a5a97cb2327ce07329acafbbc8bfd08621a18f5bda4c2f436979b"
+  },
+  "abseil/absl/types/bad_optional_access.h": {
+    "bytes": 2237,
+    "git_blob": "049e72ad9a81b81712005deb8ee389e43af14656",
+    "sha256": "986ca797c6c2e9ed686371cd732d09d395c9e0eb4123362ada0a03fe874187c7"
+  },
+  "abseil/absl/types/bad_variant_access.h": {
+    "bytes": 2454,
+    "git_blob": "8ab215e97dab9401be8812df92c543cc52d40bbb",
+    "sha256": "ba8ad6b8a13db12ad8bf553ebe0abefc883584b0cf3b573ecf867036d4cbfed4"
+  },
+  "abseil/absl/types/internal/optional.h": {
+    "bytes": 11882,
+    "git_blob": "a96d260a432a2fd06563281df28b15b800b52c3a",
+    "sha256": "259ef7a616e9c4e9271a41c3939d9cf42e8a84cb0512573696073819444cc01e"
+  },
+  "abseil/absl/types/internal/span.h": {
+    "bytes": 4570,
+    "git_blob": "ab89ba3ca77e735d005753a47472f6990c16d46e",
+    "sha256": "3675f10313c0bf677b8e6c44322a247b08b402df0c42f900ca55e00f8726444d"
+  },
+  "abseil/absl/types/internal/variant.h": {
+    "bytes": 56216,
+    "git_blob": "fc8829e5d83d38ebb8c61ad4500bb8f096763e88",
+    "sha256": "f7c66bd38e8fac3ee00c17e6e7b8e0cf6faed26d771e115ce46aef575ae2a6cd"
+  },
+  "abseil/absl/types/optional.h": {
+    "bytes": 29132,
+    "git_blob": "0a8080dc1a1258d2a1da4707f76a4e75d8574caf",
+    "sha256": "daca6acc80b67c52a0ced6b1305aa5955ed6dd5352a1afcb040cd50f6e86abc1"
+  },
+  "abseil/absl/types/span.h": {
+    "bytes": 26910,
+    "git_blob": "70ed8eb6fab429d28f8858c06144568bc4fdc5c0",
+    "sha256": "751fb6b08bc77e748b61a84316ad1a33308bca9b27c24dd8c33ee92b0f596c60"
+  },
+  "abseil/absl/types/variant.h": {
+    "bytes": 34055,
+    "git_blob": "ac93464bf8d0f63f745b8461daa7698a91caf6f7",
+    "sha256": "0d89b3f52d0f1e22a331e74eed9b0609321dbefc57e6cc1aec1d33745ea5fcfc"
+  },
+  "abseil/absl/utility/utility.h": {
+    "bytes": 11643,
+    "git_blob": "bf9232209a9b781f774f2a7eb6eab720e4fdd017",
+    "sha256": "e0aacbd1982ab9304064d956e6960ea5ee55b162abbbdf0c027a3f3b323f0292"
+  },
+  "nanobind/LICENSE": {
+    "bytes": 1521,
+    "git_blob": "3d3426d400064d53d291c028457f699b3edf9b7c",
+    "sha256": "f305091a4e57805870b217a28ea4b1f16610eece8457d2370f822a9696b75836"
+  },
+  "nanobind/include/nanobind/nanobind.h": {
+    "bytes": 1779,
+    "git_blob": "a67e9d471ffc96f68aac769592be14a133ef19ac",
+    "sha256": "59da68a2e22d5d696b97f51626b521f1952bd0aec16f8608510eb9f556d5eb5e"
+  },
+  "nanobind/include/nanobind/nb_accessor.h": {
+    "bytes": 6451,
+    "git_blob": "f690360df3b6a1b7b2aab39c48454051c29b7ee9",
+    "sha256": "2c11429539bd24df1468c42b15adb968c3869c52fd5c76181050fda53e358826"
+  },
+  "nanobind/include/nanobind/nb_attr.h": {
+    "bytes": 15783,
+    "git_blob": "a69df86932a1428871964631b3e73f16b3902fc4",
+    "sha256": "8d0a91db37435ff9d73295cd7ba2ed16a3df0f502d727341c4128a8646726f64"
+  },
+  "nanobind/include/nanobind/nb_call.h": {
+    "bytes": 5723,
+    "git_blob": "64206f3705e33d403a125d0850816c68a02f7536",
+    "sha256": "62e050350c9b80305e8857fdcbccd1a06cd82e819f525e286b146c7f6bd15016"
+  },
+  "nanobind/include/nanobind/nb_cast.h": {
+    "bytes": 27526,
+    "git_blob": "2865ded7317e5d2a1a86ac54592ddecd826cfcf7",
+    "sha256": "066f328464f4e54eb68f936ec6886658f3c146be610992a9ee5ca6ce7a77f0a5"
+  },
+  "nanobind/include/nanobind/nb_class.h": {
+    "bytes": 33411,
+    "git_blob": "b40e7bb1b9ab9593fd919496ae2a384011be56fa",
+    "sha256": "ada2abe494df0a1b61457a0a92ccecec3a94face3591f835400b592a940713fa"
+  },
+  "nanobind/include/nanobind/nb_defs.h": {
+    "bytes": 7204,
+    "git_blob": "071e41f9f5901b1075e8b0353df7b5600244cd15",
+    "sha256": "bab11247156195785789c15f29ffa2d62978016aa64a10e608d42f5e23f5632d"
+  },
+  "nanobind/include/nanobind/nb_descr.h": {
+    "bytes": 5776,
+    "git_blob": "4975e132f949e0a9a9f69893e736291c20601e8f",
+    "sha256": "90fbdd2f50a8bad4498c066319e5f8a1096ece5d4eeeca7b82a961f08f066bb9"
+  },
+  "nanobind/include/nanobind/nb_enums.h": {
+    "bytes": 666,
+    "git_blob": "cae5dcba97ebdf17f0ef7b1b9154572f97280fcf",
+    "sha256": "252c460b873663237cde099c4d5578e7428b257fd14d13c01d13d4871b80bddb"
+  },
+  "nanobind/include/nanobind/nb_error.h": {
+    "bytes": 5207,
+    "git_blob": "3abc960ec142ba97b00d4bb83085720b45b4a580",
+    "sha256": "953e0a0902ff85b710282bb3fc38d507f80da83135153980b0262dc909e8343a"
+  },
+  "nanobind/include/nanobind/nb_func.h": {
+    "bytes": 17642,
+    "git_blob": "10eb3994532106fd7009399a28c1d81513d3e1b8",
+    "sha256": "b0ffd914c675deada019053e555ce85ab3fe16978778e2f60731b89216c50645"
+  },
+  "nanobind/include/nanobind/nb_lib.h": {
+    "bytes": 22679,
+    "git_blob": "b02f10fde077755b57a35350e6ce90b45f89bcac",
+    "sha256": "ae51c08fab8a40b76737b1605d22caaf3e9e3e55ec37184da160a939962982ab"
+  },
+  "nanobind/include/nanobind/nb_misc.h": {
+    "bytes": 2899,
+    "git_blob": "57e60251381fbd20e00c503d1401d09eaad36a5d",
+    "sha256": "02a2b1cac2b286fe5d6f3a34cf38dc8f18f6ebad3c771d311bfa3b9001128ccc"
+  },
+  "nanobind/include/nanobind/nb_python.h": {
+    "bytes": 1377,
+    "git_blob": "356500c703b34f552986251f628d15fab73ec576",
+    "sha256": "b6e1e36fd0dde17e4c3882c976038537fed1048000ab76356cbffe3ce211a8a5"
+  },
+  "nanobind/include/nanobind/nb_traits.h": {
+    "bytes": 8875,
+    "git_blob": "4480c868ace8311dc59f7dc2d8e3e7ed1a0a40c7",
+    "sha256": "446d9a358e916291cb0fab6b48f1af47c0d5491bcf79810a126953a548d99fe2"
+  },
+  "nanobind/include/nanobind/nb_tuple.h": {
+    "bytes": 2450,
+    "git_blob": "ab2c292002abe92bf555cc3d8d73d43ccea7c09e",
+    "sha256": "497e2dff690ba810c3ad0f686632a5a437df989affa0d71dfc98fd2584c640b9"
+  },
+  "nanobind/include/nanobind/nb_types.h": {
+    "bytes": 31105,
+    "git_blob": "f384e6217bc20ea7b1a69a9297bbcfafe39bf355",
+    "sha256": "8e2ad44438590b4c33c324ebceb9e8f08f34316640da4eee9748430003598a62"
+  },
+  "origin/include/nanobind/nanobind.h": {
+    "bytes": 1779,
+    "git_blob": "a67e9d471ffc96f68aac769592be14a133ef19ac",
+    "sha256": "59da68a2e22d5d696b97f51626b521f1952bd0aec16f8608510eb9f556d5eb5e"
+  },
+  "origin/jaxlib/BUILD": {
+    "bytes": 5774,
+    "git_blob": "a35eabc9a5057a2906b07d872d7efa8b4b69fb75",
+    "sha256": "2086575fdea1e6acda6bd57667f39995d1f0f8d1fca7be6ed666c73e0bd2a4fb"
+  },
+  "origin/jaxlib/jax.bzl": {
+    "bytes": 22558,
+    "git_blob": "89f1545995d50ad1fa36dc7563b17e4194c10df4",
+    "sha256": "5bb8a8dd31dc4572408e160e5ac75df8cc275c143e6a4fab6664b460c372cbc9"
+  },
+  "origin/jaxlib/utils.cc": {
+    "bytes": 13113,
+    "git_blob": "bf50b3a5254d986d91727ffc2dd8728cb274e99c",
+    "sha256": "5c7241a31ef69cd66f65ace157f898a25ec09457dd163cc74247cdaeb69258bb"
+  },
+  "origin/third_party/absl/build_dll.patch": {
+    "bytes": 1237,
+    "git_blob": "d666374db166f3e5c347d51d0ef2beb520198c48",
+    "sha256": "ec37940b46940344965dc4af302a33f6838a2f174f9d669cc93816ff14036bc4"
+  },
+  "origin/third_party/absl/nvidia_jetson.patch": {
+    "bytes": 1514,
+    "git_blob": "5328c3a0d605c718d491b6d95ff578e06a29f671",
+    "sha256": "bf78f03bcf36d38f9e8e4bdbb317b790f56208ab90b9fbe133afe2cd03cc59d0"
+  },
+  "origin/third_party/absl/workspace.bzl": {
+    "bytes": 1581,
+    "git_blob": "c7f4983081e5682f98b915a72d29e9e652c10d1c",
+    "sha256": "8a2513960e98ff5909e81da3399aefbaf58632f97514444a80c116904eab81cc"
+  },
+  "origin/third_party/nanobind/nanobind.BUILD": {
+    "bytes": 782,
+    "git_blob": "712525077d1f4fb2d69114d1dca53f71183cd82b",
+    "sha256": "be663cc5b555c82290cfc03457129992269c5c84ba440ced5be991a3c52d1adf"
+  },
+  "origin/third_party/nanobind/workspace.bzl": {
+    "bytes": 518,
+    "git_blob": "9615732266b2a9cba56e040d1b9bc5f8c1b05340",
+    "sha256": "a1463ac047cf623d7b11bdf6c1dac5be06295364d6234786451eaa21d182562c"
+  },
+  "origin/third_party/xla/workspace.bzl": {
+    "bytes": 1910,
+    "git_blob": "73bf2eb3850d512507cc8a7e1349e48e4499acec",
+    "sha256": "09171aced34641f03f8e7886da4285c66bc2f1ceeb507c2ba304514846a764f9"
+  }
+}

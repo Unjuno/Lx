@@ -1,0 +1,82 @@
+exit 0 elapsed 4.488935768999909 object 95643 2d2e49c9119b6976ea676270e2ab4c1541ffdf2aa5a372dddc8ed43811515a34 stderr bytes 13380
+         U PyBool_Type
+         U PyCMethod_New
+         U PyErr_Clear
+         U PyErr_Format
+         U PyErr_Occurred
+         U PyErr_SetString
+         U PyEval_RestoreThread
+         U PyEval_SaveThread
+         U PyExc_ImportError
+         U PyExc_TypeError
+         U PyExc_ValueError
+00000002 T PyInit_utils
+         U PyIter_Next
+         U PyList_Append
+         U PyList_New
+         U PyList_Reverse
+         U PyList_SetSlice
+         U PyLong_Type
+         U PyObject_GetIter
+         U PyObject_LengthHint
+         U PyObject_Vectorcall
+         U PyTuple_New
+         U _Py_Dealloc
+         U _Py_NoneStruct
+         U _Unwind_CallPersonality
+         U absl::lts_20230802::hash_internal::MixingHashState::kSeed
+         U absl::lts_20230802::raw_log_internal::internal_log_function
+         U absl::lts_20230802::container_internal::kEmptyGroup
+         U absl::lts_20230802::container_internal::FindInfo absl::lts_20230802::container_internal::find_first_non_full<void>(absl::lts_20230802::container_internal::CommonFields const&, unsigned long)
+         U absl::lts_20230802::container_internal::DropDeletesWithoutResize(absl::lts_20230802::container_internal::CommonFields&, absl::lts_20230802::container_internal::PolicyFunctions const&, void*)
+         U absl::lts_20230802::Mutex::ReaderLock()
+         U absl::lts_20230802::Mutex::ReaderUnlock()
+         U absl::lts_20230802::Mutex::Lock()
+         U absl::lts_20230802::Mutex::Unlock()
+         U absl::lts_20230802::Mutex::~Mutex()
+         U nanobind::detail::module_new(char const*, PyModuleDef*)
+         U nanobind::detail::nb_func_new(void const*)
+         U nanobind::detail::nb_type_get(std::type_info const*, _object*, unsigned char, nanobind::detail::cleanup_list*, void**)
+         U nanobind::detail::nb_type_new(nanobind::detail::type_init_data const*)
+         U nanobind::detail::obj_iter_next(_object*)
+         U nanobind::detail::decref_checked(_object*)
+         U nanobind::detail::incref_checked(_object*)
+         U nanobind::detail::iterable_check(_object*)
+         U nanobind::detail::getattr_or_raise(_object*, char const*, _object**)
+         U nanobind::detail::getattr_or_raise(_object*, _object*, _object**)
+         U nanobind::detail::raise_cast_error()
+         U nanobind::detail::raise_python_error()
+         U nanobind::detail::init(char const*)
+         U nanobind::detail::setattr(_object*, char const*, _object*)
+         U nanobind::detail::obj_iter(_object*)
+         U absl::lts_20230802::Mutex::AssertHeld() const
+         U absl::lts_20230802::Mutex::AssertReaderHeld() const
+         U std::logic_error::logic_error(char const*)
+         U std::length_error::~length_error()
+         U std::bad_array_new_length::bad_array_new_length()
+         U std::bad_array_new_length::~bad_array_new_length()
+         U std::__2::basic_string<char, std::__2::char_traits<char>, std::__2::allocator<char>>::__init(char const*, unsigned long)
+         U std::__2::basic_string<char, std::__2::char_traits<char>, std::__2::allocator<char>>::append(char const*)
+         U std::__2::basic_string<char, std::__2::char_traits<char>, std::__2::allocator<char>>::~basic_string()
+         U std::terminate()
+         U typeinfo for std::length_error
+         U typeinfo for std::bad_array_new_length
+         U typeinfo for std::exception
+         U vtable for __cxxabiv1::__class_type_info
+         U vtable for std::length_error
+         U operator delete(void*, unsigned long)
+         U operator new(unsigned long)
+         U __assert_fail
+         U __cpp_exception
+         U __cxa_allocate_exception
+         U __cxa_begin_catch
+         U __cxa_end_catch
+         U __cxa_free_exception
+         U __cxa_rethrow
+         U __cxa_throw
+         U __indirect_function_table
+         U __memory_base
+         U __stack_pointer
+         U __table_base
+         U __wasm_lpad_context
+         U strlen
