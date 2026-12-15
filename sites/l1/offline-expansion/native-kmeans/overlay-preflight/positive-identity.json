@@ -1,0 +1,14 @@
+{
+  "scope": "exact reviewed overlay and metered Wasm identity only",
+  "passed": true,
+  "python_zip": {
+    "bytes": 33429007,
+    "sha256": "12b6144deae974f6a89187b250455fdf76fb45093639d92ce83692579246decf"
+  },
+  "metered_wasm": {
+    "bytes": 57189096,
+    "sha256": "0dbcff23143643751e658dc87a10aa9f998667e7c7644a226de20903072a0819"
+  },
+  "wasm_compiled": false,
+  "guest_starts": 0
+}

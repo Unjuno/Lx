@@ -1,0 +1,47 @@
+{
+  "abi": {
+    "added_but_denied_import": "fd_renumber",
+    "errno": 76,
+    "memory_pages": [
+      640,
+      1536
+    ],
+    "policy_sha256": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5",
+    "same_exports": true,
+    "wasi_functions": [
+      42,
+      43
+    ]
+  },
+  "candidate": {
+    "python_zip": {
+      "bytes": 15190176,
+      "sha256": "5b5769f8f255cb6ee2cf6ac0c07be4dea0220958cbf6ced6bb93acab5dc3e295"
+    },
+    "wasm": {
+      "bytes": 64593494,
+      "sha256": "39d66a65b3aa26d4b7f8b2ae8b258e572fcbc397a902f3a6b1018607b8fc9c86"
+    }
+  },
+  "projection": {
+    "added_native": [
+      "scipy.interpolate._fitpack",
+      "scipy.interpolate._dierckx",
+      "scipy.interpolate._ppoly",
+      "scipy.interpolate._interpnd",
+      "scipy.spatial._qhull"
+    ],
+    "added_zip_members": 7,
+    "compiled_real_api": "scipy.interpolate.interp1d; guest import not executed",
+    "retained_native": 55,
+    "smoothing_available": false,
+    "unchanged_zip_members": 2011
+  },
+  "scope": {
+    "interrupted_inputs_replayed": 0,
+    "production": "not accessed; not deployed",
+    "runtime_guests_started_by_this_build": 0,
+    "uses_existing_allow_deny_policy_if_metered_and_qualified": true
+  },
+  "status": "PASS_STATIC_LINK_HOLD_UNMETERED_GUEST_UNTESTED"
+}

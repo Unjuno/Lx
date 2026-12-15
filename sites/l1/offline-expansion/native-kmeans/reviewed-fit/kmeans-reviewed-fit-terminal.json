@@ -1,0 +1,30 @@
+{
+  "scope": "one original-input KMeans fit on verified local metered WASI with reviewed v59 genuine metrics overlay; not a hosted test",
+  "candidate_wasm": {
+    "bytes": 57189096,
+    "sha256": "0dbcff23143643751e658dc87a10aa9f998667e7c7644a226de20903072a0819"
+  },
+  "python_overlay": {
+    "bytes": 33429007,
+    "sha256": "12b6144deae974f6a89187b250455fdf76fb45093639d92ce83692579246decf"
+  },
+  "source_sha256": "b574196f80313b5ce73524a2546559ee7d577da83584f16a88c0616e85605f3d",
+  "identity_gate_sha256": "6965c606b6e6af3f07ede3be1cd3779bb5a51178b28189013fc9f54d55027732",
+  "runtime_sha256": "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83",
+  "fuel_limit": 650000000,
+  "memory_initial_pages": 640,
+  "memory_max_bytes": 100663296,
+  "guest_calls": 1,
+  "status": "TERMINAL_PASS",
+  "duration_ms": 17148,
+  "exit_code": 0,
+  "termination": null,
+  "fuel_used": 568377476,
+  "stdout_bytes": 312,
+  "stderr_bytes": 0,
+  "stdout_sha256": "8b371332fde6ce9167086eb9906aa69e51716e0e0b4ff820c16aa6b61cb40e8d",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "{\"centers\":[[0.0,0.5],[10.0,10.5]],\"estimator\":\"sklearn.cluster.KMeans\",\"estimator_module\":\"sklearn.cluster._kmeans\",\"inertia\":1.0,\"iterations\":2,\"labels\":[0,0,1,1],\"lloyd_kernel\":\"built-in\",\"numpy\":\"2.5.4\",\"platform\":\"wasi\",\"python\":\"3.15.2\",\"random_state\":3,\"scikit_learn_distribution\":null,\"sklearn\":\"1.9.1\"}\n",
+  "stderr": "",
+  "acceptance_error": null
+}

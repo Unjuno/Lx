@@ -1,0 +1,11 @@
+{
+  "controls_passed": 4,
+  "rejects_same_length_wrong_overlay_sha256": true,
+  "rejects_same_length_wrong_wasm_sha256": true,
+  "rejects_original_base_instead_of_overlay": true,
+  "rejected_controls_guest_starts": 0,
+  "actual_overlay_accepted_by_hash": true,
+  "real_exact_pair_tested": true,
+  "wasm_compiled": false,
+  "guest_starts": 0
+}
