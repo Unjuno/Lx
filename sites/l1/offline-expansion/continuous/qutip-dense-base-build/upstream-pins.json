@@ -1,0 +1,85 @@
+{
+  "ref": "d1ce80d4e982a1fbcbd0efc9c4bbceb6f963e077",
+  "sources": {
+    "LICENSE.txt": {
+      "bytes": 1538,
+      "git_blob": "bb2d6131bb8f4820a2e29714fb4ce1792e0215b6",
+      "sha256": "0aa3d7c5e045148af88de37892a029094bf518b5d8f27d6de15fa4387d618e55"
+    },
+    "qutip/core/data/__init__.pxd": {
+      "bytes": 485,
+      "git_blob": "9e1a83fabac49b7f76312829d0c9999606d0b9b3",
+      "sha256": "50ea0ecf9eb8031708b74e5d3a26902a9af4b075289f5246672681e4bf348e61"
+    },
+    "qutip/core/data/add.pxd": {
+      "bytes": 622,
+      "git_blob": "dbed69900a2f022636b8552c0fad6e72fd36e68c",
+      "sha256": "b2844adae4411919996e5b2e9da278aab7ae85ea3a148d4b42285f2d362e24cb"
+    },
+    "qutip/core/data/adjoint.pxd": {
+      "bytes": 466,
+      "git_blob": "9330a9b2f9e70b177ba6289bb3dfdd1d58e62f15",
+      "sha256": "f93a5d36a09e85563486e152bfbb2d4c73b7772c48e1b7ef5304eed3254a70fe"
+    },
+    "qutip/core/data/base.pxd": {
+      "bytes": 449,
+      "git_blob": "f34a80ff2413767677dfeca9d6a9716c8eb1b6cb",
+      "sha256": "64563f22d060420be353dccc3deaf34126b9859fce6fecfe24820feeada39541"
+    },
+    "qutip/core/data/base.pyx": {
+      "bytes": 2520,
+      "git_blob": "abb4f90669d6d422824160893609f8c7365a1053",
+      "sha256": "dbf1848899b63e9b64492ac03eed0db3aff8c1db72aaff9eb868d1064ccfaaef"
+    },
+    "qutip/core/data/csr.pxd": {
+      "bytes": 6338,
+      "git_blob": "4bc2b090b707b87d5f5e1df87a2264ca11790662",
+      "sha256": "f9d944861391992dc8b11094ea21e0b02fddd2d362abb9efc3d1401683aaf9be"
+    },
+    "qutip/core/data/dense.pxd": {
+      "bytes": 1215,
+      "git_blob": "c5db94bf48c3c3c8d5d4b347da55eced4dd4dea7",
+      "sha256": "d41672383a41170664f3c0c56f2e1087921f1cbe869108298696fdbc6161ea93"
+    },
+    "qutip/core/data/dense.pyx": {
+      "bytes": 17621,
+      "git_blob": "d2e8183f1eeceba4d42876328b3dd5393fae8241",
+      "sha256": "cef525df6632cec499bdc3174962dbfd2239a522deb0c60efb3b3fbee2eafbf3"
+    },
+    "qutip/core/data/dia.pxd": {
+      "bytes": 1125,
+      "git_blob": "34bc36eadd436e9eb57423b7ed9ce77a474d37ff",
+      "sha256": "29d1a23af5cdb1147d5297bf46887c444740caad9107ff482db838973104ae24"
+    },
+    "qutip/core/data/kron.pxd": {
+      "bytes": 631,
+      "git_blob": "1d8332cb42d9b397de071d4a345de5129b1a00c6",
+      "sha256": "67587c5c41b04a1e9218c9bfe8a20b00ed8a8321aa007b3a0508ccd77dd79d88"
+    },
+    "qutip/core/data/matmul.pxd": {
+      "bytes": 882,
+      "git_blob": "2df6e7bf25ca27242dd67eafbc0ac759e51db644",
+      "sha256": "d343cf6fd28f8cabccb28fc70f1889766211be87435e536c59d72e6f0dfb3420"
+    },
+    "qutip/core/data/mul.pxd": {
+      "bytes": 561,
+      "git_blob": "6e7b560eefcf0609ba7a69ea1597cff6c645f18c",
+      "sha256": "c88ea7d1c0001915469c19de2265f016641b09c7341b5e5035105f6c2ad1eacb"
+    },
+    "qutip/core/data/src/intdtype.h": {
+      "bytes": 45,
+      "git_blob": "f88c65f952abafb598fda5163940b2b318628591",
+      "sha256": "bb9476648197e284557b0bf2074b24709b67f4de4155f7a419aea859d97e55c5"
+    },
+    "qutip/core/data/trace.pxd": {
+      "bytes": 457,
+      "git_blob": "cf2ef7564113775c95b3fa3da7746a12c894f9cb",
+      "sha256": "5cc156dfa4931ede735eea074f80df4e9695fbf70a7e451ab8844eaf48f4b83f"
+    },
+    "setup.py": {
+      "bytes": 11644,
+      "git_blob": "78312b55041a645add0a7f2d1c523deff8bb2a12",
+      "sha256": "2e21d4b363b5143b80ae6b7951efcfc25d025f81f10cdddd503101e64dd44800"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "scope": "Offline LX shim; deterministic CVXPY/SCS calibration; not Sites",
+  "pins": {
+    "wasm": "23547b3420ac41798ddd39fc97fd8d1ee6ce90c907c732f3a82db24bfb15cf6c",
+    "stdlib": "3289ffc0378051d94210b8e4cdcc06ab7a3224b13088ac838d9c5fd54b5af29d",
+    "project": "ff3a57a55902af92e16b5a746c502f34812b79569f98f3b06facddc509807764",
+    "code": "7c847ce09af87aca0db0e2c6e6350dbf9f1f2b9207309da63ec1f7ded2089e10",
+    "fonts": "4e7ca73111eb681e91889c923f5d646ea33d91a7356d8c3564e24522eadb8776",
+    "table": "16323419eb3ed4ea0850370bcfcc28f357ec7119effbb23b22701430c6584cf8",
+    "imports": "fc079c149639d7091ea84f471049a33fef6e27acbe407dce793c278ce447def3"
+  },
+  "loader": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5",
+  "node": "v24.24.0",
+  "linear_memory_mib": 96,
+  "fuel_cap": 650000000,
+  "stdout_cap": 4000,
+  "stderr_cap": 2000,
+  "module_bytes": 32441945,
+  "project_bytes": 10786
+}

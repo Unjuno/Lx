@@ -1,0 +1,698 @@
+{
+  "cpp_sha256": "cdc3d2f360d7ad4a62511269ec8c8e171fb4e79c989d23428f1f12e471c9650e",
+  "cpython_providers": {
+    "PyArg_ValidateKeywordArguments": [
+      "Python/getargs.o"
+    ],
+    "PyBaseObject_Type": [
+      "Objects/typeobject.o"
+    ],
+    "PyBool_Type": [
+      "Objects/boolobject.o"
+    ],
+    "PyBuffer_Release": [
+      "Objects/abstract.o"
+    ],
+    "PyByteArray_Type": [
+      "Objects/bytearrayobject.o"
+    ],
+    "PyBytes_AsString": [
+      "Objects/bytesobject.o"
+    ],
+    "PyBytes_FromString": [
+      "Objects/bytesobject.o"
+    ],
+    "PyBytes_FromStringAndSize": [
+      "Objects/bytesobject.o"
+    ],
+    "PyBytes_Type": [
+      "Objects/bytesobject.o"
+    ],
+    "PyCFunction_Type": [
+      "Objects/methodobject.o"
+    ],
+    "PyCMethod_New": [
+      "Objects/methodobject.o"
+    ],
+    "PyCallable_Check": [
+      "Objects/object.o"
+    ],
+    "PyCapsule_GetName": [
+      "Objects/capsule.o"
+    ],
+    "PyCapsule_GetPointer": [
+      "Objects/capsule.o"
+    ],
+    "PyCapsule_IsValid": [
+      "Objects/capsule.o"
+    ],
+    "PyCapsule_New": [
+      "Objects/capsule.o"
+    ],
+    "PyCapsule_Type": [
+      "Objects/capsule.o"
+    ],
+    "PyClassMethod_New": [
+      "Objects/funcobject.o"
+    ],
+    "PyCode_NewEmpty": [
+      "Objects/codeobject.o"
+    ],
+    "PyComplex_AsCComplex": [
+      "Objects/complexobject.o"
+    ],
+    "PyComplex_FromDoubles": [
+      "Objects/complexobject.o"
+    ],
+    "PyComplex_Type": [
+      "Objects/complexobject.o"
+    ],
+    "PyDescr_NewClassMethod": [
+      "Objects/descrobject.o"
+    ],
+    "PyDict_DelItem": [
+      "Objects/dictobject.o"
+    ],
+    "PyDict_GetItemRef": [
+      "Objects/dictobject.o"
+    ],
+    "PyDict_GetItemString": [
+      "Objects/dictobject.o"
+    ],
+    "PyDict_GetItemStringRef": [
+      "Objects/dictobject.o"
+    ],
+    "PyDict_New": [
+      "Objects/dictobject.o"
+    ],
+    "PyDict_Next": [
+      "Objects/dictobject.o"
+    ],
+    "PyDict_Pop": [
+      "Objects/dictobject.o"
+    ],
+    "PyDict_SetDefault": [
+      "Objects/dictobject.o"
+    ],
+    "PyDict_SetDefaultRef": [
+      "Objects/dictobject.o"
+    ],
+    "PyDict_SetItem": [
+      "Objects/dictobject.o"
+    ],
+    "PyDict_SetItemString": [
+      "Objects/dictobject.o"
+    ],
+    "PyDict_Size": [
+      "Objects/dictobject.o"
+    ],
+    "PyDict_Type": [
+      "Objects/dictobject.o"
+    ],
+    "PyDict_Update": [
+      "Objects/dictobject.o"
+    ],
+    "PyErr_Clear": [
+      "Python/errors.o"
+    ],
+    "PyErr_ExceptionMatches": [
+      "Python/errors.o"
+    ],
+    "PyErr_Format": [
+      "Python/errors.o"
+    ],
+    "PyErr_GetRaisedException": [
+      "Python/errors.o"
+    ],
+    "PyErr_GivenExceptionMatches": [
+      "Python/errors.o"
+    ],
+    "PyErr_NoMemory": [
+      "Python/errors.o"
+    ],
+    "PyErr_Occurred": [
+      "Python/errors.o"
+    ],
+    "PyErr_SetObject": [
+      "Python/errors.o"
+    ],
+    "PyErr_SetRaisedException": [
+      "Python/errors.o"
+    ],
+    "PyErr_SetString": [
+      "Python/errors.o"
+    ],
+    "PyErr_WarnEx": [
+      "Python/_warnings.o"
+    ],
+    "PyErr_WarnFormat": [
+      "Python/_warnings.o"
+    ],
+    "PyEval_GetBuiltins": [
+      "Python/ceval.o"
+    ],
+    "PyExc_AssertionError": [
+      "Objects/exceptions.o"
+    ],
+    "PyExc_AttributeError": [
+      "Objects/exceptions.o"
+    ],
+    "PyExc_BufferError": [
+      "Objects/exceptions.o"
+    ],
+    "PyExc_DeprecationWarning": [
+      "Objects/exceptions.o"
+    ],
+    "PyExc_Exception": [
+      "Objects/exceptions.o"
+    ],
+    "PyExc_ImportError": [
+      "Objects/exceptions.o"
+    ],
+    "PyExc_IndexError": [
+      "Objects/exceptions.o"
+    ],
+    "PyExc_KeyError": [
+      "Objects/exceptions.o"
+    ],
+    "PyExc_MemoryError": [
+      "Objects/exceptions.o"
+    ],
+    "PyExc_ModuleNotFoundError": [
+      "Objects/exceptions.o"
+    ],
+    "PyExc_NameError": [
+      "Objects/exceptions.o"
+    ],
+    "PyExc_NotImplementedError": [
+      "Objects/exceptions.o"
+    ],
+    "PyExc_OverflowError": [
+      "Objects/exceptions.o"
+    ],
+    "PyExc_RuntimeError": [
+      "Objects/exceptions.o"
+    ],
+    "PyExc_RuntimeWarning": [
+      "Objects/exceptions.o"
+    ],
+    "PyExc_StopIteration": [
+      "Objects/exceptions.o"
+    ],
+    "PyExc_SystemError": [
+      "Objects/exceptions.o"
+    ],
+    "PyExc_TypeError": [
+      "Objects/exceptions.o"
+    ],
+    "PyExc_UnboundLocalError": [
+      "Objects/exceptions.o"
+    ],
+    "PyExc_ValueError": [
+      "Objects/exceptions.o"
+    ],
+    "PyExc_ZeroDivisionError": [
+      "Objects/exceptions.o"
+    ],
+    "PyException_GetTraceback": [
+      "Objects/exceptions.o"
+    ],
+    "PyException_SetCause": [
+      "Objects/exceptions.o"
+    ],
+    "PyException_SetTraceback": [
+      "Objects/exceptions.o"
+    ],
+    "PyFloat_AsDouble": [
+      "Objects/floatobject.o"
+    ],
+    "PyFloat_FromDouble": [
+      "Objects/floatobject.o"
+    ],
+    "PyFloat_Type": [
+      "Objects/floatobject.o"
+    ],
+    "PyFrame_New": [
+      "Objects/frameobject.o"
+    ],
+    "PyFrozenDict_New": [
+      "Objects/dictobject.o"
+    ],
+    "PyFrozenDict_Type": [
+      "Objects/dictobject.o"
+    ],
+    "PyGC_Disable": [
+      "Python/gc.o"
+    ],
+    "PyGC_Enable": [
+      "Python/gc.o"
+    ],
+    "PyGILState_Ensure": [
+      "Python/pystate.o"
+    ],
+    "PyGILState_Release": [
+      "Python/pystate.o"
+    ],
+    "PyImport_AddModuleRef": [
+      "Python/import.o"
+    ],
+    "PyImport_GetModule": [
+      "Python/import.o"
+    ],
+    "PyImport_GetModuleDict": [
+      "Python/import.o"
+    ],
+    "PyImport_ImportModule": [
+      "Python/import.o"
+    ],
+    "PyImport_ImportModuleLevelObject": [
+      "Python/import.o"
+    ],
+    "PyIndex_Check": [
+      "Objects/abstract.o"
+    ],
+    "PyInterpreterState_GetID": [
+      "Python/pystate.o"
+    ],
+    "PyList_Append": [
+      "Objects/listobject.o"
+    ],
+    "PyList_AsTuple": [
+      "Objects/listobject.o"
+    ],
+    "PyList_New": [
+      "Objects/listobject.o"
+    ],
+    "PyList_SetSlice": [
+      "Objects/listobject.o"
+    ],
+    "PyList_Type": [
+      "Objects/listobject.o"
+    ],
+    "PyLong_AsDouble": [
+      "Objects/longobject.o"
+    ],
+    "PyLong_AsLong": [
+      "Objects/longobject.o"
+    ],
+    "PyLong_AsSsize_t": [
+      "Objects/longobject.o"
+    ],
+    "PyLong_FromLong": [
+      "Objects/longobject.o"
+    ],
+    "PyLong_FromLongLong": [
+      "Objects/longobject.o"
+    ],
+    "PyLong_FromSize_t": [
+      "Objects/longobject.o"
+    ],
+    "PyLong_FromSsize_t": [
+      "Objects/longobject.o"
+    ],
+    "PyLong_Type": [
+      "Objects/longobject.o"
+    ],
+    "PyMem_Free": [
+      "Objects/obmalloc.o"
+    ],
+    "PyMem_Malloc": [
+      "Objects/obmalloc.o"
+    ],
+    "PyMem_Realloc": [
+      "Objects/obmalloc.o"
+    ],
+    "PyMethodDescr_Type": [
+      "Objects/descrobject.o"
+    ],
+    "PyMethod_New": [
+      "Objects/classobject.o"
+    ],
+    "PyMethod_Type": [
+      "Objects/classobject.o"
+    ],
+    "PyModuleDef_Init": [
+      "Objects/moduleobject.o"
+    ],
+    "PyModule_GetDict": [
+      "Objects/moduleobject.o"
+    ],
+    "PyModule_GetName": [
+      "Objects/moduleobject.o"
+    ],
+    "PyModule_NewObject": [
+      "Objects/moduleobject.o"
+    ],
+    "PyNumber_Absolute": [
+      "Objects/abstract.o"
+    ],
+    "PyNumber_Add": [
+      "Objects/abstract.o"
+    ],
+    "PyNumber_InPlaceAdd": [
+      "Objects/abstract.o"
+    ],
+    "PyNumber_Index": [
+      "Objects/abstract.o"
+    ],
+    "PyNumber_Multiply": [
+      "Objects/abstract.o"
+    ],
+    "PyNumber_Power": [
+      "Objects/abstract.o"
+    ],
+    "PyOS_snprintf": [
+      "Python/mysnprintf.o"
+    ],
+    "PyObject_Call": [
+      "Objects/call.o"
+    ],
+    "PyObject_CallFinalizerFromDealloc": [
+      "Objects/object.o"
+    ],
+    "PyObject_CallMethodObjArgs": [
+      "Objects/call.o"
+    ],
+    "PyObject_CallObject": [
+      "Objects/call.o"
+    ],
+    "PyObject_ClearManagedDict": [
+      "Objects/dictobject.o"
+    ],
+    "PyObject_ClearWeakRefs": [
+      "Objects/weakrefobject.o"
+    ],
+    "PyObject_Format": [
+      "Objects/abstract.o"
+    ],
+    "PyObject_Free": [
+      "Objects/obmalloc.o"
+    ],
+    "PyObject_GC_Del": [
+      "Python/gc.o"
+    ],
+    "PyObject_GC_IsFinalized": [
+      "Python/gc.o"
+    ],
+    "PyObject_GC_Track": [
+      "Python/gc.o"
+    ],
+    "PyObject_GC_UnTrack": [
+      "Python/gc.o"
+    ],
+    "PyObject_GenericGetAttr": [
+      "Objects/object.o"
+    ],
+    "PyObject_GenericGetDict": [
+      "Objects/dictobject.o"
+    ],
+    "PyObject_GenericSetDict": [
+      "Objects/object.o"
+    ],
+    "PyObject_GetAttr": [
+      "Objects/object.o"
+    ],
+    "PyObject_GetAttrString": [
+      "Objects/object.o"
+    ],
+    "PyObject_GetBuffer": [
+      "Objects/abstract.o"
+    ],
+    "PyObject_GetItem": [
+      "Objects/abstract.o"
+    ],
+    "PyObject_GetIter": [
+      "Objects/abstract.o"
+    ],
+    "PyObject_GetOptionalAttr": [
+      "Objects/object.o"
+    ],
+    "PyObject_HasAttr": [
+      "Objects/object.o"
+    ],
+    "PyObject_HasAttrWithError": [
+      "Objects/object.o"
+    ],
+    "PyObject_Hash": [
+      "Objects/object.o"
+    ],
+    "PyObject_IsInstance": [
+      "Objects/abstract.o"
+    ],
+    "PyObject_IsSubclass": [
+      "Objects/abstract.o"
+    ],
+    "PyObject_IsTrue": [
+      "Objects/object.o"
+    ],
+    "PyObject_Malloc": [
+      "Objects/obmalloc.o"
+    ],
+    "PyObject_Repr": [
+      "Objects/object.o"
+    ],
+    "PyObject_RichCompare": [
+      "Objects/object.o"
+    ],
+    "PyObject_RichCompareBool": [
+      "Objects/object.o"
+    ],
+    "PyObject_SetAttr": [
+      "Objects/object.o"
+    ],
+    "PyObject_SetAttrString": [
+      "Objects/object.o"
+    ],
+    "PyObject_SetItem": [
+      "Objects/abstract.o"
+    ],
+    "PyObject_Size": [
+      "Objects/abstract.o"
+    ],
+    "PyObject_Str": [
+      "Objects/object.o"
+    ],
+    "PyObject_Vectorcall": [
+      "Objects/call.o"
+    ],
+    "PyObject_VectorcallDict": [
+      "Objects/call.o"
+    ],
+    "PyObject_VectorcallMethod": [
+      "Objects/call.o"
+    ],
+    "PyObject_VisitManagedDict": [
+      "Objects/dictobject.o"
+    ],
+    "PyRange_Type": [
+      "Objects/rangeobject.o"
+    ],
+    "PySequence_List": [
+      "Objects/abstract.o"
+    ],
+    "PySequence_Tuple": [
+      "Objects/abstract.o"
+    ],
+    "PySlice_New": [
+      "Objects/sliceobject.o"
+    ],
+    "PySlice_Type": [
+      "Objects/sliceobject.o"
+    ],
+    "PyThreadState_Get": [
+      "Python/pystate.o"
+    ],
+    "PyThreadState_GetUnchecked": [
+      "Python/pystate.o"
+    ],
+    "PyThread_allocate_lock": [
+      "Python/thread.o"
+    ],
+    "PyThread_free_lock": [
+      "Python/thread.o"
+    ],
+    "PyTraceBack_Here": [
+      "Python/traceback.o"
+    ],
+    "PyTuple_FromArray": [
+      "Objects/tupleobject.o"
+    ],
+    "PyTuple_GetItem": [
+      "Objects/tupleobject.o"
+    ],
+    "PyTuple_GetSlice": [
+      "Objects/tupleobject.o"
+    ],
+    "PyTuple_New": [
+      "Objects/tupleobject.o"
+    ],
+    "PyTuple_Pack": [
+      "Objects/tupleobject.o"
+    ],
+    "PyTuple_Type": [
+      "Objects/tupleobject.o"
+    ],
+    "PyType_FromMetaclass": [
+      "Objects/typeobject.o"
+    ],
+    "PyType_IsSubtype": [
+      "Objects/typeobject.o"
+    ],
+    "PyType_Modified": [
+      "Objects/typeobject.o"
+    ],
+    "PyType_Ready": [
+      "Objects/typeobject.o"
+    ],
+    "PyType_Type": [
+      "Objects/typeobject.o"
+    ],
+    "PyUnicode_Compare": [
+      "Objects/unicodeobject.o"
+    ],
+    "PyUnicode_Concat": [
+      "Objects/unicodeobject.o"
+    ],
+    "PyUnicode_CopyCharacters": [
+      "Objects/unicodeobject.o"
+    ],
+    "PyUnicode_DecodeUTF8": [
+      "Objects/unicodeobject.o"
+    ],
+    "PyUnicode_Equal": [
+      "Objects/unicodeobject.o"
+    ],
+    "PyUnicode_FindChar": [
+      "Objects/unicodeobject.o"
+    ],
+    "PyUnicode_FromFormat": [
+      "Objects/unicodeobject.o"
+    ],
+    "PyUnicode_FromOrdinal": [
+      "Objects/unicodeobject.o"
+    ],
+    "PyUnicode_FromString": [
+      "Objects/unicodeobject.o"
+    ],
+    "PyUnicode_FromStringAndSize": [
+      "Objects/unicodeobject.o"
+    ],
+    "PyUnicode_InternFromString": [
+      "Objects/unicodeobject.o"
+    ],
+    "PyUnicode_InternInPlace": [
+      "Objects/unicodeobject.o"
+    ],
+    "PyUnicode_Join": [
+      "Objects/unicodeobject.o"
+    ],
+    "PyUnicode_New": [
+      "Objects/unicodeobject.o"
+    ],
+    "PyUnicode_Substring": [
+      "Objects/unicodeobject.o"
+    ],
+    "PyUnicode_Type": [
+      "Objects/unicodeobject.o"
+    ],
+    "PyUnstable_Code_NewWithPosOnlyArgs": [
+      "Objects/codeobject.o"
+    ],
+    "PyUnstable_Object_EnableDeferredRefcount": [
+      "Objects/object.o"
+    ],
+    "Py_EnterRecursiveCall": [
+      "Python/ceval.o"
+    ],
+    "Py_GenericAlias": [
+      "Objects/genericaliasobject.o"
+    ],
+    "Py_LeaveRecursiveCall": [
+      "Python/ceval.o"
+    ],
+    "Py_Version": [
+      "Python/getversion.o"
+    ],
+    "_PyDict_GetItem_KnownHash": [
+      "Objects/dictobject.o"
+    ],
+    "_PyDict_NewPresized": [
+      "Objects/dictobject.o"
+    ],
+    "_PyLong_Copy": [
+      "Objects/longobject.o"
+    ],
+    "_PyObject_GC_New": [
+      "Python/gc.o"
+    ],
+    "_PyObject_GetDictPtr": [
+      "Objects/object.o"
+    ],
+    "_PyType_Lookup": [
+      "Objects/typeobject.o"
+    ],
+    "_Py_Dealloc": [
+      "Objects/object.o"
+    ],
+    "_Py_FalseStruct": [
+      "Objects/boolobject.o"
+    ],
+    "_Py_FatalErrorFunc": [
+      "Python/pylifecycle.o"
+    ],
+    "_Py_NoneStruct": [
+      "Objects/object.o"
+    ],
+    "_Py_NotImplementedStruct": [
+      "Objects/object.o"
+    ],
+    "_Py_TrueStruct": [
+      "Objects/boolobject.o"
+    ]
+  },
+  "link_plan_sha256": "94cb7177932b745d719a45bb9e8d1028d27ebdc4acb8641fc48fa8e24c1d4956",
+  "next_gate": "compile qutip.core.data.base only; stable build-time provider of Data and EfficiencyWarning; do not link Dense or import QuTiP",
+  "object_sha256": "ad223dd0e0ef0ea62d3ed816b2b4227b3f7a532b8657818ea70535f6462cf0f5",
+  "original_cpython_objects": 236,
+  "quTiP_native_symbols_undefined": [],
+  "quTiP_runtime_native_imports": [
+    "qutip.core.data.adjoint",
+    "qutip.core.data.base",
+    "qutip.core.data.csr",
+    "qutip.core.data.dia",
+    "qutip.core.data.trace"
+  ],
+  "scope": "static symbol ownership, not linker resolution or QuTiP import",
+  "symbol_count": 225,
+  "wasisdk_libc_providers": {
+    "__assert_fail": [
+      "libc.a[assert.c.obj]"
+    ],
+    "free": [
+      "libc.a[dlmalloc.c.obj]"
+    ],
+    "malloc": [
+      "libc.a[dlmalloc.c.obj]"
+    ],
+    "memcmp": [
+      "libc.a[memcmp.c.obj]"
+    ],
+    "strlen": [
+      "libc.a[strlen.c.obj]"
+    ],
+    "strrchr": [
+      "libc.a[strrchr.c.obj]"
+    ],
+    "vsnprintf": [
+      "libc.a[vsnprintf.c.obj]"
+    ]
+  },
+  "wasisdk_libraries": {
+    "libc-printscan-long-double.a": "ff0eb73f94f1e1fd703da9d72a114da76062405e51d126bef0f489e4ee18b88d",
+    "libc.a": "a9aff53312240258085fd94da05e18545f4c98b2f6a91ce4985b519eb8159fb9"
+  },
+  "wasm_linker_synthesized": [
+    "__indirect_function_table",
+    "__stack_pointer"
+  ]
+}

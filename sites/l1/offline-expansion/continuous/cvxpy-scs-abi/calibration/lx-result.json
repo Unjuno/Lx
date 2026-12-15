@@ -1,0 +1,57 @@
+{
+  "scope": "Offline LX shim; deterministic CVXPY/SCS calibration; not Sites",
+  "pins": {
+    "wasm": "23547b3420ac41798ddd39fc97fd8d1ee6ce90c907c732f3a82db24bfb15cf6c",
+    "stdlib": "3289ffc0378051d94210b8e4cdcc06ab7a3224b13088ac838d9c5fd54b5af29d",
+    "project": "ff3a57a55902af92e16b5a746c502f34812b79569f98f3b06facddc509807764",
+    "code": "7c847ce09af87aca0db0e2c6e6350dbf9f1f2b9207309da63ec1f7ded2089e10",
+    "fonts": "4e7ca73111eb681e91889c923f5d646ea33d91a7356d8c3564e24522eadb8776",
+    "table": "16323419eb3ed4ea0850370bcfcc28f357ec7119effbb23b22701430c6584cf8",
+    "imports": "fc079c149639d7091ea84f471049a33fef6e27acbe407dce793c278ce447def3"
+  },
+  "loader": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5",
+  "node": "v24.24.0",
+  "linear_memory_mib": 96,
+  "fuel_cap": 650000000,
+  "stdout_cap": 4000,
+  "stderr_cap": 2000,
+  "module_bytes": 32441945,
+  "project_bytes": 10786,
+  "exit_code": 0,
+  "stdout": "{\"backend\": \"sparse-direct-amd-qdldl\", \"dual_error\": 7.787548383930698e-12, \"equalities\": 1, \"errors\": {\"cone\": 1.4474599296931956e-09, \"equality\": 1.2175012823323417e-15, \"objective\": 5.3212033890304156e-08, \"objective_check\": 5.3212033890304156e-08, \"solution\": 5.99054139627242e-12}, \"iterations\": 125, \"oracle\": 1396, \"shape\": [574, 255], \"soc_count\": 191, \"solver\": \"SCS\", \"status\": \"optimal\", \"value\": 1395.999999946788}\n",
+  "stderr": "",
+  "termination": null,
+  "fuel_used": 417675237,
+  "language": "site-wasi-python",
+  "runtime": "site_worker",
+  "python_version": "3.15.2",
+  "elapsed_ms": 3328.400319,
+  "stdout_sha256": "2df33d24832def5fb81048ee828fab4d8bdad6bcd02405dbaf36152d2121cb89",
+  "stdout_bytes": 427,
+  "stderr_bytes": 0,
+  "calls": 1,
+  "pass": true,
+  "max_error": 5.3212033890304156e-8,
+  "report": {
+    "backend": "sparse-direct-amd-qdldl",
+    "dual_error": 7.787548383930698e-12,
+    "equalities": 1,
+    "errors": {
+      "cone": 1.4474599296931956e-9,
+      "equality": 1.2175012823323417e-15,
+      "objective": 5.3212033890304156e-8,
+      "objective_check": 5.3212033890304156e-8,
+      "solution": 5.99054139627242e-12
+    },
+    "iterations": 125,
+    "oracle": 1396,
+    "shape": [
+      574,
+      255
+    ],
+    "soc_count": 191,
+    "solver": "SCS",
+    "status": "optimal",
+    "value": 1395.999999946788
+  }
+}
