@@ -1,0 +1,10 @@
+{
+  "compact": "ebbec2a50c5a5373811717705d57c621d9f6beba5731d381b8205007e7593419",
+  "status": "PASS",
+  "sha256": "4a76f5e9862181693f481de292160c77eb2994512e7f75c970895f854cdd2ff8",
+  "bytes": 32453156,
+  "functions": 33858,
+  "loop_headers": 72993,
+  "unchanged_function_bodies": 33858,
+  "elapsed_s": 29.888213496999924
+}
