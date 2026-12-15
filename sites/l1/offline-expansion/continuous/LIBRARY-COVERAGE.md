@@ -2,11 +2,11 @@
 
 **Eight of the 19 requested libraries have a recorded computation using the actual library:** NumPy, SciPy, SymPy, pandas, scikit-learn, ASE, scikit-fem and CVXPY. Five of those eight have a hosted v70 computation. Only NumPy among the 19 is directly evidenced on v71 in the [targeted acceptance][71]. This is not a claim about what else might run.
 
-Across all 114 names, the records below support **48 imports**, **45 with a package operation** and **10 with a hosted v70 package operation**. Two further hosted imports were dependency checks only. This is an evidence count across different versions and runtime pairs, not the contents of one install, exact Linux parity, or a completion percentage.
+Across all 114 names, the records below support **50 imports**, **47 with a package operation** and **10 with a hosted v70 package operation**. Two further hosted imports were dependency checks only. This is an evidence count across different versions and runtime pairs, not the contents of one install, exact Linux parity, or a completion percentage.
 
 ## Read the table
 
-- **Legacy** is the version requested by the [four original locks](https://github.com/Unjuno/Lx/tree/eb36f74e482edd41fbb5911754a28160037a12a3/recovery/linux-cpu). All four Git blob IDs and all 150 lock entries matched the [historical crosswalk][inv]; normalized name, version, filename and wheel SHA-256 give 114 unique pins. The 19 priority names appear first. Of 45 package operations, 35 match the legacy version label; this does not establish identical artifacts. Distribution names follow the locks (PyTorch = `torch`, XGBoost = `xgboost-cpu`, UMAP = `umap-learn`).
+- **Legacy** is the version requested by the [four original locks](https://github.com/Unjuno/Lx/tree/eb36f74e482edd41fbb5911754a28160037a12a3/recovery/linux-cpu). All four Git blob IDs and all 150 lock entries matched the [historical crosswalk][inv]; normalized name, version, filename and wheel SHA-256 give 114 unique pins. The 19 priority names appear first. Of 47 package operations, 37 match the legacy version label; this does not establish identical artifacts. Distribution names follow the locks (PyTorch = `torch`, XGBoost = `xgboost-cpu`, UMAP = `umap-learn`).
 - **Packaging** records the LX version in the cited profile. B = [v70 built-in][arc] (a local example may use an earlier archived pair), B* = explicit subset, D = optional mounted v70 dependency, Z = separate archived source or dependency bundle, C = archived compiled package, R = scoped WASI source rebuild (not the legacy wheel), including patched Python sources and statically linked extensions where specified, V56 = package files in the archived v56 ZIP. The packaging label alone never proves import; the L checks are separately supported by the [direct-zone run][direct]. A **slice** is extracted or ported source, not a package installation; **probe** is a staged but unsuccessful test. **pin** and **ABI** mean only a legacy universal or platform-specific wheel pin is credited, respectively, not an LX package. Neither proves incompatibility with every possible port.
 - **Import** and **API** mark actual package import and actual package operation, respectively. L = local WASI; 70 or 71 = that owner-only hosted version. The columns show selected positive evidence, not every invocation. **Hosted** repeats the hosted scope explicitly; 70i = dependency import only. A dash means no qualifying evidence in this review, not a failed run. A substitute, native host oracle, model export, or isolated source slice never earns the original package a check.
 - These are historical records, not a live probe. Check the [exact runtime pairs][profiles] and [missing runtime assets][offline] before attempting reproduction. In particular, the offline classifier and statistical profiles are **not** additions to the deployed Site.
@@ -65,7 +65,7 @@ Across all 114 names, the records below support **48 imports**, **45 with a pack
 | highspy | 1.10.0 | ABI | – | – | – | [SciPy HiGHS][sc], not standalone highspy. |
 | imageio | 2.38.2 | Z 2.38.2 | L | L | – | [Uncompressed 4×5 uint16 TIFF round-trip][tiff]. |
 | jaxlib | 0.5.3 | probe | – | – | – | [Staged source][adprobe] failed to load. [C object only][jaxobj], no XLA pass. |
-| jinja2 | 3.1.6 | pin | – | – | – | – |
+| jinja2 | 3.1.6 | Z 3.1.6 | L | L | – | [Escaped sensor report][sensor], using the version-pinned source/bytecode bundle; not a full template-engine test. |
 | joblib | 1.6.0 | V56 1.6.0 | L | L | – | [Direct-zone receipt][direct]: Fixed 3×4 int32 matrix through trusted in-memory dump/load. |
 | kiwisolver | 1.5.1 | V56 1.5.1 | L | L | – | [Direct-zone receipt][direct]: Constrained chart geometry (40, 80, 180). |
 | lazy-loader | 0.6 | Z 0.6 | L | L | – | [Lazy stdlib import][six]. |
@@ -74,7 +74,7 @@ Across all 114 names, the records below support **48 imports**, **45 with a pack
 | logical-unification | 0.4.7 | Z 0.4.7 | L | L | – | [Repeated variable][logic] in a seven-source closure. |
 | mako | 1.4.3 | pin | – | – | – | – |
 | markdown-it-py | 4.3.0 | Z 3.0.0 | L | L | – | [Markdown rendering][md]. |
-| markupsafe | 3.0.4 | ABI | – | – | – | – |
+| markupsafe | 3.0.4 | Z 3.0.4 | L | L | – | [Direct escape][sensor] from the donor Python bundle; no native speedup claim. |
 | matplotlib | 3.10.3 | B 3.11.2 | L | L | – | [Agg heat map][plot]: 104 × 88 PNG on archived v56. |
 | mdurl | 0.1.2 | Z 0.1.2 | L | – | – | [Dependency import only][md]. |
 | meshio | 5.3.5 | pin | – | – | – | [Restricted VTU][work] uses a separate implementation. |
@@ -200,3 +200,4 @@ The [baseline](https://github.com/Unjuno/Lx/tree/ab0d7f263c59285465bec51ac31cbc1
 [direct]: time-depth-direct/
 [cvxpassed]: cvxpy-osqp/cvxpy-canon-result.json
 [lgbcpp]: native-lightgbm-tree/terminal.json
+[sensor]: sensor-report/lx-result.json
