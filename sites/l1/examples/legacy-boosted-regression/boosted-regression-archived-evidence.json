@@ -1,0 +1,14 @@
+{
+  "scope": "exact legacy input on archived local WASI; bounded residual-stump substitute; XGBoost not executed; no production",
+  "source_sha256": "4926afce95501f197dfd8bed876fce60de593281c829c449b4bb59bff4f01fbe",
+  "stdout_bytes": 245,
+  "stdout_sha256": "e3cbfe66c0283e6f94d84a98b851bebabb104bb9cb3ec293921681924fb94e87",
+  "stdout": "{\"exact\":[\"1/486\",\"1/486\",\"485/486\",\"485/486\"],\"finite_ordered\":true,\"method\":\"regularized-residual-stumps\",\"prediction\":[0.00205761316872428,0.00205761316872428,0.9979423868312757,0.9979423868312757],\"rounds\":5,\"schema\":\"lx.boosted-stumps/v1\"}\n",
+  "fuel_used": 40953743,
+  "fuel_budget": 100000000,
+  "exit_code": 0,
+  "stderr_empty": true,
+  "shim_verified_count": 8,
+  "runtime_wasm_sha256": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652",
+  "runtime_zip_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1"
+}

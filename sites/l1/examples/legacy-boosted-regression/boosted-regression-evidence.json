@@ -1,0 +1,89 @@
+{
+  "schema": "lx.boosted-regression-offline-evidence/v1",
+  "scope": "exact old input and acceptance property; bounded substitute on archived local WASI",
+  "legacy": {
+    "commit": "eb36f74e482edd41fbb5911754a28160037a12a3",
+    "fixture": {
+      "path": "recovery/linux-cpu/verify_linux_cpu.py",
+      "line": 24,
+      "blob": "a9b74f42da4dac0622629972c12086c723a3c7e3",
+      "features": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "targets": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "parameters": {
+        "max_depth": 2,
+        "eta": 1,
+        "nthread": 1,
+        "objective": "reg:squarederror",
+        "min_child_weight": 0,
+        "rounds": 5
+      }
+    },
+    "original_evidence": {
+      "path": "recovery/linux-cpu/verification.jsonl",
+      "line": 14,
+      "pass": true,
+      "exit_code": 0,
+      "stop_observed": true,
+      "stdout": "ok\n",
+      "prediction": null
+    },
+    "wheel": {
+      "package": "xgboost-cpu",
+      "version": "3.0.2",
+      "filename": "xgboost_cpu-3.0.2-py3-none-manylinux_2_28_x86_64.whl",
+      "bytes": 4955587,
+      "sha256": "fdf04d1a0dcc85159cc60a736a9859cdf56ad40c3742efc9a6e39a02de2f43c0",
+      "fresh_fetch": "ordinary pinned public URL connection timed out before bytes",
+      "fresh_execution": false
+    }
+  },
+  "substitute": {
+    "method": "regularized-residual-stumps",
+    "exact_predictions": [
+      "1/486",
+      "1/486",
+      "485/486",
+      "485/486"
+    ],
+    "host_unit_tests_passed": 6,
+    "actual_xgboost_in_wasi": false,
+    "source": {
+      "path": "wasi_boosted_regression.py",
+      "sha256": "4926afce95501f197dfd8bed876fce60de593281c829c449b4bb59bff4f01fbe"
+    },
+    "archived_wasi_receipt": {
+      "path": "boosted-regression-archived-evidence.json",
+      "sha256": "d229a6ed2006d03a6f87b6344d157aa3921f8f3d75ed762cd68664ac417be66e"
+    },
+    "archived_wasi_zip_name_check": {
+      "entries": 2656,
+      "xgboost_marker_matches": 0
+    },
+    "comparison": {
+      "path": "host-sklearn-evidence.json",
+      "sha256": "50817ffaae42a1aebd17fc40e28bee9abfacbe98d454cef34ed9025004f35b61",
+      "engine": "scikit-learn 1.8.0 HistGradientBoostingRegressor",
+      "max_abs_difference": 1.5330540656388614e-11,
+      "actual_xgboost_difference": null
+    }
+  },
+  "hosted_lx_execution": false
+}

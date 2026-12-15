@@ -1,0 +1,1 @@
+{"exact":["1/486","1/486","485/486","485/486"],"finite_ordered":true,"method":"regularized-residual-stumps","prediction":[0.00205761316872428,0.00205761316872428,0.9979423868312757,0.9979423868312757],"rounds":5,"schema":"lx.boosted-stumps/v1"}
