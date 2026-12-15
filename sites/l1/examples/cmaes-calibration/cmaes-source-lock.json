@@ -1,0 +1,114 @@
+{
+  "schema": "lx.upstream-source-closure/v1",
+  "name": "cmaes",
+  "version": "0.13.1",
+  "upstream_git": "https://github.com/CyberAgentAILab/cmaes",
+  "commit": "f86f8b4b2eef8499ddd72ec749d4a4cdfbb37e19",
+  "license": "MIT",
+  "scope": "unmodified eager Python import closure; CMA tested operation only; no wheel equivalence",
+  "archive": {
+    "bytes": 174235,
+    "sha256": "89b948ca1b70a61411ba35740ab8deb327e0e9e57bec8ced73d3e79db09ad70f",
+    "format": "ZIP_STORED"
+  },
+  "members": [
+    {
+      "source": "cmaes/__init__.py",
+      "member": "cmaes/__init__.py",
+      "bytes": 406,
+      "blob_sha1": "674513acc3e3c7d47244409d2b67693ddb5bd281",
+      "sha256": "3eb5c39255ded883d95f7aaebe27f8b2d43b822fb4068a8b186768cc6edf8d5f"
+    },
+    {
+      "source": "cmaes/_catcma.py",
+      "member": "cmaes/_catcma.py",
+      "bytes": 18194,
+      "blob_sha1": "ff0518da60eaf88bf8663291e2f210e25ad0ebfd",
+      "sha256": "2461623037ec156e0e87aa38d6c18976ddc5532b5b21cafe7151097e485cc954"
+    },
+    {
+      "source": "cmaes/_catcmawm.py",
+      "member": "cmaes/_catcmawm.py",
+      "bytes": 36890,
+      "blob_sha1": "ae3275db4b6b91a2b53565b1cef11141513b074f",
+      "sha256": "3c6cfd1b3891802dd515caf8b2c1418b9e709b28b41049209f3abfe5b8561bb2"
+    },
+    {
+      "source": "cmaes/_cma.py",
+      "member": "cmaes/_cma.py",
+      "bytes": 18834,
+      "blob_sha1": "128200871192ba73146c5b74c5dd9db93412fcde",
+      "sha256": "a0f27c93e7a6b1dffd1097fa4adcc2026b396adcc50d21b8121edb01228a5be5"
+    },
+    {
+      "source": "cmaes/_cmawm.py",
+      "member": "cmaes/_cmawm.py",
+      "bytes": 13540,
+      "blob_sha1": "e06ebd2a204d9180a1428d86b2fbee3a32ee4cde",
+      "sha256": "dfc5cfa3ff42e628dfcd2a68a6441d19fcf1313c3d949330de84fe8083d78c4f"
+    },
+    {
+      "source": "cmaes/_comocatcmawm.py",
+      "member": "cmaes/_comocatcmawm.py",
+      "bytes": 23853,
+      "blob_sha1": "11f19707f32326dbf05c968c282e444cfd624e9e",
+      "sha256": "0ad0fa71f24ea0ac6ab6d157be77bae716d566172c45b7a36707da9135a85351"
+    },
+    {
+      "source": "cmaes/_dxnesic.py",
+      "member": "cmaes/_dxnesic.py",
+      "bytes": 14307,
+      "blob_sha1": "8ba23c06c67feaaac192fdc7b89af5f282219cad",
+      "sha256": "495e854be012d0904c940de9d250276e9bcb13b752b38d398de1d67d62eeda3b"
+    },
+    {
+      "source": "cmaes/_mapcma.py",
+      "member": "cmaes/_mapcma.py",
+      "bytes": 14178,
+      "blob_sha1": "f171599a8c572029797197f8ffc54b4959b5600e",
+      "sha256": "72ca036749a388c8f175c6d1e540dc66d30e486dffe40277f51201bea0a1906e"
+    },
+    {
+      "source": "cmaes/_sepcma.py",
+      "member": "cmaes/_sepcma.py",
+      "bytes": 11907,
+      "blob_sha1": "ab1220e79ede2c7d3ae0a1f14ae1fdeb127aee7a",
+      "sha256": "00d76522554292809893b1cec0df94b87f67e9e784b310ada660bfe45e7e1e19"
+    },
+    {
+      "source": "cmaes/_stats.py",
+      "member": "cmaes/_stats.py",
+      "bytes": 1001,
+      "blob_sha1": "75359ba41f3250e7ef3a67a4a2af7c34704ca470",
+      "sha256": "60655fe9e5cb1f1b786919f6e5ccad01772282a09566a7b89998c8451c3cdd01"
+    },
+    {
+      "source": "cmaes/_uhvi_archiving.py",
+      "member": "cmaes/_uhvi_archiving.py",
+      "bytes": 7063,
+      "blob_sha1": "46ba0766058092ba664c5ff5debfa062b70df815",
+      "sha256": "37c7fca82b4ab913619b9800a491350c40f9211e3337960b3321dee1f9de5d21"
+    },
+    {
+      "source": "cmaes/_warm_start.py",
+      "member": "cmaes/_warm_start.py",
+      "bytes": 2483,
+      "blob_sha1": "45d41c688ead251cc4969b68233298092893666c",
+      "sha256": "cbffcaeca5c89d733f27ba62e2561b543fff607fad071457fcab4564cf52fea7"
+    },
+    {
+      "source": "cmaes/_xnes.py",
+      "member": "cmaes/_xnes.py",
+      "bytes": 8940,
+      "blob_sha1": "234e377253cb94356e9c6c44bc13d42de0f5d95c",
+      "sha256": "1b35c79093d4552a42b9b8d4ba0bda8c0330c41d682a6e464a98fd6105c84652"
+    },
+    {
+      "source": "LICENSE",
+      "member": "cmaes/LICENSE.txt",
+      "bytes": 1073,
+      "blob_sha1": "7ef7a645c711f3abbd8978282d14d66916950e5a",
+      "sha256": "f37ff0eaa67cd538d2fac0e5868e412bd17973d3261ec8ff7e8116dc69eab695"
+    }
+  ]
+}
