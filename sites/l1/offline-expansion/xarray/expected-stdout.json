@@ -1,0 +1,1 @@
+{"cohort":["alpha","beta"],"dims":["cohort","feature"],"feature":["gain","cost"],"group_sum":[[18,6],[15,18]],"name":"reading","package":{"numpy":"2.5.4","packaging":"26.3","pandas":"3.1.0","xarray":"2026.9.0"},"reordered":[[18,15],[6,18]],"sample_original":[17,4,39,21,3,48],"selected_beta_cost":18,"units":"score"}

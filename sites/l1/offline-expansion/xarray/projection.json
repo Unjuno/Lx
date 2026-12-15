@@ -1,0 +1,18 @@
+{
+  "base_count": 1733,
+  "base_sha256": "6c5c01c14bfffc7cbc2a7031b0806f40bef814069a5d9dc2eca417ef6bd58276",
+  "donor_sha256": "fe65b62b1742c8368a1b669bc8d11fd9ad85515efaa8d4456bb88aeaa6416be4",
+  "member_count": 1125,
+  "member_inventory_sha256": "d660dcdda93c95b53de4d47c9053afccfd75a001d38fce8aeb3d836b75f87e3b",
+  "mmap_import_only_sha256": "df98537e4dabea5d30b41b0501de6e631be0631d0a18c2791fae067f696c7b6e",
+  "package_counts": {
+    "dateutil": 21,
+    "packaging": 25,
+    "pandas": 315,
+    "six": 3,
+    "tzdata": 629,
+    "xarray": 129
+  },
+  "projected_sha256": "af6ae2865ca2a7ccde7400435ce62a387b7cf12ffe3c9b265166ac1ddc92437b",
+  "raw_bytes": 17255578
+}

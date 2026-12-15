@@ -1,0 +1,9 @@
+pinned raw link matches, beginning optimization
+linked.wasm 61183556
+Binaryen timeout 210s; clean direct metering of already linked/stripped command, no meter or policy relaxation
+raw-direct.wat 1013365141
+{'functions': 64357, 'loop_headers': 103619}
+metered.wasm 58690444
+8dfd1e252cd869c931dc70e5aa5caa0e1a3ab760211fafef9b2f7ce7328c115e  unmetered.wasm
+f0e567b8540a87de3f390e3c54515567d2cbe36ca0c162a0968e699bc5a57d4f  linked.wasm
+f21e0d1d0ce6b40c1ffdb7c725009c1d747f3b1ff5dfd314b8d86a4e12e9604d  metered.wasm
