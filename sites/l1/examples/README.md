@@ -24,9 +24,13 @@ Live evidence, 2026-12-15 JST. The authorized owner-only Site ran these workload
 | [Two-stage calibration](calibration/README.md) | Fit 12 points and preserve 2 named files. A new job without the original measurements reused their exact bytes to compute 3 prediction intervals and flag 1 outside; 808-byte validation matched the independent oracle. | 2 jobs; 46,249,999 + 46,263,918 |
 | [Fixed ArviZ HDI workload](wasi_hdi_shortest.py) | Old ArviZ 0.21.0 shortest-interval fixture returns [0,8] for [0,…,9]; tie and irregular/singleton cases checked. Not ArviZ package parity. | 2.657 s; 41,348,795 |
 | [H₂ STO-3G RHF](wasi_rhf_h2.py) | Old 0.74 Å neutral H₂ fixture, actual Gaussian integrals and 47 SCF updates; energy −1.1167593073964 Hartree. No PySCF API claim. | 1.487 s; 43,240,784 |
+| [Fixed random-walk Metropolis](wasi_emcee_metropolis.py) | Exact emcee 3.1.6 ZIP; 20 warmup + 20 retained, 24 accepts/16 rejects; recomputed SHA-256 of all 160 retained bytes. Kernel reproduction, not PyMC compatibility. | 2.743 s; 186,137,210 |
+| [Web Mercator and rectangle intersection](wasi_webmerc_rectangle.py) | Legacy EPSG:4326→EPSG:3857 [111319.49079327357, 0] m and exact overlap 1; independent control at 49°N. Not generic CRS/GEOS/PROJ compatibility. | 2.889 s; 41,366,533 |
 | Fixed Munkres 1.1.4 assignment | Same historical input and exact bundle `f7353079fc65cf6b2a05307da94657bbf2bb90488fcceeb0e4e66a2523bbf696`; minimum cost 9 | 2.735 s; 81,341,733 |
 
 Every row reached terminal success without a truncated stdout. The corresponding receipts were read by their original IDs, with the recorded attempt preserved. Times measure guest work, not queueing or network. Tests use synthetic data.
+
+For an agent, the [machine-readable catalog](CATALOG.md) fixes a 19-workflow baseline; later additions in this table are explicitly outside that snapshot.
 
 ## Run on an authorized Site
 
