@@ -26,6 +26,6 @@
 
 [旧Linux版との対応表](lx-compatibility.md)では、同梱・固定実機試験・移植候補・代替を区別しています。Optuna本体の代替として試した有限グリッド探索など、**同じ計算結果が出ても公式ライブラリを使っていない例**は、ライブラリの対応として数えません。
 
-**対象外・未確認:** GPU、PyTorch、任意のネイティブライブラリ、実行時のpip、外部ネットワーク。JAX、SHAP、UMAP、HDBSCANや大きなモデルを本番で使えるとは確認していません。ローカルで検証した2変数Shapley計算は、SHAPライブラリの動作確認ではありません。
+**対象外・未確認:** GPU、PyTorch、任意のネイティブライブラリ、実行時のpip、外部ネットワーク。JAX、SHAP、UMAP、HDBSCANの公式パッケージや大きなモデルは本番で未認定です。一方で、固定Random ForestのShapley説明と、限定したUMAP・HDBSCANの計算は別実装でv70の実機結果を確認しました。[検体と適用範囲](../sites/l1/examples/README.md)。
 
 [本番で何を実測したか](../sites/l1/production-acceptance-v70.md) · [エージェント向け運用手順](../AGENTS.md)
