@@ -1,0 +1,47 @@
+{
+  "scope": "archived local real LX WASI; continuous workload substitute; original Sobol sampler and SALib not run; no Sites",
+  "runtime_sha256": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652",
+  "stdlib_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+  "source_sha256": "5b6620fc7a7a2ec0e8d6c00d558a592c7dc5eb7e3fed878b35573254e97f4c35",
+  "stdout_sha256": "3b10a18890f0dbfa79f0cfdb5ad1deb255bd137fbe77f293a15f7540c7d6d4b1",
+  "stdout_bytes": 203,
+  "exit_code": 0,
+  "termination": null,
+  "stderr": "",
+  "guest_starts": 1,
+  "elapsed_ms": 894,
+  "fuel_cap": 160000000,
+  "fuel_used": 38569222,
+  "python": "3.15.2",
+  "tolerance": 0.04,
+  "independent_max_abs_error": 1.1102230246251565e-16,
+  "analytical_max_abs_error": 0.009079169320497904,
+  "actual": {
+    "evaluations": 2048,
+    "first_order": [
+      0.20132828896850782,
+      0.809079169320498
+    ],
+    "original_sampler_ran": false,
+    "salib_ran": false,
+    "sampler": "halton_2_3_5_7",
+    "total_order": [
+      0.2020697135670449,
+      0.8085754049936218
+    ]
+  },
+  "oracle": {
+    "first_order": [
+      0.2013282889685077,
+      0.8090791693204978
+    ],
+    "total_order": [
+      0.2020697135670448,
+      0.8085754049936218
+    ]
+  },
+  "analytical": [
+    0.2,
+    0.8
+  ]
+}

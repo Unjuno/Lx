@@ -1,0 +1,1 @@
+{"legacy":{"cell_data":{},"point_data":{"temperature":[1.0,2.0,3.0]},"points":[[0.0,0.0,0.0],[1.0,0.0,0.0],[0.0,1.0,0.0]],"triangles":[[0,1,2]]},"legacy_metrics":{"field_sum":6.0,"points":3,"triangles":1},"rejects_bad_base64":true,"stress_summary":{"mesh_sha256":"ea36590e380eff80102c6c6f1c199357b073c16b875d7765209115f820f1f3d7","points":1024,"signed_zero":true,"triangles":1922}}
