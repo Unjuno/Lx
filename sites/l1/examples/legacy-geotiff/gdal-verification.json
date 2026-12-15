@@ -1,0 +1,37 @@
+{
+  "verification": "independent host GDAL read of actual archived WASI-emitted bytes",
+  "gdal": "GDAL 3.10.3, released 2025/04/01",
+  "driver": "GTiff",
+  "dtype": "Int16",
+  "epsg": 4326,
+  "shape": [
+    4,
+    4
+  ],
+  "first_pixel_center": [
+    10.25,
+    19.75
+  ],
+  "pixels": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "sum": 120,
+  "artifact_bytes": 330,
+  "artifact_sha256": "fd4f84fa992fefccd2f501b4bab9e62948c3563654f79b7ac1e9d41380d7bcb5",
+  "rasterio_ran": false
+}

@@ -1,0 +1,45 @@
+{
+  "archive_repeat_bytes": true,
+  "complete_source_zip_trial": {
+    "limit_bytes": 262144,
+    "tifffile_zip_bytes": 264134,
+    "used_for_replay": false
+  },
+  "host_roundtrip": "expected stdout exact on pinned ZIP imports, NumPy 2.3.5",
+  "hosted": false,
+  "imageio_mutated_member_rejected": true,
+  "independent_tifffile_zip_identical_after_rejection": true,
+  "official_wheel_bytes_checked": false,
+  "result": {
+    "package_execution": "not_performed",
+    "packages": [
+      {
+        "entries": 20,
+        "expanded_bytes": 252495,
+        "name": "imageio",
+        "source_commit": "7f76ac4eff24bb07956974110d1a03a512980af2",
+        "status": "prepared_from_exact_source",
+        "wheel_verified": false,
+        "zip_bytes": 66167,
+        "zip_sha256": "cb8610f8be9f844542ad15fb30d9bfc37f7bcae39ffb47ac4bc18d178ad445ac"
+      },
+      {
+        "entries": 5,
+        "expanded_bytes": 1038999,
+        "name": "tifffile",
+        "source_commit": "dd50937018a11e07a42a8ed966932153947eb9bd",
+        "status": "prepared_from_exact_source",
+        "wheel_verified": false,
+        "zip_bytes": 224464,
+        "zip_sha256": "0b6de965a6809a0d6555314c1801763755ac4f754c9edd9c5fefbf638780ac0c"
+      }
+    ],
+    "schema": "lx.io_source_stage/v1",
+    "zlib": "1.4"
+  },
+  "schema": "lx.tiff_source_evidence/v1",
+  "source_transports": {
+    "imageio": "official tagged release bytes recovered through GitHub Contents, per-file Git blob and SHA-256 verified",
+    "tifffile": "official tagged Git checkout, individual blob and SHA-256 verified"
+  }
+}

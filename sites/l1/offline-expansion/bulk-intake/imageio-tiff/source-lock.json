@@ -1,0 +1,217 @@
+{
+  "packages": [
+    {
+      "commit": "7f76ac4eff24bb07956974110d1a03a512980af2",
+      "license": "BSD-2-Clause",
+      "members": [
+        {
+          "archive": "licenses/imageio/LICENSE.txt",
+          "bytes": 1307,
+          "git_blob": "dc92c2fa6996fcf76968b38f50639700673314f9",
+          "sha256": "c453cf1368bb9e009e4d7e5334fc78511e665316a612ef54ee4fe1245678fe2c",
+          "source": "LICENSE"
+        },
+        {
+          "archive": "imageio/__init__.py",
+          "bytes": 3355,
+          "git_blob": "0df85521a2df5a8c8d9f0171876466049f7ba4aa",
+          "sha256": "b0d4c18426c09a10add9de0bb1ac76f68db05148587d2fc5d6da25654be74f69",
+          "source": "imageio/__init__.py"
+        },
+        {
+          "archive": "imageio/config/__init__.py",
+          "bytes": 307,
+          "git_blob": "ca78dd22f2e690bc5115565e9e0c11b67929031c",
+          "sha256": "f0d3a92f978fae48a2a096fd851070debc9d73888d664330a7b55d4253f88c37",
+          "source": "imageio/config/__init__.py"
+        },
+        {
+          "archive": "imageio/config/extensions.py",
+          "bytes": 47078,
+          "git_blob": "9b4735bca9e24a31b531fbf642552d95a18113e7",
+          "sha256": "f82d2881612bc56c5494ea440477d07c57f79a81024e8f99ad1323f462df75d7",
+          "source": "imageio/config/extensions.py"
+        },
+        {
+          "archive": "imageio/config/plugins.py",
+          "bytes": 20406,
+          "git_blob": "d18a4a1d7057d11cf5635fe463e74b5c24fe1b59",
+          "sha256": "b2832240797f9f21c8735e21a02046b73826b31be234f75177e36a775561f5ef",
+          "source": "imageio/config/plugins.py"
+        },
+        {
+          "archive": "imageio/core/__init__.py",
+          "bytes": 638,
+          "git_blob": "d7ef5515cf120156bc3f87e488fb81ae31543138",
+          "sha256": "91add884135762ab27bbd9f50dbeb40e11d39f9b72958cdf103fd161780ccfc5",
+          "source": "imageio/core/__init__.py"
+        },
+        {
+          "archive": "imageio/core/fetching.py",
+          "bytes": 9148,
+          "git_blob": "b289340b61b5d932bbf245becd7585563aa8a05d",
+          "sha256": "3a86e58e15d28839416fb7cf55322932531ef6b8131145b20d98c7d5cf64adc3",
+          "source": "imageio/core/fetching.py"
+        },
+        {
+          "archive": "imageio/core/findlib.py",
+          "bytes": 5549,
+          "git_blob": "27bdf4b129d108c320a81d7f271135ac3d22ed59",
+          "sha256": "10436fb72301959a486ebb12d9d704f64a22057faf2c68dd701ce25c0d244c91",
+          "source": "imageio/core/findlib.py"
+        },
+        {
+          "archive": "imageio/core/format.py",
+          "bytes": 30916,
+          "git_blob": "00eac70959270cd685ae9252228e6ed259786d8f",
+          "sha256": "f8e5ca69ecf2c9833a4abb39ae1b7ca03dbe3ce3bdf6a878e40fd4cfd6f220a5",
+          "source": "imageio/core/format.py"
+        },
+        {
+          "archive": "imageio/core/imopen.py",
+          "bytes": 9544,
+          "git_blob": "48793a6305c26fef82f319fa0548014811ced9b8",
+          "sha256": "d04f9bb0d1805701d704ee173009c464f718536724914857490f63f9e84468da",
+          "source": "imageio/core/imopen.py"
+        },
+        {
+          "archive": "imageio/core/legacy_plugin_wrapper.py",
+          "bytes": 12136,
+          "git_blob": "89fbcac2826733acd7652f6d1bb02057391629f4",
+          "sha256": "0dc6c87dc8d61f83f9c38f1169646eb64a72d60358535f1b70a128abad617289",
+          "source": "imageio/core/legacy_plugin_wrapper.py"
+        },
+        {
+          "archive": "imageio/core/request.py",
+          "bytes": 28230,
+          "git_blob": "ba5a8201a4829a0d34fb4d869265369c4481aa34",
+          "sha256": "b1df57288967df61c7ff6c440615390c6f73a3ac5181eeb94c4426332e8e9fd8",
+          "source": "imageio/core/request.py"
+        },
+        {
+          "archive": "imageio/core/util.py",
+          "bytes": 17997,
+          "git_blob": "87aef577293271e0db385acfe635e52ea81d640a",
+          "sha256": "1aea1fae979e9b3034ce3f409c39f01f71ba7291b7220c639317664e83c40659",
+          "source": "imageio/core/util.py"
+        },
+        {
+          "archive": "imageio/core/v3_plugin_api.py",
+          "bytes": 15560,
+          "git_blob": "871d1945e5412d0963fa59fe04046f1ece148591",
+          "sha256": "c3cc148e54fbfcde9a53be83606177b9b6187d41d3c9f4adbcae7fc68b192cf4",
+          "source": "imageio/core/v3_plugin_api.py"
+        },
+        {
+          "archive": "imageio/plugins/__init__.py",
+          "bytes": 3468,
+          "git_blob": "2effc3cb3edec7fa48b5380f9a904345b54f19a1",
+          "sha256": "c6911fba23080242a8a9ea9dc36d5d5ba52e2272fea67246ddf088871d50a48b",
+          "source": "imageio/plugins/__init__.py"
+        },
+        {
+          "archive": "imageio/plugins/tifffile_v3.py",
+          "bytes": 15371,
+          "git_blob": "5c785e72843000cf482f01d00ec3226c89e3691b",
+          "sha256": "7f45a36a82d464fa2a5d4c9683f9f05150536c8466e20c72c0fde635a4765bed",
+          "source": "imageio/plugins/tifffile_v3.py"
+        },
+        {
+          "archive": "imageio/typing.py",
+          "bytes": 349,
+          "git_blob": "1e97d5b1d8079059a2e3b1f4674b878e17534f24",
+          "sha256": "aabbf216b548b36d5b642134c7cd3697547ec425780e508d693ccf8891196f37",
+          "source": "imageio/typing.py"
+        },
+        {
+          "archive": "imageio/v2.py",
+          "bytes": 21563,
+          "git_blob": "db2963b7cb3a634bbb9d25ddbb0f64f95dd9391a",
+          "sha256": "d4a279cfc262da79c0772fcadef229cac1b62a0eeb21c3e269d346d69c0ac7e1",
+          "source": "imageio/v2.py"
+        },
+        {
+          "archive": "imageio/v3.py",
+          "bytes": 9446,
+          "git_blob": "5aef804ee3e6e61e156b9826203984441a827dee",
+          "sha256": "8adb3f08e8c96b031b21070b6c7a04cb82b22b335ec28212b7fd686ed0565dd1",
+          "source": "imageio/v3.py"
+        }
+      ],
+      "metadata": {
+        "bytes": 4700,
+        "git_blob": "a47051eb7d2adfc7cb0e4b87573d4c8504a2b390",
+        "sha256": "4312701fb94e41bd8afb9f3fda9b7803473a1fbde1c673fb8518db76887c8c3a",
+        "source": "pyproject.toml"
+      },
+      "name": "imageio",
+      "pypi_attestation_commit_not_profile_source": "58c91de51be12cc5403d069d446dd85a9a595bf4",
+      "pypi_wheel_only_reference": {
+        "bytes": 328689,
+        "sha256": "d71174e7af8369a4f73525c5b1c0d2621eb2827ed3cfd7327560be02ac1b4084"
+      },
+      "repository": "imageio/imageio",
+      "tag": "v2.38.2",
+      "upstream": "https://github.com/imageio/imageio",
+      "version": "2.38.2"
+    },
+    {
+      "commit": "dd50937018a11e07a42a8ed966932153947eb9bd",
+      "license": "BSD-3-Clause",
+      "members": [
+        {
+          "archive": "licenses/tifffile/LICENSE.txt",
+          "bytes": 1529,
+          "git_blob": "d8b9580f48f4953e76e0984215b4a044b88b0d6c",
+          "sha256": "3cf196b1625812d2d119518294043e71017fe858355a58eb48e1e35b61213ce9",
+          "source": "LICENSE"
+        },
+        {
+          "archive": "tifffile/__init__.py",
+          "bytes": 482,
+          "git_blob": "0ced068fb72ec7f1ec06d610900d3c07b1478da2",
+          "sha256": "2aabe0c70a8294e47b622ff2266972e7464c2674f4871f1210311ca076773f5d",
+          "source": "tifffile/__init__.py"
+        },
+        {
+          "archive": "tifffile/_imagecodecs.py",
+          "bytes": 19103,
+          "git_blob": "b879aaf8c41ba98f8120aa441cc526e971e6c395",
+          "sha256": "5526475df6c461593cec1b8fe7a9f3334b41626f301b765360a0b08c38ebf561",
+          "source": "tifffile/_imagecodecs.py"
+        },
+        {
+          "archive": "tifffile/py.typed",
+          "bytes": 0,
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "source": "tifffile/py.typed"
+        },
+        {
+          "archive": "tifffile/tifffile.py",
+          "bytes": 1017885,
+          "git_blob": "ebd1b74a5c1f1dae0f9482122862025cff2de4f1",
+          "sha256": "32ee86b2aaa43e4a84aaf221c090b3c0359d59356a721f5e2d44729cf55cc6a7",
+          "source": "tifffile/tifffile.py"
+        }
+      ],
+      "metadata": {
+        "bytes": 5037,
+        "git_blob": "ff29dec762e6ea34725a6931acd2d880bf907188",
+        "sha256": "532b8f619a2c89df747dd1b3008416a0f66959f12070c83c0497abee8829cc11",
+        "source": "setup.py"
+      },
+      "name": "tifffile",
+      "pypi_wheel_only_reference": {
+        "bytes": 283049,
+        "sha256": "3330e1fcafb4ac7f00f0519195fde10943bd2f35615b6ef3985a79e6ddbb5fb2"
+      },
+      "repository": "cgohlke/tifffile",
+      "tag": "v2026.12.12",
+      "upstream": "https://github.com/cgohlke/tifffile",
+      "version": "2026.12.12"
+    }
+  ],
+  "schema": "lx.io_source_lock/v1",
+  "scope": "exact Git source closure for uncompressed TIFF numeric path; no official wheel, installation or other codec claim"
+}

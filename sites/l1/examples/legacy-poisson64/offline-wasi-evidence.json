@@ -1,0 +1,23 @@
+{
+  "scope": "archived_local_wasi_legacy_poisson64_numerical_substitute",
+  "guest_starts": 1,
+  "original_pyamg_api_run": false,
+  "wasm_sha256": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652",
+  "python_zip_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+  "source_sha256": "8675538411b42130a37fc435f5dc71d66bf299adeb63907800d84283419c7e91",
+  "fuel_cap": 450000000,
+  "stdout_sha256": "d5a22ff60b269a0adcd49723b9a56d5b6fbcce7c49ca2edc22f386c68e53cdc1",
+  "stdout_bytes": 403,
+  "exit_code": 0,
+  "stderr": "",
+  "termination": null,
+  "fuel_used": 99662424,
+  "language": "site-wasi-python",
+  "runtime": "site_worker",
+  "python_version": "3.15.2",
+  "outcome": "legacy_numerical_gates_local_pass",
+  "rhs_file": "legacy-rhs-64x64.f64le",
+  "raw_stdout_file": "poisson64.stdout.json",
+  "sites_calls": 0,
+  "original_legacy_evidence": "https://github.com/Unjuno/Lx/blob/eb36f74e482edd41fbb5911754a28160037a12a3/recovery/linux-cpu/verification-engineering.jsonl#L4"
+}
