@@ -1,0 +1,103 @@
+{
+  "bad_refs_refused_before_start": 4,
+  "blind_sha256": "606069d795b50a51920b4b8195944b702d20610f9eacb0c2c103c510179b8997",
+  "distinct_processes": true,
+  "final_output": {
+    "dataset_id": "a77ad35d28ee15cf713cf9d30184c170e1dfc891c93bbb7c6674664c24765ae8",
+    "length": 808,
+    "name": "validation",
+    "offset": 0,
+    "sha256": "a77ad35d28ee15cf713cf9d30184c170e1dfc891c93bbb7c6674664c24765ae8"
+  },
+  "first_outputs": [
+    {
+      "dataset_id": "71cffe632c4dcd08e14e4971539054f9cb4e4ab6aa2b9d4f7deb0a09f2e75930",
+      "length": 305,
+      "name": "fit",
+      "offset": 0,
+      "sha256": "71cffe632c4dcd08e14e4971539054f9cb4e4ab6aa2b9d4f7deb0a09f2e75930"
+    },
+    {
+      "dataset_id": "5db4d6ab1ad2e0dfae436050079a46cd22074fd7244905befdd311d9cde675e2",
+      "length": 88,
+      "name": "moments",
+      "offset": 0,
+      "sha256": "5db4d6ab1ad2e0dfae436050079a46cd22074fd7244905befdd311d9cde675e2"
+    }
+  ],
+  "fit": {
+    "df": 10,
+    "gain_mv_per_mkpa": "12967/14000",
+    "intercept_mv": "13989/14",
+    "measurements_sha256": "7dd850835b61380de500f761ce4f8dc58df1743a6b2f75b1b397e44199228234",
+    "moments_sha256": "5db4d6ab1ad2e0dfae436050079a46cd22074fd7244905befdd311d9cde675e2",
+    "rss_mv2": "55477/14",
+    "schema": "lx.pressure-calibration/ols-v1"
+  },
+  "fit_mounts": [
+    "/work/input-measurements.bin"
+  ],
+  "fit_source_sha256": "08e3b8792ecc867553438a1385e0a51d3c299259de8328aee99103d1515b764c",
+  "fit_starts": 1,
+  "hosted": false,
+  "measurements_sha256": "7dd850835b61380de500f761ce4f8dc58df1743a6b2f75b1b397e44199228234",
+  "prediction_mounts": [
+    "/work/input-moments.bin",
+    "/work/input-fit.bin",
+    "/work/input-blind.bin"
+  ],
+  "prediction_source_sha256": "03a54793d2ab1ee25a46f04a39fb21d7e200c261dc5502788346989ef6f2c0cb",
+  "prediction_starts": 1,
+  "report": {
+    "blind_sha256": "606069d795b50a51920b4b8195944b702d20610f9eacb0c2c103c510179b8997",
+    "fit_sha256": "71cffe632c4dcd08e14e4971539054f9cb4e4ab6aa2b9d4f7deb0a09f2e75930",
+    "moments_sha256": "5db4d6ab1ad2e0dfae436050079a46cd22074fd7244905befdd311d9cde675e2",
+    "rows": [
+      {
+        "fitted_v": 2.156982143,
+        "inside_prediction95": true,
+        "mean95_v": [
+          2.141114979,
+          2.172849307
+        ],
+        "observed_v": 2.17,
+        "prediction95_v": [
+          2.109875226,
+          2.20408906
+        ],
+        "pressure_kpa": 1.25
+      },
+      {
+        "fitted_v": 3.546303571,
+        "inside_prediction95": true,
+        "mean95_v": [
+          3.53336316,
+          3.559243983
+        ],
+        "observed_v": 3.547,
+        "prediction95_v": [
+          3.500100227,
+          3.592506916
+        ],
+        "pressure_kpa": 2.75
+      },
+      {
+        "fitted_v": 5.167178571,
+        "inside_prediction95": false,
+        "mean95_v": [
+          5.147461195,
+          5.186895947
+        ],
+        "observed_v": 5.38,
+        "prediction95_v": [
+          5.118639209,
+          5.215717934
+        ],
+        "pressure_kpa": 4.5
+      }
+    ],
+    "schema": "lx.pressure-calibration/ols-v1"
+  },
+  "scope": "host_two_subprocesses_fake_named_io",
+  "storage_model": "synthetic_content_addressed_memory"
+}
