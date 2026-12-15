@@ -14,6 +14,9 @@ Live evidence, 2026-12-15 JST. The authorized owner-only Site ran these workload
 | [2D finite-element Poisson solve](wasi_fem_2d.py) | Same mesh and quadrature as the old Linux fixture: 289 DOFs, L² error .00537749, old result bytes identical | .624 s; 373,548,449 |
 | [Autograd gradients](wasi_autograd_pair.py) | Same two-element quadratic from the old JAX fixture: gradient [2,4]; additionally a coupled quadratic and direction derivative checked in float64 | .627 s; 128,839,559 |
 | Fixed multipledispatch 1.0.0 | Same official wheel as the old Linux bundle; integer and string dispatch via exact ZIP `c9bc6311e306b689147e811529d8d2df550df5ebd4acd515e07ee2c680eb9d63` | 1.050 s; 94,155,529 |
+| [Fixed Random Forest explanation](forest/README.md) | Named 33,408-byte model input; 16 predictions and 48 Shapley values, checked independently | 2.081 s; 50,343,741 |
+| [emcee 3.1.6 normal-model MCMC](wasi_emcee_normal.py) | Exact recorded ZIP; seed 113; 128 × 12 × 1 draws, 1,152 retained; mean .26253111, variance .36459894 | 2.195 s; 192,100,024 |
+| [Original scikit-fem 11.0.0 API](wasi_skfem_11_poisson.py) | Exact old wheel source in a read-only directory; 289 DOFs and L² .00537749, 34 bytes match the old result | 2.658 s; 461,334,416 |
 | Fixed Munkres 1.1.4 assignment | Same historical input and exact bundle `f7353079fc65cf6b2a05307da94657bbf2bb90488fcceeb0e4e66a2523bbf696`; minimum cost 9 | 2.735 s; 81,341,733 |
 
 Every row reached terminal success without a truncated stdout. The corresponding receipts were read by their original IDs, with the recorded attempt preserved. Times measure guest work, not queueing or network. Tests use synthetic data.
@@ -31,6 +34,12 @@ Expected SHA-256: `6bbc83e03fa9e85ba889162a5255a5742553e31e9cac9c8ef7c793976a966
 For Munkres and multipledispatch use the [existing pinned wheel resolver and canary](../../../recovery/library-compat/prepare_extra_canaries.py) and check the relevant reconstructed ZIP hash above before registration. The name or version alone is insufficient to claim parity. The remaining listed examples only need the advertised built-ins.
 
 Submit a reviewed fixture exactly once using `runner_submit_site_wasi`; retain the request ID; recover using `runner_request_receipt` and `runner_result` without resubmission. A failed or missing receipt is not authorization to replay. See [agent instructions](../../../AGENTS.md).
+
+## Exact additional dependencies
+
+- **emcee**: [recorded research-pack ZIP](../../../recovery/research-pack-20261212/emcee-3.1.6.zip), 43,190 bytes, SHA-256 `319b8b3b75f1500e6fe32fa145472f66889d87abbec468ccb6d71a44d588b744`. This is the same bundle used in v68 and was already present on the tested v70 Site. Register it with module verification if your authorized Site doesn't already store it, then pass its ID in `inputs.dependency_ids`. This fixed chain checks a known analytical posterior; it does not prove convergence of other chains.
+- **scikit-fem**: Use the exact [official 11.0.0 wheel](https://pypi.org/project/scikit-fem/11.0.0/) at SHA-256 `cc9f2f2ab0f608f228a72f1eb53e0efb93c900991aad0ca355d9355b5034fe5f`. With [the offline directory builder](../../../dispatch/prepare_directory.py), use `--require scikit-fem==11.0.0`, `--wheel` with that hash and wheel file, `--base` with `{"numpy":"2.5.4","scipy":"1.18.1"}`, and an unused `--output` path. Expected directory SHA-256 `e8ec14e6a05b0831308b20525ef344a640f0e10fcf66a39f6b8766d7a9006a00`, 622,809 bytes, 141 files. On an authorized Site, register through its normal segmented transfer, verify completion and whole digest, then pass `inputs.directory_dependency_id`. The v70 prerequisite `scipy.sparse.csgraph.reverse_cuthill_mckee` also passed. This verifies the exact Poisson API fixture, not all scikit-fem methods.
+- [Old Linux crosswalk](../../../docs/lx-compatibility.md): separates currently evidenced operations, migration candidates and packages that need rebuilding or alternatives. An alternative calculation is not automatically an API port.
 
 ## What this batch does not establish
 
