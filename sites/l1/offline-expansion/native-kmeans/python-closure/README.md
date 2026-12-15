@@ -47,3 +47,7 @@ validated metered Wasm SHA-256
 `0dbcff23143643751e658dc87a10aa9f998667e7c7644a226de20903072a0819`
 and explicitly pin the new overlay ZIP digest. The 96 MiB / 650M L1
 limits and original four-point estimator fixture do not change.
+
+## Independent review and compatibility limits
+
+The KMeans module uses the public and private Euclidean functions from `sklearn.metrics.pairwise`; the scoped closure preserves those genuine pinned implementations and leaves the archived estimator bytes unchanged. The presence of lazy names in an initializer is not a runtime-compatibility claim. In particular, `AffinityPropagation` additionally imports the top-level `pairwise_distances_argmin`, which this candidate does not expose. Retaining original pairwise bytecode as a fallback also does not demonstrate that all of its optional native dependencies are available. Import timing and module identity may differ. Neither the scoped import nor the real estimator fit has passed on a rebuilt candidate yet.
