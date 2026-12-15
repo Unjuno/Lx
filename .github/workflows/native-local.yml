@@ -58,5 +58,6 @@ jobs:
           python3 -B dispatch/verify_text_result.py
           python3 -B recovery/parity/test_l1_parity.py -v
           python3 -B recovery/parity/fem/test_fem_p1.py -v
+          (cd dispatch && python3 -B -m unittest -v test_l1_inline)
       - name: Check recorded CPU release evidence
         run: python3 recovery/check_cpu_release.py
