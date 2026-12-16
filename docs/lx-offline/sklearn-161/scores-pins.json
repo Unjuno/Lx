@@ -1,0 +1,10 @@
+{
+  "sklearn/metrics/cluster/_supervised.py": {
+    "git_blob": "7e001cf72c72b4afca9b7411a840f0f0fe70e77f",
+    "sha256": "3311cfc07e5afffc1db6b9f167c06604654347342e2e9fc21bd58a7fd5a81867"
+  },
+  "sklearn/metrics/cluster/__init__.py": {
+    "git_blob": "47c7ae161edf2666738bd345ac3bcff79f9ce64d",
+    "sha256": "c7391ca7891f11a29c6c1a16219a43fad1c19181c1c3e9ace8da387feef7b49f"
+  }
+}

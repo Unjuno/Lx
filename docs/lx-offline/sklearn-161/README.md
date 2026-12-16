@@ -4,6 +4,13 @@
 fixed fit-and-predict checks using the strict LX project entry point on a
 new offline metered build. There is no full-wheel or hosted claim.
 
+**Bring your own numbers:** [prepare a numeric JSON job](JOBS.md) with
+your training rows and queries. Both example jobs passed independent
+reference checks. [Cluster scoring](SCORES.md) also passed on two 96-row
+datasets using k-means++ and original scikit-learn scoring functions.
+The [preflight summary](extra-preflight.json) records the dry checks only;
+the linked pages contain the separate execution receipts.
+
 ## Earlier weighted GaussianNB preflight
 
 The original raw-input [preflight evidence](preflight.json) refers to the
