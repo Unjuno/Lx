@@ -132,6 +132,11 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 - [Ledoit–Wolf covariance](lx-offline/sklearn161-ledoit-wolf/README.md): genuine sklearn shrinkage and precision on a rank-deficient sensor fixture, six held-out scores and both block sizes under a rational oracle. One 3.531-second guest. Not a calibrated anomaly threshold.
 - [Symbolic teaching optics](lx-offline/sympy-paraxial-optics/README.md): genuine SymPy paraxial ABCD for two fixed ideal layouts, exact rational ray/q and inverse references. One 3.842-second ordinary offline guest, no equipment or arbitrary model expressions.
 
+- [Data-only SCS cone program](lx-offline/scs-data-socp/README.md): authenticated 132-byte input, actual original SCS solve and independent primal/dual certificate, exact reference optimum 5. One 189.990 ms standalone run. The included fixture alone is authorized by the recorded runner; no arbitrary problem or live Site parity.
+- [Classic NetCDF CDF-2 record append](lx-offline/netcdf-cdf2-record-append/README.md): authentic bounded SciPy I/O on an unlimited time axis; three appended records yielded 532 exact bytes. Independent byte and libnetcdf-C checks distinguish fill from measured zero and preserve signed widths. One 1.692-second ordinary offline run.
+- [Reversible state populations](lx-offline/reversible-state-population/README.md): authentic NumPy eigenanalysis of six finite networks, independently verified by high-precision uniformization, exact time-zero and isolation. One 1.508-second ordinary offline run; no general matrix exponential claim.
+- [Symbolic feedback control](lx-offline/sympy-teaching-feedback/README.md): original SymPy for two fixed teaching models, exact poles, steady-state values and differential-equation verification. Identical readback of one ordinary offline job; no hardware or arbitrary formula support.
+
 These are source, recipes and receipts on GitHub; no hosted Sites rollout is implied.
 
 ## Safe recovery
