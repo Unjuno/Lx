@@ -22,6 +22,12 @@ historical attributions through the scoped SHAP 0.47.2 TreeExplainer
 API. Its CPU kernel and the scikit-learn 1.6.1 tree kernels are native
 to the WASI build, not a fallback to a Linux wheel.
 
+[HDBSCAN 0.8.40](HDBSCAN.md) accepts dense numeric rows without a
+cluster count. Two offline fits recovered three separated groups and
+a center surrounded by a ring with four noise points. The graph
+reference checked all 164 membership strengths. This is a separate
+metered build with the generic dense path, not the full package.
+
 ## Earlier weighted GaussianNB preflight
 
 The original raw-input [preflight evidence](preflight.json) refers to the
