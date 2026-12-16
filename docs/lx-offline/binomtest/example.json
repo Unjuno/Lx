@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "cases": [
+    {
+      "id": "published",
+      "k": 7,
+      "n": 50,
+      "p": 0.1,
+      "alternative": "two-sided",
+      "confidence": 0.95
+    },
+    {
+      "id": "symmetric-tie",
+      "k": 2,
+      "n": 8,
+      "p": 0.5,
+      "alternative": "two-sided",
+      "confidence": 0.95
+    },
+    {
+      "id": "one-sided-less",
+      "k": 1,
+      "n": 10,
+      "p": 0.45,
+      "alternative": "less",
+      "confidence": 0.9
+    },
+    {
+      "id": "one-sided-greater",
+      "k": 7,
+      "n": 10,
+      "p": 0.45,
+      "alternative": "greater",
+      "confidence": 0.9
+    },
+    {
+      "id": "zero-success",
+      "k": 0,
+      "n": 12,
+      "p": 0.25,
+      "alternative": "two-sided",
+      "confidence": 0.95
+    },
+    {
+      "id": "all-success",
+      "k": 12,
+      "n": 12,
+      "p": 0.75,
+      "alternative": "two-sided",
+      "confidence": 0.95
+    },
+    {
+      "id": "null-zero",
+      "k": 1,
+      "n": 6,
+      "p": 0,
+      "alternative": "greater",
+      "confidence": 0.95
+    },
+    {
+      "id": "null-one",
+      "k": 5,
+      "n": 6,
+      "p": 1,
+      "alternative": "less",
+      "confidence": 0.95
+    }
+  ]
+}
