@@ -117,6 +117,10 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 - [Pint and uncertainties metrology](lx-offline/pint-uncertainties-metrology/README.md): authentic archived packages, six exact converted SI nominal values and all 36 independently calculated covariance cells, including cancellation of a shared error in a difference. One 3.382-second offline guest, existing historical resource guards only.
 - [LambdaRank 1- vs 4-round ensemble](lx-offline/lightgbm-ranking-preflight/RANK-ENSEMBLE.md): genuine fit and fresh model-only reload with independent tree traversal and unchanged ranks/leaves. NDCG change is for this preregistered synthetic fixture only; no external benchmark or production parity.
 
+- [Patsy batch calibration](lx-offline/patsy-batch-calibration/README.md): genuine legacy Patsy 1.0.3, fixed trusted formula and original DesignInfo reused for held-out data. Exact contrasts, inference and unknown-batch refusal independently checked in one 1.691-second offline guest. No arbitrary formula execution.
+- [SciPy banded linear systems](lx-offline/banded-systems/README.md): four genuine LAPACK paths for symmetric positive-definite or general banded/tridiagonal matrices; independently verified solutions and explicit singular/indefinite outcomes. One 2.158-second ordinary offline guest on unchanged runtime.
+- [Einops ragged scientific tensors](lx-offline/einops-ragged-tensor-npz/README.md): authentic 0.8.2 pack/unpack/rearrange/reduce, exact typed NPZ with distinct observed zero, missing and empty segment. One 1.685-second ordinary offline guest and independent NumPy binary-format readback.
+
 These are source, recipes and receipts on GitHub; no hosted Sites rollout is implied.
 
 ## Safe recovery
