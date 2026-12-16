@@ -24,4 +24,10 @@ node --wasm-max-mem-pages=1536 ../run_job.mjs CANDIDATE.wasm verify \
 
 **Zero-instance tests passed:** exact inputs and contradiction margin 1; host verifier correctly refuses status 9 (unsupported), an impossible primal payload, a non-proving multiplier vector and a row-sign violation. A synthetic status 8 envelope with no certificate remains unproved. Those envelopes are checker tests, not solver results.
 
-A separately authorized guest should run this same verified command in `run` mode with a fresh journal. Expected result is process exit 0 with one JSON record, `model_status:8`, `objective:null`, `x:null`, empty stderr and `verified.infeasible:true` in the host receipt. Exit 0 reports a successfully classified job, not a feasible LP. Ambiguous/unsupported statuses, traps, unknown outcomes, or unproved infeasibility must not be interpreted as successful classification. Never replay an unresolved journal. Guest acceptance is pending; Sites were not touched.
+A separately authorized guest should run this same verified command in `run` mode with a fresh journal. Expected result is process exit 0 with one JSON record, `model_status:8`, `objective:null`, `x:null`, empty stderr and `verified.infeasible:true` in the host receipt. Exit 0 reports a successfully classified job, not a feasible LP. Ambiguous/unsupported statuses, traps, unknown outcomes, or unproved infeasibility must not be interpreted as successful classification. Never replay an unresolved journal. The exact guest run below passed; Sites were not touched.
+
+## Actual offline result
+
+[START](infeasible-started.json), [terminal](infeasible-terminal.json), and [stdout](infeasible-stdout.jsonl) are captured byte-for-byte. Exactly one guest ran. Genuine HiGHS reported status 8 with `objective:null` and `x:null`; the exact independent Farkas certificate established `infeasible:true`. Process exit 0 indicates successful classification. Standard error was empty, with no timeout or trap. The observed process stopped and the run was not replayed.
+
+Time 355.531 ms including host verification, 56,950 fuel ticks, 2,097,152 bytes of final guest linear memory, and 226 bytes of stdout. These observations apply to this infeasible LP only. Unsupported-status rejection remains a verifier test, not a synthetic guest run.
