@@ -1,0 +1,33 @@
+{
+  "state": "pending_or_started",
+  "attempt": "public-v38-six-parameterized-cases-first",
+  "utc": "2026-12-16T01:43:53.642Z",
+  "scope": "Exactly one offline SciPy 1.18.1 parameterized guest; no Sites",
+  "source_commit": "6da4d80362ef7cd06f1dac68ff2f0f99c2aa08fd",
+  "preflight_admitted": true,
+  "preflight_instances": 0,
+  "outer_guest_timeout_s": 20,
+  "profile": "public-v38-parameterized-integration",
+  "wasm": "fc6351db24627f44399f1565612c1ee4438c9241468026a4c73372dfb347a096",
+  "zip": "f5117df147ff477e1b796249a3c28352ae3dd2e055eaf75b4b667a8063f803e9",
+  "loader": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5",
+  "source": "e7509d1aa133cbb235b5abcda6057ee7c6d16f02bb6c59432ba27eb3f732abd0",
+  "oracle": "ab709d56d7170b0ab3532835213e905a5d65b83935ad364233e93fedf7533743",
+  "input": "9cb86458bfa96d6c2b07cbbe8d209e9409202d4590e66150d2e4e0cb3ac54e42",
+  "case_ids": [
+    "narrow-tiny-weight",
+    "broad-negative-slope",
+    "flat-in-log-domain",
+    "cubic-heavy-tail",
+    "shifted-cubic-tail",
+    "steep-small-series"
+  ],
+  "fuel_cap": 650000000,
+  "memory_max_mib": 96,
+  "stdout_cap": 4000,
+  "stderr_cap": 2000,
+  "adapter": "4a8944135c87192ee3ba77b055ba78740fd6f618fef5ecff86948833dbb25eae",
+  "runner": "2f074122df0cead5ad6830d0b103a2d225baa3047f0dbc53baa0a5e2be4659ce",
+  "storage": "in-memory guest staging, durable GitHub journal",
+  "replay": "never retry an unresolved start"
+}

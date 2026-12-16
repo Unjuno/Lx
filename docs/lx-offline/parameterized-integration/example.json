@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "cases": [
+    {
+      "id": "narrow-tiny-weight",
+      "kind": "logistic_gaussian",
+      "center": 80,
+      "scale": 0.00390625,
+      "intercept": -245757,
+      "slope": 3072,
+      "log_weight": -900
+    },
+    {
+      "id": "broad-negative-slope",
+      "kind": "logistic_gaussian",
+      "center": -12,
+      "scale": 7,
+      "intercept": -21,
+      "slope": -1.5,
+      "log_weight": -5
+    },
+    {
+      "id": "flat-in-log-domain",
+      "kind": "logistic_gaussian",
+      "center": 0,
+      "scale": 1.25,
+      "intercept": -12,
+      "slope": 0,
+      "log_weight": -1100
+    },
+    {
+      "id": "cubic-heavy-tail",
+      "kind": "power_sum",
+      "start": 1,
+      "shift": 0,
+      "power": 3,
+      "weight": 0.75
+    },
+    {
+      "id": "shifted-cubic-tail",
+      "kind": "power_sum",
+      "start": 64,
+      "shift": 64,
+      "power": 3,
+      "weight": 1000
+    },
+    {
+      "id": "steep-small-series",
+      "kind": "power_sum",
+      "start": 31,
+      "shift": 15,
+      "power": 12,
+      "weight": 0.001
+    }
+  ]
+}
