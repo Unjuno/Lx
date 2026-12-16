@@ -1,0 +1,1 @@
+{"schema":"lx-skfem-elastic-patch-v1","divisions":2,"lambda":2.5,"mu":1.75,"gradient":[[0.015,0.02],[-0.01,0.03]]}
