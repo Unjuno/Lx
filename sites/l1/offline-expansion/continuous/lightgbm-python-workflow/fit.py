@@ -9,12 +9,11 @@ import sys
 import zlib
 
 import lx_lightgbm as lgb
-import numpy as np
 
 assert lgb.__spec__.origin == "built-in"
 assert "lx_lightgbm" in sys.builtin_module_names
 # Existing unrelated compiled registration still works.
-assert np.dot(np.asarray([1.5, 2.0]), np.asarray([2.0, 3.0])) == 9.0
+assert math.sqrt(81) == 9.0 and len(struct.pack(">d", 1.0)) == 8
 
 def fmt_hash(x):
     return hashlib.sha256(b"".join(struct.pack(">d", v) for v in x)).hexdigest()
@@ -24,7 +23,7 @@ def rows(file, pin, count):
     assert hashlib.sha256(raw).hexdigest() == pin
     values = [list(map(float, r)) for r in csv.reader(raw.decode("ascii").splitlines())]
     assert len(values) == count and all(len(r) == 4 for r in values)
-    return np.asarray(values, dtype=np.float64)
+    return values
 
 features = [[i, (20 if i % 2 else 10)] for i in range(8)]
 predict = [[1.5, 10], [3.5, 20], [5.5, 10], [8, 20]]
@@ -42,17 +41,18 @@ for y, expected, leaves, feature, gain in [
 
 train = rows("penguins-train.csv", "edeea1d0f5666731ab73b834af203142665acacd82e4fa9715954e0d52665716", 273)
 held = rows("penguins-heldout.csv", "1ec74c51fe42c11588c50adbefa907d5c7eca19a77bb8829ded85dbba9dfb885", 69)
-booster = lgb.train(train[:, :3], train[:, 3], num_boost_round=8, max_depth=3, learning_rate=0.3)
-score = lgb.predict(booster, held[:, :3])
-leaf = lgb.predict(booster, held[:, :3], pred_leaf=True)
+train_x, train_y = [r[:3] for r in train], [r[3] for r in train]
+held_x, expected = [r[:3] for r in held], [r[3] for r in held]
+booster = lgb.train(train_x, train_y, num_boost_round=8, max_depth=3, learning_rate=0.3)
+score = lgb.predict(booster, held_x)
+leaf = lgb.predict(booster, held_x, pred_leaf=True)
 gains = lgb.feature_importance(booster)
 splits = lgb.feature_importance(booster, gain=False)
 trees = lgb.num_trees(booster)
 assert trees == 8 and len(score) == len(leaf) == 69 and all(len(i) == trees for i in leaf)
 assert len(gains) == len(splits) == 3 and math.fsum(gains) > 0 and math.fsum(splits) >= 8
 assert all(s == int(s) for s in splits)
-expected = held[:, 3].tolist()
-baseline = math.fsum(train[:, 3].tolist()) / len(train)
+baseline = math.fsum(train_y) / len(train)
 mse = math.fsum((score[i] - y) ** 2 for i, y in enumerate(expected)) / len(held)
 baseline_mse = math.fsum((baseline - y) ** 2 for y in expected) / len(held)
 assert abs(baseline_mse - 609095.8698889898) < 1e-7

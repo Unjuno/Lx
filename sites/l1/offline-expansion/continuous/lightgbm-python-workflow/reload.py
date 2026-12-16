@@ -8,7 +8,6 @@ import struct
 import zlib
 
 import lx_lightgbm as lgb
-import numpy as np
 
 receipt = json.loads(open("/work/expected.json", encoding="ascii").read())
 saved = open("/work/model.z85", "rb").read()
@@ -19,18 +18,19 @@ assert 0 < len(model) <= 65536 and unpack.eof and not unpack.unused_data and not
 assert hashlib.sha256(model).hexdigest() == receipt["model_sha256"]
 r = open("/work/penguins-heldout.csv", "rb").read()
 assert hashlib.sha256(r).hexdigest() == "1ec74c51fe42c11588c50adbefa907d5c7eca19a77bb8829ded85dbba9dfb885"
-held = np.asarray([list(map(float, k)) for k in csv.reader(r.decode("ascii").splitlines())], dtype=np.float64)
-assert held.shape == (69, 4)
+held = [list(map(float, k)) for k in csv.reader(r.decode("ascii").splitlines())]
+assert len(held) == 69 and all(len(row) == 4 for row in held)
+held_x, held_y = [row[:3] for row in held], [row[3] for row in held]
 b = lgb.model_from_string(model.decode("ascii"))
-score = lgb.predict(b, held[:, :3])
-leaf = lgb.predict(b, held[:, :3], pred_leaf=True)
+score = lgb.predict(b, held_x)
+leaf = lgb.predict(b, held_x, pred_leaf=True)
 assert len(score) == len(leaf) == 69 and all(len(row) == 8 for row in leaf)
 proof = {"phase":"reload","trees":lgb.num_trees(b),"gain":lgb.feature_importance(b),
          "splits":lgb.feature_importance(b,gain=False),
          "score_sha256":hashlib.sha256(b"".join(struct.pack(">d",v) for v in score)).hexdigest(),
          "leaf_sha256":hashlib.sha256(bytes(i for row in leaf for i in row)).hexdigest(),
          "model_sha256":hashlib.sha256(model).hexdigest(),
-         "rmse":math.sqrt(math.fsum((a-y)**2 for a,y in zip(score,held[:,3].tolist()))/len(held))}
+         "rmse":math.sqrt(math.fsum((a-y)**2 for a,y in zip(score,held_y))/len(held))}
 for key,value in proof.items():
     if key != "phase":
         assert value == receipt[key], key
