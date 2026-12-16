@@ -1,0 +1,386 @@
+{
+  "LICENSE.txt": {
+    "bytes": 1538,
+    "git": "bb2d6131bb8f4820a2e29714fb4ce1792e0215b6"
+  },
+  "qutip/__init__.py": {
+    "bytes": 1555,
+    "git": "3fe38033a189e2c9180673f9da15921567e316e4"
+  },
+  "qutip/core/__init__.py": {
+    "bytes": 477,
+    "git": "1a7707c6a87f9aa4a4e1a55b073a64d78743ee06"
+  },
+  "qutip/core/coefficient.py": {
+    "bytes": 27324,
+    "git": "14315d49c760389d028fd0023cc382c973a08684"
+  },
+  "qutip/core/cy/__init__.py": {
+    "bytes": 0,
+    "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+  },
+  "qutip/core/cy/_element.pxd": {
+    "bytes": 1128,
+    "git": "745df68e9d833a16a3001e212c2ac3814363985f"
+  },
+  "qutip/core/cy/_element.pyx": {
+    "bytes": 21374,
+    "git": "c43237e202d065dfd5089f190dde8e82bb5966cb"
+  },
+  "qutip/core/cy/coefficient.pxd": {
+    "bytes": 166,
+    "git": "f81858c2ef55f7b02d50a9e33f945b7ab35ee6d1"
+  },
+  "qutip/core/cy/coefficient.pyx": {
+    "bytes": 25913,
+    "git": "119a0fae00b22faef115033969aae4a3a2e705d9"
+  },
+  "qutip/core/cy/complex_math.pxd": {
+    "bytes": 1015,
+    "git": "43f0fd1793b548a6b091df67dd5d0066d41bb8ea"
+  },
+  "qutip/core/cy/math.pxd": {
+    "bytes": 97,
+    "git": "6f304b4916aecc4c27af9e1f03fffd7aa06bf79d"
+  },
+  "qutip/core/cy/math.pyx": {
+    "bytes": 4462,
+    "git": "abdda8c5ae7d6aaf1adc4d85688b58eabd93bfe0"
+  },
+  "qutip/core/cy/qobjevo.pxd": {
+    "bytes": 696,
+    "git": "04793dc825592a50122d14f33c2407f5ee0555fa"
+  },
+  "qutip/core/cy/qobjevo.pyx": {
+    "bytes": 40362,
+    "git": "849050fc201cdd0b02ff55f0541d814c68aa0b15"
+  },
+  "qutip/core/data/__init__.pxd": {
+    "bytes": 485,
+    "git": "9e1a83fabac49b7f76312829d0c9999606d0b9b3"
+  },
+  "qutip/core/data/__init__.py": {
+    "bytes": 1827,
+    "git": "5cfc90d35306afa6e3fe28ff370ed36f42109cda"
+  },
+  "qutip/core/data/_creator_utils.py": {
+    "bytes": 755,
+    "git": "02d61efd68b1bbeec4b7b6b8bf6beb9928401da8"
+  },
+  "qutip/core/data/add.pxd": {
+    "bytes": 622,
+    "git": "dbed69900a2f022636b8552c0fad6e72fd36e68c"
+  },
+  "qutip/core/data/add.pyx": {
+    "bytes": 12251,
+    "git": "abebef990e777b31f3d69bc015a3e13f8ba72cf6"
+  },
+  "qutip/core/data/adjoint.pxd": {
+    "bytes": 466,
+    "git": "9330a9b2f9e70b177ba6289bb3dfdd1d58e62f15"
+  },
+  "qutip/core/data/adjoint.pyx": {
+    "bytes": 7240,
+    "git": "68ee57637e44c1ba0101807fb7cf5d0e82d9d40c"
+  },
+  "qutip/core/data/base.pxd": {
+    "bytes": 449,
+    "git": "f34a80ff2413767677dfeca9d6a9716c8eb1b6cb"
+  },
+  "qutip/core/data/base.pyx": {
+    "bytes": 2520,
+    "git": "abb4f90669d6d422824160893609f8c7365a1053"
+  },
+  "qutip/core/data/constant.py": {
+    "bytes": 3807,
+    "git": "d6264c5f89bbc76a152509077e1178df12a6b3d0"
+  },
+  "qutip/core/data/convert.pyx": {
+    "bytes": 21843,
+    "git": "b34214671f860fd3fe89cddaee7f20002347df89"
+  },
+  "qutip/core/data/csr.pxd": {
+    "bytes": 6338,
+    "git": "4bc2b090b707b87d5f5e1df87a2264ca11790662"
+  },
+  "qutip/core/data/csr.pyx": {
+    "bytes": 42612,
+    "git": "5a69a63c0b8bdf12b0583baa4999b50656470a99"
+  },
+  "qutip/core/data/dense.pxd": {
+    "bytes": 1215,
+    "git": "c5db94bf48c3c3c8d5d4b347da55eced4dd4dea7"
+  },
+  "qutip/core/data/dense.pyx": {
+    "bytes": 17621,
+    "git": "d2e8183f1eeceba4d42876328b3dd5393fae8241"
+  },
+  "qutip/core/data/dia.pxd": {
+    "bytes": 1125,
+    "git": "34bc36eadd436e9eb57423b7ed9ce77a474d37ff"
+  },
+  "qutip/core/data/dia.pyx": {
+    "bytes": 21648,
+    "git": "b720574677d76e7ff2b2027b04245b9d14af22e9"
+  },
+  "qutip/core/data/dispatch.pyx": {
+    "bytes": 19178,
+    "git": "5dc2d57dcfa7bfd5553e2d936d7b8c05ad430dd8"
+  },
+  "qutip/core/data/eigen.py": {
+    "bytes": 15513,
+    "git": "4056e45abc0653fa3bd830379a965a715bd8a6a5"
+  },
+  "qutip/core/data/expect.pxd": {
+    "bytes": 983,
+    "git": "26e1c4a5650b3f16be37c9fbe83de68a9cb8063a"
+  },
+  "qutip/core/data/expect.pyx": {
+    "bytes": 16931,
+    "git": "1314e43658f2a3ea685bc25db00dac607e5ea03e"
+  },
+  "qutip/core/data/expm.py": {
+    "bytes": 4714,
+    "git": "fb0422326e697b1526a7e7ea3e7a798b80a77e06"
+  },
+  "qutip/core/data/extract.py": {
+    "bytes": 3274,
+    "git": "a5bbfeecb186f5e29c8d29b3cf1fdf2b3c477c55"
+  },
+  "qutip/core/data/inner.pxd": {
+    "bytes": 242,
+    "git": "ab7f6d6b24d52961e22a96a4b12ea62adb045a07"
+  },
+  "qutip/core/data/inner.pyx": {
+    "bytes": 16447,
+    "git": "01b3cd0da809491bec08c6433a614c3605daf266"
+  },
+  "qutip/core/data/kron.pxd": {
+    "bytes": 631,
+    "git": "1d8332cb42d9b397de071d4a345de5129b1a00c6"
+  },
+  "qutip/core/data/kron.pyx": {
+    "bytes": 9484,
+    "git": "0de2c1a839ea3021758a53a9df282a46f0239073"
+  },
+  "qutip/core/data/linalg.py": {
+    "bytes": 1556,
+    "git": "b4e687923bdc80a49826b1368a19159a4bded21a"
+  },
+  "qutip/core/data/make.py": {
+    "bytes": 4361,
+    "git": "c7bfa8f6810075df1b746366f366f81de57e5724"
+  },
+  "qutip/core/data/matmul.pxd": {
+    "bytes": 882,
+    "git": "2df6e7bf25ca27242dd67eafbc0ac759e51db644"
+  },
+  "qutip/core/data/matmul.pyx": {
+    "bytes": 39114,
+    "git": "f7cc0f1d135f61823cb860afd277ff2aa914c240"
+  },
+  "qutip/core/data/mul.pxd": {
+    "bytes": 561,
+    "git": "6e7b560eefcf0609ba7a69ea1597cff6c645f18c"
+  },
+  "qutip/core/data/mul.pyx": {
+    "bytes": 5246,
+    "git": "d81e68882cbe81be82de094e60f6c08e4e69642c"
+  },
+  "qutip/core/data/norm.pxd": {
+    "bytes": 834,
+    "git": "ed85c4138b05699edf16767f588b8518dab179a5"
+  },
+  "qutip/core/data/norm.pyx": {
+    "bytes": 9302,
+    "git": "7f3ecb1a1e2c08f58e669cf05e7b6e1259025416"
+  },
+  "qutip/core/data/permute.pxd": {
+    "bytes": 276,
+    "git": "1ac9a33500cd3cf88649fdbe04323bc1daf2f237"
+  },
+  "qutip/core/data/permute.pyx": {
+    "bytes": 16362,
+    "git": "dc4517677b0514cbd4b839ef3d975ed3a30a8db1"
+  },
+  "qutip/core/data/pow.pxd": {
+    "bytes": 117,
+    "git": "d74b871fd04946ebd8b1e74c8ceadceb155361c2"
+  },
+  "qutip/core/data/pow.pyx": {
+    "bytes": 3557,
+    "git": "7fc6d4568ec90ee5f128357f60c3ebcd9c3b7293"
+  },
+  "qutip/core/data/project.pxd": {
+    "bytes": 98,
+    "git": "07dabb79ca73b248da54d7fa4a73b41243839996"
+  },
+  "qutip/core/data/project.pyx": {
+    "bytes": 7508,
+    "git": "7ac411eb0a9413ee000d31e9ce7ebcaa757b4380"
+  },
+  "qutip/core/data/properties.pxd": {
+    "bytes": 436,
+    "git": "f7913cae678a3fa3006b2781d31e6ffa5a16d615"
+  },
+  "qutip/core/data/properties.pyx": {
+    "bytes": 20010,
+    "git": "e3a82637e174a2e7dd9542915772f8a388e45156"
+  },
+  "qutip/core/data/ptrace.pxd": {
+    "bytes": 256,
+    "git": "6689bafaec1efe5f8425de814230bcc181b7cbee"
+  },
+  "qutip/core/data/ptrace.pyx": {
+    "bytes": 9185,
+    "git": "00765608c7943dc57acf07f7d2fa4367223234c0"
+  },
+  "qutip/core/data/reshape.pxd": {
+    "bytes": 661,
+    "git": "e8118b3495a20e7b17d8d8683d28d813b019f387"
+  },
+  "qutip/core/data/reshape.pyx": {
+    "bytes": 10501,
+    "git": "daec00827254889813fa17b55f10408189f485c8"
+  },
+  "qutip/core/data/solve.py": {
+    "bytes": 6767,
+    "git": "db7abcafec226cf3630ddcb8a0c450ccb04c5624"
+  },
+  "qutip/core/data/src/intdtype.h": {
+    "bytes": 45,
+    "git": "f88c65f952abafb598fda5163940b2b318628591"
+  },
+  "qutip/core/data/src/matmul_csr_vector.hpp": {
+    "bytes": 839,
+    "git": "7d0da15f3eff2d79402b3f6675750de17363b0cf"
+  },
+  "qutip/core/data/src/matmul_diag_vector.hpp": {
+    "bytes": 657,
+    "git": "f8e79aa6240fa2cbce593f315223516336fe0aa7"
+  },
+  "qutip/core/data/tidyup.pxd": {
+    "bytes": 331,
+    "git": "c1c6acc264d0c64322ab86bbf0e810f4fc04692f"
+  },
+  "qutip/core/data/tidyup.pyx": {
+    "bytes": 4819,
+    "git": "ee9d7c8dc7999c4230130387cb75cbe6d214e29e"
+  },
+  "qutip/core/data/trace.pxd": {
+    "bytes": 457,
+    "git": "cf2ef7564113775c95b3fa3da7746a12c894f9cb"
+  },
+  "qutip/core/data/trace.pyx": {
+    "bytes": 4374,
+    "git": "3460424de12023706b06e9b7b4149e974bcc94c0"
+  },
+  "qutip/core/dimensions.py": {
+    "bytes": 27132,
+    "git": "1eb9a7c57ff31c1409c47185484b364f59942653"
+  },
+  "qutip/core/expect.py": {
+    "bytes": 3434,
+    "git": "30ee81c30a5bc557abb9c6ddaeb457cf872ea042"
+  },
+  "qutip/core/numpy_backend.py": {
+    "bytes": 934,
+    "git": "ad8516c526f6b9205ca544ee123d2ce4ad0bf300"
+  },
+  "qutip/core/operators.py": {
+    "bytes": 35054,
+    "git": "773d3aaa6c07d94c0565397af469c9ce3d6f0ded"
+  },
+  "qutip/core/options.py": {
+    "bytes": 8687,
+    "git": "a100d574dc22535309c7f1d5ffda816968966bd9"
+  },
+  "qutip/core/qobj.py": {
+    "bytes": 67848,
+    "git": "a9f1e6cd40f0ccf696c4b1bfce31940f928ca4f5"
+  },
+  "qutip/core/states.py": {
+    "bytes": 38584,
+    "git": "bae68d87c8da07184d98b8cb70229fb1129d1083"
+  },
+  "qutip/core/superoperator.py": {
+    "bytes": 17528,
+    "git": "706c2826b72aaf7a837d9359cd8abe8075471d04"
+  },
+  "qutip/core/tensor.py": {
+    "bytes": 16808,
+    "git": "836d74979fca90010ad8ba73feaabe09fa9b6f8e"
+  },
+  "qutip/settings.py": {
+    "bytes": 9370,
+    "git": "377370600f41dbfd5740ed48ecd33a4ad8602199"
+  },
+  "qutip/solver/__init__.py": {
+    "bytes": 603,
+    "git": "9725b3855ca5065eaf473bb9dadda7f5eb64605f"
+  },
+  "qutip/solver/_feedback.py": {
+    "bytes": 4542,
+    "git": "2d80d9ff16e732e108c8c7d7900402898be233f1"
+  },
+  "qutip/solver/integrator/__init__.py": {
+    "bytes": 112,
+    "git": "987cfcd545ed37dc05d5412a747db2b5375f98dd"
+  },
+  "qutip/solver/integrator/integrator.py": {
+    "bytes": 7438,
+    "git": "f9c2598e1700b873fde034688f7ee98f46e6c27d"
+  },
+  "qutip/solver/integrator/scipy_integrator.py": {
+    "bytes": 18105,
+    "git": "7f7cf75cc1913467f69e71fa187686b2a5f83ea1"
+  },
+  "qutip/solver/options.py": {
+    "bytes": 3123,
+    "git": "207fa8973733853405744a15d3cc98f4691e1c1c"
+  },
+  "qutip/solver/result.py": {
+    "bytes": 12320,
+    "git": "96b945dc93ec9d3a653aa8c3ad2071c94cb8dec3"
+  },
+  "qutip/solver/sesolve.py": {
+    "bytes": 9077,
+    "git": "50e9f1f39ca49e7ec499d996234a95a8a5072c87"
+  },
+  "qutip/solver/solver_base.py": {
+    "bytes": 19964,
+    "git": "35823067820a761ad485da625802a4de765c2b2b"
+  },
+  "qutip/typing.py": {
+    "bytes": 1019,
+    "git": "88186d72bbf94da5620e11d579bb8b515d6b7d6b"
+  },
+  "qutip/ui/__init__.py": {
+    "bytes": 35,
+    "git": "d9fdd46838bed2cc59fccacd89536e0c0a298855"
+  },
+  "qutip/ui/progressbar.py": {
+    "bytes": 6275,
+    "git": "314a7e056a87cb30356f3d7322379a70c0ad33e1"
+  },
+  "qutip/utilities.py": {
+    "bytes": 30001,
+    "git": "52ceaa55fd85cf757ae10991fb7205f7db287370"
+  },
+  "setup.py": {
+    "bytes": 11644,
+    "git": "78312b55041a645add0a7f2d1c523deff8bb2a12"
+  },
+  "VERSION": {
+    "bytes": 6,
+    "git": "91ff57278e37ef9cecfeaea47f0d77966799af28"
+  },
+  "qutip/core/data/src/matmul_csr_vector.cpp": {
+    "bytes": 8196,
+    "git": "b7fe26ab9f423b4b24ad1c57a5c1b564a8e86bd0"
+  },
+  "qutip/core/data/src/matmul_diag_vector.cpp": {
+    "bytes": 3024,
+    "git": "fbbf370b2ea0785d4fd359b0a044cf5b9de20dfc"
+  }
+}
