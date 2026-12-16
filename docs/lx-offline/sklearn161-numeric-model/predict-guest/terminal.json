@@ -1,0 +1,48 @@
+{
+  "scope": "lx_project_sklearn161_nb_numeric_handoff",
+  "kind": "predict",
+  "model_sha256": "5c7a1b95a3031c28187c332be9a26a675cde21de906637ce5a98a92530a0cee1",
+  "entry_module": "lx_model",
+  "hosted": false,
+  "fuel_cap": 650000000,
+  "input_sha256": "5013a317f7a2a972c7e1fc8d84894aa622cb7c76e5f74f0d9e2bb0d7c05a6e57",
+  "project_sha256": "3ac6c2898420bfa373b11c791354a9de58f51866cfc61a6961fe0cd0e7e2d085",
+  "project_bytes": 174934,
+  "dependencies_sha256": "99803bfd5f642efb2cf9c1ae5aca4925bb4343d18726683842c14adc8ff34cb0",
+  "fixed_sha256": "0cb03048d8ce4993c9b199e3dc2a7ce7713e8687c1040bc99e1e7845db2fcb32",
+  "stdlib_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+  "loader_sha256": "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83",
+  "node": "v24.24.0",
+  "runner_sha256": "74d7c5d278f94e72e8ac6c3bbd9b60d3c0c52fe4c37d6c9a02dd9415b0db2500",
+  "wasm_sha256": "5d2b525eb6ec60ec7263447df6faa4b29b3d5e954d9b11d55a59bb0bfffa4122",
+  "status": "COMPLETED",
+  "guest_count": 1,
+  "verification": {
+    "labels": [
+      -3,
+      -3,
+      2,
+      9,
+      9,
+      9,
+      2,
+      -3
+    ],
+    "max_abs_error": 6.661338147750939e-16,
+    "observed_model_sha256": "5c7a1b95a3031c28187c332be9a26a675cde21de906637ce5a98a92530a0cee1",
+    "posterior_cells": 24
+  },
+  "guest_wall_ms": 3728,
+  "stdout_bytes": 666,
+  "stdout_sha256": "d04c152c9483d4a68d1dda96aaf60bd11570cf6b1c779d08d55114e0d41f9913",
+  "result": {
+    "exit_code": 0,
+    "stdout": "{\"kind\":\"predict\",\"model_sha256\":\"5c7a1b95a3031c28187c332be9a26a675cde21de906637ce5a98a92530a0cee1\",\"labels\":[-3,-3,2,9,9,9,2,-3],\"probabilities\":[[0.9999965779056416,3.4220943586517053e-06,2.7743195788622956e-33],[0.6422755423566685,0.3577244576433304,8.034337048821324e-16],[4.097106139803198e-06,0.9999921508344867,3.7520593734097805e-06],[1.8315152320048686e-09,0.4949113597247807,0.505088638443704],[2.2391139607876736e-16,0.0001803636188247243,0.9998196363811749],[5.6815193988798875e-25,6.215619189651462e-08,0.9999999378438088],[5.309804921068001e-10,0.8680115829134434,0.13198841655557622],[0.999839592925633,0.00016040707436695262,6.008646426608004e-27]]}\n",
+    "stderr": "",
+    "termination": null,
+    "fuel_used": 542397908,
+    "language": "site-wasi-python",
+    "runtime": "site_worker",
+    "python_version": "3.15.2"
+  }
+}

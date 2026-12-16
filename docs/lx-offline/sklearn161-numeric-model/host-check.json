@@ -1,0 +1,1 @@
+{"bit_exact_host_posteriors": true, "host_sklearn": "1.8.0", "malformed_model_refusals": 20, "malformed_query_refusals": 6, "model_bytes": 279, "posteriors": {"labels": [-3, -3, 2, 9, 9, 9, 2, -3], "max_abs_error": 6.661338147750939e-16, "observed_model_sha256": "5c7a1b95a3031c28187c332be9a26a675cde21de906637ce5a98a92530a0cee1", "posterior_cells": 24}}

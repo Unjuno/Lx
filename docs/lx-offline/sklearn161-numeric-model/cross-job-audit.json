@@ -1,0 +1,28 @@
+{
+  "cases": 8,
+  "distinct_project_archives": true,
+  "float64_same_values": true,
+  "independent_oracle": {
+    "labels": [
+      -3,
+      -3,
+      2,
+      9,
+      9,
+      9,
+      2,
+      -3
+    ],
+    "max_abs_error": 6.661338147750939e-16,
+    "observed_model_sha256": "5c7a1b95a3031c28187c332be9a26a675cde21de906637ce5a98a92530a0cee1",
+    "posterior_cells": 24
+  },
+  "only_fit_call_in_training_branch": true,
+  "posterior_cells": 24,
+  "status": "PASS",
+  "terminal_sha256": {
+    "predict-guest": "9ca4a8394fa3a80eaa5eda2ea560821857c688bc61e35f12aabbb6f7c57f16ea",
+    "train-guest": "0a155e70c0df4b635e824d44a7c539dba32454c1e28a14980f37384d5a0ab895"
+  },
+  "training_arrays_in_predict_input": false
+}
