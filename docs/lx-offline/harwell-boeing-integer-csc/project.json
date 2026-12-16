@@ -1,0 +1,12 @@
+{
+  "bytes": 10863,
+  "members": {
+    "hbup/__init__.py": "f74a986c1cc31284cc1bca2e54b1a74d4d8632c63805838eb7025da0a4f7673f",
+    "hbup/_fortran_format_parser.py": "aaf1e65e89c74583184dcfac57b4f1470c5daede16459938ae06b09f0725790d",
+    "hbup/hb.py": "3c776aa867a4d8b10861220cf07628824c063851862da1e3262772f0c68ee465",
+    "job.py": "4a520bf849cbd14b03ae3a6f52408a1d08326425e56799f85fcce382491d1562",
+    "scipy-license.txt": "221e59f5e910fd7f94e44f0dac77436a11338c285c6346232e4a850a50da0e94",
+    "source.txt": "fd409969d0cd2cf1268acdc766e29ffefd2b8efd6434a68d42eb12d6b5766347"
+  },
+  "sha256": "efe70352ee58ab25a07afaed2826e883298caa0140e5fcf8fe5fd07203db0eb2"
+}
