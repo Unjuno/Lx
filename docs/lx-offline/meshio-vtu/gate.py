@@ -1,0 +1,146 @@
+"""One-shot offline v35 assay. Default: inspect only, no Wasm compilation or guest."""
+import argparse
+from datetime import datetime, timezone
+import gzip
+from hashlib import sha256
+import io
+import json
+import os
+from pathlib import Path
+import subprocess
+import tarfile
+import tempfile
+import time
+
+ROOT = Path(__file__).resolve().parent
+TAR = "ed91adfd37beb88864d5f6864959e85c33d423a8b3f1378bbbdddf2d86eada2f"
+PINS = {
+    "python315-metered.wasm": "fc6351db24627f44399f1565612c1ee4438c9241468026a4c73372dfb347a096",
+    "python315.zip": "ecb7536bb21eaab4a11e80769e33ee4a91b891d0a6e666db33e51cfadb02f1db",
+    "site-wasi-runtime.mjs": "d000e0e974afead7125cbe76add16d98d147260ebcd7d2fd5c8b19a30ee4dbe9",
+    "project.zip": "642ef78794107a42eaf94ea9f44ebd1000ac608c19988feedd35d695e6a6dcb7",
+    "probe.py": "9ec25298cc307a92d393388495e730463d6d542728b430b78f10128eb22f00c5",
+    "oracle.py": "78b2fd0f5f2661aa5060f206c01900e96349b31ef00dc1389a7e29af3baab8e9",
+}
+NODE = """
+import {readFileSync as read} from 'node:fs';
+import {createWasiRunner} from './site-wasi-runtime.mjs';
+const run = createWasiRunner(new WebAssembly.Module(read('python315-metered.wasm')), read('python315.zip'));
+const result = run(read('probe.py', 'utf8'), {
+    projectFiles: [{name: 'project.zip', data: read('project.zip')}], fuel: 650000000
+});
+process.stdout.write(JSON.stringify(result));
+"""
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def static_check(wasm):
+    s = io.BytesIO(wasm)
+
+    def leb():
+        value = 0
+        for shift in (0, 7, 14, 21, 28):
+            b = s.read(1)[0]
+            value |= (b & 127) << shift
+            if b < 128:
+                return value
+        raise ValueError("bad LEB")
+
+    require(s.read(8) == b"\0asm\1\0\0\0", "bad WASM header")
+    names, imports, memory = {}, 0, None
+    while ident := s.read(1):
+        n = leb()
+        end = s.tell() + n
+        if ident == b"\2":
+            for _ in range(leb()):
+                require(s.read(leb()) == b"wasi_snapshot_preview1", "non-WASI import")
+                s.read(leb())
+                require(leb() == 0, "non-function")
+                leb()
+                imports += 1
+        elif ident == b"\5":
+            memory = [leb(), leb(), leb(), leb()]
+        elif ident == b"\7":
+            for _ in range(leb()):
+                name = s.read(leb()).decode()
+                names[name] = leb()
+                leb()
+        s.seek(end)
+    require(memory == [1, 1, 640, 1536] and imports == 42, "memory/import gate")
+    require([names[n] for n in ["_start", "memory", "__l1_remaining"]] == [0, 2, 3], "exports")
+
+
+def stage(archive):
+    require(sha256(archive.read_bytes()).hexdigest() == TAR, "wrong v35 archive")
+    content = {f: (ROOT / f).read_bytes() for f in ("probe.py", "project.zip", "oracle.py")}
+    shim = ["shim/package.json"] + ["shim/dist/" + f + ".js" for f in
+            ("strace", "fs_opfs", "fs_mem", "fd", "wasi", "index", "debug", "wasi_defs")]
+    with tarfile.open(archive) as tar:
+        for name in ["python315-metered.wasm", "stdlib.bin", "site-wasi-runtime.mjs", *shim]:
+            content[name] = tar.extractfile("dist/server/wasi/" + name).read()
+    content["python315.zip"] = gzip.decompress(content.pop("stdlib.bin"))
+    for name, digest in PINS.items():
+        require(sha256(content[name]).hexdigest() == digest, "wrong " + name)
+    require(len(content["probe.py"]) <= 16384 and len(content["project.zip"]) <= 262144, "project size")
+    require(max(len(content[k]) for k in ("python315-metered.wasm", "python315.zip")) <= 32 << 20, "ABI size")
+    static_check(content["python315-metered.wasm"])
+    return content
+
+
+def journal(path, data):
+    with path.open("x") as stream:
+        json.dump(dict(data, utc=datetime.now(timezone.utc).isoformat()), stream, sort_keys=True, indent=2)
+        stream.write("\n")
+        stream.flush()
+        os.fsync(stream.fileno())
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("archive", type=Path)
+    parser.add_argument("--run", action="store_true")
+    args = parser.parse_args()
+    content = stage(args.archive)
+    report = dict(scope="offline-v35-meshio-vtu", sha256=PINS, archive=TAR,
+                  runner=sha256(Path(__file__).read_bytes()).hexdigest(),
+                  fuel_cap=650000000, max_memory_mib=96, initial_memory_mib=40,
+                  stdout_cap=4000, stderr_cap=2000)
+    if not args.run:
+        print(json.dumps(dict(report, state="preflight", instances=0), sort_keys=True))
+        return
+    start, end = ROOT / "started.json", ROOT / "terminal.json"
+    require(not start.exists() and not end.exists(), "prior receipt; do not rerun")
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        for name, blob in content.items():
+            path = work / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(blob)
+        journal(start, dict(report, state="pending_or_started"))
+        stamp = time.monotonic()
+        p = subprocess.run(["node", "--input-type=module", "-"], input=NODE, text=True,
+                           cwd=work, capture_output=True, timeout=90, check=True)
+        elapsed = time.monotonic() - stamp
+        result = json.loads(p.stdout)
+        passed = (result["exit_code"] == 0 and result["termination"] is None and
+                  not result["stderr"] and not p.stderr and 0 < result["fuel_used"] <= report["fuel_cap"]
+                  and len(result["stdout"].encode()) <= report["stdout_cap"])
+        audit = None
+        if passed:
+            q = subprocess.run(["python3", "-IB", "oracle.py"], cwd=work, capture_output=True,
+                               input=result["stdout"], text=True)
+            passed = q.returncode == 0
+            audit = json.loads(q.stdout) if passed else q.stderr[-1200:]
+        receipt = dict(report, state="terminal", instances=1, **result, elapsed_s=elapsed,
+                       oracle=audit, verified=passed, started_sha256=sha256(start.read_bytes()).hexdigest())
+        journal(end, receipt)
+        print(json.dumps(receipt, sort_keys=True))
+        require(passed, "guest or oracle unsuccessful; inspect terminal.json")
+
+
+if __name__ == "__main__":
+    main()
