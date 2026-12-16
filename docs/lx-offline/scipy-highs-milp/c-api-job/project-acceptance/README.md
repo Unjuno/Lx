@@ -1,0 +1,7 @@
+# Project CLI acceptance: a new blending LP
+
+The [offline project CLI](../PROJECT-JOBS.md) accepts this two-variable bounded LP, not a replay of the freight cases. Minimize `3x+2y` with `x+2y>=7`, `3x+y>=8`, and each variable in `[0,8]`. At the intersection, `(x,y)=(9/5,13/5)` yields `53/5`. The independent rational dual multipliers `(3/5,4/5)` are nonnegative, exactly reproduce both objective coefficients, and give the lower bound `(3/5)·7+(4/5)·8=53/5`.
+
+The [model](blend.json) and [proof](blend.certificate.json) have SHA-256 `c26245b63cdb9e0003e35e98d8bc6d8b7df1990796cbef6cc7b7f187139f6e03` and `4f27c5724d2868665c2624968f96c30d81b25fdaea9e26001167a2cc84f4b5fd`. The positively authenticated frame is 188 bytes, SHA-256 `7ab86b41c114c97fda3d5c496935e95ebd6ddb2850748c4da82fb1a5962d8346`. The runtime and launcher use the existing admitted exact bytes. Actual preflight instantiated no guest and a fresh request ID was staged without a claim. The independent preflight returned bound `53/5`.
+
+For an authorized real CLI acceptance, run once, wait for a terminal, then run the read-only `result` command twice in separate processes. Require both recovered outputs and exact-certificate reports to agree, and the persistent claim, guest START, terminal and stdout identities to remain unchanged. Never replay the run under a different ID to conceal uncertainty. No deployment, network use, or solver changes are involved.
