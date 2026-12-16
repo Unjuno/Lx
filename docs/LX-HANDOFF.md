@@ -6,6 +6,7 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 
 - **Owner:** Unjuno. **Implementation responsibility:** the current LX maintainer. Keep one writer for each change and a separate reviewer for native-link and numerical acceptance evidence.
 - **Purpose:** recover legacy scientific workloads in LX without a separate Linux execution backend. Track usable API workflows, not only import counts. Validate on an identified WASM/stdlib pair and distinguish offline tests from hosted deployment.
+- [114-distribution legacy audit](lx-offline/legacy-coverage-audit/README.md): 16 exact-version scoped WASI workflows, 8 different-version or scoped substitute workflows, 90 unverified on the pinned main. Next priority is uncovered authentic dependencies, not more fixtures in already covered libraries.
 - [Verified work and coverage snapshot](https://github.com/Unjuno/Lx/tree/4dc75da89dade6f1db636a8d52b55b6fcc14a08a/sites/l1/offline-expansion/continuous) is the immutable starting point for staged integration. It is not a dependency on a moving development branch.
 - Merge small reviewed changes into main, starting with documentation, usable offline workflows and their evidence. Do not merge the whole divergence or change deployment/configuration as a side effect. Update this page in every batch that changes what the next maintainer should do.
 
@@ -171,6 +172,10 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 - [LightGBM missingness-shift canary](lx-offline/lightgbm-ranking-preflight/MISSINGNESS-SHIFT-CANARY.md): synthetic aggregate AUC 3/4 fails to reveal a shifted cohort AUC 0 versus stable AUC 1. Independently checked with tie-aware ranks in one bounded offline guest. Not a production finding or general fairness claim.
 - [ASE Cube conservative reduction](lx-offline/ase-cube-conservative-coarsening/README.md): genuine direct Cube reader, bounded writer, exact integrated density 357/16 and matching triclinic cell and atoms. Two failed starts are retained; one corrected run passed and a stock ASE reader verified the saved bytes without replay.
 - [SymPy CAD spline](lx-offline/sympy-cad-spline/README.md): genuine cubic B-spline positions/tangents and rational verification of continuity from either side of two interior knots. Five samples and explicit invalid input refusals in one ordinary offline job.
+
+- [SCS unbounded outcome](lx-offline/scs-data-socp/RECESSION.md): one genuine authenticated offline guest distinguishes an unbounded objective from failure or infeasibility. It returns a descent direction, not an optimizer; independent feasible anchor and row/cone tests certified the result. The pre-compiler no-start attempt is retained.
+- [Typed ComplementNB scoring and recovery](lx-offline/typed-cnb-sklearn161/README.md): the fit cannot see held-out labels. One genuine offline guest passed 33 independent checks, AP 34/45 and AUC 2/3; checksum recovery passed with eight refusal cases. No cross-job storage or production claim.
+- [Repairable-equipment reliability](lx-offline/repairable-reliability/README.md): typed rate input, original NumPy/SciPy and independent Decimal/Fraction references for six first-failure cases. Five typed results were read back, and unreachable failure has no finite mean. One bounded offline job, no raw output on main.
 
 These are source, recipes and receipts on GitHub; no hosted Sites rollout is implied.
 
