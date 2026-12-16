@@ -1,0 +1,1 @@
+{"mode": "ASE-Cu-EMT-shear", "model_sha256": "0010a940cdfeb56ab5b1a0df23a97ea27c3cc42af54f23d259e0a896f2624ed1", "request": {"argv": ["0010a940cdfeb56ab5b1a0df23a97ea27c3cc42af54f23d259e0a896f2624ed1"], "entry_module": "main", "project_id": "14ffb4f59cda3bdda0c3fee094ac16eb6f0bbc585234ec328c35b3267bee02e9", "request_id": "ase-periodic-copper-emt-shear"}}
