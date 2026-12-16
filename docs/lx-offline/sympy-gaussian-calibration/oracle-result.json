@@ -1,0 +1,1 @@
+{"exact":[{"expectation":"2","variance":"7","covariance_x":"0","covariance_y":"-1"},{"expectation":"13","variance":"324","covariance_x":"3","covariance_y":"36"}],"numeric_rule":"3x3 Gaussian moment quadrature","invalid_scale_refused":true}
