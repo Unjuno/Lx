@@ -1,0 +1,9 @@
+{
+  "stage": 1,
+  "series": "lightgbm-providers-1797398543964",
+  "delivery": "private-library-exact-pinned-v0",
+  "sha256": "7035bf3a2ac00a54ed101b9be99be82b329654b7cf8e41a08263a6fc93659fdb",
+  "bytes": 6609839,
+  "cmp": "identical",
+  "state": "verified"
+}
