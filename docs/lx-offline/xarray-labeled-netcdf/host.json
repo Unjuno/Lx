@@ -1,0 +1,106 @@
+{
+  "invalid_labels_rejected": 2,
+  "native": {
+    "deflate": 1,
+    "fill": -9999,
+    "level": 4,
+    "netcdf": "4.9.3 of Feb 14 2025 11:24:29 $",
+    "sha256": "0f8d5ca8f0478f4eb2b78261f95d70b3fadadcb32114905678f072c69b423a85",
+    "shuffle": 1,
+    "variables": {
+      "depth": [
+        5,
+        20,
+        40,
+        70
+      ],
+      "hour": [
+        0,
+        6,
+        12,
+        18,
+        24
+      ],
+      "temperature": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        6,
+        7,
+        8,
+        10,
+        -9999,
+        2,
+        3,
+        4,
+        -9999,
+        -9999,
+        -2,
+        -1,
+        0,
+        4,
+        -9999
+      ]
+    }
+  },
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "result": {
+    "backend": "h5netcdf/Pyfive",
+    "count": [
+      0,
+      3,
+      2
+    ],
+    "depths": [
+      70,
+      20,
+      40
+    ],
+    "dtypes": [
+      "int64",
+      "float64",
+      "float64"
+    ],
+    "encoding": "NetCDF4 + shuffle + DEFLATE",
+    "hours": [
+      24,
+      6,
+      18
+    ],
+    "mean": [
+      null,
+      3.0,
+      7.0
+    ],
+    "raw_sha256": "0f8d5ca8f0478f4eb2b78261f95d70b3fadadcb32114905678f072c69b423a85",
+    "selected": [
+      [
+        null,
+        -1.0,
+        4.0
+      ],
+      [
+        null,
+        7.0,
+        10.0
+      ],
+      [
+        null,
+        3.0,
+        null
+      ]
+    ],
+    "total": [
+      null,
+      9.0,
+      14.0
+    ],
+    "unit": "degC"
+  },
+  "selected_cells": 180,
+  "selectors": 24,
+  "xarray_commit": "2f3339b20e6ea0e856a0b89a2c75b00ad275f080"
+}
