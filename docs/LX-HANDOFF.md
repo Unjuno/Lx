@@ -154,6 +154,11 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 - [Diagonal Gaussian mixture](lx-offline/gmm-sklearn161/README.md): genuine scikit-learn 1.6.1, six held-out points and 33 Decimal comparisons, symmetric midpoint posterior and a nuisance-only density shift. Unregularized singular covariance was refused. One 3.502-second offline guest; fixed bounded scope.
 - [Measured spectral moments](lx-offline/spectral-moments/README.md): original SciPy Simpson on six fixed spectra. An independent rational oracle verified band power, centroid and RMS width, and distinguished zero power from a grid with insufficient support. One 2.249-second ordinary offline guest.
 
+- [Symbolic principal values](lx-offline/sympy-principal-invariants/README.md): original SymPy Gröbner elimination and real roots; distinct roots, multiplicity two, and independently certified absence of real solutions. One ordinary offline job with identical repeated result reads.
+- [Harwell–Boeing typed sparse data](lx-offline/harwell-boeing-csc/README.md): original SciPy fixed-width I/O, stored zero distinct from empty columns, and exact row product with independent desktop SciPy readback. One 2.889-second ordinary offline job; raw output withheld from main.
+- [SCS power cone](lx-offline/scs-power-cone/README.md): original direct SCS capacity optimization with expected exact solution 8. One standalone 218.255 ms offline run with signed primal and dual cone constraints and an independent residual certificate.
+- [LightGBM operating threshold](lx-offline/lightgbm-ranking-preflight/BINARY-OPERATING-THRESHOLDS.md): original binary boosting across one and three rounds. Held-out probabilities, confusion counts, losses and same-guest reload match independent checks on a fixed synthetic fixture; not a recommendation or generalization guarantee.
+
 These are source, recipes and receipts on GitHub; no hosted Sites rollout is implied.
 
 ## Safe recovery
