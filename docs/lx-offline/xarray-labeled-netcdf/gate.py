@@ -12,7 +12,7 @@ import time
 
 R=Path(__file__).resolve().parent
 PINS = {
-    "dependencies.zip": "f767b1582c32fef874879947e952afbeb70a46f9e690604fb36d62599ab2c6b9",
+    "dependencies.zip": "4cec37c80a550d93f33ae42e1253ec8d62fc5b48d76f8f4a1459747c723e79b0",
     "project.zip": "3930e512c8a5371682e0f80e4fc415147dffda2022c3d67a3f3d304be3d2f17c",
     "python315-metered.wasm": "b8a646b5fba1e48be1a91c1b3b3708f46ed53431e0f0a2fecb2e0a8750742806",
     "python315.zip": "f70662709806968cf17f65d877165959ad9269e11d9bbd4f35ba38221d1880b5",
@@ -121,7 +121,7 @@ def main():
     if args.run != (args.journal is not None):
         parser.error("--run and --journal must be paired")
     data=load(args.runtime)
-    report=dict(scope="offline-xarray-labeled-netcdf-bounded-mmap",sha256=PINS,
+    report=dict(scope="offline-xarray-labeled-netcdf-mmap-numpy-metadata",sha256=PINS,
                 runner=sha256(Path(__file__).read_bytes()).hexdigest(),
                 max_memory_mib=96,initial_memory_mib=40,fuel_cap=650000000,stdout_cap=4000,stderr_cap=2000)
     if not args.run:

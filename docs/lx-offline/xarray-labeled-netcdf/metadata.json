@@ -1,0 +1,11 @@
+{
+  "added": {
+    "bytes": 6635,
+    "path": "numpy-2.5.4.dist-info/METADATA",
+    "sha256": "e2b909d6a37d76c2bc130f528d7fed0c517322bce16dc7846b6a6df30e200403"
+  },
+  "bytes": 171546,
+  "sha256": "4cec37c80a550d93f33ae42e1253ec8d62fc5b48d76f8f4a1459747c723e79b0",
+  "unchanged_dependency_members": 28,
+  "unchanged_numpy_modules": 181
+}

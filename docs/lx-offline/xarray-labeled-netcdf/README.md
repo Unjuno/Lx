@@ -1,6 +1,6 @@
 # Select and summarize labeled NetCDF4 data with xarray
 
-**Status: original guest failed at pandas import. A repaired candidate passes host verification and static admission only; no repaired guest has started.**
+**Status: the public-recovery WASI job passed after two separately documented import failures. Scope is one bounded coordinate-analysis workflow, not a Sites release.**
 
 The host test in [probe.py](probe.py) opens a compressed NetCDF4 temperature field through the **actual xarray** `open_dataset` API with `engine="h5netcdf"` and the read-only Pyfive backend. It selects three depth labels and three hour labels in a deliberate, non-storage order, then computes count, arithmetic mean, and an arithmetic sum used for checking the reduction.
 
@@ -28,7 +28,34 @@ The first publicly recovered guest [started](diagnostics/mmap/receipts/started.j
 
 That receipt is kept intact. [mmap_bridge.py](mmap_bridge.py) creates a separate candidate from the pinned original ZIP. It checks the [official pandas 3.1.0 sdist](https://pypi.org/project/pandas/3.1.0/) and carries the donor's existing [zstd patch](donor-pandas-zstd.patch). The **three** original pandas I/O modules are recovered from source, checked against the donor's exact PEP 552 source hashes, then changed only to make the optional POSIX `mmap` import conditional. Ordinary byte reads proceed without mmap; workflows that actually request memory-mapped or parallel CSV reads fail explicitly. No module stub, library substitute, or filesystem capability is added. The [host audit](mmap-host.json) checks all **4,365 unmodified ZIP members** byte for byte and exercises the normal and rejected branches from the actual transformed source.
 
-The [new admission](mmap-admission.json) pins the 23,662,355-byte repaired ZIP, SHA-256 `f70662709806968cf17f65d877165959ad9269e11d9bbd4f35ba38221d1880b5`. Native WASM, loader, both mounts, scientific probe input, and resource ceilings are unchanged; the repaired probe also checks the explicit mmap refusal in a guest. An admission with `instances: 0` is not a successful xarray run.
+The [new admission](mmap-admission.json) pins the 23,662,355-byte repaired ZIP, SHA-256 `f70662709806968cf17f65d877165959ad9269e11d9bbd4f35ba38221d1880b5`. Native WASM, loader, both mounts in that first repair, scientific probe input, and resource ceilings are unchanged; the repaired probe also checks the explicit mmap refusal in a guest. An admission with `instances: 0` is not a successful xarray run.
+
+## Second terminal and exact NumPy metadata repair
+
+The optional-mmap candidate [started](diagnostics/numpy-metadata/receipts/started.json) and [terminated](diagnostics/numpy-metadata/receipts/terminal.json) after **417,282,212 fuel**, exit 1 without a trap. It crossed the pandas import barrier and entered genuine xarray, but xarray's version check raised `PackageNotFoundError: No package metadata was found for numpy`. It produced no numerical stdout. This was a new candidate after the first known terminal, not a replay of an unknown run.
+
+The underlying NumPy modules were already present. [numpy_metadata.py](numpy_metadata.py) checked all **181 NumPy package files byte for byte** against the official donor, then copied only its exact 6,635-byte `numpy-2.5.4.dist-info/METADATA` entry. It did not substitute NumPy, change a native module, or edit xarray. [Host verification](metadata-host.json) confirms the exact old dependency members stayed unchanged and the archive-scoped metadata now resolves NumPy 2.5.4. The [new admission](metadata-admission.json) was initially admitted with `instances: 0`; the separately approved measurement is below.
+
+## Recorded offline guest result
+
+[Start](receipts/started.json) → [terminal](receipts/terminal.json). Exactly one instance using the **publicly recovered** bytes, exit `0`, empty stderr, 572,082,519 / 650,000,000 fuel and 6.059022 s including Node startup. Linear memory was capped at 96 MiB (40 MiB initial; no peak measurement). The 465-byte stdout carries the original typed JSON. The package versions in that guest were xarray 2026.9.0, pandas 3.1.0, NumPy 2.5.4, h5netcdf 1.8.3 and Pyfive 1.2.0.
+
+```text
+SHA-256
+started  f08e1ff891fbb39247f95783fe3eee702ae3d40bd7170c32dbfb8e2de6bc5259
+terminal 6749f505875947cd3d5f83c444c5547891021f20941d512610c52513a5288ea3
+stdout   9f268e42d9739bc3fa4d0846e05f4ad4e543757fa31068e73967b0ffefe1fe9a
+```
+
+Recheck the saved result without a guest or any third-party Python libraries. From this directory:
+
+```sh
+python3 -IB -c 'import json; print(json.load(open("receipts/terminal.json"))["stdout"],end="")' | python3 -IB oracle.py
+```
+
+The independent verifier checked all nine cells in caller-selected order and the integer count / floating mean / floating sum arrays. All values agree with the native fixture and the host reference, while package versions for the host and guest are recorded separately. Zero valid samples stay missing in mean and sum, rather than turning into zero. No Sites deployment is involved.
+
+The guarded byte-stream path also ran in the guest, and a request for `memory_map=True` was explicitly refused. [Negative controls](mutation_check.py) rejected [16 changes](mutation-result.json) to coordinates, values, data types, or missingness in the saved stdout.
 
 ## Reproduce this candidate from GitHub, without starting a guest
 
@@ -71,7 +98,13 @@ for member in python315-metered.wasm site-wasi-runtime.mjs project.zip dependenc
 done
 python3 -IB mmap_bridge.py "$work/runtime/python315.zip" "$pandas_3_1_0_sdist" \
   donor-pandas-zstd.patch "$work/mmap-runtime/python315.zip"
-python3 -IB gate.py "$work/mmap-runtime"
+mkdir "$work/current-runtime"
+for member in python315-metered.wasm python315.zip site-wasi-runtime.mjs project.zip shim; do
+    cp -a "$work/mmap-runtime/$member" "$work/current-runtime/"
+done
+python3 -IB numpy_metadata.py "$work/current-runtime/python315.zip" "$work/mmap-runtime/dependencies.zip" \
+  "$official_wheel" "$work/current-runtime/dependencies.zip"
+python3 -IB gate.py "$work/current-runtime"
 ```
 
-The two original LX archives are an alternative to public recovery: replace `--public-basis "$work/basis"` with `--archives "$v50_archive" "$v35_archive"`. Both paths yielded identical runtime manifests (SHA-256 `c1e39ed2ca6ab7b1331f13998394d86520cfe100d8fb5ba7df98ff48dfb0154f`). The base and repaired admission receipts show `instances: 0`, which verifies hashes and a fixed 96 MiB cap but does not show a calculation. Any separate approved run requires Node v24.24.0 and `--run --journal /new/durable/directory`. Never retry an unresolved start.
+The two original LX archives are an alternative to public recovery: replace `--public-basis "$work/basis"` with `--archives "$v50_archive" "$v35_archive"`. Both paths yielded identical runtime manifests (SHA-256 `c1e39ed2ca6ab7b1331f13998394d86520cfe100d8fb5ba7df98ff48dfb0154f`). The base, mmap-only and current admission receipts show `instances: 0`, which verifies hashes and a fixed 96 MiB cap but does not show a calculation. Any separate approved run requires Node v24.24.0 and `--run --journal /new/durable/directory`. Never retry an unresolved start.
