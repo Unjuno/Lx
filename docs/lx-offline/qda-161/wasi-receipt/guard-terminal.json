@@ -1,0 +1,12 @@
+{
+  "scope": "lx_project_sklearn161_qda",
+  "remote_intent": "bc3d0f6d460bc9f1003697d3bc5f01402de61dbd",
+  "memory_available_bytes": 7203127296,
+  "scratch_available_bytes": 1977622528,
+  "wasm_sha256": "5d2b525eb6ec60ec7263447df6faa4b29b3d5e954d9b11d55a59bb0bfffa4122",
+  "project_sha256": "732cfbdccec97ead871db5b6b94ba3084ea1951577e1a18475cacb100da0f4c2",
+  "one_shot": true,
+  "hosted": false,
+  "exit_code": 0,
+  "guest_terminal_present": true
+}
