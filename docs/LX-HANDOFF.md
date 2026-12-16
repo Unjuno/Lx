@@ -82,6 +82,12 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 - [SciPy heat-flux inverse](lx-offline/heat-flux-inverse/README.md): original bracketed root finder, seven independently checked SI cases including small increments, explicit endpoint and no-solution statuses. One 2.515-second offline guest.
 - [scikit-learn weighted Ridge](lx-offline/sklearn161-weighted-ridge/README.md): original two-target SVD implementation on exactly rank-deficient features, with distinct positive target penalties. All 56 independent rational checks across coefficients, objectives and held-out predictions passed; 3.838 seconds in one offline guest. Scoped synthetic fixture.
 
+- [OSQP data-only diagonal QP](lx-offline/osqp-user-qp/README.md): positive diagonal Hessian, finite boxes, one budget equality and bounded stdin; one authenticated fixture certified independently at optimum −2 within a verified tolerance, 232.779 ms. No arbitrary Hessian or hosted API claim.
+- [Bounded LambdaRank user data](lx-offline/lightgbm-ranking-preflight/RANK-USER-DATA.md): strict query holdout and authenticated portable model. Separate offline fit and same-table reload reproduced scores, leaves and held-out NDCG independently. New unlabeled inference is a separate test, and no external-quality claim follows.
+- [Typed ARFF](lx-offline/arff-typed-split-summary/README.md): SciPy reader with a bounded compatibility adaptation; preserves category order, observed zero, missing, unknown and empty cases. Independent grammar and unmodified desktop SciPy read the output from a 1.779-second guest.
+- [ASE spin DOS](lx-offline/ase-spin-dos-project/README.md): exact Gaussian density-of-states postprocessing from supplied levels, 27 samples and analytic moments independently checked. One passing 3.237-second guest; an earlier import failure is preserved. No electronic-structure solve.
+- [Streaming sklearn GaussianNB](lx-offline/sklearn161-stream-gnb/README.md): original `partial_fit` on three bounded batch partitions, independent online weighted moments and 117 checks. One 4.117-second offline guest. No arbitrary incremental model claim.
+
 These are source, recipes and receipts on GitHub; no hosted Sites rollout is implied.
 
 ## Safe recovery
