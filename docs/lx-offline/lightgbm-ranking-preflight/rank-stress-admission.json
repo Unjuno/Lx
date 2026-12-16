@@ -1,0 +1,19 @@
+{
+  "phase": "admit",
+  "instances": 0,
+  "imports": 42,
+  "wasm": "afd877923dbd25e5a692e343a8088d6b662ff853652169f36718caea262f1ddb",
+  "stress_fixture": "354868292330cbe3e2cc45bf87254fc54ca8888a173a2dc98c98550d047d885e",
+  "stress_entry": "645e2fdce1b792160becc86fe85e129cb21798bb446c543053f755cdb0aea41e",
+  "fuel": 130000000,
+  "memory": 100663296,
+  "status": "staged-not-started",
+  "runner": "30f0616914d82b3d3cc4a955478a661b09f65f4e272a5657ec4f3dd0401adf67",
+  "host_only_result": {
+    "host_only": true,
+    "invalid_before_train": 6,
+    "mean_defined_ndcg": 0.7363636171343382,
+    "zero_query": null
+  },
+  "native_guests": 0
+}

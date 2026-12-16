@@ -1,0 +1,74 @@
+{
+  "adapter_rejects": 6,
+  "formula_verified": true,
+  "fuel": 57684554,
+  "invalid_rejected": 7,
+  "metrics": {
+    "k": 4,
+    "mean_ndcg": 0.7363636171343382,
+    "queries": [
+      {
+        "id": "ties",
+        "leaves": [
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "ndcg": 0.7363636171343382,
+        "rank": [
+          "r2",
+          "r1",
+          "r4",
+          "r3"
+        ],
+        "scores": [
+          0.7590166107719611,
+          0.7590166107719611,
+          -0.7073318187183188,
+          -0.7073318187183188
+        ]
+      },
+      {
+        "id": "zero-gain",
+        "leaves": [
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "ndcg": null,
+        "rank": [
+          "z1",
+          "z3",
+          "z2"
+        ],
+        "scores": [
+          -0.7073318187183188,
+          0.7590166107719611,
+          0.7590166107719611
+        ]
+      }
+    ],
+    "undefined_queries": 1
+  },
+  "model_sha256": "cf0d03b1166469253a4273fae8af53b2cf12f1d2d860aeca822ee2613c8760a0",
+  "native_rank_nan_rejects": 1,
+  "original_terminal_sha256": "c0e23bc1b07809c3624054ca103abcbfd435b278e23b7e7da9512312f8c8e629",
+  "stable_ties_verified": true,
+  "state": "observed-stop-success",
+  "start": "15af04f2e710480e685e96026e8a5dae900e8de6"
+}
