@@ -1,0 +1,1 @@
+{"guest_count": 0, "host_scipy": "1.17.0", "host_sklearn": "1.8.0", "leakage": false, "max_abs": 5.551115123125783e-16, "numeric_checks": 33, "recovered_sha256": "93fa42eb904c36e1cbd8df7ddf42b834d6fbf121e6d34be8808684db8a7c86ec", "refusals": 8, "source": "1.6.1", "synthetic": true}
