@@ -35,3 +35,27 @@ node test_stdin.mjs
 [START](build-started.json), [terminal](build-terminal.json), [ABI](build-abi.json) are exact machine records. The one isolated retained-input build completed in 6.671 s with one CPU. The metered module is 7,705,461 bytes, SHA-256 `fa1cddafa25f2c610c376f142ad50513520e096dbc80972b6a4ec51720f49d28`. Raw and metered validation passed; private memory starts at 20 pages, max 1,536 (96 MiB), and the same 11 WASI function imports remain. Environment, file-open, socket and randomness imports are absent. The solver members and deny-only object stay identical to the fixed experiment, and instrumentation covers 8,576 entries and 7,952 loops. **No guest has consumed either frame.**
 
 A data-mode run requires a new exact-artifact host that binds the canonical frame to the original dataset. This binary reads one whole frame and exits: LP and MILP therefore need separate admitted guest runs and journals. Test guest-side rejection of a malformed frame separately, not as evidence of a successful LP or MILP. The host must refuse invalid user JSON before any launch.
+
+## Exact data runner preflight
+
+`run_job.mjs` SHA-256 `ee9774e318beb1b8bcf2b1c6ac3809c0661657ad405a4c757bf4d5ed4a9c65ae` pins the admitted artifact and verifier sources. It captures the original bounded JSON and optional certificate, derives a canonical frame from those bytes, verifies the embedded data digest, copies the frame into isolated guest stdin and provides no paths, environment or preopens to the guest. The one-frame worker has 650M fuel ticks, a 20-second wall cap, 96 MiB declared memory, and 4,000/2,000-byte stdout/stderr caps. Only a separate execution mode creates a fresh journal. The verifier accepts a feasible uncertified result only as feasible; it never upgrades solver status into a proof.
+
+Run the **zero-instance** checks from this directory:
+
+```sh
+node --wasm-max-mem-pages=1536 run_job.mjs CANDIDATE.wasm verify \
+  ../lx-job/freight-lp.json ../lx-job/freight-lp.certificate.json
+node --wasm-max-mem-pages=1536 run_job.mjs CANDIDATE.wasm verify \
+  ../lx-job/freight-milp.json ../lx-job/freight-milp.certificate.json
+node --wasm-max-mem-pages=1536 run_job.mjs CANDIDATE.wasm verify-negative \
+  ../lx-job/freight-lp.json -
+```
+
+| Case | Source SHA-256 | Proof SHA-256 | Canonical frame SHA-256 | Independent bound |
+| --- | --- | --- | --- | --- |
+| LP | `bf813cecb6ff986bbde09c1dca383d654c22f13178fb79ba8bf34691519cf706` | `254e51da7f3485d16e4cf5b829e88b97848dab357c5ac1796826b952a54f4476` | `e40d653fff1e96cb0a0faafd502ec6c42cb78386c41723577d26b06840cc7d81` | `18457/21` (global rational dual) |
+| MILP | `d43e958d413371ae0db8fd07f352dc1f41481d8209f273049a7b08cd03fc8f67` | `c8c244ad88516da8ad1cb439f6c3364e0a912d15e7f621ba27b29f3a16ec87bc` | `b4693aecc3bbd50444c5d7d7ccd39bb26954a00714011978508955690c94d747` | `898` (complete eight-mask rational cover) |
+
+Both positive frames are 2,856 bytes. The fixed negative frame uses the exact LP data and sets its reserved word to 1 (SHA-256 `c8e6a53cab4269dc43430274a69e614458db853e0c219c55799aa93a88dea98d`). It tests guest-side frame rejection only. Invalid JSON or a proof bound to another model is refused by the host before creating a journal, and an existing journal is refused before starting a worker.
+
+This exact preflight passed for all three frames; **no guest ran**. For separately authorized actual tests, replace `verify` by `run`, or `verify-negative` by `run-negative`, and pass a fresh journal directory as the last argument. Run these as distinct cases, never replay an unresolved journal.
