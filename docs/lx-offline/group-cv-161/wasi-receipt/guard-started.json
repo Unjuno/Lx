@@ -1,0 +1,11 @@
+{
+  "scope": "lx_project_sklearn161_group_eval",
+  "remote_intent": "53a04382c25eceb546ae187e17fd8e2c268a0488",
+  "memory_available_bytes": 6874898432,
+  "scratch_available_bytes": 1909735424,
+  "wasm_sha256": "5d2b525eb6ec60ec7263447df6faa4b29b3d5e954d9b11d55a59bb0bfffa4122",
+  "project_sha256": "8f4b7f701ddfd54cde0ae4866df0bb76799448b85e40084c2a64099c919758c0",
+  "one_shot": true,
+  "hosted": false,
+  "synthetic": true
+}
