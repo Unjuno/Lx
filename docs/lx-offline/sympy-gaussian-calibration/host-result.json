@@ -1,0 +1,1 @@
+{"results":[{"case":0,"expectation":"2","variance":"7","covariance_x":"0","covariance_y":"-1"},{"case":1,"expectation":"13","variance":"324","covariance_x":"3","covariance_y":"36"},{"case":2,"rejected":"invalid_normal_scale"}],"version":"1.14.0"}
