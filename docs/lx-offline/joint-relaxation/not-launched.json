@@ -1,0 +1,9 @@
+{
+  "state": "canceled_before_launch",
+  "start_intent": "c1f738307b37c64b51d92135335f3b0b80a689ca",
+  "instances": 0,
+  "job_submitted": false,
+  "launch_token_sent": false,
+  "why": "Shared slot was not assigned; no computation or result.",
+  "utc": "2026-12-16T02:52:30.504Z"
+}
