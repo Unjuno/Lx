@@ -1,0 +1,1 @@
+{"schema":"lx-ase-harmonic-thermo-v1","potential_eV":-0.225,"modes_eV":[0.018,0.046,0.093],"temperatures_K":[30,160,350,715],"derivative_step_K":0.05}
