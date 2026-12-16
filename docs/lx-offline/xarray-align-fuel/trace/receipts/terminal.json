@@ -1,0 +1,88 @@
+{
+  "elapsed_s": 9.101699910999741,
+  "exit_code": 0,
+  "fuelTrace": [
+    68763334,
+    233908493,
+    233908704,
+    474054815,
+    474183480,
+    555926767,
+    558646683,
+    560282754,
+    560289559
+  ],
+  "fuel_cap": 650000000,
+  "fuel_used": 577058690,
+  "initial_memory_mib": 40,
+  "instances": 1,
+  "language": "site-wasi-python",
+  "max_memory_mib": 96,
+  "oracle": {
+    "cells": 16,
+    "counts": {
+      "agree": 1,
+      "conflict": 1,
+      "left_only": 4,
+      "neither": 4,
+      "right_only": 6
+    },
+    "states": {
+      "left": {
+        "A": 7,
+        "M": 3,
+        "V": 6
+      },
+      "right": {
+        "A": 7,
+        "M": 1,
+        "V": 8
+      }
+    }
+  },
+  "phase_order": [
+    "stdlib",
+    "h5netcdf",
+    "numpy",
+    "xarray",
+    "envelopes",
+    "left_loaded",
+    "right_loaded",
+    "alignment_and_types",
+    "serialized"
+  ],
+  "python_version": "3.15.2",
+  "runner": "d49ee532d039787702e5a8d28220ae72d48e7d93e2c5f3b0c0ef9c88068da865",
+  "runtime": "site_worker",
+  "scope": "ordinary-lx-xarray-align-trace",
+  "sha256": {
+    "left.nc": "3023556b2b88508cc321a46066348719731c0f410dd823d0ffa62de8ba870c79",
+    "oracle.py": "9bfeb1d5daac6478ab6445f47a47d9ef04af3aa345f793a176648f77862395f6",
+    "project-bundle.mjs": "27c9bfbfe22248f5bac368a853e7924ed98b7d816acc68bb7e3100df19dfa51e",
+    "project.zip": "0b0db616527922673272a21e110c6c8a877b02512d4f1b31f88fb362a6f76152",
+    "python315-metered.wasm": "b8a646b5fba1e48be1a91c1b3b3708f46ed53431e0f0a2fecb2e0a8750742806",
+    "python315.zip": "642e67f002609732c8008163233952c4494f4bcdec8144fe82d5f8ee167c8896",
+    "request.json": "1b34eff73b3b28dbd31b84a7baa2a816964578b705ca163efdd9edbd0fd04ab3",
+    "right.nc": "a7e1dff183b87970a499e737ee6010f0c4b2c4f5d6a8a38d306cd564f8736138",
+    "shim/dist/debug.js": "a91848ee180529e2a60c05dfb9584cad19cd4e1c6f391fdb76a938bcae4c0328",
+    "shim/dist/fd.js": "9e82e1fc1bfd3e3573f64349dc42b4b624ed61d24e5c553f2bb4d041444f166c",
+    "shim/dist/fs_mem.js": "85dbc9e0ee784d9ff8b55452644e00bf7058e32355aab974f8b71d7d85772324",
+    "shim/dist/fs_opfs.js": "4b96aaeb5ac5986cf802cbf22b975c656682d22a38248160c96fc2ded5644869",
+    "shim/dist/index.js": "7e2fd52ee3f728bb0b1d6e449724e0f13e3d586bb25bde6e02a66366175b5605",
+    "shim/dist/strace.js": "ece435d3784d928d02bff4d015b7cb686f8c06de8536ff9f8ebc38a8f403a3be",
+    "shim/dist/wasi.js": "168eb977a826f75ab0c39f9322f78cc58dbd5b233019ad1d6a7e940af8a7c4aa",
+    "shim/dist/wasi_defs.js": "0db0f42ba330749a7b05095ea1fd0ff63fd2b30e84cead30fe4c28359d15f194",
+    "shim/package.json": "4025e157abfadd44037158899001a4ea0407651c2ee9c8a9f51d5c9d0ecf613c",
+    "site-wasi-runtime.mjs": "2d931671b44aad7f1eeb98787e63e83391d4ebc9e2b5e352d1aceb796b9903bc",
+    "transfer-session.mjs": "df5f8296dd6cfb1d898a0faddc00413497af0c0db1ae4b48c09c79cca2714e1e"
+  },
+  "started_sha256": "3ba48eab348cac97a45162d1ac4e45788a76de4106f452699013f0fc018d1dde",
+  "state": "terminal",
+  "stderr": "LX_PROFILE:stdlib\nLX_PROFILE:h5netcdf\nLX_PROFILE:numpy\nLX_PROFILE:xarray\nLX_PROFILE:envelopes\nLX_PROFILE:left_loaded\nLX_PROFILE:right_loaded\nLX_PROFILE:alignment_and_types\nLX_PROFILE:serialized\n",
+  "stderr_cap": 2000,
+  "stdout": "{\"axes\":{\"minute\":[0,20,30,40],\"station\":[10,20,30,40]},\"axis_order\":[\"station\",\"minute\"],\"combined\":[[3,null,null,5],[6,1,null,9],[null,8,-5,null],[7,4,12,11]],\"conflicts\":[\".X..\",\"....\",\"....\",\"....\"],\"counts\":{\"agree\":1,\"conflict\":1,\"left_only\":4,\"neither\":4,\"right_only\":6},\"left\":[[3,1,null,null],[null,null,null,null],[null,8,-5,null],[null,4,12,null]],\"left_state\":[\"VVMA\",\"AAAA\",\"MVVA\",\"MVVA\"],\"right\":[[null,99,null,5],[6,1,null,9],[null,null,null,null],[7,4,null,11]],\"right_state\":[\"MVAV\",\"VVAV\",\"AAAA\",\"VVAV\"],\"sha256\":[\"3023556b2b88508cc321a46066348719731c0f410dd823d0ffa62de8ba870c79\",\"a7e1dff183b87970a499e737ee6010f0c4b2c4f5d6a8a38d306cd564f8736138\",\"1b34eff73b3b28dbd31b84a7baa2a816964578b705ca163efdd9edbd0fd04ab3\"],\"types\":{\"combined\":\"nullable int32\",\"counts\":\"int64\",\"left\":\"nullable int32\",\"minute\":\"int32\",\"right\":\"nullable int32\",\"station\":\"int32\"},\"unit\":\"W\",\"variable\":\"flux\"}\n",
+  "stdout_cap": 4000,
+  "termination": null,
+  "utc": "2026-12-16T03:08:58.794716+00:00",
+  "verified": true
+}
