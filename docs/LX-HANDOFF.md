@@ -99,6 +99,8 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 - [OSQP tridiagonal data input](lx-offline/osqp-tridiag-qp/README.md): true signed coupling in an authenticated 72-byte fixture; constrained symmetric strictly diagonally dominant tridiagonal family only. Independent rational LDL/KKT and exact optimum −23/2 verified in one 286.903 ms standalone offline guest.
 - [SciPy graph Laplacian](lx-offline/graph-laplacian/README.md): original bounded dense and callable application, directed degree choice, normalized isolates and exact energy invariants. Seven independent cases in one 1.703-second offline guest; not a generic sparse graph package claim.
 
+- [SALib fractional-factorial blocked evidence](lx-offline/salib-ff-feasibility/README.md): pinned original source and independent Walsh aliasing oracle; eager pandas/multiprocess/dill/runtime closure not established even for the serial fixture. No authentic SALib import, guest run, or compatibility claim. AB and CD alias and cannot be separated by this design.
+
 These are source, recipes and receipts on GitHub; no hosted Sites rollout is implied.
 
 ## Safe recovery
