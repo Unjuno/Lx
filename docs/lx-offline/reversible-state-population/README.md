@@ -6,7 +6,7 @@ Input comprises an exact probability vector, positive dimensionless state masses
 
 The [independent 85-digit Decimal oracle](verify_workload.py) uses Poisson uniformization without diagonalization. It bounds omitted Poisson weight by a decreasing geometric tail (<1e-60), cross-checks the unequal two-state case with its exact exponential law, and checks row sums, detailed balance, preserved stationary mass, exact time zero and exact isolated-state transitions. `python3 -B host_check.py` passed six cases on host NumPy, max absolute error 1.555e-15, max balance error 7.402e-17, seven invalid inputs refused. The short-time transferred mass remains about 2.49999990625e-8. These are finite fixture tolerances, not accuracy guarantees for arbitrary rare events or mixing times. See [host evidence](host-reference.json).
 
-Original `numpy.linalg.eigh` is already verified on the unchanged public v38 pair by [weighted sensor PCA](../weighted-sensor-pca/terminal.json); this new workload has no target result yet. No native build, guest, or Sites change.
+Original `numpy.linalg.eigh` is already verified on the unchanged public v38 pair by [weighted sensor PCA](../weighted-sensor-pca/terminal.json); this new workflow's separate target proof is below. No native build or Sites change.
 
 ## Ordinary LX admission, no guest
 
@@ -20,4 +20,8 @@ python3 -IB "$p/project_tool.py" prepare "$p/example.json" "$w/prepared" \
 node "$gate" --numpy-reversible-state-population "$w/runtime/ode.wasm" "$w/runtime/integration-base.zip" "$w/runtime/loader.mjs" "$w/prepared"
 ```
 
-[Zero-instance admission](preflight.json) pins the unchanged v38 WASM, standard-library ZIP and loader plus the exact 6,996-byte data-only project. Runtime bounds: 96 MiB maximum linear memory; 650M fuel; 4,000/2,000 output bytes. The [host-only certifier smoke](host-project-certifier-smoke.json) used the same unchanged Decimal oracle on an authentic NumPy host result in a simulated envelope (1,775 bytes). It refused three injected changes: any flow to the isolated state, any nonzero off-diagonal entry at time zero, or a zeroed short-time transition probability. No WASI result is claimed.
+[Zero-instance admission](preflight.json) pins the unchanged v38 WASM, standard-library ZIP and loader plus the exact 6,996-byte data-only project. Runtime bounds: 96 MiB maximum linear memory; 650M fuel; 4,000/2,000 output bytes. The [host-only certifier smoke](host-project-certifier-smoke.json) used the same unchanged Decimal oracle on an authentic NumPy host result in a simulated envelope (1,775 bytes). It refused three injected changes: any flow to the isolated state, any nonzero off-diagonal entry at time zero, or a zeroed short-time transition probability. The separately executed WASI result is recorded below.
+
+## Verified offline WASI result
+
+Original NumPy 2.5.4 ran the pinned project in one guest on the unchanged public v38 runtime. All six cases passed the independent Decimal-85 uniformization oracle, with maximum absolute error 1.6e-15 and detailed-balance discrepancy at most 6.667e-17. Time zero preserved the initial probability vector and exact identity transition; the disconnected vertex had no cross-component flow and kept its mass. The short-time occupation transfer was 2.4999999062500022e-8 and the largest-rate case remained stochastic. Guest exit 0, empty stderr, 1.508 seconds and 181,144,485 fuel. The second same-job retrieval matched without another launch. See [START](started.json) and [terminal](terminal.json). No hosted Site was contacted.
