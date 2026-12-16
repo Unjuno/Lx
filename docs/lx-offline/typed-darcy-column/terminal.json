@@ -123,7 +123,7 @@
     "language": "site-wasi-python",
     "result": {
       "exit_code": 0,
-      "stdout": "{\"cases\": [{\"flow_count\": 4, \"head_count\": 5, \"id\": \"uniform-gradient\", \"input_npy_sha256\": \"6c2665bc4b454076f98249c607839e7aee378bae273c8d0ff1add2f33c072ca4\", \"output_npy_base64\": \"k05VTVBZAQB2AHsnZGVzY3InOiAnPGY4JywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDksKSwgfSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoAAAAAAABZQAAAAAAAQFVAAAAAAACAUUD//////39LQAAAAAAAAERAAAAAAADAYkAAAAAAAMBiQAIAAAAAwGJA/v////+/YkA=\", \"output_npy_sha256\": \"30357ce63a0506bd26f8ba2437ff9ffcea4d398efd0561d045a2311d461dcc1e\", \"status\": \"solved\"}, {\"flow_count\": 4, \"head_count\": 5, \"id\": \"recharge-and-pump\", \"input_npy_sha256\": \"ab4d8be6d30d2f323e029fcf17671d0e2ad19988a068cef3c2445b7044c9ab82\", \"output_npy_base64\": \"k05VTVBZAQB2AHsnZGVzY3InOiAnPGY4JywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDksKSwgfSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoAAAAAAABUQJn0jEiWSVZAPSOSZdKzVkD5cEXri89XQAAAAAAAwFdAyKRnRLJMMsCgSc+IZJkgwKBJz4hkmSrAwLOFuds0+z8=\", \"output_npy_sha256\": \"f729220906b5c073da1a3c3176e1f19fd7bdf9d03daa6498409dc526515d6e9c\", \"status\": \"solved\"}, {\"flow_count\": 4, \"head_count\": 5, \"id\": \"sealed-interface\", \"input_npy_sha256\": \"41ec916c2ddefacebc63d7ef8bb7d13e8bd7843f2b603ab7968f0b9d9fd03916\", \"output_npy_base64\": \"k05VTVBZAQB2AHsnZGVzY3InOiAnPGY4JywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDksKSwgfSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoAAAAAAAA0QAAAAAAAgDZA7u7u7u5uQUBVVVVVVdVBQAAAAAAAgEFAAAAAAAAAJMAAAAAAAAAAgBgAAAAAABDA4P//////D0A=\", \"output_npy_sha256\": \"aa528bcdea64636fb9b3989c330d455402a0ba1ec7008d63e98b4ab0711b353e\", \"status\": \"solved\"}, {\"flow_count\": 4, \"head_count\": 5, \"id\": \"left-sealed\", \"input_npy_sha256\": \"44fc2fc1a32d354f8364fa27dfa608929e3a66632fc69384b83975d2472900a9\", \"output_npy_base64\": \"k05VTVBZAQB2AHsnZGVzY3InOiAnPGY4JywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDksKSwgfSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoAAAAAAAA0QGZmZmZmpjJAZmZmZmZmMUBmZmZmZmYyQAAAAAAAADJAAAAAAAAAAAAAAAAAAAAUQAAAAAAAAADA4P///////z8=\", \"output_npy_sha256\": \"3707af7b75c4bcf0ace6fdd1fe700c76304d4f8290c7ac036f512d494e44a804\", \"status\": \"solved\"}, {\"flow_count\": 4, \"head_count\": 5, \"id\": \"closed-island-unbalanced\", \"input_npy_sha256\": \"5439b0d0c49f918a3ab6e140daf22d71dd1558b60ebebea7e55af82ebfb5932b\", \"output_npy_base64\": null, \"output_npy_sha256\": null, \"status\": \"closed-island-unbalanced\"}, {\"flow_count\": 4, \"head_count\": 5, \"id\": \"closed-island-unanchored\", \"input_npy_sha256\": \"7cbcced20b87034c652968f10a17efa027b01f4a7ee127d22bf448e80169852b\", \"output_npy_base64\": null, \"output_npy_sha256\": null, \"status\": \"closed-island-unanchored\"}], \"input_sha256\": \"b02117bff0135bf22ac87c060eaa5e08ff247e5841775417268fc48bdc10d8a0\", \"kernel\": \"scipy.linalg._basic.solve_banded\", \"numpy\": \"2.5.4\", \"outcome\": \"passed\", \"schema\": 1, \"scipy\": \"1.18.1\"}\n",
+      "stdout": null,
       "stderr": "",
       "termination": null,
       "fuel_used": 307231358,
@@ -141,7 +141,7 @@
       "state": "succeeded",
       "result": {
         "exit_code": 0,
-        "stdout": "{\"cases\": [{\"flow_count\": 4, \"head_count\": 5, \"id\": \"uniform-gradient\", \"input_npy_sha256\": \"6c2665bc4b454076f98249c607839e7aee378bae273c8d0ff1add2f33c072ca4\", \"output_npy_base64\": \"k05VTVBZAQB2AHsnZGVzY3InOiAnPGY4JywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDksKSwgfSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoAAAAAAABZQAAAAAAAQFVAAAAAAACAUUD//////39LQAAAAAAAAERAAAAAAADAYkAAAAAAAMBiQAIAAAAAwGJA/v////+/YkA=\", \"output_npy_sha256\": \"30357ce63a0506bd26f8ba2437ff9ffcea4d398efd0561d045a2311d461dcc1e\", \"status\": \"solved\"}, {\"flow_count\": 4, \"head_count\": 5, \"id\": \"recharge-and-pump\", \"input_npy_sha256\": \"ab4d8be6d30d2f323e029fcf17671d0e2ad19988a068cef3c2445b7044c9ab82\", \"output_npy_base64\": \"k05VTVBZAQB2AHsnZGVzY3InOiAnPGY4JywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDksKSwgfSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoAAAAAAABUQJn0jEiWSVZAPSOSZdKzVkD5cEXri89XQAAAAAAAwFdAyKRnRLJMMsCgSc+IZJkgwKBJz4hkmSrAwLOFuds0+z8=\", \"output_npy_sha256\": \"f729220906b5c073da1a3c3176e1f19fd7bdf9d03daa6498409dc526515d6e9c\", \"status\": \"solved\"}, {\"flow_count\": 4, \"head_count\": 5, \"id\": \"sealed-interface\", \"input_npy_sha256\": \"41ec916c2ddefacebc63d7ef8bb7d13e8bd7843f2b603ab7968f0b9d9fd03916\", \"output_npy_base64\": \"k05VTVBZAQB2AHsnZGVzY3InOiAnPGY4JywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDksKSwgfSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoAAAAAAAA0QAAAAAAAgDZA7u7u7u5uQUBVVVVVVdVBQAAAAAAAgEFAAAAAAAAAJMAAAAAAAAAAgBgAAAAAABDA4P//////D0A=\", \"output_npy_sha256\": \"aa528bcdea64636fb9b3989c330d455402a0ba1ec7008d63e98b4ab0711b353e\", \"status\": \"solved\"}, {\"flow_count\": 4, \"head_count\": 5, \"id\": \"left-sealed\", \"input_npy_sha256\": \"44fc2fc1a32d354f8364fa27dfa608929e3a66632fc69384b83975d2472900a9\", \"output_npy_base64\": \"k05VTVBZAQB2AHsnZGVzY3InOiAnPGY4JywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDksKSwgfSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoAAAAAAAA0QGZmZmZmpjJAZmZmZmZmMUBmZmZmZmYyQAAAAAAAADJAAAAAAAAAAAAAAAAAAAAUQAAAAAAAAADA4P///////z8=\", \"output_npy_sha256\": \"3707af7b75c4bcf0ace6fdd1fe700c76304d4f8290c7ac036f512d494e44a804\", \"status\": \"solved\"}, {\"flow_count\": 4, \"head_count\": 5, \"id\": \"closed-island-unbalanced\", \"input_npy_sha256\": \"5439b0d0c49f918a3ab6e140daf22d71dd1558b60ebebea7e55af82ebfb5932b\", \"output_npy_base64\": null, \"output_npy_sha256\": null, \"status\": \"closed-island-unbalanced\"}, {\"flow_count\": 4, \"head_count\": 5, \"id\": \"closed-island-unanchored\", \"input_npy_sha256\": \"7cbcced20b87034c652968f10a17efa027b01f4a7ee127d22bf448e80169852b\", \"output_npy_base64\": null, \"output_npy_sha256\": null, \"status\": \"closed-island-unanchored\"}], \"input_sha256\": \"b02117bff0135bf22ac87c060eaa5e08ff247e5841775417268fc48bdc10d8a0\", \"kernel\": \"scipy.linalg._basic.solve_banded\", \"numpy\": \"2.5.4\", \"outcome\": \"passed\", \"schema\": 1, \"scipy\": \"1.18.1\"}\n",
+        "stdout": null,
         "stderr": "",
         "termination": null,
         "fuel_used": 307231358,
@@ -259,5 +259,75 @@
     "request_fingerprint": "0d2c37864747cf7bcb4a622b46daad25fef887568564e106ffb000ecda5de27b",
     "runtime_build": "896f57ca32c7a4a6ede56a9ec238a6a44aee9d32fc166208596058676f6ddfb3",
     "stdout_sha256": "19b0b7796ecb3ece546423c7b1145cde71c245a54289fd550cb59c883d6ec8c2"
+  },
+  "publication": {
+    "schema": "lx.redacted-terminal/v1",
+    "purpose": "Evidence only; original stdout is not included and cannot be reconstructed from this receipt.",
+    "original_terminal_sha256": "6f26b7ce5665882c016409015c393f7a2d0a1b332549848e7d528e31368084a6",
+    "original_terminal_bytes": 15163,
+    "original_stdout_sha256": "19b0b7796ecb3ece546423c7b1145cde71c245a54289fd550cb59c883d6ec8c2",
+    "original_stdout_bytes": 2917,
+    "removed_json_pointers": [
+      "/result/result/stdout",
+      "/receipt/outcome/result/stdout"
+    ],
+    "stdout_summary_without_field_payloads": {
+      "cases": [
+        {
+          "flow_count": 4,
+          "head_count": 5,
+          "id": "uniform-gradient",
+          "input_npy_sha256": "6c2665bc4b454076f98249c607839e7aee378bae273c8d0ff1add2f33c072ca4",
+          "output_npy_sha256": "30357ce63a0506bd26f8ba2437ff9ffcea4d398efd0561d045a2311d461dcc1e",
+          "status": "solved"
+        },
+        {
+          "flow_count": 4,
+          "head_count": 5,
+          "id": "recharge-and-pump",
+          "input_npy_sha256": "ab4d8be6d30d2f323e029fcf17671d0e2ad19988a068cef3c2445b7044c9ab82",
+          "output_npy_sha256": "f729220906b5c073da1a3c3176e1f19fd7bdf9d03daa6498409dc526515d6e9c",
+          "status": "solved"
+        },
+        {
+          "flow_count": 4,
+          "head_count": 5,
+          "id": "sealed-interface",
+          "input_npy_sha256": "41ec916c2ddefacebc63d7ef8bb7d13e8bd7843f2b603ab7968f0b9d9fd03916",
+          "output_npy_sha256": "aa528bcdea64636fb9b3989c330d455402a0ba1ec7008d63e98b4ab0711b353e",
+          "status": "solved"
+        },
+        {
+          "flow_count": 4,
+          "head_count": 5,
+          "id": "left-sealed",
+          "input_npy_sha256": "44fc2fc1a32d354f8364fa27dfa608929e3a66632fc69384b83975d2472900a9",
+          "output_npy_sha256": "3707af7b75c4bcf0ace6fdd1fe700c76304d4f8290c7ac036f512d494e44a804",
+          "status": "solved"
+        },
+        {
+          "flow_count": 4,
+          "head_count": 5,
+          "id": "closed-island-unbalanced",
+          "input_npy_sha256": "5439b0d0c49f918a3ab6e140daf22d71dd1558b60ebebea7e55af82ebfb5932b",
+          "output_npy_sha256": null,
+          "status": "closed-island-unbalanced"
+        },
+        {
+          "flow_count": 4,
+          "head_count": 5,
+          "id": "closed-island-unanchored",
+          "input_npy_sha256": "7cbcced20b87034c652968f10a17efa027b01f4a7ee127d22bf448e80169852b",
+          "output_npy_sha256": null,
+          "status": "closed-island-unanchored"
+        }
+      ],
+      "input_sha256": "b02117bff0135bf22ac87c060eaa5e08ff247e5841775417268fc48bdc10d8a0",
+      "kernel": "scipy.linalg._basic.solve_banded",
+      "numpy": "2.5.4",
+      "outcome": "passed",
+      "schema": 1,
+      "scipy": "1.18.1"
+    }
   }
 }

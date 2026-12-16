@@ -28,18 +28,6 @@ python3 -IB "$p/recover_fields.py" "$w/prepared" accepted.json result.json "$w/f
 
 Original SciPy 1.18.1 solve_banded and NumPy 2.5.4 loaded four solved int16 input arrays, produced four float64 fields, and returned no field for either island case. The independent exact Fraction reference verified all head and flux values; largest absolute deviation was 5.685e-14 in the reported units and worst mass-balance residual was 1.137e-13 µL/s. One guest stopped with exit 0, empty stderr, 2.517 seconds and 307,231,358 fuel. [START](started.json) and [terminal](terminal.json) preserve the same saved result across two reads.
 
-For the documented recovery command, extract the original accepted/result objects directly from `terminal.json`:
+The tracked terminal is **redacted evidence**: it publishes the SHA-256 and byte length of the original terminal and both matching stdout captures, plus field hashes, shape/count metadata and the independent certificate. It intentionally omits the actual output NPY payloads. [Redaction](redact_terminal.py) verifies the original stdout digest against the certificate before removing both copies. The [recorded recovery](recovered-fields.json) proves that four exact SHA-256 matches were independently reloaded as shape `(9,)`, dtype `<f8`; the rational values and residuals are reference/witness data, not the original binary records.
 
-```sh
-python3 -IB - "$p/terminal.json" "$w" <<'PY'
-import json,sys
-from pathlib import Path
-t=json.loads(Path(sys.argv[1]).read_bytes())
-for k in ("accepted","result"):
-    with (Path(sys.argv[2])/(k+".json")).open("x") as f:
-        json.dump(t[k],f)
-PY
-python3 -IB "$p/recover_fields.py" "$w/prepared" "$w/accepted.json" "$w/result.json" "$w/fields"
-```
-
-The [recorded recovery](recovered-fields.json) came from that actual saved guest, with four exact SHA-256 matches. An independent native NumPy reload read all four as shape `(9,)`, dtype `<f8`. Neither extraction nor repeat retrieval relaunches WASI. No Sites or hosted file API was used.
+To recover arrays from an authorized saved job, provide its **original** acceptance and result (with stdout) to `recover_fields.py` as shown above. The redacted repository terminal cannot substitute for the original receipt. Keep that original separately if the resulting field files are needed; neither evidence inspection nor recovery launches WASI. No Sites or hosted file API was used.
