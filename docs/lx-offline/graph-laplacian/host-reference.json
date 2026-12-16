@@ -1,0 +1,80 @@
+{
+  "host": "1.17.0",
+  "function": "scipy.sparse.csgraph._laplacian",
+  "cases": {
+    "directed-in": {
+      "degree": [
+        "1",
+        "2",
+        "3",
+        "0"
+      ],
+      "max_error": 0,
+      "normalized": false,
+      "symmetrized": false
+    },
+    "directed-out": {
+      "degree": [
+        "2",
+        "3",
+        "1",
+        "0"
+      ],
+      "max_error": 0,
+      "normalized": false,
+      "symmetrized": false
+    },
+    "symmetrized": {
+      "degree": [
+        "3",
+        "5",
+        "4",
+        "0"
+      ],
+      "max_error": 0,
+      "normalized": false,
+      "symmetrized": true
+    },
+    "normalized": {
+      "degree": [
+        "3",
+        "5",
+        "4",
+        "0"
+      ],
+      "max_error": 8.336942962302705e-16,
+      "normalized": true,
+      "symmetrized": true
+    },
+    "directed-normalized": {
+      "degree": [
+        "2",
+        "0",
+        "1"
+      ],
+      "max_error": 3.7611501537150655e-16,
+      "normalized": true,
+      "symmetrized": false
+    },
+    "loops-only": {
+      "degree": [
+        "0",
+        "0"
+      ],
+      "max_error": 0,
+      "normalized": true,
+      "symmetrized": false
+    },
+    "one-vertex": {
+      "degree": [
+        "0"
+      ],
+      "max_error": 0,
+      "normalized": false,
+      "symmetrized": false
+    }
+  },
+  "refusals": 5,
+  "loop_invariant": true,
+  "guest_instances": 0
+}
