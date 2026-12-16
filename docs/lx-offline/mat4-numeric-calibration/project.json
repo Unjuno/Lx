@@ -1,0 +1,13 @@
+{
+  "bytes": 14450,
+  "members": {
+    "job.py": "66479cdb78cc8390cc93856cf6aacf9665e9c517304e564044c17684676bffcb",
+    "lxlevel4/__init__.py": "0346fbb6cd20d703ea48b67cf40f5024d75bfdb5e086e1a206f27cbba70c422d",
+    "lxlevel4/_byteordercodes.py": "0143237dd20046d086ab23200c324119afc49dc3f98a862b133c99a9738b4715",
+    "lxlevel4/_mio4.py": "28d956400e51fab5eb9e9b969e13edcba1746acfc456619689ffc7627ef1031d",
+    "lxlevel4/_miobase.py": "4ba5ae23f2349fe594aabe6c8541c9ae83f2fdb0eb84a432b8bef84ef95076c1",
+    "scipy-license.txt": "221e59f5e910fd7f94e44f0dac77436a11338c285c6346232e4a850a50da0e94",
+    "source.txt": "63ed4c5b62a36441b2f234217b60428034b7a771b3783fd99444a8f067d41c79"
+  },
+  "sha256": "2b8b18e937a3847f31acee9233d5975daa6853544379348f38a58ae85c5e7245"
+}
