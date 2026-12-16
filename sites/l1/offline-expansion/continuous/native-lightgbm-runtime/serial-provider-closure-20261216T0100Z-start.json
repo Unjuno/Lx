@@ -1,0 +1,105 @@
+{
+  "attempt_id": "lgbm-serial-provider-closure-20261216T0100Z",
+  "status": "reserved-before-provider-compilers",
+  "existing_driver": {
+    "sha256": "5d8beec42aabff7ae8a5ba11dbc2c1dd9cc30831b6546b8bc68d09a240487fee",
+    "bytes": 11988,
+    "written_by_this_stage": false
+  },
+  "source_archive_sha256": "cb1c59720eb569389c0ba74d14f52351b573af489f230032a1c9f314f8bab7fe",
+  "sdk_archive_sha256": "b761e3a0721dbae9c09a0059e5fdb2bf917d1b4a8a7b430fb3b5aafb0984b2c4",
+  "c_api_provider": {
+    "scope": "provider-object-only",
+    "started_remote_commit": "301f53d360873dee36237fbd438ca9fe2c663777",
+    "compile": [
+      "../wasi-sdk-34.0-x86_64-linux/bin/clang++",
+      "--no-default-config",
+      "--target=wasm32-wasip1",
+      "--sysroot=../wasi-sdk-34.0-x86_64-linux/share/wasi-sysroot",
+      "-std=c++17",
+      "-O0",
+      "-ffp-contract=off",
+      "-fwasm-exceptions",
+      "-mllvm",
+      "-wasm-use-legacy-eh=false",
+      "-DEIGEN_MPL2_ONLY",
+      "-DEIGEN_DONT_PARALLELIZE",
+      "-I../lightgbm-4.6.0",
+      "-I../lightgbm-4.6.0/include",
+      "-I../lightgbm-4.6.0/external_libs/eigen",
+      "-I../lightgbm-4.6.0/external_libs/fast_double_parser/include",
+      "-I../lightgbm-4.6.0/external_libs/fmt/include",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-c",
+      "../lightgbm-4.6.0/src/c_api.cpp",
+      "-o",
+      "c_api.o"
+    ],
+    "link_or_guest": false,
+    "compiler_exit": 0,
+    "status": "object-generated",
+    "wall_seconds": 8.585,
+    "compiler.out": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compiler.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "c_api.o": {
+      "bytes": 1811220,
+      "sha256": "55d2ced0d41e0bdd5e825293b386bc47034a9d3d1024277e5226572ebd8bff29"
+    },
+    "local_terminal_sha256": "7cd12a0deb2c77cc8d2ecc3cf70e1d6d88603bc814a684006a6a9028963c6341",
+    "upstream_symbols": [
+      "LGBM_DatasetCreateFromMat",
+      "LGBM_DatasetCreateFromMats",
+      "LGBM_DatasetSetField",
+      "LGBM_DatasetFree"
+    ]
+  },
+  "provider_pins": {
+    "io/config.cpp": "08dc6f974f4ab31f68431dd9fa2b935edcfb0bc518c244339e21f10ad1015926",
+    "io/config_auto.cpp": "70ca30b8fb6c006f77249b8b649ff4b95f2e392c931fcaa90526ce9b9deb7b5c",
+    "treelearner/serial_tree_learner.cpp": "ad9f9a6c3c7c6beec74b2518644b2f0152c2a68ce1ceb89e95da5722e3586d48",
+    "io/dataset_loader.cpp": "783d5118b246323c91361a93078e5ea047df5181dee27723b4495d59926b9a6f",
+    "io/dataset.cpp": "809a8d9ebdb2a4e1860d10fa0d7803894a52f9ecbe5f8a8aef5243811e52cf0e",
+    "network/network.cpp": "0131c5836795580cf7721b07a5a06cc8801c52ebc9af6bd5af564a408d552fef",
+    "io/bin.cpp": "3386767e6bbc29c5adb3edafb7e29f5cbd1edde3a4fd72cc462c1c3698e0de33",
+    "io/file_io.cpp": "7be1c477d008a4d2112eba13c2a40abaa436a54d742e17006707040bf90b9593",
+    "io/json11.cpp": "67f89a7bd8c6fba373abf8b35bf99f7d59aefef15745b243b6636b27b88f6d63",
+    "io/metadata.cpp": "da5f1f5ed55aabefa789f1780b2f62e84098e09528fa5a2a78e585abc09a13c0",
+    "io/parser.cpp": "8ebc43e2f45175ae09ff54020c71bddf78ad74c080a2ba9822ebe64a77152ce5",
+    "io/train_share_states.cpp": "7ad679149f1871d327383f55b6f173d2e296438a947734bc25e689debfc0fef0",
+    "io/tree.cpp": "0d5f59647140af32ddcb342a4780b0f6945df37eafe5abe3bfa12fb9278f33ba",
+    "treelearner/feature_histogram.cpp": "ac3c781e1cc726f725e187cb087b2981635c6cf0c52100b964f8e5032d9d5cff",
+    "treelearner/gradient_discretizer.cpp": "1a0a7c56abb909d7c40dad27ad42e8959d60904c949b62937855e14cacc679e5",
+    "utils/openmp_wrapper.cpp": "106aae7d6ee89bf2a780d1324657ef5e3d308f582a75e876a0e159e2a4cf63b2"
+  },
+  "provider_flags": [
+    "../wasi-sdk-34.0-x86_64-linux/bin/clang++",
+    "--no-default-config",
+    "--target=wasm32-wasip1",
+    "--sysroot=../wasi-sdk-34.0-x86_64-linux/share/wasi-sysroot",
+    "-std=c++17",
+    "-O0",
+    "-ffp-contract=off",
+    "-fwasm-exceptions",
+    "-mllvm",
+    "-wasm-use-legacy-eh=false",
+    "-DEIGEN_MPL2_ONLY",
+    "-DEIGEN_DONT_PARALLELIZE",
+    "-I../lightgbm-4.6.0",
+    "-I../lightgbm-4.6.0/include",
+    "-I../lightgbm-4.6.0/external_libs/eigen",
+    "-I../lightgbm-4.6.0/external_libs/fast_double_parser/include",
+    "-I../lightgbm-4.6.0/external_libs/fmt/include",
+    "-ffunction-sections",
+    "-fdata-sections"
+  ],
+  "compiler_timeout_seconds": 65,
+  "independent_compilers_max_concurrency": 2,
+  "notes": "Pristine C++ providers only, no socket/MPI/OpenMP/GPU. Stop enqueuing after the first provider failure. If all compile, one strict wasm-ld link via Clang driver, no undefined-symbol allowance. No guest execution. No retry without terminal proof."
+}
