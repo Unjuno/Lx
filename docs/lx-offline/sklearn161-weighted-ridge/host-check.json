@@ -1,0 +1,1 @@
+{"host_support_sklearn": "1.8.0", "independent": {"exact_feature_rank": 2, "features": 3, "heldout_rows": 5, "independent": "rational_unpenalized_intercept_KKT", "max_abs_error": 1.199040866595169e-13, "per_target_shrinkage_verified": true, "scalar_checks": 56, "train_rows": 6}, "model_sources": "1.6.1"}
