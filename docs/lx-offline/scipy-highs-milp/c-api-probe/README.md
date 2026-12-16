@@ -23,7 +23,7 @@ python3 -BI preflight.py "$U" solve_freight.c "$OUT/freight-fixture.h"
   -Wl,-z,stack-size=1048576 -Wl,--max-memory=100663296 \
   "$OUT/solve_freight.o" "$B/scipy/optimize/_highspy/libhighs.a" \
   -lwasi-emulated-getpid -lwasi-emulated-process-clocks -lwasi-emulated-signal \
-  -lwasi-emulated-mman -lsetjmp -o "$OUT/solve_freight.wasm"
+  -lwasi-emulated-mman -lsetjmp -lunwind -Wl,--fatal-warnings -o "$OUT/solve_freight.wasm"
 ```
 
 Treat these as candidate build commands until the actual link, imports, memory declaration and meter pass. Do not add permissive unresolved symbols or unreviewed shims to force a link. A future authorized separate guest must have a durable start/terminal journal, explicit fuel/time/output limits, unchanged 96 MiB ceiling and no automatic replay. This code does not configure launch or hosted deployment.
@@ -40,4 +40,6 @@ The independent checker requires every variable/row bound, integer constraint, r
 
 **Staging checks performed:** pinned SDK syntax-only compilation with warnings as errors passed; generated header SHA-256 `24bba6d4f6a492e2ee1a412922c5e1c2f10c174bd2a4c18af47c10c938668587`. The checker accepted values taken from the two already-verified archived calculations when put into test envelopes, and rejected a tampered fractional MILP variable. These are checker tests, not C API solver results. No change to the existing tested SciPy profile or Sites.
 
-**Retained build-input admission passed without linking:** full ordered thin-archive member identity (176 objects, 8,249,402 bytes), 30 compiler dependencies, six SDK tools/config entries, and all ten SDK linker inputs resolved by `clang++ -###`. A modified fixture header was rejected. The checker does not produce object code or start a solver. A successful cold build still needs its own admission on the rebuilt inputs.
+**Retained build-input admission passed without linking:** full ordered thin-archive member identity (176 objects, 8,249,402 bytes), 30 compiler dependencies, six SDK tools/config entries, and the then-proposed ten SDK linker inputs resolved by `clang++ -###`. A modified fixture header was rejected. The checker does not produce object code or start a solver. A successful cold build still needs its own admission on the rebuilt inputs.
+
+**First strict native build (2026-12-16 04:43:55–04:43:56 UTC):** wrapper compiled successfully; object SHA-256 `a5f67bcfb3cfd262659edcefe62457a810c609e057ac19bcd42eb942831a7714`. Link rejected missing `__cpp_exception`, `__wasm_lpad_context` and `_Unwind_CallPersonality`; terminal SHA-256 `67f6485db51038c9652ddc3003a6792b6573f7d1a666ffe6f751b8090f6ab128`, linker log SHA-256 `5ec9c7feb14ebf7abd92c0d311b86c62d9d42385eb2bd8446c0fbc2080c0bb96`. No guest or successful Wasm link. The verified historical linker command includes `-lunwind`, and exact SDK EH `libunwind.a` (`7f54f7d31f7c31cf7921b7ea1c4addda6c72771eecf33a34cf491d8033d2feb9`) defines all three; the proposed correction adds only this pinned archive. The first blocked receipt is immutable. A corrected strict link remains a separate authorized attempt.
