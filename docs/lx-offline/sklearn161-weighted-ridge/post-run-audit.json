@@ -1,0 +1,13 @@
+{
+  "independent": {
+    "exact_feature_rank": 2,
+    "features": 3,
+    "heldout_rows": 5,
+    "independent": "rational_unpenalized_intercept_KKT",
+    "max_abs_error": 1.31117339208231e-13,
+    "per_target_shrinkage_verified": true,
+    "scalar_checks": 56,
+    "train_rows": 6
+  },
+  "terminal_sha256": "d8d064d8a3fd65f5c270723ecfc67fc2a9d8b8c0ad1393debdbdc9784888142b"
+}
