@@ -24,6 +24,7 @@ const runtimePins={
  plot_assets:'empty-test-placeholders-204'
 };
 const profiles={
+ '--scipy-binomtest':{requestID:'public-v38-binomtest-once',projectSize:4963,expectedProject:'b40c2348b8c5f4a5e98dbb9ae8a01d2a971972171e33610a889cbceed6783aa0',expectedInput:'320117f734ff25c5130e67caed3368af481e1be930659ed35067b0bd795fa14d',caseIDs:["published","symmetric-tie","one-sided-less","one-sided-greater","zero-success","all-success","null-zero","null-one"],tool:'../binomtest/project_tool.py',toolPin:'aa925f650bd5a3125b9873db88399d1bb9f89f75'},
  '--mean-coverage':{requestID:'public-v38-mean-coverage-once',projectSize:4859,expectedProject:'9fc6570aec7422dd435fc65e7f227bb2d27cf7c4593556f678542a523e3a31b3',expectedInput:'1cc3fee9e6fb91614c0ecb561d8f7d763c4b75493369e5fe40a1717d302264c0',caseIDs:['mean-coverage'],tool:'../mean-coverage/project_tool.py',toolPin:'5345918edf1860c65a556cb10d1b72ab2eaeb305'},
  '--stiff-restart-b':{requestID:'public-v38-stiff-segment-b',projectSize:6019,expectedProject:'bbba4cf11c562c02f22000c4089c1a4f15ac98cf1652e9188eff4dc6950c70ca',expectedInput:'8735d72f313b796e96be9b4b40f98c5d26de556057131c4e1a50ef731db6f845',caseIDs:['stiff-restart'],tool:'../stiff-restart/project_tool.py',toolPin:'8dbf16054bb730b61f4054b058af3e8bf2432866'},
  '--stiff-restart-a':{requestID:'public-v38-stiff-segment-a',projectSize:5649,expectedProject:'25c7bbe4cf2018b1d3e5c4fd015f1dc96de8ddafcde3b6df7f590e8a3ff758bc',expectedInput:'63b81efbdfc3dcbfbb38127832879a034c10060071de149933fa784613944978',caseIDs:['stiff-restart'],tool:'../stiff-restart/project_tool.py',toolPin:'8dbf16054bb730b61f4054b058af3e8bf2432866'},
@@ -54,10 +55,11 @@ const profiles={
   tool:'../thermal-relaxation/project_tool.py',toolPin:'461cfdff58e34e43fba6cd4f3be923d7f9225a6b'},
 };
 const args=process.argv.slice(2);
-const profileMode=['--gaussian-risk','--thermal-fit','--joint-fit','--joint-compatibility','--robust-fit','--ode-calibration','--stiff-forecast','--stiff-restart-a','--stiff-restart-b','--mean-coverage'].includes(args[0])?args.shift():'integration';
+const profileMode=['--gaussian-risk','--thermal-fit','--joint-fit','--joint-compatibility','--robust-fit','--ode-calibration','--stiff-forecast','--stiff-restart-a','--stiff-restart-b','--mean-coverage','--scipy-binomtest'].includes(args[0])?args.shift():'integration';
 const {requestID,projectSize,expectedProject,expectedInput,caseIDs,tool,toolPin}=profiles[profileMode];
 const hash=b=>createHash('sha256').update(b).digest('hex');
 if(['--ode-calibration','--stiff-forecast','--stiff-restart-a','--stiff-restart-b'].includes(profileMode))runtimePins.stdlib='ecb7536bb21eaab4a11e80769e33ee4a91b891d0a6e666db33e51cfadb02f1db';
+if(profileMode==='--scipy-binomtest')runtimePins.stdlib='82d2c2a1c1dacf6538ac1438a66e7a436831f15d28eca57afb3c23f6929be165';
 const build=hash(JSON.stringify({schema:'lx.offline-project-runtime/v1',workerPins,runtimePins}));
 if(args.length===1 && args[0]==='--runtime-build'){console.log(build);process.exit(0);}
 assert.ok(args.length===4 || args.length===5,
@@ -83,7 +85,7 @@ function gitBlob(p){
  return createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 }
 for(const [f,expected] of Object.entries(workerPins))assert.equal(gitBlob(path.join(base,f)),expected,f);
-const wasm=pin(wamPath,27543386,runtimePins.wasm),zip=pin(zipPath,['--ode-calibration','--stiff-forecast','--stiff-restart-a','--stiff-restart-b'].includes(profileMode)?15114028:14993179,runtimePins.stdlib);
+const wasm=pin(wamPath,27543386,runtimePins.wasm),zip=pin(zipPath,profileMode==='--scipy-binomtest'?15039636:['--ode-calibration','--stiff-forecast','--stiff-restart-a','--stiff-restart-b'].includes(profileMode)?15114028:14993179,runtimePins.stdlib);
 pin(loaderPath,6570,runtimePins.loader);
 const shim=path.join(path.dirname(loaderPath),'shim');
 const shimDist=path.join(shim,'dist');
