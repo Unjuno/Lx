@@ -1,0 +1,15 @@
+# Conservative Gaussian Cube density coarsening in offline LX
+
+The job uses ASE 3.25.0's original Cube reader and a narrowly adapted upstream writer to reduce a 4×4×3 single scalar field to 2×2×3 by replacing each x/y 2×2 block with its average. This uses a voxel-cell convention with the same grid origin; the x and y step vectors double, the z step is unchanged, and cell extent and integrated density are conserved. The fixture is synthetic. The exact rational integral is 357/16 electrons under the fixture's density units. The retained O/H atomic numbers and positions, triclinic spacings and origin are verified independently.
+
+## Source and use
+
+The original `ase/io/cube.py` is byte-identical to ASE 3.25.0 in the existing local wheel (SHA-256 `f9a5295e1154da355af04726d001fa76a311c076616d98e49cd9f34fc3afe188`) and the preverified ASE LX ZIP. See `ase-licenses/`. `adapt.py` replaces the writer's file-descriptor-only NumPy tofile with equivalent ordered writes into an owned text stream, and defers an otherwise unused general ase.io import to the convenience-only read_cube_data function. The actual reader, atoms, unit conversions and writer formatting are upstream. The guest uses isolated HOME and a deliberately absent config in the read-only workspace. Neither the isolated adaptation nor this work modifies the ASE package, plugin registry or the distribution metadata.
+
+Run `python3 -B adapt.py`, `python3 -B fixture.py` and `python3 -B host_checks.py` with authentic ASE available. Pack with `python3 -B pack.py STAGING/project.zip`; `python3 -B gate.py STAGING` does exact zero-instance admission for the locally preverified ASE profile. Pinning details are in `preflight.json`; a standalone runtime archive is not supplied. Only the bounded 4×4×3, two-atom, single-scalar, positive-count dialect with the specified triclinic voxel geometry and nonnegative eighth-grid density is supported. No arbitrary Cube, orbital, CASTEP, site-wide or hosted claims.
+
+## Evidence
+
+The independent Fraction decoder checked all 48 source and 12 reduced values, atom data, origin, output spacing and conservation. An unmodified desktop ASE reader independently recovered the exact output values from the same returned bytes; the desktop stock writer also reproduced the exact host bytes. The 24 host variations covered 1,440 input/output voxel values and 13 unsupported input refusals. Exact Cube output is 515 bytes, SHA-256 `33a25072b6235cb15c647b859fc29aedee49140d21fddbe3fc3f571eafec782b`. The third ordinary offline guest ran once, exited 0, no stderr or trap, 145,906,936 / 650,000,000 fuel at the 96 MiB cap.
+
+Both earlier startup failures are retained, with original START and terminal receipts and their distinct pins: r1 failed on guest HOME resolution, r2 advanced to optional plugin entry point discovery, r3 limits execution to direct Cube functions. The r3 START is unchanged. Its terminal is a redacted copy preserving original terminal and stdout SHA-256 digests and independent typed evidence. Tracked receipts never include recoverable Cube file/stdout bytes. No rerun or Sites action was performed.
