@@ -24,6 +24,7 @@ TOOLS = {
 BASE = {
     "crt1-command.o": "5c915e8a62ed0175d59e90514b208ae4ee7094ba57e1eb8019433bd41c1d3361",
     "eh/libc++.a": "fb9f71403d8f8e562d078e1121be10ed78c61c43c6338c94e6a4f2cd7a3be50a",
+    "eh/libunwind.a": "7f54f7d31f7c31cf7921b7ea1c4addda6c72771eecf33a34cf491d8033d2feb9",
     "eh/libc++abi.a": "431a3d3f5f84121e58e918242d13a1931af17534125c997a48b95ff6f934f6c6",
     "libc.a": "a9aff53312240258085fd94da05e18545f4c98b2f6a91ce4985b519eb8159fb9",
     "libsetjmp.a": "a21296575d23563e05a5b9ac5fc356155bfb357dc826d9c4830049a2f0ec6891",
@@ -36,7 +37,7 @@ RT = "lib/clang/23/lib/wasm32-unknown-wasip1/libclang_rt.builtins.a"
 ROOT = "share/wasi-sysroot/lib/wasm32-wasip1"
 BUILTINS = "258840a0ce51e4b9f16a518ce2fe80d4a960bf7f31762d2e743fd6a43063197e"
 FLAGS = ["-lwasi-emulated-getpid", "-lwasi-emulated-process-clocks", "-lwasi-emulated-signal",
-         "-lwasi-emulated-mman", "-lsetjmp"]
+         "-lwasi-emulated-mman", "-lsetjmp", "-lunwind"]
 
 def require(x, msg):
     if not x:
