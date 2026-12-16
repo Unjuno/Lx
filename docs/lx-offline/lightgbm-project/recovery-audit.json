@@ -1,0 +1,38 @@
+{
+  "scope": "host audit, no guest",
+  "source_head": "d3af348977a3403b7287559f7a4c7d7d34081f1b",
+  "host_tests_passed": 4,
+  "focused_negative_cases": [
+    "wrong model bytes with unchanged expected digest",
+    "same-width feature order drift",
+    "wrong originating fit id",
+    "model objective/width drift",
+    "different same-payload acknowledgment",
+    "missing durable acknowledgment",
+    "changed request ID in the dispatch arguments",
+    "unknown or unconfirmed stop",
+    "different attempt/job/build/mount or invalid time order"
+  ],
+  "known_worker_limitations": {
+    "read_only_request_id_lookup": false,
+    "payload_fingerprint_includes_request_id": false,
+    "lost_submit_reply_without_job_id": "unresolved; no retry or automatic continuation",
+    "known_job_and_lost_result_reply": "read only runner_result by captured job ID; one submit allowed"
+  },
+  "review": {
+    "guest_source_unchanged": true,
+    "fit_project_zip_unchanged": true,
+    "prepared_request_url_unchanged": true,
+    "guest_started": false
+  },
+  "runtime_build": "fd3364ddf365de5dd71c05e8745a40cb1a8f5bc63378aff43e61a12ed01b4807",
+  "fit_project_id": "ce278c83376d548ca8c3ae4e57678e782f004d6701ffd375a1394c306450dae3",
+  "native_wasm_sha256": "e4be25d4a10a0271aa9c5fb6a3aebc29f26438fcec459ae436e5f2a8d726f3f5",
+  "admitted_instances": 0,
+  "audited_source_sha256": {
+    "project_tool.py": "4dd6d465e7a8dac290b24365c5d91daee410ccfef14e5b0b7fa7ea075ad1f92d",
+    "project_test.py": "58f5d33a866c6c27ced3cfb473232dac0b69c046439e842f20fa056cf9a8baf4",
+    "run_project_wasi.mjs": "8b76186ffc79966b635fbe980e3ba51490b592876e39680d77a8a24706b42598",
+    "audited-preflight.json": "4586c2ae4d1dcea71037dfbe899b4e3e677a10fd0a211660c0cf3633f453f986"
+  }
+}

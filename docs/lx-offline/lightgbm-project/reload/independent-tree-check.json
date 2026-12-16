@@ -1,0 +1,37 @@
+{
+  "runtime": "fd3364ddf365de5dd71c05e8745a40cb1a8f5bc63378aff43e61a12ed01b4807",
+  "fit_job": "22f9446999c94f50b6f6dbd8ec810d80",
+  "fresh_job": "f694027a9309446d87db2a4af64d41b8",
+  "prediction_bytes_identical_in_fresh_guest": true,
+  "source_input_sha256": "f57ac760fa4cf2acf6c4f49eae1fd61924e1b796907d0e5205753593ff657e4d",
+  "jobs": [
+    {
+      "job_id": "penguin_class",
+      "objective": "binary",
+      "training_rows": 256,
+      "predictions": 12,
+      "trees": 3,
+      "leaf_assignments": 36,
+      "missing_visits": 10,
+      "oracle_max_error": 2.7755575615628914e-17,
+      "model_sha256": "f3173299103c61bad06c149121d6e024442ebf22998e4a16836033f8301fa4ff",
+      "model_bytes": 1958,
+      "score_sha256": "980a85f3c0cb57e0baddcbf1f7fc8d42ed9e9f73e95e8208d70dd02a761f8acb",
+      "leaf_sha256": "0887994ba63b79201ffddf871d2f774cc2bc332e1e4f283f39063f2a681b83b9"
+    },
+    {
+      "job_id": "penguin_mass",
+      "objective": "regression",
+      "training_rows": 273,
+      "predictions": 9,
+      "trees": 3,
+      "leaf_assignments": 27,
+      "missing_visits": 0,
+      "oracle_max_error": 0.0,
+      "model_sha256": "202ee83089ff4bff0431dd781024b5b410cffdd4088174473d8acd497a13e9c8",
+      "model_bytes": 1681,
+      "score_sha256": "d7e19fdfc73a53540004ec817d8f002988d5a299fc51eccf8e52b0b0a80d816e",
+      "leaf_sha256": "503a02dad2b03729431dbd24a043fd8ddc3c32e90c5e38d6674e6e569980f66b"
+    }
+  ]
+}
