@@ -1,0 +1,74 @@
+{
+  "scipy": "1.17.0",
+  "cases": [
+    {
+      "id": "anchored-noisy",
+      "state": "solved",
+      "adjoint_probe_error": 0,
+      "parameters": [
+        "497/488",
+        "1021/488",
+        "759/244",
+        "463/122",
+        "1459/244"
+      ],
+      "max_error": 2.781017674798753e-15,
+      "residual_norm": 0.3036661238170935,
+      "normal_residual_norm": 1.3053503572900977e-14
+    },
+    {
+      "id": "damped",
+      "state": "solved",
+      "adjoint_probe_error": 0,
+      "parameters": [
+        "63612/74957",
+        "109092/74957",
+        "183498/74957",
+        "223274/74957",
+        "431304/74957"
+      ],
+      "max_error": 2.3267805228603684e-15,
+      "residual_norm": 3.7948570292164354,
+      "normal_residual_norm": 5.563314172171174e-15
+    },
+    {
+      "id": "gradient-only-damped",
+      "state": "solved",
+      "adjoint_probe_error": 0,
+      "parameters": [
+        "-1948/1423",
+        "-1012/1423",
+        "226/1423",
+        "254/1423",
+        "2480/1423"
+      ],
+      "max_error": 4.831810753798191e-15,
+      "residual_norm": 1.4049280797772004,
+      "normal_residual_norm": 6.293519890017712e-14
+    },
+    {
+      "id": "unanchored",
+      "state": "unanchored"
+    },
+    {
+      "id": "iteration-cap",
+      "state": "iteration-cap",
+      "one_step_normal_residual": 5.50498340034814
+    },
+    {
+      "id": "zero",
+      "state": "solved",
+      "adjoint_probe_error": 0,
+      "parameters": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "max_error": 0,
+      "residual_norm": 0,
+      "normal_residual_norm": 0
+    }
+  ]
+}
