@@ -1,0 +1,18 @@
+{
+  "original_terminal_sha256": "d065bebc5f65f9d42351c8201e9531617468db8fa766e6816b1557e14628f9d9",
+  "redacted_fields": [
+    "stdout.models.merged",
+    "stdout.models.pairs"
+  ],
+  "original_terminal_preserved": "private byte-identical checkpoint; access references are not published",
+  "terminal": {
+    "exit_code": 0,
+    "stdout": "{\"models\":{\"merged\":\"[model payload omitted]\",\"pairs\":\"[model payload omitted]\"},\"results\":{\"merged\":{\"leaves\":[[0],[1]],\"ndcg_heldout\":[0.6309297535714575,0.6309297535714575,0.7098097413968655],\"scores\":[0.7590166107719611,-0.7073318187183188],\"sha256\":\"84514214135089d3c2083b2e5b03670c482795ecced1bff8441ccfa17f0d4031\"},\"pairs\":{\"leaves\":[[0],[1]],\"ndcg_heldout\":[1,1,1],\"scores\":[-0.7589961876482646,0.7589961876482646],\"sha256\":\"b9fd95f5796e316589b7022319ebd296c4cb9f61ebe73a1ef9f0a360794f2120\"}}}\n",
+    "stderr": "",
+    "termination": null,
+    "fuel_used": 74958973,
+    "language": "site-wasi-python",
+    "runtime": "site_worker",
+    "python_version": "3.15.2"
+  }
+}
