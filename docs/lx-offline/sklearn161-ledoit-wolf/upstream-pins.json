@@ -1,0 +1,26 @@
+{
+  "estimator_version": "1.6.1",
+  "scipy_archive": "1.18.1",
+  "estimator_files": {
+    "sklearn/covariance/_empirical_covariance.py": {
+      "git_blob": "955046fa37d4b9bb0813394b97c7a1879fac62dd",
+      "sha256": "62b0a2983c6518d8a4c74f0ee439985d28d4a10e4e68583582d843ee436c47aa"
+    },
+    "sklearn/covariance/_shrunk_covariance.py": {
+      "git_blob": "ab875d83b30ec3b3a23ac7a89d01194518ccd957",
+      "sha256": "bfc3c33aef581f2641ad9a60c4589c168a5c22b35fb9f3ddc78bc6865240e93d"
+    }
+  },
+  "archived_scipy_dependencies": [
+    {
+      "path": "scipy/linalg/_basic.py",
+      "bytes": 76094,
+      "sha256": "2f1fd4a6f90744695655b2c63c5a22f4e3379944e5b7bb5a7589151860d2cd7b"
+    },
+    {
+      "path": "scipy/linalg/_decomp.py",
+      "bytes": 65295,
+      "sha256": "4dbf81305777e4bfd7e6df834e411aa8751b715a7d957c6f42b70808cb0b6a2f"
+    }
+  ]
+}
