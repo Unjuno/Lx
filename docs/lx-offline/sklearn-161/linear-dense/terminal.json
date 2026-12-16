@@ -1,0 +1,32 @@
+{
+  "scope": "lx_project_sklearn_161_linear",
+  "entry_module": "lx_model",
+  "hosted": false,
+  "fuel_cap": 650000000,
+  "project_sha256": "dee87a39164f903336b003180e9d358c6bedea5639b4da58b83efe462dfc41b1",
+  "dependencies_sha256": "99803bfd5f642efb2cf9c1ae5aca4925bb4343d18726683842c14adc8ff34cb0",
+  "fixed_sha256": "0cb03048d8ce4993c9b199e3dc2a7ce7713e8687c1040bc99e1e7845db2fcb32",
+  "expected_stdout_sha256": null,
+  "stdlib_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+  "loader_sha256": "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83",
+  "runner_sha256": "2c9284847e87b815facae683875f8e3056cbaf590300678ecfd9b0ec149882cb",
+  "node": "v24.24.0",
+  "input_sha256": "cfbf86b9ef5ed08a972dcb47caa05cc4eed7d642233c74bfae7888254aa2b2b2",
+  "output_check": "shape_and_consistency_only",
+  "wasm_sha256": "6f271516cf21d1d66272a33d55459a90ca5d7e9171998e721731bde907c915eb",
+  "status": "COMPLETED",
+  "guest_count": 1,
+  "wall_ms_including_compile": 4571,
+  "stdout_bytes": 518,
+  "stdout_sha256": "4145fa8fb5baee30ca42cadc0c53d5a7d86e30e65f45b7a8377502bd0a50f628",
+  "result": {
+    "exit_code": 0,
+    "stdout": "{\"coefficients\":[[2.8894352555505893,0.1022202354343611],[-0.9794367456414848,3.3017434063477866]],\"format\":\"dense\",\"intercepts\":[2.6854418119505286,1.524810013410819],\"model\":\"linear\",\"predictions\":[[-2.9912084637162892,6.785426911041575],[3.094322753687973,14.731783638801966],[11.353747578602297,-1.4135002235136354],[4.181269557443004,2.68596334376397],[14.038742363284165,-8.996423781850693]],\"rank\":2,\"singular_values\":[6.626115579013877,4.121101942737946],\"weighted_sse\":[11.007003427209062,2.432722396066161]}\n",
+    "stderr": "",
+    "termination": null,
+    "fuel_used": 540050316,
+    "language": "site-wasi-python",
+    "runtime": "site_worker",
+    "python_version": "3.15.2"
+  }
+}

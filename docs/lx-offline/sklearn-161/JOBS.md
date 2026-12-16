@@ -61,6 +61,12 @@ not train a replacement model. `COMPLETED` denotes a clean execution with
 consistent output, **not** proof of predictive accuracy. For the two fixed
 examples, separate closed-form references are in [verify_examples.py](verify_examples.py).
 
+For continuous targets, use the [weighted least-squares entry](LINEAR.md).
+The GaussianNB, KMeans and cluster-score receipts were collected with
+[the earlier runner](https://github.com/Unjuno/Lx/blob/f423a0272da3aabf9b21535702a955c24bc28f3c/docs/lx-offline/sklearn-161/run_classical.mjs).
+The recorded example verifier intentionally checks that version. The extended
+runner preserves the five earlier dry-run identities except its own hash.
+
 ## Local checks
 
 ```sh

@@ -11,6 +11,10 @@ datasets using k-means++ and original scikit-learn scoring functions.
 The [preflight summary](extra-preflight.json) records the dry checks only;
 the linked pages contain the separate execution receipts.
 
+[Weighted linear regression](LINEAR.md) accepts dense multi-output or
+single-target CSR jobs. Both weighted examples passed separate exact
+rational checks on this same offline WASI build.
+
 ## Earlier weighted GaussianNB preflight
 
 The original raw-input [preflight evidence](preflight.json) refers to the
