@@ -8,4 +8,18 @@ The data-only parser bounds all fields and rejects negative depth, zero or negat
 
 Run `python3 -B host_check.py` here. The [independent 250-digit Decimal oracle](verify_workload.py) computes π by Machin's formula, obtains erfc by integrating the power series of the Gaussian, and tests far-tail relative error, depth monotonicity, heat balance in SI units, cooling and zero-step cases. The series stops on its decreasing alternating tail with truncation bounded by the next term; guard digits address subtraction near one. Original host SciPy 1.17 passed seven cases to maximum 3.404e-16 scaled error, including `η=12` ratio `1.3562611692e−64`, and seven input refusals. [Host evidence](host-reference.json).
 
-The public compact integration donor's SciPy special initializer SHA-256 is `2296f9c1b62c5ecd965a8cfaa59709b0a11a9107863f04cd9a1ff09f814b88bd`; it imports the original `_ufuncs`. The pinned WASM contains original erfcx bindings. Those are static availability checks, not an admission or new WASI result. No native rebuild or Sites change.
+The public compact integration donor's SciPy special initializer SHA-256 is `2296f9c1b62c5ecd965a8cfaa59709b0a11a9107863f04cd9a1ff09f814b88bd`; it imports the original `_ufuncs`. The pinned WASM contains original erfcx bindings. Those are static availability checks, not an execution result. No native rebuild or Sites change.
+
+## Zero-instance ordinary LX admission
+
+```sh
+p=docs/lx-offline/thermal-penetration
+w=$(mktemp -d)
+python3 -IB docs/lx-offline/scipy-ode-bdf/recover_v38.py . "$w/runtime" --profile integration
+gate=docs/lx-offline/integration-project/run_project_wasi.mjs
+python3 -IB "$p/project_tool.py" prepare "$p/example.json" "$w/prepared" \
+  --request-id public-v38-thermal-penetration-once --runtime-build "$(node "$gate" --scipy-thermal-penetration --runtime-build)"
+node "$gate" --scipy-thermal-penetration "$w/runtime/ode.wasm" "$w/runtime/integration-base.zip" "$w/runtime/loader.mjs" "$w/prepared"
+```
+
+The [gate](preflight.json) checks the exact 4,736-byte project and existing v38 runtime with zero instances, callbacks, claims and terminal writes. Maximum linear memory 96 MiB, 650M fuel and 4,000/2,000 stdout/stderr bytes. No runtime bytes or worker code were changed. The [ordinary certifier's simulated host receipt](host-project-certifier-smoke.json) validates the complete output (1,605 bytes), including rejection when the far tail is replaced by zero, the cooling flux sign is changed, or a nonzero energy is invented for zero step. No guest result is claimed.
