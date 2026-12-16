@@ -56,6 +56,11 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 - [Irregular CF duration windows](lx-offline/netcdf4-cf-duration-weighted/README.md): genuine xarray/h5netcdf/Pyfive reads and rereads a bounded compressed NetCDF4 result, preserves coverage even where the weighted mean is omitted. Independent native reader and exact arithmetic checked all six cells; one offline 5.178-second guest. Output template is not a general NetCDF writer.
 - [SciPy Kruskal–Wallis](lx-offline/kruskal-wallis/README.md): original statistic for three groups, with four finite cases and explicit all-tied null. Independently verified in one 2.518-second offline guest.
 
+- [Probability calibration](lx-offline/probability-cal-161/README.md): genuine GaussianNB and sklearn metrics with an explicit four-bin calibration recipe. Disjoint synthetic train/calibration/holdout, independent forecasts and Brier scores; one 3.726-second offline guest. No real-world calibration claim.
+- [SciPy stereo PCM WAV](lx-offline/scipy-pcm24-wav/README.md): exact upstream read/write, scoped PCM24 to PCM32 workflow; independent verification of all 24 output values, dimensions and waveform bytes. One 1.517-second offline guest.
+- [SciPy SOS filter response](lx-offline/sos-response/README.md): original response functions and 45 independently checked complex samples, including a repeated near-unit pole. One 2.272-second offline guest; not a whole scipy.signal port.
+- [ASE POSCAR blocked evidence](lx-offline/ase-poscar-project/README.md): the source and independent target are staged, but two execution attempts and one diagnostic exposed a missing distribution metadata file. The genuine-wheel recovery recipe is unexecuted. This is not an ASE POSCAR runtime pass.
+
 These are source, recipes and receipts on GitHub; no hosted Sites rollout is implied.
 
 ## Safe recovery
