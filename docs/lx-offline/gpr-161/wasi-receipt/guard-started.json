@@ -1,0 +1,10 @@
+{
+  "scope": "lx_project_sklearn161_gpr",
+  "remote_intent": "8af555db8ae19b74477b9831030d07c32587c464",
+  "memory_available_bytes": 7403937792,
+  "scratch_available_bytes": 2009997312,
+  "wasm_sha256": "5d2b525eb6ec60ec7263447df6faa4b29b3d5e954d9b11d55a59bb0bfffa4122",
+  "project_sha256": "76ff1377d26b4e2d1193f97d21b87ec6872c0e56aa21d533e544e4a3a79e6b6d",
+  "one_shot": true,
+  "hosted": false
+}
