@@ -23,14 +23,14 @@ const base = name => new URL(name, import.meta.url);
 const expected = {
   wasm: '7109a7980aa3450683b28132254628c9957e6d28a7665448d95e8204692a07b6',
   zip: '94cc47c737de59e47c282ef0dfd2e9670de01b0641a39cb283cf980c63b8b0ff',
-  fixture: '8fff8022ec58e5d2a4b8fa6ce6fd3ee8e89d5385a5df67933baba4939ba337f6',
-  oracle_script: 'a58b9166ba1d85cbf3449da98842c4cb9a534abe423b7447bf4369e54a996b2a',
+  fixture: 'ebcf960e9971787f30771145a92eb8cd0524aa757d7b9dcf13ebf26537f77778',
+  oracle_script: 'b8fda41a75ab34d21ef4034292b190ee5fd3cceb0ddf1fded881d98adddd20f4',
   loader: '4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5',
 };
 const wasm = pinned(wasmPath, expected.wasm, 31880986);
 const zip = pinned(zipPath, expected.zip, 15134095);
-const code = pinned(base('fixture.py'), expected.fixture, 2576);
-const oracleCode = pinned(base('oracle.py'), expected.oracle_script, 4883);
+const code = pinned(base('fixture.py'), expected.fixture, 3035);
+const oracleCode = pinned(base('oracle.py'), expected.oracle_script, 7865);
 const lp = path.resolve(loaderPath);
 pinned(lp, expected.loader);
 const shim = path.resolve(path.dirname(lp), 'shim/dist');
@@ -114,10 +114,10 @@ try {
   assert.equal(q.status, 0, q.stderr || 'oracle did not complete');
   oracle = JSON.parse(q.stdout);
   assert.equal(oracle.verified, true);
-  assert.equal(oracle.integer_cost, 860);
-  assert.equal(oracle.dual_lower_bound, 860);
-  assert.equal(oracle.continuous_lp_cost, 860);
-  assert.equal(oracle.integer_milp_cost, 860);
+  assert.equal(oracle.integer_cost, 898);
+  assert.equal(oracle.lp_cost, '18457/21');
+  assert.equal(oracle.absolute_integrality_gap, '401/21');
+  assert.equal(oracle.mask, '101');
   verified = true;
 } catch (e) { error = String(e).slice(0, 500); }
 const terminal = { ...id, state: 'terminal', started_sha256, utc: new Date().toISOString(),

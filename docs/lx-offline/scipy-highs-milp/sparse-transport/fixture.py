@@ -1,4 +1,4 @@
-"""Frozen sparse capacitated transport LP and MILP via SciPy HiGHS."""
+"""Fixed-charge sparse freight allocation via genuine SciPy/HiGHS."""
 import json
 import warnings
 import numpy as np
@@ -70,27 +70,39 @@ MODEL = {
   [11,11,7,13],
  ],
 }
+# Indices are fixed in the public lane ordering; fee is paid per lane, not per unit.
+ACTIVATION = ((6, 14), (10, 20), (12, 13))
+sup, dem, lanes = (MODEL[k] for k in ("supply", "demand", "lanes"))
+n = len(lanes)
+balance = sup + dem
+rows, cols, coeff = [], [], []
+for k, (i, j, cap, cost) in enumerate(lanes):
+    rows.extend((i, len(sup) + j))
+    cols.extend((k, k))
+    coeff.extend((1.0, 1.0))
+for t, (k, fee) in enumerate(ACTIVATION):
+    rows.extend((len(balance) + t,) * 2)
+    cols.extend((k, n + t))
+    coeff.extend((1.0, -float(lanes[k][2])))
+total = n + len(ACTIVATION)
+A = csc_array((coeff, (rows, cols)), shape=(len(balance) + len(ACTIVATION), total))
+costs = [v[3] for v in lanes] + [fee for _, fee in ACTIVATION]
+hi = [v[2] for v in lanes] + [1] * len(ACTIVATION)
+lc = LinearConstraint(A, balance + [-np.inf] * len(ACTIVATION), balance + [0] * len(ACTIVATION))
 
-supply, demand, lanes = (MODEL[k] for k in ("supply", "demand", "lanes"))
-m, n, cols = len(supply), len(demand), len(lanes)
-rows = np.array([i for i, _, _, _ in lanes] + [m + j for _, j, _, _ in lanes], dtype=np.int32)
-indices = np.tile(np.arange(cols, dtype=np.int32), 2)
-A = csc_array((np.ones(2 * cols), (rows, indices)), shape=(m + n, cols))
-rhs = np.array(supply + demand, dtype=np.float64)
+
 def solve(discrete):
     options = {"threads": 1, "presolve": True}
     if discrete:
         options["mip_rel_gap"] = 0.0
     with warnings.catch_warnings(record=True) as notices:
-        r = milp([c for _, _, _, c in lanes], integrality=np.full(cols, discrete, dtype=np.uint8),
-                 bounds=Bounds(np.zeros(cols), [cap for _, _, cap, _ in lanes]),
-                 constraints=LinearConstraint(A, rhs, rhs), options=options)
-    return {
-        "status": int(r.status), "success": bool(r.success),
-        "objective": None if r.fun is None else float(r.fun),
-        "x": None if r.x is None else r.x.tolist(),
-        "notices": [str(note.message) for note in notices],
-    }
+        r = milp(costs, integrality=np.full(total, discrete, dtype=np.uint8),
+                 bounds=Bounds(np.zeros(total), hi), constraints=lc, options=options)
+    return {"status": int(r.status), "success": bool(r.success),
+            "objective": None if r.fun is None else float(r.fun),
+            "flow": None if r.x is None else r.x[:n].tolist(),
+            "activation": None if r.x is None else r.x[n:].tolist(),
+            "notices": [str(note.message) for note in notices]}
 
 
 print(json.dumps({

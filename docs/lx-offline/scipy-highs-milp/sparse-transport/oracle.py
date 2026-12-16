@@ -1,8 +1,9 @@
-"""No solver dependency: verify sparse transport primal and dual independently."""
+"""Standard-library certificate for fixed-charge sparse freight allocation."""
+from decimal import Decimal
+from fractions import Fraction as Q
+from itertools import product
 import json
 import sys
-from collections import defaultdict
-from decimal import Decimal as D
 
 MODEL = {
  'supply': [7,7,13,5,7,5,5,4,9,3,7,4],
@@ -67,89 +68,135 @@ MODEL = {
   [11,11,7,13],
  ],
 }
+ACTIVATION = ((6, 14), (10, 20), (12, 13))
+LP_POTENTIALS = ["0","3","4","17/6","23/6","-1/6","5/6","11/6","17/6","23/6","-1/6","5/6","7","10","11","55/6","73/6","49/6","67/6","43/6","61/6","79/6","55/6","73/6","8","83/7","5","61/6"]
+MASK_POTENTIALS = {
+    "000": ["0","8","8","2","5","1","3","4","6","7","3","4","7","10","6","10","11","7","9","5","7","10","6","9","8","15","1","11"],
+    "001": ["0","9","8","4","5","1","4","5","6","7","3","5","7","10","5","3","11","7","8","4","7","10","6","8","8","13","1","9"],
+    "010": ["0","7","8","2","5","1","4","5","6","7","3","4","7","10","7","10","11","7","8","4","7","10","6","9","8","5","1","11"],
+    "011": ["0","7","8","6","7","3","4","5","6","7","3","4","7","10","7","3","9","5","8","4","7","10","6","9","8","5","1","7"],
+    "100": ["0","2","3","-3","0","-4","-2","-1","1","2","-2","-1","7","9","12","15","16","12","14","10","12","15","11","14","8","20","6","16"],
+    "101": ["0","1","2","1","2","-2","-1","0","1","2","-2","-1","7","10","13","9","14","10","13","9","12","15","11","14","8","16","7","12"],
+    "110": ["0","1","2","-4","-1","-5","-2","-1","0","1","-2","-1","7","10","13","16","17","13","14","10","13","16","11","14","8","11","7","17"],
+    "111": ["0","1","2","3","4","0","1","2","3","4","0","1","7","10","13","9","12","8","11","7","10","13","9","12","8","11","7","10"],
+}
+EPS = Q(1, 10_000_000)
 
-u = [3,4,5,6,7,3,4,5,6,7,3,4]
-v = [4,7,10,6,9,5,8,4,7,10,6,9,5,8,4,7]
-TOL = D("1e-7")
 
-
-def require(ok, why):
+def require(ok, defect):
     if not ok:
-        raise ValueError(why)
+        raise ValueError(defect)
 
 
-def finite(x):
-    require(type(x) in (int, D), "non-numeric field")
-    result = D(x)
-    require(result.is_finite(), "non-finite field")
-    return result
+def numeric(x):
+    require(type(x) is int or (type(x) is Decimal and x.is_finite()), "not finite numeric")
+    return Q(x)
 
 
-def verify_case(p):
-    s, d, lanes = (MODEL[k] for k in ("supply", "demand", "lanes"))
-    require(p["success"] is True and type(p["status"]) is int and p["status"] == 0, "not optimal")
-    require(len(p["x"]) == len(lanes), "wrong lane count")
-    require(all("Unrecognized options detected" in x and "threads" in x for x in p["notices"]),
-            "unexpected warnings")
-    x = list(map(finite, p["x"]))
-    integers = [round(f) for f in x]
-    require(all(abs(f - z) <= TOL for f, z in zip(x, integers)), "not integer")
-    sent, got = [0] * len(s), [0] * len(d)
-    sent_raw, got_raw = [D(0)] * len(s), [D(0)] * len(d)
-    primal = reported_primal = 0
-    dual = sum(v * q for v, q in zip(u, s)) + sum(v * q for v, q in zip(v, d))
-    positive = saturated = 0
-    tight = defaultdict(list)
-    for (i, j, cap, cost), delivered, raw in zip(lanes, integers, x):
-        require(0 <= delivered <= cap and -TOL <= raw <= cap + TOL, "lane bounds")
-        sent[i] += delivered
-        got[j] += delivered
-        sent_raw[i] += raw
-        got_raw[j] += raw
-        primal += cost * delivered
-        reported_primal += cost * raw
-        reduced_cost = cost - u[i] - v[j]
-        dual += min(reduced_cost, 0) * cap  # exact lower bound on every feasible flow
-        if reduced_cost > 0:
-            require(delivered == 0, "positive reduced cost lane used")
-            positive += 1
-        elif reduced_cost < 0:
-            require(delivered == cap, "negative reduced cost lane not saturated")
-            saturated += 1
-        else:
-            tight[i].append(len(s) + j)
-            tight[len(s) + j].append(i)
-    require(sent == s and got == d, "exact supply/demand balance")
-    require(all(abs(a-b) <= TOL for a, b in zip(sent_raw + got_raw, s + d)), "raw node balance")
-    objective = finite(p["objective"])
-    require(abs(objective - primal) <= TOL and abs(objective - reported_primal) <= TOL,
-            "objective does not equal lane costs")
-    require(primal == dual == 860, "integer primal and independent continuous dual bound differ")
-    # Fixed positive/negative reduced-cost lanes leave a tree of tight lanes.
-    visited, queue = set(), [0]
-    while queue:
-        node = queue.pop()
-        if node not in visited:
-            visited.add(node)
-            queue.extend(tight[node])
-    require(len(visited) == 28 and sum(map(len, tight.values())) == 54, "tight graph is not a spanning tree")
-    return {"verified": True, "integer_cost": primal, "dual_lower_bound": dual, "lanes": len(lanes),
-            "units": sum(s), "positive_reduced_cost_lanes": positive, "negative_lanes_at_capacity": saturated,
-            "tight_tree_edges": 27}
+def masks():
+    return ("".join(map(str, bits)) for bits in product((0, 1), repeat=len(ACTIVATION)))
 
 
+def lower_bound(unit_costs, capacities, potentials):
+    supply, demand, lanes = (MODEL[k] for k in ("supply", "demand", "lanes"))
+    p = list(map(Q, potentials))
+    require(len(p) == len(supply) + len(demand), "wrong potential count")
+    # For any feasible x, c⋅x = p⋅b + sum((c - Aᵀp)ᵢ xᵢ).
+    # The minimum of each residual term over its box is min(0,r) * cap.
+    return sum(b * v for b, v in zip(supply + demand, p)) + sum(
+        u * min(0, c - p[i] - p[len(supply) + j])
+        for (i, j, _, _), c, u in zip(lanes, unit_costs, capacities)
+    )
 
-def verify(p):
-    require(p["scipy"] == "1.18.1" and p["native"] ==
-            ["scipy.optimize._highspy._core", "scipy.optimize._highspy._highs_options"],
-            "wrong runtime provider")
-    require(p["format"] == "csc" and p["shape"] == [28, 57] and p["nnz"] == 114, "not the sparse fixture")
-    require(set(p["cases"]) == {"continuous_lp", "integer_milp"}, "missing LP/MILP result")
-    lp = verify_case(p["cases"]["continuous_lp"])
-    milp = verify_case(p["cases"]["integer_milp"])
-    require(lp == milp, "sparse LP and MILP certificates differ")
-    return {**milp, "continuous_lp_cost": lp["integer_cost"], "integer_milp_cost": milp["integer_cost"]}
+
+def certificates():
+    lanes = MODEL["lanes"]
+    caps, base = [v[2] for v in lanes], [v[3] for v in lanes]
+    relaxed = list(map(Q, base))
+    for index, fee in ACTIVATION:
+        # A positive fee is minimized for fixed flow by y=x/cap.
+        relaxed[index] += Q(fee, caps[index])
+    lp = lower_bound(relaxed, caps, LP_POTENTIALS)
+    results = {}
+    require(set(MASK_POTENTIALS) == set(masks()), "activation mask omitted")
+    for mask in masks():
+        closed = list(caps)
+        fixed_cost = 0
+        for char, (index, fee) in zip(mask, ACTIVATION):
+            if char == "0":
+                closed[index] = 0
+            else:
+                fixed_cost += fee
+        results[mask] = lower_bound(base, closed, MASK_POTENTIALS[mask]) + fixed_cost
+    return lp, results
+
+
+def check_case(case, discrete, bound):
+    supply, demand, lanes = (MODEL[k] for k in ("supply", "demand", "lanes"))
+    require(case["success"] is True and type(case["status"]) is int and case["status"] == 0, "not optimal")
+    require(len(case["flow"]) == len(lanes) and len(case["activation"]) == len(ACTIVATION), "invalid output shape")
+    require(all("Unrecognized options detected" in n and "threads" in n for n in case["notices"]),
+            "unexpected solver warning")
+    flow, act = [list(map(numeric, v)) for v in (case["flow"], case["activation"])]
+    y_raw = list(act)
+    require(all(-EPS <= z <= 1 + EPS for z in act), "activation outside [0,1]")
+    if discrete:
+        f, a = list(map(round, flow)), list(map(round, act))
+        require(all(abs(x-y) <= EPS for x,y in zip(flow+act, f+a)), "non-integral MILP report")
+    else:
+        f, a = flow, act
+    sent, got = [Q(0) for _ in supply], [Q(0) for _ in demand]
+    raw_s, raw_d = sent.copy(), got.copy()
+    exact_cost, raw_cost = Q(0), Q(0)
+    slack = 0 if discrete else EPS
+    for (i, j, cap, c), x, raw in zip(lanes, f, flow):
+        require(-slack <= x <= cap + slack and -EPS <= raw <= cap + EPS, "flow outside lane bounds")
+        sent[i] += x
+        got[j] += x
+        raw_s[i] += raw
+        raw_d[j] += raw
+        exact_cost += c*x
+        raw_cost += c*raw
+    require(all(abs(a-b) <= slack for a,b in zip(sent+got, supply+demand)), "supply/demand failure")
+    require(all(abs(a-b) <= EPS for a,b in zip(raw_s+raw_d, supply+demand)), "raw supply/demand failure")
+    for z, raw_z, (index, fee) in zip(a, y_raw, ACTIVATION):
+        cap = lanes[index][2]
+        require(f[index] <= cap*z + slack and flow[index] <= cap*raw_z + EPS, "closed/underactivated lane was used")
+        exact_cost += fee*z
+        raw_cost += fee*raw_z
+    obj = numeric(case["objective"])
+    require(abs(obj-raw_cost) <= EPS and abs(obj-exact_cost) <= EPS, "reported objective disagrees with allocation")
+    require(abs(exact_cost-bound) <= slack, "primal cost does not meet independent global bound")
+    return a
+
+
+def verify(result, *, host_diagnostic=False):
+    require(result["scipy"] == ("1.17.0" if host_diagnostic else "1.18.1"), "wrong SciPy version")
+    require(result["native"] == ["scipy.optimize._highspy._core", "scipy.optimize._highspy._highs_options"],
+            "missing native provider")
+    require(result["format"] == "csc" and result["shape"] == [31, 60] and result["nnz"] == 120,
+            "not the pinned sparse matrix")
+    require(set(result["cases"]) == {"continuous_lp", "integer_milp"}, "required case absent")
+    lower, all_masks = certificates()
+    integer = min(all_masks.values())
+    require(lower == Q(18457,21) and integer == 898 and integer > lower, "certificate differs")
+    relaxed = check_case(result["cases"]["continuous_lp"], False, lower)
+    discrete = check_case(result["cases"]["integer_milp"], True, integer)
+    require(any(EPS < v < 1-EPS for v in relaxed), "LP did not demonstrate fractional activation")
+    mask = "".join(map(str, discrete))
+    require(all_masks[mask] == integer, "integer activation mask mismatch")
+    return {"verified": True, "integer_cost": int(integer), "lp_cost": str(lower),
+            "absolute_integrality_gap": str(integer-lower), "mask": mask,
+            "mask_lower_bounds": {mask: int(c) for mask,c in all_masks.items()}}
+
+
+def unique_record(items):
+    record = {}
+    for k, v in items:
+        require(k not in record, "duplicate JSON key")
+        record[k] = v
+    return record
 
 
 if __name__ == "__main__":
-    print(json.dumps(verify(json.load(sys.stdin, parse_float=D)), sort_keys=True))
+    print(json.dumps(verify(json.load(sys.stdin, parse_float=Decimal, object_pairs_hook=unique_record)), sort_keys=True))

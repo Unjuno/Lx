@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "scope": "native-linux-host-diagnostic-only",
+  "timestamp_utc": "2026-12-16T01:29:53Z",
+  "solver_threads": 1,
+  "fixture_sha256": "ebcf960e9971787f30771145a92eb8cd0524aa757d7b9dcf13ebf26537f77778",
+  "oracle_sha256": "b8fda41a75ab34d21ef4034292b190ee5fd3cceb0ddf1fded881d98adddd20f4",
+  "target_wasi_guest_instances": 0,
+  "actual_cases": {
+    "continuous_lp": {
+      "activation": [
+        0.42857142857142855,
+        0.42857142857142855,
+        0.3333333333333333
+      ],
+      "objective": 878.9047619047619,
+      "status": 0
+    },
+    "integer_milp": {
+      "activation": [
+        1,
+        0,
+        1
+      ],
+      "objective": 898,
+      "status": 0
+    }
+  },
+  "host_elapsed_s": 0.690969,
+  "independent_negative_cases": [
+    [
+      "feasible mask 000 but suboptimal at 920",
+      "primal cost does not meet independent global bound"
+    ],
+    [
+      "integer result is feasible but suboptimal for LP",
+      "primal cost does not meet independent global bound"
+    ],
+    [
+      "fractional MILP activation",
+      "non-integral MILP report"
+    ],
+    [
+      "infeasible underactivated LP lane",
+      "closed/underactivated lane was used"
+    ],
+    [
+      "binary lane not feasible",
+      "closed/underactivated lane was used"
+    ],
+    [
+      "wrong reported objective",
+      "reported objective disagrees with allocation"
+    ],
+    [
+      "negative flow",
+      "flow outside lane bounds"
+    ],
+    [
+      "nonoptimal solver status",
+      "not optimal"
+    ],
+    [
+      "wrong sparse row count",
+      "not the pinned sparse matrix"
+    ],
+    [
+      "need both cases",
+      "required case absent"
+    ],
+    [
+      "wrong solver ABI identity",
+      "missing native provider"
+    ],
+    [
+      "strict stdout numeric",
+      "not finite numeric"
+    ],
+    [
+      "duplicate field",
+      "duplicate JSON key"
+    ],
+    [
+      "host cannot satisfy target-WASI release gate",
+      "wrong SciPy version"
+    ]
+  ],
+  "native": [
+    "scipy.optimize._highspy._core",
+    "scipy.optimize._highspy._highs_options"
+  ],
+  "oracle": {
+    "absolute_integrality_gap": "401/21",
+    "integer_cost": 898,
+    "lp_cost": "18457/21",
+    "mask": "101",
+    "mask_lower_bounds": {
+      "100": 912,
+      "101": 898,
+      "110": 903,
+      "111": 907,
+      "000": 920,
+      "001": 905,
+      "010": 908,
+      "011": 903
+    },
+    "verified": true
+  },
+  "scipy": "1.17.0",
+  "stdout_sha256": "16907f000317bef895c124422c6d251e305719bb8adfc9f676d418b9b56ba9da",
+  "stdout_utf8": "{\"cases\": {\"continuous_lp\": {\"activation\": [0.42857142857142855, 0.42857142857142855, 0.3333333333333333], \"flow\": [2.0, 2.0, 1.0, 0.0, 0.0, 2.0, 3.0, 1.0, 0.0, 0.0, 3.0, 4.0, 2.0, 3.0, 0.0, 0.0, 4.0, 2.0, 1.0, 0.0, 0.0, 2.0, 3.0, 2.0, 2.0, 0.0, 0.0, 4.0, 1.0, 0.0, 0.0, 0.0, 2.0, 2.0, 1.0, 0.0, 0.0, 3.0, 1.0, 0.0, 0.0, 4.0, 2.0, 3.0, 0.0, 0.0, 0.0, 2.0, 1.0, 0.0, 0.0, 3.0, 2.0, 2.0, 0.0, 0.0, 4.0], \"notices\": [\"Unrecognized options detected: {'threads'}. These will be passed to HiGHS verbatim.\"], \"objective\": 878.9047619047619, \"status\": 0, \"success\": true}, \"integer_milp\": {\"activation\": [1.0, -0.0, 1.0], \"flow\": [2.0, 1.0, 1.0, 0.0, 1.0, 2.0, 4.0, 3.0, 0.0, 0.0, -0.0, 2.0, 4.0, 3.0, -0.0, -0.0, 4.0, -0.0, -0.0, 0.0, 3.0, 2.0, 4.0, 1.0, 2.0, 0.0, 0.0, 5.0, 0.0, 0.0, 0.0, -0.0, 3.0, 1.0, 1.0, 0.0, 0.0, 4.0, -0.0, -0.0, 0.0, 5.0, 1.0, 3.0, 0.0, 0.0, 0.0, 3.0, -0.0, 0.0, 0.0, 3.0, 2.0, 2.0, 0.0, -0.0, 4.0], \"notices\": [\"Unrecognized options detected: {'threads'}. These will be passed to HiGHS verbatim.\"], \"objective\": 898.0, \"status\": 0, \"success\": true}}, \"format\": \"csc\", \"native\": [\"scipy.optimize._highspy._core\", \"scipy.optimize._highspy._highs_options\"], \"nnz\": 120, \"scipy\": \"1.17.0\", \"shape\": [31, 60]}\n"
+}

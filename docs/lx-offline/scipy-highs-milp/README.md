@@ -17,6 +17,6 @@ node --wasm-max-mem-pages=1536 run_once.mjs \
 
 Use Node 24.24.0. The final argument `verify` checks the pins, imports, and memory without instantiating the guest or creating a journal. Only for a separately authorized new local test, use `run` in place of `verify` with Python 3 and an outer timeout (20 seconds, with a 2-second termination grace). The launcher journals before one instantiation and then runs the host oracle against captured stdout. Never retry a journal that already exists, including one with no terminal result. The launcher here is a reusable verifier, not the historical wrapper identified in the receipt.
 
-## Sparse transport example
+## Sparse fixed-charge allocation
 
-The [57-variable sparse transportation fixture](sparse-transport/README.md) exercises continuous LP and integer MILP, both with an independent exact dual certificate. Its oracle is verified on a host reference; a sparse WASI guest acceptance receipt is still pending.
+The [sparse freight fixture](sparse-transport/README.md) has 60 variables and 120 nonzeros. The same model's verified native-host LP and MILP costs are `18457/21` and `898`, with an exact `401/21` integrality gap. The target WASI sparse acceptance receipt is still pending.

@@ -1,17 +1,31 @@
-# Sparse integer transport
+# Sparse fixed-charge freight allocation
 
-This fixture asks genuine SciPy 1.18.1 / HiGHS 1.12.0 to solve both the all-continuous LP and the all-integer MILP via `scipy.optimize.milp` (integrality 0 and 1), allocating 76 units across 12 suppliers and 16 destinations. Each case has 57 capacitated decision variables, 28 exact balance constraints, and 114 nonzero matrix entries in a SciPy CSC matrix. The fixture uses the exact compact MILP profile and one solver thread. It tests sparse constraint handling and bounded network allocation; it does not show an integrality gap. The existing two-case MILP test covers that distinction.
+Genuine SciPy HiGHS chooses how to move 76 integral units from 12 suppliers to 16 destinations across 57 capacitated lanes. Three premium lanes charge a fixed activation fee; opening a lane allows flow up to its capacity. There are 60 variables, 31 constraints, and 120 nonzeros in the CSC matrix. The continuous LP relaxes all the integrality conditions, using partial activation to buy partial capacity.
 
-The independent verifier requires optimal termination in each case, all lower/upper bounds and integrality (the continuous optimum in this fixture is also integer), exact supply and demand, the recomputed cost and an equal **integer primal/exact LP dual certificate of 860**. The LP lower bound is independently assembled from row potentials and capacity multipliers: six negative reduced-cost lanes must be saturated, 24 positive lanes must be unused, and the other 27 are tight. The verifier has no SciPy or solver dependency.
+| Case | Activation decisions | Exact objective |
+| --- | --- | ---: |
+| Continuous LP | `(3/7, 3/7, 1/3)` | `18457/21 ≈ 878.9048` |
+| Integer MILP | `(1, 0, 1)` | `898` |
 
-**Status:** the independent oracle accepted a known mathematically exact feasible reference and rejected a feasible but more expensive cycle move, a fractional flow, wrong cost, and nonoptimal status (10/10 malformed or nonoptimal records refused across both modes). The dual-case launcher passed syntax validation. **No sparse guest has been run.** A host oracle demonstration is not a solver receipt.
+The integrality gap is `401/21 ≈ 19.0952`, 2.17% of the continuous lower bound. In contrast to an independent toy example, the activation variables gate links in the actual transportation network.
 
-Once the pinned compact MILP pair and the public v43 loader and sibling `shim/` tree are recovered by the [ODE recovery helper](../../scipy-ode-bdf/RECOVERY.md), the admission-only step is:
+## Independent optimality proof
+
+For node potentials `p`, a flow with demand/supply vector `b` and residual costs `r = c − Aᵀp` has objective `p·b + Σ rᵢxᵢ`. As `0 ≤ xᵢ ≤ capᵢ`, a lower bound is `p·b + Σ min(0,rᵢ)capᵢ`. The [oracle](oracle.py) evaluates that bound with standard-library exact rational arithmetic. It verifies both primal solutions against the model and their recomputed costs.
+
+- For the continuous solution, the best activation at any fixed flow is `y=x/cap` on each fee lane; substitute that into cost and verify a global bound of `18457/21`.
+- For the integer solution, reason over all eight binary masks. Close unactivated lanes, add the purchased fees and apply a separately supplied potential to each capacity set. The smallest bound is 898 at mask `101` and the solution attains it. The oracle does not enumerate freight vectors or trust the solver's reported gap.
+
+**Evidence:** the unchanged fixture solved both cases with native host SciPy 1.17.0; the independent oracle rejected 14 adversarial records, including a feasible but nonoptimal cost-920 allocation. See [host diagnostic receipt](host-receipt.json). This host run is not accepted by the target gate. **The sparse SciPy 1.18.1 WASI guest is still unrun.** The [separate historical MILP receipt](../guest-receipt.json) does not cover this model.
+
+## Target admission and deliberate one-run test
+
+Recover the exact HiGHS runtime pair and the [public v43 loader and shim](../../scipy-ode-bdf/RECOVERY.md). Use Node 24.24.0 and an absent journal path:
 
 ```sh
 node --wasm-max-mem-pages=1536 run_once.mjs \
   "$PAIR/highs-metered.wasm" "$PAIR/highs-stdlib.zip" "$RECOVERED/loader.mjs" \
-  "$OUT/fresh-sparse-journal" verify
+  "$OUT/fresh-gap-journal" verify
 ```
 
-Use Node.js 24.24.0. Only when authorized, and with the same nonexistent journal path, replace `verify` by `run`. Use an outer timeout of 20 seconds with a two-second termination grace. The launcher uses the unchanged 650,000,000 tick, 96 MiB and one-thread limits. It creates a durable started record before instantiation and a terminal record after the oracle. If only started is present, leave execution status unknown; do not use a fresh journal to replay it.
+`verify` runs admission only and creates no journal. Only for a deliberately authorized fresh local test, replace `verify` by `run`, use Python 3 and an outer timeout of 20 seconds with a two-second termination grace. Limits remain 650,000,000 fuel, 96 MiB memory and one HiGHS thread. A started journal without a terminal record is unknown; do not replay it.
