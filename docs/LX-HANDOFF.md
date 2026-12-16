@@ -48,6 +48,9 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 - [scikit-learn QDA](lx-offline/qda-161/README.md): original sklearn classifier, 18 held-out predictions and all posterior probabilities, log scores and covariances independently checked for two bounded fixtures. 3.861 seconds for one offline guest; no general accuracy or calibration claim.
 - [Periodic ASE Cu/EMT](lx-offline/ase-copper-emt-project/README.md): official ASE for a primitive periodic Cu lattice at two spacings. Exact structures and independently verified energy, force and stress; 2.770 seconds in one ordinary offline project. Displaced multi-atom cells are a separate scope.
 
+- [SciPy log-rank](lx-offline/logrank/README.md): two right-censored groups; exact per-time counts, five finite results independently checked, and two undefined cases preserved as null; 2.536 seconds in one ordinary offline LX guest.
+- [Displaced periodic Cu₂/EMT](lx-offline/ase-copper-emt-displaced-project/README.md): official ASE gives a nonzero energy change, opposite forces and shear under a fixed-cell displacement; independent finite differences agree and both structures are exact. One offline guest, 2.775 seconds; no claim of full relaxation or EOS.
+
 These are source, recipes and receipts on GitHub; no hosted Sites rollout is implied.
 
 ## Safe recovery
