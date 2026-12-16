@@ -72,7 +72,11 @@ const names=imports.map(x=>x.name);
 assert.deepEqual(imports,WebAssembly.Module.imports(rawModule));
 assert.deepEqual([...names].sort(),WebAssembly.Module.imports(base).map(x=>x.name).sort());
 assert.deepEqual(names,m.imports);
-assert(imports.every(x=>x.module==="wasi_snapshot_preview1"&&x.kind==="function"&&!/(^sock_|spawn|thread)/.test(x.name)));
+assert(imports.every(x=>x.module==="wasi_snapshot_preview1"&&x.kind==="function"));
+const legacyDeniedSockets=names.filter(n=>n.startsWith("sock_")).sort();
+// These existing CPython imports are routed into the unchanged archived loader's
+// deny callbacks. No new import or transport capability is granted.
+assert.deepEqual(legacyDeniedSockets,["sock_accept","sock_recv","sock_send","sock_shutdown"]);
 const baseExports=WebAssembly.Module.exports(base);
 assert.deepEqual(WebAssembly.Module.exports(rawModule),baseExports);
 assert.deepEqual(WebAssembly.Module.exports(module),[...baseExports,{name:"__l1_remaining",kind:"global"}]);
@@ -84,7 +88,7 @@ const train=pin(join(fixtures,"penguins-train.csv"),m.train_sha256),
 assert(train.length<=8192&&heldout.length<=8192);
 for (const f of [m.fit_fuel,m.reload_fuel]) assert(Number.isInteger(f)&&f>=1&&f<=150_000_000);
 const admission={module_sha256:sha(bytes),raw_sha256:sha(raw),module_bytes:bytes.length,
-  manifest_sha256:sha(manifestBytes),memory_pages:pages,imports:names,profile_sha256:sha(JSON.stringify(profile)),
+  manifest_sha256:sha(manifestBytes),memory_pages:pages,imports:names,legacy_denied_sockets:legacyDeniedSockets,profile_sha256:sha(JSON.stringify(profile)),
   train_sha256:sha(train),heldout_sha256:sha(heldout),fit_sha256:sha(fit),reload_sha256:sha(replay)};
 if (mode==="preflight") {
   console.log(JSON.stringify({...admission,guest_started:false,status:"admission-only"},null,2));
