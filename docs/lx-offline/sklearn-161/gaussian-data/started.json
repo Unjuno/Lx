@@ -1,0 +1,17 @@
+{
+  "scope": "lx_project_sklearn_161_data",
+  "entry_module": "lx_model",
+  "hosted": false,
+  "fuel_cap": 650000000,
+  "project_sha256": "e4098cd4a1857a86a54e6911a031b510317dadc815dd155d5ffc688dfd1431bf",
+  "dependencies_sha256": "99803bfd5f642efb2cf9c1ae5aca4925bb4343d18726683842c14adc8ff34cb0",
+  "fixed_sha256": "0cb03048d8ce4993c9b199e3dc2a7ce7713e8687c1040bc99e1e7845db2fcb32",
+  "expected_stdout_sha256": null,
+  "stdlib_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+  "loader_sha256": "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83",
+  "runner_sha256": "78c87b81089e8317c3678de38824083eaf1c70800b7d17f7b275ba24f541bee0",
+  "node": "v24.24.0",
+  "input_sha256": "44c8f5954dec358ae0d6f34227083a2165edd8606bd47094ad8a8804c505af4d",
+  "output_check": "shape_and_consistency_only",
+  "wasm_sha256": "6f271516cf21d1d66272a33d55459a90ca5d7e9171998e721731bde907c915eb"
+}

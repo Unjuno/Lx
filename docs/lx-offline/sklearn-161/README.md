@@ -4,9 +4,12 @@
 fixed fit-and-predict checks using the strict LX project entry point on a
 new offline metered build. There is no full-wheel or hosted claim.
 
-See [data-only numeric jobs](JOBS.md) and [cluster scoring](SCORES.md).
-
-**Preflight only:** these new entry points were prepared and checked on the host. No successful guest run is claimed for them. The earlier two fixed classical workloads have separate successful guest receipts.
+**Bring your own numbers:** [prepare a numeric JSON job](JOBS.md) with
+your training rows and queries. Both example jobs passed independent
+reference checks. [Cluster scoring](SCORES.md) also passed on two 96-row
+datasets using k-means++ and original scikit-learn scoring functions.
+The [preflight summary](extra-preflight.json) records the dry checks only;
+the linked pages contain the separate execution receipts.
 
 ## Earlier weighted GaussianNB preflight
 

@@ -1,6 +1,14 @@
 # Cluster agreement on the legacy 96-row datasets
 
-**Preflight only:** these new entry points were prepared and checked on the host. No successful guest run is claimed for them. The earlier two fixed classical workloads have separate successful guest receipts.
+**Offline WASI pass.** Both fits and all positive and negative scoring checks
+passed in [one new execution](scores-receipt/terminal.json) with an
+[exclusive start](scores-receipt/started.json). It used 547,645,736 of
+650,000,000 fuel and took 4.609 s including module compilation. No hosted claim.
+
+| Rows × features | Sum of squared errors | Adjusted Rand | After six label changes |
+|---|---:|---:|---:|
+| 96 × 2 | 8.11395299 | 1 | 0.81803918 |
+| 96 × 6 | 16.51159686 | 1 | 0.81803918 |
 
 These tests reuse the inputs from the [analysis checks](https://github.com/Unjuno/Lx/blob/eb36f74e482edd41fbb5911754a28160037a12a3/recovery/linux-cpu/verify_analysis.py).
 They test **KMeans and cluster scoring**, not HDBSCAN or UMAP. No Site or

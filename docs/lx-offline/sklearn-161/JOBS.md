@@ -1,6 +1,16 @@
 # Use your own numbers with scikit-learn 1.6.1 in offline LX
 
-**Preflight only:** these new entry points were prepared and checked on the host. No successful guest run is claimed for them. The earlier two fixed classical workloads have separate successful guest receipts.
+**Both example files passed the independent checks on the offline WASI build.**
+No Site was updated. The times include module compilation.
+
+| Input | Predictions | Fuel / 650,000,000 | Time | Receipts |
+|---|---|---:|---:|---|
+| GaussianNB | `[-1,2,-1]` | 542,121,414 | 4.679 s | [start](gaussian-data/started.json) / [terminal](gaussian-data/terminal.json) |
+| KMeans | `[0,1,0,1]` | 543,935,771 | 4.533 s | [start](kmeans-data/started.json) / [terminal](kmeans-data/terminal.json) |
+
+The Gaussian posteriors agree with the closed-form calculation to within
+1e-12. KMeans found centers `[[0.5,0.5],[5.5,6]]` and weighted inertia 13
+in two iterations. These results apply to the examples, not every input.
 
 Start with the [classical setup](CLASSICAL.md), the pinned metered module
 from [the link record](link-result.json), and the original
@@ -55,8 +65,7 @@ examples, separate closed-form references are in [verify_examples.py](verify_exa
 
 ```sh
 python3 -IB test_pack_job.py
-# After collecting both real examples in these directories:
-# python3 -IB verify_examples.py gaussian-data kmeans-data
+python3 -IB verify_examples.py gaussian-data kmeans-data
 ```
 
 To materialize a project ZIP without executing it, use
