@@ -1,0 +1,1 @@
+{"schema":"lx.highs.sparse.v1","objective":[3,2],"lower":[0,0],"upper":[8,8],"integrality":[0,0],"rows":[[7,null],[8,null]],"entries":[[0,0,1],[0,1,2],[1,0,3],[1,1,1]]}
