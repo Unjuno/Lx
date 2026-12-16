@@ -1,0 +1,10 @@
+{
+  "sklearn/linear_model/__init__.py": {
+    "sha256": "2ecf3a1efb085eb98b6dbcf8eb2d09c71172b5a4d667a424088ce8977883d335",
+    "git_blob": "1ff28642bfb81a343ba071373d28cea8d80886e5"
+  },
+  "sklearn/linear_model/_base.py": {
+    "sha256": "f3729484955da08ed16eff5e6a4c59da11ae23c774dc9f770db9ffb79667f5e1",
+    "git_blob": "bb71cbe9ed55059fa78bd21022d6b1f907553d59"
+  }
+}

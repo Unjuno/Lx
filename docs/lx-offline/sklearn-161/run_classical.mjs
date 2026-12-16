@@ -12,10 +12,12 @@ const args = process.argv.slice(2);
 const execute = args.at(-1) === '--run';
 if (execute) args.pop();
 const model = args.shift();
-const userJob = model === "data";
-if (!["gaussian", "kmeans", "scores", "data"].includes(model) || args.length !== (userJob ? 7 : 6))
-  throw Error('usage: node run_classical.mjs gaussian|kmeans|scores|data LX_REPO PAIR_A LINK_DIR PROJECT_ZIP SERIAL_ZIP NEW_RECEIPT [INPUT.json] [--run]');
-const [root, runtime, link, projectArg, serialArg, target, jobPath] = args.map(p => resolve(p));
+const linear = model === "linear";
+const userJob = linear || model === "data";
+if (!["gaussian", "kmeans", "scores", "data", "linear"].includes(model) ||
+    args.length !== (linear ? 8 : userJob ? 7 : 6))
+  throw Error('usage: node run_classical.mjs gaussian|kmeans|scores|data|linear LX_REPO PAIR_A LINK_DIR PROJECT_ZIP SERIAL_ZIP NEW_RECEIPT [INPUT.json [SKLEARN_SOURCE]] [--run]');
+const [root, runtime, link, projectArg, serialArg, target, jobPath, sourceRoot] = args.map(p => resolve(p));
 const hash = x => createHash('sha256').update(x).digest('hex');
 const loader = resolve(runtime, 'site-wasi-runtime.mjs');
 const loaderSha = hash(readFileSync(loader));
@@ -41,6 +43,10 @@ function pack(raw) {
   assert(raw.length <= 65536);
   const dir = fileURLToPath(new URL(".", import.meta.url));
   for (const [file, sha] of Object.entries({
+    ...(linear ? {
+      "pack_linear.py": "60df80fb7cb2b6f3ffbcaf5cf62f4a11bd2b8a40bd8fdc5aab7023271e8b9ea3",
+      "linear_job.py": "e9c46bcd73fcfdc00c06c4008572f190627198ea65b499eb8a736fca8c557907"
+    } : {}),
     "pack_job.py": "182fd30089fa945d1e6fab8406b2ae8586f3f69385b9f919ac5cea3c71c727d2",
     "pack_lx_project.py": "36be9e769c1b7ec9b68d4e7693e98b33efc39399db2ca629b1843c30c3f4bbdd",
     "lx_model.py": "8609e6f97e39068a9b28f6e7a44b21bbf8af0f9787c7db08901b0c5d4a8a4361"
@@ -48,9 +54,15 @@ function pack(raw) {
   const py = `import sys
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
-from pack_job import package
-sys.stdout.buffer.write(package(Path(sys.argv[2]), Path(sys.argv[3]), sys.stdin.buffer.read(65537)))`;
-  const step = spawnSync("python3", ["-IB", "-c", py, dir, projectArg, serialArg], {input:raw});
+if len(sys.argv) == 5:
+    from pack_linear import package
+else:
+    from pack_job import package
+extra = [Path(sys.argv[4])] if len(sys.argv) == 5 else []
+sys.stdout.buffer.write(package(Path(sys.argv[2]), Path(sys.argv[3]), sys.stdin.buffer.read(65537), *extra))`;
+  const argv = ["-IB", "-c", py, dir, projectArg, serialArg];
+  if (linear) argv.push(sourceRoot);
+  const step = spawnSync("python3", argv, {input:raw});
   assert.equal(step.status, 0, step.stderr.toString());
   return step.stdout;
 }
@@ -102,7 +114,7 @@ const preflight = spawnSync("python3", ["-IB", "-c", py, serialArg, job.entry_mo
   input:project, encoding:"utf8"
 });
 assert.equal(preflight.status, 0, preflight.stderr);
-assert.equal(preflight.stdout, scoring ? "48 51\n" : "45 51\n");
+assert.equal(preflight.stdout, linear ? "47 51\n" : scoring ? "48 51\n" : "45 51\n");
 
 assert.equal(hash(stdlib), 'b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1');
 assert(project.length <= 256 * 1024 && dependencies.length <= 256 * 1024);
@@ -124,11 +136,36 @@ if (userJob) {
   identity.output_check = "shape_and_consistency_only";
 }
 
+function linearConsistency(x, y) {
+  const p = x.train[0].length, outputs = x.targets[0].length;
+  const vector = (v,n) => Array.isArray(v) && v.length === n && v.every(Number.isFinite);
+  if (y.format !== x.format || !vector(y.intercepts, outputs) || !vector(y.weighted_sse, outputs) ||
+      y.coefficients.length !== outputs || !y.coefficients.every(row => vector(row, p)) ||
+      !y.predictions.every(row => vector(row, outputs))) return false;
+  if (x.format === "dense" && (!Number.isInteger(y.rank) || y.rank < 0 ||
+      y.rank > Math.min(x.train.length, p) || !vector(y.singular_values, Math.min(x.train.length, p))))
+    return false;
+  for (let j = 0; j < outputs; j++) {
+    const pred = row => row.reduce((s,v,i) => s + y.coefficients[j][i]*v, y.intercepts[j]);
+    for (const [i, row] of x.queries.entries()) {
+      const estimate = pred(row);
+      if (!Number.isFinite(estimate) ||
+          Math.abs(estimate - y.predictions[i][j]) > 1e-8*Math.max(1, Math.abs(estimate))) return false;
+    }
+    const loss = x.train.reduce((s,row,i) =>
+      s + (x.weights?.[i] ?? 1)*(pred(row) - x.targets[i][j])**2, 0);
+    if (!Number.isFinite(loss) || y.weighted_sse[j] < 0 ||
+        Math.abs(loss - y.weighted_sse[j]) > 1e-8*Math.max(1, loss)) return false;
+  }
+  return true;
+}
+
 function consistent(stdout) {
   try {
     const x = JSON.parse(input.toString("utf8")), y = JSON.parse(stdout);
     if (y.model !== x.model || !Array.isArray(y.predictions) || y.predictions.length !== x.queries.length)
       return false;
+    if (linear) return linearConsistency(x, y);
     if (x.model === "gaussian") {
       const labels = [...new Set(x.labels)].sort((a,b) => a - b);
       assert.deepEqual(y.classes, labels);
