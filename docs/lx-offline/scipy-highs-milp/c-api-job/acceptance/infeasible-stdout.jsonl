@@ -1,0 +1,1 @@
+{"schema":"lx.highs.c-api.job.v1","backend":"highs.c_api","highs":"1.12.0","problem_sha256":"0f147f2e5d16dd49c0c5a3a437ca4570d9ed91bbb5720271692d25ed182bc243","shape":[5,6],"nnz":12,"model_status":8,"objective":null,"x":null}
