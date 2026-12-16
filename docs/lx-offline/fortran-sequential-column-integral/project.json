@@ -1,0 +1,10 @@
+{
+  "bytes": 6454,
+  "members": {
+    "job.py": "a328c8cbfeab8ae8ae7cde85b7b75ab3de7039409f5b9a8785ce2368dfc55252",
+    "scipy-license.txt": "221e59f5e910fd7f94e44f0dac77436a11338c285c6346232e4a850a50da0e94",
+    "source.txt": "7a2cf53fd5f5bc746a19a04aaf8e6b7b9e93011e9d8249934fb523af99a4478e",
+    "stream_fortran.py": "a7342a75529235fa2c456b456627e8011c3cc319fbee7b250e022cf296cd1d79"
+  },
+  "sha256": "450d4e1e35f70b40d4b6167a7c63ec8c644b341440a866399af93b40199f3e22"
+}
