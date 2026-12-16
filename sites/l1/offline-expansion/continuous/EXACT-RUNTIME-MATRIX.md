@@ -2,6 +2,17 @@
 
 Evidence snapshot: [8b799f88ef2001baf7cfcf63fcc9d6b44758a4eb](https://github.com/Unjuno/Lx/tree/8b799f88ef2001baf7cfcf63fcc9d6b44758a4eb), supplementing [the archived workflow handoff](./WORKFLOW-HANDOFF.md). “Pass” means the linked fixed workflow ran successfully in a **local WASI guest** unless explicitly marked otherwise. Sharing a pair means the two binaries match, not that tests shared a guest, dependency mount, or deployment. A successful substitute is not execution of the legacy package. This review reread the checked-in evidence; it did not start a guest, contact Sites, or run hosted CI.
 
+## Compact ODE profile: two separately executed original APIs
+
+Both work trees below run SciPy 1.18.1 on the **same pinned, unchanged** WASM/stdlib pair; neither requires a new Python overlay. They are two separate one-instance guests, not a single combined run.
+
+| Workflow | How to start the verified recipe | Confirmation |
+| --- | --- | --- |
+| Stiff real system with constant dense Jacobian | Use [BDF fixture and runner](scipy-ode-bdf/README.md), which calls `solve_ivp(method="BDF")`. | [15 analytic checks, 28 LU factorizations](scipy-ode-bdf/guest-receipt.json) |
+| Complex two-state evolution | Use [ZVODE fixture](scipy-zvode-adams/fixture.py) and [runner](scipy-zvode-adams/run_once.mjs), same CLI as BDF with the corresponding fixture/oracle. | [20 complex component checks plus 5 norm checks](scipy-zvode-adams/guest-receipt.json) |
+
+Pair: WASM `fc6351db24627f44399f1565612c1ee4438c9241468026a4c73372dfb347a096`, decoded stdlib `ecb7536bb21eaab4a11e80769e33ee4a91b891d0a6e666db33e51cfadb02f1db`. The runners authenticate the loader and inputs, create an exclusive start journal, and stop rather than retry ambiguous attempts. The text files do not ship runtime bytes. This confirms use on the identified offline profile, not a new library, QuTiP import, current Sites validation, or a production update.
+
 ## New native acceptance
 
 | Fixed workflow | Pair | Observed result / scope | Record |
