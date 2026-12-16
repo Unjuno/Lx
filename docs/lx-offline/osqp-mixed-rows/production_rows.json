@@ -1,0 +1,1 @@
+{"schema":"lx.osqp.mixed-rows.v1","p_diag":[4,5,3],"p_offdiag":[1,-1],"q":[-9,-8,3],"lower":[0,0,0],"upper":[4,4,4],"rows":[{"lower":4,"upper":4,"columns":[0,1,2],"values":[1,1,1]},{"lower":-4,"upper":0,"columns":[0,2],"values":[1,-1]},{"lower":3,"upper":8,"columns":[1,2],"values":[1,1]}]}
