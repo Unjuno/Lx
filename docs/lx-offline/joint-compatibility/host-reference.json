@@ -1,0 +1,302 @@
+{
+  "scope": "Host only",
+  "results": {
+    "identifiable": {
+      "result": {
+        "schema": 1,
+        "outcome": "passed",
+        "scipy": "1.17.0",
+        "cases": [
+          {
+            "id": "joint-relaxation",
+            "state": "ok",
+            "separate": [
+              {
+                "id": "sensor-0",
+                "state": "ok",
+                "rate": 0.43669251449830193,
+                "rate_se": 0.02986021688619683,
+                "offset": 17.071330188466682,
+                "amplitude": 8.032151117723103,
+                "chi2": 2.0131388383879725,
+                "profile95_rate": [
+                  0.38043645860315906,
+                  0.4983523147441502
+                ]
+              },
+              {
+                "id": "sensor-1",
+                "state": "ok",
+                "rate": 0.4296063805543818,
+                "rate_se": 0.022913949547519172,
+                "offset": 21.046660140914863,
+                "amplitude": 10.06466868184299,
+                "chi2": 2.1043066339631222,
+                "profile95_rate": [
+                  0.38622534776455614,
+                  0.47666498206739555
+                ]
+              },
+              {
+                "id": "sensor-2",
+                "state": "ok",
+                "rate": 0.4296876149225907,
+                "rate_se": 0.01855765489760822,
+                "offset": 25.055382474962414,
+                "amplitude": 12.070977034649895,
+                "chi2": 2.023710037208372,
+                "profile95_rate": [
+                  0.39428240299068196,
+                  0.4674811959896282
+                ]
+              }
+            ],
+            "pooled": {
+              "id": "joint-relaxation",
+              "state": "ok",
+              "shared_decay_rate": 0.4310054662590209,
+              "shared_decay_rate_se": 0.01298961128228618,
+              "profile95_rate": [
+                0.40598882233788286,
+                0.45716623470658835
+              ],
+              "chi2": 6.186156587248442,
+              "dof": 23,
+              "series": [
+                {
+                  "id": "sensor-0",
+                  "offset": 17.048101400458947,
+                  "amplitude": 8.040229536792637,
+                  "residuals": [
+                    -0.037669062748417304,
+                    0.07671308841170443,
+                    0.05590252171362664,
+                    -0.18255648535719615,
+                    0.045063738930377184,
+                    0.060312757668235406,
+                    -0.1439994238981619,
+                    0.09071239569443534,
+                    0.07996134510032249,
+                    -0.10828481093601283
+                  ],
+                  "offset_se": 0.10216045028129442,
+                  "amplitude_se": 0.19662240522155647
+                },
+                {
+                  "id": "sensor-1",
+                  "offset": 21.052972341826532,
+                  "amplitude": 10.063593919276121,
+                  "residuals": [
+                    -0.02343373889734579,
+                    0.080123537999512,
+                    0.05344019075006301,
+                    -0.1461332953228549,
+                    0.050220375258149375,
+                    0.06950635038969821,
+                    -0.15209477516598824,
+                    0.08011442568443883,
+                    0.09397222878652656,
+                    -0.11423007968597076
+                  ],
+                  "offset_se": 0.10246480448326653,
+                  "amplitude_se": 0.2107681083313396
+                },
+                {
+                  "id": "sensor-2",
+                  "offset": 25.061757359721614,
+                  "amplitude": 12.071563305380963,
+                  "residuals": [
+                    -0.020679334897430124,
+                    0.07587966424222614,
+                    0.025509306278756583,
+                    -0.16290993090210293,
+                    0.060217020315675995,
+                    0.08407207440204445,
+                    -0.0990545455696683,
+                    0.0981481825700321,
+                    0.11211484017877993,
+                    -0.11642676770036431
+                  ],
+                  "offset_se": 0.10442251257242458,
+                  "amplitude_se": 0.2262797649834645
+                }
+              ],
+              "profile_evaluations": 80
+            },
+            "delta_chi2": 0.04500107768897621,
+            "p_value": 0.9777507103376134,
+            "extra_parameters": 2,
+            "decision": "not-rejected",
+            "decision_reason": "no-detected-common-rate-conflict"
+          }
+        ]
+      },
+      "cert": {
+        "scipy": "1.17.0",
+        "cases": [
+          {
+            "id": "joint-relaxation",
+            "decision": "not-rejected",
+            "reference_delta_chi2": "0.0450010776889575202021587",
+            "reference_p": "0.9777507103376225481",
+            "max_abs_error": "1.478293339172e-13"
+          }
+        ]
+      },
+      "bytes": 2459,
+      "input_pin": "5007ca90b76e6615aac69234ad12732cf0a5f0738809cdff2461cdf98c58f1c6"
+    },
+    "weak": {
+      "result": {
+        "schema": 1,
+        "outcome": "passed",
+        "scipy": "1.17.0",
+        "cases": [
+          {
+            "id": "joint-relaxation",
+            "state": "ok",
+            "separate": [
+              {
+                "id": "sensor-0",
+                "state": "ok",
+                "rate": 0.4366925144983014,
+                "rate_se": 1.4930108443098382,
+                "offset": 17.071330188466682,
+                "amplitude": 8.03215111772311,
+                "chi2": 0.0008052555353551886,
+                "profile95_rate": [
+                  null,
+                  null
+                ]
+              },
+              {
+                "id": "sensor-1",
+                "state": "ok",
+                "rate": 0.4296063805543807,
+                "rate_se": 1.1456974773759556,
+                "offset": 21.046660140914852,
+                "amplitude": 10.064668681843,
+                "chi2": 0.0008417226535852557,
+                "profile95_rate": [
+                  null,
+                  null
+                ]
+              },
+              {
+                "id": "sensor-2",
+                "state": "ok",
+                "rate": 0.42968761492259305,
+                "rate_se": 0.9278827448804128,
+                "offset": 25.055382474962425,
+                "amplitude": 12.070977034649927,
+                "chi2": 0.0008094840148833577,
+                "profile95_rate": [
+                  null,
+                  null
+                ]
+              }
+            ],
+            "pooled": null,
+            "delta_chi2": null,
+            "p_value": null,
+            "extra_parameters": 2,
+            "decision": "inconclusive",
+            "decision_reason": "profile-endpoint-not-resolved"
+          }
+        ]
+      },
+      "cert": {
+        "scipy": "1.17.0",
+        "cases": [
+          {
+            "id": "joint-relaxation",
+            "decision": "inconclusive",
+            "reference_delta_chi2": "0.0000180004310755830080808635",
+            "reference_p": "0.99999099982496402685",
+            "max_abs_error": "1.080671132936e-13"
+          }
+        ]
+      },
+      "bytes": 933,
+      "input_pin": "57d6c0d48956bccdcf75df06d7a545de5f138658967c220fd7d9de0823945335"
+    },
+    "contradictory": {
+      "result": {
+        "schema": 1,
+        "outcome": "passed",
+        "scipy": "1.17.0",
+        "cases": [
+          {
+            "id": "joint-relaxation",
+            "state": "ok",
+            "separate": [
+              {
+                "id": "sensor-0",
+                "state": "ok",
+                "rate": 0.16000000017720883,
+                "rate_se": 0.026777604405990422,
+                "offset": 17.0000000034711,
+                "amplitude": 7.999999996589558,
+                "chi2": 1.507192502729595e-15,
+                "profile95_rate": [
+                  0.10857674931390089,
+                  0.21394351900270234
+                ]
+              },
+              {
+                "id": "sensor-1",
+                "state": "ok",
+                "rate": 0.41999999991911585,
+                "rate_se": 0.02268929249322726,
+                "offset": 20.999999999721332,
+                "amplitude": 9.99999999915291,
+                "chi2": 1.2641539134507473e-15,
+                "profile95_rate": [
+                  0.3771667366995062,
+                  0.46635923677394436
+                ]
+              },
+              {
+                "id": "sensor-2",
+                "state": "ok",
+                "rate": 0.899999999637877,
+                "rate_se": 0.04453164194418993,
+                "offset": 25.000000000907338,
+                "amplitude": 11.999999999452239,
+                "chi2": 1.4172564727996823e-15,
+                "profile95_rate": [
+                  0.8185976480226546,
+                  0.9943620638704015
+                ]
+              }
+            ],
+            "pooled": null,
+            "delta_chi2": 262.96538327309645,
+            "p_value": 7.903010454755926e-58,
+            "extra_parameters": 2,
+            "decision": "incompatible",
+            "decision_reason": "separate-rates-improve-fit"
+          }
+        ]
+      },
+      "cert": {
+        "scipy": "1.17.0",
+        "cases": [
+          {
+            "id": "joint-relaxation",
+            "decision": "incompatible",
+            "reference_delta_chi2": "262.965383273096614343422",
+            "reference_p": "7.903010454755249148e-58",
+            "max_abs_error": "4.266956077824e-13"
+          }
+        ]
+      },
+      "bytes": 1054,
+      "input_pin": "a3b344ed390120b0aa0a45c287523db4a82fb503f63acf46681cf352fb00faf5"
+    }
+  },
+  "pins": {
+    "verify_workload.py": "db25ce5fdffdacd0241d5466afbb254dafe5503de98c61bd55d6a98774e0e26c",
+    "workload.py": "c2a39638250a816ca185ed4233c0eb5fdbc807c911103527b35d44bb12e04c5b"
+  }
+}
