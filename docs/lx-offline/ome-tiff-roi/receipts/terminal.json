@@ -1,0 +1,66 @@
+{
+  "elapsed_s": 2.639035310000054,
+  "exit_code": 0,
+  "fuel_cap": 650000000,
+  "fuel_used": 248051708,
+  "initial_memory_mib": 40,
+  "instances": 1,
+  "language": "site-wasi-python",
+  "max_memory_mib": 96,
+  "oracle": {
+    "channel_deltas": [
+      456763,
+      464879
+    ],
+    "columns": 3,
+    "ome_sha256": "edc4c9cc5df2f1ce9ebfdfc2363a56f9c0c78958f16741595b4cf58f0009fefa",
+    "pixels": 48,
+    "plane_sums": [
+      [
+        3167,
+        231606
+      ],
+      [
+        459930,
+        696485
+      ]
+    ],
+    "planes": 4,
+    "rows": 4,
+    "uint16_max": 1,
+    "zero": 1
+  },
+  "python_version": "3.15.2",
+  "runner": "6fdd0b664754368072a79307286a0cd60c3c7caec5e3585a97267bd8fbaf1b86",
+  "runtime": "site_worker",
+  "scope": "ordinary-lx-genuine-ome-tiff-roi",
+  "sha256": {
+    "input.tif": "64a4fa461d9a81e5731c1fe5a7b2976518fadc635ccfe460d35b2a4463774263",
+    "oracle.py": "9931abcd497576a1bff2bde3dab47924b58f5b87d8545a929995db6658e46d3e",
+    "project-bundle.mjs": "27c9bfbfe22248f5bac368a853e7924ed98b7d816acc68bb7e3100df19dfa51e",
+    "project.zip": "d8407cf3e1a86c707b4cfa562d54f2570d51d740ba8e178312d00fbc13181455",
+    "python315-metered.wasm": "b8a646b5fba1e48be1a91c1b3b3708f46ed53431e0f0a2fecb2e0a8750742806",
+    "python315.zip": "d8f28eec4f446360293c8b0a391f7c26cfb3e73928b581c419a3af0bfb1a769e",
+    "request.json": "6e9ec18e26bca8e0f964fa530071d5693d1c27605af506f7b9d50645f3bc4ad3",
+    "shim/dist/debug.js": "a91848ee180529e2a60c05dfb9584cad19cd4e1c6f391fdb76a938bcae4c0328",
+    "shim/dist/fd.js": "9e82e1fc1bfd3e3573f64349dc42b4b624ed61d24e5c553f2bb4d041444f166c",
+    "shim/dist/fs_mem.js": "85dbc9e0ee784d9ff8b55452644e00bf7058e32355aab974f8b71d7d85772324",
+    "shim/dist/fs_opfs.js": "4b96aaeb5ac5986cf802cbf22b975c656682d22a38248160c96fc2ded5644869",
+    "shim/dist/index.js": "7e2fd52ee3f728bb0b1d6e449724e0f13e3d586bb25bde6e02a66366175b5605",
+    "shim/dist/strace.js": "ece435d3784d928d02bff4d015b7cb686f8c06de8536ff9f8ebc38a8f403a3be",
+    "shim/dist/wasi.js": "168eb977a826f75ab0c39f9322f78cc58dbd5b233019ad1d6a7e940af8a7c4aa",
+    "shim/dist/wasi_defs.js": "0db0f42ba330749a7b05095ea1fd0ff63fd2b30e84cead30fe4c28359d15f194",
+    "shim/package.json": "4025e157abfadd44037158899001a4ea0407651c2ee9c8a9f51d5c9d0ecf613c",
+    "site-wasi-runtime.mjs": "df1834a2125acb0153d42aa8278964d0d523b5437eb092f30e0c4a4c469b22c0",
+    "transfer-session.mjs": "df5f8296dd6cfb1d898a0faddc00413497af0c0db1ae4b48c09c79cca2714e1e"
+  },
+  "started_sha256": "1962d3a2227fb9d20467958e4f9c32eacdcaffc28adc9cbb2f71df1b1ab1ec85",
+  "state": "terminal",
+  "stderr": "",
+  "stderr_cap": 2000,
+  "stdout": "{\"axes\":\"TCYX\",\"channels\":[\"Signal1\",\"Signal2\"],\"codec\":\"zlib+base64\",\"dtype\":\"uint16\",\"first_to_last_delta\":[456763,464879],\"ome_bytes\":1792,\"ome_sha256\":\"edc4c9cc5df2f1ce9ebfdfc2363a56f9c0c78958f16741595b4cf58f0009fefa\",\"payload\":\"eNqtUl2ME1UYvdPushpERF2JmpDJVRJjMp3ptLvr1k73oQtJk8VtbBt3iQlcbu+013Tu1JmpO8vCoy+aKD8JRGnwwZ8o8YFoBCQxiFl4wRAegPgAqPHnQUiMiQYMifjNj3F3k4XdwLSnc/rNOV+/c7+WSs+i+xBCqxCSepAELAmQYt4DSEjJkD8UPIt54FgR8wAPSglkgvFdwBrwJqB2CNA/R/NY3DN4thbqwf1ReD0h9Yb1zwBPxvw44Jk53huAc4Cf4+9zMf/yu3Trx9ua9WMn2+/9+HgSPaIl3/G7nzOP/Gm+PHtsz6vJp9DqS4mzD9xV3v8yviUtL+M+6f+MB6X5Gb+Dj8OAWel2Gf3u8792Ll59Y/+Ro7uPfjiEnn6/5yu/e+AH4/LMwesv/T5y5dsCWv9T7857k08klpKvf0n5joN4F+CDxO3z7e0e0mo7X7l8/uInRkVaN9sr/O5M/q8L59+uGB/9Pb7ywAqU+aNPQfcmYTl554T9S0wYXG3o93py8YR+98yXW3ac+O2fUzdv3fr+xGo0dPp+6nczM1tvfv3LyWt9b677dAdCqYf7ruRHfKslv8Ycl9vCwOmUhmUmqF3nomHgWnWj8hweKeTHN22QQShcAzc9r51T1ampqZTdZsLi1LFdarenU7bTUCu0ySziqmBQdS09qGiDOHLmfJfPc09lQoeuaWl1YtNY5FS4cD0iKAOXy3NuWByzKfHC+Zb94/KyHaptsZTv1rFcq5VGDdxxRK7T4fVcXWcmNbNUodn6sDIwTKkynB7SFaaZNEuoliEmmIoOI57tGNjjpmnyFku1p2Vd0wdTaR3euJAvWaTB5KB1yHJw4i8Qixl4bEJ5cbwEijL3WcsNJRENNKPcYiLY0rhTZ9B/YnJzsYrl6nQbrB0uvDScdIVvZxMGzkRs0sDZiG2G1UasaGA9YtWQlZvTLqekFTs1mHFgQbUmuGfgb76w5tcnA/VC8eQccRUmLgnqMBgcanpqYEEt0rqQuNgkQrBWGDnmOS1IXSFWu8XcMnPCkwhjRKdV4Q1BWmkwj/FG0ysTr6kW8mrsXqxl+s4t9UVbVmGlo8QjcmkjNIXpyi0iWNHuBPGyONBG+wIS7hbu8M8qoH8BNjaANg==\",\"plane_sums\":[[3167,231606],[459930,696485]],\"request\":{\"height\":4,\"width\":3,\"x\":2,\"y\":1},\"request_sha256\":\"6e9ec18e26bca8e0f964fa530071d5693d1c27605af506f7b9d50645f3bc4ad3\",\"scale\":[0.125,0.25,2.5],\"schema\":\"LX-OME-ROI-v1\",\"shape\":[2,2,4,3],\"source_sha256\":\"64a4fa461d9a81e5731c1fe5a7b2976518fadc635ccfe460d35b2a4463774263\",\"units\":[\"\\u00b5m\",\"\\u00b5m\",\"s\"]}\n",
+  "stdout_cap": 4000,
+  "termination": null,
+  "utc": "2026-12-16T05:17:18.292818+00:00",
+  "verified": true
+}
