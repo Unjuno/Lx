@@ -1,0 +1,285 @@
+{
+  "schema": 1,
+  "cases": [
+    {
+      "id": "directed-in",
+      "graph": [
+        [
+          7,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          3,
+          0
+        ],
+        [
+          1,
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          11
+        ]
+      ],
+      "probe": [
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          -1
+        ]
+      ],
+      "normalize": false,
+      "out_degree": false,
+      "symmetrize": false
+    },
+    {
+      "id": "directed-out",
+      "graph": [
+        [
+          7,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          3,
+          0
+        ],
+        [
+          1,
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          11
+        ]
+      ],
+      "probe": [
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          -1
+        ]
+      ],
+      "normalize": false,
+      "out_degree": true,
+      "symmetrize": false
+    },
+    {
+      "id": "symmetrized",
+      "graph": [
+        [
+          7,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          3,
+          0
+        ],
+        [
+          1,
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          11
+        ]
+      ],
+      "probe": [
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          -1
+        ]
+      ],
+      "normalize": false,
+      "out_degree": false,
+      "symmetrize": true
+    },
+    {
+      "id": "normalized",
+      "graph": [
+        [
+          7,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          3,
+          0
+        ],
+        [
+          1,
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          11
+        ]
+      ],
+      "probe": [
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          -1
+        ]
+      ],
+      "normalize": true,
+      "out_degree": true,
+      "symmetrize": true
+    },
+    {
+      "id": "directed-normalized",
+      "graph": [
+        [
+          8,
+          2,
+          0
+        ],
+        [
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          1,
+          4
+        ]
+      ],
+      "probe": [
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "normalize": true,
+      "out_degree": true,
+      "symmetrize": false
+    },
+    {
+      "id": "loops-only",
+      "graph": [
+        [
+          5,
+          0
+        ],
+        [
+          0,
+          8
+        ]
+      ],
+      "probe": [
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "normalize": true,
+      "out_degree": false,
+      "symmetrize": false
+    },
+    {
+      "id": "one-vertex",
+      "graph": [
+        [
+          5
+        ]
+      ],
+      "probe": [
+        [
+          1,
+          0
+        ]
+      ],
+      "normalize": false,
+      "out_degree": false,
+      "symmetrize": false
+    }
+  ]
+}
