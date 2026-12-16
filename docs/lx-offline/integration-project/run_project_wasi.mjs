@@ -24,6 +24,8 @@ const runtimePins={
  plot_assets:'empty-test-placeholders-204'
 };
 const profiles={
+ '--stiff-restart-b':{requestID:'public-v38-stiff-segment-b',projectSize:6019,expectedProject:'bbba4cf11c562c02f22000c4089c1a4f15ac98cf1652e9188eff4dc6950c70ca',expectedInput:'8735d72f313b796e96be9b4b40f98c5d26de556057131c4e1a50ef731db6f845',caseIDs:['stiff-restart'],tool:'../stiff-restart/project_tool.py',toolPin:'8dbf16054bb730b61f4054b058af3e8bf2432866'},
+ '--stiff-restart-a':{requestID:'public-v38-stiff-segment-a',projectSize:5649,expectedProject:'25c7bbe4cf2018b1d3e5c4fd015f1dc96de8ddafcde3b6df7f590e8a3ff758bc',expectedInput:'63b81efbdfc3dcbfbb38127832879a034c10060071de149933fa784613944978',caseIDs:['stiff-restart'],tool:'../stiff-restart/project_tool.py',toolPin:'8dbf16054bb730b61f4054b058af3e8bf2432866'},
  '--stiff-forecast':{requestID:'public-v38-stiff-forecast-once',projectSize:8620,expectedProject:'ece9e1ed0de775d0141fb60e1abeaccb619d34d63d350771c37b01e089a951a7',expectedInput:'423a8712d47755282699fe7921c0f74df54db4fee8ebbf487cb6e81a89832122',caseIDs:['stiff-forecast'],tool:'../stiff-forecast/project_tool.py',toolPin:'afe111eb26b8ef81f9144b8efe5bbb5eb79d2ff2'},
  '--ode-calibration':{requestID:'public-v38-ode-calibration-once',projectSize:7297,expectedProject:'5cd34cace79ee5dbbe0aed981174cc233b7097c0fbde43d8260709bd8c359531',expectedInput:'229d2d9f86cd69050a8b704fc28a697062d45b0bd09cf2bc405afc194233afa3',caseIDs:['coupled-calibration'],tool:'../coupled-ode-calibration/project_tool.py',toolPin:'ded63a1902b78d746bc5584bdfa0de2d14b1a9b6'},
  '--robust-fit':{requestID:'public-v38-robust-once',projectSize:9770,expectedProject:'388ca1d16ed6b6c8bc78142e22c7637a7336b62b1a3e037768900dcd1912326b',expectedInput:'8afce6c87a737afc0c40f49f59185ba488aed0dd6c2873b1f7182a16ed47d9ff',caseIDs:['thermal-outliers'],tool:'../robust-relaxation/project_tool.py',toolPin:'b08361921a5532329fe5330c011e98936cc5c037'},
@@ -51,10 +53,10 @@ const profiles={
   tool:'../thermal-relaxation/project_tool.py',toolPin:'461cfdff58e34e43fba6cd4f3be923d7f9225a6b'},
 };
 const args=process.argv.slice(2);
-const profileMode=['--gaussian-risk','--thermal-fit','--joint-fit','--joint-compatibility','--robust-fit','--ode-calibration','--stiff-forecast'].includes(args[0])?args.shift():'integration';
+const profileMode=['--gaussian-risk','--thermal-fit','--joint-fit','--joint-compatibility','--robust-fit','--ode-calibration','--stiff-forecast','--stiff-restart-a','--stiff-restart-b'].includes(args[0])?args.shift():'integration';
 const {requestID,projectSize,expectedProject,expectedInput,caseIDs,tool,toolPin}=profiles[profileMode];
 const hash=b=>createHash('sha256').update(b).digest('hex');
-if(['--ode-calibration','--stiff-forecast'].includes(profileMode))runtimePins.stdlib='ecb7536bb21eaab4a11e80769e33ee4a91b891d0a6e666db33e51cfadb02f1db';
+if(['--ode-calibration','--stiff-forecast','--stiff-restart-a','--stiff-restart-b'].includes(profileMode))runtimePins.stdlib='ecb7536bb21eaab4a11e80769e33ee4a91b891d0a6e666db33e51cfadb02f1db';
 const build=hash(JSON.stringify({schema:'lx.offline-project-runtime/v1',workerPins,runtimePins}));
 if(args.length===1 && args[0]==='--runtime-build'){console.log(build);process.exit(0);}
 assert.ok(args.length===4 || args.length===5,
@@ -80,7 +82,7 @@ function gitBlob(p){
  return createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 }
 for(const [f,expected] of Object.entries(workerPins))assert.equal(gitBlob(path.join(base,f)),expected,f);
-const wasm=pin(wamPath,27543386,runtimePins.wasm),zip=pin(zipPath,['--ode-calibration','--stiff-forecast'].includes(profileMode)?15114028:14993179,runtimePins.stdlib);
+const wasm=pin(wamPath,27543386,runtimePins.wasm),zip=pin(zipPath,['--ode-calibration','--stiff-forecast','--stiff-restart-a','--stiff-restart-b'].includes(profileMode)?15114028:14993179,runtimePins.stdlib);
 pin(loaderPath,6570,runtimePins.loader);
 const shim=path.join(path.dirname(loaderPath),'shim');
 const shimDist=path.join(shim,'dist');

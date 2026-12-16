@@ -1,0 +1,117 @@
+{
+  "scope": "Host only; test mutation operates on separate copy",
+  "first": {
+    "schema": 1,
+    "outcome": "passed",
+    "scipy": "1.17.0",
+    "cases": [
+      {
+        "id": "stiff-restart",
+        "mode": "start",
+        "start_time": 0,
+        "times": [
+          0.02,
+          0.08,
+          0.3,
+          0.9,
+          2.8
+        ],
+        "nfev": 343,
+        "state": "ok",
+        "trajectory": [
+          [
+            0.8869043425270403,
+            0.4427623033852322
+          ],
+          [
+            0.7411085775948915,
+            0.6759064926727676
+          ],
+          [
+            0.8801945376893013,
+            0.8368673549334362
+          ],
+          [
+            1.2187393361346839,
+            1.1754126738882358
+          ],
+          [
+            1.8331471518168743,
+            1.7898204894136434
+          ]
+        ],
+        "checkpoint": {
+          "schema": "lx.bdf-state/v1",
+          "model_sha256": "0fb581bb0cab3618ea62d6e066c8c24a49d4d98bcfb2ff894b973aaf5234a117",
+          "time": 2.8,
+          "state": [
+            1.8331471518168743,
+            1.7898204894136434
+          ],
+          "origin_sha256": "63b81efbdfc3dcbfbb38127832879a034c10060071de149933fa784613944978"
+        },
+        "checkpoint_sha256": "1b22fd45749f4d0e1c58b269f000e5eba6dc228e4455986c37d291978c649c89"
+      }
+    ]
+  },
+  "second": {
+    "schema": 1,
+    "outcome": "passed",
+    "scipy": "1.17.0",
+    "cases": [
+      {
+        "id": "stiff-restart",
+        "mode": "continue",
+        "start_time": 2.8,
+        "times": [
+          3.4,
+          4.2,
+          5.5,
+          7.5
+        ],
+        "nfev": 100,
+        "state": "ok",
+        "trajectory": [
+          [
+            1.937958034035087,
+            1.8946313716323135
+          ],
+          [
+            2.0388550954426146,
+            1.9955284330398415
+          ],
+          [
+            2.140018851070019,
+            2.096692188667246
+          ],
+          [
+            2.2133237482557515,
+            2.1699970858529785
+          ]
+        ],
+        "consumed_checkpoint_sha256": "1b22fd45749f4d0e1c58b269f000e5eba6dc228e4455986c37d291978c649c89"
+      }
+    ]
+  },
+  "first_certificate": {
+    "scipy": "1.17.0",
+    "cases": [
+      {
+        "id": "stiff-restart",
+        "segment": "start",
+        "analytic_abs_error": "5.401463348590805e-8"
+      }
+    ]
+  },
+  "second_certificate": {
+    "scipy": "1.17.0",
+    "cases": [
+      {
+        "id": "stiff-restart",
+        "segment": "continue",
+        "analytic_abs_error": "7.134524765712319e-8"
+      }
+    ]
+  },
+  "vs_uninterrupted": 8.073194646129878e-8
+}
