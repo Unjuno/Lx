@@ -28,7 +28,7 @@ Dispatch uses a single exclusive claim, persisted before handing off to the gues
 
 Result readback authenticates saved START against the claim and original inputs, checks output hashes and independently revalidates the mathematical result. It never runs a solver. The wrapper does not implement job execution across different project directories or external hosts.
 
-**Evidence:** Five host-only tests passed: stable stage and conflict refusal; concurrent duplicate dispatch with one observed handoff; missing-terminal refusal to replay; archived-result verification with corruption and terminal failure cases; and artifact mismatch before claims. Tests injected a fake dispatcher without starting a WASI process. The underlying artifact has actual independent LP/MILP/infeasibility acceptance from prior offline runs; this project CLI has not yet dispatched a fresh real guest.
+**Evidence:** Five host-only tests passed: stable stage and conflict refusal; concurrent duplicate dispatch with one observed handoff; missing-terminal refusal to replay; archived-result verification with corruption and terminal failure cases; and artifact mismatch before claims. Tests injected a fake dispatcher without starting a WASI process. The underlying artifact has actual independent LP/MILP/infeasibility acceptance from prior offline runs; the project CLI also dispatched [one independent blending LP](project-acceptance/README.md), then recovered its certified result twice without another solve.
 
 ```sh
 cd docs/lx-offline/scipy-highs-milp/c-api-job
