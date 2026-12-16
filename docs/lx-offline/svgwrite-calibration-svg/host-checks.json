@@ -1,0 +1,21 @@
+{
+  "checked": 108,
+  "host_cases": 32,
+  "pinned": {
+    "confidence_paths": 4,
+    "metadata_rows": 6,
+    "missing_bias": [
+      "Q4"
+    ],
+    "missing_uncertainty": [
+      "Q1"
+    ],
+    "point_count": 5,
+    "svg_bytes": 2025,
+    "svg_sha256": "80f65fbeedd01fbe2bfa94caa496ae456fa09c1fc9fecb3374fc066c0843a9ce",
+    "valid_zero_bias": [
+      "Q2"
+    ]
+  },
+  "refused": 12
+}

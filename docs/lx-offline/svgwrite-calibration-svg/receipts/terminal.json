@@ -1,0 +1,58 @@
+{
+  "elapsed_s": 1.9541281029996753,
+  "exit_code": 0,
+  "fuel_cap": 650000000,
+  "fuel_used": 159752286,
+  "initial_memory_mib": 40,
+  "instances": 1,
+  "language": "site-wasi-python",
+  "max_memory_mib": 96,
+  "oracle": {
+    "confidence_paths": 4,
+    "metadata_rows": 6,
+    "missing_bias": [
+      "Q4"
+    ],
+    "missing_uncertainty": [
+      "Q1"
+    ],
+    "point_count": 5,
+    "svg_bytes": 2025,
+    "svg_sha256": "80f65fbeedd01fbe2bfa94caa496ae456fa09c1fc9fecb3374fc066c0843a9ce",
+    "valid_zero_bias": [
+      "Q2"
+    ]
+  },
+  "python_version": "3.15.2",
+  "runner": "63ab57e1fd37f314dbf13d85c91f26f68253791d8cf08c23f2eb5c07ea068096",
+  "runtime": "site_worker",
+  "scope": "ordinary-lx-svgwrite-calibration-svg",
+  "sha256": {
+    "fixture.csv": "e12743ebf999033d3b1e5ecb9fe69d14f769c0e3e24f20effef05f18aa31b108",
+    "oracle.py": "59150214f8b57985afe6bf25a19d9e423af9ae110e5f9b37023c30a4faa85f0a",
+    "project-bundle.mjs": "27c9bfbfe22248f5bac368a853e7924ed98b7d816acc68bb7e3100df19dfa51e",
+    "project.zip": "ac15dc6273b4d6d904e5c61e8c5286d3d3db1184d5a1bbbadef27ccedfc001a4",
+    "python315-metered.wasm": "b8a646b5fba1e48be1a91c1b3b3708f46ed53431e0f0a2fecb2e0a8750742806",
+    "python315.zip": "f70662709806968cf17f65d877165959ad9269e11d9bbd4f35ba38221d1880b5",
+    "shim/dist/debug.js": "a91848ee180529e2a60c05dfb9584cad19cd4e1c6f391fdb76a938bcae4c0328",
+    "shim/dist/fd.js": "9e82e1fc1bfd3e3573f64349dc42b4b624ed61d24e5c553f2bb4d041444f166c",
+    "shim/dist/fs_mem.js": "85dbc9e0ee784d9ff8b55452644e00bf7058e32355aab974f8b71d7d85772324",
+    "shim/dist/fs_opfs.js": "4b96aaeb5ac5986cf802cbf22b975c656682d22a38248160c96fc2ded5644869",
+    "shim/dist/index.js": "7e2fd52ee3f728bb0b1d6e449724e0f13e3d586bb25bde6e02a66366175b5605",
+    "shim/dist/strace.js": "ece435d3784d928d02bff4d015b7cb686f8c06de8536ff9f8ebc38a8f403a3be",
+    "shim/dist/wasi.js": "168eb977a826f75ab0c39f9322f78cc58dbd5b233019ad1d6a7e940af8a7c4aa",
+    "shim/dist/wasi_defs.js": "0db0f42ba330749a7b05095ea1fd0ff63fd2b30e84cead30fe4c28359d15f194",
+    "shim/package.json": "4025e157abfadd44037158899001a4ea0407651c2ee9c8a9f51d5c9d0ecf613c",
+    "site-wasi-runtime.mjs": "df1834a2125acb0153d42aa8278964d0d523b5437eb092f30e0c4a4c469b22c0",
+    "transfer-session.mjs": "df5f8296dd6cfb1d898a0faddc00413497af0c0db1ae4b48c09c79cca2714e1e"
+  },
+  "started_sha256": "9bf7d241ca494a4b72e6af775113601815075f07dca348c74a1167efa80b80b7",
+  "state": "terminal",
+  "stderr": "",
+  "stderr_cap": 2000,
+  "stdout": "{\"source_sha256\":\"e12743ebf999033d3b1e5ecb9fe69d14f769c0e3e24f20effef05f18aa31b108\",\"svg_base64\":\"PHN2ZyB4bWxuczpuczA9InVybjpseDpjYWxpYnJhdGlvbjoxIiBiYXNlUHJvZmlsZT0iZnVsbCIgaGVpZ2h0PSIyMjAiIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCwwLDMwMCwyMjAiIHdpZHRoPSIzMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6ZXY9Imh0dHA6Ly93d3cudzMub3JnLzIwMDEveG1sLWV2ZW50cyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPjx0aXRsZT5JbnN0cnVtZW50IGNhbGlicmF0aW9uIHJlc2lkdWFsczwvdGl0bGU+PGRlc2M+QmlhcyBhbmQgOTUlIHVuY2VydGFpbnR5OyBibGFuayBiaWFzIGlzIG9taXR0ZWQuPC9kZXNjPjxtZXRhZGF0YT48bnMwOmRhdGFzZXQgdGl0bGU9ImNhbGlicmF0aW9uIHJlc2lkdWFscyIgeF91bml0PSJwZXJjZW50IiB5X3VuaXQ9Im1pbGxpdm9sdCIgdW5jZXJ0YWludHk9Ijk1IHBlcmNlbnQiIHJvd3M9IjYiIHNoYTI1Nj0iZTEyNzQzZWJmOTk5MDMzZDNiMWU1ZWNiOWZlNjlkMTRmNzY5YzBlM2UyNGYyMGVmZmVmMDVmMThhYTMxYjEwOCI+PG5zMDpyb3cgaWQ9IlEwIiBzZXR0aW5nX3BjdD0iMCIgYmlhc19tdj0iLTE1IiB1OTVfbXY9IjMiIC8+PG5zMDpyb3cgaWQ9IlExIiBzZXR0aW5nX3BjdD0iMjAiIGJpYXNfbXY9Ii04IiB1OTVfbXY9Im1pc3NpbmciIC8+PG5zMDpyb3cgaWQ9IlEyIiBzZXR0aW5nX3BjdD0iNTAiIGJpYXNfbXY9IjAiIHU5NV9tdj0iMCIgLz48bnMwOnJvdyBpZD0iUTMiIHNldHRpbmdfcGN0PSI1MCIgYmlhc19tdj0iNiIgdTk1X212PSI0IiAvPjxuczA6cm93IGlkPSJRNCIgc2V0dGluZ19wY3Q9IjkwIiBiaWFzX212PSJtaXNzaW5nIiB1OTVfbXY9IjciIC8+PG5zMDpyb3cgaWQ9IlE1IiBzZXR0aW5nX3BjdD0iMTAwIiBiaWFzX212PSIxNCIgdTk1X212PSIyIiAvPjwvbnMwOmRhdGFzZXQ+PC9tZXRhZGF0YT48ZGVmcyAvPjxsaW5lIGlkPSJ6ZXJvIiBzdHJva2U9IiM3NTgxOGEiIHgxPSIzNiIgeDI9IjI0NCIgeTE9IjEwMCIgeTI9IjEwMCIgLz48bGluZSBpZD0ieS1heGlzIiBzdHJva2U9IiMyNDM3NDYiIHgxPSIzOCIgeDI9IjM4IiB5MT0iMTk4IiB5Mj0iNCIgLz48dGV4dCBmaWxsPSIjMjQzNzQ2IiBmb250LXNpemU9IjEyIiB4PSI5NiIgeT0iMjE0Ij5zZXR0aW5nICglKTwvdGV4dD48dGV4dCBmaWxsPSIjMjQzNzQ2IiBmb250LXNpemU9IjEyIiB4PSI1NCIgeT0iMTYiPmJpYXMgKG1WKTwvdGV4dD48cGF0aCBkPSJNMzgsMTI0IEwzOCwxMzYgTTM0LDEyNCBMNDIsMTI0IE0zNCwxMzYgTDQyLDEzNiIgZmlsbD0ibm9uZSIgaWQ9InUtUTAiIHN0cm9rZT0iIzI1NWQ2YiIgLz48Y2lyY2xlIGN4PSIzOCIgY3k9IjEzMCIgZmlsbD0iIzI5NjM3MSIgaWQ9InBvaW50LVEwIiByPSIzIiBzdHJva2U9IiMyNTVkNmIiIC8+PGNpcmNsZSBjeD0iNzgiIGN5PSIxMTYiIGZpbGw9IndoaXRlIiBpZD0icG9pbnQtUTEiIHI9IjMiIHN0cm9rZT0iIzI1NWQ2YiIgLz48cGF0aCBkPSJNMTM4LDEwMCBMMTM4LDEwMCBNMTM0LDEwMCBMMTQyLDEwMCBNMTM0LDEwMCBMMTQyLDEwMCIgZmlsbD0ibm9uZSIgaWQ9InUtUTIiIHN0cm9rZT0iIzI1NWQ2YiIgLz48Y2lyY2xlIGN4PSIxMzgiIGN5PSIxMDAiIGZpbGw9IiMyOTYzNzEiIGlkPSJwb2ludC1RMiIgcj0iMyIgc3Ryb2tlPSIjMjU1ZDZiIiAvPjxwYXRoIGQ9Ik0xMzgsODAgTDEzOCw5NiBNMTM0LDgwIEwxNDIsODAgTTEzNCw5NiBMMTQyLDk2IiBmaWxsPSJub25lIiBpZD0idS1RMyIgc3Ryb2tlPSIjMjU1ZDZiIiAvPjxjaXJjbGUgY3g9IjEzOCIgY3k9Ijg4IiBmaWxsPSIjMjk2MzcxIiBpZD0icG9pbnQtUTMiIHI9IjMiIHN0cm9rZT0iIzI1NWQ2YiIgLz48cGF0aCBkPSJNMjM4LDY4IEwyMzgsNzYgTTIzNCw2OCBMMjQyLDY4IE0yMzQsNzYgTDI0Miw3NiIgZmlsbD0ibm9uZSIgaWQ9InUtUTUiIHN0cm9rZT0iIzI1NWQ2YiIgLz48Y2lyY2xlIGN4PSIyMzgiIGN5PSI3MiIgZmlsbD0iIzI5NjM3MSIgaWQ9InBvaW50LVE1IiByPSIzIiBzdHJva2U9IiMyNTVkNmIiIC8+PC9zdmc+\",\"svg_sha256\":\"80f65fbeedd01fbe2bfa94caa496ae456fa09c1fc9fecb3374fc066c0843a9ce\"}\n",
+  "stdout_cap": 4000,
+  "termination": null,
+  "utc": "2026-12-16T06:20:46.033999+00:00",
+  "verified": true
+}
