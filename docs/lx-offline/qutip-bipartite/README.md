@@ -2,8 +2,8 @@
 
 Send a UTF-8 JSON file named `model.json` to a caller that has installed this offline
 profile. The fixed adapter reads `/work/model.json`; the user does not provide Python or
-formulas. **Status: sources and host/preflight checks only. No bipartite WASI guest has
-started, and no ChatGPT Sites deployment was changed.**
+formulas. This profile was tested on the LX-compatible local WASI runtime, **not**
+deployed to ChatGPT Sites.
 
 ## Model and result
 
@@ -58,11 +58,29 @@ a public release alone is not demonstrated here.
    result files, their byte hashes and receipt without importing QuTiP or rerunning
    a guest. Guest writes are not allowed; the trusted host stores output.
 
-## Evidence at this checkpoint
+## Measured offline result
 
-Host input tests: 4/4. The independent analytic reference matches explicit partial
-traces and spectral moments through order n to 2.23e−16 on Bell, Bell plus white
-noise, classically correlated separable and qubit–qutrit inputs. This checks the
-fixtures, not QuTiP execution. The previously linked WASM and its import/export
-boundary are unchanged, the new ZIP is pinned by the overlay receipt, and all five
-JSON inputs and the launch code passed admission without instantiating the guest.
+One guest executed all five pinned JSON cases in **4.087 seconds**, exit 0, using
+**488,985,426 of 650,000,000** metered fuel with the unchanged **96 MiB** memory cap.
+It returned 2,673 stdout bytes; the existing optional Matplotlib warning is the
+only stderr output. The cap is not a measured RSS value. The invalid trace-one,
+Hermitian but non-positive state was refused. There was no repeat execution.
+
+| Input | Negativity | Concurrence | Mutual information (bits) |
+| --- | ---: | ---: | ---: |
+| Bell pair with relative phase | 0.5 | 1 | 2 |
+| Bell plus 40% white noise | 0.2 | 0.4 | 0.643220350553 |
+| Asymmetric classically correlated mixture | 0 | 0 | 0.483766944201 |
+| Entangled qubit–qutrit | 0.4 | not defined | 1.44385618977 |
+
+The independent host tensor contractions and analytic spectra agreed with all four
+recovered reduced-state pairs and both spectra to serialized precision (zero
+measured element difference). The largest diagnostic error was 4.725e−12; the
+recovered marginal traces and Hermiticity agreed exactly at serialized precision.
+The asymmetric separable input demonstrates that correlations measured by mutual
+information need not imply entanglement. The 3×2 ordering is admitted by the model
+contract but was not independently exercised in this guest.
+
+See [guest-attempt.json](guest-attempt.json), [guest-terminal.json](guest-terminal.json)
+and [recovery.json](recovery.json). The latter is produced by a fresh process with
+no QuTiP import or guest execution and checks exact result SHA-256 identities.
