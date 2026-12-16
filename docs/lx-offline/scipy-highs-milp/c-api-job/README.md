@@ -1,6 +1,6 @@
 # Bounded HiGHS C API jobs (source candidate)
 
-This adds a **data-only** route for sparse LP/MILP models to the genuine HiGHS 1.12.0 WASI C API. It does not replace the [verified fixed freight experiment](../c-api-probe/) or the [existing SciPy LX job adapter](../lx-job/). The data bridge has passed a strict C/WASI build and static admission; it has not run a guest. This is not a Site deployment.
+This adds a **data-only** route for sparse LP/MILP models to the genuine HiGHS 1.12.0 WASI C API. It does not replace the [verified fixed freight experiment](../c-api-probe/) or the [existing SciPy LX job adapter](../lx-job/). The data bridge has passed two separate certified local WASI runs with immutable data input. This is not a Site deployment.
 
 Use the same `lx.highs.sparse.v1` JSON, with up to 32 KiB source data, 64 rows, 64 columns, 512 nonzeros and coefficients/bounds within ±100,000. Input is **never code**. The provisional transport is exactly one bounded binary frame on standard input. There is no guest file path, repository access, shell, environment, network, externally supplied solver flag or generated program. The future LX host can convert an authorized immutable JSON dataset and supply the resulting frame to fd 0; the existing public LX MCP surface does not currently invoke this new path.
 
@@ -16,7 +16,7 @@ Output verification does not launch a solver. A reported optimum only becomes in
 
 - Frame: ASCII `LXH1`, three unsigned little-endian 32-bit values `n,m,nnz` plus reserved zero, 64 lowercase model-SHA characters, then `n` columns, `m` rows, and `nnz` nonzeros. A column is four little-endian signed 32-bit words `cost,lo,hi,integrality`; a row is a bound-presence bitmask and two signed bounds (zero placeholder for omitted sides); a nonzero is unsigned `col,row` plus signed value. Nonzeros are strictly increasing by `(col,row)`, every row must be nonempty, and no trailing data is allowed. Maximum frame size is 8,020 bytes.
 - `model.py` uses the already reviewed JSON limits, hashes exact input bytes and canonicalizes CSC order. `solve_job.c` separately rejects malformed frames before constructing a solver, checks finite bounds, and uses the same one-thread genuine HiGHS with random seed zero and exact MIP gap request. It calls LP for continuous models and MILP for mixed/integer ones. Unsupported statuses and parse errors do not produce an accepted solution.
-- `stdin.mjs` supplies only the fixed frame to fd 0, then EOF; all ranges are checked before advancing. It neither opens a file nor grants any new import. The final host dispatcher must bind the frame to the authenticated original JSON bytes and allow the same import set as the proven fixed guest. It must preserve the environment/file-open deny-only boundary, no inherited environment, no preopens, and unchanged memory/fuel/output limits. The transport is not a public safe runnable launcher until the target Wasm and verifier are pinned.
+- `stdin.mjs` supplies only the fixed frame to fd 0, then EOF; all ranges are checked before advancing. It neither opens a file nor grants any new import. The final host dispatcher must bind the frame to the authenticated original JSON bytes and allow the same import set as the proven fixed guest. It must preserve the environment/file-open deny-only boundary, no inherited environment, no preopens, and unchanged memory/fuel/output limits. The offline transport is pinned; a hosted LX tool does not currently expose it.
 - Before linking a candidate, retain exactly the same genuine archive/member and SDK pins, use the existing deny-only three wrappers, and apply the same 96 MiB memory cap and fail-closed import/metering gates. New C source and all compile/header inputs require their own identity checks; do not reuse the fixed-fixture object or its artifact hash. Each later guest needs its own durable start/terminal and must not be replayed when outcome is unknown.
 
 ## Evidence so far
@@ -32,9 +32,9 @@ node test_stdin.mjs
 
 ## Static build and admission
 
-[START](build-started.json), [terminal](build-terminal.json), [ABI](build-abi.json) are exact machine records. The one isolated retained-input build completed in 6.671 s with one CPU. The metered module is 7,705,461 bytes, SHA-256 `fa1cddafa25f2c610c376f142ad50513520e096dbc80972b6a4ec51720f49d28`. Raw and metered validation passed; private memory starts at 20 pages, max 1,536 (96 MiB), and the same 11 WASI function imports remain. Environment, file-open, socket and randomness imports are absent. The solver members and deny-only object stay identical to the fixed experiment, and instrumentation covers 8,576 entries and 7,952 loops. **No guest has consumed either frame.**
+[START](build-started.json), [terminal](build-terminal.json), [ABI](build-abi.json) are exact machine records. The one isolated retained-input build completed in 6.671 s with one CPU. The metered module is 7,705,461 bytes, SHA-256 `fa1cddafa25f2c610c376f142ad50513520e096dbc80972b6a4ec51720f49d28`. Raw and metered validation passed; private memory starts at 20 pages, max 1,536 (96 MiB), and the same 11 WASI function imports remain. Environment, file-open, socket and randomness imports are absent. The solver members and deny-only object stay identical to the fixed experiment, and instrumentation covers 8,576 entries and 7,952 loops. The static admission step itself used zero guest instances.
 
-A data-mode run requires a new exact-artifact host that binds the canonical frame to the original dataset. This binary reads one whole frame and exits: LP and MILP therefore need separate admitted guest runs and journals. Test guest-side rejection of a malformed frame separately, not as evidence of a successful LP or MILP. The host must refuse invalid user JSON before any launch.
+The data-mode host below binds the canonical frame to the original dataset. This binary reads one whole frame and exits: LP and MILP therefore need separate admitted guest runs and journals. Test guest-side rejection of a malformed frame separately, not as evidence of a successful LP or MILP. The host must refuse invalid user JSON before any launch.
 
 ## Exact data runner preflight
 
@@ -59,3 +59,14 @@ node --wasm-max-mem-pages=1536 run_job.mjs CANDIDATE.wasm verify-negative \
 Both positive frames are 2,856 bytes. The fixed negative frame uses the exact LP data and sets its reserved word to 1 (SHA-256 `c8e6a53cab4269dc43430274a69e614458db853e0c219c55799aa93a88dea98d`). It tests guest-side frame rejection only. Invalid JSON or a proof bound to another model is refused by the host before creating a journal, and an existing journal is refused before starting a worker.
 
 This exact preflight passed for all three frames; **no guest ran**. For separately authorized actual tests, replace `verify` by `run`, or `verify-negative` by `run-negative`, and pass a fresh journal directory as the last argument. Run these as distinct cases, never replay an unresolved journal.
+
+## Executed data-job acceptance
+
+Two serial offline guests used the exact LP and MILP frames above, one instance in each fresh durable journal. Both exited 0 with empty stderr and no timeout or trap. Independent proof, variable bounds, rows, integrality and objective consistency passed on each recovered output.
+
+| Frame | Exact certified optimum | Time (worker + host verification) | Fuel ticks | Final guest linear memory | Stdout |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| LP | 18457/21 | 391.029 ms | 142,684 | 2,162,688 B | 414 B |
+| MILP | 898 | 516.241 ms | 3,220,996 | 2,752,512 B | 356 B |
+
+[LP START](lp-started.json), [terminal](lp-terminal.json), [stdout](lp-stdout.jsonl); [MILP START](milp-started.json), [terminal](milp-terminal.json), [stdout](milp-stdout.jsonl). Final linear memory is not host RSS. Fuel counts instrumented entries/loops, not hardware instructions. The malformed-frame test is still a zero-instance preflight, not a guest result. Neither this proof nor the fixed freight experiment implies general SciPy coverage, installation from a cold checkout, or deployment on ChatGPT Sites.
