@@ -1,0 +1,396 @@
+{
+  "guest_count": 0,
+  "native_build_count": 0,
+  "exact_native_admitted": false,
+  "dedicated_project_sha256": "3bcf083986883143b142d13ca3cca56aa12fbf11a4cc9f185c0490999aa0ebac",
+  "project_bytes": 175604,
+  "old_forest_treeexplain_wasm": {
+    "sha256": "22f96086a033bffd3f5acf1121ae61a69fc60377f6f6dbbc0fe3777d9c591a77",
+    "bytes": 33210220,
+    "observed_in_current_workspace": false
+  },
+  "current_composed_wasm": {
+    "sha256": "5d2b525eb6ec60ec7263447df6faa4b29b3d5e954d9b11d55a59bb0bfffa4122",
+    "tree_registration_observed": false
+  },
+  "upstream_version": "1.6.1",
+  "upstream_direct_blobs": {
+    "sklearn/tree/_partitioner.pyx": true,
+    "sklearn/tree/_partitioner.pxd": true,
+    "sklearn/neighbors/_quad_tree.pxd": true,
+    "sklearn/utils/_user_interface.py": true,
+    "sklearn/utils/metaestimators.py": true,
+    "sklearn/utils/_typedefs.pxd": true,
+    "sklearn/utils/_random.pxd": true,
+    "sklearn/ensemble/_forest.py": true,
+    "sklearn/ensemble/_base.py": true,
+    "sklearn/tree/_classes.py": true,
+    "sklearn/tree/_criterion.pyx": true,
+    "sklearn/tree/_splitter.pyx": true,
+    "sklearn/tree/_tree.pyx": true,
+    "sklearn/tree/_utils.pyx": true,
+    "sklearn/tree/_tree.pxd": true,
+    "sklearn/tree/_splitter.pxd": true,
+    "sklearn/tree/_criterion.pxd": true,
+    "sklearn/tree/_utils.pxd": true,
+    "sklearn/neighbors/_quad_tree.pyx": true,
+    "sklearn/utils/_random.pyx": true
+  },
+  "source_manifests": {
+    "upstream-pins.json": {
+      "COPYING": {
+        "bytes": 1532,
+        "git_blob": "e1cd01d5845788ea1db826d10d37bb24e71d1bbb",
+        "sha256": "75684d16f4662ab842ed5af9482ac01939aee83c8243d89993616d959d3053f8"
+      },
+      "sklearn/__check_build/__init__.py": {
+        "bytes": 1837,
+        "git_blob": "e50f5b7ec512f2cbd9c55f48d06aac06bb902615",
+        "sha256": "af05433dda41a8b5bfde34c652dd6c1e5ce55916eb4bc2aca9873f00a2c650c8"
+      },
+      "sklearn/__check_build/_check_build.pyx": {
+        "bytes": 30,
+        "git_blob": "0409e73f5e96dc3a4c27889fa44eda8a17d36ef9",
+        "sha256": "f2ea34304be8aa08095f226e83a5f588eb6b1c48c4b911c4cbc5caf44104b151"
+      },
+      "sklearn/__init__.py": {
+        "bytes": 4640,
+        "git_blob": "34aaea702787cce1989eeca58272ebc901549b13",
+        "sha256": "7a2a7d742b4681503a9bfac50fcaf69706f86069deb3eb287408f1f32721e1fc"
+      },
+      "sklearn/_config.py": {
+        "bytes": 13573,
+        "git_blob": "05549c88a9ddc896b67fe19ee2fe43ff443d31d0",
+        "sha256": "1d571a944e22aa78add351bd30a7fb49babd0898dee1a7d1ce6f7afea3448fcd"
+      },
+      "sklearn/_distributor_init.py": {
+        "bytes": 424,
+        "git_blob": "d66d5d36955c1ca5debf5821e2a2f265ef1f98ed",
+        "sha256": "1c9dce27c160ccdddaf9d34778f74977fadd30aeff198b27a94fdf7b756e8a91"
+      },
+      "sklearn/base.py": {
+        "bytes": 48722,
+        "git_blob": "3343caa05ca02cc5de1b807a466ddbca54da0343",
+        "sha256": "595d55925b8323b543ce99c1ad81cf525be77e32ab0d19096a6fc4d796d37cb7"
+      },
+      "sklearn/exceptions.py": {
+        "bytes": 7702,
+        "git_blob": "1c9162dc760f9e0e6975e4bfd33c7bc3da8b5373",
+        "sha256": "5b0839138f7861968480f246672ca4daf03b522b408ebeb8575ed1f6e9a633cb"
+      },
+      "sklearn/externals/__init__.py": {
+        "bytes": 42,
+        "git_blob": "97cda1858d5655b4179183372d271299298c62be",
+        "sha256": "8e8ed7c7096caae5ef1e08705119d27265e7dd7ada0deae31b57cd47f7b5d7e5"
+      },
+      "sklearn/externals/_packaging/__init__.py": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sklearn/externals/_packaging/_structures.py": {
+        "bytes": 2922,
+        "git_blob": "837e3a7946d70355b46606d20a4b6c0f038b0815",
+        "sha256": "39f7b746bc99a9a72be5aba3e2ceccb04ca51a281f7b27fcb1a805bcafab3efd"
+      },
+      "sklearn/externals/_packaging/version.py": {
+        "bytes": 16134,
+        "git_blob": "0f1e5b833699c38690679515bb788820de4168b0",
+        "sha256": "2036e9e10e92f4e67798fe7b6020deae1e179b4b3a014a928ba09b149dde4322"
+      },
+      "sklearn/meson.build": {
+        "bytes": 8973,
+        "git_blob": "eaf1b98e60cc28b5e3b98583745200b4975d61de",
+        "sha256": "6f7ecf2eef3bf89461f03ee43d9949a5a4ad8d7f0f0da61bd17b6802d609fb71"
+      },
+      "sklearn/utils/__init__.py": {
+        "bytes": 3592,
+        "git_blob": "58bce9cfd6fe47314a1136cdc5b69eadb498c93c",
+        "sha256": "6a3eb265b8f73b560e51a8a327426df53ce037a0af12001627643da879d82de1"
+      },
+      "sklearn/utils/_array_api.py": {
+        "bytes": 37564,
+        "git_blob": "e8e0aa3db1fc050b9b1329970f36aa5218abe9ea",
+        "sha256": "63e050b06bf5825b23024b8f4e9fa8382465b5b6519cc3aea0f7fa7329af1cc7"
+      },
+      "sklearn/utils/_available_if.py": {
+        "bytes": 2953,
+        "git_blob": "b0da84189d1f3f40a24906ea6811ab436027051c",
+        "sha256": "360a4c60bcc1dad0b6a8c48fc6b2a32dd0842dd83ef08a7ba5494fe988e495e4"
+      },
+      "sklearn/utils/_bunch.py": {
+        "bytes": 2176,
+        "git_blob": "a11e80e366135d181bb9f4b4c37639726f874588",
+        "sha256": "fd0456cd15344dc3b44aebfe99415fbafb8daef3f402fa7e3c8d1163bbb175b0"
+      },
+      "sklearn/utils/_chunking.py": {
+        "bytes": 5438,
+        "git_blob": "6cb5bb819cec7f49f43f26b207e0b61defb3b8db",
+        "sha256": "7e99e36890d64cb9dd52fe1b1df225b76824d1898f61d02bb58963c150342ac3"
+      },
+      "sklearn/utils/_estimator_html_repr.css": {
+        "bytes": 11277,
+        "git_blob": "0a8c277845cb14d269bccdbb0a6fd10b4a20c584",
+        "sha256": "231fb8a7c33a987987e06e7c9ddd057cd7115de33ff8c7fc3d17ae4232ab342a"
+      },
+      "sklearn/utils/_estimator_html_repr.py": {
+        "bytes": 20343,
+        "git_blob": "90a700a26ce9cb8d2283887b6e8fc07987c4f6a1",
+        "sha256": "6e6473ec953c8ede72b53f15eef31ea64caaff99a533f35f0504258d2c002933"
+      },
+      "sklearn/utils/_indexing.py": {
+        "bytes": 22074,
+        "git_blob": "6b4b4779db2697530c36c6a4e0e0e2edbd92fe96",
+        "sha256": "f2323bf8318e4be5500f8c8777cbf99b8e6b7d616ecf1c9f7cdd7e6f948cf860"
+      },
+      "sklearn/utils/_isfinite.pyx": {
+        "bytes": 1384,
+        "git_blob": "41fb71aee40c0214048d471e224e64bb0ace805f",
+        "sha256": "6b35057e4f5b1593e564dfece3c558040f9636404d949cd1bd0aaecd923e46ae"
+      },
+      "sklearn/utils/_joblib.py": {
+        "bytes": 821,
+        "git_blob": "03c10397eea1c46346490de6d4d93757c56bb82c",
+        "sha256": "a42306ec8764c955bca1eec373ac3128a01659e36e179810da9adc28e0072fa0"
+      },
+      "sklearn/utils/_mask.py": {
+        "bytes": 4890,
+        "git_blob": "da21c8e68b72d35b4ba907c47630502f7556c92f",
+        "sha256": "4285e2d6b07a64ba7919f3a6bf98d8e3b5afd884b6d3e352edb4edd4f873f167"
+      },
+      "sklearn/utils/_metadata_requests.py": {
+        "bytes": 56125,
+        "git_blob": "cb2fb03050c39e2fc546c6da441618281d4c299d",
+        "sha256": "62bfb303ca118e2847ee4577e3a0788c0167d8bbf5dd243d5bb150a5247f92c6"
+      },
+      "sklearn/utils/_missing.py": {
+        "bytes": 1479,
+        "git_blob": "daeb9ba68cc1cc0a73cb5f1ce19bd8eff13045b9",
+        "sha256": "49ead4c7e2d6388645c378babb1590f4a9095f99f7056649645b7a9442c7d531"
+      },
+      "sklearn/utils/_openmp_helpers.pxd": {
+        "bytes": 1069,
+        "git_blob": "a7694d0be2d93b77fc89e7c8eb8d15338fe3ebb4",
+        "sha256": "391b4d5e33d70c13a6a075bafbee78c30acc108669b42019e93f0224f0ae27ed"
+      },
+      "sklearn/utils/_openmp_helpers.pyx": {
+        "bytes": 3143,
+        "git_blob": "88dca51089c56629aa2e59f98359aa4ee5a39027",
+        "sha256": "e8d8331aded731a2eeceaaa2818a89cc44566e9bd6fa90c9dfa2fc38055f74ac"
+      },
+      "sklearn/utils/_param_validation.py": {
+        "bytes": 28502,
+        "git_blob": "53c9eeee65af49a2d29bda16f0dbd7daf2f5fda9",
+        "sha256": "b3c7a8397c0726ea38a361f7fd827c352fc6ea6d22a6f84e27ef12c993bdc4a5"
+      },
+      "sklearn/utils/_set_output.py": {
+        "bytes": 14936,
+        "git_blob": "963e5e5bf6d77308112eca662f70da4f5550e7d5",
+        "sha256": "86364dd8b48c39a2247d71ea0963f53a8afc263bd7836fe0657e1cb18549c325"
+      },
+      "sklearn/utils/_show_versions.py": {
+        "bytes": 2548,
+        "git_blob": "cbdece30db326723de7a99fc7590b5748622e0b5",
+        "sha256": "18bf426b7c30392b4a55d39822a4efdaf441e415824f08894c18904886981262"
+      },
+      "sklearn/utils/_tags.py": {
+        "bytes": 22207,
+        "git_blob": "ffb654c83637b05a1e1c626b1fa9d1888afaea41",
+        "sha256": "197598546e5875aa17a2cb060ece655ed64d607bdcbbee4ed2fffe7a00221166"
+      },
+      "sklearn/utils/_typedefs.pxd": {
+        "bytes": 2090,
+        "git_blob": "f77227466158055ba2a2d4c8db51f235400c7801",
+        "sha256": "81ec3b62e0995b0a68f8959718322bc09dbe2bfea607e0b81a177f66ef4677ea"
+      },
+      "sklearn/utils/class_weight.py": {
+        "bytes": 8194,
+        "git_blob": "899e0890e6da18358f2bded48785c523ca017a83",
+        "sha256": "a38868f412b79fdd9de7d8f7083fc05abb3ee9192fea95b123b7bd6723bec055"
+      },
+      "sklearn/utils/deprecation.py": {
+        "bytes": 4930,
+        "git_blob": "35b9dfc8a47f6e3839f5ba10421afc7a847867d3",
+        "sha256": "f414ac316fac30f6be4d4d0766bc0eb2f331835d03358be9c99962161d9aa202"
+      },
+      "sklearn/utils/discovery.py": {
+        "bytes": 8702,
+        "git_blob": "40d5b5f8cf7140a615a82cf0d121a3e31d2e6b1a",
+        "sha256": "7d7d70b903ba02087581c84f2bc02bbb328b67f301a793009ffec2df9fd3867a"
+      },
+      "sklearn/utils/extmath.py": {
+        "bytes": 47333,
+        "git_blob": "b4af090344d74b8193d495696fd51cc361a09ea9",
+        "sha256": "140cda08f899a710ef593a9337baf4351ea7ebe1b9f0175226316b99cfa22d4f"
+      },
+      "sklearn/utils/fixes.py": {
+        "bytes": 15480,
+        "git_blob": "56f18c98f44d1fa16314bb7a850f19c5694fbbee",
+        "sha256": "1c17716daa9c298fbebe8f428779ee37835449524d3597cab481073bb8e7b34b"
+      },
+      "sklearn/utils/meson.build": {
+        "bytes": 2556,
+        "git_blob": "c7a6102b956e8f46828767f6b77727b4220d8fcb",
+        "sha256": "ec16f76ea085d2a16d3e513f15782df8fd3f2053dbf72affa573ddadc627ca91"
+      },
+      "sklearn/utils/metadata_routing.py": {
+        "bytes": 905,
+        "git_blob": "e9f86311a4a212ac48e3542574048f1f79fd5cfe",
+        "sha256": "204fd82639663ce1cdfa32cef5c42ad234330257929ec3bf59f938b2cb9366d3"
+      },
+      "sklearn/utils/murmurhash.pxd": {
+        "bytes": 876,
+        "git_blob": "126674bfa7e796f4cdc7c906005ab34e906816a1",
+        "sha256": "67c9a3ddd1214d037531dcef94703b8d2f6503a7e392a6052b5613795c02d74a"
+      },
+      "sklearn/utils/murmurhash.pyx": {
+        "bytes": 4530,
+        "git_blob": "fee239acd98fb94d105db5b3ae04932e0e6a75a7",
+        "sha256": "6d1c8389532eae6287256df630d32ace6100f4c8fe78d47acc1a23e42e8ce0c5"
+      },
+      "sklearn/utils/parallel.py": {
+        "bytes": 5589,
+        "git_blob": "da7ad69ffc3bf20643cc56cd8386c388eeffbd91",
+        "sha256": "4b6a7be03e6ddac736ad401020652d2303695fe233aa01a1d657ed2af470e083"
+      },
+      "sklearn/utils/sparsefuncs_fast.pyx": {
+        "bytes": 21795,
+        "git_blob": "23261c59de3204ad4155a8e87ca2d316da598c57",
+        "sha256": "5dc1efc420474e5c70867e24657e454ab3a5dface2a2e55b0490e12a93792ad0"
+      },
+      "sklearn/utils/src/MurmurHash3.cpp": {
+        "bytes": 7969,
+        "git_blob": "b1a56ff5760e08f95ef43fa857e694d7fa584e95",
+        "sha256": "1c2421ef831d27880374977794a7c925b72100ff2c92c2b1e4d3d18cfff3acb0"
+      },
+      "sklearn/utils/src/MurmurHash3.h": {
+        "bytes": 1155,
+        "git_blob": "8bfaca6ba52b962b820270fb1722fdc25b0de8fb",
+        "sha256": "bd7da25b4f5be256903b02305d2893bb5e307dd928c27753cca8030261d03e2e"
+      },
+      "sklearn/utils/validation.py": {
+        "bytes": 108183,
+        "git_blob": "7b227be44b77d810ffb647294f4e68f5245c94d5",
+        "sha256": "8edffbaee09928cf7b8274690ebf29e45840929f526605ff513f001b36b80295"
+      }
+    },
+    "forest-pins.json": {
+      "sklearn/tree/_partitioner.pyx": {
+        "sha256": "1ba11b6af360b1210b5a7f22024d5ea1ed6c5d125e461ccafc96222597a242fe",
+        "git_blob": "575a9413e09cacf97fa96a143a986f596a8b44ba"
+      },
+      "sklearn/tree/_partitioner.pxd": {
+        "sha256": "e83a4d61d82c7dba5209e54d3193cdb1b891f3b6ada0b111ae45229a658b271f",
+        "git_blob": "4ddd2a9cf9eb6c2787fd68bd5d19cf0a747ffa97"
+      },
+      "sklearn/neighbors/_quad_tree.pxd": {
+        "sha256": "1b8a210170776cd62d182411fb653e862198938c83ea22fd39ca57a84f17c66b",
+        "git_blob": "9ed033e747314ef4b2f7599c99da85be6dbce73e"
+      },
+      "sklearn/utils/_user_interface.py": {
+        "sha256": "7734b91f93baa6b12434b8689458012d639f169e2ed0cc3ad660c1405879299e",
+        "git_blob": "8e7550b09be2cc0ba395fde424d137ad5b2156b0"
+      },
+      "sklearn/utils/metaestimators.py": {
+        "sha256": "3af5cc6bab5ec7d1a8836c3368766aa0c7750d81c4a74dbe51baf3d9ccd75b21",
+        "git_blob": "dced64f2fe3926623d9bc5a874e1036602d54548"
+      },
+      "sklearn/utils/_typedefs.pxd": {
+        "sha256": "81ec3b62e0995b0a68f8959718322bc09dbe2bfea607e0b81a177f66ef4677ea",
+        "git_blob": "f77227466158055ba2a2d4c8db51f235400c7801"
+      },
+      "sklearn/utils/_random.pxd": {
+        "sha256": "ffdb0ec20982c50deb242bd53e995cec527eda22605d9c5e537abc6e8da85d71",
+        "git_blob": "7ac4f9774cfa4dc99bd5f23604dc9b00d4f47e65"
+      },
+      "sklearn/ensemble/_forest.py": {
+        "sha256": "99c3e20741a148a1a123ae5205f44537ce1872ebdf0bd97b8f76e63694133976",
+        "git_blob": "5c2152f34e93dbe7ebf8afbc958a6c3c13eb8051"
+      },
+      "sklearn/ensemble/_base.py": {
+        "sha256": "4ff85f6e361e4634f5625b4ce9451f745a0ba3113792eda48d6fdfd1af557684",
+        "git_blob": "db5a0944a72c3813a9e34af9970cb0fe1a893b45"
+      },
+      "sklearn/tree/_classes.py": {
+        "sha256": "6c2adae99e8f6c1bd4be58946ee13b302e80ad89292e209d21a10d50a5242fd1",
+        "git_blob": "646aa7fb034c4dcce9d2330d837d194a3e20f10e"
+      },
+      "sklearn/tree/_criterion.pyx": {
+        "sha256": "ba38df240527276cb6ae91e225ee71ba686e2c2e52d5e4aa4f2166a7210b376f",
+        "git_blob": "9f3db83399569e2789894de4697a11e2e5c17c10"
+      },
+      "sklearn/tree/_splitter.pyx": {
+        "sha256": "1a3d01fa1014f9304a8bdd0c47066ef7f597cbcbf4950a273688a76f54256ae1",
+        "git_blob": "b557a4d1c6300c3a79e8260e331c27df6c062426"
+      },
+      "sklearn/tree/_tree.pyx": {
+        "sha256": "84fb4c76e586199ac8b0d08e35671d36a44b9b3d283797e88c4624078d7861ad",
+        "git_blob": "7e6946a718a81317feeac515322de24855a50430"
+      },
+      "sklearn/tree/_utils.pyx": {
+        "sha256": "93ebe2357c12a2267c5def92f41c72055216416f2716e37a4c89d5a432550830",
+        "git_blob": "c5e936ae48eb14b39553e187166440469947403a"
+      },
+      "sklearn/tree/_tree.pxd": {
+        "sha256": "d33ed6a6955b3b26fed643afd1e2923ba881af24a89e585271a3e37ff61696cc",
+        "git_blob": "2cadca4564a87f8d4b5212d665cf53fbe41cb974"
+      },
+      "sklearn/tree/_splitter.pxd": {
+        "sha256": "62ad28b22fff30453540827faf3e8eabde3412ee6cac7054313429b679d64546",
+        "git_blob": "42c6c6d935a9cf3382db5bd5ec6a2ce833a6adb6"
+      },
+      "sklearn/tree/_criterion.pxd": {
+        "sha256": "2bf4d152bb714625ffe10fc096d34362d92160b7ab951123abd175e2170626bb",
+        "git_blob": "84d2e800d6a87506852b7b21c8006db5b9ec7e99"
+      },
+      "sklearn/tree/_utils.pxd": {
+        "sha256": "c7ebd3041ab181307ea72de627c410ddfa837c479ec64cec2e729b5dc824f99e",
+        "git_blob": "bc1d7668187d77087b8ad82beef81b012c849a51"
+      }
+    },
+    "forest-native-pins.json": {
+      "sklearn/neighbors/_quad_tree.pyx": {
+        "sha256": "a1b40442301c6b3a1547c468aadf983fb9a80576895ea77eea011f0685f571c3",
+        "git_blob": "f1ef4e64f30feedede5d9a17b33c0105e3a28b92"
+      },
+      "sklearn/utils/_random.pyx": {
+        "sha256": "1f5a6512789fd760f107664a07c1ff9a40b95b15eb3c7a5e1516d32d2c594142",
+        "git_blob": "f0e649e60fe7c83bff5b5c6d1419bc142feaed1c"
+      },
+      "shap/cext/_cext.cc": {
+        "sha256": "7e7d1fc8851d5e08ca1cab10fe4f87ffbe1239aa209bf4e7314a6183609760b1",
+        "git_blob": "d1f1bfbec806fd893967c2890fb71e1463bb2fec"
+      },
+      "shap/cext/tree_shap.h": {
+        "sha256": "a1075dbd24ce1fb978a8687e86a6249f6a9d100d51fb8e5b45fbd8606c9ef7c2",
+        "git_blob": "9570ed824c9943aabd793afa5d0f49e51ab6c41d"
+      },
+      "shap/LICENSE": {
+        "sha256": "cf5c26305c632e5451b6eed7e0964a36c4cec1102f0c6467db063b3483a19127",
+        "git_blob": "10ad600d6ac6ced9c6cc4ab9798f9d1d39e4c0a0"
+      }
+    }
+  },
+  "tree_native_registration": [
+    "sklearn.tree._utils",
+    "sklearn.tree._criterion",
+    "sklearn.tree._partitioner",
+    "sklearn.tree._splitter",
+    "sklearn.tree._tree",
+    "sklearn.neighbors._quad_tree",
+    "sklearn.utils._random"
+  ],
+  "installed_fixed_anchor_sha256": {
+    "forest_builder": "4a6c4f7a70fc8ab2cbf3883bf8d51f1fe6432f4f36e390a8a14f3315b7fd6a3b",
+    "shared_memoryview_archive": "55af314e3cb96c51665246031c05f65a655ee284042ce590cc5fd8f960ebe41c",
+    "cython_special_pxd": "52b4dd4081acfb63bac4aca545593cbf2bcb33912bc5987410d851735909a0ac",
+    "base_inittab": "cf12d9e7507dff93fb4ba66a4ce5fcb8c3158f2a4e135af8ecb6b8f4bee5f44b",
+    "meter": "77b91ff9abfe2daa7ea0ac46e8cd86d854a5ad70c26e1f0406ff7f351415d59d"
+  },
+  "expected_gate": [
+    "Recover exact prior artifact or allocate separate serial tree-only cross-link",
+    "Native metering/ABI verification, fixed 650M fuel and 96MiB memory",
+    "Strict no-instance admission of exact newly measured artifact and archive",
+    "Exclusive guest approval only after admission"
+  ]
+}
