@@ -121,6 +121,12 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 - [SciPy banded linear systems](lx-offline/banded-systems/README.md): four genuine LAPACK paths for symmetric positive-definite or general banded/tridiagonal matrices; independently verified solutions and explicit singular/indefinite outcomes. One 2.158-second ordinary offline guest on unchanged runtime.
 - [Einops ragged scientific tensors](lx-offline/einops-ragged-tensor-npz/README.md): authentic 0.8.2 pack/unpack/rearrange/reduce, exact typed NPZ with distinct observed zero, missing and empty segment. One 1.685-second ordinary offline guest and independent NumPy binary-format readback.
 
+- [LightGBM depth-two diagnostics](lx-offline/lightgbm-ranking-preflight/DEPTH2.md): genuine bounded regression, independently verified six predictions, four leaves and feature split/gain values, exact model-string reload in the same guest only. No weights or early-stopping support is established.
+- [Robust attenuation calibration](lx-offline/scipy-fmin-attenuation/README.md): original SciPy Nelder–Mead on two starts; independent exact certificate and three held-out predictions. One 2.592-second offline guest, no universal convergence or Optuna parity.
+- [SymPy Lagrangian mechanics](lx-offline/sympy-coupled-mechanics/README.md): original symbolic derivation for a fixed coupled nonlinear system, exact rational mass and stiffness, forcing, three acceleration samples and mode polynomial. One 2.747-second offline guest, no user expressions.
+- [Genuine SCS second-order cone](lx-offline/scs-soc-audit/README.md): original direct sparse C solver on an exact radius-five fixture, separately verified primal and dual cone membership and gap. One 358.503 ms standalone offline guest; no data-input or hosted SCS claim.
+- [Minimum future hosted check](lx-offline/HOSTED-GATE.md): specifies artifact and access checks first, then one scientific run and repeated same-job reads only if separately authorized and pins match. The audit itself did not access Sites.
+
 These are source, recipes and receipts on GitHub; no hosted Sites rollout is implied.
 
 ## Safe recovery
