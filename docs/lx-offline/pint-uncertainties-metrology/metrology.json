@@ -1,0 +1,1 @@
+{"systematics_um":{"board":400,"probe":300},"observations":[{"id":"A","value":100,"unit":"mm","sigma":2,"group":"board"},{"id":"B","value":10,"unit":"cm","sigma":0,"group":"board"},{"id":"C","value":4,"unit":"in","sigma":0,"group":"board"},{"id":"D","value":100000,"unit":"um","sigma":300,"group":"probe"}]}
