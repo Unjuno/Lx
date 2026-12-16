@@ -1,0 +1,317 @@
+{
+  "upstream": "cvxgrp/scs",
+  "commit": "775a04634e40177573871c9cb6baae254342de39",
+  "version": "3.2.7",
+  "closure": "27 explicitly named SCS direct C translation units, full pinned repo available as the source of truth (upstream CMake AMD glob reconciliation still required before compilation); no native evidence",
+  "defines": [
+    "CTRLC=0",
+    "NO_TIMER=1",
+    "NTIMER=1",
+    "NO_PRINTING=1",
+    "NO_READ_WRITE=1"
+  ],
+  "unset_defines": [
+    "USE_LAPACK",
+    "DLONG",
+    "SFLOAT",
+    "MATLAB_MEX_FILE",
+    "PYTHON",
+    "INDIRECT"
+  ],
+  "include_dirs": [
+    "include",
+    "linsys",
+    "linsys/cpu/direct",
+    "linsys/external/amd",
+    "linsys/external/qdldl"
+  ],
+  "link": "-lm (no BLAS/LAPACK), -Wl,--gc-sections -Wl,--strip-all -Wl,--max-memory=100663296; WASI SDK 34",
+  "conditions": {
+    "stdin": "none",
+    "max_bytes": 131072,
+    "initial_pages_max": 8,
+    "max_pages": 1536,
+    "imports": "at most fixed Wasm allowlist clock_time_get, fd_close, fd_fdstat_get, fd_prestat_get, fd_prestat_dir_name, fd_seek, fd_write, proc_exit; do not relax if actual linkage pulls extra imports",
+    "wall_s": 20,
+    "fuel": 650000000,
+    "stream_cap": 2000,
+    "guest_instances": 0
+  },
+  "files": {
+    "CMakeLists.txt": {
+      "git_blob": "0c762180a41b5ab983ab0f56adecff08dd1c9064",
+      "sha256": "0a78899ecc90d2f815f062566061ab0d2a249f121571030fa11daa77293ee08c",
+      "compile": false
+    },
+    "LICENSE.txt": {
+      "git_blob": "3b25314d460a6dd3dcea177f73e75374c6402a4d",
+      "sha256": "47d0bba3f33546d08d9dea012d70b1362d2e917553bb751183fcf046519fd868",
+      "compile": false
+    },
+    "Makefile": {
+      "git_blob": "f779660468b43c97732e8c8e5f9ae1b282cc35d4",
+      "sha256": "6e9d843d2aeda0a948fb6f9c7e426cdd8ce0e8c781376243d9d1f0e7118069ef",
+      "compile": false
+    },
+    "cmake/scs_types.h.in": {
+      "git_blob": "81698dddafc92eccc50eb8408b86697c3b31b3d3",
+      "sha256": "2dba6cbd64d012bc05855aec7f3e2981e10282d63d3bbe54d34607e165b8cb42",
+      "compile": false
+    },
+    "include/aa.h": {
+      "git_blob": "8b049883ba34472701a1333d3892f11183c1fac8",
+      "sha256": "a018c4363bec23ab50118bd911d0f8dd3109d186f0f93b6991ed356335dbd288",
+      "compile": false
+    },
+    "include/cones.h": {
+      "git_blob": "44c29611ef7518897eeb98a82dd972342d92bb30",
+      "sha256": "8f0dabc9637300715f5e3d651938b3e5fa3b09f0e8be9d86d50d1bb56abeadd4",
+      "compile": false
+    },
+    "include/ctrlc.h": {
+      "git_blob": "d6c14cfd735977c26c98a031afd7ce8f01a24ed6",
+      "sha256": "760f58d4120d283c07435be74855ad2da1a98e38f976011bb5635ac017e0c106",
+      "compile": false
+    },
+    "include/glbopts.h": {
+      "git_blob": "23ca7540d519f0f26607b656747eea366421614b",
+      "sha256": "9844bcde4c9639eddc6adb9efc1ff30b3e6b237d7b8cd1534d9547084a00e8ab",
+      "compile": false
+    },
+    "include/linalg.h": {
+      "git_blob": "3323171235e4876083880c2a4e000e92cf7d11d4",
+      "sha256": "75bb535f0e1e60cecbfdee6f6ef4c734b842db7dff507ef160038ea688b8056f",
+      "compile": false
+    },
+    "include/linsys.h": {
+      "git_blob": "db357a7b51e671e220cd63308d315ffb4e361f5a",
+      "sha256": "ee6f0ef01e6a913450517479b3f5307df75cd58152227bc2386b6fd720593921",
+      "compile": false
+    },
+    "include/normalize.h": {
+      "git_blob": "7e5fab7ecd5fca7c9f1ca08bf5c2b2a56e2b153b",
+      "sha256": "25abdbd768b795e1df4ee0c2a4d23e04defb94b8c827f9a8ee96f1b818af2c54",
+      "compile": false
+    },
+    "include/rw.h": {
+      "git_blob": "e6a9a416df2a1b021c1e7b4aeb2fcdef56ee559e",
+      "sha256": "c39e8e490263a9968241fda78c1bea140aae9aa437d7c97868508a632ba3b243",
+      "compile": false
+    },
+    "include/scs.h": {
+      "git_blob": "4059a018e71cf6bfc1991480184dedd6cbc765b3",
+      "sha256": "d7f9cf475012f4be5315964ba579a953a81bccfd320a928e9b79b63b7f2da82f",
+      "compile": false
+    },
+    "include/scs_blas.h": {
+      "git_blob": "ed9807d70292bf853097dd861c95d1da7c4b0e94",
+      "sha256": "43590d5f45a81f39f69494626030f984fb2a511551bf2cf57acf0ad54f88e2d9",
+      "compile": false
+    },
+    "include/scs_types.h": {
+      "git_blob": "02cfc27df7970071ca12430e5ab5dcffe965aa1b",
+      "sha256": "75d4ebefdfb7df3e1150f2092124bc4c1627463c75bc299404c207bdb4f2bb66",
+      "compile": false
+    },
+    "include/scs_work.h": {
+      "git_blob": "f60a98f6fff1ccf3beae317d12f8365f0213dc0a",
+      "sha256": "436de50b446cbb4976fa32219004f64337a92d43d76d8eb37a39d20e10299254",
+      "compile": false
+    },
+    "include/util.h": {
+      "git_blob": "309ba83b7bf1a48e9e6ed4fefa9af4e24184f233",
+      "sha256": "ebdd8556681fcd915167419b69705e47ecf483b72627fd48657eeb1de329899b",
+      "compile": false
+    },
+    "linsys/cpu/direct/private.c": {
+      "git_blob": "2b33f2f3943f1920f17b9f7f0eed231ce665f4e1",
+      "sha256": "307380cda100eacc88b6062873b8d68e486bd722db39d889c0fb00487c124516",
+      "compile": true
+    },
+    "linsys/cpu/direct/private.h": {
+      "git_blob": "d7b3ff47695268f170a113fe1044177ae91f66e1",
+      "sha256": "7834f0be9a3d1c07a9f1ced21524e8396fd9953242b3a1ad618bb3f26b7d27e7",
+      "compile": false
+    },
+    "linsys/csparse.c": {
+      "git_blob": "e3a9173e75be42acc09693812d665c157f275c2b",
+      "sha256": "ec6166dd7258056181248f8325c9223dcf88d5b2e9f584bfaab7921c9b32229a",
+      "compile": true
+    },
+    "linsys/csparse.h": {
+      "git_blob": "28f823ea36b7e25fa29858901bc3a8e4f10a8a59",
+      "sha256": "5440e9340309a26654752617ec488bfb54dae881660e0e4ab9407c863c5ce410",
+      "compile": false
+    },
+    "linsys/external/amd/LICENSE.txt": {
+      "git_blob": "49de0ad37e7ce1db5c3d1fc2331597b8d4d58f0f",
+      "sha256": "6d1c50c0d847307fdb247f3fb27f727b703bef11625b400343fce37090b881ca",
+      "compile": false
+    },
+    "linsys/external/amd/SuiteSparse_config.c": {
+      "git_blob": "ce2b61a2bdf938c983a22e52be9575efd575446d",
+      "sha256": "ea0de89418c495dc760c8a93d950c13c2a974d6483e0c67ac5a7c0f8a1191922",
+      "compile": true
+    },
+    "linsys/external/amd/SuiteSparse_config.h": {
+      "git_blob": "f030b0528ca06f252710a36b27e358e7490ca412",
+      "sha256": "5802bb6c0308f4d2a9d1eb7decd9a34491a25bc77faedb200cd2f0e29c39277e",
+      "compile": false
+    },
+    "linsys/external/amd/amd.h": {
+      "git_blob": "b32f5a964fb1bfbc6e7f5cd06923c89eae4d4ca5",
+      "sha256": "d6fd31a92adf4fa38b193c56d3501549dc63a417a751af7ae94fccbf0ea5d0b5",
+      "compile": false
+    },
+    "linsys/external/amd/amd_1.c": {
+      "git_blob": "fe0db72839eac2446983eea7b50b1d4a7e4ba9e4",
+      "sha256": "3c33d98f94f7d4d62c8dcb26e5249d7263a93c81256067c264141c43094012ad",
+      "compile": true
+    },
+    "linsys/external/amd/amd_2.c": {
+      "git_blob": "91bba7b7bbd7a32872c4ecc403cc140be0ec3eb2",
+      "sha256": "95cba678707de48ff49e6aca764a89460e4111ff1a3eb14fefa82ceb6ad059f0",
+      "compile": true
+    },
+    "linsys/external/amd/amd_aat.c": {
+      "git_blob": "314e55621680d054b70125be5bad6807afafff13",
+      "sha256": "f5b915bc89b91a3b23617b5cdfb24ca19bbb52744c0e3829a76e9d89445c7869",
+      "compile": true
+    },
+    "linsys/external/amd/amd_control.c": {
+      "git_blob": "584e04e87d8720eb9302bd7253293c2df5c30e80",
+      "sha256": "a5c82c8394f66fe1e600a02e4c2913a6f0e0b3f8da072c271fb32d8b2f9743b5",
+      "compile": true
+    },
+    "linsys/external/amd/amd_defaults.c": {
+      "git_blob": "baefa7a5b18fd0615858f87addd8e0ff9901fdd9",
+      "sha256": "dae1333aea9f49dab6ad38dd628aab1956921b46d288ddc2b0ea2ade83c46266",
+      "compile": true
+    },
+    "linsys/external/amd/amd_global.c": {
+      "git_blob": "43ab93c03c28bb5eb0036c7618b7b5c223f49ab2",
+      "sha256": "0141e325deee3876f4917352db5529005f33745d5d0d62bd7537ca4ad60dc97f",
+      "compile": true
+    },
+    "linsys/external/amd/amd_info.c": {
+      "git_blob": "2978df70146156f9c22a49f99a9db34a4f78e4e6",
+      "sha256": "4ba3c5e31a49146f33d5961eb0b3e304b7b8590d82ad6609bf40584c107a0570",
+      "compile": true
+    },
+    "linsys/external/amd/amd_internal.h": {
+      "git_blob": "ed0ddb5b205ae8eb86a4ad7f8d0cc981adb6814b",
+      "sha256": "99718411fcc1c0b56a71b424f4b6368b7969847d8e90ccb42841d55be22680c7",
+      "compile": false
+    },
+    "linsys/external/amd/amd_order.c": {
+      "git_blob": "9f49fa65a9424211b688acd3ca28b4d4ed5e0d90",
+      "sha256": "3b2bae98ed9282d382d0a9f2e9cc7352c943bd877b00dce31ecee98ea6d483e5",
+      "compile": true
+    },
+    "linsys/external/amd/amd_post_tree.c": {
+      "git_blob": "516c95c9ad0ae8f0b645eeac7dd50a241c314c7d",
+      "sha256": "f97d516d22e20ea6e81d3a1a4dfd04f8ad38a5e434657620a1b2ff89c34ebb87",
+      "compile": true
+    },
+    "linsys/external/amd/amd_postorder.c": {
+      "git_blob": "e5aea7b7b940db28c8859ab3ef10cdeeb69e7def",
+      "sha256": "49e2ec4776e8638a07c3504fcafac8b28cf4b6773d80ffe198f0976ce14e93d6",
+      "compile": true
+    },
+    "linsys/external/amd/amd_preprocess.c": {
+      "git_blob": "a8139c300c0f0f9fd53a1caa7517b02ad7c1ae51",
+      "sha256": "e7022d7a1ff673e8d7e0c8325a916f1c8205653e9b1b8ecc79112c27bf44ff75",
+      "compile": true
+    },
+    "linsys/external/amd/amd_valid.c": {
+      "git_blob": "609abcaa4db1e801e940d3442d1f45cb48348adf",
+      "sha256": "45bb926b9fbdffd3bf6712d48be030c3fad160d58cf15b25fc63f4b8806a739c",
+      "compile": true
+    },
+    "linsys/external/qdldl/LICENSE": {
+      "git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "compile": false
+    },
+    "linsys/external/qdldl/qdldl.c": {
+      "git_blob": "6fb17d4df291e40ec1510b72a8ae0aa03306a2fe",
+      "sha256": "21a3976c7d7b64026f73d40ca344eb41336ddde002c538867137b4f831c5157b",
+      "compile": true
+    },
+    "linsys/external/qdldl/qdldl.h": {
+      "git_blob": "7b2626cf8c6f5c1c315fa63018b8683db214bb33",
+      "sha256": "655d5e234e247e8b0d61f476586ba78abdb7d98eb7919e738c19da5116a985ca",
+      "compile": false
+    },
+    "linsys/external/qdldl/qdldl_types.h": {
+      "git_blob": "a0ccc1e2931f8742264c6c1e1042f78e00223f22",
+      "sha256": "e502edab57feddf77ba2e08d9c895f2bf258e60493e530cd90cb28a74e034f9a",
+      "compile": false
+    },
+    "linsys/scs_matrix.c": {
+      "git_blob": "19a6d55666eb10562590375c61afff7ec94b9754",
+      "sha256": "5d3badd0ae6af8f27d6aa5a26eecde432537f8820227b0ef044f46ddb5415e2f",
+      "compile": true
+    },
+    "linsys/scs_matrix.h": {
+      "git_blob": "fe6adbfd9e21e52712e275d97bf64b9b38af1a6b",
+      "sha256": "a5d3af398ab70955fdc6ecf104ebfca65fb86e7339f403352422940bfe7cf01a",
+      "compile": false
+    },
+    "scs.mk": {
+      "git_blob": "11ebd5994eb10fcbf525351a28b16894c70f6533",
+      "sha256": "29f353089ec7291a3bf29a843dd3122c1e84495a2eed6d46d88205224df03cd3",
+      "compile": false
+    },
+    "src/aa.c": {
+      "git_blob": "a7cb18650e339790643c33a71db2fb1c357d1adc",
+      "sha256": "546555acf004100daca9ff1beb8f8b1a44c62892769bc428f5cbc38d42aeeaad",
+      "compile": true
+    },
+    "src/cones.c": {
+      "git_blob": "0d50a7ce5880b339b24d66de6857e290e57120cd",
+      "sha256": "aee529cb19f61b9069972591410b0f12d12feed8f134267c19e1482cccf2f478",
+      "compile": true
+    },
+    "src/ctrlc.c": {
+      "git_blob": "032b22de582717d9e40be5f8e6a1b6043a277353",
+      "sha256": "75b45b2fb598f8422660f72e910adb6f72b8d012d20669ccf66088c202f5581e",
+      "compile": true
+    },
+    "src/exp_cone.c": {
+      "git_blob": "96c5f081e54283df91f5fd7079b6fbef66b551fa",
+      "sha256": "bab1d0f52e8c46bd08da3703497784200a88d6055baa5cb615fd22fcad21311e",
+      "compile": true
+    },
+    "src/linalg.c": {
+      "git_blob": "09b78a464eed5f58e4723606b689fc514969df66",
+      "sha256": "2b776d46b615390121572778f28b99a4cfa98324bd4c269587aeeecb35398c82",
+      "compile": true
+    },
+    "src/normalize.c": {
+      "git_blob": "f14ca3d0180eda3905ff47ce666b3da106a22329",
+      "sha256": "b171a2e9b72caf69ddc42a3834ab41eb4c6ad37c1f6ea1fde9751aa5c42c67d1",
+      "compile": true
+    },
+    "src/rw.c": {
+      "git_blob": "d7aaca73e4cb305f839b47db00987ce9c641955b",
+      "sha256": "74dd1120a553a211dab2431bb308fd438a7521db7775ab1fedb41b9aabe6a2bc",
+      "compile": true
+    },
+    "src/scs.c": {
+      "git_blob": "7dfd092adefb57cf674ab1f4b81b0b0cc7860f27",
+      "sha256": "c19b41cfb28e02223c53c1a27f8badd69da09046cc7cba8b1f7745bba311b628",
+      "compile": true
+    },
+    "src/scs_version.c": {
+      "git_blob": "27f1ff6c1c89ca2cab089622fdae00b1e842ccb5",
+      "sha256": "f5cce89bbc121b95897e6915eea2a24d7b73517155e6546554c1e17e25d23a19",
+      "compile": true
+    },
+    "src/util.c": {
+      "git_blob": "d525e074384bc479dd74f22366dcb9aebde3e716",
+      "sha256": "4f0810a8f1b673abc14c54a5d85959d9c0e7a0472a23b1757717c7580be33dfc",
+      "compile": true
+    }
+  }
+}
