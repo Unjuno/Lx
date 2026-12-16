@@ -75,6 +75,10 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 - [ASE shortest periodic image](lx-offline/ase-mic-project/README.md): six skew and slab cases, including a naïve-wrap counterexample and nonperiodic coordinates, checked against independent globally bounded integer enumeration. One 1.488-second offline guest.
 - [sklearn robust sensor preprocessing](lx-offline/sklearn161-robust-sensor/README.md): authentic training-only median/indicator and two robust scaling ranges, independently checked on five held-out cases. Inverse scaling restores imputed units, not original missing observations. One 3.434-second offline guest.
 
+- [ASE Monkhorst–Pack reciprocal grid](lx-offline/ase-kgrid-project/README.md): genuine construction, offset recovery and 24-point reciprocal coordinates independently checked, plus finite toy Fourier moments. One ordinary 3.412-second offline guest; no DFT solver.
+- [Fortran sequential records](lx-offline/fortran-sequential-column-integral/README.md): genuine SciPy framing with explicit bounded stream adaptation; retains signed Int64 ordering, column orientation, units and measured-zero versus missing. A separate native unmodified SciPy read and rewrote the same 220 bytes; one 1.688-second offline guest.
+- [Standalone OSQP/QDLDL sparse QP](lx-offline/osqp-standalone-sparse/README.md): 74,971-byte metered-engine-bound standalone module, original solver and independent rational optimum 26/5 with KKT error at most 1.111e−12. One passing 189 ms standalone offline Wasmtime run; prior failed records preserved. This is a fixed fixture, not unrestricted QP input or ordinary hosted LX.
+
 These are source, recipes and receipts on GitHub; no hosted Sites rollout is implied.
 
 ## Safe recovery
