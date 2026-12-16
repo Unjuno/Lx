@@ -72,11 +72,11 @@ assert(["fit","predict"].includes(prepared.action));
 const effectiveFuel=prepared.action==="fit"?runtimePins.effective_fuel_fit:runtimePins.effective_fuel_predict;
 assert.deepEqual(submit,{project_id:expectedProject,request_id:prepared.request_id,entry_module:"lx_lightgbm_table",argv:[]});
 assert.deepEqual(upload,{expected_sha256:expectedProject,base64:project.toString("base64")});
-for (const f of ["accepted.json","result.json","terminal.json","certificate"]) {
+for (const f of ["accepted.json","result.json","terminal.json","certificate","dispatch-reserved.json","dispatch-bound.json"]) {
  assert.throws(()=>fs.lstatSync(path.join(dir,f)),{code:"ENOENT"});
 }
 const pythonTool=fileURLToPath(new URL("project_tool.py",import.meta.url));
-assert.equal(hash(read(pythonTool,16384)),"6cc43d4d4520ae886ef55574925913a146725147fbe97435f75a2742c9c3304d");
+assert.equal(hash(read(pythonTool,16384)),"4dd6d465e7a8dac290b24365c5d91daee410ccfef14e5b0b7fa7ea075ad1f92d");
 
 // Compiling admits format and import checks without creating or running an instance.
 function leb(b,i){let n=0;for(let k=0;k<5;k++){assert.ok(i<b.length);const c=b[i++];n+=(c&127)*2**(7*k);if(c<128){assert.ok(n<=0xffffffff);return[n,i]}}throw Error('bad uleb')}
@@ -164,18 +164,42 @@ if(!doRun){
  console.log(JSON.stringify({...manifest,state:'preflight',admitted:true,instances,callbacks,claims,terminal_writes:terminalWrites}));
  process.exit(0);
 }
-let accepted,result,readback,receipt,certificate,err;
+const command=(args)=>{
+ const r=spawnSync("python3",["-IB",pythonTool,...args],{encoding:"utf8",timeout:12000,maxBuffer:24576});
+ assert.equal(r.status,0,String(r.stderr||r.error).slice(0,1400));
+ return JSON.parse(r.stdout);
+};
+const write=(name,data)=>fs.writeFileSync(path.join(dir,name),JSON.stringify(data)+"\n",{flag:"wx",mode:0o600,flush:true});
+let accepted,result,readback,receipt,certificate,err,recover,submissions=0;
 try{
+ const reserved=command(["reserve",dir]);
+ assert.equal(reserved.request_id,prepared.request_id);
  const stored=await call('runner_dataset_put',upload);
  assert.deepEqual(stored,{dataset_id:expectedProject,bytes:project.byteLength,status:'created'});
+ ++submissions;
  accepted=await call('runner_project_run',submit,{waitUntil(promise){settled.push(promise);}});
  assert.equal(accepted.dispatch,'wait_until');
  assert.equal(accepted.state,'queued');
  assert.equal(settled.length,1);
+ write("accepted.json",accepted);
+ const linked=command(["bind",dir,path.join(dir,"accepted.json")]);
+ assert.equal(linked.job_id,accepted.job_id);
+ // The submit acknowledgment is durable; simulate losing the *result*
+ // delivery instead. No request-ID lookup is supported by this worker.
  await settled[0];
- result=await call('runner_result',{job_id:accepted.job_id});
- readback=await call('runner_result',{job_id:accepted.job_id});
+ const original=JSON.parse(read(path.join(dir,"dispatch-bound.json"),8192));
+ const discarded=await call("runner_result",{job_id:original.job_id});
+ assert.equal(discarded.stop_observed,true);
+ const discardedDigest=hash(JSON.stringify(discarded));
+ result=await call("runner_result",{job_id:original.job_id});
+ readback=await call("runner_result",{job_id:original.job_id});
+ assert.equal(discardedDigest,hash(JSON.stringify(result)));
  assert.deepEqual(result,readback);
+ recover={stage:"recover lost result reply by durable acknowledged job ID",
+   job_id:original.job_id,request_id:original.request_id,discarded_result_sha256:discardedDigest,
+   recovered_result_sha256:hash(JSON.stringify(result)),submit_calls:submissions,result_reads:3,
+   guest_instances:instances,claims,terminal_writes:terminalWrites};
+ assert.equal(submissions,1);
  assert.equal(instances,1);
  assert.equal(callbacks,1);
  assert.equal(claims,1);
@@ -190,21 +214,16 @@ try{
  assert.equal(result.result.language,'site-wasi-python');
  assert.equal(result.result.python_version,'3.15.2');
  assert.equal(JSON.parse(result.result.stdout).schema,"lx.lightgbm.table/v1");
- for(const [file,data] of [['accepted.json',accepted],['result.json',result]])
-  fs.writeFileSync(path.join(dir,file),JSON.stringify(data)+'\n',{flag:'wx',mode:0o600});
- const verified=spawnSync("python3",["-IB",pythonTool,"certify",dir,path.join(dir,"accepted.json"),
-   path.join(dir,"result.json"),path.join(dir,"certificate")],{
-  encoding:"utf8",timeout:12000,maxBuffer:24576
- });
- assert.equal(verified.status,0,String(verified.stderr||verified.error).slice(0,1200));
- certificate=JSON.parse(verified.stdout);
+ write("result.json",result);
+ certificate=command(["certify",dir,path.join(dir,"accepted.json"),
+   path.join(dir,"result.json"),path.join(dir,"certificate")]);
  assert.equal(certificate.job_id,accepted.job_id);
  assert.equal(certificate.action,prepared.action);
 }catch(e){err=String(e).slice(0,1500);}
 const terminal={...manifest,state:"terminal",start_commit:startCommit,verified:!err,
  utc:new Date().toISOString(),instances,callbacks,claims,terminal_writes:terminalWrites,
  repeat_read_identical:!!readback&&JSON.stringify(readback)===JSON.stringify(result),
- guest_elapsed_ms:guestMs,accepted,result,receipt,certificate,error:err};
+ guest_elapsed_ms:guestMs,accepted,result,receipt,certificate,recovery:recover,submit_calls:submissions,error:err};
 fs.writeFileSync(path.join(dir,"terminal.json"),JSON.stringify(terminal,null,2)+"\n",{flag:"wx",mode:0o600});
 console.log(JSON.stringify({verified:terminal.verified,action:prepared.action,instances,claims,terminal_writes:terminalWrites,
  guest_elapsed_ms:guestMs,job_id:accepted?.job_id,fuel_used:result?.result?.fuel_used,error:err}));

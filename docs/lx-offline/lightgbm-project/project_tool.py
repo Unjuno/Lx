@@ -88,6 +88,28 @@ def envelope(job,profile):
     return m
 
 
+def reservation(profile, submit):
+    need(submit==dict(project_id=profile["project_id"],request_id=profile["request_id"],entry_module=ENTRY,argv=[]),
+         "different local dispatch arguments")
+    return {"schema":SCHEMA,"event":"reserved-single-dispatch","project_id":profile["project_id"],
+            "request_id":profile["request_id"],"input_sha256":profile["input_sha256"],
+            "runtime_build":profile["runtime_build"],"submit_arguments_sha256":sha(enc(submit))}
+
+
+def binding(profile, reservation_record, accepted):
+    submit=dict(project_id=profile["project_id"],request_id=profile["request_id"],entry_module=ENTRY,argv=[])
+    need(reservation_record==reservation(profile,submit),"different or missing dispatch reservation")
+    m=envelope(accepted,profile)
+    need(accepted.get("state") in ("queued","running","succeeded","failed") and
+         type(accepted.get("submitted_at")) is int and accepted["submitted_at"]>0,
+         "no observed authenticated dispatch acknowledgment")
+    return {"schema":SCHEMA,"event":"bound-to-acknowledged-job","project_id":profile["project_id"],
+            "request_id":profile["request_id"],"input_sha256":profile["input_sha256"],
+            "runtime_build":profile["runtime_build"],"job_id":accepted["job_id"],
+            "submitted_at":accepted["submitted_at"],"request_fingerprint":m["request_fingerprint"],
+            "reserved_sha256":sha(enc(reservation_record)),"accepted_reply_sha256":sha(enc(accepted))}
+
+
 def extract_model(row,w):
     need(type(row.get("model_z85")) is str and 0<len(row["model_z85"])<MAX_OUTPUT
          and type(row.get("model_bytes")) is int and 0<row["model_bytes"]<=MAX_MODEL,"invalid transport bounds")
@@ -107,8 +129,9 @@ def member(z,name,cap):
     return data
 
 
-def certify(blob,profile,accepted,last):
+def certify(blob,profile,accepted,last,reserved=None,bound=None):
     need(sha(blob)==profile["project_id"],"project digest mismatch")
+    need(bound is not None and bound==binding(profile,reserved,accepted),"dispatch binding differs from the original acknowledgment")
     with ZipFile(BytesIO(blob)) as bundle:
         data=member(bundle,"workload.json",MAX_DATA)
         action,jobs=API["read_request"](data)
@@ -121,8 +144,12 @@ def certify(blob,profile,accepted,last):
     m=envelope(accepted,profile)
     need(m==envelope(last,profile) and accepted["job_id"]==last["job_id"],"not the original job")
     att=last.get("attempt_id")
-    need(type(att) is str and att and accepted.get("attempt_id") in (None,att),"not the original execution attempt")
+    need(type(att) is str and API["LXID"].fullmatch(att) and accepted.get("attempt_id") in (None,att),
+         "not the original execution attempt")
     need(last.get("state")=="succeeded" and last.get("stop_observed") is True,"failed/unresolved result; do not replay")
+    ordered=[last.get(k) for k in ("submitted_at","start_committed_at","finished_at")]
+    need(all(type(v) is int and v>0 for v in ordered) and ordered==sorted(ordered)
+         and ordered[0]==bound["submitted_at"],"dispatch/stop timestamps do not describe the original job")
     result=last["result"]
     need(result.get("exit_code")==0 and result.get("termination") is None and result.get("stderr")==""
          and type(result.get("fuel_used")) is int and 0<result["fuel_used"]<=EFFECTIVE_CAP[action],"guest failure or fuel mismatch")
@@ -153,14 +180,47 @@ def certify(blob,profile,accepted,last):
         proof.append({k:q[k] for k in allfields}|{"features":j["features"],"source":src})
     cert=dict(schema=SCHEMA,action=action,runtime_build=profile["runtime_build"],input_sha256=profile["input_sha256"],
               project_id=profile["project_id"],request_id=profile["request_id"],job_id=last["job_id"],attempt_id=att,
-              request_fingerprint=m["request_fingerprint"],stdout_sha256=sha(raw),fuel_used=result["fuel_used"],jobs=proof)
+              request_fingerprint=m["request_fingerprint"],stdout_sha256=sha(raw),fuel_used=result["fuel_used"],
+              dispatch_binding_sha256=sha(enc(bound)),jobs=proof)
     return cert,artifacts
+
+
+def write_once(path,data):
+    from os import O_CREAT,O_EXCL,O_WRONLY,fdopen,fsync,open as open_fd
+    with fdopen(open_fd(path,O_WRONLY|O_CREAT|O_EXCL,0o600),"wb") as f:
+        f.write(data);f.flush();fsync(f.fileno())
 
 
 def save(directory,items):
     directory.mkdir(mode=0o700)
-    for n,data in items.items():
-        with (directory/n).open("xb") as f: f.write(data)
+    for n,data in items.items(): write_once(directory/n,data)
+
+
+def load_fit(folder):
+    raw=read(folder/"certificate.json",32768)
+    seal=load(read(folder/"certificate-binding.json",16384))
+    data=load(raw)
+    need(data.get("action")=="fit" and data.get("schema")==SCHEMA and
+         seal=={"schema":SCHEMA,"certificate_sha256":sha(raw),
+                "dispatch_binding_sha256":data.get("dispatch_binding_sha256"),
+                "saved_models":{j["id"]:j["model_sha256"] for j in data["jobs"]}},
+         "fit certificate was not saved intact")
+    return data
+
+
+def project_models(jobs,cert,folder,build):
+    need(cert.get("action")=="fit" and cert.get("runtime_build")==build,"saved fit runtime mismatch")
+    items={k["id"]:k for k in cert["jobs"]}
+    models={}
+    for j in jobs:
+        need(j["id"] in items,"saved model job ID not in fit certificate")
+        old=items[j["id"]]
+        need((old["objective"],old["features"],old["source"])==(j["objective"],j["features"],j["source"]),
+             "saved model schema or provenance changed")
+        raw=read(folder/("model_"+j["id"]+".txt"),MAX_MODEL)
+        API["check_model"](raw,j["objective"],len(j["features"]),j["source"]["model_sha256"])
+        models[j["id"]]=raw
+    return models
 
 
 def main():
@@ -170,11 +230,23 @@ def main():
     x.add_argument("--request-id",required=True);x.add_argument("--runtime-build",required=True);x.add_argument("--from-fit",type=Path)
     y=sub.add_parser("certify");y.add_argument("prepared",type=Path);y.add_argument("accepted",type=Path);y.add_argument("result",type=Path);y.add_argument("certificate",type=Path)
     q=sub.add_parser("reload-request");q.add_argument("fit-workload",type=Path);q.add_argument("fit-certificate",type=Path)
+    z=sub.add_parser("reserve");z.add_argument("prepared",type=Path)
+    z=sub.add_parser("bind");z.add_argument("prepared",type=Path);z.add_argument("accepted",type=Path)
     a=p.parse_args()
-    if a.operation=="reload-request":
+    if a.operation in ("reserve","bind"):
+        profile=load(read(a.prepared/"manifest.json",16384))
+        if a.operation=="reserve":
+            result=reservation(profile,load(read(a.prepared/"project-run.args.json",4096)))
+            output=a.prepared/"dispatch-reserved.json"
+        else:
+            result=binding(profile,load(read(a.prepared/"dispatch-reserved.json",8192)),load(read(a.accepted,65536)))
+            output=a.prepared/"dispatch-bound.json"
+        write_once(output,enc(result)+b"\n")
+        print(enc(result).decode("ascii"))
+    elif a.operation=="reload-request":
         data=read(a.fit_workload,MAX_DATA)
         mode,jobs=API["read_request"](data)
-        cert=load(read(a.fit_certificate/"certificate.json",32768))
+        cert=load_fit(a.fit_certificate)
         need(mode==cert["action"]=="fit" and sha(data)==cert["input_sha256"],"fit certificate/workload mismatch")
         original=load(data)
         src={k["id"]:k["source"] for k in cert["jobs"]}
@@ -184,22 +256,21 @@ def main():
         data=read(a.workload,MAX_DATA);mode,jobs=API["read_request"](data);models={}
         need((mode=="predict")==bool(a.from_fit),"predict must refer to certified local fit outputs")
         if a.from_fit:
-            cert=load(read(a.from_fit/"certificate.json",32768))
-            need(cert.get("action")=="fit" and cert.get("runtime_build")==a.runtime_build,"saved fit runtime mismatch")
-            items={k["id"]:k for k in cert["jobs"]}
-            for j in jobs:
-                old=items[j["id"]]
-                need((old["objective"],old["features"],old["source"])==(j["objective"],j["features"],j["source"]),
-                     "saved model schema or provenance changed")
-                models[j["id"]]=read(a.from_fit/("model_"+j["id"]+".txt"),MAX_MODEL)
+            cert=load_fit(a.from_fit)
+            models=project_models(jobs,cert,a.from_fit,a.runtime_build)
         b,k,u,r=prepare(data,a.request_id,a.runtime_build,models)
         save(a.directory,{"project.zip":b,"manifest.json":enc(k)+b"\n","dataset-put.args.json":enc(u)+b"\n",
                           "project-run.args.json":enc(r)+b"\n"})
         print(enc(k).decode("ascii"))
     else:
         cert,artifacts=certify(read(a.prepared/"project.zip",262144),load(read(a.prepared/"manifest.json",16384)),
-                               load(read(a.accepted,65536)),load(read(a.result,65536)))
-        save(a.certificate,{"certificate.json":enc(cert)+b"\n",**artifacts})
+                               load(read(a.accepted,65536)),load(read(a.result,65536)),
+                               load(read(a.prepared/"dispatch-reserved.json",8192)),
+                               load(read(a.prepared/"dispatch-bound.json",8192)))
+        raw=enc(cert)+b"\n"
+        seal={"schema":SCHEMA,"certificate_sha256":sha(raw),"dispatch_binding_sha256":cert["dispatch_binding_sha256"],
+              "saved_models":{j["id"]:j["model_sha256"] for j in cert["jobs"]}}
+        save(a.certificate,{"certificate.json":raw,"certificate-binding.json":enc(seal)+b"\n",**artifacts})
         print(enc(cert).decode("ascii"))
 
 
