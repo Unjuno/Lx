@@ -70,6 +70,11 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 - [sklearn PCA with whitening](lx-offline/sklearn161-pca-covariance/README.md): genuine covariance-eigh fit and held-out transform/inverse; 110 independent checks, including unit covariance on training projections and held-out residuals. One 3.536-second offline guest.
 - [LightGBM LambdaRank](lx-offline/lightgbm-ranking-preflight/RANK-GUEST.md): genuine serial ranking on the identical 24 rows with different query groups; independently verified ranking reversal and held-out NDCG. A separate read-only model-reload guest reproduced scores, leaves and model digests without training. This is a bounded synthetic workflow, not arbitrary ranking input, a performance estimate, or hosted support.
 
+- [Sparse Matrix Market Laplacian](lx-offline/matrix-market-conductance-laplacian/README.md): original SciPy legacy Matrix Market I/O and genuine sparse arithmetic. A fixed 8×8 output with 21 exact integer entries, one isolated node and preserved units passed a separate native reader; one 2.952-second offline guest.
+- [SciPy Krogh calibration](lx-offline/krogh-calibration/README.md): original Hermite-style interpolation of samples and derivatives; four fixtures and four reason-coded domain refusals verified in a 2.211-second offline guest. Explicit input bounds apply.
+- [ASE shortest periodic image](lx-offline/ase-mic-project/README.md): six skew and slab cases, including a naïve-wrap counterexample and nonperiodic coordinates, checked against independent globally bounded integer enumeration. One 1.488-second offline guest.
+- [sklearn robust sensor preprocessing](lx-offline/sklearn161-robust-sensor/README.md): authentic training-only median/indicator and two robust scaling ranges, independently checked on five held-out cases. Inverse scaling restores imputed units, not original missing observations. One 3.434-second offline guest.
+
 These are source, recipes and receipts on GitHub; no hosted Sites rollout is implied.
 
 ## Safe recovery
