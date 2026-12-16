@@ -229,7 +229,7 @@ def main():
     x=sub.add_parser("prepare");x.add_argument("workload",type=Path);x.add_argument("directory",type=Path)
     x.add_argument("--request-id",required=True);x.add_argument("--runtime-build",required=True);x.add_argument("--from-fit",type=Path)
     y=sub.add_parser("certify");y.add_argument("prepared",type=Path);y.add_argument("accepted",type=Path);y.add_argument("result",type=Path);y.add_argument("certificate",type=Path)
-    q=sub.add_parser("reload-request");q.add_argument("fit-workload",type=Path);q.add_argument("fit-certificate",type=Path)
+    q=sub.add_parser("reload-request");q.add_argument("fit_workload",metavar="FIT_WORKLOAD",type=Path);q.add_argument("fit_certificate",metavar="FIT_CERTIFICATE",type=Path)
     z=sub.add_parser("reserve");z.add_argument("prepared",type=Path)
     z=sub.add_parser("bind");z.add_argument("prepared",type=Path);z.add_argument("accepted",type=Path)
     a=p.parse_args()

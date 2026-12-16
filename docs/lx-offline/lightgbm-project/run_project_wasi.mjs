@@ -76,7 +76,7 @@ for (const f of ["accepted.json","result.json","terminal.json","certificate","di
  assert.throws(()=>fs.lstatSync(path.join(dir,f)),{code:"ENOENT"});
 }
 const pythonTool=fileURLToPath(new URL("project_tool.py",import.meta.url));
-assert.equal(hash(read(pythonTool,16384)),"4dd6d465e7a8dac290b24365c5d91daee410ccfef14e5b0b7fa7ea075ad1f92d");
+assert.equal(hash(read(pythonTool,16384)),"392c46ee7791b3dc4f811eb5a499b766a3d41ddd6a660dec52e50f0605834fe1");
 
 // Compiling admits format and import checks without creating or running an instance.
 function leb(b,i){let n=0;for(let k=0;k<5;k++){assert.ok(i<b.length);const c=b[i++];n+=(c&127)*2**(7*k);if(c<128){assert.ok(n<=0xffffffff);return[n,i]}}throw Error('bad uleb')}
