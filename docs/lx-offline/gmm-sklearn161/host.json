@@ -1,0 +1,1 @@
+{"covariance_refusal": true, "guest_count": 0, "host_scipy": "1.17.0", "host_sklearn": "1.8.0", "iterations": 5, "max_abs": 8.348877145181177e-14, "numeric_checks": 33, "source": "1.6.1", "synthetic": true}
