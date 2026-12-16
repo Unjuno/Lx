@@ -1,0 +1,20 @@
+{
+  "batch_headroom": 55616553,
+  "batch_seconds": 6.604846219001047,
+  "batch_stdout_bytes": 1630,
+  "batch_terminal": "eb49ba9d17511e33a7421be732101713f59e39081e920489a3e2499449310bbb",
+  "fuel_batch": 594383447,
+  "fuel_individual": {
+    "alignment": 575735165,
+    "weighted": 585855964
+  },
+  "fuel_individual_total": 1161591129,
+  "fuel_saved": 567207682,
+  "mean_fuel_per_analysis_batch": 297191723.5,
+  "mean_fuel_per_analysis_individual": 580795564.5,
+  "percent_saved": 48.830235341785226,
+  "preserved_nested_stdout_sha256": {
+    "alignment": "adc5d259043a38f21e5027797063cd52e1c7433ccbe08cd0966f65a56803f773",
+    "weighted": "f7d92de79be5c933fa58a9f0cb079f07f5cb853b046394732ffeba4949bdd100"
+  }
+}

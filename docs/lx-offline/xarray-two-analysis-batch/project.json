@@ -1,0 +1,14 @@
+{
+  "bytes": 10157,
+  "members": {
+    "alignment.py": "497b9cf16a14dd0c12fd607e9222c1321abc425d7c7de8921d14d3285de622f8",
+    "batch_job.py": "b61adc398a2273edbbddda657fe01e3cdb7b90e8391770535b3f43d8069bc60f",
+    "input/alignment/left.json": "e3cf06ec1d82c388173589a240371bb661492467854eb4150d0b574db4f54ce0",
+    "input/alignment/request.json": "1b34eff73b3b28dbd31b84a7baa2a816964578b705ca163efdd9edbd0fd04ab3",
+    "input/alignment/right.json": "99e3882093945d8f439196096c009b804f598186e272a5c3d79d57ab0594abe4",
+    "input/weighted/data.json": "5a31c1edeb4d7ed1929dee1a716bd8c669c27fba8c7a6a6235d9073a225b147e",
+    "input/weighted/request.json": "812fbe295a4bcb2051a2c9764ffab1d78ec8b8d00d87c3ea4c3e4f5aa07eb593",
+    "weighted.py": "9f96261e9a17ea5b04380e64f96fc987f5c6cacd5cd9ac37d28fc92dcd47e4b2"
+  },
+  "sha256": "b55095187c42105f83cb133fc5da2a1bead366d8b69b2911642524acf893e3fc"
+}
