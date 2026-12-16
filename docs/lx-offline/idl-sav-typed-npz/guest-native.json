@@ -1,0 +1,1 @@
+{"fields": {"A": [">i2", [3]], "B": [">f4", [4]], "C": [">c8", [2]], "D": ["|S6", [3]]}, "npz_sha256": "365b3ad0b277ce0fb4921b656f4b259fe0b6ad061098052607cef1c8e5db8562", "power_sixteenths": [80, 1808], "reader": "scipy.io._idl"}
