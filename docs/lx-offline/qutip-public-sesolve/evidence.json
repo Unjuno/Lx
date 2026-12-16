@@ -1,0 +1,369 @@
+{
+  "archive": {
+    "bytes": 15398767,
+    "sha256": "93becd92517c11ed97008928a6914ed9d8a3b963bd211e82923edc7e9d524590"
+  },
+  "legacy_fixture_commit": "eb36f74e482edd41fbb5911754a28160037a12a3",
+  "limits": {
+    "fuel": 650000000,
+    "memory_cap_mib": 96,
+    "peak_memory_measured": false
+  },
+  "native": {
+    "bytes": 37442507,
+    "compile_terminal_sha256": "f0ebad8bcfdea3b38e8b5bf5750423f0c39557c40116cde04010784a65deab55",
+    "imports": 42,
+    "link_terminal_sha256": "d2a62b3f4fc9779c43087df3db29053b9fb59aa3849d9168852a4faf9235a9d4",
+    "memory_max_mib": 96,
+    "plan_sha256": "d0c8569ceb2a549cdabb621617fb22a1f9d2ec52af3ceabae005dcbcb98c3194",
+    "registered_names_in_wasm": 83,
+    "registrations": 83,
+    "status": "linked_metered_static",
+    "strong_collisions": {},
+    "wasm_sha256": "4e94f643108ba34ce178f537d92e162ce48127c73aeeed778060d236cffd33d8"
+  },
+  "objects": {
+    "matmul_csr_vector": {
+      "bytes": 4205,
+      "object_sha256": "62ab3fe4d4ed0e05c02fa1507794ca76f0b0f4b2eacd93c444385fff4ba742ac",
+      "sections": []
+    },
+    "matmul_diag_vector": {
+      "bytes": 2235,
+      "object_sha256": "dc5623d8189919263b3aae656ca7c8374c65cdd1dbacf11c7615be42fff02631",
+      "sections": []
+    },
+    "qutip.core.cy._element": {
+      "bytes": 510953,
+      "object_sha256": "4b9f45c25c6da9539dad83490d285db0d1af50ba0e9046f359748af9ed90f52f",
+      "sections": [
+        "linking",
+        "producers",
+        "reloc.CODE",
+        "reloc.DATA",
+        "target_features"
+      ]
+    },
+    "qutip.core.cy.coefficient": {
+      "bytes": 609810,
+      "object_sha256": "328d5e170603a6bdedaefed8052225af25898cf3bc71afe3b30268b2124f670f",
+      "sections": [
+        "linking",
+        "producers",
+        "reloc.CODE",
+        "reloc.DATA",
+        "target_features"
+      ]
+    },
+    "qutip.core.cy.qobjevo": {
+      "bytes": 598787,
+      "object_sha256": "5e81ac57d31611539d80f563a990727c1cbf0d3b03e035965b7d2dd2ed1b734b",
+      "sections": [
+        "linking",
+        "producers",
+        "reloc.CODE",
+        "reloc.DATA",
+        "target_features"
+      ]
+    },
+    "qutip.core.data.add": {
+      "bytes": 269087,
+      "object_sha256": "20b247e23f49e1ce199737cb6e0d838950d0f638926b99716d123e9ff589f1c5",
+      "sections": [
+        "linking",
+        "producers",
+        "reloc.CODE",
+        "reloc.DATA",
+        "target_features"
+      ]
+    },
+    "qutip.core.data.adjoint": {
+      "bytes": 247593,
+      "object_sha256": "44f97fd0c29950d23efe6b8d9bd7e65739973e11c5375e5a1d0219f4a83d0cc1",
+      "sections": [
+        "linking",
+        "producers",
+        "reloc.CODE",
+        "reloc.DATA",
+        "target_features"
+      ]
+    },
+    "qutip.core.data.base": {
+      "bytes": 148879,
+      "object_sha256": "02a395cd0182e9896789da995aea93e8ff264288603535752bd432225bb65b5a",
+      "sections": [
+        "linking",
+        "producers",
+        "reloc.CODE",
+        "reloc.DATA",
+        "target_features"
+      ]
+    },
+    "qutip.core.data.convert": {
+      "bytes": 359305,
+      "object_sha256": "8d91f89b1b6e0ad2caaffd21d31f6db1293b5f311a5adf3eb32122a40c9d210d",
+      "sections": [
+        "linking",
+        "producers",
+        "reloc.CODE",
+        "reloc.DATA",
+        "target_features"
+      ]
+    },
+    "qutip.core.data.csr": {
+      "bytes": 453200,
+      "object_sha256": "378a7973c7bea9b347db92f99429fa6d30c9005dbe77692ac8b6ab0b1af9e93b",
+      "sections": [
+        "linking",
+        "producers",
+        "reloc.CODE",
+        "reloc.DATA",
+        "target_features"
+      ]
+    },
+    "qutip.core.data.dense": {
+      "bytes": 357308,
+      "object_sha256": "f3480ebf0c83d2c1a298fbaf05759b373cbb06e54217b5252c641995d45c2e51",
+      "sections": [
+        "linking",
+        "producers",
+        "reloc.CODE",
+        "reloc.DATA",
+        "target_features"
+      ]
+    },
+    "qutip.core.data.dia": {
+      "bytes": 427446,
+      "object_sha256": "2f1ef2a87308757c929c70f386a1c4b510f6d4231c33fc38b263b47a00a76d66",
+      "sections": [
+        "linking",
+        "producers",
+        "reloc.CODE",
+        "reloc.DATA",
+        "target_features"
+      ]
+    },
+    "qutip.core.data.dispatch": {
+      "bytes": 337061,
+      "object_sha256": "0abc7aeb6fc14de6dee80ca490b20a35c6fbd374e38606101bdc50f839ec3dd4",
+      "sections": [
+        "linking",
+        "producers",
+        "reloc.CODE",
+        "reloc.DATA",
+        "target_features"
+      ]
+    },
+    "qutip.core.data.expect": {
+      "bytes": 287895,
+      "object_sha256": "8ba05c4a51397e1439fa0dc3bd3e7d80b473e588562cc192069f22dec5b691de",
+      "sections": [
+        "linking",
+        "producers",
+        "reloc.CODE",
+        "reloc.DATA",
+        "target_features"
+      ]
+    },
+    "qutip.core.data.inner": {
+      "bytes": 279919,
+      "object_sha256": "37f0763ccf64420015d906e9e0494391aff42c96b5084da9aaeb21ca29e41aa1",
+      "sections": [
+        "linking",
+        "producers",
+        "reloc.CODE",
+        "reloc.DATA",
+        "target_features"
+      ]
+    },
+    "qutip.core.data.kron": {
+      "bytes": 265087,
+      "object_sha256": "9091506353113c297a0335f02555431a727961978205ca8b06ee86a252e4533c",
+      "sections": [
+        "linking",
+        "producers",
+        "reloc.CODE",
+        "reloc.DATA",
+        "target_features"
+      ]
+    },
+    "qutip.core.data.matmul": {
+      "bytes": 375020,
+      "object_sha256": "82b578243bd5fb74a8a12036a39483d35b43a79c07378cf542405d045522c0ce",
+      "sections": [
+        "linking",
+        "producers",
+        "reloc.CODE",
+        "reloc.DATA",
+        "target_features"
+      ]
+    },
+    "qutip.core.data.mul": {
+      "bytes": 258342,
+      "object_sha256": "e7904428dcf8b8815302bb4598d74f5e7cf6b3d246d309728c511d4ea4ef7a26",
+      "sections": [
+        "linking",
+        "producers",
+        "reloc.CODE",
+        "reloc.DATA",
+        "target_features"
+      ]
+    },
+    "qutip.core.data.norm": {
+      "bytes": 287902,
+      "object_sha256": "ddc6d6941a8357e70024ef23ed60e1c8887782c8e3cb3dcbbe48a5d81a548323",
+      "sections": [
+        "linking",
+        "producers",
+        "reloc.CODE",
+        "reloc.DATA",
+        "target_features"
+      ]
+    },
+    "qutip.core.data.permute": {
+      "bytes": 299709,
+      "object_sha256": "485fbb4227f3792ea2beb9fbae19156b3d7e804c5a8dad4b05619b0cd426c60f",
+      "sections": [
+        "linking",
+        "producers",
+        "reloc.CODE",
+        "reloc.DATA",
+        "target_features"
+      ]
+    },
+    "qutip.core.data.pow": {
+      "bytes": 228935,
+      "object_sha256": "c462428da2352db7e1f8c23d65bf795f4bc18f9353b889f4210fbe46f6a4960c",
+      "sections": [
+        "linking",
+        "producers",
+        "reloc.CODE",
+        "reloc.DATA",
+        "target_features"
+      ]
+    },
+    "qutip.core.data.project": {
+      "bytes": 230646,
+      "object_sha256": "21dc9080d58dfbd494810dba05559079cf0fe43f6e0efc5a929326d112fc422c",
+      "sections": [
+        "linking",
+        "producers",
+        "reloc.CODE",
+        "reloc.DATA",
+        "target_features"
+      ]
+    },
+    "qutip.core.data.properties": {
+      "bytes": 289983,
+      "object_sha256": "006a84ddc9bfe2b3c53f069cd377056625cd886ad29be71cce863d1a42ba4f32",
+      "sections": [
+        "linking",
+        "producers",
+        "reloc.CODE",
+        "reloc.DATA",
+        "target_features"
+      ]
+    },
+    "qutip.core.data.ptrace": {
+      "bytes": 365879,
+      "object_sha256": "f0aae8785399f14a8ff2d787228bf3f4e3ef8f350a0e642ae173be494128b0dd",
+      "sections": [
+        "linking",
+        "producers",
+        "reloc.CODE",
+        "reloc.DATA",
+        "target_features"
+      ]
+    },
+    "qutip.core.data.reshape": {
+      "bytes": 282863,
+      "object_sha256": "7e991b1dcca4a493c6a9fc2cb0b1aae7892a97e21f0f7a8a4d31785a6fec86b5",
+      "sections": [
+        "linking",
+        "producers",
+        "reloc.CODE",
+        "reloc.DATA",
+        "target_features"
+      ]
+    },
+    "qutip.core.data.tidyup": {
+      "bytes": 232176,
+      "object_sha256": "f37951a4023cd24352e380f261e381447e166d8f949091edb7bccaebba163b75",
+      "sections": [
+        "linking",
+        "producers",
+        "reloc.CODE",
+        "reloc.DATA",
+        "target_features"
+      ]
+    },
+    "qutip.core.data.trace": {
+      "bytes": 240859,
+      "object_sha256": "30ea95a46dc1bd369b19421cc8f9555def921b8331b4f30ef1a0af309921154e",
+      "sections": [
+        "linking",
+        "producers",
+        "reloc.CODE",
+        "reloc.DATA",
+        "target_features"
+      ]
+    }
+  },
+  "prior_guest_observations": [
+    {
+      "attempt_sha256": "75c9019387aac91871b604980fd24a980e634b9f764d5dd96e2615229edf9c2c",
+      "blocker": "optional_mkl_discovery",
+      "elapsed_ms": 3728,
+      "exit_code": 1,
+      "fuel_used": 430283271,
+      "guest_calls": 1,
+      "scope": "terminated during import; no public operation",
+      "stop_observed": true,
+      "terminal_sha256": "00d14f2b08db596cf416f7ee47f1799fc52b28b51a2603b92d4eb9dc317378d4",
+      "traceback_exception": "Exception: Unknown platfrom.",
+      "wasm_sha256": "4e94f643108ba34ce178f537d92e162ce48127c73aeeed778060d236cffd33d8",
+      "zip_sha256": "2d2c174b82ce1c8e8dfd952f19e80866230d6b991e28eccd4731db816ab141c4"
+    },
+    {
+      "attempt_sha256": "f45ba8b675707f24e63a8f4c6b398af5e5ae0fb5a200c9ab8e2490ba0992c919",
+      "blocker": "optional_coefficient_cache",
+      "elapsed_ms": 3289,
+      "exit_code": 1,
+      "fuel_used": 432745623,
+      "guest_calls": 1,
+      "scope": "terminated during import; no public operation",
+      "stop_observed": true,
+      "terminal_sha256": "8d3f82e20b44b72bb0ed8cb5ce6e0f2788bfd6b821cb700a6f08942fa6eb0fb4",
+      "traceback_exception": "FileNotFoundError: [Errno 44] No such file or directory: '.'",
+      "wasm_sha256": "4e94f643108ba34ce178f537d92e162ce48127c73aeeed778060d236cffd33d8",
+      "zip_sha256": "593888325df2343a91b5cbe44edfca28553847e7ac1fa00cfd2320b46e1db55d"
+    }
+  ],
+  "prior_prelink_gate": {
+    "corrected_scan_defined_symbol_rows": 21052,
+    "native_link_started": false,
+    "reason": "llvm-nm stdout and stderr interleaved",
+    "separate_no_symbol_diagnostics": 36,
+    "stop_observed": true,
+    "terminal_sha256": "7f1faf611e5054ca69817c00338b89db8625e8b63e305829bb381eebd5313691"
+  },
+  "scope": "one genuine completed offline LX WASI Qobj/sesolve guest on the final profile; no Sites change",
+  "scoped_archive_fixes": {
+    "mkl_guard": {
+      "changed_files": [
+        "qutip/settings.py"
+      ],
+      "host_checks": 5,
+      "preflight_sha256": "37d825747da068731ef6bc83b61d00859777f45833477ba21b204dae3958ed12"
+    },
+    "readonly_cache": {
+      "changed_files": [
+        "qutip/core/coefficient.py",
+        "qutip/settings.py"
+      ],
+      "host_checks": 8,
+      "preflight_sha256": "c6c56bc775b6ed5f85bc0ba5bcd164f28293c367f4239f74176188aa2988c67b"
+    }
+  },
+  "upstream_git": "d1ce80d4e982a1fbcbd0efc9c4bbceb6f963e077"
+}
