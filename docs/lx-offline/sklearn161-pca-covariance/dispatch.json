@@ -1,0 +1,28 @@
+{
+  "scope": "lx_project_sklearn161_pca_covariance_whiten",
+  "entry_module": "lx_model",
+  "hosted": false,
+  "fuel_cap": 650000000,
+  "input_sha256": "839b765d8c4a548c0ec805bf578d3049b437b499eb4b5a6de768fc299b23eda2",
+  "project_sha256": "229f77b8b2dd0d52d955c020ccab03740ce961dc56ef07db96b054dede735d29",
+  "project_bytes": 175162,
+  "dependencies_sha256": "99803bfd5f642efb2cf9c1ae5aca4925bb4343d18726683842c14adc8ff34cb0",
+  "fixed_sha256": "0cb03048d8ce4993c9b199e3dc2a7ce7713e8687c1040bc99e1e7845db2fcb32",
+  "stdlib_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+  "loader_sha256": "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83",
+  "node": "v24.24.0",
+  "runner_sha256": "d99462c3fbd91a63ced850e3d3383cac21d69053b4674b3718add52e61edf241",
+  "wasm_sha256": "5d2b525eb6ec60ec7263447df6faa4b29b3d5e954d9b11d55a59bb0bfffa4122",
+  "stage": "START_INTENT",
+  "native_checked": true,
+  "guest_count": 0,
+  "admitted": true,
+  "imports": 42,
+  "memory_pages": [
+    640,
+    1536
+  ],
+  "wasm_bytes": 33185065,
+  "planned_guest_count": 1,
+  "authorized_at": "2026-12-16T05:49:01.005Z"
+}
