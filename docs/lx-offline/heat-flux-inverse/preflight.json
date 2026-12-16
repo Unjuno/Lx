@@ -1,0 +1,58 @@
+{
+  "schema": "lx.offline-project-acceptance/v1",
+  "scope": "in-process repository MCP and simulated object store; actual public WASI only when run; no hosted Site",
+  "protocol_commit": "9d07b010bd58ea7a81d6006998e2fec49fd75abf",
+  "worker_pins": {
+    "worker.mjs": "b7293e9470971170710651394166d3b1ef80f15b",
+    "research-runner.mjs": "5a2ca35d190e61d9385049b56418bf37aaa7e796",
+    "project-bundle.mjs": "64b2416507a6db201eaa811ab50c342051018964",
+    "runner-diagnostics.mjs": "e1d1452d27dd285dbd70e6bb5a35ab91ea500957",
+    "multipart-probe.mjs": "a01107eb92424b730104ed2729943304d2936b3c",
+    "numeric.mjs": "cda108658289051c0929ebbe7898126f150523fe",
+    "l1-script.mjs": "8a0149082a4815a9cb26d43472c881990e36078b",
+    "transfer-session.mjs": "5c8689561d7e5fbf693588a05bd2fb1a28fe59ec"
+  },
+  "runtime_pins": {
+    "wasm": "fc6351db24627f44399f1565612c1ee4438c9241468026a4c73372dfb347a096",
+    "stdlib": "204c89341f670a0701cc6549571eece7a97b8c405188226358906ae1be2b3dcd",
+    "loader": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5",
+    "shim_dist": "699778ae49064945dae446582301c8b2b619b0dd1051fc2a3442506b70a8fea9",
+    "shim_package": "4025e157abfadd44037158899001a4ea0407651c2ee9c8a9f51d5c9d0ecf613c",
+    "plot_assets": "empty-test-placeholders-204"
+  },
+  "runtime_build": "b6e26e64a6649dfdea704ed3116f6f19cecdff745d1f09ac3ed4be71a7123b96",
+  "node": "v24.24.0",
+  "profile": {
+    "case_ids": [
+      "mixed-heating",
+      "mixed-cooling",
+      "tiny-flux",
+      "radiation-only",
+      "pure-convection-endpoint",
+      "outside-bracket",
+      "unidentifiable"
+    ],
+    "entry_module": "lx_integration_entry",
+    "entry_sha256": "513ed9305222953c94c9fc324135dc95c5bd529ebe496385481054c6d63552b7",
+    "input_bytes": 1395,
+    "input_sha256": "410f3783c299623c833a3fc6bf6dd72a639e282e2c5155d85da37a8782c60b9e",
+    "oracle_sha256": "051cc898409ffc9e49c17869a53844d288f77b1d566fe1f2921e59cbc3da075c",
+    "project_bytes": 5877,
+    "project_id": "e2139a4b17efe4a2074fb401c4c44b3a19332a43e95c3e6a09aec6883b6a1d18",
+    "request_id": "public-v38-heat-inverse-once",
+    "runtime_build": "b6e26e64a6649dfdea704ed3116f6f19cecdff745d1f09ac3ed4be71a7123b96",
+    "schema": "lx.parameterized-project/v1",
+    "workload_sha256": "99331c91e74a97f97b3afd69652323b0223daf097445ce16de0e9a0f3b16b9a3"
+  },
+  "memory_initial_mib": 40,
+  "memory_max_mib": 96,
+  "fuel_cap": 650000000,
+  "stdout_cap": 4000,
+  "stderr_cap": 2000,
+  "state": "preflight",
+  "admitted": true,
+  "instances": 0,
+  "callbacks": 0,
+  "claims": 0,
+  "terminal_writes": 0
+}

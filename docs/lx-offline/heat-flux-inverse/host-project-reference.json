@@ -1,0 +1,60 @@
+{
+  "wrong_units_refused": true,
+  "scipy": "1.17.0",
+  "units": {
+    "temperature": "K",
+    "flux": "W/m2",
+    "h": "W/(m2*K)",
+    "alpha": "W/(m2*K^4)"
+  },
+  "cases": [
+    {
+      "id": "mixed-heating",
+      "state": "solved",
+      "reference_k": "449.99999999999999999999999999999999999999999999999999999999999999992581587698624",
+      "delta_error_k": 8.526512829121202e-14,
+      "temperature_error_k": 1.1368683772161603e-13,
+      "flux_residual": 2.8756425951396995e-12
+    },
+    {
+      "id": "mixed-cooling",
+      "state": "solved",
+      "reference_k": "265.00000000000000000000000000000000000000000000000000000000000000016913980047136",
+      "delta_error_k": 1.6913980047136e-64,
+      "temperature_error_k": 1.6913980047136e-64,
+      "flux_residual": 0
+    },
+    {
+      "id": "tiny-flux",
+      "state": "solved",
+      "reference_k": "300.00000000014467592592582127030821342366297860736592855503452262953491487478218",
+      "delta_error_k": 9.187831409056726e-24,
+      "temperature_error_k": 9.424925064872465e-15,
+      "flux_residual": 5.914484215852988e-23
+    },
+    {
+      "id": "radiation-only",
+      "state": "solved",
+      "reference_k": "850.00000000000000000000000000000000000000000000000000000000000000016320507063015",
+      "delta_error_k": 5.684341886080802e-14,
+      "temperature_error_k": 1.6320507063015e-64,
+      "flux_residual": 8.322945739720757e-12
+    },
+    {
+      "id": "pure-convection-endpoint",
+      "state": "bound",
+      "reference_k": "150",
+      "delta_error_k": 0,
+      "temperature_error_k": 0,
+      "flux_residual": 0
+    },
+    {
+      "id": "outside-bracket",
+      "state": "outside-bracket"
+    },
+    {
+      "id": "unidentifiable",
+      "state": "unidentifiable"
+    }
+  ]
+}
