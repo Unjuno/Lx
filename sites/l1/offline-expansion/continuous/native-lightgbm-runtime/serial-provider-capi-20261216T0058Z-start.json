@@ -1,0 +1,13 @@
+{
+  "attempt_id": "lgbm-serial-provider-capi-20261216T0058Z",
+  "status": "reserved-before-compiler",
+  "existing_driver_sha256": "5d8beec42aabff7ae8a5ba11dbc2c1dd9cc30831b6546b8bc68d09a240487fee",
+  "existing_driver_recheck_commit": "1b402281f8507eb4381efab28c3f4751c5cdc1ec",
+  "source_path": "src/c_api.cpp",
+  "source_sha256": "2117b97c301f0d565159cca968d161e7a8c1981bfdae57eb098cc37fa85d80e7",
+  "compiler_sha256": "061f88b9f4c48f3742434c2513d5038ab7fa4dc27abff5cb13b5eaedcb51d6ea",
+  "compile": "Same target, sysroot, capacity and EH settings as serial_probe_v2.py, replacing -O2 with -O0 for this provider-only stage, compiling pristine src/c_api.cpp into c_api.o with one compiler invocation. No OpenMP, socket, GPU or MPI definitions.",
+  "compiler_timeout_seconds": 65,
+  "link_or_guest": false,
+  "retry": "Do not retry if outcome is uncertain."
+}
