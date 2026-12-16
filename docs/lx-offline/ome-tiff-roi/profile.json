@@ -1,0 +1,13 @@
+{
+  "added": {
+    "licenses/tifffile/LICENSE.txt": "3cf196b1625812d2d119518294043e71017fe858355a58eb48e1e35b61213ce9",
+    "tifffile/__init__.py": "2aabe0c70a8294e47b622ff2266972e7464c2674f4871f1210311ca076773f5d",
+    "tifffile/_imagecodecs.py": "5526475df6c461593cec1b8fe7a9f3334b41626f301b765360a0b08c38ebf561",
+    "tifffile/geodb.py": "0d2fd6a5ae3be5f020885ec9b1fcad0a27678bdc1dd5f3bc9a34f7771a85fdaf",
+    "tifffile/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tifffile/tifffile.py": "32ee86b2aaa43e4a84aaf221c090b3c0359d59356a721f5e2d44729cf55cc6a7"
+  },
+  "bytes": 23900037,
+  "sha256": "d8f28eec4f446360293c8b0a391f7c26cfb3e73928b581c419a3af0bfb1a769e",
+  "unchanged": 4368
+}

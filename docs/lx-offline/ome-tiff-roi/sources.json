@@ -1,0 +1,49 @@
+{
+  "tifffile": {
+    "repo": "cgohlke/tifffile",
+    "commit": "dd50937018a11e07a42a8ed966932153947eb9bd",
+    "files": {
+      "LICENSE": "d8b9580f48f4953e76e0984215b4a044b88b0d6c",
+      "tifffile/__init__.py": "0ced068fb72ec7f1ec06d610900d3c07b1478da2",
+      "tifffile/_imagecodecs.py": "b879aaf8c41ba98f8120aa441cc526e971e6c395",
+      "tifffile/py.typed": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "tifffile/tifffile.py": "ebd1b74a5c1f1dae0f9482122862025cff2de4f1",
+      "tifffile/geodb.py": "b040652ec08f8347a1952d035721da99c4045418"
+    }
+  },
+  "affine": {
+    "repo": "rasterio/affine",
+    "commit": "b05b2b0e7c2cc87949c9b9d18e4d0e51b9f52840",
+    "files": {
+      "src/affine/__init__.py": "4d5ee8a717400a33bf4d63ecd19a1a9555d49152",
+      "LICENSE.txt": "1fa75b5de45ccb4c0d92d180e14f00524f209828",
+      "pyproject.toml": "a0663c8aba817f6be618f5fb345800cfaf0ea549"
+    }
+  },
+  "attrs": {
+    "repo": "python-attrs/attrs",
+    "commit": "7bfc49e9b22d5ba25b6e429524c3d49fee27cb36",
+    "files": {
+      "src/attr/__init__.py": "5c6e0650bc4bf53806420d7ef5f881ecd2bd77ea",
+      "src/attr/_cmp.py": "09bab491f83ef4d15129f34b5f5a9e69bb34d63c",
+      "src/attr/_compat.py": "bc68ed9eaf9853bcc6065e7691209a787bf2eccc",
+      "src/attr/_config.py": "4b257726fb1e8b95583ecc3eee8d153336dc4089",
+      "src/attr/_funcs.py": "1adb50021373d9c09fcb9db0641bbc03248d54a3",
+      "src/attr/_make.py": "4b32d6a71b0d91f3c4eb9ae615771aa46cae00eb",
+      "src/attr/_next_gen.py": "4ccd0da2446dc126ce936b054581a527e247cabc",
+      "src/attr/_version_info.py": "27f18884ad4d7a42f338e31a8ea19bc5d19999cd",
+      "src/attr/converters.py": "0a79deef04282fb33a42f6aca59563d49e70d4cb",
+      "src/attr/exceptions.py": "a207df4028f7800f964c2917383ad26be61b665e",
+      "src/attr/filters.py": "689b1705a60ff110d6077bab996f8b4588e55b82",
+      "src/attr/setters.py": "78b08398a6713fc5fa827c2dc853e0d05de743c4",
+      "src/attr/validators.py": "0b1a294432d294c4f154be2d9439d825c3ec0781",
+      "LICENSE": "2bd6453d255e19b973f19b128596a8b6dd65b2c3",
+      "src/attrs/__init__.py": "dc1ce4b974ea1b3971ced44e3e112e897cf29b0a",
+      "src/attrs/converters.py": "7821f6c02cca81277d1ecc87b6bdafad886d8b70",
+      "src/attrs/exceptions.py": "3323f9d2112c54b203763d45b455bd5abbe020f6",
+      "src/attrs/filters.py": "3080f48398e5ed8d3428ca3efeb7500633b0cb0f",
+      "src/attrs/setters.py": "f3d73bb793dd49c138950961f41943bb26c57fde",
+      "src/attrs/validators.py": "037e124f29f32d37c1642d159bf828de44f7c349"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "bytes": 4162,
+  "members": {
+    "input/input.txt": "4e9ecc652b88a828dec3b595f92205d0d039774d635f486651cf669ce03f3db3",
+    "input/request.json": "6e9ec18e26bca8e0f964fa530071d5693d1c27605af506f7b9d50645f3bc4ad3",
+    "job.py": "c53d291e46a6b90e277580cb35fac0fb9cef0b388325c99c3353cd0c642e0398"
+  },
+  "sha256": "d8407cf3e1a86c707b4cfa562d54f2570d51d740ba8e178312d00fbc13181455"
+}
