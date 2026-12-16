@@ -13,7 +13,7 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 
 | Area | Verified | Next maintainer action |
 | --- | --- | --- |
-| SciPy integration and sums | `tanhsinh` / `nsum`: four analytic cases in one offline guest | Integrate the fixture, overlay builder, runner and exact receipt together. |
+| SciPy integration and sums | `tanhsinh` / `nsum`: four analytic cases in one offline guest | Fixture, overlay builder, runner and [receipt](lx-offline/scipy-tanhsinh-nsum/guest-terminal.json) merged via PR #3; original artifact inputs required. |
 | SciPy ODE | BDF real stiff system and complex ZVODE/Adams each passed on the same identified compact pair, in separate guests | Sources, runners and receipts merged via PR #2: [BDF](lx-offline/scipy-ode-bdf/README.md) and [ZVODE](lx-offline/scipy-zvode-adams/guest-receipt.json). These are not QuTiP acceptance. |
 | SciPy HiGHS | Offline MILP and continuous control both solved on the original SciPy API: −6 at (2,0) and −20/3 at (4/3,4/3), one WASI instance | Integrate Python overlay, native registration, test/oracle and admission/guest evidence. This is not standalone highspy; be explicit about the exact runtime and retained binaries. |
 | QuTiP | Separate `dispatch` and `convert` object compiles; `reshape` held pending dependency/link review; public C-order BLAS test prepared, unrun | Rebuild the exact missing objects in one session, run the strong-definition audit before linking, and run the public Qobj test only after genuine startup admission. |
