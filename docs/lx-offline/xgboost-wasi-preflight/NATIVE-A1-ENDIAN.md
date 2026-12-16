@@ -1,0 +1,7 @@
+# Native attempt A1 and the endian configuration correction
+
+- A1 source-only recipe ref: `f84cad32b9f65f970134e1f174d59eb5d2541808`.
+- Native build began 2026-12-16T02:56:06Z and terminated at 02:56:22Z with exit 1, in dmlc-core `src/data.cc` (translation unit 001). The first compiler diagnostic was dmlc `endian.h:37`: "Unable to determine endianness of your machine; use CMake to compile". The remaining diagnostics followed from unset `DMLC_LITTLE_ENDIAN`. The compiler did not reach linking; no guest was instantiated.
+- Preserved start SHA-256: `1e1b2f61e5d9b8974782e4f25b08b201390d1a1b1b5143019266e57720b3dad5`; terminal SHA-256: `0803e528764c0730ad25004da71102aee9cb9427c2986845e5f2c6903fab5f33`; TU diagnostic SHA-256: `6b86cfbdacf998308ad9c53f33e3056f3cbada47ea2fa882be05f773139dc9e8`.
+- The pinned SDK preprocessing provides `__wasi__=1`, `__wasm32__=1`, `__BYTE_ORDER__=__ORDER_LITTLE_ENDIAN__`, and `__ORDER_LITTLE_ENDIAN__=1234`. The corrected recipe records and requires all four before setting the upstream-provided `DMLC_CMAKE_LITTLE_ENDIAN=1` hook. The ABI assertion immediately rejects any other target. There is no source change to the learner or serializer.
+- Using the exact pinned SDK and original header, positive preprocessing asserted `DMLC_IO_NO_ENDIAN_SWAP`; its control without this flag reproduced the first failure. This is preprocessing evidence only; no corrected object, link or guest result has been produced.

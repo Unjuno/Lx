@@ -17,11 +17,17 @@ tar -xf "$sdk_archive" -C "$work/sdk" --strip-components=1
 sdk=$(realpath "$work/sdk")
 src=$(realpath "$work/source")
 cxx="$sdk/bin/clang++"
+"$cxx" --target=wasm32-wasip1 --sysroot="$sdk/share/wasi-sysroot" \
+    -dM -E -x c++ - </dev/null >"$work/log/target-macros.txt"
+grep -Fxq "#define __wasi__ 1" "$work/log/target-macros.txt"
+grep -Fxq "#define __wasm32__ 1" "$work/log/target-macros.txt"
+grep -Fxq "#define __BYTE_ORDER__ __ORDER_LITTLE_ENDIAN__" "$work/log/target-macros.txt"
+grep -Fxq "#define __ORDER_LITTLE_ENDIAN__ 1234" "$work/log/target-macros.txt"
 flags=(--target=wasm32-wasip1 --sysroot="$sdk/share/wasi-sysroot"
        -std=c++17 -O1 -g0 -DNDEBUG -ffp-contract=off -fno-fast-math
        "-ffile-prefix-map=$src=/src/xgboost"
        -fwasm-exceptions -mllvm -wasm-use-legacy-eh=false
-       -DDMLC_ENABLE_STD_THREAD=0 -DDMLC_LOG_STACK_TRACE=0 -DDMLC_USE_FOPEN64=0
+       -DDMLC_CMAKE_LITTLE_ENDIAN=1 -DDMLC_ENABLE_STD_THREAD=0 -DDMLC_LOG_STACK_TRACE=0 -DDMLC_USE_FOPEN64=0
        -DDMLC_USE_HDFS=0 -DDMLC_USE_S3=0 -DDMLC_USE_AZURE=0
        -I"$src/include" -I"$src/dmlc-core/include")
 mapfile -t xb < "$work/xgboost-cpu-tus.txt"
