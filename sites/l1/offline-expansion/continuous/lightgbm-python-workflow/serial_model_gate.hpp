@@ -84,9 +84,10 @@ inline bool Ints(View* in,View key,int n,int lo,int hi,int* into=nullptr) {
     return true;
   });
 }
-inline bool Reals(View* in,View key,int n,double lo,double hi) {
+inline bool Reals(View* in,View key,int n,double lo,double hi,bool empty=false) {
   View v;
-  return field(in,key,&v) && tokens(v,n,[&](View item,int) { return real(item,lo,hi); });
+  return field(in,key,&v) && ((empty && v.empty()) ||
+         tokens(v,n,[&](View item,int) { return real(item,lo,hi); }));
 }
 
 struct Shape {
@@ -131,7 +132,7 @@ inline bool tree(View block,int dimensions,int index) {
       !Ints(&block,"left_child",n,-leaves,n-1,shape.left.data()) ||
       !Ints(&block,"right_child",n,-leaves,n-1,shape.right.data()) ||
       !Reals(&block,"leaf_value",leaves,-large,large) ||
-      !Reals(&block,"leaf_weight",leaves,0,large) ||
+      !Reals(&block,"leaf_weight",leaves,0,large,leaves==1) ||
       !Ints(&block,"leaf_count",leaves,0,1024) ||
       !Reals(&block,"internal_value",n,-large,large) ||
       !Reals(&block,"internal_weight",n,0,large) ||
