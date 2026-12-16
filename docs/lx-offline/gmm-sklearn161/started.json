@@ -1,0 +1,16 @@
+{
+  "scope": "lx_project_sklearn161_symmetric_gaussian_mixture",
+  "entry_module": "lx_model",
+  "hosted": false,
+  "fuel_cap": 650000000,
+  "input_sha256": "0d17964f554ae008226b4e4baed6269025660b65be672135fcdfcc446e4f85fd",
+  "project_sha256": "f884e7e5038f385f6f94bd4bd8cfa6cadf8fe36dc94eafc4f6fd9be2d973986b",
+  "project_bytes": 174088,
+  "dependencies_sha256": "99803bfd5f642efb2cf9c1ae5aca4925bb4343d18726683842c14adc8ff34cb0",
+  "fixed_sha256": "0cb03048d8ce4993c9b199e3dc2a7ce7713e8687c1040bc99e1e7845db2fcb32",
+  "stdlib_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+  "loader_sha256": "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83",
+  "node": "v24.24.0",
+  "runner_sha256": "ceb8a8e7db06fe1d6f43a87a004b7d32407045217b83070fd2687e23ef38d3cf",
+  "wasm_sha256": "5d2b525eb6ec60ec7263447df6faa4b29b3d5e954d9b11d55a59bb0bfffa4122"
+}
