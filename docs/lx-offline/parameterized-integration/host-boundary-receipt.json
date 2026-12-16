@@ -1,0 +1,166 @@
+{
+  "scope": "Host-only boundary diagnostics; no LX guest or Sites",
+  "scipy": "1.17.0",
+  "host_input": {
+    "schema": 1,
+    "cases": [
+      {
+        "id": "tiny-scale-minimum",
+        "kind": "logistic_gaussian",
+        "center": 1000,
+        "scale": 0.000001,
+        "intercept": 999999988,
+        "slope": -1000000,
+        "log_weight": -1200
+      },
+      {
+        "id": "wide-scale-slope-cap",
+        "kind": "logistic_gaussian",
+        "center": -1000,
+        "scale": 1000,
+        "intercept": 0,
+        "slope": 0.012,
+        "log_weight": 1200
+      },
+      {
+        "id": "flat-mass-max-weight",
+        "kind": "logistic_gaussian",
+        "center": 1000,
+        "scale": 1000,
+        "intercept": 12,
+        "slope": 0,
+        "log_weight": 1200
+      },
+      {
+        "id": "slow-tail-min-weight",
+        "kind": "power_sum",
+        "start": 64,
+        "shift": 64,
+        "power": 3,
+        "weight": 0.001
+      },
+      {
+        "id": "deep-series-minimum",
+        "kind": "power_sum",
+        "start": 64,
+        "shift": 64,
+        "power": 12,
+        "weight": 0.001
+      },
+      {
+        "id": "steep-heavy-prefix",
+        "kind": "power_sum",
+        "start": 1,
+        "shift": 0,
+        "power": 12,
+        "weight": 1000
+      }
+    ]
+  },
+  "solver_elapsed_ms": 938.6926679999306,
+  "independent_certificate_elapsed_ms": 3687.7098579998346,
+  "host_process_peak_rss_kib": 62700,
+  "solver": {
+    "cases": [
+      {
+        "id": "tiny-scale-minimum",
+        "kind": "logistic_gaussian",
+        "log_kernel_mass": -10.58108900156302,
+        "nfev": 515,
+        "state": "ok",
+        "status": 0,
+        "value": -1224.3965995595272
+      },
+      {
+        "id": "wide-scale-slope-cap",
+        "kind": "logistic_gaussian",
+        "log_kernel_mass": -0.9050793610602716,
+        "nfev": 1027,
+        "state": "ok",
+        "status": 0,
+        "value": 1206.002675917922
+      },
+      {
+        "id": "flat-mass-max-weight",
+        "kind": "logistic_gaussian",
+        "log_kernel_mass": 0.9189323890111951,
+        "nfev": 515,
+        "state": "ok",
+        "status": 0,
+        "value": 1207.8266876679934
+      },
+      {
+        "id": "slow-tail-min-weight",
+        "kind": "power_sum",
+        "nfev": 4641,
+        "state": "ok",
+        "status": 0,
+        "value": 3.075692800772953e-8
+      },
+      {
+        "id": "deep-series-minimum",
+        "kind": "power_sum",
+        "nfev": 1057,
+        "state": "ok",
+        "status": 0,
+        "value": 6.27839116212949e-28
+      },
+      {
+        "id": "steep-heavy-prefix",
+        "kind": "power_sum",
+        "nfev": 421,
+        "state": "ok",
+        "status": 0,
+        "value": 1000.2460867977061
+      }
+    ],
+    "outcome": "passed",
+    "schema": 1,
+    "scipy": "1.17.0"
+  },
+  "independent": {
+    "cases": [
+      {
+        "id": "tiny-scale-minimum",
+        "kernel_abs_error_bound": "8.3883517435615637941998950398082704356933496179790990488428407E-11",
+        "log_mass_abs_error_bound": "0.0000033035883720665611654118059850790207946080920136520782747324",
+        "nfev": 515,
+        "oracle_evaluations": 8193
+      },
+      {
+        "id": "wide-scale-slope-cap",
+        "kernel_abs_error_bound": "2.8753264121387216362108925773442515567507126026854883874566E-10",
+        "log_mass_abs_error_bound": "7.109520719302320318474967610798868806469391758922787808E-10",
+        "nfev": 1027,
+        "oracle_evaluations": 32769
+      },
+      {
+        "id": "flat-mass-max-weight",
+        "kernel_abs_error_bound": "2.281646996074983331114481808778908364744275451897598E-16",
+        "log_mass_abs_error_bound": "6.79389711304786074979240384693181649001485593208660E-14",
+        "nfev": 515,
+        "oracle_evaluations": 0
+      },
+      {
+        "id": "slow-tail-min-weight",
+        "nfev": 4641,
+        "oracle_evaluations": 32768,
+        "relative_error_bound": "4.5669968764371889351748858189181990782369787920036313602565647786462E-10"
+      },
+      {
+        "id": "deep-series-minimum",
+        "nfev": 1057,
+        "oracle_evaluations": 512,
+        "relative_error_bound": "1.7129708307040902341595255321696143423034751568448741542213708241628E-10"
+      },
+      {
+        "id": "steep-heavy-prefix",
+        "nfev": 421,
+        "oracle_evaluations": 512,
+        "relative_error_bound": "2.4433792342394415769522664579619018487916884689974488053701292098268E-10"
+      }
+    ],
+    "scipy": "1.17.0"
+  },
+  "note": "Host overall RSS includes the Python interpreter, SciPy and independent certifier; not the WASI linear-memory peak."
+}
