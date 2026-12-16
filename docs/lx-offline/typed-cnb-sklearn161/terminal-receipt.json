@@ -1,0 +1,52 @@
+{
+  "scope": "lx_project_sklearn161_typed_classification_recovery",
+  "entry_module": "lx_model",
+  "hosted": false,
+  "fuel_cap": 650000000,
+  "input_sha256": "9930ed005586805baa34a8e3143d9a1c271728d828a30c008fbb2aba644838a3",
+  "project_sha256": "37da60f2ab917f4220f93385236d5e7a63449e216effdc2387788a8174fecd9a",
+  "project_bytes": 186071,
+  "dependencies_sha256": "99803bfd5f642efb2cf9c1ae5aca4925bb4343d18726683842c14adc8ff34cb0",
+  "fixed_sha256": "0cb03048d8ce4993c9b199e3dc2a7ce7713e8687c1040bc99e1e7845db2fcb32",
+  "stdlib_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+  "loader_sha256": "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83",
+  "node": "v24.24.0",
+  "runner_sha256": "20fe0b724685bb9504caf7d989e175d1213c1d5e02da1ac5a6f8b77458a651dc",
+  "wasm_sha256": "5d2b525eb6ec60ec7263447df6faa4b29b3d5e954d9b11d55a59bb0bfffa4122",
+  "status": "COMPLETED",
+  "guest_count": 1,
+  "verification": {
+    "leakage": false,
+    "max_abs": 5.551115123125783e-16,
+    "numeric_checks": 33,
+    "recovered_sha256": "93fa42eb904c36e1cbd8df7ddf42b834d6fbf121e6d34be8808684db8a7c86ec",
+    "refusals": 8,
+    "synthetic": true
+  },
+  "guest_wall_ms": 4090,
+  "stdout_bytes": 936,
+  "stdout_sha256": "5a2decfdf0f592a9ec1460460947931886a4b0532173b880957ce7b6115f0e90",
+  "result": {
+    "exit_code": 0,
+    "stderr": "",
+    "termination": null,
+    "fuel_used": 566103207,
+    "language": "site-wasi-python",
+    "runtime": "site_worker",
+    "python_version": "3.15.2"
+  },
+  "stdout_scope": "raw stdout and canonical prediction bytes kept private",
+  "original_terminal_sha256": "c723561db67d4e4e670b18a9d3310f374c3b1027d53fa6cdad141112bb793b00",
+  "metrics": {
+    "baseline": {
+      "ap": 0.7555555555555555,
+      "auc": 0.6666666666666667,
+      "positive": 7
+    },
+    "label_perturbation": {
+      "ap": 1.0,
+      "auc": 1.0,
+      "positive": 7
+    }
+  }
+}
