@@ -1,0 +1,10 @@
+{
+  "bytes": 7638,
+  "members": {
+    "input/request.json": "2ac7cab5995fc508ae95f5ad8eb17f480197336a16b386e73b842ba3292db45b",
+    "input/schema.json": "057bb3296189bd90d9203366e37e14e74549f3857d29c453a4831ccc3a1ec780",
+    "input/source.txt": "1f58fefb0efa731efef7d6c872cbb58288fc19c11f65ff294bd586ccd0b5d731",
+    "job.py": "9e67b35ef2076bd05bfaf5c6c9669a880640780d93988b7b10fdf7799bcc1add"
+  },
+  "sha256": "b4294072a00bb20adb41b134bf68a9167caddb4583403f5d21725e378b6db52c"
+}
