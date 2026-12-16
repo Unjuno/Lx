@@ -112,5 +112,188 @@
     "verify_workload.py": "7b1b7734e5ce3dd8a6389198325d0833f6846aa9fbc936d32a09eb1d825d454d",
     "test_workload.py": "aa54d5fce62de7b568971677010b6b0ed715a44d88ad55bb5328e04bc1f647a9",
     "example.json": "b9487371eead39d512a9b6a10c05162fc105b574ba75f92c77fa0b8eced39921"
-  }
+  },
+  "held_out": {
+    "scope": "Host SciPy/multiprecision, no guest",
+    "cases": [
+      {
+        "id": "slow-exponential",
+        "fit_rate": 0.02422637000331805,
+        "interval": [
+          0.007439799009341104,
+          0.04105215581578898
+        ],
+        "observations": 18,
+        "reference": {
+          "id": "slow-exponential",
+          "observations": 18,
+          "worst_absolute_errors": {
+            "parameters": "1.17944477013279e-10",
+            "local_standard_errors": "8.36336526682939e-11",
+            "profile95_rate": "2.2651967788169e-13",
+            "covariance": "1.5646121287587e-9",
+            "residuals": "5.43352248315781e-13",
+            "weighted_residuals": "5.85896184643348e-12",
+            "metrics": "1.34796204111032e-14"
+          },
+          "rate_reference": "0.02422637000342604842536131",
+          "profile95_rate_reference": [
+            "0.00743979900956762367788169",
+            "0.04105215581578942893420744"
+          ]
+        }
+      },
+      {
+        "id": "fast-exponential",
+        "fit_rate": 1.3052173886314173,
+        "interval": [
+          1.2350340684141126,
+          1.3797828161389467
+        ],
+        "observations": 24,
+        "reference": {
+          "id": "fast-exponential",
+          "observations": 24,
+          "worst_absolute_errors": {
+            "parameters": "1.34400257381252e-15",
+            "local_standard_errors": "6.30597426883558e-17",
+            "profile95_rate": "2.5539230813517e-13",
+            "covariance": "4.47258280657875e-18",
+            "residuals": "1.44700177046443e-15",
+            "weighted_residuals": "4.59425958877597e-14",
+            "metrics": "2.20849918741668e-14"
+          },
+          "rate_reference": "1.305217388631415955997426",
+          "profile95_rate_reference": [
+            "1.235034068414367992308135",
+            "1.379782816138955003183602"
+          ]
+        }
+      },
+      {
+        "id": "shifted-time-origin",
+        "fit_rate": 0.6139627130639301,
+        "interval": [
+          0.5596168652908302,
+          0.6691537865895945
+        ],
+        "observations": 19,
+        "reference": {
+          "id": "shifted-time-origin",
+          "observations": 19,
+          "worst_absolute_errors": {
+            "parameters": "6.6885073768672e-13",
+            "local_standard_errors": "5.61197962020622e-14",
+            "profile95_rate": "2.1875461836053e-13",
+            "covariance": "3.97213170080995e-14",
+            "residuals": "3.66546068872067e-13",
+            "weighted_residuals": "2.03635593817815e-12",
+            "metrics": "1.76167878366362e-13"
+          },
+          "rate_reference": "0.6139627130639840479427427",
+          "profile95_rate_reference": [
+            "0.5596168652910489546183605",
+            "0.6691537865895934060075783"
+          ]
+        }
+      },
+      {
+        "id": "max-sample-count",
+        "fit_rate": 0.4202711769440988,
+        "interval": [
+          0.4118461175404277,
+          0.4288129322243132
+        ],
+        "observations": 30,
+        "reference": {
+          "id": "max-sample-count",
+          "observations": 30,
+          "worst_absolute_errors": {
+            "parameters": "8.36774829388056e-15",
+            "local_standard_errors": "9.19143695712783e-17",
+            "profile95_rate": "1.15188227083117e-13",
+            "covariance": "1.07728679660216e-17",
+            "residuals": "1.35738733539031e-14",
+            "weighted_residuals": "1.00537580399282e-13",
+            "metrics": "6.56310722024999e-15"
+          },
+          "rate_reference": "0.420271176944099655777515",
+          "profile95_rate_reference": [
+            "0.4118461175404361239048053",
+            "0.4288129322244283882270831"
+          ]
+        }
+      },
+      {
+        "id": "wide-noise-covariance",
+        "fit_rate": 0.4855533876731992,
+        "interval": [
+          0.39566139429829844,
+          0.5863710251088284
+        ],
+        "observations": 14,
+        "reference": {
+          "id": "wide-noise-covariance",
+          "observations": 14,
+          "worst_absolute_errors": {
+            "parameters": "5.5733406844331e-14",
+            "local_standard_errors": "7.67233665517384e-15",
+            "profile95_rate": "1.3675183295871e-13",
+            "covariance": "7.8208998752789e-15",
+            "residuals": "4.80872756245084e-14",
+            "weighted_residuals": "6.68056605895951e-14",
+            "metrics": "1.63530034500715e-15"
+          },
+          "rate_reference": "0.4855533876731930695218653",
+          "profile95_rate_reference": [
+            "0.3956613942981616881670413",
+            "0.5863710251088285936256736"
+          ]
+        }
+      },
+      {
+        "id": "both-profile-ends-censored",
+        "fit_rate": 0.42114489521043996,
+        "interval": [
+          null,
+          null
+        ],
+        "observations": 14,
+        "reference": {
+          "id": "both-profile-ends-censored",
+          "observations": 14,
+          "worst_absolute_errors": {
+            "parameters": "2.05923302967743e-13",
+            "local_standard_errors": "7.81588453765715e-15",
+            "profile95_rate": "0.0",
+            "covariance": "2.07017909623366e-15",
+            "residuals": "1.74814963823008e-13",
+            "weighted_residuals": "8.53650084684592e-13",
+            "metrics": "2.31948857020607e-14"
+          },
+          "rate_reference": "0.4211448952104712886057561",
+          "profile95_rate_reference": [
+            null,
+            null
+          ]
+        }
+      }
+    ]
+  },
+  "prior_project_profiles": [
+    {
+      "name": "integration",
+      "exit": 0,
+      "admitted": true,
+      "instances": 0,
+      "sha": "631f9db1d9c55c13d0866b22bbee3a93eba0b6f41363cb9e2b2c86c484ffc7ae"
+    },
+    {
+      "name": "gaussian",
+      "exit": 0,
+      "admitted": true,
+      "instances": 0,
+      "sha": "3ec178c2e1a2320300d9a30e5b70eb079ca3d6e3f702d1d8b6f75ab3ed1b7d04"
+    }
+  ]
 }
