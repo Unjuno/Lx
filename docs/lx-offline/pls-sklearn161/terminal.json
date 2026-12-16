@@ -1,0 +1,37 @@
+{
+  "scope": "lx_project_sklearn161_one_factor_pls_regression",
+  "entry_module": "lx_model",
+  "hosted": false,
+  "fuel_cap": 650000000,
+  "input_sha256": "cc1200ab129d760171e40a935ded23cf0e476940a570873fb4d99d9d1e1543f7",
+  "project_sha256": "69b79e91441873fe69b98eabeab4869efa65e16cfb25d11aa97b09c41f989e27",
+  "project_bytes": 170824,
+  "dependencies_sha256": "99803bfd5f642efb2cf9c1ae5aca4925bb4343d18726683842c14adc8ff34cb0",
+  "fixed_sha256": "0cb03048d8ce4993c9b199e3dc2a7ce7713e8687c1040bc99e1e7845db2fcb32",
+  "stdlib_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+  "loader_sha256": "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83",
+  "node": "v24.24.0",
+  "runner_sha256": "988184685bf8e9a50825db3875db22b2672c8c3aecf0dc7a966610b2fc72578b",
+  "wasm_sha256": "5d2b525eb6ec60ec7263447df6faa4b29b3d5e954d9b11d55a59bb0bfffa4122",
+  "status": "COMPLETED",
+  "guest_count": 1,
+  "verification": {
+    "checks": 41,
+    "max_abs": 1.4210854715202004e-14,
+    "refusals": 2,
+    "synthetic": true
+  },
+  "guest_wall_ms": 3460,
+  "stdout_bytes": 616,
+  "stdout_sha256": "d61d410adcba62cd406277e8788e643a8edc77ef1a1d99c51689b6e547127a9f",
+  "result": {
+    "exit_code": 0,
+    "stdout": "{\"pred\":[[3.0,-2.0],[8.294117647058822,-17.88235294117647],[1.823529411764706,1.5294117647058822],[3.5882352941176467,-3.764705882352941],[3.0,-2.0]],\"coef\":[[1.176470588235294,0.588235294117647,0.0],[-3.5294117647058822,-1.7647058823529411,0.0]],\"intercept\":[3.0,-2.0],\"direction\":[[0.7999999999999994,0.3999999999999997,0.0],[0.3999999999999997,0.19999999999999984,0.0],[0.0,0.0,0.0]],\"rotation\":[[0.7999999999999994,0.3999999999999997,0.0],[0.3999999999999997,0.19999999999999984,0.0],[0.0,0.0,0.0]],\"projected_distances\":[0.0,16.199999999999985,0.7999999999999994,0.19999999999999984,0.0],\"refused\":[true,true]}\n",
+    "stderr": "",
+    "termination": null,
+    "fuel_used": 539922825,
+    "language": "site-wasi-python",
+    "runtime": "site_worker",
+    "python_version": "3.15.2"
+  }
+}

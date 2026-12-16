@@ -1,0 +1,11 @@
+{
+  "status": "START_INTENT",
+  "guest_count": 0,
+  "protocol": "single-use-no-replay",
+  "authorized": "sole offline LX guest",
+  "project_sha256": "69b79e91441873fe69b98eabeab4869efa65e16cfb25d11aa97b09c41f989e27",
+  "wasm_sha256": "5d2b525eb6ec60ec7263447df6faa4b29b3d5e954d9b11d55a59bb0bfffa4122",
+  "input_sha256": "cc1200ab129d760171e40a935ded23cf0e476940a570873fb4d99d9d1e1543f7",
+  "admission_sha256": "7430ecad3c94ee1f8cb93de6b70ac849351d2c5fca2efd9bf631447a82acf9f5",
+  "fuel_cap": 650000000
+}

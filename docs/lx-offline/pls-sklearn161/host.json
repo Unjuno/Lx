@@ -1,0 +1,1 @@
+{"checks": 41, "guest_count": 0, "host_scipy": "1.17.0", "host_sklearn": "1.8.0", "max_abs": 1.4210854715202004e-14, "refusals": 2, "source": "1.6.1", "synthetic": true}
