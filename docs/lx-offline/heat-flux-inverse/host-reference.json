@@ -1,0 +1,102 @@
+{
+  "host": "1.17.0",
+  "guest_instances": 0,
+  "cases": {
+    "mixed-heating": {
+      "output": {
+        "state": "solved",
+        "delta_k": 150.00000000000009,
+        "temp_k": 450.0000000000001,
+        "residual": 3.183231456205249e-12,
+        "evaluations": 10
+      },
+      "certificate": {
+        "state": "solved",
+        "reference_k": "449.99999999999999999999999999999999999999999999999999999999999999992581587698624",
+        "delta_error_k": 8.526512829121202e-14,
+        "temperature_error_k": 1.1368683772161603e-13,
+        "flux_residual": 2.8756425951396995e-12
+      }
+    },
+    "mixed-cooling": {
+      "output": {
+        "state": "solved",
+        "delta_k": -35,
+        "temp_k": 265,
+        "residual": 0,
+        "evaluations": 9
+      },
+      "certificate": {
+        "state": "solved",
+        "reference_k": "265.00000000000000000000000000000000000000000000000000000000000000016913980047136",
+        "delta_error_k": 1.6913980047136e-64,
+        "temperature_error_k": 1.6913980047136e-64,
+        "flux_residual": 0
+      }
+    },
+    "tiny-flux": {
+      "output": {
+        "state": "solved",
+        "delta_k": 1.4467592592581208e-10,
+        "temp_k": 300.00000000014467,
+        "residual": -5.935020895067974e-23,
+        "evaluations": 12
+      },
+      "certificate": {
+        "state": "solved",
+        "reference_k": "300.00000000014467592592582127030821342366297860736592855503452262953491487478218",
+        "delta_error_k": 9.187831409056726e-24,
+        "temperature_error_k": 9.424925064872465e-15,
+        "flux_residual": 5.914484215852988e-23
+      }
+    },
+    "radiation-only": {
+      "output": {
+        "state": "solved",
+        "delta_k": 350.00000000000006,
+        "temp_k": 850,
+        "residual": 3.637978807091713e-12,
+        "evaluations": 10
+      },
+      "certificate": {
+        "state": "solved",
+        "reference_k": "850.00000000000000000000000000000000000000000000000000000000000000016320507063015",
+        "delta_error_k": 5.684341886080802e-14,
+        "temperature_error_k": 1.6320507063015e-64,
+        "flux_residual": 8.322945739720757e-12
+      }
+    },
+    "pure-convection-endpoint": {
+      "output": {
+        "state": "bound",
+        "delta_k": -150,
+        "temp_k": 150,
+        "residual": 0
+      },
+      "certificate": {
+        "state": "bound",
+        "reference_k": "150",
+        "delta_error_k": 0,
+        "temperature_error_k": 0,
+        "flux_residual": 0
+      }
+    },
+    "outside-bracket": {
+      "output": {
+        "state": "outside-bracket"
+      },
+      "certificate": {
+        "state": "outside-bracket"
+      }
+    },
+    "unidentifiable": {
+      "output": {
+        "state": "unidentifiable"
+      },
+      "certificate": {
+        "state": "unidentifiable"
+      }
+    }
+  },
+  "refusals": 4
+}
