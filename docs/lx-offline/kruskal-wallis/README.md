@@ -12,3 +12,23 @@ python3 -B host_kruskal.py
 ```
 
 [Host evidence](host-reference.json) covers the upstream tied example (H=7, p≈0.0301973834), unequal group sizes, identical groups, two-group inference, all-tied undefined inference, and 96 seeded cases with maximum error 1.27e-14. The generated upstream functions use host SciPy 1.17.0's compiled kernel; the host-only test adapts the vendor package location and ignores an unsupported metadata-only argument. No native build, WASI guest, or Hosted Sites change.
+
+## Ordinary offline LX job
+
+```sh
+p=docs/lx-offline/kruskal-wallis
+work=$(mktemp -d)
+python3 -IB docs/lx-offline/scipy-ode-bdf/recover_v38.py . "$work/runtime" --profile integration
+mkdir "$work/src"
+rev=e4e854eaa8f18d807cd3496028e257e36caa93cc
+for f in stats/_stats_py.py stats/_axis_nan_policy.py _lib/_array_api.py; do
+  curl -fLsS "https://raw.githubusercontent.com/scipy/scipy/$rev/scipy/$f" -o "$work/src/${f##*/}"
+done
+python3 -IB "$p/build_kruskal.py" "$work/src" "$work/runtime/integration-base.zip" "$work/kruskal.zip"
+gate=docs/lx-offline/integration-project/run_project_wasi.mjs
+python3 -IB "$p/project_tool.py" prepare "$p/example.json" "$work/prepared" \
+  --request-id public-v38-kruskal-once --runtime-build "$(node "$gate" --scipy-kruskal --runtime-build)"
+node "$gate" --scipy-kruskal "$work/runtime/ode.wasm" "$work/kruskal.zip" "$work/runtime/loader.mjs" "$work/prepared"
+```
+
+The last command performs [zero-instance admission](preflight.json), not execution. The original SciPy functions receive two or three bounded independent groups; the exact tied ranks, tie factors and H are recorded by the independent rational verifier. All-tied samples yield `state:"undefined"` and null H/p-value. No host-version adapter is included in the target overlay.
