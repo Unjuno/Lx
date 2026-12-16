@@ -1,0 +1,17 @@
+{
+  "independent": {
+    "fit_rows": 6,
+    "heldout_rows": 5,
+    "heldout_squared_residuals": [
+      9,
+      0,
+      36,
+      9,
+      0
+    ],
+    "independent": "rational_rotated_basis",
+    "max_abs_error": 1.4210854715202004e-14,
+    "output_cells_checked": 110
+  },
+  "terminal_sha256": "a2ec8925eaa4af809f33514051baff97d63caaa17e6c5de686460558925bb1d2"
+}
