@@ -1,0 +1,1 @@
+{"mode": "ASE-harmonic-thermo", "model_sha256": "daf2846ebe5b955ae669b8d679075feed03bf9d62d72381c874f403210e6eca7", "request": {"argv": ["daf2846ebe5b955ae669b8d679075feed03bf9d62d72381c874f403210e6eca7"], "entry_module": "main", "project_id": "7fd4f39320ac5690f2b47dcc0fac3f1644d3be5041ad1a70c2d99938be2780f1", "request_id": "ase-harmonic-thermochemistry"}}
