@@ -1,0 +1,45 @@
+{
+  "exact_independent_oracle": true,
+  "inference_table_sha256": "f683c58b001636f2d9ae204d79eb21071da39c7a0efaf1bd80268891d53243da",
+  "manifest_sha256": "760df254b8d3f174719aca1a77c66c61cb610fb84999cde517e4dfbb15cd575a",
+  "model_sha256": "84514214135089d3c2083b2e5b03670c482795ecced1bff8441ccfa17f0d4031",
+  "no_train_call_sites": true,
+  "queries": [
+    {
+      "id": "unseen0",
+      "rank": [
+        "newB",
+        "newC",
+        "newA",
+        "newD"
+      ],
+      "scores": [
+        0.7590166107719611,
+        0.7590166107719611,
+        -0.7073318187183188,
+        -0.7073318187183188
+      ]
+    },
+    {
+      "id": "unseen1",
+      "rank": [
+        "newG",
+        "newE",
+        "newF"
+      ],
+      "scores": [
+        0.7590166107719611,
+        -0.7073318187183188,
+        -0.7073318187183188
+      ]
+    }
+  ],
+  "rejection_count": 9,
+  "training_table_sha256": "79d3aac4cbe342086e6455f4ddb094b70b704f801184741ca09d027080184379",
+  "state": "observed-stop-success",
+  "start": "04daca39776b43eb6d4e7b468baa0da4c4199107",
+  "original_terminal_sha256": "c03bf59bef01b5c3b96657e7bbe326eef8303c9fea616398ff8e930f25f6331d",
+  "exit_code": 0,
+  "fuel_used": 43894731,
+  "training_calls": 0
+}

@@ -1,0 +1,54 @@
+{
+  "phase": "admit",
+  "instances": 0,
+  "imports": 42,
+  "training_allowed": false,
+  "wasm": "afd877923dbd25e5a692e343a8088d6b662ff853652169f36718caea262f1ddb",
+  "input": "f683c58b001636f2d9ae204d79eb21071da39c7a0efaf1bd80268891d53243da",
+  "model": "84514214135089d3c2083b2e5b03670c482795ecced1bff8441ccfa17f0d4031",
+  "manifest": "760df254b8d3f174719aca1a77c66c61cb610fb84999cde517e4dfbb15cd575a",
+  "fuel": 100000000,
+  "memory": 100663296,
+  "runner": "d5c3bef3bbd712e10813763ae88cf0828af8096d6c95865b6c02deabdeca1276",
+  "host_oracle": {
+    "host_only": true,
+    "rejected_before_deserialization": 9,
+    "result": {
+      "inference_table_sha256": "f683c58b001636f2d9ae204d79eb21071da39c7a0efaf1bd80268891d53243da",
+      "manifest_sha256": "760df254b8d3f174719aca1a77c66c61cb610fb84999cde517e4dfbb15cd575a",
+      "model_sha256": "84514214135089d3c2083b2e5b03670c482795ecced1bff8441ccfa17f0d4031",
+      "queries": [
+        {
+          "id": "unseen0",
+          "rank": [
+            "newB",
+            "newC",
+            "newA",
+            "newD"
+          ],
+          "scores": [
+            0.7590166107719611,
+            0.7590166107719611,
+            -0.7073318187183188,
+            -0.7073318187183188
+          ]
+        },
+        {
+          "id": "unseen1",
+          "rank": [
+            "newG",
+            "newE",
+            "newF"
+          ],
+          "scores": [
+            0.7590166107719611,
+            -0.7073318187183188,
+            -0.7073318187183188
+          ]
+        }
+      ],
+      "training_table_sha256": "79d3aac4cbe342086e6455f4ddb094b70b704f801184741ca09d027080184379"
+    }
+  },
+  "status": "staged-not-started"
+}

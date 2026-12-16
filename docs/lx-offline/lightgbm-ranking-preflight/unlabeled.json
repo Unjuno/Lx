@@ -1,0 +1,1 @@
+{"schema":"lx-lightgbm-lambdarank-inference-v1","columns":["x"],"queries":[{"id":"unseen0","rows":[{"doc":"newA","features":[0.75]},{"doc":"newB","features":[-2]},{"doc":"newC","features":[-0.5]},{"doc":"newD","features":[2.5]}]},{"id":"unseen1","rows":[{"doc":"newE","features":[0.25]},{"doc":"newF","features":[4]},{"doc":"newG","features":[-1]}]}]}
