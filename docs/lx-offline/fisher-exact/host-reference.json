@@ -1,0 +1,51 @@
+{
+  "host_fixture": {
+    "scipy": "1.17.0",
+    "cases": [
+      {
+        "id": "legacy-two",
+        "reference_p": "41/14858",
+        "max_error": 9.696969696969698e-19
+      },
+      {
+        "id": "legacy-less",
+        "reference_p": "41/29716",
+        "max_error": 9.696969696969698e-19
+      },
+      {
+        "id": "legacy-greater",
+        "reference_p": "29715/29716",
+        "max_error": 5.895813703055593e-18
+      },
+      {
+        "id": "zero-cross",
+        "reference_p": "1/31824",
+        "max_error": 3.296128707893414e-21
+      },
+      {
+        "id": "zero-diagonal",
+        "reference_p": "1/24310",
+        "max_error": 3.1941587823940765e-21
+      },
+      {
+        "id": "empty-margin",
+        "reference_p": "1",
+        "max_error": 0
+      },
+      {
+        "id": "equal-two-modes",
+        "reference_p": "1",
+        "max_error": 0
+      },
+      {
+        "id": "upper-tail",
+        "reference_p": "5/29716",
+        "max_error": 2.0931484722035266e-20
+      }
+    ]
+  },
+  "exhaustive": 1875,
+  "max_exhaustive_error": 3.333333333333333e-16,
+  "input_rejects": 4,
+  "rxc_rejected": true
+}

@@ -1,0 +1,23 @@
+{
+  "case_ids": [
+    "legacy-two",
+    "legacy-less",
+    "legacy-greater",
+    "zero-cross",
+    "zero-diagonal",
+    "empty-margin",
+    "equal-two-modes",
+    "upper-tail"
+  ],
+  "entry_module": "lx_integration_entry",
+  "entry_sha256": "513ed9305222953c94c9fc324135dc95c5bd529ebe496385481054c6d63552b7",
+  "input_bytes": 1561,
+  "input_sha256": "96e5316ddcceeb5114095956bbbc275bb8dc306fa4aef50e4ed41c065ae16cc2",
+  "oracle_sha256": "31739f3c316cd092a0ec7c300fc0e4aa633d681c3b5564be97a202093abaa7bc",
+  "project_bytes": 5059,
+  "project_id": "1c98187f97aadc306ca70a6100c48635194f25b2be0c0ff1477c3722b4d0dfd2",
+  "request_id": "public-v38-fisher-exact-once",
+  "runtime_build": "73bae4458247246ca767870e7aefbded8ce12737e2c7ed93784dcbe92c894a17",
+  "schema": "lx.parameterized-project/v1",
+  "workload_sha256": "c4f458d0924bc4a26383207c7cabe097e032dc93b67fbf5d36c526ba4f38d394"
+}
