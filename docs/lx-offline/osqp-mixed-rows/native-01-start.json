@@ -1,0 +1,34 @@
+{
+  "phase": "START",
+  "time": "2026-12-16T06:24:29.775Z",
+  "source": "99b668a40076ae260e2a75211318011671e5dd1c",
+  "preflight": "MemAvailable:    5207928 kB\nFilesystem     1M-blocks  Used Available Use% Mounted on\n/dev/vdb           19987 17378      1569  92% /workspace\nd872c46f12992ff77f15f2eff478647526a217e28b5b0b938b07aef3ac697c3c  libosqp-qdldl.a\n1e7326c61914eeb84a8f73062f3e4f5ca0e17bb47fea5b0143605d9b59085cbb  generated/osqp_configure.h\n426202a7282fb76ae9f87ceab4a3d5cd2ffdffe47ede6e0f272485c41af0ff79  generated/qdldl_types.h\n144db8f98b3e5f5214ade27b7d1491c196620ff9e41d4af6a0a4b443f872c9f4  generated/qdldl_version.h\n",
+  "pins": "C/source/fixture/frame d5d25ddbf7789048d4b6235a09e5de5c44027ff5f9b9d158c3ecbca530859ffd da58589bab4704d7b1d4364d1c94555d2a429985543cfde49ead9a02270c47fc 714bfde127125af724fef9008142606f7136b3fb03c529ec422a1b70be0bea5d e0b6dee84351d2b06a551e755937bcda95d9e42210de0207bf39b6f6d681af63",
+  "compile": [
+    "--target=wasm32-wasip1",
+    "-Oz",
+    "-std=c11",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-DNTIMER",
+    "-DNPRINT",
+    "-fno-color-diagnostics",
+    "-Igenerated",
+    "-Iosqp/include/public",
+    "-Iosqp/include/private",
+    "-Iosqp/algebra/builtin",
+    "-Iosqp/algebra/_common",
+    "-Iosqp/algebra/_common/lin_sys/qdldl",
+    "-Iosqp/algebra/_common/lin_sys/qdldl/amd/include",
+    "-Iqdldl/include"
+  ],
+  "link": [
+    "-lm",
+    "-Wl,--gc-sections",
+    "-Wl,--strip-all",
+    "-Wl,--max-memory=100663296"
+  ],
+  "wall": 120,
+  "slot": "sole serial native, 4GiB memory including 1GiB reserve, 512MiB scratch; no guest",
+  "admission": "original eight WASI imports plus fd_read only, authenticated pipe only; module cap 128KiB; memory private wasm32 8 initial or less, exact max 1536; zero start sections"
+}
