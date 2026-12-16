@@ -1,0 +1,50 @@
+{
+  "bundle_sha256": "7c340c1d09194d7121e302ec936ca57d27be356b45c7161a4d99284210fd7b4a",
+  "certificate": {
+    "cases": [
+      {
+        "eigenvalues": [
+          "9/2",
+          "3",
+          "3/2"
+        ],
+        "id": "translated-distinct",
+        "max_error": 1e-15,
+        "status": "unique-top"
+      },
+      {
+        "eigenvalues": [
+          "18/5",
+          "18/5",
+          "9/5"
+        ],
+        "id": "tied-top",
+        "max_error": 8e-16,
+        "status": "ambiguous-top"
+      },
+      {
+        "eigenvalues": [
+          "9",
+          "0",
+          "0"
+        ],
+        "id": "rank-one",
+        "max_error": 5e-15,
+        "status": "unique-top"
+      },
+      {
+        "eigenvalues": [
+          "0",
+          "0",
+          "0"
+        ],
+        "id": "zero-variance",
+        "max_error": 0,
+        "status": "zero-variance"
+      }
+    ],
+    "numpy": "2.3.5"
+  },
+  "scope": "simulated envelope, genuine host NumPy numeric outputs; not a WASI terminal",
+  "stdout_bytes": 1796
+}

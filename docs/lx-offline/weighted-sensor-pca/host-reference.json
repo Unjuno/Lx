@@ -1,0 +1,60 @@
+{
+  "certificate": {
+    "cases": [
+      {
+        "eigenvalues": [
+          "9/2",
+          "3",
+          "3/2"
+        ],
+        "id": "translated-distinct",
+        "max_error": 8.881784197001252e-16,
+        "status": "unique-top"
+      },
+      {
+        "eigenvalues": [
+          "18/5",
+          "18/5",
+          "9/5"
+        ],
+        "id": "tied-top",
+        "max_error": 8.437694987151189e-16,
+        "status": "ambiguous-top"
+      },
+      {
+        "eigenvalues": [
+          "9",
+          "0",
+          "0"
+        ],
+        "id": "rank-one",
+        "max_error": 5.329070518200751e-15,
+        "status": "unique-top"
+      },
+      {
+        "eigenvalues": [
+          "0",
+          "0",
+          "0"
+        ],
+        "id": "zero-variance",
+        "max_error": 0,
+        "status": "zero-variance"
+      }
+    ],
+    "numpy": "2.3.5"
+  },
+  "refusals": [
+    "negative-weight",
+    "underflow-weight",
+    "only-one-positive",
+    "boolean",
+    "bad-shape",
+    "nonfinite"
+  ],
+  "scope": "host only; fault outcomes injected, not genuine eigensolver events",
+  "simulated": [
+    "spectral-failure",
+    "non-psd"
+  ]
+}
