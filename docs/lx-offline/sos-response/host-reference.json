@@ -1,0 +1,43 @@
+{
+  "host": "1.17.0",
+  "function": "scipy.signal._filter_design",
+  "guest_instances": 0,
+  "cases": {
+    "near-unit": {
+      "max_abs": 1.9344362220869775e-12,
+      "max_scaled_error": 2.896810463157325e-12,
+      "max_freq_hz": 0,
+      "pole_radius": "0.99609375"
+    },
+    "cascade": {
+      "max_abs": 4.937378877985106e-16,
+      "max_scaled_error": 4.930272086237477e-16,
+      "max_freq_hz": 0,
+      "pole_radius": "0.5"
+    },
+    "reciprocal-gain": {
+      "max_abs": 4.937378877985106e-16,
+      "max_scaled_error": 4.930272086237477e-16,
+      "max_freq_hz": 0,
+      "pole_radius": "0.5"
+    },
+    "reordered": {
+      "max_abs": 4.950308837266852e-16,
+      "max_scaled_error": 4.87713576009089e-16,
+      "max_freq_hz": 0,
+      "pole_radius": "0.5"
+    },
+    "sample-rate-scaled": {
+      "max_abs": 4.937378877985106e-16,
+      "max_scaled_error": 8.244364836849829e-16,
+      "max_freq_hz": 3.637978807091713e-12,
+      "pole_radius": "0.5"
+    }
+  },
+  "metamorphic_error": {
+    "reciprocal-gain": 0,
+    "reordered": 1.3877787807814457e-17,
+    "sample-rate-scaled": 1.1236938283130691e-16
+  },
+  "refusals": 5
+}
