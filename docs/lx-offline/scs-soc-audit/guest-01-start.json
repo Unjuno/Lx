@@ -1,0 +1,42 @@
+{
+  "phase": "START",
+  "attempt": "scs-radius-pr133-guest01",
+  "time": "2026-12-16T06:46:10.932Z",
+  "source": "4f6d9e454c666188b638902fe9c04487ae1ae820",
+  "native_terminal": "5a3338a24133e0eeb202413bb34681c496f4be60",
+  "host_test": "verify_radius 8028859f832f3387d3d50d9f78345374d943ca1b34c074c4435e975a14bd97f4\nrun_radius_once 9f481a14adbed610ee2029f02cf0d9f004663eb970a63d6670377eaf9268cc3d\nPASS no stdin, both stream overflow, wall timeout, exact rational SOC witness\n{\"sha\":\"50ebee9aaa7bc152a1fe42322f2fe67439701989b0ba607a796f2fefc5fdc530\",\"bytes\":84703,\"imports\":[\"clock_time_get\",\"fd_close\",\"fd_fdstat_get\",\"fd_seek\",\"fd_write\",\"proc_exit\"],\"exports\":[{\"name\":\"memory\",\"kind\":\"memory\"},{\"name\":\"_start\",\"kind\":\"function\"}],\"memoryPages\":[2,1536],\"startSection\":false,\"guestInstances\":0}\n64dae1cf5080f3435ed4a06af7a371f9501f4bb459c6af081b28f3a627bf0bf7  l1-runner-poc/ml-wasi-preflight/upstream-src/build/tools/wasmtime-v51.0.0-x86_64-linux/wasmtime\nMemAvailable:    5348016 kB\nFilesystem     1M-blocks  Used Available Use% Mounted on\n/dev/vdb           19987 17498      1450  93% /workspace\n",
+  "preflight": "{\"sha\":\"50ebee9aaa7bc152a1fe42322f2fe67439701989b0ba607a796f2fefc5fdc530\",\"bytes\":84703,\"imports\":[\"clock_time_get\",\"fd_close\",\"fd_fdstat_get\",\"fd_seek\",\"fd_write\",\"proc_exit\"],\"exports\":[{\"name\":\"memory\",\"kind\":\"memory\"},{\"name\":\"_start\",\"kind\":\"function\"}],\"memoryPages\":[2,1536],\"startSection\":false,\"guestInstances\":0}\n64dae1cf5080f3435ed4a06af7a371f9501f4bb459c6af081b28f3a627bf0bf7  l1-runner-poc/ml-wasi-preflight/upstream-src/build/tools/wasmtime-v51.0.0-x86_64-linux/wasmtime\nMemAvailable:    5279960 kB\nFilesystem     1M-blocks  Used Available Use% Mounted on\n/dev/vdb           19987 17498      1450  93% /workspace\n",
+  "options": [
+    "-C",
+    "cache=n,parallel-compilation=n",
+    "-W",
+    "fuel=650000000,timeout=20s,max-memory-size=100663296,threads=n,memory64=n,multi-memory=n,shared-memory=n",
+    "-S",
+    "inherit-network=n,allow-ip-name-lookup=n,tcp=n,udp=n,threads=n,inherit-env=n,inherit-stdin=n,preview0=n,max-io-size=2000"
+  ],
+  "wall": 20,
+  "per_stream_bytes": 2000,
+  "expected": {
+    "x": [
+      5,
+      3,
+      4
+    ],
+    "s": [
+      0,
+      0,
+      5,
+      3,
+      4
+    ],
+    "dual": [
+      "-3/5",
+      "-4/5",
+      1,
+      "-3/5",
+      "-4/5"
+    ],
+    "primal": 5,
+    "dual_bound": 5
+  }
+}
