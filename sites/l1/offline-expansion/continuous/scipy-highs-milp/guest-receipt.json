@@ -1,0 +1,52 @@
+{
+  "scope": "Offline LX, one WASI instance; original SciPy 1.18.1 with vendored HiGHS 1.12.0. Not standalone highspy or Sites.",
+  "wasm_sha256": "7109a7980aa3450683b28132254628c9957e6d28a7665448d95e8204692a07b6",
+  "stdlib_sha256": "94cc47c737de59e47c282ef0dfd2e9670de01b0641a39cb283cf980c63b8b0ff",
+  "fixture_sha256": "1dbc24524fe224014dcd9478a8d760866c6d38d6e81d05f7847110d67cf8f6d7",
+  "oracle_sha256": "b5e16176f9dce56682064926a3dacc55a85838c5c4be7dde16c03c261302956e",
+  "runner_sha256": "40a0ca35bd1d202a35ba33c3a4db67958adea744fccc2de8a270636937934628",
+  "fixture_commit": "33b1a476f7b648df9f250da19aaeb3f35ea6cc38",
+  "start_utc": "2026-12-16T00:46:50.926Z",
+  "terminal_utc": "2026-12-16T00:46:54.678Z",
+  "original_started_sha256": "e0f5983ff973544e76afa79b159d70adf8bdd1d11803f108e44f67b63973aa47",
+  "original_terminal_sha256": "b5e51d7b5a2b1d17a8e5090d73286b67f4382ca15890d36d5ccf3744d312cd0e",
+  "guest_instances": 1,
+  "exit_code": 0,
+  "stderr": "",
+  "trap": null,
+  "memory_cap_mib": 96,
+  "fuel": {
+    "used": 381043239,
+    "cap": 650000000
+  },
+  "elapsed_ms": 3681.019527,
+  "threads": 1,
+  "loaded_providers": [
+    "scipy.optimize._highspy._core",
+    "scipy.optimize._highspy._highs_options"
+  ],
+  "cases": {
+    "integer": {
+      "x": [
+        2,
+        0
+      ],
+      "minimum": -6,
+      "status": 0
+    },
+    "continuous": {
+      "x": [
+        1.3333333333333335,
+        1.3333333333333333
+      ],
+      "minimum": -6.666666666666666,
+      "status": 0
+    }
+  },
+  "oracle": {
+    "exit": 0,
+    "verified_cases": 2,
+    "continuous_bound": "-20/3"
+  },
+  "notes": "The original journal hashes identify worker observations; this file is a sanitized summary, not a byte copy. The expected SciPy notice about forwarding threads was captured in JSON, not stderr."
+}
