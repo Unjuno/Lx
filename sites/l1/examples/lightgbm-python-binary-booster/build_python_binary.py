@@ -22,7 +22,7 @@ LINKER = "ec1daef61bc84256bf7c4a8491b3ea9abcc7163d9aaf6aa8e8bc6faa18f99043"
 PYCONFIG = "cd3cc769fbf9af8c64e327b6f0e24fb24ea44e375a047a661ae606b2b3ed2456"
 PYTHON_H = "16a0a81c86d9483bab034b94686cdba00ce49ed7332e6409ce7177382b4516c5"
 SOURCES = {"lx_lightgbm.cc":"07712fb3d8871b5ff7af76a6f41e7847f1ce5fa4d7d937a167f48b6c589f8af8",
-           "serial_model_gate.hpp":"a354319fa1b1ee39824effff321632b9584024e5d1511d7d7ad95214f5d1dd5d"}
+           "serial_model_gate.hpp":"6e66d56a35b4025f7bc6f7cc9bc43f8ec7101464eccd2d8745ba778dbfdffa77"}
 NATIVE = {
   "booster-provider-object-link-20261216T0104Z/serial_network_wasip1.o": "90b9ec88cb85467fc74e59a7a4ee305c85541ba2d23ff79e1b2561d8c0a41134",
   "c-api-provider-20261216T0058Z/c_api.o": "55d2ced0d41e0bdd5e825293b386bc47034a9d3d1024277e5226572ebd8bff29",

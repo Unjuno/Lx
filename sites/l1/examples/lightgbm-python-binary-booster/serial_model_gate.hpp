@@ -117,14 +117,14 @@ struct Shape {
   }
 };
 
-inline bool Thresholds(View* in,int n,Objective objective) {
-  View values;
-  return field(in,"threshold",&values) && tokens(values,n,[&](View v,int) {
+inline bool Thresholds(View values,int n,Objective objective,
+                       const std::array<int,leaves_max-1>& decisions) {
+  return tokens(values,n,[&](View v,int i) {
     if (real(v,-1e30,1e30)) return true;
-    // Upstream encodes an infinite split threshold using +/-1e300.
-    // Accept only those exact finite sentinels in the NaN-enabled binary profile.
-    return objective==Objective::binary &&
-           (real(v,1e300,1e300) || real(v,-1e300,-1e300));
+    // Tree::ToString retains the final finite-bin's +inf upper bound when
+    // a numerical split sends all bounded finite values left, and NaN right.
+    // 8 = numeric, MissingType::NaN, default right; retain only this spelling.
+    return objective==Objective::binary && decisions[i]==8 && v=="inf";
   });
 }
 inline bool tree(View block,int dimensions,int index,Objective objective) {
@@ -136,10 +136,12 @@ inline bool tree(View block,int dimensions,int index,Objective objective) {
   const int n=leaves-1;
   Shape shape{leaves};
   std::array<int,leaves_max-1> decisions{};
+  View thresholds;
   if (!Ints(&block,"split_feature",n,0,dimensions-1) ||
       !Reals(&block,"split_gain",n,0,large) ||
-      !Thresholds(&block,n,objective) ||
+      !field(&block,"threshold",&thresholds) ||
       !Ints(&block,"decision_type",n,0,10,decisions.data()) ||
+      !Thresholds(thresholds,n,objective,decisions) ||
       !Ints(&block,"left_child",n,-leaves,n-1,shape.left.data()) ||
       !Ints(&block,"right_child",n,-leaves,n-1,shape.right.data()) ||
       !Reals(&block,"leaf_value",leaves,-large,large) ||
