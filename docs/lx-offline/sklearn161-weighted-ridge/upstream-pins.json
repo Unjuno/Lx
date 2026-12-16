@@ -1,0 +1,12 @@
+{
+  "sklearn/linear_model/_base.py": {
+    "version": "1.6.1",
+    "git_blob": "bb71cbe9ed55059fa78bd21022d6b1f907553d59",
+    "sha256": "f3729484955da08ed16eff5e6a4c59da11ae23c774dc9f770db9ffb79667f5e1"
+  },
+  "sklearn/linear_model/_ridge.py": {
+    "version": "1.6.1",
+    "git_blob": "9a94ba1caec1cc84814f94d6b84546d538db001b",
+    "sha256": "49cd5b5818f983d177ba0893428aaea9274ba720f017db3c43c99886b53f9dbb"
+  }
+}
