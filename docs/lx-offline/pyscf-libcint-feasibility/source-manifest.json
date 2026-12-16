@@ -1,0 +1,285 @@
+{
+  "commit": "f2331dfb3f95696d07b176fc285d9adcb6490956",
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "blob": "71d68676ccdec1512e50fd0b07ca5870589f03ba"
+    },
+    {
+      "path": "LICENSE",
+      "blob": "040785926648ad892084081efe3ecb1495dcd782"
+    },
+    {
+      "path": "cmake/FindQUADMATH.cmake",
+      "blob": "df886f4c572cb2d1dc685a55c875718012ef4f41"
+    },
+    {
+      "path": "include/cint.h.in",
+      "blob": "fd9cf74b0ad23dcb92f0b2c98a15e854597f4405"
+    },
+    {
+      "path": "include/cint_funcs.h",
+      "blob": "9d65fb212dc3668cbf8ec4587e83059191dbdcda"
+    },
+    {
+      "path": "src/autocode/breit1.c",
+      "blob": "2ef743d4c9b02b3c486d1d51b46fabde6852b8a3"
+    },
+    {
+      "path": "src/autocode/deriv3.c",
+      "blob": "648109507c53fbb0019ca2d21f47e016fba1991d"
+    },
+    {
+      "path": "src/autocode/deriv4.c",
+      "blob": "4fe23bffe8e946eb873bd741d6737917e1cce632"
+    },
+    {
+      "path": "src/autocode/dkb.c",
+      "blob": "939ecef5f8de7cccaed474defae716674d454520"
+    },
+    {
+      "path": "src/autocode/gaunt1.c",
+      "blob": "fc8d38171bb16342079a7260430ed06e828336f8"
+    },
+    {
+      "path": "src/autocode/grad1.c",
+      "blob": "5143959515c65d96bd58a60ce62d3a1906adadbb"
+    },
+    {
+      "path": "src/autocode/grad2.c",
+      "blob": "0141f88937649ffd7f505d2dc3b72864f24068d7"
+    },
+    {
+      "path": "src/autocode/hess.c",
+      "blob": "c7d3f789a44563b68fdadf91510ddc6ea4b10a93"
+    },
+    {
+      "path": "src/autocode/int1e_grids1.c",
+      "blob": "d2b8aef6e1ed86152d9bf7fc385ac46c08919e70"
+    },
+    {
+      "path": "src/autocode/int3c1e.c",
+      "blob": "9065c86027fdd43ae649087f554d5991669dc421"
+    },
+    {
+      "path": "src/autocode/int3c2e.c",
+      "blob": "efab7af5b2f59b5ed20417109572a35226462981"
+    },
+    {
+      "path": "src/autocode/intor1.c",
+      "blob": "b1ed08b23a9d47936547a5808dc3f1dc9d2e02c6"
+    },
+    {
+      "path": "src/autocode/intor2.c",
+      "blob": "5e0547841fd1ae8fc7460563db91346eac17a7ce"
+    },
+    {
+      "path": "src/autocode/intor3.c",
+      "blob": "54f9292f99909865a7f4d25ad6c23f19362f445e"
+    },
+    {
+      "path": "src/autocode/intor4.c",
+      "blob": "c2e797c227dde291b9cd5fe8c833d74931154658"
+    },
+    {
+      "path": "src/autocode/lresc.c",
+      "blob": "012587a430cf0a3ffbce83206947f0deb63942d3"
+    },
+    {
+      "path": "src/breit.c",
+      "blob": "5667017143076e4c56588de517b82a9a11021a21"
+    },
+    {
+      "path": "src/c2f.c",
+      "blob": "5b19da1be64d23ed10a8be666fc2f1872987a674"
+    },
+    {
+      "path": "src/c2f.h",
+      "blob": "29536898f15f21a52f52c3cb61213a812d5ac9ad"
+    },
+    {
+      "path": "src/cart2sph.c",
+      "blob": "9aa5ad1285ecdf4238c12e871fbcae2bb687fafb"
+    },
+    {
+      "path": "src/cart2sph.h",
+      "blob": "707a1a637768d1fd39acc8051e5f7e2872287fe5"
+    },
+    {
+      "path": "src/cint1e.c",
+      "blob": "fbdfb7bae8d08074b9e922ccca86d110830bfd8e"
+    },
+    {
+      "path": "src/cint1e.h",
+      "blob": "c374766e5a5570b9ff04a25e0ab5caf05c5fb6f7"
+    },
+    {
+      "path": "src/cint1e_a.c",
+      "blob": "cb15032113db94906e2e7553a278438c7a255fe9"
+    },
+    {
+      "path": "src/cint1e_grids.c",
+      "blob": "15075b9e287b2b1762f49e343da19b0fc3995207"
+    },
+    {
+      "path": "src/cint2c2e.c",
+      "blob": "1ea1f5374574a5c32c1a1889f6f3b4a292432a48"
+    },
+    {
+      "path": "src/cint2e.c",
+      "blob": "33bb5ff52a0dcb1db9b42b1d13c43fbee1b185bd"
+    },
+    {
+      "path": "src/cint2e.h",
+      "blob": "ec026299b84a4ec60a3a81626cdc71a7f61299dc"
+    },
+    {
+      "path": "src/cint2e_f12.c",
+      "blob": "1ded897367c9f0f79e81fef05f375295db67aae4"
+    },
+    {
+      "path": "src/cint3c1e.c",
+      "blob": "1a1f5a2d1fd3ce47fa6cb20d83484bf8c1e5a679"
+    },
+    {
+      "path": "src/cint3c1e_a.c",
+      "blob": "2a07db5551062e1964d98066b609d8513975f033"
+    },
+    {
+      "path": "src/cint3c2e.c",
+      "blob": "8b12b046b042a176791502d49cfe819e0a34c952"
+    },
+    {
+      "path": "src/cint4c1e.c",
+      "blob": "98d648df7d746e833488ceb5996ab098a2b7718a"
+    },
+    {
+      "path": "src/cint_bas.c",
+      "blob": "61d8b8fb385c56ee46d916be0b12046c71e01c32"
+    },
+    {
+      "path": "src/cint_bas.h",
+      "blob": "ac9eac56c62dee9c3832503ed561db49285cc654"
+    },
+    {
+      "path": "src/config.h.in",
+      "blob": "02e84f704b05a8dcafb8705900d316c1a4726a52"
+    },
+    {
+      "path": "src/eigh.c",
+      "blob": "8cbfe6d9d922ef2db279bf3d46a5fe217f0ea539"
+    },
+    {
+      "path": "src/fblas.c",
+      "blob": "75cb4a30c4850e179b992e1b6711b5ad7d58c945"
+    },
+    {
+      "path": "src/fblas.h",
+      "blob": "24541914f23539f4831ee81c1a15ae9e9de0b708"
+    },
+    {
+      "path": "src/find_roots.c",
+      "blob": "9db13577b5d9898048659eff4c113ccd50574d9c"
+    },
+    {
+      "path": "src/fmt.c",
+      "blob": "0ce47dcdcf3de8e36315a6ec31645e89c26bcf37"
+    },
+    {
+      "path": "src/g1e.c",
+      "blob": "112b783abc10eec80c96be75b433d8c1fca3f3e4"
+    },
+    {
+      "path": "src/g1e.h",
+      "blob": "fcd3f179c8dc7a581c19839bc3fea9c02b1501b1"
+    },
+    {
+      "path": "src/g1e_grids.c",
+      "blob": "8721c78946af3386036fe25f31f8a2494c80ddcc"
+    },
+    {
+      "path": "src/g1e_grids.h",
+      "blob": "1ed4c4866994dabc5bf9de90fd845dfd2b521ec8"
+    },
+    {
+      "path": "src/g2c2e.c",
+      "blob": "1ba07f51fb749d2d2fde7cdb58283c881d04d225"
+    },
+    {
+      "path": "src/g2e.c",
+      "blob": "fce2c18610cad44ab6ad2b7eef1431e443ea1bf7"
+    },
+    {
+      "path": "src/g2e.h",
+      "blob": "49ae622017db7abda2c0e99682193bfe4c06123a"
+    },
+    {
+      "path": "src/g2e_f12.c",
+      "blob": "fcc892f53485614750f08a6221c2ba8a310cc413"
+    },
+    {
+      "path": "src/g3c1e.c",
+      "blob": "6ab5eefb81d665173059c3c5429f104302199d6d"
+    },
+    {
+      "path": "src/g3c1e.h",
+      "blob": "8c58cfeeccfcf6e1891612307dd39154ca384968"
+    },
+    {
+      "path": "src/g3c2e.c",
+      "blob": "57473fdc38bba2e21be361f8470f9d376877dc03"
+    },
+    {
+      "path": "src/g4c1e.c",
+      "blob": "a2971d151c89d1a3ea896e2132180ea69cf2ce64"
+    },
+    {
+      "path": "src/gout2e_simd.c",
+      "blob": "9e05689a85cb0f17d789f453d5c3fdd3ef596d68"
+    },
+    {
+      "path": "src/misc.c",
+      "blob": "c411bed8a49b473c94ab27c1e1f5ca26de3aa798"
+    },
+    {
+      "path": "src/misc.h",
+      "blob": "0cc80395cd41762e82050e4e7b7ddac4ba069bd3"
+    },
+    {
+      "path": "src/optimizer.c",
+      "blob": "3baf843a406c0d95073075ea932a241eaaa7c023"
+    },
+    {
+      "path": "src/optimizer.h",
+      "blob": "495dae4de8a683b0814b1fae463b5b2e5f4756fb"
+    },
+    {
+      "path": "src/polyfits.c",
+      "blob": "e8d7584617fafb8049c76a6710f6664cb86b3534"
+    },
+    {
+      "path": "src/roots_for_x0.dat",
+      "blob": "98c10bedab2c76e79ec583bc19a04499c4eabc50"
+    },
+    {
+      "path": "src/rys_roots.c",
+      "blob": "45cf7c8c3ab64c152cc8e5ae635597f96dd0ffbb"
+    },
+    {
+      "path": "src/rys_roots.h",
+      "blob": "76a3b33ca00feb18d118c6e229b12e2a14e7411f"
+    },
+    {
+      "path": "src/rys_wheeler.c",
+      "blob": "04a65d237aac7fbd9ec05180425a5fb88da72c8b"
+    },
+    {
+      "path": "src/sr_rys_polyfits.c",
+      "blob": "243d7965a6f6029bec9d117febde51fdc8d4bc8c"
+    },
+    {
+      "path": "src/stg_roots.c",
+      "blob": "abb8427975eb6395869d5927caa73c4487a25ca2"
+    }
+  ]
+}

@@ -1,0 +1,804 @@
+{
+  "commit": "f2331dfb3f95696d07b176fc285d9adcb6490956",
+  "tree": "ec4bf64e38895847f4c739bad18f2659862f5631",
+  "files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "mode": "100644",
+      "sha": "18455e00b5b20ff9a3d20991ce086652d16db7ee",
+      "size": 1216
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "sha": "427a587b1437ff77f2b239491753e9561cb779c6",
+      "size": 70
+    },
+    {
+      "path": ".travis.yml",
+      "mode": "100644",
+      "sha": "5ac1b305297adcf663d5c77eade353f359059efb",
+      "size": 842
+    },
+    {
+      "path": "AUTHORS",
+      "mode": "100644",
+      "sha": "646e0388ba2911412ee80d00f396b3c0d76b8ce0",
+      "size": 35
+    },
+    {
+      "path": "CMakeLists.txt",
+      "mode": "100644",
+      "sha": "71d68676ccdec1512e50fd0b07ca5870589f03ba",
+      "size": 8022
+    },
+    {
+      "path": "ChangeLog",
+      "mode": "100644",
+      "sha": "c32ad295a083b609add3f86c7f07686b23c0fbd1",
+      "size": 11535
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "sha": "040785926648ad892084081efe3ecb1495dcd782",
+      "size": 1289
+    },
+    {
+      "path": "README.rst",
+      "mode": "100644",
+      "sha": "ed06f66d806530239a92b3da34f0526fd36f311e",
+      "size": 8422
+    },
+    {
+      "path": "cmake/FindQUADMATH.cmake",
+      "mode": "100644",
+      "sha": "df886f4c572cb2d1dc685a55c875718012ef4f41",
+      "size": 388
+    },
+    {
+      "path": "doc/compile.sh",
+      "mode": "100644",
+      "sha": "c40d6e0973ac0f5117e1206bb1f0c8eb43888142",
+      "size": 101
+    },
+    {
+      "path": "doc/libcint.CPack.txt",
+      "mode": "100644",
+      "sha": "0150241b4f7525c88fabb9aa68c4e305d3a12346",
+      "size": 209
+    },
+    {
+      "path": "doc/program_ref.pdf",
+      "mode": "100644",
+      "sha": "a1bc3a85daa18cb73760357e25a3d8d7d8d7f0b9",
+      "size": 208054
+    },
+    {
+      "path": "doc/program_ref.tex",
+      "mode": "100644",
+      "sha": "812250fcb0a2a1022516d64141f0996521793df9",
+      "size": 21146
+    },
+    {
+      "path": "doc/program_ref.txt",
+      "mode": "100644",
+      "sha": "3ec3a47ff6f11cb8566de9268569184ac25ccddd",
+      "size": 15292
+    },
+    {
+      "path": "examples/CMakeLists.txt",
+      "mode": "100644",
+      "sha": "bdc72602732161b0b3be0be6b85394a4f0aebd55",
+      "size": 996
+    },
+    {
+      "path": "examples/c_call_cartesian.c",
+      "mode": "100644",
+      "sha": "8f5c3133e0a191c1dba22cb1a64cd584e833053e",
+      "size": 5630
+    },
+    {
+      "path": "examples/c_call_spheric.c",
+      "mode": "100644",
+      "sha": "d76a01a5a0311f7da8eaca2491063abc7f9abacc",
+      "size": 5650
+    },
+    {
+      "path": "examples/c_call_spinor.c",
+      "mode": "100644",
+      "sha": "3237d7728bd3c8cbf6b24ba41c4db0b34d5dd512",
+      "size": 6067
+    },
+    {
+      "path": "examples/fortran_call_cartesian.F90",
+      "mode": "100644",
+      "sha": "66568c21bf3e402b414bcea5cb14a5222b25c9e8",
+      "size": 4843
+    },
+    {
+      "path": "examples/fortran_call_spheric.F90",
+      "mode": "100644",
+      "sha": "cb260bfec546e829e08312e0daeae3c110fa7791",
+      "size": 4860
+    },
+    {
+      "path": "examples/fortran_call_spinor.F90",
+      "mode": "100644",
+      "sha": "113bc7a4fef92bdaba530dbe52da483cd967b02b",
+      "size": 4387
+    },
+    {
+      "path": "examples/julia_call.jl",
+      "mode": "100644",
+      "sha": "b0eaf6e208c5352f197733b9f4077dda39a1302a",
+      "size": 3955
+    },
+    {
+      "path": "examples/python_call.py",
+      "mode": "100644",
+      "sha": "912ad2bd3551cff25af44480a62ca4db24d4e441",
+      "size": 2530
+    },
+    {
+      "path": "examples/python_call_with_pyscf.py",
+      "mode": "100644",
+      "sha": "70c65006829b5a1bc4a9fbe2a78fc96204d190e8",
+      "size": 731
+    },
+    {
+      "path": "examples/time_c2h6.c",
+      "mode": "100644",
+      "sha": "7b42af00103f799a94d25f4ecfec376e9ceddb29",
+      "size": 43624
+    },
+    {
+      "path": "examples/time_c60.c",
+      "mode": "100644",
+      "sha": "fc4864b0b58c44f33210119dcd5db42c3fa6b113",
+      "size": 13804
+    },
+    {
+      "path": "include/cint.h.in",
+      "mode": "100644",
+      "sha": "fd9cf74b0ad23dcb92f0b2c98a15e854597f4405",
+      "size": 9369
+    },
+    {
+      "path": "include/cint_funcs.h",
+      "mode": "100644",
+      "sha": "9d65fb212dc3668cbf8ec4587e83059191dbdcda",
+      "size": 45987
+    },
+    {
+      "path": "scripts/auto_intor.cl",
+      "mode": "100644",
+      "sha": "ad80afae2be70756bb8e47ef1056bdb6eafc6d5a",
+      "size": 12642
+    },
+    {
+      "path": "scripts/cart2sph.py",
+      "mode": "100644",
+      "sha": "8c7c84c6c30ad1e4330f69d6d23188acda691685",
+      "size": 9344
+    },
+    {
+      "path": "scripts/derivator.cl",
+      "mode": "100644",
+      "sha": "ad3916d1974cbb51ede711c226b04c55220263c1",
+      "size": 14015
+    },
+    {
+      "path": "scripts/erfc_tabulate.py",
+      "mode": "100644",
+      "sha": "c83fa4362a2a57e6baca888c192fde05e3f9b8fe",
+      "size": 2524
+    },
+    {
+      "path": "scripts/find_polyroots.py",
+      "mode": "100644",
+      "sha": "1d16cb52bc6659e8bd94441f571539d9038eb14f",
+      "size": 8079
+    },
+    {
+      "path": "scripts/gen-code.cl",
+      "mode": "100644",
+      "sha": "19157d46cf674171eb0e9b62da189e7ce71bb736",
+      "size": 68073
+    },
+    {
+      "path": "scripts/parser.cl",
+      "mode": "100644",
+      "sha": "a870f74c7beaae5e1a19e1f00f668699940cc6c3",
+      "size": 28534
+    },
+    {
+      "path": "scripts/rys_roots.py",
+      "mode": "100644",
+      "sha": "f0a0b4ce4ddb9e13a6c48ad1b12fc0d3831f0130",
+      "size": 6190
+    },
+    {
+      "path": "scripts/rys_tabulate.py",
+      "mode": "100644",
+      "sha": "d53ccc97b6a3873e0df44f95c7ffc5014934a749",
+      "size": 5402
+    },
+    {
+      "path": "scripts/rys_wheeler.py",
+      "mode": "100644",
+      "sha": "987316a52c4b7d0b62b7cb566fd7a7fb57a1d488",
+      "size": 10960
+    },
+    {
+      "path": "scripts/sr_rys_tabulate.py",
+      "mode": "100644",
+      "sha": "ebac576a3d62237ad268877be335f3df8a5483aa",
+      "size": 7259
+    },
+    {
+      "path": "scripts/sr_rys_tabulate1.py",
+      "mode": "100644",
+      "sha": "e9cead5b642bebb2c0b9ea4dcc8814ad8556736f",
+      "size": 6514
+    },
+    {
+      "path": "scripts/sr_rys_tabulate_error.py",
+      "mode": "100644",
+      "sha": "b9cd3e80c9fe6c56c86cae77337e27f03cfab53d",
+      "size": 3056
+    },
+    {
+      "path": "scripts/utility.cl",
+      "mode": "100644",
+      "sha": "c32c3ca6d6b40c0f00e0938b3be785993fb25544",
+      "size": 1068
+    },
+    {
+      "path": "src/autocode/breit1.c",
+      "mode": "100644",
+      "sha": "2ef743d4c9b02b3c486d1d51b46fabde6852b8a3",
+      "size": 74990
+    },
+    {
+      "path": "src/autocode/deriv3.c",
+      "mode": "100644",
+      "sha": "648109507c53fbb0019ca2d21f47e016fba1991d",
+      "size": 20282
+    },
+    {
+      "path": "src/autocode/deriv4.c",
+      "mode": "100644",
+      "sha": "4fe23bffe8e946eb873bd741d6737917e1cce632",
+      "size": 32503
+    },
+    {
+      "path": "src/autocode/dkb.c",
+      "mode": "100644",
+      "sha": "939ecef5f8de7cccaed474defae716674d454520",
+      "size": 39440
+    },
+    {
+      "path": "src/autocode/gaunt1.c",
+      "mode": "100644",
+      "sha": "fc8d38171bb16342079a7260430ed06e828336f8",
+      "size": 37050
+    },
+    {
+      "path": "src/autocode/grad1.c",
+      "mode": "100644",
+      "sha": "5143959515c65d96bd58a60ce62d3a1906adadbb",
+      "size": 33040
+    },
+    {
+      "path": "src/autocode/grad2.c",
+      "mode": "100644",
+      "sha": "0141f88937649ffd7f505d2dc3b72864f24068d7",
+      "size": 68898
+    },
+    {
+      "path": "src/autocode/hess.c",
+      "mode": "100644",
+      "sha": "c7d3f789a44563b68fdadf91510ddc6ea4b10a93",
+      "size": 138427
+    },
+    {
+      "path": "src/autocode/int1e_grids1.c",
+      "mode": "100644",
+      "sha": "d2b8aef6e1ed86152d9bf7fc385ac46c08919e70",
+      "size": 16213
+    },
+    {
+      "path": "src/autocode/int3c1e.c",
+      "mode": "100644",
+      "sha": "9065c86027fdd43ae649087f554d5991669dc421",
+      "size": 7130
+    },
+    {
+      "path": "src/autocode/int3c2e.c",
+      "mode": "100644",
+      "sha": "efab7af5b2f59b5ed20417109572a35226462981",
+      "size": 53111
+    },
+    {
+      "path": "src/autocode/intor1.c",
+      "mode": "100644",
+      "sha": "b1ed08b23a9d47936547a5808dc3f1dc9d2e02c6",
+      "size": 144638
+    },
+    {
+      "path": "src/autocode/intor2.c",
+      "mode": "100644",
+      "sha": "5e0547841fd1ae8fc7460563db91346eac17a7ce",
+      "size": 46918
+    },
+    {
+      "path": "src/autocode/intor3.c",
+      "mode": "100644",
+      "sha": "54f9292f99909865a7f4d25ad6c23f19362f445e",
+      "size": 85631
+    },
+    {
+      "path": "src/autocode/intor4.c",
+      "mode": "100644",
+      "sha": "c2e797c227dde291b9cd5fe8c833d74931154658",
+      "size": 118251
+    },
+    {
+      "path": "src/autocode/lresc.c",
+      "mode": "100644",
+      "sha": "012587a430cf0a3ffbce83206947f0deb63942d3",
+      "size": 35433
+    },
+    {
+      "path": "src/breit.c",
+      "mode": "100644",
+      "sha": "5667017143076e4c56588de517b82a9a11021a21",
+      "size": 14018
+    },
+    {
+      "path": "src/c2f.c",
+      "mode": "100644",
+      "sha": "5b19da1be64d23ed10a8be666fc2f1872987a674",
+      "size": 3398
+    },
+    {
+      "path": "src/c2f.h",
+      "mode": "100644",
+      "sha": "29536898f15f21a52f52c3cb61213a812d5ac9ad",
+      "size": 2770
+    },
+    {
+      "path": "src/cart2sph.c",
+      "mode": "100644",
+      "sha": "9aa5ad1285ecdf4238c12e871fbcae2bb687fafb",
+      "size": 710358
+    },
+    {
+      "path": "src/cart2sph.h",
+      "mode": "100644",
+      "sha": "707a1a637768d1fd39acc8051e5f7e2872287fe5",
+      "size": 4244
+    },
+    {
+      "path": "src/cint1e.c",
+      "mode": "100644",
+      "sha": "fbdfb7bae8d08074b9e922ccca86d110830bfd8e",
+      "size": 15548
+    },
+    {
+      "path": "src/cint1e.h",
+      "mode": "100644",
+      "sha": "c374766e5a5570b9ff04a25e0ab5caf05c5fb6f7",
+      "size": 1326
+    },
+    {
+      "path": "src/cint1e_a.c",
+      "mode": "100644",
+      "sha": "cb15032113db94906e2e7553a278438c7a255fe9",
+      "size": 15103
+    },
+    {
+      "path": "src/cint1e_grids.c",
+      "mode": "100644",
+      "sha": "15075b9e287b2b1762f49e343da19b0fc3995207",
+      "size": 14202
+    },
+    {
+      "path": "src/cint2c2e.c",
+      "mode": "100644",
+      "sha": "1ea1f5374574a5c32c1a1889f6f3b4a292432a48",
+      "size": 13588
+    },
+    {
+      "path": "src/cint2e.c",
+      "mode": "100644",
+      "sha": "33bb5ff52a0dcb1db9b42b1d13c43fbee1b185bd",
+      "size": 54412
+    },
+    {
+      "path": "src/cint2e.h",
+      "mode": "100644",
+      "sha": "ec026299b84a4ec60a3a81626cdc71a7f61299dc",
+      "size": 1253
+    },
+    {
+      "path": "src/cint2e_f12.c",
+      "mode": "100644",
+      "sha": "1ded897367c9f0f79e81fef05f375295db67aae4",
+      "size": 8471
+    },
+    {
+      "path": "src/cint3c1e.c",
+      "mode": "100644",
+      "sha": "1a1f5a2d1fd3ce47fa6cb20d83484bf8c1e5a679",
+      "size": 20902
+    },
+    {
+      "path": "src/cint3c1e_a.c",
+      "mode": "100644",
+      "sha": "2a07db5551062e1964d98066b609d8513975f033",
+      "size": 32884
+    },
+    {
+      "path": "src/cint3c2e.c",
+      "mode": "100644",
+      "sha": "8b12b046b042a176791502d49cfe819e0a34c952",
+      "size": 30265
+    },
+    {
+      "path": "src/cint4c1e.c",
+      "mode": "100644",
+      "sha": "98d648df7d746e833488ceb5996ab098a2b7718a",
+      "size": 14761
+    },
+    {
+      "path": "src/cint_bas.c",
+      "mode": "100644",
+      "sha": "61d8b8fb385c56ee46d916be0b12046c71e01c32",
+      "size": 4263
+    },
+    {
+      "path": "src/cint_bas.h",
+      "mode": "100644",
+      "sha": "ac9eac56c62dee9c3832503ed561db49285cc654",
+      "size": 1163
+    },
+    {
+      "path": "src/config.h.in",
+      "mode": "100644",
+      "sha": "02e84f704b05a8dcafb8705900d316c1a4726a52",
+      "size": 691
+    },
+    {
+      "path": "src/eigh.c",
+      "mode": "100644",
+      "sha": "8cbfe6d9d922ef2db279bf3d46a5fe217f0ea539",
+      "size": 46562
+    },
+    {
+      "path": "src/fblas.c",
+      "mode": "100644",
+      "sha": "75cb4a30c4850e179b992e1b6711b5ad7d58c945",
+      "size": 5756
+    },
+    {
+      "path": "src/fblas.h",
+      "mode": "100644",
+      "sha": "24541914f23539f4831ee81c1a15ae9e9de0b708",
+      "size": 1033
+    },
+    {
+      "path": "src/find_roots.c",
+      "mode": "100644",
+      "sha": "9db13577b5d9898048659eff4c113ccd50574d9c",
+      "size": 10387
+    },
+    {
+      "path": "src/fmt.c",
+      "mode": "100644",
+      "sha": "0ce47dcdcf3de8e36315a6ec31645e89c26bcf37",
+      "size": 15474
+    },
+    {
+      "path": "src/g1e.c",
+      "mode": "100644",
+      "sha": "112b783abc10eec80c96be75b433d8c1fca3f3e4",
+      "size": 18974
+    },
+    {
+      "path": "src/g1e.h",
+      "mode": "100644",
+      "sha": "fcd3f179c8dc7a581c19839bc3fea9c02b1501b1",
+      "size": 2749
+    },
+    {
+      "path": "src/g1e_grids.c",
+      "mode": "100644",
+      "sha": "8721c78946af3386036fe25f31f8a2494c80ddcc",
+      "size": 19714
+    },
+    {
+      "path": "src/g1e_grids.h",
+      "mode": "100644",
+      "sha": "1ed4c4866994dabc5bf9de90fd845dfd2b521ec8",
+      "size": 1528
+    },
+    {
+      "path": "src/g2c2e.c",
+      "mode": "100644",
+      "sha": "1ba07f51fb749d2d2fde7cdb58283c881d04d225",
+      "size": 3569
+    },
+    {
+      "path": "src/g2e.c",
+      "mode": "100644",
+      "sha": "fce2c18610cad44ab6ad2b7eef1431e443ea1bf7",
+      "size": 176903
+    },
+    {
+      "path": "src/g2e.h",
+      "mode": "100644",
+      "sha": "49ae622017db7abda2c0e99682193bfe4c06123a",
+      "size": 5025
+    },
+    {
+      "path": "src/g2e_f12.c",
+      "mode": "100644",
+      "sha": "fcc892f53485614750f08a6221c2ba8a310cc413",
+      "size": 12139
+    },
+    {
+      "path": "src/g3c1e.c",
+      "mode": "100644",
+      "sha": "6ab5eefb81d665173059c3c5429f104302199d6d",
+      "size": 15935
+    },
+    {
+      "path": "src/g3c1e.h",
+      "mode": "100644",
+      "sha": "8c58cfeeccfcf6e1891612307dd39154ca384968",
+      "size": 2422
+    },
+    {
+      "path": "src/g3c2e.c",
+      "mode": "100644",
+      "sha": "57473fdc38bba2e21be361f8470f9d376877dc03",
+      "size": 4537
+    },
+    {
+      "path": "src/g4c1e.c",
+      "mode": "100644",
+      "sha": "a2971d151c89d1a3ea896e2132180ea69cf2ce64",
+      "size": 9439
+    },
+    {
+      "path": "src/gout2e_simd.c",
+      "mode": "100644",
+      "sha": "9e05689a85cb0f17d789f453d5c3fdd3ef596d68",
+      "size": 45468
+    },
+    {
+      "path": "src/misc.c",
+      "mode": "100644",
+      "sha": "c411bed8a49b473c94ab27c1e1f5ca26de3aa798",
+      "size": 2400
+    },
+    {
+      "path": "src/misc.h",
+      "mode": "100644",
+      "sha": "0cc80395cd41762e82050e4e7b7ddac4ba069bd3",
+      "size": 3316
+    },
+    {
+      "path": "src/optimizer.c",
+      "mode": "100644",
+      "sha": "3baf843a406c0d95073075ea932a241eaaa7c023",
+      "size": 18651
+    },
+    {
+      "path": "src/optimizer.h",
+      "mode": "100644",
+      "sha": "495dae4de8a683b0814b1fae463b5b2e5f4756fb",
+      "size": 3582
+    },
+    {
+      "path": "src/polyfits.c",
+      "mode": "100644",
+      "sha": "e8d7584617fafb8049c76a6710f6664cb86b3534",
+      "size": 8169
+    },
+    {
+      "path": "src/roots_for_x0.dat",
+      "mode": "100644",
+      "sha": "98c10bedab2c76e79ec583bc19a04499c4eabc50",
+      "size": 75385
+    },
+    {
+      "path": "src/roots_xw.dat",
+      "mode": "100644",
+      "sha": "ef83b962878ea22c67cba61e493ec0ffb08eadd2",
+      "size": 99882018
+    },
+    {
+      "path": "src/rys_roots.c",
+      "mode": "100644",
+      "sha": "45cf7c8c3ab64c152cc8e5ae635597f96dd0ffbb",
+      "size": 109483
+    },
+    {
+      "path": "src/rys_roots.h",
+      "mode": "100644",
+      "sha": "76a3b33ca00feb18d118c6e229b12e2a14e7411f",
+      "size": 2435
+    },
+    {
+      "path": "src/rys_wheeler.c",
+      "mode": "100644",
+      "sha": "04a65d237aac7fbd9ec05180425a5fb88da72c8b",
+      "size": 250826
+    },
+    {
+      "path": "src/sr_roots_part0_w.dat",
+      "mode": "100644",
+      "sha": "1667c2bc4effd6dcab0fd2802d20bc9fbabf2f08",
+      "size": 990300
+    },
+    {
+      "path": "src/sr_roots_part0_x.dat",
+      "mode": "100644",
+      "sha": "c499d6676cbe0b0264f2c642f11b897d0cd50314",
+      "size": 990184
+    },
+    {
+      "path": "src/sr_roots_part1_w.dat",
+      "mode": "100644",
+      "sha": "f99cd01b558c5f33aea1bcd53e91d456e35bfe59",
+      "size": 6272274
+    },
+    {
+      "path": "src/sr_roots_part1_x.dat",
+      "mode": "100644",
+      "sha": "c14f0817d73975b9eb5a80038e280be51f4fd8e9",
+      "size": 6272064
+    },
+    {
+      "path": "src/sr_roots_part2_w.dat",
+      "mode": "100644",
+      "sha": "49f35f2ce0613bb12a45b95af7805c7eb693f613",
+      "size": 4125630
+    },
+    {
+      "path": "src/sr_roots_part2_x.dat",
+      "mode": "100644",
+      "sha": "ad6af5be23f19512f5dafc5a57958948d2453cf4",
+      "size": 4125484
+    },
+    {
+      "path": "src/sr_roots_part3_w.dat",
+      "mode": "100644",
+      "sha": "d5fc106322a1fe2bca8335aece31426ff4a96730",
+      "size": 2970716
+    },
+    {
+      "path": "src/sr_roots_part3_x.dat",
+      "mode": "100644",
+      "sha": "7be50d369c0f8cc75dfda1e548ae759a90c99b11",
+      "size": 2970574
+    },
+    {
+      "path": "src/sr_rys_polyfits.c",
+      "mode": "100644",
+      "sha": "243d7965a6f6029bec9d117febde51fdc8d4bc8c",
+      "size": 4105
+    },
+    {
+      "path": "src/stg_roots.c",
+      "mode": "100644",
+      "sha": "abb8427975eb6395869d5927caa73c4487a25ca2",
+      "size": 13915
+    },
+    {
+      "path": "testsuite/test_3c2e.py",
+      "mode": "100644",
+      "sha": "24d30f5ac046b5b64b25fa6247a285b52e4f1105",
+      "size": 10012
+    },
+    {
+      "path": "testsuite/test_c2s.py",
+      "mode": "100644",
+      "sha": "5dbabd69751c4dcc5b7ab49be73cddd3f3fd3788",
+      "size": 8264
+    },
+    {
+      "path": "testsuite/test_cart2sph.py",
+      "mode": "100644",
+      "sha": "ec0de6e56d65932f0cde0566fbdf36400a5e37bc",
+      "size": 30347
+    },
+    {
+      "path": "testsuite/test_cint.py",
+      "mode": "100644",
+      "sha": "8e2d0f9d83c4302ec026684f61d6856a6a32004e",
+      "size": 21978
+    },
+    {
+      "path": "testsuite/test_cint4c1e.py",
+      "mode": "100644",
+      "sha": "621130fa34e78b20f2f6ff1663b136829609b286",
+      "size": 7122
+    },
+    {
+      "path": "testsuite/test_erfc_error.py",
+      "mode": "100644",
+      "sha": "cf0134bcdab58a20b1e240a6e9d0e9e3f442f8d9",
+      "size": 2218
+    },
+    {
+      "path": "testsuite/test_f12_with_aft.py",
+      "mode": "100644",
+      "sha": "ac36d6bf08edf3802e596e4debb6e88e23239ca1",
+      "size": 7534
+    },
+    {
+      "path": "testsuite/test_int1e.py",
+      "mode": "100644",
+      "sha": "efe09bbe98cb917a1233a23992c8873e13def4ad",
+      "size": 6011
+    },
+    {
+      "path": "testsuite/test_int1e_grids.py",
+      "mode": "100644",
+      "sha": "ffdbc06cc3e3244dae355b4cd1f1e1281959624e",
+      "size": 7662
+    },
+    {
+      "path": "testsuite/test_int2c2e.py",
+      "mode": "100644",
+      "sha": "82d97290bd5ea4a62671adbcdc67487e99abcae5",
+      "size": 3889
+    },
+    {
+      "path": "testsuite/test_int2e.py",
+      "mode": "100644",
+      "sha": "9fd07e6a3d040ca43ed83edd1ac37cbab0b9bb35",
+      "size": 6849
+    },
+    {
+      "path": "testsuite/test_int2e_f12_etc.py",
+      "mode": "100644",
+      "sha": "b4f893670f8b0e9b79dd64fe5bec0a7e7599f1d3",
+      "size": 2774
+    },
+    {
+      "path": "testsuite/test_int3c1e.py",
+      "mode": "100644",
+      "sha": "cc3afeb774094727663b70d25260acfce216ba19",
+      "size": 4292
+    },
+    {
+      "path": "testsuite/test_int3c2e.py",
+      "mode": "100644",
+      "sha": "4e312ce9093031f14550b3905e09b633eb8a3a31",
+      "size": 4295
+    },
+    {
+      "path": "testsuite/test_range_separation.py",
+      "mode": "100644",
+      "sha": "49120eb9bb0431bfdcb7b2ff3e23896cf4fc576f",
+      "size": 503
+    },
+    {
+      "path": "testsuite/test_rys_roots.py",
+      "mode": "100644",
+      "sha": "8068b3ed5444d4616eff2ba32b0b86f3004a1dca",
+      "size": 9309
+    },
+    {
+      "path": "testsuite/test_rys_wheeler.py",
+      "mode": "100644",
+      "sha": "f329903230d64c3627af367ebb8129abda10f988",
+      "size": 6451
+    }
+  ]
+}
