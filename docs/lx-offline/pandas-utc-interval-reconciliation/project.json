@@ -1,0 +1,11 @@
+{
+  "bytes": 5683,
+  "members": {
+    "input/left.csv": "b8c1dc6810b0abe6edf2736e45c1cc58be029d1135430daefe0b27d3cb98d447",
+    "input/request.json": "b76209e67e0b3adc3776518d677e9357befd270fc12a9151018f7f1dd4bb881f",
+    "input/right.csv": "1ea7408b0a7555b165aadf2b6bdb43de1457b6cca521b7a1b4deecbc5a979c8b",
+    "job.py": "17cd0da8a54ad7d45159487534fc7b48a71ce0c4aca9b727a8a0db0c4b5265cc",
+    "support.py": "6c10a0eb2718299c479a0b6f620fc47f7a370c69e53fb69bcf88b2c3b2b058d1"
+  },
+  "sha256": "837ed6618f29a9abe0cdb9bf9557bb99973067d3a918cbab4be79d1e1643d6a0"
+}
