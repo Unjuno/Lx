@@ -1,0 +1,20 @@
+{
+  "attempt_id": "lgbm-booster-relink-20261216T0107Z",
+  "previous_attempt": "booster-provider-object-link-20261216T0104Z",
+  "previous_link_exit": 1,
+  "previous_stderr_sha256": "a058af16dcfbd040aa8cd3d7c70fbc71edac044ecfe9fb537911d904854e5562",
+  "previous_terminal_sha256": "0f666c19803c9bd66ab54fbb6e5401c17bc432f5295ec88b1d782c752669eb12",
+  "previous_unresolved": [
+    "__cpp_exception",
+    "__wasm_lpad_context",
+    "_Unwind_CallPersonality",
+    "_Unwind_RaiseException",
+    "_Unwind_DeleteException"
+  ],
+  "fix": "Add the official WASI SDK 34 single-thread exception-runtime library (confirmed all five definitions with llvm-nm); discard compile-only -mllvm flag in link; keep strict symbol errors. Add explicit 96 MiB maximum and 1 MiB stack.",
+  "unwind_sha256": "7f54f7d31f7c31cf7921b7ea1c4addda6c72771eecf33a34cf491d8033d2feb9",
+  "toolchain": "Same pinned clang/SDK used in prior attempt",
+  "compiler_runs": 0,
+  "guest_allowed": false,
+  "status": "reserved-before-link"
+}
