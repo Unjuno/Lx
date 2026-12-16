@@ -12,3 +12,24 @@ python3 -B host_logrank.py
 ```
 
 [Host receipt](host-reference.json): seven cases, five finite inferential results verified, two correctly undefined. In the tied cohorts the test statistic is 0.2971513958 and the two-sided p-value is 0.7663509273. Host SciPy 1.17.0 provides the native tail kernels; original source spans come from the pinned target version. No target runtime execution or Sites change was attempted.
+
+## Pinned ordinary LX project
+
+```sh
+p=docs/lx-offline/logrank
+work=$(mktemp -d)
+python3 -IB docs/lx-offline/scipy-ode-bdf/recover_v38.py . "$work/runtime" --profile integration
+mkdir "$work/src"
+rev=e4e854eaa8f18d807cd3496028e257e36caa93cc
+for f in _survival.py _censored_data.py _common.py _stats_py.py; do
+  curl -fLsS "https://raw.githubusercontent.com/scipy/scipy/$rev/scipy/stats/$f" -o "$work/src/$f"
+done
+python3 -IB "$p/build_logrank.py" "$work/src" docs/lx-offline/kaplan-meier/build_sources.py \
+  "$work/runtime/integration-base.zip" "$work/logrank.zip"
+gate=docs/lx-offline/integration-project/run_project_wasi.mjs
+python3 -IB "$p/project_tool.py" prepare "$p/example.json" "$work/prepared" \
+  --request-id public-v38-logrank-once --runtime-build "$(node "$gate" --scipy-logrank --runtime-build)"
+node "$gate" --scipy-logrank "$work/runtime/ode.wasm" "$work/logrank.zip" "$work/runtime/loader.mjs" "$work/prepared"
+```
+
+The last step is [zero-instance admission](preflight.json); no guest runs without the durable start argument. Each fixture result includes both arm sizes and total deaths at every observed event time. Zero conditional variance is explicit: `state:"undefined"`, with statistic and p-value both `null`. The independent verifier checks exact risk counts and all five finite and two undefined inference results.

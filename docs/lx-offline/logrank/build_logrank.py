@@ -3,6 +3,8 @@ import ast
 from hashlib import sha256
 from pathlib import Path
 import sys
+from io import BytesIO
+from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 KM_PIN="41a2dc0fe1a54fd7cfaed426680acc15484286f3e99cd99d4d5cf9c075258943"
 STATS_PIN="bfd5ab202427ec19ad39a7d985b8fe3a5b283718ae1adec0bd8fc42f605e5988"
@@ -30,10 +32,31 @@ def generate(src, km_path):
                              b"from ._survival import ecdf, logrank\n__all__=['CensoredData','ecdf','logrank']\n")
     return generated
 
+def overlay(base, src, km):
+    if sha256(base).hexdigest()!="1f9ebd363d980a52e0fa81c32ba31d5d13b6fc12cfe551f8d31b0024487b3362":
+        raise ValueError("incorrect compact public v38 base")
+    stream=BytesIO(base)
+    with ZipFile(stream,"a") as z:
+        old=set(z.namelist())
+        for name,b in sorted(generate(src,km).items()):
+            element="scipy/stats/"+name
+            if element in old:raise ValueError("cannot replace "+element)
+            compile(b,name,"exec")
+            info=ZipInfo(element,(1980,1,1,0,0,0));info.create_system=3
+            info.external_attr=0o100644<<16
+            z.writestr(info,b,compress_type=ZIP_STORED)
+    return stream.getvalue()
+
 if __name__=="__main__":
-    src,km,out=map(Path,sys.argv[1:])
-    out.mkdir(parents=True)
-    for n,b in generate(src,km).items():
-        compile(b,n,"exec")
-        (out/n).write_bytes(b)
-        print(sha256(b).hexdigest(),n)
+    if len(sys.argv)==5:
+        src,km,base,out=map(Path,sys.argv[1:])
+        b=overlay(base.read_bytes(),src,km)
+        with out.open("xb") as f:f.write(b)
+        print(sha256(b).hexdigest(),len(b),out.name)
+    else:
+        src,km,out=map(Path,sys.argv[1:])
+        out.mkdir(parents=True)
+        for n,b in generate(src,km).items():
+            compile(b,n,"exec")
+            (out/n).write_bytes(b)
+            print(sha256(b).hexdigest(),n)

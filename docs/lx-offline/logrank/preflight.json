@@ -1,0 +1,58 @@
+{
+  "schema": "lx.offline-project-acceptance/v1",
+  "scope": "in-process repository MCP and simulated object store; actual public WASI only when run; no hosted Site",
+  "protocol_commit": "9d07b010bd58ea7a81d6006998e2fec49fd75abf",
+  "worker_pins": {
+    "worker.mjs": "b7293e9470971170710651394166d3b1ef80f15b",
+    "research-runner.mjs": "5a2ca35d190e61d9385049b56418bf37aaa7e796",
+    "project-bundle.mjs": "64b2416507a6db201eaa811ab50c342051018964",
+    "runner-diagnostics.mjs": "e1d1452d27dd285dbd70e6bb5a35ab91ea500957",
+    "multipart-probe.mjs": "a01107eb92424b730104ed2729943304d2936b3c",
+    "numeric.mjs": "cda108658289051c0929ebbe7898126f150523fe",
+    "l1-script.mjs": "8a0149082a4815a9cb26d43472c881990e36078b",
+    "transfer-session.mjs": "5c8689561d7e5fbf693588a05bd2fb1a28fe59ec"
+  },
+  "runtime_pins": {
+    "wasm": "fc6351db24627f44399f1565612c1ee4438c9241468026a4c73372dfb347a096",
+    "stdlib": "59007a00d8841826546a37cbbd0374b8f01ccc17a55a9e4c6b7fb5dda927b987",
+    "loader": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5",
+    "shim_dist": "699778ae49064945dae446582301c8b2b619b0dd1051fc2a3442506b70a8fea9",
+    "shim_package": "4025e157abfadd44037158899001a4ea0407651c2ee9c8a9f51d5c9d0ecf613c",
+    "plot_assets": "empty-test-placeholders-204"
+  },
+  "runtime_build": "6aa3cdc04a0eab985f0aefeeb4f85a0d14f9f4eab028293dc21ea908f5de7221",
+  "node": "v24.24.0",
+  "profile": {
+    "case_ids": [
+      "ties",
+      "less",
+      "greater",
+      "swapped",
+      "identical",
+      "all-censored",
+      "zero-overlap"
+    ],
+    "entry_module": "lx_integration_entry",
+    "entry_sha256": "513ed9305222953c94c9fc324135dc95c5bd529ebe496385481054c6d63552b7",
+    "input_bytes": 2327,
+    "input_sha256": "29b7f23920981d6fbd77a905a91549b4e715034a52010da188c75047754cd595",
+    "oracle_sha256": "6c373cf737d040c5b51d5cd0d54cde3db69a27739e89602a89bd2261ba451e9b",
+    "project_bytes": 6857,
+    "project_id": "c476d441e8a6bf7b521c5e5e7a1c8c416dbea9b32abb5fd2e06600b494e2ef34",
+    "request_id": "public-v38-logrank-once",
+    "runtime_build": "6aa3cdc04a0eab985f0aefeeb4f85a0d14f9f4eab028293dc21ea908f5de7221",
+    "schema": "lx.parameterized-project/v1",
+    "workload_sha256": "9e87fe7f70b74cb7f11ef8bc41f9c60f971ebe9e73411cad2e25c61dcda3cbb2"
+  },
+  "memory_initial_mib": 40,
+  "memory_max_mib": 96,
+  "fuel_cap": 650000000,
+  "stdout_cap": 4000,
+  "stderr_cap": 2000,
+  "state": "preflight",
+  "admitted": true,
+  "instances": 0,
+  "callbacks": 0,
+  "claims": 0,
+  "terminal_writes": 0
+}
