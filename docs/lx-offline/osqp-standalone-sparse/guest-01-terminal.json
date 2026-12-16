@@ -1,0 +1,11 @@
+{
+  "phase": "TERMINAL",
+  "attempt": "osqp-pr87-guest01",
+  "time": "2026-12-16T05:54:35.904Z",
+  "start": "4366c3642419ad5bdac292521004540a240fdb65",
+  "status": "ENGINE_PROCESS_SIGNAL_NO_NUMERICAL_EVIDENCE",
+  "signal": "SIGXFSZ (25)",
+  "engine_process_launches": 1,
+  "guest_instantiation": "not observable; runner's guest_instances_started field counts successful engine process creation",
+  "output": "guest01/run_once.py: OK\nguest01/verify_sparse_qp.py: OK\n{\"error\": \"ValueError: guest did not produce a clean, bounded result\", \"exit\": -25, \"guest_instances_started\": 1, \"status\": \"failed\", \"stderr_bytes\": 0, \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"stdout_bytes\": 0, \"stdout_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"wall_ms\": 268.621}\n37056b9438a11bf53e1b219b39a78850d85aba0cf431c14205adf8a112e7a899  START.json\nSTART.json\n{\n  \"artifact\": \"c4735aaa042db6bc27e6451782725e2a4c47bff6d7c38ab3cdb2e001922d4f3e\",\n  \"engine\": \"64dae1cf5080f3435ed4a06af7a371f9501f4bb459c6af081b28f3a627bf0bf7\",\n  \"mem_available_kib\": 5800252,\n  \"options\": [\n    \"-C\",\n    \"cache=n,parallel-compilation=n\",\n    \"-W\",\n    \"fuel=650000000,timeout=20s,max-memory-size=100663296,threads=n,memory64=n,multi-memory=n,shared-memory=n\",\n    \"-S\",\n    \"inherit-network=n,allow-ip-name-lookup=n,tcp=n,udp=n,threads=n,inherit-env=n,inherit-stdin=n,preview0=n,max-io-size=2000\"\n  ],\n  \"output_cap_each\": 2000,\n  \"remote_start\": \"4366c3642419ad5bdac292521004540a240fdb65\",\n  \"wall_s\": 20\n}\nda396b0a1b262ab79ab62166690222a191f070c03f2f9212282cb6b73a6fcb0c  TERMINAL.json\nTERMINAL.json\n{\n  \"error\": \"ValueError: guest did not produce a clean, bounded result\",\n  \"exit\": -25,\n  \"guest_instances_started\": 1,\n  \"status\": \"failed\",\n  \"stderr_bytes\": 0,\n  \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n  \"stdout_bytes\": 0,\n  \"stdout_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n  \"wall_ms\": 268.621\n}\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  stdout\nstdout\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  stderr\nstderr\nguest process stopped; runner exit 1\n"
+}

@@ -1,0 +1,13 @@
+{
+  "attempt": "osqp-pr87-a1",
+  "phase": "TERMINAL",
+  "at": "2026-12-16T05:48:43.855Z",
+  "start_commit": "cb9b8036f40f02cea83c02cb14ccb4ccfc248506",
+  "status": "NOT_STARTED_HOST_WRAPPER_FAILED",
+  "wrapper_exit": 127,
+  "compiler_started": false,
+  "link_started": false,
+  "guest_started": false,
+  "artifact_admitted": false,
+  "output": "MemAvailable:    5829232 kB\nFilesystem     1M-blocks  Used Available Use% Mounted on\n/dev/vdb           19987 17275      1673  92% /workspace\ntimeout: failed to run command ‘/usr/bin/time’: No such file or directory\n"
+}

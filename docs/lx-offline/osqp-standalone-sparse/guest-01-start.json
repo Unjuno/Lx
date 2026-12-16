@@ -1,0 +1,19 @@
+{
+  "phase": "START",
+  "attempt": "osqp-pr87-guest01",
+  "time": "2026-12-16T05:54:14.228Z",
+  "recipe": "3d6ffd02aa654bf4e9519ebeab318cf983ea202a",
+  "build_terminal": "ae5fca5ae0b22c696f3aa9d1ec455084415a8b3b",
+  "preflight": "{\"sha\":\"c4735aaa042db6bc27e6451782725e2a4c47bff6d7c38ab3cdb2e001922d4f3e\",\"bytes\":74971,\"imports\":[\"clock_time_get\",\"fd_close\",\"fd_fdstat_get\",\"fd_prestat_get\",\"fd_prestat_dir_name\",\"fd_seek\",\"fd_write\",\"proc_exit\"],\"exports\":[{\"name\":\"memory\",\"kind\":\"memory\"},{\"name\":\"_start\",\"kind\":\"function\"}],\"memoryPages\":[2,1536],\"startSection\":false,\"guestInstances\":0}\n64dae1cf5080f3435ed4a06af7a371f9501f4bb459c6af081b28f3a627bf0bf7  l1-runner-poc/ml-wasi-preflight/upstream-src/build/tools/wasmtime-v51.0.0-x86_64-linux/wasmtime\nMemAvailable:    5840528 kB\nFilesystem     1M-blocks  Used Available Use% Mounted on\n/dev/vdb           19987 17285      1662  92% /workspace\n['8cbd4fc27295e2e070c0d2fcb3c7832ae3e311a6ffaf2f510d09633d5150e183', '85441849cf72323f31682fa5bcdc766f9b093fded6f7432dbd11b38ede074822']\n",
+  "options": [
+    "-C",
+    "cache=n,parallel-compilation=n",
+    "-W",
+    "fuel=650000000,timeout=20s,max-memory-size=100663296,threads=n,memory64=n,multi-memory=n,shared-memory=n",
+    "-S",
+    "inherit-network=n,allow-ip-name-lookup=n,tcp=n,udp=n,threads=n,inherit-env=n,inherit-stdin=n,preview0=n,max-io-size=2000"
+  ],
+  "wall_s": 20,
+  "stdout_stderr_cap_each": 2000,
+  "expected": "Genuine OSQP solved; rational optimum 26/5, primal [0,7/5,13/5], dual [12/5,-32/5,0,0]"
+}

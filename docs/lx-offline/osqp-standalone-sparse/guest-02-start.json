@@ -1,0 +1,19 @@
+{
+  "phase": "START",
+  "attempt": "osqp-pr87-guest02",
+  "previous_terminal": "a3bfb9fbbd4f8528308bd1c73e6ada9e122bdc51",
+  "recipe": "37965c7f204ccd42a4a1722b278f10ac896963cb",
+  "runner_sha256": "2bb0a317208afec2459024912d5f394c49fbfd575b61735a2c2a0a4dd224e7c8",
+  "preflight": "{\"sha\":\"c4735aaa042db6bc27e6451782725e2a4c47bff6d7c38ab3cdb2e001922d4f3e\",\"bytes\":74971,\"imports\":[\"clock_time_get\",\"fd_close\",\"fd_fdstat_get\",\"fd_prestat_get\",\"fd_prestat_dir_name\",\"fd_seek\",\"fd_write\",\"proc_exit\"],\"exports\":[{\"name\":\"memory\",\"kind\":\"memory\"},{\"name\":\"_start\",\"kind\":\"function\"}],\"memoryPages\":[2,1536],\"startSection\":false,\"guestInstances\":0}\n64dae1cf5080f3435ed4a06af7a371f9501f4bb459c6af081b28f3a627bf0bf7  l1-runner-poc/ml-wasi-preflight/upstream-src/build/tools/wasmtime-v51.0.0-x86_64-linux/wasmtime\nMemAvailable:    5621804 kB\nFilesystem     1M-blocks  Used Available Use% Mounted on\n/dev/vdb           19987 17286      1662  92% /workspace\n",
+  "options": [
+    "-C",
+    "cache=n,parallel-compilation=n",
+    "-W",
+    "fuel=650000000,timeout=20s,max-memory-size=100663296,threads=n,memory64=n,multi-memory=n,shared-memory=n",
+    "-S",
+    "inherit-network=n,allow-ip-name-lookup=n,tcp=n,udp=n,threads=n,inherit-env=n,inherit-stdin=n,preview0=n,max-io-size=2000"
+  ],
+  "output_cap_each": 2000,
+  "wall_s": 20,
+  "started_at": "2026-12-16T05:57:21.754Z"
+}
