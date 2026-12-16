@@ -1,0 +1,78 @@
+--- a/lx_lightgbm.cc
++++ b/lx_lightgbm.cc
+@@ -163,12 +163,12 @@
+ 
+ PyObject* Train(PyObject*,PyObject* args,PyObject* kws) {
+   return Protect([&]() -> PyObject* {
+-    static const char* const keys[]={"X","y","num_boost_round","max_depth","learning_rate","objective","group",nullptr};
+-    PyObject *xs=nullptr,*ys=nullptr,*groups=Py_None;
++    static const char* const keys[]={"X","y","num_boost_round","max_depth","learning_rate","objective","group","sample_weight",nullptr};
++    PyObject *xs=nullptr,*ys=nullptr,*groups=Py_None,*weights=Py_None;
+     int rounds=1,depth=1;
+     double rate=1.0;
+     const char* name="regression";
+-    if (!PyArg_ParseTupleAndKeywords(args,kws,"OO|$iidsO:train",keys,&xs,&ys,&rounds,&depth,&rate,&name,&groups))
++    if (!PyArg_ParseTupleAndKeywords(args,kws,"OO|$iidsOO:train",keys,&xs,&ys,&rounds,&depth,&rate,&name,&groups,&weights))
+       return nullptr;
+     const bool binary=std::string_view(name)=="binary";
+     const bool ranking=std::string_view(name)=="lambdarank";
+@@ -176,6 +176,10 @@
+       PyErr_SetString(PyExc_ValueError,"objective must be regression, binary, or lambdarank");
+       return nullptr;
+     }
++    if (weights!=Py_None && (binary || ranking)) {
++      PyErr_SetString(PyExc_ValueError,"sample_weight is supported only for regression");
++      return nullptr;
++    }
+     if (ranking==(groups==Py_None)) {
+       PyErr_SetString(PyExc_ValueError,"explicit group sizes are required only for lambdarank");
+       return nullptr;
+@@ -206,6 +210,22 @@
+     int n=0,d=0,ny=0;
+     std::vector<double> x;
+     if (!Matrix(xs,4,max_train_rows,0,&x,&n,&d,binary) || !Size(ys,n,n,"labels",&ny)) return nullptr;
++    std::vector<float> sample_weights;
++    if (weights!=Py_None) {
++      int count=0;
++      if (!Size(weights,n,n,"sample_weight",&count)) return nullptr;
++      sample_weights.reserve(count);
++      for (int i=0;i<count;++i) {
++        Ref item(PySequence_GetItem(weights,i));
++        double value=0;
++        if (!item || !Number(item.get(),&value)) return nullptr;
++        if (value<0.0009765625 || value>1024.0) {
++          PyErr_SetString(PyExc_ValueError,"sample weights must be in [2^-10, 2^10]");
++          return nullptr;
++        }
++        sample_weights.push_back(static_cast<float>(value));
++      }
++    }
+     std::vector<int32_t> group_sizes;
+     if (ranking) {
+       int count=0,total=0;
+@@ -271,6 +291,25 @@
+         || !m->dataset) return LGBMError("DatasetCreateFromMat");
+     if (LGBM_DatasetSetField(m->dataset,"label",y.data(),n,C_API_DTYPE_FLOAT32))
+       return LGBMError("DatasetSetField");
++    if (!sample_weights.empty()) {
++      if (LGBM_DatasetSetField(m->dataset,"weight",sample_weights.data(),n,C_API_DTYPE_FLOAT32))
++        return LGBMError("DatasetSetField(weight)");
++      int found=0,type=0;
++      const void* values=nullptr;
++      if (LGBM_DatasetGetField(m->dataset,"weight",&found,&values,&type))
++        return LGBMError("DatasetGetField(weight)");
++      if (!values || type!=C_API_DTYPE_FLOAT32 || found!=n) {
++        PyErr_SetString(PyExc_RuntimeError,"upstream sample weights were not installed");
++        return nullptr;
++      }
++      const auto* installed=static_cast<const float*>(values);
++      for (int i=0;i<n;++i) {
++        if (installed[i]!=sample_weights[i]) {
++          PyErr_SetString(PyExc_RuntimeError,"upstream sample weights differ from validated inputs");
++          return nullptr;
++        }
++      }
++    }
+     if (ranking) {
+       const auto count=static_cast<int>(group_sizes.size());
+       if (LGBM_DatasetSetField(m->dataset,"group",group_sizes.data(),count,C_API_DTYPE_INT32))
