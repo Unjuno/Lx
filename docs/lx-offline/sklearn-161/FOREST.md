@@ -127,3 +127,42 @@ With host scikit-learn 1.8.0 and pandas 2.2.3, [all 48 values](pytree-host.json)
 agreed with the independent coalition reference to 1.16×10⁻¹⁴ absolute.
 This test does not use the native extension or launch WASI. The
 [other preflight tests](forest-preflight.json) also have no guest starts.
+
+## Original TreeExplainer API path: packer preflight only
+
+To accept the original `shap.TreeExplainer(m).shap_values(X)` call
+without a Linux Python wheel, [the one-job packer](pack_tree_api.py)
+assembles a narrow SHAP v0.47.2 source profile. This is **not** a
+complete SHAP installation. It takes one fitted regression forest, raw
+outputs and finite NumPy rows, with no background data. It keeps the
+upstream sklearn node reader, dense tree construction, prediction,
+Tree SHAP call, and additivity check. The base initializer retains only
+the no-masker path; identity uses the upstream Python function without
+its optional JIT decorator. DataFrames, alternate external estimators,
+serialization, interactive plots, maskers, approximate explanations and
+`Explanation` objects are out of scope. There is no substitute or
+fallback for the native CPU kernel.
+
+Use the same `FOREST_SRC` as above, including its SHAP v0.47.2 Python
+source tree and license. The first command tests the packer and a
+**synthetic wire example** from host scikit-learn 1.8.0; the second
+writes a new project ZIP and refuses to overwrite it.
+
+```sh
+python -IB test_tree_api.py "$FOREST_SRC" classical/project.zip classical/dependencies.zip
+python -IB pack_tree_api.py "$FOREST_SRC" classical/project.zip classical/dependencies.zip forest-job.json --output tree-api.zip
+```
+
+[Host controls](tree-api-preflight.json) verified the same 204,399-byte
+project twice, 57 members, eight upstream code blocks and five rejected
+corruptions. The strict LX loader accepted this ZIP and the unchanged
+classical dependency ZIP without starting a guest. These checks did
+**not** prove that a WASI fit or explanation completed.
+
+To fit the 4,000-byte stdout ceiling, [the decoder](verify_tree_api.py)
+reads predictions, a scalar expected value and at most 48 contributions
+as little-endian binary64 in one base64 field. A separate witness holds
+the choices made in the trees. For this fixture that covers 24
+predictions (eight held out) and all 16×3 historical SHAP values. In
+general only the first `min(query_count, 16, 48 // feature_count)` rows
+are explained.
