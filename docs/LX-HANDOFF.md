@@ -137,6 +137,9 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 - [Reversible state populations](lx-offline/reversible-state-population/README.md): authentic NumPy eigenanalysis of six finite networks, independently verified by high-precision uniformization, exact time-zero and isolation. One 1.508-second ordinary offline run; no general matrix exponential claim.
 - [Symbolic feedback control](lx-offline/sympy-teaching-feedback/README.md): original SymPy for two fixed teaching models, exact poles, steady-state values and differential-equation verification. Identical readback of one ordinary offline job; no hardware or arbitrary formula support.
 
+- [Weighted LightGBM regression](lx-offline/lightgbm-ranking-preflight/WEIGHTED-REGRESSION.md): weights changed the selected split and held-out scores as independently predicted; both models reloaded exactly inside the same guest. Existing ranking and binary fixtures and 13 invalid-weight refusals passed. No fresh-process reload proof or binary publication.
+- [Weighted polynomial KernelRidge](lx-offline/kernel-ridge-sklearn161/README.md): original scikit-learn 1.6.1 dense precomputed path, shared and per-output regularization, five held-out inputs and 134 comparisons against the independent exact primal solver. One 3.588-second offline WASI run; no general pairwise dispatch or hosted coverage.
+
 These are source, recipes and receipts on GitHub; no hosted Sites rollout is implied.
 
 ## Safe recovery
