@@ -1,0 +1,18 @@
+{
+  "phase": "TERMINAL",
+  "time": "2026-12-16T07:26:04.533Z",
+  "start": "66c8eba53fa0123a0de648ac2ac96f7aa3325d3a",
+  "run": {
+    "chunk_id": "7f3f80",
+    "wall_time_seconds": 0.000032029,
+    "exit_code": 1,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "readback": "MemAvailable:    4331100 kB\nFilesystem     1M-blocks  Used Available Use% Mounted on\n/dev/vdb           19987 17588      1360  93% /workspace\nno isolated output directory\n{\n  \"files\": 56,\n  \"units\": [\n    \"linsys/cpu/direct/private.c\",\n    \"linsys/csparse.c\",\n    \"linsys/external/amd/SuiteSparse_config.c\",\n    \"linsys/external/amd/amd_1.c\",\n    \"linsys/external/amd/amd_2.c\",\n    \"linsys/external/amd/amd_aat.c\",\n    \"linsys/external/amd/amd_control.c\",\n    \"linsys/external/amd/amd_defaults.c\",\n    \"linsys/external/amd/amd_dump.c\",\n    \"linsys/external/amd/amd_global.c\",\n    \"linsys/external/amd/amd_info.c\",\n    \"linsys/external/amd/amd_order.c\",\n    \"linsys/external/amd/amd_post_tree.c\",\n    \"linsys/external/amd/amd_postorder.c\",\n    \"linsys/external/amd/amd_preprocess.c\",\n    \"linsys/external/amd/amd_valid.c\",\n    \"linsys/external/qdldl/qdldl.c\",\n    \"linsys/scs_matrix.c\",\n    \"src/aa.c\",\n    \"src/cones.c\",\n    \"src/ctrlc.c\",\n    \"src/exp_cone.c\",\n    \"src/linalg.c\",\n    \"src/normalize.c\",\n    \"src/rw.c\",\n    \"src/scs.c\",\n    \"src/scs_version.c\",\n    \"src/util.c\"\n  ],\n  \"flags\": [\n    \"--target=wasm32-wasip1\",\n    \"-Oz\",\n    \"-std=c11\",\n    \"-ffunction-sections\",\n    \"-fdata-sections\",\n    \"-fno-color-diagnostics\",\n    \"-DCTRLC=0\",\n    \"-DNO_TIMER=1\",\n    \"-DNTIMER=1\",\n    \"-DNO_PRINTING=1\",\n    \"-DNO_READ_WRITE=1\",\n    \"-DNDEBUG=1\",\n    \"-Iinclude\",\n    \"-Ilinsys\",\n    \"-Ilinsys/cpu/direct\",\n    \"-Ilinsys/external/amd\",\n    \"-Ilinsys/external/qdldl\"\n  ],\n  \"mem_available\": 4432986112,\n  \"memory_reserved\": 1073741824,\n  \"scratch_free\": 1425342464,\n  \"wall_seconds\": 180,\n  \"compiler_jobs\": 1,\n  \"guest_instances\": 0,\n  \"capability_target\": {\n    \"stdin\": \"none\",\n    \"max_bytes\": 131072,\n    \"initial_pages_max\": 8,\n    \"max_pages\": 1536,\n    \"imports\": \"at most fixed Wasm allowlist clock_time_get, fd_close, fd_fdstat_get, fd_prestat_get, fd_prestat_dir_name, fd_seek, fd_write, proc_exit; do not relax if actual linkage pulls extra imports\",\n    \"wall_s\": 20,\n    \"fuel\": 650000000,\n    \"stream_cap\": 2000,\n    \"guest_instances\": 0\n  }\n}\n",
+  "status": "NOT_STARTED_PRE_COMPILE_GUARD",
+  "compiler_started": false,
+  "link_started": false,
+  "guest_instances": 0,
+  "notes": "Command exited before creating its isolated directory, which precedes source staging and any compiler. Initial silent command guard cause not distinguishable after exit; immediate subsequent preflight passed. Do not repeat this attempt."
+}

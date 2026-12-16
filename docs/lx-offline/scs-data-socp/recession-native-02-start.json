@@ -1,0 +1,43 @@
+{
+  "phase": "START",
+  "time": "2026-12-16T07:26:57.296Z",
+  "source": "554e133079ad74942cbe7c80ad1d2ed1c589e8b5",
+  "prior_no_start": "03141afc4b97ed8823b5b0e69d5417234a62a0b0",
+  "sources": "C/oracle/JSON/frame 53d62cefda9848f38f0c35c3ddf41498816ad2e98825abf217f709cf21753f8a 646111cb5d53bf2eb1c28436cf1fb4dc812f90b6d0ef82cb7aeb171685bb234c 258d046cce0ffab0f7d84b51e87cc01b4f66628e5dcb25e6266b6047b872a27a 7d168286b7c747fef8d26c0f95042192263bd9c3b4656d6254e216616e363faf\ntest_anchor_and_ray_needed (__main__.Tests.test_anchor_and_ray_needed) ... ok\ntest_exact (__main__.Tests.test_exact) ... ok\ntest_prior_unchanged (__main__.Tests.test_prior_unchanged) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.003s\n\nOK\n",
+  "preflight": "MemAvailable:    4404336 kB\nFilesystem     1M-blocks  Used Available Use% Mounted on\n/dev/vdb           19987 17588      1360  93% /workspace\nd299ebacc9fc8a7d3a5c7d509fa2b2823d496bae10b0767968b24570eb0bb1e8  scs-radius-pr133-native01/build/libscsdir.a\n",
+  "flags": [
+    "--target=wasm32-wasip1",
+    "-Oz",
+    "-std=c11",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fno-color-diagnostics",
+    "-DCTRLC=0",
+    "-DNO_TIMER=1",
+    "-DNTIMER=1",
+    "-DNO_PRINTING=1",
+    "-DNO_READ_WRITE=1",
+    "-DNDEBUG=1",
+    "-Iinclude",
+    "-Ilinsys",
+    "-Ilinsys/cpu/direct",
+    "-Ilinsys/external/amd",
+    "-Ilinsys/external/qdldl"
+  ],
+  "link": [
+    "-lm",
+    "-Wl,--fatal-warnings",
+    "-Wl,--gc-sections",
+    "-Wl,--strip-all",
+    "-Wl,--max-memory=100663296"
+  ],
+  "guards": {
+    "mem_available_kib_min": 4194304,
+    "reserve_kib": 1048576,
+    "disk_free_mib_min": 512,
+    "link_seconds": 120,
+    "compiler_slots": 1,
+    "guest_instances": 0
+  },
+  "changed": "add explicit observations only; guard quantities and binary inputs unchanged"
+}
