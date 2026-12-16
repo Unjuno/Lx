@@ -1,0 +1,18 @@
+{
+  "added_member": "qutip/solver/mesolve.py",
+  "built_or_linked": false,
+  "changed_member": "qutip/solver/__init__.py",
+  "fuel_cap": 650000000,
+  "guest_executed": false,
+  "imports": 42,
+  "memory_max_mib": 96,
+  "previous_driven_terminal": "5396e5b7f15139972131a2c37ce39448fb59c8f85e46786e75b7cc44c815e163",
+  "previous_legacy_terminal": "3aca5270d14898976768c606cbfeccc8f1a9f9bd8ed413069ae5178d508bf27e",
+  "previous_zip_sha256": "93becd92517c11ed97008928a6914ed9d8a3b963bd211e82923edc7e9d524590",
+  "source_git_blob": "ad24b095e6f7139b026a4d7c7df8bb42d7dc5a14",
+  "status": "mesolve_archive_prepared",
+  "unchanged_sesolve_git_blob": "50e9f1f39ca49e7ec499d996234a95a8a5072c87",
+  "unchanged_superoperator_git_blob": "706c2826b72aaf7a837d9359cd8abe8075471d04",
+  "wasm_sha256": "4e94f643108ba34ce178f537d92e162ce48127c73aeeed778060d236cffd33d8",
+  "zip_sha256": "dc00b9312f15f08785939a96e93e828e9ef24b7b1779159e980c07b8e11377d4"
+}
