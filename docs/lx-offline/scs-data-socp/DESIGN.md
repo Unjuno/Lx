@@ -1,0 +1,18 @@
+# Bounded data-only SOCP: source design
+
+Separate opt-in new provider. Reuse the verified direct SCS 3.2.7 archive exactly. Start with **linear objectives**, ≤6 variables, up to eight scalar zero/positive-orthant rows plus exactly one 3–5-dimensional Lorentz cone, ≤13 total rows, at most 36 nonzeros. Enforce strict finite integer coefficients within ±64, sorted unique column indices per sparse row, positive row count and nonempty CSC build; explicitly allow a structurally zero row only when its b value and cone ordering permit it. No file paths, arbitrary code, quadratic matrix, SDP, multiple SOCs, exponential/power cones or alternate solvers. Do not claim general user SOCP until this exact subset has runtime evidence.
+
+Canonical JSON stores version, n, z, l, q, and original sparse rows sorted zero / nonnegative / SOC, each with columns, values, b, and an objective vector c. Validate duplicate keys, dimensions, all envelopes and exact byte caps. Guest data comes only from a closed-ended authenticated stdin pipe—not a TTY, inherited client stream or preopened file. Host pins raw JSON and exact wire hash to a durable request before start and never retries unknown starts. Guest independently revalidates all counts and walks pointers before converting CSR to deterministic CSC. Binary little-endian layout: 8-byte ASCII `LXSCSU01`, five uint32 words n/z/l/q/nnz, signed int32 b and c, uint32 row pointers and column indices, signed int32 values. Exact total at most `28+4*(13+6+14+2*36)=448 B`. Check exact EOF. No CLI dimensions, hidden defaults or stdout fallback.
+
+The new module must pass the fixed profile's strict static checks (128 KiB, single private 32-bit bounded memory 2…8 initial pages and max 1,536, no WebAssembly start). Only the exact six previous Preview 1 imports plus individually admitted `fd_read` for the private bounded pipe; deny env, path, syscall-like file/network/socket and clock extensions. Keep 20 s host/engine, ≤650M instruction fuel and 2,000 B per output stream, kill/reap on overflow, no mount or external fallback. Solver `solved inaccurate`, infeasible/unbounded and unsupported statuses must never be treated as successful optimization; preserve declared state without fake output. Upper bound on complete success JSON with up to 32 double tokens and status metadata stays under 2 KB.
+
+## New exact cap-and-equality SOCP fixture
+
+Variables (t,x,y), minimize t subject to x+y=3, x≤2 and (t,2x−1,3y+1) in SOC. Canonical rows A are explicit:
+- z=1: (0,1,1), b=3
+- l=1: (0,1,0), b=2
+- q=3: (−1,0,0), (0,−2,0), (0,0,−3), b=(0,−1,1).
+
+Exact primal (5,2,1), slack (0,0,5,3,4), dual (−12/5, 6/5, 1, −3/5, −4/5). Cap dual positive, equality dual free, both cone vectors on Lorentz boundaries. (A^T y+c=0), (s^T y=0), and (-b^T y=5) matches t. Thus objective is 5 without relying on solved status. For uniqueness, if t=5 the optimal cap multiplier 6/5 forces x=2 by complementary slackness, then y=1 by equality. This example would fail if component scaling/offset or cap ordering was dropped.
+
+Independently parse canonical data and solver output as bounded exact fractions, recompute original row activity A x+s-b, stationarity Aᵀy+c, zero/nonnegative/SOC domain residuals separately for primal slack/dual, complementarity and both objectives/gap. Distinguish exact witness from tolerances on raw floating returned values. Compare known active row/dual for this fixture, and refuse wrong cone row order, dropped cap, unscaled tail, negated cap multiplier, inaccurate status, split input or extra trailing data in host/guest boundary tests. No new native compile or guest attached to this design.
