@@ -1,0 +1,8 @@
+{
+  "input_sha256": "59bda77b0c2b221f8a590e826e058e514955190a949f4dbc1aa60cb5d60c7bc3",
+  "npz_sha256": "1d431ea36b391e45128e12bf35fef90f670a159a0401f3cd7e5bb061f985cd13",
+  "archive_bytes": 1308,
+  "stdout_bytes": 1920,
+  "original_stdout_sha256": "f53037f2928e06546d3b3ac58108a4706034e7d760b1814a8061815b12771b78",
+  "archive_payload_omitted": true
+}

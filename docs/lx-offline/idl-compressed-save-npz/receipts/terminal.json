@@ -1,0 +1,78 @@
+{
+  "elapsed_s": 1.7425596849989233,
+  "exit_code": 0,
+  "fuel_cap": 650000000,
+  "fuel_used": 137799235,
+  "initial_memory_mib": 40,
+  "instances": 1,
+  "language": "site-wasi-python",
+  "max_memory_mib": 96,
+  "oracle": {
+    "archive_sha256": "1d431ea36b391e45128e12bf35fef90f670a159a0401f3cd7e5bb061f985cd13",
+    "axis_nonzero": [
+      2,
+      3,
+      1,
+      3,
+      3
+    ],
+    "axis_sums_quarters": [
+      12,
+      14,
+      -11,
+      136,
+      -93
+    ],
+    "decompressed_bytes": 8432,
+    "native_npz_bytes": 1308,
+    "ndim": 5,
+    "shape": [
+      4,
+      3,
+      4,
+      6,
+      5
+    ],
+    "source_fields": [
+      "ea",
+      "fdbbfc78",
+      "5733f01fdcc3d92affd282116f0312be"
+    ],
+    "tensors_checked": 1440
+  },
+  "python_version": "3.15.2",
+  "runner": "9508d844a6ff434b717890a21774bb173e0396492283faf2744e7790e0876b0e",
+  "runtime": "site_worker",
+  "scope": "ordinary-lx-idl-compressed-save-npz",
+  "sha256": {
+    "input.sav": "59bda77b0c2b221f8a590e826e058e514955190a949f4dbc1aa60cb5d60c7bc3",
+    "oracle.py": "2b1cc7ecb41a0353839f8b0c6c36fc7c1b8e70520bfc1cf4f037432bea07a7a2",
+    "project-bundle.mjs": "27c9bfbfe22248f5bac368a853e7924ed98b7d816acc68bb7e3100df19dfa51e",
+    "project.zip": "2ec38b4bd1b5c4582019779d46e6f28450317bccc75cb038ab4cc5ec045f625f",
+    "python315-metered.wasm": "b8a646b5fba1e48be1a91c1b3b3708f46ed53431e0f0a2fecb2e0a8750742806",
+    "python315.zip": "f70662709806968cf17f65d877165959ad9269e11d9bbd4f35ba38221d1880b5",
+    "shim/dist/debug.js": "a91848ee180529e2a60c05dfb9584cad19cd4e1c6f391fdb76a938bcae4c0328",
+    "shim/dist/fd.js": "9e82e1fc1bfd3e3573f64349dc42b4b624ed61d24e5c553f2bb4d041444f166c",
+    "shim/dist/fs_mem.js": "85dbc9e0ee784d9ff8b55452644e00bf7058e32355aab974f8b71d7d85772324",
+    "shim/dist/fs_opfs.js": "4b96aaeb5ac5986cf802cbf22b975c656682d22a38248160c96fc2ded5644869",
+    "shim/dist/index.js": "7e2fd52ee3f728bb0b1d6e449724e0f13e3d586bb25bde6e02a66366175b5605",
+    "shim/dist/strace.js": "ece435d3784d928d02bff4d015b7cb686f8c06de8536ff9f8ebc38a8f403a3be",
+    "shim/dist/wasi.js": "168eb977a826f75ab0c39f9322f78cc58dbd5b233019ad1d6a7e940af8a7c4aa",
+    "shim/dist/wasi_defs.js": "0db0f42ba330749a7b05095ea1fd0ff63fd2b30e84cead30fe4c28359d15f194",
+    "shim/package.json": "4025e157abfadd44037158899001a4ea0407651c2ee9c8a9f51d5c9d0ecf613c",
+    "site-wasi-runtime.mjs": "df1834a2125acb0153d42aa8278964d0d523b5437eb092f30e0c4a4c469b22c0",
+    "transfer-session.mjs": "df5f8296dd6cfb1d898a0faddc00413497af0c0db1ae4b48c09c79cca2714e1e"
+  },
+  "started_sha256": "f000cc95a18eccf591528e98000128da0c332af766026e432094bb988a30b889",
+  "state": "terminal",
+  "stderr": "",
+  "stderr_cap": 2000,
+  "stdout_cap": 4000,
+  "termination": null,
+  "utc": "2026-12-16T07:04:20.995538+00:00",
+  "verified": true,
+  "original_terminal_sha256": "ae6130e37fb26e6be232712470dbc65afadd25941a5a34cbf1cebba4144b085e",
+  "original_stdout_sha256": "f53037f2928e06546d3b3ac58108a4706034e7d760b1814a8061815b12771b78",
+  "stdout_bytes": 1920,
+  "stdout_payload_omitted": true
+}
