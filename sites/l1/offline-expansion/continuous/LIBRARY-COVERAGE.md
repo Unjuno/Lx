@@ -14,7 +14,7 @@ Across all 114 names, the records below support **55 imports**, **53 with a pack
 | Distribution | Legacy | Packaging | Import | API | Hosted | Scope or alternative |
 | --- | --- | --- | --- | --- | --- | --- |
 | numpy | 2.2.6 | B 2.5.4 | L,70,71 | L,70,71 | 70,71 | [Spectrum][70]; v71 [interpolation canary][np71] calls NumPy `array_equal` and `nextafter` ([hosted receipt][71]). The integer smoke is separate. |
-| scipy | 1.15.3 | B* 1.18.1 | L,70 | L,70 | 70 | [K-means/vq][70]. Offline, on separately pinned profiles: [LP/FFT/KD tree][sc], [sem + t][st], [integrals and sums][tsns], [stiff real BDF][bdf], and [complex ZVODE Adams][zvo]. The ODE rows prove only their fixed inputs; not QuTiP, Sites, or general SciPy parity. |
+| scipy | 1.15.3 | B* 1.18.1 | L,70 | L,70 | 70 | [K-means/vq][70]. Offline, on separately pinned profiles: [LP/FFT/KD tree][sc], [sem + t][st], [integrals and sums][tsns], [stiff real BDF][bdf], and [complex ZVODE Adams][zvo], and [HiGHS MILP versus LP relaxation][hgmilp]. The ODE rows prove only their fixed inputs; not QuTiP, Sites, or general SciPy parity. |
 | sympy | 1.14.0 | B 1.14.0 | L | L | – | [Polynomial factorization, integral 25/12 and 80-digit root][sym]. |
 | pandas | 2.2.3 | B 3.1.0 | L | L | – | [Seven-row left join, groups and nullable sums][pd]. |
 | torch | 2.7.1+cpu | probe | – | – | – | [PyTorch import][adprobe]: ctypes unavailable. [Autograd matrix][ad] is an alternative. |
@@ -214,3 +214,4 @@ The [baseline](https://github.com/Unjuno/Lx/tree/ab0d7f263c59285465bec51ac31cbc1
 [tsns]: scipy-tanhsinh-nsum/guest-terminal.json
 [bdf]: scipy-ode-bdf/guest-receipt.json
 [zvo]: scipy-zvode-adams/guest-receipt.json
+[hgmilp]: scipy-highs-milp/guest-receipt.json
