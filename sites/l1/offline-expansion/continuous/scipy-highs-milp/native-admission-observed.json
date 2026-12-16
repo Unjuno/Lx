@@ -1,0 +1,30 @@
+{
+  "scope": "Offline SciPy 1.18.1 and vendored HiGHS 1.12.0; link and admission only",
+  "guest_instances": 0,
+  "native_links": 1,
+  "wasm": {
+    "bytes": 31880986,
+    "sha256": "7109a7980aa3450683b28132254628c9957e6d28a7665448d95e8204692a07b6"
+  },
+  "stdlib": {
+    "bytes": 15134095,
+    "sha256": "94cc47c737de59e47c282ef0dfd2e9670de01b0641a39cb283cf980c63b8b0ff"
+  },
+  "raw_link": {
+    "bytes": 71736265,
+    "sha256": "1c537ddb6a6a7f7c8f403f14e3ebad66a0ab9a32d95fec08f3e5c2cf222fc9b5"
+  },
+  "weak_gate_unreviewed": 0,
+  "receipt_sha256": "fa5fb01cdfe59e1d2ddbc3ddc99c4a2483c0a9219473ab15775bbcb13fec0c2f",
+  "memory_pages": [
+    640,
+    1536
+  ],
+  "wasi_import_signatures_unchanged": 42,
+  "implicit_wasm_start": false,
+  "metering": {
+    "instrumented_function_entries": 32755,
+    "loop_entries": 70176
+  },
+  "notes": "Same original link optimized after restoring the donor's already enabled SIMD optimizer feature; no relink, host change, or guest. No MILP result in this record."
+}
