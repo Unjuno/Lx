@@ -3,6 +3,8 @@ import ast
 from pathlib import Path
 from hashlib import sha256
 import sys
+from io import BytesIO
+from zipfile import ZipFile, ZipInfo, ZIP_STORED
 
 SOS_PIN="4a31d832f6f29d6259304fc684ddc7cb3fc730aeca9e3f20b4687de1b492d5e2"
 UPSTREAM="ae162c8d1c43ee90fae826ab9f9232425bf66042b84d97fcd808b270d9309a51"
@@ -45,9 +47,29 @@ __all__.append("lfilter")
 """
     return files
 
+def overlay(src,sos,base):
+    if sha256(base).hexdigest()!="1f9ebd363d980a52e0fa81c32ba31d5d13b6fc12cfe551f8d31b0024487b3362":
+        raise ValueError("incorrect compact public base")
+    dst=BytesIO(base)
+    with ZipFile(dst,"a") as z:
+        old=set(z.namelist())
+        for n,v in sorted(generate(src,sos).items()):
+            n="scipy/signal/"+n
+            if n in old:raise ValueError("cannot replace "+n)
+            compile(v,n,"exec")
+            i=ZipInfo(n,(1980,1,1,0,0,0));i.create_system=3;i.external_attr=0o100644<<16
+            z.writestr(i,v,compress_type=ZIP_STORED)
+    return dst.getvalue()
+
 if __name__=="__main__":
-    src,sos,out=map(Path,sys.argv[1:])
-    out.mkdir(parents=True)
-    for n,b in generate(src,sos).items():
-        compile(b,n,"exec"); (out/n).write_bytes(b)
-        print(sha256(b).hexdigest(),n)
+    if len(sys.argv)==5:
+        src,sos,base,out=map(Path,sys.argv[1:])
+        b=overlay(src,sos,base.read_bytes())
+        with out.open("xb") as f:f.write(b)
+        print(sha256(b).hexdigest(),len(b),out.name)
+    else:
+        src,sos,out=map(Path,sys.argv[1:])
+        out.mkdir(parents=True)
+        for n,b in generate(src,sos).items():
+            compile(b,n,"exec");(out/n).write_bytes(b)
+            print(sha256(b).hexdigest(),n)

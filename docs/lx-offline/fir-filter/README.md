@@ -14,3 +14,24 @@ python3 -B host_fir.py
 ```
 
 [Host receipt](host-reference.json) is SciPy 1.17.0 plus the exact recovered upstream source functions. The host-only vendor alias does not change the numerical algorithm. No native build, target WASI guest or Hosted Sites changes.
+
+## Ordinary offline LX job
+
+```sh
+p=docs/lx-offline/fir-filter
+work=$(mktemp -d)
+python3 -IB docs/lx-offline/scipy-ode-bdf/recover_v38.py . "$work/runtime" --profile integration
+mkdir "$work/src"
+rev=e4e854eaa8f18d807cd3496028e257e36caa93cc
+for f in _signaltools.py _filter_design.py _polyutils.py _arraytools.py; do
+  curl -fLsS "https://raw.githubusercontent.com/scipy/scipy/$rev/scipy/signal/$f" -o "$work/src/$f"
+done
+python3 -IB "$p/build_fir.py" "$work/src" docs/lx-offline/sos-response/build_sos.py \
+  "$work/runtime/integration-base.zip" "$work/fir.zip"
+gate=docs/lx-offline/integration-project/run_project_wasi.mjs
+python3 -IB "$p/project_tool.py" prepare "$p/example.json" "$work/prepared" \
+  --request-id public-v38-fir-once --runtime-build "$(node "$gate" --scipy-fir-filter --runtime-build)"
+node "$gate" --scipy-fir-filter "$work/runtime/ode.wasm" "$work/fir.zip" "$work/runtime/loader.mjs" "$work/prepared"
+```
+
+Omitting a durable START ID performs [zero-instance admission](preflight.json). The data-only workload compares the unbroken FIR output and final state with the concatenated chunks and their individual boundary states. The 80-digit DTFT reference uses normalized FIR taps independently of the result, and checks both the actual impulse and the recovered SOS frequency response. The data-only job bounds the number of taps, samples and reported states. It accepts only scalar denominators; IIR is unsupported.
