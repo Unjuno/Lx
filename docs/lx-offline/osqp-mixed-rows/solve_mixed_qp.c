@@ -8,7 +8,7 @@
 #include "qdldl.h"
 #define MAXN 8
 #define LIMIT 256
-#define SCHEMA "lx.osqp.tridiag-budget.v1"
+#define SCHEMA "lx.osqp.mixed-rows.v1"
 _Static_assert(sizeof(void *) == 4 && sizeof(OSQPInt) == 4 && sizeof(QDLDL_int) == 4, "wasm32 indices");
 _Static_assert(sizeof(OSQPFloat)==8 && sizeof(QDLDL_float)==8, "double precision");
 
