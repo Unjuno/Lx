@@ -143,6 +143,9 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 - [SCS infeasibility certificate](lx-offline/scs-data-socp/FARKAS.md): one input with conflicting constraints was classified as infeasible, not a failed or optimal solve. Only the dual witness was emitted; its separation was exactly −1, with stationarity residual 1.441e−13. One standalone offline run, unchanged runtime access.
 - [SymPy irregular-grid differences](lx-offline/sympy-irregular-stencils/README.md): four exact five-point first- and second-derivative stencils in one ordinary offline guest. Independent rational moments certify all coefficients and both signed leading-error terms. Same-job readback matched.
 
+- [Partial least squares calibration](lx-offline/pls-sklearn161/README.md): genuine scikit-learn 1.6.1 one-factor, two-output PLSRegression. Independent rational geometry checked 41 numeric values and five held-out inputs, including nuisance invariance; two invalid inputs were refused. One 3.460-second offline guest.
+- [Voigt spectral line profiles](lx-offline/voigt-spectroscopy/README.md): authentic SciPy 1.18.1 versus independent Decimal-240 reference at 34 points, including the weak positive Lorentz wing and both closed-form limits. One 2.365-second ordinary offline guest; maximum relative discrepancy 1.735e−14.
+
 These are source, recipes and receipts on GitHub; no hosted Sites rollout is implied.
 
 ## Safe recovery
