@@ -1,0 +1,79 @@
+{
+  "elapsed_s": 5.177880480000113,
+  "exit_code": 0,
+  "fuel_cap": 650000000,
+  "fuel_used": 579650993,
+  "initial_memory_mib": 40,
+  "instances": 1,
+  "language": "site-wasi-python",
+  "max_memory_mib": 96,
+  "oracle": {
+    "cells": 6,
+    "compressed_chunk_bytes": 48,
+    "coverage": [
+      [
+        0,
+        45,
+        45
+      ],
+      [
+        40,
+        45,
+        20
+      ]
+    ],
+    "exact_means": [
+      [
+        null,
+        "280/3",
+        "305/3"
+      ],
+      [
+        "505/8",
+        "-10/9",
+        null
+      ]
+    ],
+    "missing_output": 2,
+    "observed_input_samples": 15,
+    "output_sha256": "fa75d8ea515d5613eed051ceb11e675259a8e3b7a5fdabae98c7b9263fac7472",
+    "stations": 3,
+    "windows": 2,
+    "zero_coverage": 1
+  },
+  "python_version": "3.15.2",
+  "runner": "42b64548eb966d6c4f1705739b182ec3062c3bce39f099c0e9610374ab844ea6",
+  "runtime": "site_worker",
+  "scope": "ordinary-lx-cf-duration-netcdf4",
+  "sha256": {
+    "input.nc": "8316ab3a2dda856cd7db1742475c62097d55242b9fcb4e7e023ad6b73970532e",
+    "native_nc.py": "9c4287e07890327e8e8addd4738a7fc5ba2e468cd03a6fca04323a65d27743f2",
+    "oracle.py": "cd251fd93819c740741bb29a8b4cdc08eb9350d540d3c631498eb6d39e7f3050",
+    "project-bundle.mjs": "27c9bfbfe22248f5bac368a853e7924ed98b7d816acc68bb7e3100df19dfa51e",
+    "project.zip": "b4294072a00bb20adb41b134bf68a9167caddb4583403f5d21725e378b6db52c",
+    "python315-metered.wasm": "b8a646b5fba1e48be1a91c1b3b3708f46ed53431e0f0a2fecb2e0a8750742806",
+    "python315.zip": "642e67f002609732c8008163233952c4494f4bcdec8144fe82d5f8ee167c8896",
+    "request.json": "2ac7cab5995fc508ae95f5ad8eb17f480197336a16b386e73b842ba3292db45b",
+    "schema.json": "057bb3296189bd90d9203366e37e14e74549f3857d29c453a4831ccc3a1ec780",
+    "shim/dist/debug.js": "a91848ee180529e2a60c05dfb9584cad19cd4e1c6f391fdb76a938bcae4c0328",
+    "shim/dist/fd.js": "9e82e1fc1bfd3e3573f64349dc42b4b624ed61d24e5c553f2bb4d041444f166c",
+    "shim/dist/fs_mem.js": "85dbc9e0ee784d9ff8b55452644e00bf7058e32355aab974f8b71d7d85772324",
+    "shim/dist/fs_opfs.js": "4b96aaeb5ac5986cf802cbf22b975c656682d22a38248160c96fc2ded5644869",
+    "shim/dist/index.js": "7e2fd52ee3f728bb0b1d6e449724e0f13e3d586bb25bde6e02a66366175b5605",
+    "shim/dist/strace.js": "ece435d3784d928d02bff4d015b7cb686f8c06de8536ff9f8ebc38a8f403a3be",
+    "shim/dist/wasi.js": "168eb977a826f75ab0c39f9322f78cc58dbd5b233019ad1d6a7e940af8a7c4aa",
+    "shim/dist/wasi_defs.js": "0db0f42ba330749a7b05095ea1fd0ff63fd2b30e84cead30fe4c28359d15f194",
+    "shim/package.json": "4025e157abfadd44037158899001a4ea0407651c2ee9c8a9f51d5c9d0ecf613c",
+    "site-wasi-runtime.mjs": "df1834a2125acb0153d42aa8278964d0d523b5437eb092f30e0c4a4c469b22c0",
+    "transfer-session.mjs": "df5f8296dd6cfb1d898a0faddc00413497af0c0db1ae4b48c09c79cca2714e1e"
+  },
+  "started_sha256": "97ad37494c468d90d3c3b0b85e85bbdc1d7980fc393464d15ea1fc1e67b41150",
+  "state": "terminal",
+  "stderr": "",
+  "stderr_cap": 2000,
+  "stdout": "{\"bytes\":12729,\"calendar\":\"proleptic_gregorian\",\"codec\":\"zlib+base64\",\"coverage_dtype\":\"int32\",\"coverage_seconds\":[[0,45,45],[40,45,20]],\"file\":\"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\",\"file_sha256\":\"fa75d8ea515d5613eed051ceb11e675259a8e3b7a5fdabae98c7b9263fac7472\",\"mean\":[[null,93.33333333333333,101.66666666666667],[63.125,-1.1111111111111112,null]],\"mean_dtype\":\"float64\",\"request\":{\"minimum_coverage_ppm\":500000,\"stations\":[77,12,41],\"windows\":[[5,50],[50,110]]},\"request_sha256\":\"2ac7cab5995fc508ae95f5ad8eb17f480197336a16b386e73b842ba3292db45b\",\"schema\":\"LX-CF-duration-v1\",\"shape\":[2,3],\"source_sha256\":\"8316ab3a2dda856cd7db1742475c62097d55242b9fcb4e7e023ad6b73970532e\",\"time_units\":\"seconds since 2020-01-01 00:00:00\",\"units\":\"degree_Celsius\"}\n",
+  "stdout_cap": 4000,
+  "termination": null,
+  "utc": "2026-12-16T05:33:24.259502+00:00",
+  "verified": true
+}
