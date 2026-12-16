@@ -1,0 +1,42 @@
+{
+  "phase": "START",
+  "attempt": "scs-power-pr160-guest01",
+  "time": "2026-12-16T07:14:41.152Z",
+  "source": "72523a9f06c3213f17bd33fb71d2dc221ee863d9",
+  "native_terminal": "d5e6c31e0ad58c49e6343eb8189474a6f534bdf1",
+  "host_test": "fixture/oracle 7700b2e9123dcf00d1d212dc7da952014fd06dc629f0ef2666a5d3bca10a3a7f eede3623639d75d93cd08d7844a5617fc1c9b188b0462202945895043d4a00a3\ntest_dual_scaling (__main__.Tests.test_dual_scaling) ... ok\ntest_exact (__main__.Tests.test_exact) ... ok\ntest_refuse (__main__.Tests.test_refuse) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.003s\n\nOK\n",
+  "preflight": "{\"sha\":\"4903d4413c534e9626516620a63f0336ab39a91f9498b55aa6edb34ff29650c0\",\"bytes\":84701,\"imports\":[\"clock_time_get\",\"fd_close\",\"fd_fdstat_get\",\"fd_seek\",\"fd_write\",\"proc_exit\"],\"exports\":[{\"name\":\"memory\",\"kind\":\"memory\"},{\"name\":\"_start\",\"kind\":\"function\"}],\"memoryPages\":[2,1536],\"startSection\":false,\"guestInstances\":0}\n64dae1cf5080f3435ed4a06af7a371f9501f4bb459c6af081b28f3a627bf0bf7  l1-runner-poc/ml-wasi-preflight/upstream-src/build/tools/wasmtime-v51.0.0-x86_64-linux/wasmtime\nrunner a5125588e171292a491a0c2d704f4e7a9c98eed59a195c66a541174943151248\nMemAvailable:    4457324 kB\nFilesystem     1M-blocks  Used Available Use% Mounted on\n/dev/vdb           19987 17569      1379  93% /workspace\n",
+  "options": [
+    "-C",
+    "cache=n,parallel-compilation=n",
+    "-W",
+    "fuel=650000000,timeout=20s,max-memory-size=100663296,threads=n,memory64=n,multi-memory=n,shared-memory=n",
+    "-S",
+    "inherit-network=n,allow-ip-name-lookup=n,tcp=n,udp=n,threads=n,inherit-env=n,inherit-stdin=n,preview0=n,max-io-size=2000"
+  ],
+  "wall": 20,
+  "per_stream_bytes": 2000,
+  "expected": {
+    "x": [
+      8,
+      1,
+      16
+    ],
+    "s": [
+      0,
+      0,
+      1,
+      16,
+      8
+    ],
+    "dual": [
+      2,
+      "3/8",
+      2,
+      "3/8",
+      -1
+    ],
+    "primal": -8,
+    "dual_bound": -8
+  }
+}
