@@ -1,7 +1,7 @@
-# Bounded UMAP and HDBSCAN WASI composition
+# Earlier bounded UMAP and HDBSCAN source design
 
-**Source and host witness only. No WASI module, archive admission or guest
-execution is claimed here.**
+**Historical source checkpoint.** Use the [verified fresh recipe](README.md)
+for the subsequent strict WASI run.
 
 The fixed historical 96×6 fixture uses UMAP 0.5.7's small dense graph
 and verified serial two-dimensional layout, then the genuine contrib
