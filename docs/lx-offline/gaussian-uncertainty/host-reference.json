@@ -1,0 +1,144 @@
+{
+  "scope": "Host comparison, not a WASI run or hosted Site",
+  "host_mpmath": "1.3.0",
+  "unit_tests": "5/5",
+  "host": {
+    "schema": 1,
+    "outcome": "passed",
+    "scipy": "1.17.0",
+    "cases": [
+      {
+        "id": "zero-threshold-orthant",
+        "status": 0,
+        "nfev": 259,
+        "state": "ok",
+        "joint_probability": 0.38497327191867975,
+        "log_joint_probability": -0.9545813706921265,
+        "either_probability": 0.6150267280813202,
+        "marginal_a": 0.5,
+        "marginal_b": 0.5
+      },
+      {
+        "id": "independent-margins",
+        "status": 0,
+        "nfev": 259,
+        "state": "ok",
+        "joint_probability": 0.023943128485335034,
+        "log_joint_probability": -3.7320739071339637,
+        "either_probability": 0.3083339975583885,
+        "marginal_a": 0.10564977366685525,
+        "marginal_b": 0.22662735237686826
+      },
+      {
+        "id": "shared-load",
+        "status": 0,
+        "nfev": 259,
+        "state": "ok",
+        "joint_probability": 0.008037052043822488,
+        "log_joint_probability": -4.82369292424403,
+        "either_probability": 0.07267359673853419,
+        "marginal_a": 0.06680720126885807,
+        "marginal_b": 0.0139034475134986
+      },
+      {
+        "id": "opposing-load",
+        "status": 0,
+        "nfev": 259,
+        "state": "ok",
+        "joint_probability": 3.4303207282055747e-7,
+        "log_joint_probability": -14.885441887386483,
+        "either_probability": 0.08071030575028386,
+        "marginal_a": 0.06680720126885807,
+        "marginal_b": 0.0139034475134986
+      },
+      {
+        "id": "ultrarare-joint-tail",
+        "status": 0,
+        "nfev": 259,
+        "state": "ok",
+        "joint_probability": 3.874806403645365e-113,
+        "log_joint_probability": -258.8376198071195,
+        "either_probability": 5.733031437583871e-7,
+        "marginal_a": 2.8665157187919354e-7,
+        "marginal_b": 2.8665157187919354e-7
+      },
+      {
+        "id": "asymmetric-thresholds",
+        "status": 0,
+        "nfev": 259,
+        "state": "ok",
+        "joint_probability": 0.0000010170832425687017,
+        "log_joint_probability": -13.798571593147468,
+        "either_probability": 0.4012936743170763,
+        "marginal_a": 0.0000010170832425687036,
+        "marginal_b": 0.4012936743170763
+      }
+    ]
+  },
+  "oracle": {
+    "cases": [
+      {
+        "id": "zero-threshold-orthant",
+        "nfev": 259,
+        "reference_joint": "0.38497327191869205739310972",
+        "relative_joint_error": "3.19694742660356e-14",
+        "absolute_log_joint_error": "3.20234558053616e-14",
+        "absolute_either_error": "1.22573931097161e-14",
+        "worst_marginal_error": "0.0",
+        "reference_relative_55_85dps": "4.21650037255e-57"
+      },
+      {
+        "id": "independent-margins",
+        "nfev": 259,
+        "reference_joint": "0.023943128485334777178423623",
+        "relative_joint_error": "1.07263165936955e-14",
+        "absolute_log_joint_error": "1.07766969408632e-14",
+        "absolute_either_error": "1.79837411310639e-16",
+        "worst_marginal_error": "6.06729378306165e-17",
+        "reference_relative_55_85dps": "3.26469930143e-57"
+      },
+      {
+        "id": "shared-load",
+        "nfev": 259,
+        "reference_joint": "0.008037052043823325792330241",
+        "relative_joint_error": "1.04241247371891e-13",
+        "absolute_log_joint_error": "1.04148415830687e-13",
+        "absolute_either_error": "8.39173082323077e-16",
+        "worst_marginal_error": "1.06147538768952e-17",
+        "reference_relative_55_85dps": "5.31157482242e-56"
+      },
+      {
+        "id": "opposing-load",
+        "nfev": 259,
+        "reference_joint": "0.00000034303207282055911194306667",
+        "relative_joint_error": "4.78655844967852e-15",
+        "absolute_log_joint_error": "5.13133825993324e-15",
+        "absolute_either_error": "3.93986402519155e-18",
+        "worst_marginal_error": "1.06147538768952e-17",
+        "reference_relative_55_85dps": "1.29508085465e-55"
+      },
+      {
+        "id": "ultrarare-joint-tail",
+        "nfev": 259,
+        "reference_joint": "3.8748064036460710025815795e-113",
+        "relative_joint_error": "1.82203317542575e-13",
+        "absolute_log_joint_error": "1.87166739635478e-13",
+        "absolute_either_error": "7.23347504665749e-22",
+        "worst_marginal_error": "3.71673752332875e-22",
+        "reference_relative_55_85dps": "1.01362137483e-53"
+      },
+      {
+        "id": "asymmetric-thresholds",
+        "nfev": 259,
+        "reference_joint": "0.000001017083242568703171256478",
+        "relative_joint_error": "1.44654480230261e-15",
+        "absolute_log_joint_error": "1.40632301716489e-15",
+        "absolute_either_error": "2.42408537888768e-17",
+        "worst_marginal_error": "2.4240853791581e-17",
+        "reference_relative_55_85dps": "4.87405591668e-57"
+      }
+    ],
+    "scipy": "1.17.0",
+    "reference": "mpmath Gauss-Legendre / Plackett identity"
+  }
+}

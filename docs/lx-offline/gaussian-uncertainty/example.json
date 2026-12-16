@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "cases": [
+    {
+      "id": "zero-threshold-orthant",
+      "a": 0,
+      "b": 0,
+      "rho": 0.75
+    },
+    {
+      "id": "independent-margins",
+      "a": 1.25,
+      "b": 0.75,
+      "rho": 0
+    },
+    {
+      "id": "shared-load",
+      "a": 1.5,
+      "b": 2.2,
+      "rho": 0.65
+    },
+    {
+      "id": "opposing-load",
+      "a": 1.5,
+      "b": 2.2,
+      "rho": -0.65
+    },
+    {
+      "id": "ultrarare-joint-tail",
+      "a": 5,
+      "b": 5,
+      "rho": -0.9
+    },
+    {
+      "id": "asymmetric-thresholds",
+      "a": 4.75,
+      "b": 0.25,
+      "rho": 0.9
+    }
+  ]
+}
