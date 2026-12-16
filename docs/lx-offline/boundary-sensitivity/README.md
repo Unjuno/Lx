@@ -1,9 +1,28 @@
-# Boundary-aware model sensitivity (source/host only)
+# Boundary-aware model sensitivity
 
-The [legacy Linux acceptance](https://github.com/Unjuno/Lx/blob/eb36f74e482edd41fbb5911754a28160037a12a3/recovery/linux-cpu/verify_linux_cpu.py) checked an ordinary dense solve and HiGHS linear programming, not sensitivity at a model-domain boundary. The archived LX catalog has FFT, KDTree, LP, SciPy ODE, integration and existing calibrated model recipes; none of these determines the local slope of a bounded model when centered samples would fall outside its domain. This candidate is a new workflow, not a claim of old fixture parity.
+Compute local slopes without evaluating a model outside its valid time interval. The bounded data-only project accepts up to eight cases for saturating exponential or logarithmic responses over [0,4], using genuine `scipy.differentiate.derivative`. It chooses forward or backward stencils near an endpoint and checks the actual min/max of every evaluation, rather than stereotyping a boundary as safe. It returns no numeric derivative on nonconvergence. No arbitrary callbacks, model evaluation outside the domain, or generalized Jacobian/Hessian claim.
 
-Use genuine `scipy.differentiate.derivative` for slopes of two bounded response families. For time in [0,4], use forward differences at 0, centered differences strictly inside where samples fit, and backward at 4. Model evaluation must reject any out-of-domain sample. Do not accept executable input or silently convert nonconvergence to a value. This source phase provides an independent 80-digit Decimal oracle, not an LX runtime overlay or tested public API.
+[Legacy Linux acceptance](https://github.com/Unjuno/Lx/blob/eb36f74e482edd41fbb5911754a28160037a12a3/recovery/linux-cpu/verify_linux_cpu.py) covered dense solve and HiGHS LP, not domain-boundary sensitivities. This workflow extends that numerical scope; its fixtures are new.
 
-- Upstream revision `e4e854eaa8f18d807cd3496028e257e36caa93cc`; path `scipy/differentiate/_differentiate.py`; verified Git blob `2779f37e0ea6c72ccad1655a9692243da5c59e91`; SHA-256 `0ea78f4e88f000a330b5af615a401239b23fb63c7e027c414a665b7cdea58c97`.
-- The compact public donor has the iterative engine, array API and _RichResult module; it does not include scipy.differentiate. Closure still needs verification.
-- `python3 -IB oracle.py` evaluates seven analytic formulas without NumPy/SciPy at all. Host SciPy 1.17.0 feasibility probe with `initial_step=.125`, step directions +1/0/−1, and atol 1e-11/rtol 1e-10: seven converged, 11–13 evaluations each, no out-of-domain calls, maximum absolute error 4.663e-12. This does not validate target SciPy 1.18.1.
+## Cold reproduction, no guest by default
+
+```sh
+p=docs/lx-offline/boundary-sensitivity
+w=$(mktemp -d)
+python3 -IB docs/lx-offline/scipy-ode-bdf/recover_v38.py . "$w/runtime" --profile integration
+mkdir "$w/src"
+rev=e4e854eaa8f18d807cd3496028e257e36caa93cc
+for f in __init__.py _differentiate.py; do
+  curl -fLsS "https://raw.githubusercontent.com/scipy/scipy/$rev/scipy/differentiate/$f" -o "$w/src/$f"
+done
+python3 -IB "$p/build_overlay.py" "$w/src" "$w/runtime/integration-base.zip" "$w/derivative.zip"
+python3 -B "$p/host_check.py" "$w/derivative.zip"
+gate=docs/lx-offline/integration-project/run_project_wasi.mjs
+python3 -IB "$p/project_tool.py" prepare "$p/example.json" "$w/prepared" \
+  --request-id public-v38-derivative-once --runtime-build "$(node "$gate" --scipy-boundary-sensitivity --runtime-build)"
+node "$gate" --scipy-boundary-sensitivity "$w/runtime/ode.wasm" "$w/derivative.zip" "$w/runtime/loader.mjs" "$w/prepared"
+```
+
+The ZIP adds two exact upstream Python files and changes no existing member. The public donor already includes SciPy's iterative engine, _RichResult, array capability/dtype logic, vendored array-api-extra, and _testutils. The native NumPy and SciPy root _ccallback belong to the WASI runtime; no new compiled dependency was identified. A **host-only** CPU probe must use a scoped SciPy root (the donor's WASI-native _ccallback cannot run under native Python), and mount donor files on a normal directory (_external is an implicit namespace; raw CPython zipimport without directory entries does not expose it). No change to the actual worker or its loader namespace handling was made.
+
+[Host evidence](host-reference.json): exact donor SciPy 1.18.1 Python modules, host NumPy, seven converged, no out-of-domain evaluations, 11–13 model evaluations per case, maximum absolute error 4.663e-12 against 80-digit Decimal derivatives, six invalid inputs refused. [Zero-instance admission](preflight.json) pins the data-only project and actual offline LX worker; instances, callbacks, claims and terminal writes are all zero. No target execution, native build, or Site change.
