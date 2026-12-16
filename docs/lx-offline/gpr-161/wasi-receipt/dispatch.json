@@ -1,0 +1,16 @@
+{
+  "scope": "lx_project_sklearn161_gpr",
+  "stage": "authorized_dispatch_intent_not_execution",
+  "guest_count": 0,
+  "maximum_dispatches": 1,
+  "no_replay": true,
+  "hosted": false,
+  "memory_floor_bytes": 3221225472,
+  "scratch_floor_bytes": 536870912,
+  "admission_sha256": "f7de58defadadc74419b114642080a10f0e4539f0917d29a89d9d161ceb820ed",
+  "input_sha256": "f9228a105d5dc4cdf3b07c976fb0009a7181edf2ed163414476196e70e950f83",
+  "project_sha256": "76ff1377d26b4e2d1193f97d21b87ec6872c0e56aa21d533e544e4a3a79e6b6d",
+  "wasm_sha256": "5d2b525eb6ec60ec7263447df6faa4b29b3d5e954d9b11d55a59bb0bfffa4122",
+  "runner_sha256": "20494eebf69e04fa6b0962cc0340e5f82c78883877aa9574ed550a16aebe7b52",
+  "fuel_cap": 650000000
+}
