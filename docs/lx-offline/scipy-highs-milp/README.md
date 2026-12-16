@@ -20,3 +20,7 @@ Use Node 24.24.0. The final argument `verify` checks the pins, imports, and memo
 ## Sparse fixed-charge allocation
 
 The [sparse freight fixture](sparse-transport/README.md) has 60 variables and 120 nonzeros. The same model's verified native-host LP and MILP costs are `18457/21` and `898`, with an exact `401/21` integrality gap. [Both cases passed](sparse-transport/guest-receipt.json) in one actual offline SciPy 1.18.1 WASI guest, with the rebuilt exact runtime pair, at 381,833,073/650,000,000 fuel in 3.828 s.
+
+## Data-only LX jobs
+
+The [normal LX job adapter](lx-job/README.md) accepts bounded sparse JSON data without generating source per problem. Its read-only dataset mount and independent recovery check passed an actual offline 60-variable WASI MILP run. No hosted version or new cold rebuild is implied.
