@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 
 PINS = {
+    "include/xgboost/span.h": "6692d2f68b734b68f7545fbfa00f285ba6147748",
     "src/common/io.cc": "1884f478ac7e7a0c40e7b94edf3d601b03fa26f5",
     "src/common/threadpool.h": "7b56f076955300b0a7586b480db60015a7465524",
     "dmlc-core/include/dmlc/filesystem.h": "e1c1736662e00ee309d4136d1db191a0d10fef1b",
@@ -19,6 +20,10 @@ def between(s, first, last, replacement):
     a = s.index(first)
     b = s.index(last, a + len(first))
     return s[:a] + replacement + s[b:]
+
+def span(s):
+    return replace_once(s, "#include <cstdio>\n", "#include <cstdio>\n#include <exception>  // std::terminate\n")
+
 
 def io(s):
     s = replace_once(s, "#if defined(__unix__) || defined(__APPLE__)\n",
@@ -101,7 +106,7 @@ def parser(s):
 
 if __name__ == "__main__":
     root = Path(sys.argv[1])
-    adapters = (io, threadpool, filesystem, parser)
+    adapters = (span, io, threadpool, filesystem, parser)
     staged = []
     for (path, expected), fn in zip(PINS.items(), adapters, strict=True):
         where = root / path
