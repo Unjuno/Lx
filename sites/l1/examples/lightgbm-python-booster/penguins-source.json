@@ -1,0 +1,18 @@
+{
+  "source_ref": "8957207b78d6ccd1b4654a9dd9c9041b657478ab",
+  "source_url": "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/8957207b78d6ccd1b4654a9dd9c9041b657478ab/inst/extdata/penguins.csv",
+  "source_sha256": "f204db2c753b0937caac3cb35258562c14f073e4bbc76be24b4c51ce22767a93",
+  "total_rows": 342,
+  "train_rows": 273,
+  "test_rows": 69,
+  "raw_row_split": "skip incomplete rows, original 0-based index mod 5 == 0 held out",
+  "columns": [
+    "bill_length_mm",
+    "bill_depth_mm",
+    "flipper_length_mm",
+    "body_mass_g"
+  ],
+  "mean_baseline_test_mse": 609095.8698889898,
+  "train_sha256": "edeea1d0f5666731ab73b834af203142665acacd82e4fa9715954e0d52665716",
+  "test_sha256": "1ec74c51fe42c11588c50adbefa907d5c7eca19a77bb8829ded85dbba9dfb885"
+}

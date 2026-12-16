@@ -1,0 +1,54 @@
+{
+  "sklearn/cluster/__init__.py": {
+    "git_blob": "a0545d3b90d5626287057d7be0662bcc9443bd30",
+    "sha256": "56d66444ccdb122693beea8c4a17dab92964683d652fb2d6d47e8b24dbf51174"
+  },
+  "sklearn/cluster/_k_means_common.pxd": {
+    "git_blob": "9a41ea68d1bafc0cad55c028e0413e463ddb6d2e",
+    "sha256": "e905b5f13b42d701a9c9377471d1bd3f14984e23f864dde18fa96d256add6a27"
+  },
+  "sklearn/cluster/_k_means_common.pyx": {
+    "git_blob": "674d4026a67564f266ec709a9f47d77f8f912386",
+    "sha256": "c3c7b453bdb5ff9ede13dee6a32198b461142ec0c0d4b86c1f3a91ea9beb0f4b"
+  },
+  "sklearn/cluster/_k_means_elkan.pyx": {
+    "git_blob": "0853d5f11d5e6fe5b109cf2e8a09acaf2c6e70b0",
+    "sha256": "b4c86968d1d565fdd31b4c41e3ae8603951f4eb693180c41bce86fc9b738f916"
+  },
+  "sklearn/cluster/_k_means_lloyd.pyx": {
+    "git_blob": "db7b4e259f4348a1fdc3c7e6796b06517ead5b0d",
+    "sha256": "bb62d8f46cbae469582edca0c1ff392d5d1a599591d30838271d0b652cff0447"
+  },
+  "sklearn/cluster/_k_means_minibatch.pyx": {
+    "git_blob": "22ca5255e3889574d7155f1e077f84111832cf92",
+    "sha256": "cad94a00f42e2200b9e1673cb7c3a5cde4bcaa2e873002f229cba7e2558e8d1e"
+  },
+  "sklearn/cluster/_kmeans.py": {
+    "git_blob": "6955de3c385a25ab4b69ac11b9fb09c389c858d3",
+    "sha256": "d9c8727fa0a4e89689a1c77ca470a7f8d1fbc33fcdcd23ba36a838faef6f43d4"
+  },
+  "sklearn/cluster/meson.build": {
+    "git_blob": "9031d11d56319598605bf8af139ebb1bbc38d5f3",
+    "sha256": "38beaf22f642aad7a5f4c9b8c065f1d58f072f6339d4403708f947d3f5ad2a41"
+  },
+  "sklearn/metrics/__init__.py": {
+    "git_blob": "787df39a219794cbc5f925c7c943d1f8d3f98a75",
+    "sha256": "1899d22d4bc70ad6065bcfd3b38c1c2419c8a2f37d5b87c3d415ec995b56790e"
+  },
+  "sklearn/metrics/pairwise.py": {
+    "git_blob": "3e1fe1d68420f9c125c64226db45fc9bfec66347",
+    "sha256": "99f8efad605116fada768e9cc9e7aadb8dcb7780a76f0f14564434539c0330b4"
+  },
+  "sklearn/utils/_cython_blas.pxd": {
+    "git_blob": "1187eb49d25d4248cda1cc7d06f62583b1761f49",
+    "sha256": "2b1f9357e5b2dc90fc24044e99c001dfadb7b66934d569df7c28852d17ac5192"
+  },
+  "sklearn/utils/_cython_blas.pyx": {
+    "git_blob": "c242e59e1b9de68d043c3f0d8a231ffee6134780",
+    "sha256": "c4dff7af5decd8f8ac34e67c57cc575f97d3692f2f13e670dbbd36837ade06d3"
+  },
+  "sklearn/utils/sparsefuncs.py": {
+    "git_blob": "fb29de8ad7c6e7c90834f2b8ed0ea45865515ca0",
+    "sha256": "7e0b4471f8cb4f0cf925806cd3d619ab3bc9445f8966e79a9789519d162c1cba"
+  }
+}
