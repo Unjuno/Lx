@@ -1,0 +1,27 @@
+{
+  "stage": "fit-only, independent fresh-WASI reload pending",
+  "model_sha256": "faef028ed352b356b1ca37e7d54f352efd332ee5f09c38b1c7877891fbc28a2e",
+  "model_bytes": 5900,
+  "transfer_sha256": "eec02d86d758f340226c20a40b8b7a09b84848f9cb31127add695bd9b4ab8b99",
+  "transfer_bytes": 2977,
+  "expected_sha256": "f49937a521f5a0c498d1ca7de65069afefcf0bf6708e1e20a41917644c4a106c",
+  "host_text_replay": {
+    "auc": 0.895748987854251,
+    "accuracy": 0.8571428571428571,
+    "logloss": 0.40931310234755125,
+    "prior_logloss": 0.6930762359661641,
+    "confusion": [
+      31,
+      8,
+      3,
+      35
+    ]
+  },
+  "host_leaf_sha256": "199c0a3f38ca733eaebea0b9f6d9c728d3088424c64c9e93dc09e3275031f4da",
+  "host_probability_sha256": "02d48b694dd7de6b711b98290aa25ce1f99673272adbaf0723a498ba1cfe28b5",
+  "host_probability_hash_equals_guest": false,
+  "host_missing_path_visits": 29,
+  "durable_fit_start_commit": "f806fa121cd9bbd036db2abc5953e46c98f24df8",
+  "final_score_sha256": "9cd758fa7bc7e1fd85fd7603130f13a002f4e0c1d85960e6c301194b1126514b",
+  "final_leaf_sha256": "199c0a3f38ca733eaebea0b9f6d9c728d3088424c64c9e93dc09e3275031f4da"
+}
