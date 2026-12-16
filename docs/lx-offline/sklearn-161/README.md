@@ -1,7 +1,15 @@
-# scikit-learn 1.6.1: weighted GaussianNB preflight
+# scikit-learn 1.6.1: offline LX WASI
 
-**Offline inputs only.** No new cross-compile, native link, estimator import,
-fit, prediction or Sites deployment is claimed here. [Preflight evidence](preflight.json).
+**[Start here: GaussianNB and Lloyd KMeans](CLASSICAL.md).** Both passed
+fixed fit-and-predict checks using the strict LX project entry point on a
+new offline metered build. There is no full-wheel or hosted claim.
+
+## Earlier weighted GaussianNB preflight
+
+The original raw-input [preflight evidence](preflight.json) refers to the
+[earlier builder](https://github.com/Unjuno/Lx/tree/a8b021589fa70305db2459a79d0279769facae6c/docs/lx-offline/sklearn-161).
+The current builder adds an optional `--lloyd` path. Do not confuse the raw
+preflight archives below with the repackaged strict project ZIPs.
 
 This goes beyond the [startup package](STARTUP.md). It packages upstream
 scikit-learn 1.6.1 [GaussianNB](https://github.com/scikit-learn/scikit-learn/blob/1.6.1/sklearn/naive_bayes.py)

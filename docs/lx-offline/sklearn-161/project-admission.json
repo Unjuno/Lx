@@ -1,0 +1,117 @@
+{
+  "archives": {
+    "dependencies.zip": {
+      "bytes": 194479,
+      "expanded_bytes": 652311,
+      "members": 51,
+      "sha256": "99803bfd5f642efb2cf9c1ae5aca4925bb4343d18726683842c14adc8ff34cb0"
+    },
+    "entry_modules": [
+      "gaussian_fixture",
+      "kmeans_fixture"
+    ],
+    "guest_count": 0,
+    "hosted": false,
+    "project.zip": {
+      "bytes": 191382,
+      "expanded_bytes": 740416,
+      "members": 45,
+      "sha256": "09cd8e03b66d7dfb5995051e4ff8024f79383311efb7e5ff108912a3a2017f8d"
+    }
+  },
+  "two_builds_byte_identical": true,
+  "gaussian_dry": {
+    "scope": "lx_project_sklearn_161_gaussian",
+    "entry_module": "gaussian_fixture",
+    "hosted": false,
+    "fuel_cap": 650000000,
+    "project_sha256": "09cd8e03b66d7dfb5995051e4ff8024f79383311efb7e5ff108912a3a2017f8d",
+    "dependencies_sha256": "99803bfd5f642efb2cf9c1ae5aca4925bb4343d18726683842c14adc8ff34cb0",
+    "fixed_sha256": "81b69e1632c7e49f0f165b3d5f1403902d668c1f8317b37305db2b3020632a46",
+    "expected_stdout_sha256": "503b6466a84eed36be1c659fa06ac807d0622ee4885d49ed777ba27178596569",
+    "stdlib_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+    "loader_sha256": "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83",
+    "runner_sha256": "c527f60c16cb67776dfc0078aa3339f830aead1a83d7835e9cd207bdcd757d82",
+    "node": "v24.24.0",
+    "stage": "project_loader_and_archive_checks_only",
+    "native_checked": false,
+    "guest_count": 0
+  },
+  "kmeans_dry": {
+    "scope": "lx_project_sklearn_161_kmeans",
+    "entry_module": "kmeans_fixture",
+    "hosted": false,
+    "fuel_cap": 650000000,
+    "project_sha256": "09cd8e03b66d7dfb5995051e4ff8024f79383311efb7e5ff108912a3a2017f8d",
+    "dependencies_sha256": "99803bfd5f642efb2cf9c1ae5aca4925bb4343d18726683842c14adc8ff34cb0",
+    "fixed_sha256": "841f506fb8df0a0f817da3ecb588aa6b0a83cdbaab190dfea34ffd8c64327479",
+    "expected_stdout_sha256": "8669cf7f3baf61b8c456028fd3e9618a00ba67b3c252f7759f524e1611f91f44",
+    "stdlib_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+    "loader_sha256": "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83",
+    "runner_sha256": "c527f60c16cb67776dfc0078aa3339f830aead1a83d7835e9cd207bdcd757d82",
+    "node": "v24.24.0",
+    "stage": "project_loader_and_archive_checks_only",
+    "native_checked": false,
+    "guest_count": 0
+  },
+  "source_checks": {
+    "blas_declared": 22,
+    "definitions": {
+      "sklearn/cluster/_kmeans.py": {
+        "retained_exact": [
+          "kmeans_plusplus",
+          "_kmeans_plusplus",
+          "_tolerance",
+          "k_means",
+          "_kmeans_single_lloyd",
+          "_labels_inertia",
+          "_BaseKMeans",
+          "KMeans",
+          "MiniBatchKMeans"
+        ],
+        "changed": [
+          "_kmeans_single_elkan",
+          "_mini_batch_step"
+        ],
+        "selected_sha256": {
+          "_kmeans_single_lloyd": "6273d311a272210f465ada3a944c2b34af3866e89386073f321204200744e2d7",
+          "_labels_inertia": "ebf2076919a02652e2b7fcff12cc6f52fb533a4662962343c385e3b08cc5ac1f",
+          "_BaseKMeans": "44138245be546233e89a2eab0e61a4da6f213bde432cde956d8a51276cff2dab",
+          "KMeans": "4e0c6bb5704659f7d2f96e1647bbc65879a5cb0523ab31778acf08d7d7620451"
+        }
+      },
+      "sklearn/metrics/pairwise.py": {
+        "retained_exact": [
+          "_return_float_dtype",
+          "check_pairwise_arrays",
+          "euclidean_distances",
+          "_euclidean_distances",
+          "_euclidean_distances_upcast"
+        ],
+        "changed": [],
+        "selected_sha256": {
+          "euclidean_distances": "f6150489d57a8685972ccb446508d1cdff3522a45a020d67596e3a4117611788"
+        }
+      },
+      "sklearn/naive_bayes.py": {
+        "retained_exact": [
+          "_BaseNB",
+          "GaussianNB",
+          "MultinomialNB",
+          "ComplementNB",
+          "CategoricalNB"
+        ],
+        "changed": [
+          "_BaseDiscreteNB",
+          "BernoulliNB"
+        ],
+        "selected_sha256": {
+          "_BaseNB": "c27bc456ecb767c7daf829ecf445629451b5f55a759f5205f8f7674fe5c88d62",
+          "GaussianNB": "743231ee710b6396a4e8816f84c7dcc2ab44b4f022ad55470a7622ebc6cc4390"
+        }
+      }
+    },
+    "guest_count": 0,
+    "scope": "source_identity_only"
+  }
+}

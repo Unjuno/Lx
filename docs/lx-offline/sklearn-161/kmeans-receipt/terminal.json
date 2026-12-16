@@ -1,0 +1,30 @@
+{
+  "scope": "lx_project_sklearn_161_kmeans",
+  "entry_module": "kmeans_fixture",
+  "hosted": false,
+  "fuel_cap": 650000000,
+  "project_sha256": "09cd8e03b66d7dfb5995051e4ff8024f79383311efb7e5ff108912a3a2017f8d",
+  "dependencies_sha256": "99803bfd5f642efb2cf9c1ae5aca4925bb4343d18726683842c14adc8ff34cb0",
+  "fixed_sha256": "841f506fb8df0a0f817da3ecb588aa6b0a83cdbaab190dfea34ffd8c64327479",
+  "expected_stdout_sha256": "8669cf7f3baf61b8c456028fd3e9618a00ba67b3c252f7759f524e1611f91f44",
+  "stdlib_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+  "loader_sha256": "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83",
+  "runner_sha256": "c527f60c16cb67776dfc0078aa3339f830aead1a83d7835e9cd207bdcd757d82",
+  "node": "v24.24.0",
+  "wasm_sha256": "6f271516cf21d1d66272a33d55459a90ca5d7e9171998e721731bde907c915eb",
+  "status": "PASS",
+  "guest_count": 1,
+  "wall_ms_including_compile": 4896,
+  "stdout_bytes": 99,
+  "stdout_sha256": "8669cf7f3baf61b8c456028fd3e9618a00ba67b3c252f7759f524e1611f91f44",
+  "result": {
+    "exit_code": 0,
+    "stdout": "KMeans 1.6.1 legacy 1.0 [0, 0, 0, 1, 1, 1, 0, 1, 0, 1]\nweighted 20.750000 [0, 1, 2, 0, 0, 0, 0, 1]\n",
+    "stderr": "",
+    "termination": null,
+    "fuel_used": 544577224,
+    "language": "site-wasi-python",
+    "runtime": "site_worker",
+    "python_version": "3.15.2"
+  }
+}
