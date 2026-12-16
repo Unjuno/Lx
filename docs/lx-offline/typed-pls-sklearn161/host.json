@@ -1,0 +1,1 @@
+{"guest_count": 0, "holdout_leakage": false, "host_scipy": "1.17.0", "host_sklearn": "1.8.0", "max_abs": 1.7763568394002505e-15, "numeric_checks": 60, "schema_refusals": 6, "source": "1.6.1", "synthetic": true}

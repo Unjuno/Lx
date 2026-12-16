@@ -1,0 +1,1 @@
+{"schema":"lx-impute-pls/1","features":["signal_a","signal_b","nuisance"],"targets":["response_a","response_b"],"train":[[8,-2,null],[8,-2,null],[8,0,6],[8,0,8],[12,-2,6],[12,-2,8],[12,0,null],[12,0,null]],"y":[[0,12],[-2,8],[4,0],[2,-4],[2,-4],[4,0],[6,-16],[8,-12]],"hold":[[10,-1,null],[14,0,null],[8,1,9],[11,-2,8],[10,-1,99]]}
