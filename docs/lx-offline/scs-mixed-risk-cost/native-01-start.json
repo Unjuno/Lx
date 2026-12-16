@@ -1,0 +1,37 @@
+{
+  "phase": "START",
+  "time": "2026-12-16T07:18:35.404Z",
+  "head": "38f4acbd07dfb0e2b61ee008387abf9c5a6ed926",
+  "sources": "fixture/oracle 6d1409c7f89f03cd8188a73f0a05b07bc754f8285c165c7df711833c9f5bd5db 5765b8c641469a16623946e358627748d65acbb55f4cd71417dd97e21c870919\ntest_active_cap_analytic (__main__.Tests.test_active_cap_analytic) ... ok\ntest_exact (__main__.Tests.test_exact) ... ok\ntest_refuse (__main__.Tests.test_refuse) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.006s\n\nOK\n",
+  "preflight": "MemAvailable:    4479892 kB\nFilesystem     1M-blocks  Used Available Use% Mounted on\n/dev/vdb           19987 17578      1370  93% /workspace\nd299ebacc9fc8a7d3a5c7d509fa2b2823d496bae10b0767968b24570eb0bb1e8  scs-radius-pr133-native01/build/libscsdir.a\n",
+  "flags": [
+    "--target=wasm32-wasip1",
+    "-Oz",
+    "-std=c11",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fno-color-diagnostics",
+    "-DCTRLC=0",
+    "-DNO_TIMER=1",
+    "-DNTIMER=1",
+    "-DNO_PRINTING=1",
+    "-DNO_READ_WRITE=1",
+    "-DNDEBUG=1",
+    "-Iinclude",
+    "-Ilinsys",
+    "-Ilinsys/cpu/direct",
+    "-Ilinsys/external/amd",
+    "-Ilinsys/external/qdldl"
+  ],
+  "link": [
+    "-lm",
+    "-Wl,--fatal-warnings",
+    "-Wl,--gc-sections",
+    "-Wl,--strip-all",
+    "-Wl,--max-memory=100663296"
+  ],
+  "wall": 120,
+  "compiler_slots": 1,
+  "guest_instances": 0,
+  "gate": "exact prior six imports, no stdin, 2–8 initial pages, max1536 private, no start, ≤128KiB, 1GiB reserved from 4GiB floor"
+}
