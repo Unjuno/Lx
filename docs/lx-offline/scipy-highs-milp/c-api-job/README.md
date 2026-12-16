@@ -69,4 +69,8 @@ Two serial offline guests used the exact LP and MILP frames above, one instance 
 | LP | 18457/21 | 391.029 ms | 142,684 | 2,162,688 B | 414 B |
 | MILP | 898 | 516.241 ms | 3,220,996 | 2,752,512 B | 356 B |
 
-[LP START](lp-started.json), [terminal](lp-terminal.json), [stdout](lp-stdout.jsonl); [MILP START](milp-started.json), [terminal](milp-terminal.json), [stdout](milp-stdout.jsonl). Final linear memory is not host RSS. Fuel counts instrumented entries/loops, not hardware instructions. The malformed-frame test is still a zero-instance preflight, not a guest result. Neither this proof nor the fixed freight experiment implies general SciPy coverage, installation from a cold checkout, or deployment on ChatGPT Sites.
+[LP START](lp-started.json), [terminal](lp-terminal.json), [stdout](lp-stdout.jsonl); [MILP START](milp-started.json), [terminal](milp-terminal.json), [stdout](milp-stdout.jsonl). Final linear memory is not host RSS. Fuel counts instrumented entries/loops, not hardware instructions. The malformed-frame guest refusal is recorded separately below. Neither this proof nor the fixed freight experiment implies general SciPy coverage, installation from a cold checkout, or deployment on ChatGPT Sites.
+
+## Actual malformed-frame refusal
+
+One separately admitted invalid-frame guest received the exact 2,856-byte LP frame with only the reserved word changed to 1. It exited **2**, emitted exactly [`invalid bounded sparse model`](invalid-stderr.txt), and produced **empty stdout** (no numerical result). The [start](invalid-started.json) and [terminal](invalid-terminal.json) are exact captured bytes. It used 27,434 fuel ticks in 268.499 ms, with 1,376,256 bytes of final linear memory, and no trap/timeout. The runner confirmed the process had stopped; neither positive job was replayed. This covers that exact malformed reserved field, not every malformed-frame possibility.
