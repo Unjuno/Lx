@@ -1,0 +1,25 @@
+# LX development handoff
+
+Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep this document on main so another maintainer can continue without the originating chat or cloud workspace.
+
+## Start here
+
+- **Owner:** Unjuno. **Implementation responsibility:** the current LX maintainer. Keep one writer for each change and a separate reviewer for native-link and numerical acceptance evidence.
+- **Purpose:** recover legacy scientific workloads in LX without a separate Linux execution backend. Track usable API workflows, not only import counts. Validate on an identified WASM/stdlib pair and distinguish offline tests from hosted deployment.
+- [Verified work and coverage snapshot](https://github.com/Unjuno/Lx/tree/4dc75da89dade6f1db636a8d52b55b6fcc14a08a/sites/l1/offline-expansion/continuous) is the immutable starting point for staged integration. It is not a dependency on a moving development branch.
+- Merge small reviewed changes into main, starting with documentation, usable offline workflows and their evidence. Do not merge the whole divergence or change deployment/configuration as a side effect. Update this page in every batch that changes what the next maintainer should do.
+
+## What works and what does not
+
+| Area | Verified | Next maintainer action |
+| --- | --- | --- |
+| SciPy integration and sums | `tanhsinh` / `nsum`: four analytic cases in one offline guest | Integrate the fixture, overlay builder, runner and exact receipt together. |
+| SciPy ODE | BDF real stiff system and complex ZVODE/Adams each passed on the same identified compact pair, in separate guests | Integrate the sources, validation and both receipts together. These are not QuTiP acceptance. |
+| SciPy HiGHS | Offline MILP and continuous control both solved on the original SciPy API: −6 at (2,0) and −20/3 at (4/3,4/3), one WASI instance | Integrate Python overlay, native registration, test/oracle and admission/guest evidence. This is not standalone highspy; be explicit about the exact runtime and retained binaries. |
+| QuTiP | Separate `dispatch` and `convert` object compiles; `reshape` held pending dependency/link review; public C-order BLAS test prepared, unrun | Rebuild the exact missing objects in one session, run the strong-definition audit before linking, and run the public Qobj test only after genuine startup admission. |
+| LightGBM | Pinned C++ scoring verified on a fixed model; training probe compiled once, old object no longer retained; v2 build recipe and tests prepared | Do not count scoring as learning. Build the new pinned v2 candidate and check genuine serial provider closure before testing training. |
+| scikit-learn 1.6.1 | Scoped native component evidence, but no current BaseEstimator startup proof | Reconstruct six pinned native objects and startup ZIP, then test the public BaseEstimator path. |
+
+## Safe recovery
+
+Use exact artifact hashes and independent receipts. A start without a terminal is unresolved, not permission to re-run. Save each accepted unit, exact next action, test command and limitation to main; intermediate binaries are not assumed to survive the cloud reset. Check actual branch ancestry and read back merged files. Keep current Sites unchanged unless the owner separately authorizes deployment. No CI or live Site results are implied by this document.
