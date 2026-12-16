@@ -1,0 +1,82 @@
+{
+  "bundle_sha256": "4b58345a807d8399d23faac1cbad9af792c3de358f6f38d956cb36ca17f6b38c",
+  "certificate": {
+    "cases": [
+      {
+        "determinant": "-72",
+        "id": "pivot-tridiagonal",
+        "kernel": "gtsv",
+        "leading_minors": [],
+        "max_error": 0,
+        "rhs_columns": 2,
+        "scaled_residual": 0,
+        "state": "solved"
+      },
+      {
+        "determinant": "29024",
+        "id": "wider-advection",
+        "kernel": "gbsv",
+        "leading_minors": [],
+        "max_error": 4e-16,
+        "rhs_columns": 1,
+        "scaled_residual": 3.018867924528302e-17,
+        "state": "solved"
+      },
+      {
+        "determinant": "780",
+        "id": "heat-tridiagonal",
+        "kernel": "ptsv",
+        "leading_minors": [
+          "4",
+          "15",
+          "56",
+          "209",
+          "780"
+        ],
+        "max_error": 0,
+        "rhs_columns": 2,
+        "scaled_residual": 0,
+        "state": "solved"
+      },
+      {
+        "determinant": "24960",
+        "id": "stiffness-pentadiagonal",
+        "kernel": "pbsv",
+        "leading_minors": [
+          "6",
+          "32",
+          "170",
+          "897",
+          "4732",
+          "24960"
+        ],
+        "max_error": 2e-16,
+        "rhs_columns": 1,
+        "scaled_residual": 3.3333333333333335e-17,
+        "state": "solved"
+      },
+      {
+        "determinant": "0",
+        "id": "singular",
+        "kernel": "gtsv",
+        "leading_minors": [],
+        "state": "singular"
+      },
+      {
+        "determinant": "-12",
+        "id": "indefinite",
+        "kernel": "pbsv",
+        "leading_minors": [
+          "1",
+          "-1",
+          "-3",
+          "-12"
+        ],
+        "state": "not-positive-definite"
+      }
+    ],
+    "scipy": "1.17.0"
+  },
+  "scope": "simulated envelope, genuine host SciPy numeric outputs; not a WASI terminal",
+  "stdout_bytes": 925
+}

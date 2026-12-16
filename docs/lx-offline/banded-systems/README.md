@@ -6,4 +6,18 @@ The input is data-only: order 3–24, at most two diagonals on either side, one 
 
 The unchanged public v38 integration core already includes `scipy/linalg/_basic.py` exact upstream Git blob `1be7b237445f0c3f1bcbd8f7a9993e8fa6bf7d54`, SHA-256 `2f1fd4a6f90744695655b2c63c5a22f4e3379944e5b7bb5a7589151860d2cd7b` at SciPy revision `e4e854eaa8f18d807cd3496028e257e36caa93cc`. The exact WASM contains `_flapack.dgtsv`, `dgbsv`, `dptsv` and `dpbsv` wrapper signatures. This is static evidence, not proof they execute in WASI.
 
-`python3 -B host_check.py` uses genuine host SciPy. The [Fraction oracle](verify_workload.py) expands bands independently, computes exact determinants/leading minors, and verifies all solution columns and scaled backward residuals. Host observed all four dispatched LAPACK routines, four solved fixtures max error 4.441e-16 and scaled residual 3.701e-17, exact singular and indefinite refusals, and six input rejections. See [host evidence](host-reference.json). No native build, admission, WASI guest, or Sites change.
+`python3 -B host_check.py` uses genuine host SciPy. The [Fraction oracle](verify_workload.py) expands bands independently, computes exact determinants/leading minors, and verifies all solution columns and scaled backward residuals. Host observed all four dispatched LAPACK routines, four solved fixtures max error 4.441e-16 and scaled residual 3.701e-17, exact singular and indefinite refusals, and six input rejections. See [host evidence](host-reference.json). No native build, WASI guest, or Sites change.
+
+## Zero-instance ordinary LX admission
+
+```sh
+p=docs/lx-offline/banded-systems
+w=$(mktemp -d)
+python3 -IB docs/lx-offline/scipy-ode-bdf/recover_v38.py . "$w/runtime" --profile integration
+gate=docs/lx-offline/integration-project/run_project_wasi.mjs
+python3 -IB "$p/project_tool.py" prepare "$p/example.json" "$w/prepared" \
+  --request-id public-v38-banded-systems-once --runtime-build "$(node "$gate" --scipy-banded-systems --runtime-build)"
+node "$gate" --scipy-banded-systems "$w/runtime/ode.wasm" "$w/runtime/integration-base.zip" "$w/runtime/loader.mjs" "$w/prepared"
+```
+
+The [pin gate](preflight.json) accepts the exact 8,182-byte project with **zero instances, calls, claims and terminal writes**. It uses the existing public WASM and decoded standard-library ZIP unchanged, with 96 MiB maximum linear memory, 650M fuel and 4,000/2,000 stdout/stderr caps. The [separate host certifier smoke](host-project-certifier-smoke.json) passed with the stock host LAPACK-backed results in a simulated envelope (925 bytes stdout). All four dispatch classifications and exact references are from the host; actual WASI execution is still pending.
