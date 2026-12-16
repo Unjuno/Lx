@@ -1,0 +1,17 @@
+{
+  "phase": "START_INTENT",
+  "scope": "offline_sklearn161_tree_compact_link_only",
+  "wrapper_sha256": "3f6fc9346f7417dd9cb7d739ef80f3f35a861f4d3c115e7006655c07c595c549",
+  "builder_sha256": "4a6c4f7a70fc8ab2cbf3883bf8d51f1fe6432f4f36e390a8a14f3315b7fd6a3b",
+  "time_limit_s": 480,
+  "affinity_cores": 1,
+  "max_native_builds": 1,
+  "reserved_guest_memory_KiB": 1048576,
+  "min_post_reservation_available_KiB": 3145728,
+  "min_required_free_scratch_KiB": 1343488,
+  "durable_private_probe_verified": true,
+  "metering_count": 0,
+  "guest_count": 0,
+  "started_policy": "one attempt, no retry if uncertain",
+  "prepared_utc": "2026-12-16T06:22:33.402Z"
+}
