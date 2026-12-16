@@ -1,0 +1,9 @@
+{
+  "bytes": 2881,
+  "members": {
+    "input/left.csv": "9efba8e49e6ec8151cd9abd165f20162d5ec9a4e0a557cb15529e28ac66b027f",
+    "input/right.csv": "ada3d4101d2ecda94deff57d4c5b87155b329e3cfda3ae6375b9ce9cd0208ddd",
+    "job.py": "6c10a0eb2718299c479a0b6f620fc47f7a370c69e53fb69bcf88b2c3b2b058d1"
+  },
+  "sha256": "8ebc153c295c45d62f43c8565113afb6f556f3b9835e735dfd4d3e8502f7c5f1"
+}
