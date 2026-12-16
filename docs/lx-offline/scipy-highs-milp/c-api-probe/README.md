@@ -1,6 +1,6 @@
-# HiGHS C API probe (source only)
+# Offline HiGHS C API certified freight fixture
 
-This is a separate fixed-fixture candidate, not a replacement for the verified SciPy HiGHS profile or the ordinary LX data-job adapter. The proposed guest calls the genuine HiGHS 1.12.0 C API, with no Python runtime or pybind11 binding in the guest. It is not a general-purpose C API job service. No final WASI link or solver run has been verified.
+This is a separate fixed-fixture candidate, not a replacement for the verified SciPy HiGHS profile or the ordinary LX data-job adapter. The proposed guest calls the genuine HiGHS 1.12.0 C API, with no Python runtime or pybind11 binding in the guest. It is not a general-purpose C API job service. The separate deny-only module passed one local offline WASI run, described below. This is not deployed at a Site.
 
 The public [SciPy source recovery](../COLD-PUBLIC.md) provides the exact patched vendored HiGHS and the pinned WASI SDK. Use it through the corrected Meson configuration. Then build only the existing C++ static archive target; this path does not require the killed `highs_bindings.cpp` translation unit. Configuration may still require the original public toolchain prerequisites, including Python/NumPy compiler-side tools. Do not introduce a Linux runtime dependency. On the retained pinned graph, `ninja -t graph` found 709 dependency arcs and a compile of `highs_c_api.cpp`, but none of `highs_bindings.cpp`. The retained genuine thin archive exports `Highs_passLp`, `Highs_passMip`, `Highs_getSolution`, and version queries. A thin archive hash alone is not proof of its referenced members: keep the original member digest checks before using it.
 
@@ -73,3 +73,15 @@ node --wasm-max-mem-pages=1536 run_once.mjs CANDIDATE.wasm verify
 This actually passed on the exact admitted artifact: 11 exact imports, private 20/1536-page memory, no automatic start section, all seven verifier/data/certificate files pinned, independently certified fixture header match, **zero instances**. The host self-test checked no preopens, EOF standard input, bounded output, invalid descriptors/pointers, and refusal to start on a wrong artifact or an existing journal. Actual archived LP/MILP numerical records were checked independently; they do not represent a run of the new candidate.
 
 A separately authorized invocation uses `run FRESH_JOURNAL` instead of `verify`. Only this mode may instantiate once after the durable start. It uses no inherited WASI environment or preopened directories, a deny-by-absence import table, a guest-specific worker with a 20-second wall ceiling, 650,000,000 function-entry/loop fuel ticks, 96 MiB declared linear-memory cap, and 4000/2000-byte stdout/stderr caps. The independent certificate must validate both results. An interrupted start with no terminal, or terminal of uncertain execution, cannot be automatically replayed. No host, connector, deploy or Network capabilities are available to the guest.
+
+## Certified offline execution
+
+The exact admitted deny-only module ran **once** under the pinned host. [Start](guest-started.json), [terminal](guest-terminal.json), [actual stdout](guest-stdout.jsonl). Independent exact bounds matched both recovered solutions: continuous LP **18457/21**, integer MILP **898** at activation `[1,0,1]`, with an integrality gap of **401/21**. Both models have 31 constraints, 60 variables and 120 nonzeros. The verifier checked variable/row bounds, integrality, objective consistency and the exact LP and all-eight-mask MILP proofs.
+
+Exit 0, no stderr or trap, 0.432 s including worker overhead (certificate preparation occurred before launch), 3,332,040 of 650,000,000 fuel ticks, 778-byte stdout, final linear memory 2,752,512 bytes (42 pages; not host RSS), declared maximum 96 MiB. The raw guest output and terminal are preserved without re-encoding. This is the fixed freight experiment only: not the full SciPy API, an arbitrary data-job entry, a cold-from-source rebuild, or a hosted LX deployment.
+
+Verify the captured output again without any guest:
+
+```sh
+python3 -BI fixture.py --verify guest-stdout.jsonl
+```
