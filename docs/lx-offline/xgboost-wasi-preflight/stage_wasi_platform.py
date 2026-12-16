@@ -6,6 +6,7 @@ import sys
 PINS = {
     "src/common/io.cc": "1884f478ac7e7a0c40e7b94edf3d601b03fa26f5",
     "src/common/threadpool.h": "7b56f076955300b0a7586b480db60015a7465524",
+    "dmlc-core/include/dmlc/filesystem.h": "e1c1736662e00ee309d4136d1db191a0d10fef1b",
     "dmlc-core/src/data/text_parser.h": "a35513ec49bd587db1173ffbff677eeb0560686d",
 }
 
@@ -65,6 +66,15 @@ class ThreadPool {
 """
     return between(s, a, b, fallback+s[s.index(a):s.index(b)]+"#endif\n")
 
+def filesystem(s):
+    # This SDK deliberately has no temporary-directory API. Never create a fake
+    # directory or expose path_create_directory to satisfy an unused helper.
+    return replace_once(s, "#else  // _WIN32\n    std::string tmproot;",
+        '#elif defined(__wasi__)\n'
+        '    LOG(FATAL) << "TemporaryDirectory is not supported by the LX WASI build";\n'
+        '#else  // _WIN32\n    std::string tmproot;')
+
+
 def parser(s):
     # No partition or parsing algorithm changes: invoke each upstream partition inline.
     s = replace_once(s, "  std::vector<std::thread> threads;", "#if DMLC_ENABLE_STD_THREAD\n  std::vector<std::thread> threads;\n#endif")
@@ -91,7 +101,7 @@ def parser(s):
 
 if __name__ == "__main__":
     root = Path(sys.argv[1])
-    adapters = (io, threadpool, parser)
+    adapters = (io, threadpool, filesystem, parser)
     staged = []
     for (path, expected), fn in zip(PINS.items(), adapters, strict=True):
         where = root / path
