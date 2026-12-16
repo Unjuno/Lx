@@ -9,24 +9,31 @@
 
 The first case uses the original data and operations but a text stream instead of a writable temporary path. [The oracle](oracle.py) decodes the inline binary VTU independently with the standard library (XML, base64, zlib and struct). It checks 45 scalars, including connectivity, offsets, triangle types, coordinates and fields, and separately checks the package readback. The host and WASI both passed. VTU type IDs were Int64 on the host and Int32 on WASI; the integer values matched. This is semantic, not byte-for-byte file parity. This receipt does **not** cover the separate 81-DOF Poisson job.
 
-## Use and reproduce
+## Recover from a clean LX checkout
 
-1. Obtain [upstream meshio v5.3.5](https://github.com/nschloe/meshio/tree/b2ee99842e119901349fdeee06b5bf61e01f450a). With Python 3.12, run from this directory:
+No private v35 tar, Site ID, credentials, npm, or compiled build is needed. From the LX checkout root, use Python 3.12.16 with zlib 1.4 (the pinned runtime envelope), and clone the original meshio source. No third-party package installation is needed for the preflight.
 
-   ```sh
-   python3 -IB build.py /path/to/meshio project.zip
-   PYTHONPATH=project.zip python3 -B probe.py | python3 -IB oracle.py
-   ```
+```sh
+set -eu
+work=$(mktemp -d)
+git clone --depth 1 --branch v5.3.5 https://github.com/nschloe/meshio.git "$work/meshio"
+test "$(git -C "$work/meshio" rev-parse HEAD)" = b2ee99842e119901349fdeee06b5bf61e01f450a
+python3 -IB docs/lx-offline/scipy-ode-bdf/recover_v38.py . "$work/runtime" --profile meshio
+python3 -IB docs/lx-offline/meshio-vtu/build.py "$work/meshio" "$work/project.zip"
+python3 -IB docs/lx-offline/meshio-vtu/gate.py \
+  --runtime "$work/runtime" --project-zip "$work/project.zip"
+```
 
-   The host probe used NumPy 2.3.5. The builder checks SHA-256 for all 13 input files, including the [MIT license](LICENSE.meshio.txt). Two fresh builds were identical: 71,156 bytes; SHA-256 `642ef78794107a42eaf94ea9f44ebd1000ac608c19988feedd35d695e6a6dcb7`. Mount this ZIP as a read-only LX project, add `/work/project.zip` to `sys.path` and use Python `StringIO` with `file_format="vtu"`, as in [probe.py](probe.py).
+Expect a `preflight` receipt with `instances: 0`. It checks the exact ODE core pair and the **older meshio/v35 loader**, SHA-256 `d000e0e974afead7125cbe76add16d98d147260ebcd7d2fd5c8b19a30ee4dbe9`, recovered from the public v38 parts. The default v43 loader from the ODE recipe is not interchangeable. The gate checks the shim inventory, exact probe and oracle, and the mount ZIP built from 13 pinned upstream files (71,156 bytes, SHA-256 `642ef78794107a42eaf94ea9f44ebd1000ac608c19988feedd35d695e6a6dcb7`).
 
-2. Check the recorded guest output without starting a job:
+The read-only preflight does not compile, instantiate, or run a guest. Confirm the saved result separately with the independent oracle:
 
-   ```sh
-   python3 -IB -c 'import json;print(json.load(open("terminal.json"))["stdout"],end="")' | python3 -IB oracle.py
-   ```
+```sh
+cd docs/lx-offline/meshio-vtu
+python3 -IB -c 'import json;print(json.load(open("terminal.json"))["stdout"],end="")' | python3 -IB oracle.py
+```
 
-3. [gate.py](gate.py) requires the separately archived v35 ODE tar. The binary runtime and project ZIP are not committed. Default invocation only checks admission: `python3 -IB gate.py /path/to/l1-v35-scipy-ode.tar`. The recorded pair is a metered CPython 3.15.2 WASM (`fc6351db…`) and standard-library ZIP (`ecb7536b…`), with the original v35 loader (`d000e0e9…`). Full digests are in [started.json](started.json). Only a separately authorized new job may use `--run` (Node 24, fresh journal directory with the same scripts and ZIP). The runner refuses an existing start or terminal. Never clear or evade a journal to repeat an unresolved attempt.
+To start a **separately approved fresh test**, first reconcile the existing job history and stop if any previous attempt is unresolved. Use Node v24.24.0 and append `--run --journal /path/to/new/durable/journal` to the gate command. The journal directory must not exist; a reservation or start without a terminal record blocks reuse. Do not choose another path to retry an unresolved job. Results go to the new directory, not the historical receipt. The gate still accepts the original pinned v35 tar as the positional input in place of `--runtime` for archival reference.
 
 ## Limits and changes
 
