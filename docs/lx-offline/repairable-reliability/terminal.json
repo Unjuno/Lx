@@ -1,0 +1,308 @@
+{
+  "schema": "lx.offline-project-acceptance/v1",
+  "scope": "in-process repository MCP and simulated object store; actual public WASI only when run; no hosted Site",
+  "protocol_commit": "9d07b010bd58ea7a81d6006998e2fec49fd75abf",
+  "worker_pins": {
+    "worker.mjs": "b7293e9470971170710651394166d3b1ef80f15b",
+    "research-runner.mjs": "5a2ca35d190e61d9385049b56418bf37aaa7e796",
+    "project-bundle.mjs": "64b2416507a6db201eaa811ab50c342051018964",
+    "runner-diagnostics.mjs": "e1d1452d27dd285dbd70e6bb5a35ab91ea500957",
+    "multipart-probe.mjs": "a01107eb92424b730104ed2729943304d2936b3c",
+    "numeric.mjs": "cda108658289051c0929ebbe7898126f150523fe",
+    "l1-script.mjs": "8a0149082a4815a9cb26d43472c881990e36078b",
+    "transfer-session.mjs": "5c8689561d7e5fbf693588a05bd2fb1a28fe59ec"
+  },
+  "runtime_pins": {
+    "wasm": "fc6351db24627f44399f1565612c1ee4438c9241468026a4c73372dfb347a096",
+    "stdlib": "1f9ebd363d980a52e0fa81c32ba31d5d13b6fc12cfe551f8d31b0024487b3362",
+    "loader": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5",
+    "shim_dist": "699778ae49064945dae446582301c8b2b619b0dd1051fc2a3442506b70a8fea9",
+    "shim_package": "4025e157abfadd44037158899001a4ea0407651c2ee9c8a9f51d5c9d0ecf613c",
+    "plot_assets": "empty-test-placeholders-204"
+  },
+  "runtime_build": "896f57ca32c7a4a6ede56a9ec238a6a44aee9d32fc166208596058676f6ddfb3",
+  "node": "v24.24.0",
+  "profile": {
+    "case_ids": [
+      "repairable-two-stage",
+      "three-stage",
+      "exact-time-zero",
+      "short-horizon",
+      "failure-blocked",
+      "rate-time-bound"
+    ],
+    "entry_module": "lx_integration_entry",
+    "entry_sha256": "513ed9305222953c94c9fc324135dc95c5bd529ebe496385481054c6d63552b7",
+    "input_bytes": 1747,
+    "input_sha256": "472987cef2d657a1cbba9dabff4adffe1169465dfd0c8fe50a93300297d56027",
+    "oracle_sha256": "7411ce495dd1b0e1ba21868aa7cad1d11c6ac42fa3e1b528ac752479420cad2a",
+    "project_bytes": 7615,
+    "project_id": "35389e4fc2dbd78eacac5e03bc61c0280941231e20cc6900a0c3ae7939fdd24c",
+    "request_id": "public-v38-repairable-reliability-once",
+    "runtime_build": "896f57ca32c7a4a6ede56a9ec238a6a44aee9d32fc166208596058676f6ddfb3",
+    "schema": "lx.parameterized-project/v1",
+    "workload_sha256": "4f8f31372c97325da0609a7ce8102cddbc7309a0b29a78c58363b07a05e8a5ea"
+  },
+  "memory_initial_mib": 40,
+  "memory_max_mib": 96,
+  "fuel_cap": 650000000,
+  "stdout_cap": 4000,
+  "stderr_cap": 2000,
+  "state": "terminal",
+  "start_commit": "8b1fbe975948e1dbe6865c5857c5fc252540bc54",
+  "verified": true,
+  "utc": "2026-12-16T07:30:20.775Z",
+  "instances": 1,
+  "callbacks": 1,
+  "claims": 1,
+  "terminal_writes": 1,
+  "repeat_read_identical": true,
+  "guest_elapsed_ms": 3636.2603209999997,
+  "accepted": {
+    "site": "L1",
+    "job_id": "06355605fa704f4580a299f270977eb2",
+    "state": "queued",
+    "submitted_at": 1797406217019,
+    "execution_manifest": {
+      "schema": "l1.execution/v1",
+      "runtime": "site-wasi-python",
+      "runtime_build": "896f57ca32c7a4a6ede56a9ec238a6a44aee9d32fc166208596058676f6ddfb3",
+      "request_fingerprint": "28af235f8d66050f93013116d289fd5b397d1c3b98df345c357ee6b9e02797eb",
+      "source_sha256": "d601237e12a652d6c0e2cd9d7b77e7e1c2b569ec493ece7af867d9cc3e4b2946",
+      "source_bytes": 1599,
+      "file_versions": [],
+      "project": {
+        "project_id": "35389e4fc2dbd78eacac5e03bc61c0280941231e20cc6900a0c3ae7939fdd24c",
+        "entry_module": "lx_integration_entry",
+        "argv": []
+      },
+      "python_version": "3.15.2",
+      "abi": "wasi_snapshot_preview1",
+      "limits": {
+        "fuel": 650000000,
+        "guest_linear_memory_bytes": 100663296,
+        "stdout_bytes": 4000,
+        "stderr_bytes": 2000
+      }
+    },
+    "language": "site-wasi-python",
+    "dispatch": "wait_until"
+  },
+  "result": {
+    "site": "L1",
+    "job_id": "06355605fa704f4580a299f270977eb2",
+    "state": "succeeded",
+    "submitted_at": 1797406217019,
+    "attempt_id": "83d95625f26746f2a9d6c15d2aeac885",
+    "start_committed_at": 1797406217021,
+    "stop_observed": true,
+    "execution_manifest": {
+      "schema": "l1.execution/v1",
+      "runtime": "site-wasi-python",
+      "runtime_build": "896f57ca32c7a4a6ede56a9ec238a6a44aee9d32fc166208596058676f6ddfb3",
+      "request_fingerprint": "28af235f8d66050f93013116d289fd5b397d1c3b98df345c357ee6b9e02797eb",
+      "source_sha256": "d601237e12a652d6c0e2cd9d7b77e7e1c2b569ec493ece7af867d9cc3e4b2946",
+      "source_bytes": 1599,
+      "file_versions": [],
+      "project": {
+        "project_id": "35389e4fc2dbd78eacac5e03bc61c0280941231e20cc6900a0c3ae7939fdd24c",
+        "entry_module": "lx_integration_entry",
+        "argv": []
+      },
+      "python_version": "3.15.2",
+      "abi": "wasi_snapshot_preview1",
+      "limits": {
+        "fuel": 650000000,
+        "guest_linear_memory_bytes": 100663296,
+        "stdout_bytes": 4000,
+        "stderr_bytes": 2000
+      }
+    },
+    "started_at": 1797406217021,
+    "finished_at": 1797406220664,
+    "language": "site-wasi-python",
+    "result": {
+      "exit_code": 0,
+      "stdout": null,
+      "stderr": "",
+      "termination": null,
+      "fuel_used": 309978895,
+      "language": "site-wasi-python",
+      "runtime": "site_worker",
+      "python_version": "3.15.2"
+    }
+  },
+  "receipt": {
+    "job_id": "06355605fa704f4580a299f270977eb2",
+    "attempt_id": "83d95625f26746f2a9d6c15d2aeac885",
+    "stop_observed": true,
+    "finished_at": 1797406220664,
+    "outcome": {
+      "state": "succeeded",
+      "result": {
+        "exit_code": 0,
+        "stdout": null,
+        "stderr": "",
+        "termination": null,
+        "fuel_used": 309978895,
+        "language": "site-wasi-python",
+        "runtime": "site_worker",
+        "python_version": "3.15.2"
+      }
+    }
+  },
+  "certificate": {
+    "certificate": {
+      "cases": [
+        {
+          "expected_failure_probability": 0.4269672784187338,
+          "id": "repairable-two-stage",
+          "max_probability_error": 1.9760686760071381e-16,
+          "mean_exact_hours": "5",
+          "mean_relative_error": 0,
+          "output_npy_sha256": "3fbec3bcd0f93f6609df7ed42d8f369d4999ae895831122c09973aecdbe993af",
+          "poisson_tail_bound": 4.661322926748323e-63,
+          "status": "solved"
+        },
+        {
+          "expected_failure_probability": 0.6151250519203971,
+          "id": "three-stage",
+          "max_probability_error": 3.318104141914909e-16,
+          "mean_exact_hours": "6",
+          "mean_relative_error": 0,
+          "output_npy_sha256": "36573929999c6d06dd1b747b8ebb69aa17cc6a5c81529dc7f22cd6278ce65f27",
+          "poisson_tail_bound": 5.553272450195068e-63,
+          "status": "solved"
+        },
+        {
+          "expected_failure_probability": 0,
+          "id": "exact-time-zero",
+          "max_probability_error": 0,
+          "mean_exact_hours": "5",
+          "mean_relative_error": 0,
+          "output_npy_sha256": "938fdeb4891dc33c7a313207c0d99825ab4940e292a595c3391a22bad54d36f9",
+          "poisson_tail_bound": 0,
+          "status": "solved"
+        },
+        {
+          "expected_failure_probability": 9.835232632193411e-05,
+          "id": "short-horizon",
+          "max_probability_error": 3.411067864988447e-17,
+          "mean_exact_hours": "5",
+          "mean_relative_error": 0,
+          "output_npy_sha256": "695f1b97ce3ce4e800d121ea04b4b99da6820c7f46f602fe63065d195d5e3a1a",
+          "poisson_tail_bound": 5.30711200085244e-64,
+          "status": "solved"
+        },
+        {
+          "expected_failure_probability": 0,
+          "id": "failure-blocked",
+          "max_probability_error": 0,
+          "mean_exact_hours": null,
+          "mean_relative_error": null,
+          "output_npy_sha256": null,
+          "poisson_tail_bound": 0,
+          "status": "failure-unreachable"
+        },
+        {
+          "expected_failure_probability": 0.7652771989546393,
+          "id": "rate-time-bound",
+          "max_probability_error": 4.469855065749213e-16,
+          "mean_exact_hours": "17/8",
+          "mean_relative_error": 1.8823529411764706e-16,
+          "output_npy_sha256": "45800c9e23c9ee88a7225ac192af94f928f4c0afdbc40176ceb0bb8c6c0396e7",
+          "poisson_tail_bound": 7.583532111731216e-63,
+          "status": "solved"
+        }
+      ],
+      "numpy": "2.5.4",
+      "scipy": "1.18.1"
+    },
+    "fuel_used": 309978895,
+    "input_sha256": "472987cef2d657a1cbba9dabff4adffe1169465dfd0c8fe50a93300297d56027",
+    "job_id": "06355605fa704f4580a299f270977eb2",
+    "project_id": "35389e4fc2dbd78eacac5e03bc61c0280941231e20cc6900a0c3ae7939fdd24c",
+    "request_fingerprint": "28af235f8d66050f93013116d289fd5b397d1c3b98df345c357ee6b9e02797eb",
+    "runtime_build": "896f57ca32c7a4a6ede56a9ec238a6a44aee9d32fc166208596058676f6ddfb3",
+    "stdout_sha256": "e4164d16c6fd757fd4758e7a10ff4e05c06770d2360c50d5254a5ef8e91318ab"
+  },
+  "publication": {
+    "schema": "lx.redacted-terminal/v1",
+    "purpose": "Evidence only; original stdout is not included and cannot be reconstructed from this receipt.",
+    "original_terminal_sha256": "37471d979a2ba8c66053ee3b3ed7335f20a08afc87ca84e079ce88fbd852994e",
+    "original_terminal_bytes": 14231,
+    "original_stdout_sha256": "e4164d16c6fd757fd4758e7a10ff4e05c06770d2360c50d5254a5ef8e91318ab",
+    "original_stdout_bytes": 3382,
+    "removed_json_pointers": [
+      "/result/result/stdout",
+      "/receipt/outcome/result/stdout"
+    ],
+    "stdout_summary_without_field_payloads": {
+      "cases": [
+        {
+          "failure_probability": 0.4269672784187336,
+          "id": "repairable-two-stage",
+          "input_npy_sha256": "29a249ab3f76d9e938b326eff862273158bee6431e13734eef94c5c115762af7",
+          "mean_first_failure_hours": 5.0,
+          "output_npy_sha256": "3fbec3bcd0f93f6609df7ed42d8f369d4999ae895831122c09973aecdbe993af",
+          "status": "solved",
+          "survival_probability": 0.5730327215812664
+        },
+        {
+          "failure_probability": 0.6151250519203968,
+          "id": "three-stage",
+          "input_npy_sha256": "cd3bbfd3670257f30f9722bb2b1306329e19e9a7b71999fdfbdf29bfdb954ab2",
+          "mean_first_failure_hours": 6.0,
+          "output_npy_sha256": "36573929999c6d06dd1b747b8ebb69aa17cc6a5c81529dc7f22cd6278ce65f27",
+          "status": "solved",
+          "survival_probability": 0.3848749480796032
+        },
+        {
+          "failure_probability": 0.0,
+          "id": "exact-time-zero",
+          "input_npy_sha256": "29a249ab3f76d9e938b326eff862273158bee6431e13734eef94c5c115762af7",
+          "mean_first_failure_hours": 5.0,
+          "output_npy_sha256": "938fdeb4891dc33c7a313207c0d99825ab4940e292a595c3391a22bad54d36f9",
+          "status": "solved",
+          "survival_probability": 1.0
+        },
+        {
+          "failure_probability": 9.835232632193509e-05,
+          "id": "short-horizon",
+          "input_npy_sha256": "29a249ab3f76d9e938b326eff862273158bee6431e13734eef94c5c115762af7",
+          "mean_first_failure_hours": 5.0,
+          "output_npy_sha256": "695f1b97ce3ce4e800d121ea04b4b99da6820c7f46f602fe63065d195d5e3a1a",
+          "status": "solved",
+          "survival_probability": 0.9999016476736781
+        },
+        {
+          "failure_probability": 0.0,
+          "id": "failure-blocked",
+          "input_npy_sha256": "76b5efe9fa14d5fa2a77a1a76afa39edf64f1aa16d1368fa5b4c9a2494bb3e49",
+          "mean_first_failure_hours": null,
+          "output_npy_sha256": null,
+          "status": "failure-unreachable",
+          "survival_probability": 1.0
+        },
+        {
+          "failure_probability": 0.7652771989546397,
+          "id": "rate-time-bound",
+          "input_npy_sha256": "2510ca212d185724a1350804cdb3b513db67a4bb13d62422708eeb2a803638a4",
+          "mean_first_failure_hours": 2.1250000000000004,
+          "output_npy_sha256": "45800c9e23c9ee88a7225ac192af94f928f4c0afdbc40176ceb0bb8c6c0396e7",
+          "status": "solved",
+          "survival_probability": 0.23472280104536025
+        }
+      ],
+      "input_sha256": "472987cef2d657a1cbba9dabff4adffe1169465dfd0c8fe50a93300297d56027",
+      "kernel": [
+        "scipy.linalg._basic.solve_banded",
+        "numpy.linalg.eigh"
+      ],
+      "numpy": "2.5.4",
+      "outcome": "passed",
+      "schema": 1,
+      "scipy": "1.18.1"
+    }
+  }
+}

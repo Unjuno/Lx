@@ -20,4 +20,10 @@ node "$gate" --scipy-repairable-reliability "$w/runtime/ode.wasm" "$w/runtime/in
 python3 -IB "$p/recover_summary.py" "$w/prepared" accepted.json result.json "$w/summaries"
 ```
 
-The [admission](preflight.json) pins the exact 7,615-byte project and unchanged v38 runtime with zero instances, callbacks or writes. Limits: 96 MiB maximum linear memory, 650M fuel and 4,000/2,000 stdout/stderr bytes. Synthetic input bytes regenerate with `python3 -B make_example.py`. No generated output bytes are tracked; save the original authorized receipt separately for recovery. No guest, native build, or Site change.
+The [admission](preflight.json) pins the exact 7,615-byte project and unchanged v38 runtime with zero instances, callbacks or writes. Limits: 96 MiB maximum linear memory, 650M fuel and 4,000/2,000 stdout/stderr bytes. Synthetic input bytes regenerate with `python3 -B make_example.py`. No generated output bytes are tracked; save the original authorized receipt separately for recovery. The separately authorized offline guest is recorded below. No native build or Site change.
+
+## Verified offline first failure
+
+One ordinary offline guest on unchanged public v38 used original NumPy 2.5.4 and SciPy 1.18.1. The independent oracle verified all six results: maximum first-failure probability error 4.470e-16, maximum relative time-to-failure error 1.883e-16. Exact reference means were 5 h, 6 h and 17/8 h; the short-time first-failure probability was about 9.835232632e-5. Time zero returned exact zero failure probability. A blocked path returned exact zero failure probability and no finite mean or typed result. Exit 0, empty stderr, 3.636 s and 309,978,895 fuel; rereading the same job did not relaunch.
+
+[START](started.json) and the [redacted terminal](terminal.json) preserve original stdout/terminal SHA-256, field hashes and independent certificate without publishing either copy of inline binary output. The [host-only recovery witness](recovered-summaries.json) materialized and reloaded five byte-identical float64 triples from the actual original result, not from a replay. The tracked terminal itself cannot be used to recover binary arrays; use your authorized original saved acceptance/result. No hosted Site was contacted.
