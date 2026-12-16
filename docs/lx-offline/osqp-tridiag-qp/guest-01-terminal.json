@@ -1,0 +1,26 @@
+{
+  "phase": "TERMINAL",
+  "start_commit": "e85d197ea6f014623e9e72556e4eecd647309794",
+  "status": "VERIFIED_WITH_TOLERANCE",
+  "exact_certificate": {
+    "x": [
+      1,
+      2,
+      1
+    ],
+    "dual": [
+      -1,
+      2,
+      0,
+      0
+    ],
+    "optimum": "-23/2",
+    "cross_terms": [
+      2,
+      -2
+    ]
+  },
+  "observed_process_stop": true,
+  "engine_launches": 1,
+  "complete_transcript": "run_tridiag_qp.py: OK\ntridiag_qp.py: OK\ncoupled.json: OK\n{\"capture_stop_reason\": null, \"certificate\": {\"dual_bound\": \"-121900000000000000000000001364590111/10600000000000000000000000000000000\", \"metrics\": {\"complementarity\": \"3579999999999954713/125000000000000000000000000000000\", \"feasibility\": \"1021/50000000000000000\", \"objective_report\": \"28899999999997586291/5000000000000000000000000000000000\", \"stationarity\": \"31529/50000000000000000\", \"weak_duality_gap\": \"272287500004280334919/33125000000000000000000000000000000\"}, \"objective\": \"-57499999999999958899999999997586291/5000000000000000000000000000000000\", \"status\": \"verified\"}, \"engine_process_launched\": true, \"exit\": 0, \"guest_instantiation\": \"unobserved\", \"status\": \"verified\", \"stderr_bytes\": 0, \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"stdout_bytes\": 218, \"stdout_sha256\": \"6414b60383100973a1992a45cd22e42c5d3ca44dfbf153412f2e3c1739ddcabb\", \"wall_ms\": 286.903}\na703a6510c2c2627de3db7d5650e926080c5e49421ad270c595b8364efefc95b  START.json\nSTART.json\n{\n  \"artifact\": \"716128ee18169a9602ff73d10a31b3b9cd4c151d6e10e4013831549ba525ba91\",\n  \"engine\": \"64dae1cf5080f3435ed4a06af7a371f9501f4bb459c6af081b28f3a627bf0bf7\",\n  \"json_input\": \"8f891945f0d1a29b27a5e81219b779908d7e404cfb9a34086c9043fa4954f798\",\n  \"mem_available_kib\": 5552228,\n  \"options\": [\n    \"-C\",\n    \"cache=n,parallel-compilation=n\",\n    \"-W\",\n    \"fuel=650000000,timeout=20s,max-memory-size=100663296,threads=n,memory64=n,multi-memory=n,shared-memory=n\",\n    \"-S\",\n    \"inherit-network=n,allow-ip-name-lookup=n,tcp=n,udp=n,threads=n,inherit-env=n,inherit-stdin=y,preview0=n,max-io-size=2000\"\n  ],\n  \"output_cap_each\": 2000,\n  \"remote_start\": \"e85d197ea6f014623e9e72556e4eecd647309794\",\n  \"wall_s\": 20,\n  \"wire_bytes\": 72,\n  \"wire_input\": \"fa3b99221bb50cc7bb2ed3bf1c4a000a24e9f9905a5d12aeebe247d3d818253d\"\n}\n426831fb8f1f8ed3f2fb886878a98782eb70c9688f61002520d2b0be200f9683  TERMINAL.json\nTERMINAL.json\n{\n  \"capture_stop_reason\": null,\n  \"certificate\": {\n    \"dual_bound\": \"-121900000000000000000000001364590111/10600000000000000000000000000000000\",\n    \"metrics\": {\n      \"complementarity\": \"3579999999999954713/125000000000000000000000000000000\",\n      \"feasibility\": \"1021/50000000000000000\",\n      \"objective_report\": \"28899999999997586291/5000000000000000000000000000000000\",\n      \"stationarity\": \"31529/50000000000000000\",\n      \"weak_duality_gap\": \"272287500004280334919/33125000000000000000000000000000000\"\n    },\n    \"objective\": \"-57499999999999958899999999997586291/5000000000000000000000000000000000\",\n    \"status\": \"verified\"\n  },\n  \"engine_process_launched\": true,\n  \"exit\": 0,\n  \"guest_instantiation\": \"unobserved\",\n  \"status\": \"verified\",\n  \"stderr_bytes\": 0,\n  \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n  \"stdout_bytes\": 218,\n  \"stdout_sha256\": \"6414b60383100973a1992a45cd22e42c5d3ca44dfbf153412f2e3c1739ddcabb\",\n  \"wall_ms\": 286.903\n}\n6414b60383100973a1992a45cd22e42c5d3ca44dfbf153412f2e3c1739ddcabb  stdout\nstdout\n{\"schema\":\"lx.osqp.tridiag-budget.v1\",\"osqp\":\"1.0.0\",\"status\":1,\"iter\":75,\"x\":[0.99999999999998568,1.9999999999999969,0.999999999999997],\"dual\":[-1.0000000000005449,1.9999999999999747,0,0],\"value\":-11.499999999999986}\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  stderr\nstderr\n{\"verified\": {\"status\": \"verified\", \"objective\": \"-57499999999999958899999999997586291/5000000000000000000000000000000000\", \"dual_bound\": \"-121900000000000000000000001364590111/10600000000000000000000000000000000\", \"metrics\": {\"feasibility\": \"1021/50000000000000000\", \"stationarity\": \"31529/50000000000000000\", \"complementarity\": \"3579999999999954713/125000000000000000000000000000000\", \"objective_report\": \"28899999999997586291/5000000000000000000000000000000000\", \"weak_duality_gap\": \"272287500004280334919/33125000000000000000000000000000000\"}}, \"signed_objective_contributions\": [\"1.999999999999968260000000000\", \"-1.999999999999990900000000000\"]}\nguest process stopped; runner exit 0\n"
+}
