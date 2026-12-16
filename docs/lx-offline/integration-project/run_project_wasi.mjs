@@ -23,15 +23,17 @@ const runtimePins={
  shim_package:'4025e157abfadd44037158899001a4ea0407651c2ee9c8a9f51d5c9d0ecf613c',
  plot_assets:'empty-test-placeholders-204'
 };
-const requestID='public-v38-project-integration-once';
-const expectedProject='631f9db1d9c55c13d0866b22bbee3a93eba0b6f41363cb9e2b2c86c484ffc7ae';
-const expectedInput='9cb86458bfa96d6c2b07cbbe8d209e9409202d4590e66150d2e4e0cb3ac54e42';
+const args=process.argv.slice(2);
+const gaussian=args[0]==='--gaussian-risk';
+if(gaussian)args.shift();
+const requestID=gaussian?'public-v38-gaussian-risk-once':'public-v38-project-integration-once';
+const expectedProject=gaussian?'3ec178c2e1a2320300d9a30e5b70eb079ca3d6e3f702d1d8b6f75ab3ed1b7d04':'631f9db1d9c55c13d0866b22bbee3a93eba0b6f41363cb9e2b2c86c484ffc7ae';
+const expectedInput=gaussian?'1526064b7af2c9d3ee4b13af939904dccf4232ee58d590381a3c8438e834ff45':'9cb86458bfa96d6c2b07cbbe8d209e9409202d4590e66150d2e4e0cb3ac54e42';
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const build=hash(JSON.stringify({schema:'lx.offline-project-runtime/v1',workerPins,runtimePins}));
-const args=process.argv.slice(2);
 if(args.length===1 && args[0]==='--runtime-build'){console.log(build);process.exit(0);}
 assert.ok(args.length===4 || args.length===5,
- 'usage: run_project_wasi.mjs ODE_WASM INTEGRATION_ZIP V43_LOADER PREPARED_DIR [DURABLE_START_COMMIT]');
+ 'usage: run_project_wasi.mjs [--gaussian-risk] ODE_WASM INTEGRATION_ZIP V43_LOADER PREPARED_DIR [DURABLE_START_COMMIT]');
 const [wamPath,zipPath,loaderPath,dir,startCommit]=args;
 const doRun=startCommit!==undefined;
 assert.ok(!doRun || /^[0-9a-f]{40}$/.test(startCommit));
@@ -59,7 +61,7 @@ const shim=path.join(path.dirname(loaderPath),'shim');
 const shimDist=path.join(shim,'dist');
 assert.equal(hash(JSON.stringify(fs.readdirSync(shimDist).sort().map(name=>[name,hash(read(path.join(shimDist,name),65536))]))),runtimePins.shim_dist);
 pin(path.join(shim,'package.json'),1373,runtimePins.shim_package);
-const project=pin(path.join(dir,'project.zip'),8908,expectedProject);
+const project=pin(path.join(dir,'project.zip'),gaussian?6226:8908,expectedProject);
 const prepared=JSON.parse(read(path.join(dir,'manifest.json'),16384));
 const upload=JSON.parse(read(path.join(dir,'dataset-put.args.json'),16384));
 const submit=JSON.parse(read(path.join(dir,'project-run.args.json'),4096));
@@ -67,13 +69,14 @@ assert.equal(prepared.project_id,expectedProject);
 assert.equal(prepared.input_sha256,expectedInput);
 assert.equal(prepared.runtime_build,build);
 assert.equal(prepared.request_id,requestID);
-assert.deepEqual(prepared.case_ids,['narrow-tiny-weight','broad-negative-slope','flat-in-log-domain',
- 'cubic-heavy-tail','shifted-cubic-tail','steep-small-series']);
+assert.deepEqual(prepared.case_ids,gaussian?
+ ["zero-threshold-orthant","independent-margins","shared-load","opposing-load","ultrarare-joint-tail","asymmetric-thresholds"]:
+ ['narrow-tiny-weight','broad-negative-slope','flat-in-log-domain','cubic-heavy-tail','shifted-cubic-tail','steep-small-series']);
 assert.deepEqual(submit,{project_id:expectedProject,request_id:requestID,entry_module:'lx_integration_entry',argv:[]});
 assert.deepEqual(upload,{expected_sha256:expectedProject,base64:project.toString('base64')});
 for(const file of ['accepted.json','result.json'])assert.throws(()=>fs.lstatSync(path.join(dir,file)),{code:'ENOENT'});
-const pythonTool=fileURLToPath(new URL('project_tool.py',import.meta.url));
-assert.equal(gitBlob(pythonTool),'b456e389514c9bd4fb0e2dc9f584da509be81400','certifier code pin');
+const pythonTool=fileURLToPath(new URL(gaussian?'../gaussian-uncertainty/project_tool.py':'project_tool.py',import.meta.url));
+assert.equal(gitBlob(pythonTool),gaussian?'d51d25600314f2b1c46cad842cee94c93d509b15':'b456e389514c9bd4fb0e2dc9f584da509be81400','certifier code pin');
 
 // Compiling admits format and import checks without creating or running an instance.
 function leb(b,i){let n=0;for(let k=0;k<5;k++){assert.ok(i<b.length);const c=b[i++];n+=(c&127)*2**(7*k);if(c<128){assert.ok(n<=0xffffffff);return[n,i]}}throw Error('bad uleb')}
