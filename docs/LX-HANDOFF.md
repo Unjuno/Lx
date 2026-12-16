@@ -93,6 +93,12 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 
 - [ASE harmonic thermochemistry](lx-offline/ase-harmonic-thermo-project/README.md): original HarmonicThermo from supplied modes at four temperatures, oscillator partition sums and thermodynamic identities independently checked. One offline 3.377-second guest; no vibrational eigenvalue or DFT calculation.
 
+- [Weighted sklearn ranking metrics](lx-offline/sklearn161-weighted-ranking/README.md): original weighted ROC AUC, partial AUC and average precision, including score ties and zero weights; 111 independent matches in one 3.637-second guest. Synthetic scoring test, not an external benchmark.
+- [ASE radial distribution](lx-offline/ase-rdf-project/README.md): original mixed-species periodic RDF with all 35 shell/channel results independently checked, including periodic wrapping, cutoff and stock partial normalization. One 1.663-second offline guest.
+- [IDL SAVE to typed NPZ](lx-offline/idl-sav-typed-npz/README.md): licensed original SciPy parser with tiny owned-stream adaptation; preserves big-endian Int16/Float32/Complex64 and ordered labels, no pickle. Separately reproduced all 1,173 bytes in one 1.251-second guest.
+- [OSQP tridiagonal data input](lx-offline/osqp-tridiag-qp/README.md): true signed coupling in an authenticated 72-byte fixture; constrained symmetric strictly diagonally dominant tridiagonal family only. Independent rational LDL/KKT and exact optimum −23/2 verified in one 286.903 ms standalone offline guest.
+- [SciPy graph Laplacian](lx-offline/graph-laplacian/README.md): original bounded dense and callable application, directed degree choice, normalized isolates and exact energy invariants. Seven independent cases in one 1.703-second offline guest; not a generic sparse graph package claim.
+
 These are source, recipes and receipts on GitHub; no hosted Sites rollout is implied.
 
 ## Safe recovery
