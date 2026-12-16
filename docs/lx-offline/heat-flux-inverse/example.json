@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "units": {
+    "temperature": "K",
+    "flux": "W/m2",
+    "h": "W/(m2*K)",
+    "alpha": "W/(m2*K^4)"
+  },
+  "cases": [
+    {
+      "id": "mixed-heating",
+      "reference_k": 300,
+      "h": 12,
+      "alpha": 5.960464477539063e-8,
+      "flux": 3761.3653421401978,
+      "lo_k": 150,
+      "hi_k": 1000
+    },
+    {
+      "id": "mixed-cooling",
+      "reference_k": 300,
+      "h": 5,
+      "alpha": 5.960464477539063e-8,
+      "flux": -363.85429948568344,
+      "lo_k": 150,
+      "hi_k": 1000
+    },
+    {
+      "id": "tiny-flux",
+      "reference_k": 300,
+      "h": 0,
+      "alpha": 5.960464477539063e-8,
+      "flux": 9.313225746154785e-10,
+      "lo_k": 150,
+      "hi_k": 1000
+    },
+    {
+      "id": "radiation-only",
+      "reference_k": 500,
+      "h": 0,
+      "alpha": 5.960464477539063e-8,
+      "flux": 27388.70680332184,
+      "lo_k": 150,
+      "hi_k": 1000
+    },
+    {
+      "id": "pure-convection-endpoint",
+      "reference_k": 300,
+      "h": 8,
+      "alpha": 0,
+      "flux": -1200,
+      "lo_k": 150,
+      "hi_k": 1000
+    },
+    {
+      "id": "outside-bracket",
+      "reference_k": 300,
+      "h": 8,
+      "alpha": 0,
+      "flux": 6000,
+      "lo_k": 150,
+      "hi_k": 1000
+    },
+    {
+      "id": "unidentifiable",
+      "reference_k": 300,
+      "h": 0,
+      "alpha": 0,
+      "flux": 0,
+      "lo_k": 150,
+      "hi_k": 1000
+    }
+  ]
+}

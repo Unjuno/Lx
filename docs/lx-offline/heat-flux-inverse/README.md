@@ -7,3 +7,23 @@ For positive temperatures and nonnegative coefficients, the derivative is `h + 4
 The [inversion](invert_heat.py) calls true `scipy.optimize.elementwise.find_root`, whose original upstream path has already run in the [binomial profile](../binomtest/README.md). The [independent certifier](oracle_heat.py) uses 80-digit Decimal arithmetic with separately evaluated fourth powers and monotone bisection. The [host fixture](host_heat.py) verifies mixed heating/cooling, radiation-only inversion, tiny flux, an exact bracket edge, outside-bracket/no-identifiability outcomes and four invalid inputs. Worst surface-temperature error in the [host receipt](host-reference.json) is 1.137e-13 K. The tiny-flux case retains a 1.446759259258e-10 K increment rather than rounding it to zero.
 
 Run `python3 -B host_heat.py` from this directory with SciPy 1.17.0 or compatible installed. This host check does not certify the target WASI run; no hosted Sites change, native build or guest was attempted.
+
+## Pinned ordinary offline LX project
+
+```sh
+p=docs/lx-offline/heat-flux-inverse
+work=$(mktemp -d)
+python3 -IB docs/lx-offline/scipy-ode-bdf/recover_v38.py . "$work/runtime" --profile integration
+mkdir -p "$work/src/optimize"
+rev=e4e854eaa8f18d807cd3496028e257e36caa93cc
+for f in elementwise.py _elementwise.py _bracket.py _chandrupatla.py; do
+  curl -fLsS "https://raw.githubusercontent.com/scipy/scipy/$rev/scipy/optimize/$f" -o "$work/src/optimize/$f"
+done
+python3 -IB "$p/build_overlay.py" "$work/runtime/integration-base.zip" "$work/src" "$work/heat.zip"
+gate=docs/lx-offline/integration-project/run_project_wasi.mjs
+python3 -IB "$p/project_tool.py" prepare "$p/example.json" "$work/prepared" \
+  --request-id public-v38-heat-inverse-once --runtime-build "$(node "$gate" --scipy-heat-inverse --runtime-build)"
+node "$gate" --scipy-heat-inverse "$work/runtime/ode.wasm" "$work/heat.zip" "$work/runtime/loader.mjs" "$work/prepared"
+```
+
+The last command is [zero-instance admission](preflight.json). The job input and result identify the exact SI units; mislabeled temperature units fail in preparation. The 80-digit project certifier checks independent root, delta and residual, reports exact special statuses, and requires a nonzero small temperature increment to be recovered within relative error 1e-11 on the tiny-flux case. The compact overlay carries four exact upstream optimizer modules and a namespace initializer, not the full `scipy.optimize` API.
