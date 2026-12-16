@@ -1,0 +1,200 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+
+const workerPins={
+ 'worker.mjs':'b7293e9470971170710651394166d3b1ef80f15b',
+ 'research-runner.mjs':'5a2ca35d190e61d9385049b56418bf37aaa7e796',
+ 'project-bundle.mjs':'64b2416507a6db201eaa811ab50c342051018964',
+ 'runner-diagnostics.mjs':'e1d1452d27dd285dbd70e6bb5a35ab91ea500957',
+ 'multipart-probe.mjs':'a01107eb92424b730104ed2729943304d2936b3c',
+ 'numeric.mjs':'cda108658289051c0929ebbe7898126f150523fe',
+ 'l1-script.mjs':'8a0149082a4815a9cb26d43472c881990e36078b',
+ 'transfer-session.mjs':'5c8689561d7e5fbf693588a05bd2fb1a28fe59ec'
+};
+const runtimePins={
+ wasm:'fc6351db24627f44399f1565612c1ee4438c9241468026a4c73372dfb347a096',
+ stdlib:'f5117df147ff477e1b796249a3c28352ae3dd2e055eaf75b4b667a8063f803e9',
+ loader:'4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5',
+ shim_dist:'699778ae49064945dae446582301c8b2b619b0dd1051fc2a3442506b70a8fea9',
+ shim_package:'4025e157abfadd44037158899001a4ea0407651c2ee9c8a9f51d5c9d0ecf613c',
+ plot_assets:'empty-test-placeholders-204'
+};
+const requestID='public-v38-project-integration-once';
+const expectedProject='631f9db1d9c55c13d0866b22bbee3a93eba0b6f41363cb9e2b2c86c484ffc7ae';
+const expectedInput='9cb86458bfa96d6c2b07cbbe8d209e9409202d4590e66150d2e4e0cb3ac54e42';
+const hash=b=>createHash('sha256').update(b).digest('hex');
+const build=hash(JSON.stringify({schema:'lx.offline-project-runtime/v1',workerPins,runtimePins}));
+const args=process.argv.slice(2);
+if(args.length===1 && args[0]==='--runtime-build'){console.log(build);process.exit(0);}
+assert.ok(args.length===4 || args.length===5,
+ 'usage: run_project_wasi.mjs ODE_WASM INTEGRATION_ZIP V43_LOADER PREPARED_DIR [DURABLE_START_COMMIT]');
+const [wamPath,zipPath,loaderPath,dir,startCommit]=args;
+const doRun=startCommit!==undefined;
+assert.ok(!doRun || /^[0-9a-f]{40}$/.test(startCommit));
+assert.equal(process.version,'v24.24.0');
+const base=fileURLToPath(new URL('../../../',import.meta.url));
+function read(p,n){
+ const st=fs.lstatSync(p);
+ assert.ok(st.isFile()&&st.size>0&&st.size<=n,String(p));
+ return fs.readFileSync(p);
+}
+function pin(p,n,h){
+ const b=read(p,n);
+ assert.equal(b.length,n,String(p));
+ assert.equal(hash(b),h,String(p));
+ return b;
+}
+function gitBlob(p){
+ const b=read(p,65536);
+ return createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+}
+for(const [f,expected] of Object.entries(workerPins))assert.equal(gitBlob(path.join(base,f)),expected,f);
+const wasm=pin(wamPath,27543386,runtimePins.wasm),zip=pin(zipPath,14993179,runtimePins.stdlib);
+pin(loaderPath,6570,runtimePins.loader);
+const shim=path.join(path.dirname(loaderPath),'shim');
+const shimDist=path.join(shim,'dist');
+assert.equal(hash(JSON.stringify(fs.readdirSync(shimDist).sort().map(name=>[name,hash(read(path.join(shimDist,name),65536))]))),runtimePins.shim_dist);
+pin(path.join(shim,'package.json'),1373,runtimePins.shim_package);
+const project=pin(path.join(dir,'project.zip'),8908,expectedProject);
+const prepared=JSON.parse(read(path.join(dir,'manifest.json'),16384));
+const upload=JSON.parse(read(path.join(dir,'dataset-put.args.json'),16384));
+const submit=JSON.parse(read(path.join(dir,'project-run.args.json'),4096));
+assert.equal(prepared.project_id,expectedProject);
+assert.equal(prepared.input_sha256,expectedInput);
+assert.equal(prepared.runtime_build,build);
+assert.equal(prepared.request_id,requestID);
+assert.deepEqual(prepared.case_ids,['narrow-tiny-weight','broad-negative-slope','flat-in-log-domain',
+ 'cubic-heavy-tail','shifted-cubic-tail','steep-small-series']);
+assert.deepEqual(submit,{project_id:expectedProject,request_id:requestID,entry_module:'lx_integration_entry',argv:[]});
+assert.deepEqual(upload,{expected_sha256:expectedProject,base64:project.toString('base64')});
+for(const file of ['accepted.json','result.json'])assert.throws(()=>fs.lstatSync(path.join(dir,file)),{code:'ENOENT'});
+const pythonTool=fileURLToPath(new URL('project_tool.py',import.meta.url));
+assert.equal(gitBlob(pythonTool),'b456e389514c9bd4fb0e2dc9f584da509be81400','certifier code pin');
+
+// Compiling admits format and import checks without creating or running an instance.
+function leb(b,i){let n=0;for(let k=0;k<5;k++){assert.ok(i<b.length);const c=b[i++];n+=(c&127)*2**(7*k);if(c<128){assert.ok(n<=0xffffffff);return[n,i]}}throw Error('bad uleb')}
+const sections=new Map();
+for(let i=8;i<wasm.length;){const id=wasm[i++],[n,p]=leb(wasm,i);assert.ok(p+n<=wasm.length&&(!id||!sections.has(id)));if(id)sections.set(id,wasm.subarray(p,p+n));i=p+n;}
+assert.ok(!sections.has(8));
+assert.deepEqual(sections.get(5),Buffer.from([1,1,0x80,5,0x80,12]));
+const module=new WebAssembly.Module(wasm);
+assert.equal(hash(JSON.stringify(WebAssembly.Module.imports(module))),'5735fa86cd8745d1aedb7734c03d4b46e1e07e1ec89c7acc65b84977ba63d7ed');
+assert.deepEqual(WebAssembly.Module.exports(module).map(x=>[x.name,x.kind]),[['memory','memory'],['_start','function'],['__l1_remaining','global']]);
+
+globalThis.fetch=()=>{throw Error('offline test');};
+let instances=0, callbacks=0;
+const original=WebAssembly.Instance;
+WebAssembly.Instance=new Proxy(original,{construct(t,a){
+ assert.ok(doRun,'guest forbidden in preflight');
+ assert.equal(++instances,1,'no second guest allowed');
+ return Reflect.construct(t,a);
+}});
+const {createWasiRunner}=await import(pathToFileURL(loaderPath).href);
+const run=createWasiRunner(module,zip,new Uint8Array(0),
+ Object.fromEntries([['matplotlibrc',[0,0]],...Array.from({length:203},(_,i)=>['unused'+i,[0,0]])]));
+globalThis.l1BuildRuntimeDigest=build;
+let guestMs=null;
+globalThis.l1LoadWasi=async()=>({runWasi(code,options,bucket){
+ assert.ok(doRun && bucket===storage);
+ assert.equal(++callbacks,1);
+ assert.deepEqual(Object.keys(options).filter(k=>options[k]!==undefined),['projectFiles']);
+ assert.equal(options.projectFiles.length,1);
+ assert.equal(options.projectFiles[0].name,'project.zip');
+ assert.equal(hash(options.projectFiles[0].data),expectedProject);
+ assert.equal(hash(code),started.active.execution_manifest.source_sha256);
+ const t=performance.now();
+ try{return run(code,options);}finally{guestMs=performance.now()-t;}
+}});
+const {default:worker}=await import(pathToFileURL(path.join(base,'worker.mjs')).href);
+const entries=new Map(), settled=[];
+let etags=0, rpc=0, claims=0, terminalWrites=0, started;
+const storage={
+ async put(key,value,{onlyIf}={}){
+  const prior=entries.get(key);
+  if(onlyIf?.has('If-None-Match')&&prior ||
+     onlyIf?.has('If-Match')&&onlyIf.get('If-Match')!=='"'+prior?.etag+'"')return null;
+  const body=typeof value==='string'?value:new Uint8Array(value);
+  if(typeof body==='string'&&body[0]==='{'){
+   const parsed=JSON.parse(body);
+   if(parsed.active?.state==='running'){started=parsed;claims+=1;}
+   if(key.startsWith('research-runner/v1/terminal/'))terminalWrites+=1;
+  }
+  const item={body,etag:String(++etags)};entries.set(key,item);return {etag:item.etag};
+ },
+ async get(key){
+  const item=entries.get(key);
+  if(!item)return null;
+  const {body,etag}=item;
+  return typeof body==='string'?{etag,json:async()=>JSON.parse(body)}:{size:body.byteLength,body:new Response(body).body};
+ }};
+const env={PROBE_LOG:storage};
+async function call(name,arguments_,ctx){
+ const id=++rpc;
+ const response=await worker.fetch(new Request('https://lx.invalid/mcp',{
+   method:'POST',headers:{'content-type':'application/json'},
+   body:JSON.stringify({jsonrpc:'2.0',id,method:'tools/call',params:{name,arguments:arguments_}})
+ }),env,ctx);
+ assert.equal(response.status,200);
+ const r=await response.json();
+ assert.equal(r.id,id);
+ assert.equal(r.jsonrpc,'2.0');
+ assert.ok(r.result?.structuredContent,JSON.stringify(r));
+ assert.deepEqual(JSON.parse(r.result.content[0].text),r.result.structuredContent);
+ return r.result.structuredContent;
+}
+const manifest={
+ schema:'lx.offline-project-acceptance/v1',scope:'in-process repository MCP and simulated object store; actual public WASI only when run; no hosted Site',
+ protocol_commit:'9d07b010bd58ea7a81d6006998e2fec49fd75abf',worker_pins:workerPins,runtime_pins:runtimePins,runtime_build:build,node:process.version,
+ profile:prepared,memory_initial_mib:40,memory_max_mib:96,fuel_cap:650000000,stdout_cap:4000,stderr_cap:2000,
+};
+const caps=await call('runner_capabilities',{});
+assert.equal(caps.runtime_build,build);
+assert.equal(instances,0);
+if(!doRun){
+ console.log(JSON.stringify({...manifest,state:'preflight',admitted:true,instances,callbacks,claims,terminal_writes:terminalWrites}));
+ process.exit(0);
+}
+let accepted,result,readback,receipt,certificate,err;
+try{
+ const stored=await call('runner_dataset_put',upload);
+ assert.deepEqual(stored,{dataset_id:expectedProject,bytes:project.byteLength,status:'created'});
+ accepted=await call('runner_project_run',submit,{waitUntil(promise){settled.push(promise);}});
+ assert.equal(accepted.dispatch,'wait_until');
+ assert.equal(accepted.state,'queued');
+ assert.equal(settled.length,1);
+ await settled[0];
+ result=await call('runner_result',{job_id:accepted.job_id});
+ readback=await call('runner_result',{job_id:accepted.job_id});
+ assert.deepEqual(result,readback);
+ assert.equal(instances,1);
+ assert.equal(callbacks,1);
+ assert.equal(claims,1);
+ assert.equal(terminalWrites,1);
+ assert.equal(started.active.id,accepted.job_id);
+ assert.equal(started.active.attempt_id,result.attempt_id);
+ assert.ok(started.active.start_committed_at<=result.finished_at);
+ const terminalKey='research-runner/v1/terminal/'+accepted.job_id+'/'+result.attempt_id+'.json';
+ receipt=await (await storage.get(terminalKey)).json();
+ assert.equal(receipt.stop_observed,true);
+ assert.deepEqual(receipt.outcome.result,result.result);
+ assert.equal(result.result.language,'site-wasi-python');
+ assert.equal(result.result.python_version,'3.15.2');
+ assert.equal(JSON.parse(result.result.stdout).scipy,'1.18.1');
+ for(const [file,data] of [['accepted.json',accepted],['result.json',result]])
+  fs.writeFileSync(path.join(dir,file),JSON.stringify(data)+'\n',{flag:'wx',mode:0o600});
+ const verified=spawnSync('python3',['-IB',pythonTool,'certify',dir,path.join(dir,'accepted.json'),path.join(dir,'result.json')],{
+  encoding:'utf8',timeout:20000,maxBuffer:24576
+ });
+ assert.equal(verified.status,0,String(verified.stderr||verified.error).slice(0,1200));
+ certificate=JSON.parse(verified.stdout);
+ assert.deepEqual(certificate.certificate.cases.map(c=>c.id),prepared.case_ids);
+ assert.equal(certificate.job_id,accepted.job_id);
+}catch(e){err=String(e).slice(0,1500);}
+console.log(JSON.stringify({...manifest,state:'terminal',start_commit:startCommit,verified:!err,
+ utc:new Date().toISOString(),instances,callbacks,claims,terminal_writes:terminalWrites,repeat_read_identical:!!readback&&JSON.stringify(readback)===JSON.stringify(result),
+ guest_elapsed_ms:guestMs,accepted,result,receipt,certificate,error:err}));
+if(err)process.exitCode=1;
