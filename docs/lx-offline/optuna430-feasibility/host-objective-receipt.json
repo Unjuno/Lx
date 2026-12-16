@@ -1,0 +1,1 @@
+{"guest_count": 0, "host_sklearn": "1.8.0", "independent": {"checks": 25, "heldout_mse": "53055/12544", "heldout_predictions": ["3133/112", "2643/112", "753/112", "165/112"], "max_abs_error": 1.3322676295501878e-14, "selected": [2, 4], "validation_mse": "93/12544", "validation_trials": 6}, "optuna_executed": false, "scope": "host_ridge_objective_only"}

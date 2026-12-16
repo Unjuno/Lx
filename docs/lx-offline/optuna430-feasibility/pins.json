@@ -1,0 +1,293 @@
+{
+  "upstream_commit": "bc2372321a74b90b6846387c62715e70126c995d",
+  "version": "4.3.0",
+  "upstream_tree": "22dd8e5be86a7b2edc227e24fcb483a9b5ed4e77",
+  "scoped_file_pins": {
+    "LICENSE": {
+      "git_blob": "6bbc1aa30fa6b9da220988c696b0750bd475c5db",
+      "sha256": "c3df8e8523cf46be4b366ee7dd11578454b10ea5ec5159e57df849513aafe059"
+    },
+    "pyproject.toml": {
+      "git_blob": "27e56097d2ba30a0e15392b14bcee05619a57cca",
+      "sha256": "3c680acdec95d2c2ce4d00209e3698b96d578609dff6340c4dcda810d4818b45"
+    },
+    "optuna/__init__.py": {
+      "git_blob": "b057eb43802b02d6a10d2c5a62046db1d271670c",
+      "sha256": "e499306c0b2cf72b9b09e13d199742da80024960e92d5c9b16b54bfd45c1ff5f"
+    },
+    "optuna/distributions.py": {
+      "git_blob": "2acf3b506573672acf6641afb09ca70afc62eeff",
+      "sha256": "a140e4e42f2fd6077d7fd201c2d1e8e47cd4ba76dfd111356616919fbfef7eec"
+    },
+    "optuna/logging.py": {
+      "git_blob": "b5a07d67e34212414b7c8f87ed8e140fb2524576",
+      "sha256": "d38310f1b515be5bcd4a989dfd36ef51540bd49063dee00d744d8d7a496a1347"
+    },
+    "optuna/progress_bar.py": {
+      "git_blob": "63e0e5b8147e6e5e24a854bbdd41ae2bf30053a6",
+      "sha256": "e6625d0587a198290be1bf5f91485f2b5fed177eb5c30aa350734dda73b2e7d4"
+    },
+    "optuna/_imports.py": {
+      "git_blob": "9cce3851a8a7ce1377f40cf21a1f629deafd724b",
+      "sha256": "2c19ea0497b6d54e6db721d94ce7161b97890a3bd83ff3903d11e8231c42ad41"
+    },
+    "optuna/storages/__init__.py": {
+      "git_blob": "31d788eb2f5591410531e6d5e23a27d9fadbc7fc",
+      "sha256": "5636e8197816a19e30eff2c46a44779469bb489fd1ada70aac2a20efde3fe2ef"
+    },
+    "optuna/storages/_in_memory.py": {
+      "git_blob": "88085f9d9eb62da68dde2b8c2751cec2fe11674d",
+      "sha256": "f2d80063bc565487c96bc47cdba563e98c42ac0871ebe07c73b5e995f3ee95e7"
+    },
+    "optuna/storages/_rdb/storage.py": {
+      "git_blob": "7ce9f828af9fde835a732a8a9a1873caab33291b",
+      "sha256": "64d32c148e81ca1872589f237491c42c8713b496ae98bc7c8ad9845e37032b27"
+    },
+    "optuna/study/__init__.py": {
+      "git_blob": "7b63b844d0c23b639ca0c87e46e86e6e83a8c1ff",
+      "sha256": "e92883448743eaca9e7cb28563b7dadd3b9305da5ddcf80b86884e353f293bbf"
+    },
+    "optuna/study/study.py": {
+      "git_blob": "c7188059ddf05ada219512b063d607c050794462",
+      "sha256": "7dc6eeb57edfcaa554a31dad8eb52535ca8a8dd1e58caa3a74e73eddbc2b41cd"
+    },
+    "optuna/study/_optimize.py": {
+      "git_blob": "ee7ba7e9cda30645c33617d3dc0f57318347e180",
+      "sha256": "75ee574f22c2a86473618741bb7504d4ff13455a8a05ad501eab3f026fd15c01"
+    },
+    "optuna/samplers/__init__.py": {
+      "git_blob": "c2713f03137dae008c8e49082f1270563642a5b3",
+      "sha256": "0a9cf12453b8b849d01d0f04468896acb865f7b517373a362e6546ca238647b1"
+    },
+    "optuna/samplers/_base.py": {
+      "git_blob": "62ee4b0d1cf9adbba45fd2dce1bd4e82f0a1d425",
+      "sha256": "8ccbb4c85ae535e7e530814bebff34f6206c98ece90230d27e7cbd7c61d1ffb0"
+    },
+    "optuna/samplers/_grid.py": {
+      "git_blob": "7a87576ed8e237080c9aa2ddd03ebdb4486cd1d6",
+      "sha256": "0b14ff8e9fbb6079cee309b8634f809045aa2cd4ec6534662078298e2ab4fb3a"
+    },
+    "optuna/samplers/_lazy_random_state.py": {
+      "git_blob": "3c2e23d0269adaad0adc03c88f5129927fbeff16",
+      "sha256": "f4234f5fd7388d4337d9fec9afe8c32b263b69e22bd7a2cc54c6d08d7ff9e502"
+    },
+    "optuna/pruners/__init__.py": {
+      "git_blob": "ae189d185dfe4e39abbfd9cd87d0153736b8bfd6",
+      "sha256": "eaab825764ec954628eaa54f134d302ecfb5abc2b3a9cc7abdba9531509825b2"
+    }
+  },
+  "full_tree": {
+    "package_blobs": 218,
+    "python_source_files": 213,
+    "total_uncompressed_source_bytes": 1322295
+  },
+  "legacy": {
+    "commit": "eb36f74e482edd41fbb5911754a28160037a12a3",
+    "lock": "recovery/linux-cpu/wheel-lock.json",
+    "lock_git_blob": "827a8b235bffc118c8b850dcd80446a295c50963",
+    "lock_sha256": "3f2ceecabcbcfa5985943cd305815bf72ae715f4fc536b7d731e236413018839",
+    "selected_original_wheels": [
+      {
+        "name": "alembic",
+        "version": "1.20.1",
+        "filename": "alembic-1.20.1-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/11/3c/8740f5b4e1bd57333e4f84265b9b6363da4f7cf70f5622dd1e2fde7a0bd5/alembic-1.20.1-py3-none-any.whl",
+        "bytes": 270355,
+        "sha256": "9970712cfb81ea26c8658d378aaa5b8f6ff9146e5bb111d70497c164016cf598"
+      },
+      {
+        "name": "colorlog",
+        "version": "6.12.0",
+        "filename": "colorlog-6.12.0-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/d4/19/0b6647bf5e331521e55d2b63bfbdc210bd9cd605189273f03614a05f702d/colorlog-6.12.0-py3-none-any.whl",
+        "bytes": 12239,
+        "sha256": "30d392604e9110045a2c2aeefc27d7a017abbab63f3a8aee594eac0801df784e"
+      },
+      {
+        "name": "jax",
+        "version": "0.5.3",
+        "filename": "jax-0.5.3-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/86/bb/fdc6513a9aada13fd21e9860e2adee5f6eea2b4f0a145b219288875acb26/jax-0.5.3-py3-none-any.whl",
+        "bytes": 2406371,
+        "sha256": "1483dc237b4f47e41755d69429e8c3c138736716147cd43bb2b99b259d4e3c41"
+      },
+      {
+        "name": "jaxlib",
+        "version": "0.5.3",
+        "filename": "jaxlib-0.5.3-cp312-cp312-manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/3e/03/bace4acec295febca9329b3d2dd927b8ac74841e620e0d675f76109b805b/jaxlib-0.5.3-cp312-cp312-manylinux2014_x86_64.whl",
+        "bytes": 105132789,
+        "sha256": "5a5e88ab1cd6fdf78d69abe3544e8f09cce200dd339bb85fbe3c2ea67f2a5e68"
+      },
+      {
+        "name": "lightgbm",
+        "version": "4.6.0",
+        "filename": "lightgbm-4.6.0-py3-none-manylinux_2_28_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/42/86/dabda8fbcb1b00bcfb0003c3776e8ade1aa7b413dff0a2c08f457dace22f/lightgbm-4.6.0-py3-none-manylinux_2_28_x86_64.whl",
+        "bytes": 3569831,
+        "sha256": "cb19b5afea55b5b61cbb2131095f50538bd608a00655f23ad5d25ae3e3bf1c8d"
+      },
+      {
+        "name": "Mako",
+        "version": "1.4.3",
+        "filename": "mako-1.4.3-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/6d/a0/053d6af3e8f871e0073b4a36732d9e65be77a72e5434c31b94f6af78a6bb/mako-1.4.3-py3-none-any.whl",
+        "bytes": 80164,
+        "sha256": "723296007c870bfd6b3f0c3230dba7198096e5269297ebf5e4eff9e7ffa39d4f"
+      },
+      {
+        "name": "MarkupSafe",
+        "version": "3.0.4",
+        "filename": "markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/4f/a7/aeedb5140afa41fc74c225e9184ab96723a6e873b6ee1c9fede7283456d8/markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "bytes": 22985,
+        "sha256": "8e124f974786f831d6043728e38296969d3579db8896fe004682f5758e613581"
+      },
+      {
+        "name": "numpy",
+        "version": "2.2.6",
+        "filename": "numpy-2.2.6-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/8c/3d/1e1db36cfd41f895d266b103df00ca5b3cbe965184df824dec5c08c6b803/numpy-2.2.6-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "bytes": 16527618,
+        "sha256": "fd83c01228a688733f1ded5201c678f0c53ecc1006ffbc404db9f7a899ac6249"
+      },
+      {
+        "name": "optuna",
+        "version": "4.3.0",
+        "filename": "optuna-4.3.0-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/d9/dd/0b593d1a5ee431b33a1fdf4ddb5911c312ed3bb598ef9e17457af2ee7b34/optuna-4.3.0-py3-none-any.whl",
+        "bytes": 386567,
+        "sha256": "0ea1a01c99c09cbdf3e2dcd9af01dea86778d9fa20ca26f0238a98e7462d8dcb"
+      },
+      {
+        "name": "packaging",
+        "version": "26.4",
+        "filename": "packaging-26.4-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
+        "bytes": 140049,
+        "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+      },
+      {
+        "name": "PyYAML",
+        "version": "6.0.4",
+        "filename": "pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/94/80/1d27f7084b983b7cfd1fb35e65a38276d9eddfdcdabc0922bb26cf9521bc/pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "bytes": 849249,
+        "sha256": "93bfb2459195406a518e2f487a9bbf01df240175f31e06f5a252ac6734c7bbf0"
+      },
+      {
+        "name": "scikit-learn",
+        "version": "1.6.1",
+        "filename": "scikit_learn-1.6.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/29/7a/8bce8968883e9465de20be15542f4c7e221952441727c4dad24d534c6d99/scikit_learn-1.6.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "bytes": 13147700,
+        "sha256": "2e69fab4ebfc9c9b580a7a80111b43d214ab06250f8a7ef590a4edf72464dd86"
+      },
+      {
+        "name": "SQLAlchemy",
+        "version": "2.1.10",
+        "filename": "sqlalchemy-2.1.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/50/1a/5f305bd94576eefcfaafbe584cb408291170338c6fa480e9e45590e21b26/sqlalchemy-2.1.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "bytes": 4753797,
+        "sha256": "e2a8b2602a100a9c57ce82e9f346360f26348f4da1ec288f7c72b1b08c4e3ca0"
+      },
+      {
+        "name": "torch",
+        "version": "2.7.1+cpu",
+        "filename": "torch-2.7.1+cpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+        "url": "https://download-r2.pytorch.org/whl/cpu/torch-2.7.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+        "bytes": 175833687,
+        "sha256": "8f8b3cfc53010a4b4a3c7ecb88c212e9decc4f5eeb6af75c3c803937d2d60947"
+      },
+      {
+        "name": "tqdm",
+        "version": "4.70.1",
+        "filename": "tqdm-4.70.1-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/a7/03/921a3d3c75785aca9ebfbfcabfbc3a1be12e2ab5265deb026d55a5a3f83e/tqdm-4.70.1-py3-none-any.whl",
+        "bytes": 80199,
+        "sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73"
+      },
+      {
+        "name": "xgboost-cpu",
+        "version": "3.0.2",
+        "filename": "xgboost_cpu-3.0.2-py3-none-manylinux_2_28_x86_64.whl",
+        "url": "https://files.pythonhosted.org/packages/6f/01/4dbaccf7ca15ff8ab666562acf93e3dc74b3a7ed52596f1fe76d1ddeab60/xgboost_cpu-3.0.2-py3-none-manylinux_2_28_x86_64.whl",
+        "bytes": 4955587,
+        "sha256": "fdf04d1a0dcc85159cc60a736a9859cdf56ad40c3742efc9a6e39a02de2f43c0"
+      }
+    ]
+  },
+  "current_offline_scope": {
+    "wasm": "5d2b525eb6ec60ec7263447df6faa4b29b3d5e954d9b11d55a59bb0bfffa4122",
+    "project": "09cd8e03b66d7dfb5995051e4ff8024f79383311efb7e5ff108912a3a2017f8d",
+    "dependencies": "99803bfd5f642efb2cf9c1ae5aca4925bb4343d18726683842c14adc8ff34cb0",
+    "stdlib": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+    "archive_members_per_project_dependencies_stdlib": {
+      "optuna": [
+        0,
+        0,
+        0
+      ],
+      "alembic": [
+        0,
+        0,
+        0
+      ],
+      "sqlalchemy": [
+        0,
+        0,
+        0
+      ],
+      "colorlog": [
+        0,
+        0,
+        0
+      ],
+      "tqdm": [
+        0,
+        0,
+        0
+      ],
+      "packaging": [
+        0,
+        0,
+        0
+      ],
+      "yaml": [
+        0,
+        0,
+        0
+      ],
+      "numpy": [
+        0,
+        0,
+        181
+      ],
+      "mako": [
+        0,
+        0,
+        0
+      ],
+      "markupsafe": [
+        0,
+        0,
+        0
+      ],
+      "sqlite3": [
+        0,
+        0,
+        5
+      ],
+      "greenlet": [
+        0,
+        0,
+        0
+      ],
+      "typing_extensions": [
+        0,
+        0,
+        1
+      ]
+    }
+  }
+}
