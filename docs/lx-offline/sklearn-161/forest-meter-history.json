@@ -1,0 +1,43 @@
+{
+  "scope": "offline_forest_meter_history",
+  "hosted": false,
+  "guest_count": 0,
+  "source_build": {
+    "status": "FAIL",
+    "stage": "WAT metering",
+    "exit_code": 1,
+    "terminal": "forest-link/link-result.json",
+    "terminal_sha256": "0d8d4e792bfa726aad3eec70f93cad5c2a09013a9350dc88e5052aa5db32901e",
+    "compact_size_bytes": 32774599,
+    "compact_sha256": "5f2b988e595418567a77dd3e7db6149ec169ab3c8120a948432155e14196f520"
+  },
+  "first_meter_control": {
+    "status": "FAIL",
+    "stage": "classical reference audit",
+    "exit_code": 1,
+    "terminal": "forest-meter-control/link-result.json",
+    "terminal_sha256": "1a2c481d1e591bd47b67bdb15576356d5d1927bd30db412fded08a1f296cb57a",
+    "failure": "wrong locals",
+    "omitted_local": "exnref (0x69)",
+    "pinned_reader_sha256": "0c8421b6f17eeab30cf9a7ade4e62d1678167da72463741a49043665a23c6886"
+  },
+  "corrected_readonly_classical_scan": {
+    "status": "PASS",
+    "classical_sha256": "6f271516cf21d1d66272a33d55459a90ca5d7e9171998e721731bde907c915eb",
+    "function_entries": 35808,
+    "loop_bodies": 74023,
+    "spend_footer": 1,
+    "local_decl_groups_exnref": 1694
+  },
+  "compact_static_audit": {
+    "function_entries": 35099,
+    "local_decl_groups_exnref": 1749,
+    "wasi_import_count": 42,
+    "import_name_and_signature_match": true,
+    "memory_pages": [
+      640,
+      1536
+    ]
+  },
+  "stage_limit": "No forest metering or guest success is claimed by this history file."
+}

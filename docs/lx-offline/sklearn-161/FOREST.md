@@ -1,6 +1,7 @@
 # Regression forests and tree attribution in offline LX
 
-**Preflight only. No new WASI module or guest execution is claimed.**
+**Build in progress: the compact native link completed, but its first
+metering stage did not pass. No forest guest execution is claimed.**
 [Host controls](forest-preflight.json) passed seven tests using
 scikit-learn 1.8.0. For the 24-tree fixture, the independent checker
 audited 709 splits; maximum prediction error on eight held-out rows was
@@ -62,16 +63,51 @@ without launching a guest:
 python -IB pack_forest.py "$FOREST_SRC" classical/project.zip classical/dependencies.zip forest-job.json forest-project.zip
 ```
 
-The second build command verifies 312 link
-inputs, 29 NumPy headers, compiler and source pins; add `--build` once
+The builder verifies 312 link inputs, 29 NumPy headers, compiler
+and source pins; add `--build` once
 in a fresh output directory to build and meter. The recipe uses the
 existing Cython 3.3.0 shared utility, the WASI NumPy headers, and renames
 the initialiser of `sklearn.utils._random` at compile time to avoid the
 CPython built-in name. The [host reference](test_forest.py) was run using
 scikit-learn 1.8.0; this does **not** stand in for guest 1.6.1.
 
-Before any execution, admit a completed build with
-`node admit_forest.mjs "$PAIR_A_DIR" forest-link`, then verify the
+## How the native meter works
+
+The original [builder](build_forest.py) compiles the 13 extension
+modules, then links a 32,774,599-byte command. In this run its original
+whole-module WAT conversion returned no module header (see the
+[original terminal](forest-link/link-result.json)). This is a failed
+metering attempt, **not** a successful build receipt. Do not retry an
+unknown build. The additional step below accepts only the exact
+completed compact artifact:
+`5f2b988e595418567a77dd3e7db6149ec169ab3c8120a948432155e14196f520`.
+It neither rebuilds extensions nor modifies the original directory.
+
+[Binary metering](meter_forest.py) uses the pinned WABT 1.0.39
+[reader](forest_marks.cpp) to locate the end of each local declaration
+list and each loop block type. The [first reader check](forest-meter-history.json) failed closed on
+an exception-reference local ([terminal](forest-meter-control/link-result.json)).
+The corrected auditor includes WABT's `0x69` exception-reference local,
+alongside numeric and vector locals. Its validation requires the existing
+[classical metered reference](link-result.json), including the exact
+fuel calls at 35,808 function entries and 74,023 loops. It inserts the
+same decrement operation and audits the resulting binary again. It
+also checks the imported names **and** signatures, exports, memory
+limits and V8 validation. A compact, unmetered file must never be used for jobs.
+
+```sh
+python -IB meter_forest.py link forest-link "$WABT_BIN" forest-meter
+```
+
+The default is a pin check. On the matching development host, append
+`--build` once to create a new metered output directory. The WABT
+distribution must include its C++ headers and static library; the
+host reader uses the pinned GCC 14 C++ compiler. The optional
+`--reader` argument permits reuse of the exact previous reader binary
+instead. It does not relax the audit or the resource limits.
+
+Before any execution, admit a completed, metered build with
+`node admit_forest.mjs "$PAIR_A_DIR" forest-meter`, then verify the
 project and dependency ZIPs through the original LX project loader.
 Neither a host result nor a successful link proves a guest result.
 Never resubmit an unresolved attempt.
