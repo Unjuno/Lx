@@ -1,0 +1,15 @@
+{
+  "scope": "reproduce_exact_umap_combined_wasm",
+  "builder_sha256": "9876fc63eb2b5bcf3fab1fd4b7aadfd57bd7f7fc437609532401cb2ba2dcca0c",
+  "remote_intent": "ba5950a8bf34fe3d55b90009540d6e6aaec6c045",
+  "guest_count": 0,
+  "hosted": false,
+  "seconds_cap": 480,
+  "memory_floor_bytes": 3221225472,
+  "guest_reservation_bytes": 1073741824,
+  "memory_available_bytes": 7739863040,
+  "scratch_floor_bytes": 536870912,
+  "scratch_available_bytes": 2112712704,
+  "native_slots": 1,
+  "required_sha256": "5d2b525eb6ec60ec7263447df6faa4b29b3d5e954d9b11d55a59bb0bfffa4122"
+}
