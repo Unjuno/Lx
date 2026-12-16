@@ -3,6 +3,8 @@ import ast
 from pathlib import Path
 from hashlib import sha256
 import sys
+from io import BytesIO
+from zipfile import ZipFile, ZipInfo, ZIP_STORED
 
 PINS={
  "_filter_design.py":"2d946cf853acffcbf791f4bea1ad72e69defc7647b01d391fe13e0a40bc5efd0",
@@ -59,9 +61,29 @@ __all__=["freqz_sos"]
             "_polyutils.py":(poly+extract(src,"_polyutils.py",["npp_polyval"])).encode(),
             "_arraytools.py":("import numpy as np\n\n"+extract(src,"_arraytools.py",["_validate_fs"])).encode()}
 
+def overlay(base,src):
+    if sha256(base).hexdigest()!="1f9ebd363d980a52e0fa81c32ba31d5d13b6fc12cfe551f8d31b0024487b3362":
+        raise ValueError("public compact base SHA-256 mismatch")
+    output=BytesIO(base)
+    with ZipFile(output,"a") as z:
+        old=set(z.namelist())
+        for name,b in sorted(generate(src).items()):
+            name="scipy/signal/"+name
+            if name in old:raise ValueError("cannot replace existing "+name)
+            compile(b,name,"exec")
+            info=ZipInfo(name,(1980,1,1,0,0,0));info.create_system=3;info.external_attr=0o100644<<16
+            z.writestr(info,b,compress_type=ZIP_STORED)
+    return output.getvalue()
+
 if __name__=="__main__":
-    src,dest=map(Path,sys.argv[1:])
-    dest.mkdir(parents=True)
-    for name,b in generate(src).items():
-        compile(b,name,"exec"); (dest/name).write_bytes(b)
-        print(sha256(b).hexdigest(),name)
+    if len(sys.argv)==4:
+        src,base,out=map(Path,sys.argv[1:])
+        b=overlay(base.read_bytes(),src)
+        with out.open("xb") as f:f.write(b)
+        print(sha256(b).hexdigest(),len(b),out.name)
+    else:
+        src,dest=map(Path,sys.argv[1:])
+        dest.mkdir(parents=True)
+        for name,b in generate(src).items():
+            compile(b,name,"exec");(dest/name).write_bytes(b)
+            print(sha256(b).hexdigest(),name)

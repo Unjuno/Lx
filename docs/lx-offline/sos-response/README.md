@@ -14,3 +14,23 @@ python3 -B host_sos.py
 ```
 
 The host uses SciPy 1.17.0, NumPy and mpmath. A host-only shim aliases the older location of the vendored Array API helper; the target recipe uses the original import path. Five unsupported/unstable cases are checked for refusal. No native build, WASI guest, or hosted change.
+
+## Ordinary offline LX job
+
+```sh
+p=docs/lx-offline/sos-response
+work=$(mktemp -d)
+python3 -IB docs/lx-offline/scipy-ode-bdf/recover_v38.py . "$work/runtime" --profile integration
+mkdir "$work/src"
+rev=e4e854eaa8f18d807cd3496028e257e36caa93cc
+for f in _filter_design.py _polyutils.py _arraytools.py; do
+  curl -fLsS "https://raw.githubusercontent.com/scipy/scipy/$rev/scipy/signal/$f" -o "$work/src/$f"
+done
+python3 -IB "$p/build_sos.py" "$work/src" "$work/runtime/integration-base.zip" "$work/sos.zip"
+gate=docs/lx-offline/integration-project/run_project_wasi.mjs
+python3 -IB "$p/project_tool.py" prepare "$p/example.json" "$work/prepared" \
+  --request-id public-v38-sos-once --runtime-build "$(node "$gate" --scipy-sos-response --runtime-build)"
+node "$gate" --scipy-sos-response "$work/runtime/ode.wasm" "$work/sos.zip" "$work/runtime/loader.mjs" "$work/prepared"
+```
+
+The last command is [zero-instance admission](preflight.json). The data-only project supports at most five bounded stable cascades and 48 total frequency points. It reports frequency and both signed components of the response. The [independent project oracle](verify_workload.py) validates the complex values and saves separate absolute errors for real and imaginary components, plus analytic pole radii. Stability and input refusals remain in the host test. The selected polynomial branch does not call FFT.

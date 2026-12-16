@@ -1,0 +1,50 @@
+{
+  "scipy": "1.17.0",
+  "cases": [
+    {
+      "id": "near-unit",
+      "max_abs": 1.9344362220869775e-12,
+      "max_scaled_error": 2.896810463157325e-12,
+      "max_freq_hz": 0,
+      "pole_radius": "0.99609375",
+      "max_real_error": 6.828212005736738e-13,
+      "max_imag_error": 1.9322746773941035e-12
+    },
+    {
+      "id": "cascade",
+      "max_abs": 4.937378877985106e-16,
+      "max_scaled_error": 4.930272086237477e-16,
+      "max_freq_hz": 0,
+      "pole_radius": "0.5",
+      "max_real_error": 4.921854262375082e-16,
+      "max_imag_error": 6.728080929627907e-17
+    },
+    {
+      "id": "reciprocal-gain",
+      "max_abs": 4.937378877985106e-16,
+      "max_scaled_error": 4.930272086237477e-16,
+      "max_freq_hz": 0,
+      "pole_radius": "0.5",
+      "max_real_error": 4.921854262375082e-16,
+      "max_imag_error": 6.728080929627907e-17
+    },
+    {
+      "id": "reordered",
+      "max_abs": 4.950308837266852e-16,
+      "max_scaled_error": 4.87713576009089e-16,
+      "max_freq_hz": 0,
+      "pole_radius": "0.5",
+      "max_real_error": 4.921854262375082e-16,
+      "max_imag_error": 6.728080929627907e-17
+    },
+    {
+      "id": "sample-rate-scaled",
+      "max_abs": 4.937378877985106e-16,
+      "max_scaled_error": 8.244364836849829e-16,
+      "max_freq_hz": 3.637978807091713e-12,
+      "pole_radius": "0.5",
+      "max_real_error": 4.921854262375082e-16,
+      "max_imag_error": 6.728080929627907e-17
+    }
+  ]
+}
