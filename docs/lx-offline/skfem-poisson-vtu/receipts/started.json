@@ -1,0 +1,22 @@
+{
+  "archive": "ed91adfd37beb88864d5f6864959e85c33d423a8b3f1378bbbdddf2d86eada2f",
+  "fuel_cap": 650000000,
+  "initial_memory_mib": 40,
+  "input_mode": "pinned-v35-tar",
+  "max_memory_mib": 96,
+  "runner": "8676effbf4bc39d9f1d92cb43f91b151ce4d59379e89c65521f112b852bdb755",
+  "scope": "offline-skfem-poisson-meshio-vtu",
+  "sha256": {
+    "dependencies.zip": "fe0850140026bcb149f7ae50c9460e053621d1a341feb72e8664c3e892ee2525",
+    "oracle.py": "bd8ec4468968b1f7a2646ecbde789d1a6068ed703cc0aa46ce76e5d2809548d8",
+    "probe.py": "102878938647eacd2b492895e288478fc13e3b20edeaea97ece408c9408057ef",
+    "project.zip": "642ef78794107a42eaf94ea9f44ebd1000ac608c19988feedd35d695e6a6dcb7",
+    "python315-metered.wasm": "fc6351db24627f44399f1565612c1ee4438c9241468026a4c73372dfb347a096",
+    "python315.zip": "ecb7536bb21eaab4a11e80769e33ee4a91b891d0a6e666db33e51cfadb02f1db",
+    "site-wasi-runtime.mjs": "d000e0e974afead7125cbe76add16d98d147260ebcd7d2fd5c8b19a30ee4dbe9"
+  },
+  "state": "pending_or_started",
+  "stderr_cap": 2000,
+  "stdout_cap": 4000,
+  "utc": "2026-12-16T01:21:58.033342+00:00"
+}
