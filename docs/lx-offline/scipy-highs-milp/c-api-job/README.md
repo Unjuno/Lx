@@ -12,6 +12,8 @@ python3 -B model.py ../lx-job/freight-lp.json --stdout saved-stdout.json \
 
 Output verification does not launch a solver. A reported optimum only becomes independently certified when the supplied certificate matches the original model bytes and the computed primal optimum. Without a certificate the verifier reports feasibility only. It will not certify infeasibility from a solver status alone. Certificates are the existing exact rational dual, Farkas, or bounded integer-cover format. This does not generate such proofs for arbitrary inputs.
 
+For durable request IDs and restart-safe output recovery in a normal project directory, use [offline project jobs](PROJECT-JOBS.md). This is opt-in and offline only.
+
 ## Framing and confinement
 
 - Frame: ASCII `LXH1`, three unsigned little-endian 32-bit values `n,m,nnz` plus reserved zero, 64 lowercase model-SHA characters, then `n` columns, `m` rows, and `nnz` nonzeros. A column is four little-endian signed 32-bit words `cost,lo,hi,integrality`; a row is a bound-presence bitmask and two signed bounds (zero placeholder for omitted sides); a nonzero is unsigned `col,row` plus signed value. Nonzeros are strictly increasing by `(col,row)`, every row must be nonempty, and no trailing data is allowed. Maximum frame size is 8,020 bytes.
