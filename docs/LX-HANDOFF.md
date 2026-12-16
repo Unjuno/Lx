@@ -140,6 +140,9 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 - [Weighted LightGBM regression](lx-offline/lightgbm-ranking-preflight/WEIGHTED-REGRESSION.md): weights changed the selected split and held-out scores as independently predicted; both models reloaded exactly inside the same guest. Existing ranking and binary fixtures and 13 invalid-weight refusals passed. No fresh-process reload proof or binary publication.
 - [Weighted polynomial KernelRidge](lx-offline/kernel-ridge-sklearn161/README.md): original scikit-learn 1.6.1 dense precomputed path, shared and per-output regularization, five held-out inputs and 134 comparisons against the independent exact primal solver. One 3.588-second offline WASI run; no general pairwise dispatch or hosted coverage.
 
+- [SCS infeasibility certificate](lx-offline/scs-data-socp/FARKAS.md): one input with conflicting constraints was classified as infeasible, not a failed or optimal solve. Only the dual witness was emitted; its separation was exactly −1, with stationarity residual 1.441e−13. One standalone offline run, unchanged runtime access.
+- [SymPy irregular-grid differences](lx-offline/sympy-irregular-stencils/README.md): four exact five-point first- and second-derivative stencils in one ordinary offline guest. Independent rational moments certify all coefficients and both signed leading-error terms. Same-job readback matched.
+
 These are source, recipes and receipts on GitHub; no hosted Sites rollout is implied.
 
 ## Safe recovery
