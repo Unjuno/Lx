@@ -26,3 +26,13 @@ node "$gate" --scipy-boundary-sensitivity "$w/runtime/ode.wasm" "$w/derivative.z
 The ZIP adds two exact upstream Python files and changes no existing member. The public donor already includes SciPy's iterative engine, _RichResult, array capability/dtype logic, vendored array-api-extra, and _testutils. The native NumPy and SciPy root _ccallback belong to the WASI runtime; no new compiled dependency was identified. A **host-only** CPU probe must use a scoped SciPy root (the donor's WASI-native _ccallback cannot run under native Python), and mount donor files on a normal directory (_external is an implicit namespace; raw CPython zipimport without directory entries does not expose it). No change to the actual worker or its loader namespace handling was made.
 
 [Host evidence](host-reference.json): exact donor SciPy 1.18.1 Python modules, host NumPy, seven converged, no out-of-domain evaluations, 11–13 model evaluations per case, maximum absolute error 4.663e-12 against 80-digit Decimal derivatives, six invalid inputs refused. [Zero-instance admission](preflight.json) pins the data-only project and actual offline LX worker; instances, callbacks, claims and terminal writes are all zero. No target execution, native build, or Site change.
+
+## One verified offline WASI job
+
+The [original terminal](terminal.json) records one stopped guest with exit 0 and empty stderr, 1.831 seconds and 284,987,717 fuel. A second result read returned the same job without another launch. The original integrated host certifier failed after the successful guest because the strict parser's hooks were named `reject` and `duplicates` instead of the long shared-tool names. We retained the original terminal unchanged. The following **host-only** command maps the same strict hooks by name and certifies only preserved data; the workload, manifest, runtime and receipts do not change:
+
+```sh
+python3 -IB "$p/certify_saved.py" "$w/prepared/project.zip" "$p/terminal.json"
+```
+
+The [independent recertification](recertified.json) matched all seven original SciPy WASI results against the 80-digit analytic reference. Maximum absolute error was 1.819e-12; every one-sided/centered sample stayed in [0,4], with 11–13 model evaluations. No guest was replayed and no hosted Site was contacted.
