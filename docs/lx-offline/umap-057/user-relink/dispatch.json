@@ -1,0 +1,14 @@
+{
+  "scope": "reproduce_exact_umap_combined_wasm",
+  "stage": "authorized_dispatch_intent_not_execution",
+  "guest_count": 0,
+  "maximum_native_links": 1,
+  "no_replay": true,
+  "hosted": false,
+  "memory_floor_bytes": 3221225472,
+  "guest_reservation_bytes": 1073741824,
+  "scratch_floor_bytes": 536870912,
+  "timeout_s": 480,
+  "builder_sha256": "9876fc63eb2b5bcf3fab1fd4b7aadfd57bd7f7fc437609532401cb2ba2dcca0c",
+  "required_module_sha256": "5d2b525eb6ec60ec7263447df6faa4b29b3d5e954d9b11d55a59bb0bfffa4122"
+}
