@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "cases": [
+    {
+      "id": "calibrated-mixture",
+      "offset_ghz": [
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3
+      ],
+      "observed_uw_per_ghz": [
+        0.029169628270945117,
+        0.14257864375177431,
+        1.8880513888473789,
+        2.7888743551099413,
+        2.1924105716566746,
+        0.2556965002058338,
+        0.061308454450749963
+      ],
+      "lines": [
+        {
+          "center_ghz": -0.75,
+          "sigma_ghz": 0.5,
+          "gamma_ghz": 0
+        },
+        {
+          "center_ghz": 0.5,
+          "sigma_ghz": 0.5,
+          "gamma_ghz": 0.2
+        }
+      ]
+    },
+    {
+      "id": "irregular-observed",
+      "offset_ghz": [
+        -3,
+        -2,
+        -1.5,
+        -0.5,
+        1,
+        2,
+        3
+      ],
+      "observed_uw_per_ghz": [
+        0.08,
+        0.25,
+        1.2,
+        1.9,
+        2.2,
+        0.4,
+        0.12
+      ],
+      "lines": [
+        {
+          "center_ghz": -0.75,
+          "sigma_ghz": 0.5,
+          "gamma_ghz": 0
+        },
+        {
+          "center_ghz": 0.5,
+          "sigma_ghz": 0.5,
+          "gamma_ghz": 0.2
+        }
+      ]
+    },
+    {
+      "id": "identical-lines",
+      "offset_ghz": [
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3
+      ],
+      "observed_uw_per_ghz": [
+        0.040733727231376596,
+        0.0858318362294698,
+        0.35797440121034585,
+        3.0637101140598664,
+        3.0637101140598664,
+        0.35797440121034585,
+        0.0858318362294698
+      ],
+      "lines": [
+        {
+          "center_ghz": 0.5,
+          "sigma_ghz": 0.5,
+          "gamma_ghz": 0.2
+        },
+        {
+          "center_ghz": 0.5,
+          "sigma_ghz": 0.5,
+          "gamma_ghz": 0.2
+        }
+      ]
+    },
+    {
+      "id": "nonphysical-negative",
+      "offset_ghz": [
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3
+      ],
+      "observed_uw_per_ghz": [
+        0.12238841907319874,
+        0.25609378985705833,
+        0.7514913194267338,
+        2.3126268913225503,
+        0.7514913194267338,
+        0.25609378985705833,
+        0.12238841907319874
+      ],
+      "lines": [
+        {
+          "center_ghz": 0,
+          "sigma_ghz": 0.75,
+          "gamma_ghz": 0.1
+        },
+        {
+          "center_ghz": 0,
+          "sigma_ghz": 0,
+          "gamma_ghz": 0.7
+        }
+      ]
+    },
+    {
+      "id": "silent-detector",
+      "offset_ghz": [
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3
+      ],
+      "observed_uw_per_ghz": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lines": [
+        {
+          "center_ghz": -0.75,
+          "sigma_ghz": 0.5,
+          "gamma_ghz": 0
+        },
+        {
+          "center_ghz": 0.5,
+          "sigma_ghz": 0.5,
+          "gamma_ghz": 0.2
+        }
+      ]
+    },
+    {
+      "id": "unresolved-grid",
+      "offset_ghz": [
+        0,
+        1,
+        3,
+        4,
+        5
+      ],
+      "observed_uw_per_ghz": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lines": [
+        {
+          "center_ghz": -0.75,
+          "sigma_ghz": 0.5,
+          "gamma_ghz": 0
+        },
+        {
+          "center_ghz": 0.5,
+          "sigma_ghz": 0.5,
+          "gamma_ghz": 0.2
+        }
+      ]
+    }
+  ]
+}

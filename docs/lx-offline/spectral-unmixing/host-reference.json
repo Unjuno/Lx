@@ -1,0 +1,57 @@
+{
+  "certificate": {
+    "cases": [
+      {
+        "id": "calibrated-mixture",
+        "max_scaled_error": 5.636135663668767e-16,
+        "recovered_components": [
+          1.9999999999999998,
+          5
+        ],
+        "reference_gram_ratio": 0.3637090546631246,
+        "status": "ok"
+      },
+      {
+        "id": "irregular-observed",
+        "max_scaled_error": 6.9001483882902785e-16,
+        "recovered_components": [
+          2.0525110261612176,
+          3.88681811190026
+        ],
+        "reference_gram_ratio": 0.34826754175267577,
+        "status": "ok"
+      },
+      {
+        "id": "identical-lines",
+        "max_scaled_error": 8.383501233811313e-17,
+        "recovered_components": null,
+        "reference_gram_ratio": 0,
+        "status": "indistinguishable-lines"
+      },
+      {
+        "id": "nonphysical-negative",
+        "max_scaled_error": 1.0899066004399657e-16,
+        "recovered_components": null,
+        "reference_gram_ratio": 0.004466846221500451,
+        "status": "negative-component"
+      },
+      {
+        "id": "silent-detector",
+        "max_scaled_error": 0,
+        "recovered_components": null,
+        "reference_gram_ratio": null,
+        "status": "zero-observation"
+      },
+      {
+        "id": "unresolved-grid",
+        "max_scaled_error": 0,
+        "recovered_components": null,
+        "reference_gram_ratio": null,
+        "status": "unresolved-support"
+      }
+    ],
+    "numpy": "2.3.5",
+    "scipy": "1.18.1"
+  },
+  "scope": "exact donor Simpson and Python closure; host native SciPy Voigt and NumPy eigh"
+}
