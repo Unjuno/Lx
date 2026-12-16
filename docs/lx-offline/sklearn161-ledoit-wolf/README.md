@@ -1,0 +1,7 @@
+# Offline LX: Ledoit–Wolf covariance and held-out multivariate scoring
+
+The original scikit-learn 1.6.1 `LedoitWolf.fit` estimates shrinkage, centered covariance, and precision (via genuine archived SciPy `pinvh`). The fixture has eight synthetic training rows and three features with one exact linear dependence: empirical rank 2, shrunken rank 3. It evaluates squared Mahalanobis scores explicitly as the quadratic form for six independent held-out rows, not through the optional sklearn pairwise API. This is a relative scoring example, not a calibrated alarm threshold or validation on real sensor data.
+
+The exact independent oracle uses rational outer-product Frobenius variance, an independent rational covariance inverse, rank certificates, and exact held-out quadratic scores. Shrinkage is 1449/9080. All 68 checks pass within 7.11e-15. Changing the genuine upstream block size from 2 to 32 yields identical scores. The stronger out-of-plane point scores 20.50818746; doubling the smaller same-direction departure quadruples its score.
+
+One observed offline WASI guest: 538,828,510/650M fuel, 3,531 ms, 1,197 stdout bytes, exit 0 and empty stderr. The archive uses original Ledoit–Wolf methods and exact pinned SciPy support; only the unused pairwise convenience method's import is deferred. No substitute estimator, binaries, hosted Sites updates, or package-wide parity claim. Run `python3 -IB oracle.py` on retained stdout to independently verify the result without replaying a guest.
