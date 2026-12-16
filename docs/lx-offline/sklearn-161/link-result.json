@@ -1,0 +1,51 @@
+{
+  "scope": "sklearn_161_gaussian_nb_and_lloyd",
+  "guest_count": 0,
+  "hosted": false,
+  "source_count": 60,
+  "manifest_sha256": "2457cb12424c6fc147488ab9f91157874545ec609a0aecf1422547b83b709fe9",
+  "recipe_inputs": 312,
+  "builder_sha256": "649d56ad7574d6d33939e9ee212b4582a5590522124f40c19d980e34b6e895a4",
+  "modules": [
+    "sklearn.__check_build._check_build",
+    "sklearn.utils._isfinite",
+    "sklearn.utils.sparsefuncs_fast",
+    "sklearn.utils.murmurhash",
+    "sklearn.utils._openmp_helpers",
+    "sklearn.utils._cython_blas",
+    "sklearn.cluster._k_means_common",
+    "sklearn.cluster._k_means_lloyd"
+  ],
+  "kmeans_manifest_sha256": "8dbd62523bf6dfeea4d4d7300b9bc19bcc24a3dae82029de8916430d6855e448",
+  "scipy_blas_pxd_sha256": "9474f9b84246a25a446892917b9bd90b90cd2e8c5f4e1fa364381bcbfbaeab2a",
+  "objects": {
+    "_check_build.o": "57a98c314bffe1a0f39f5683c20fe70b05f61c5dfae904c0c7ce75c909c99e2d",
+    "_isfinite.o": "5835bccd3e0c05c5294e79cd3aad962c19aee89fe283c420ac22c2565b4ebd08",
+    "sparsefuncs_fast.o": "33907a91c42f0cba63c04428fcb7cd40914c97759692593b89822f382aea8178",
+    "murmurhash.o": "6f0d477de514b587b5118207febe8305eacca08154d38943e368d3edfe38ad52",
+    "MurmurHash3.o": "a1aebe5f584e96bd42e56640e9ffd3ddafbf7c928de3de959a8938ae3b515463",
+    "_openmp_helpers.o": "4a06ff31a1b0e3f35f783c740db4bc5b2bbed7f686dab5109add02f405e42526",
+    "_cython_blas.o": "151290f78928f0f7c1cbf50c068c92e4dc3297c87d0ce98fccf040399ca3220e",
+    "_k_means_common.o": "8032314d459f28a8948fa8f78f193f034bdc7ee657a5d38599514325084f61d2",
+    "_k_means_lloyd.o": "60fe15532428282086b4e55ba4ebd2c0efc4846c60df63be64dae7805f5b46a2"
+  },
+  "historical_matches": {
+    "_check_build.o": false,
+    "_isfinite.o": false,
+    "sparsefuncs_fast.o": false,
+    "murmurhash.o": false,
+    "MurmurHash3.o": true,
+    "_openmp_helpers.o": false
+  },
+  "compact_sha256": "c2eb456de2802d94f8bc06d61957a42bd97c61124d6188be7e5f7e5b6477a79f",
+  "functions": 35808,
+  "loops": 74023,
+  "metered_bytes": 33417843,
+  "metered_sha256": "6f271516cf21d1d66272a33d55459a90ca5d7e9171998e721731bde907c915eb",
+  "memory": [
+    640,
+    1536
+  ],
+  "status": "PASS",
+  "elapsed_s": 95.154
+}

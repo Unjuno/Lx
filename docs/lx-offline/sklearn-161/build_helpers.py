@@ -1,4 +1,4 @@
-"""Reconstruct and meter five official scikit-learn 1.6.1 native helpers.
+"""Reconstruct and meter five or eight official scikit-learn 1.6.1 native helpers.
 
 Default: verify inputs only. --build requires a fresh output directory.
 No guest is launched. Uses the repository's existing link and metering helpers.
@@ -38,6 +38,13 @@ MODULES = {
     "murmurhash": "sklearn.utils.murmurhash",
     "_openmp_helpers": "sklearn.utils._openmp_helpers",
 }
+LLOYD = {
+    "_cython_blas": "sklearn.utils._cython_blas",
+    "_k_means_common": "sklearn.cluster._k_means_common",
+    "_k_means_lloyd": "sklearn.cluster._k_means_lloyd",
+}
+KMEANS_PINS = "8dbd62523bf6dfeea4d4d7300b9bc19bcc24a3dae82029de8916430d6855e448"
+BLAS_PXD = "9474f9b84246a25a446892917b9bd90b90cd2e8c5f4e1fa364381bcbfbaeab2a"
 TOOLS = {
     "tools/python/bin/python3": "92cd46cc9c4f7622a8501cf8e0282f5dd384edf3f8111239449e0bd95b8c6849",
     "tools/pylib/bin/cython": "09d37cb29938c46953c2f2c86d4d03520f83a90bf8cc7dc79ebb62bbe31ec0eb",
@@ -71,9 +78,9 @@ def invoke(argv, cwd, env=None):
     return proc.stdout
 
 
-def table_extension():
+def table_extension(modules):
     fragments, register = [], []
-    for name, dotted in MODULES.items():
+    for name, dotted in modules.items():
         fragments.append(f"""
 extern PyObject *PyInit_{name}(void);
 static PyObject *ctx_{name}(void) {{
@@ -88,14 +95,20 @@ static PyObject *ctx_{name}(void) {{
             + "\n".join(register) + "\n}\n").encode()
 
 
-def objects(root, source, out, sdk, cross):
+def objects(root, source, out, sdk, cross, pins, modules):
     # Use an isolated copy of the pinned build inputs. No untracked Cython includes.
     tree = out / "inputs"
-    for name in json.loads((HERE / "upstream-pins.json").read_text()):
+    for name in pins:
         if name.endswith((".pyx", ".pxd", ".cpp", ".h")):
             target = tree / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source / name, target)
+    if "_cython_blas" in modules:
+        # Use the real LP64 Cython interface from this exact SciPy WASI build.
+        dest = tree / "scipy/linalg/cython_blas.pxd"
+        dest.parent.mkdir(parents=True)
+        shutil.copyfile(root / "scipy-build/scipy/linalg/cython_blas.pxd", dest)
+        check(dest, BLAS_PXD)
     utils = tree / "sklearn/utils"
     cc = [sdk / "clang", "--target=wasm32-wasip1", "-Oz", "-g0",
           "-I" + str(cross), "-I" + str(root / "Python-3.15.2/Include")]
@@ -107,12 +120,14 @@ def objects(root, source, out, sdk, cross):
     directives = ["-X", "boundscheck=False", "-X", "wraparound=False",
                   "-X", "initializedcheck=False", "-X", "nonecheck=False",
                   "-X", "cdivision=True", "-X", "profile=False"]
-    for name, dotted in MODULES.items():
+    for name, dotted in modules.items():
         src = tree / (dotted.replace(".", "/") + ".pyx")
         opts = [] if name == "_check_build" else directives
         flags = []
-        if name == "_openmp_helpers":
+        if name == "_openmp_helpers" or name in LLOYD:
             flags += ["-fno-openmp", "-U_OPENMP"]
+        if name in LLOYD:
+            flags += ["-ffp-contract=off"]
         if name == "murmurhash":
             flags += ["-I" + str(utils)]
         invoke([py, "-B", cython, "--module-name", dotted, "-I", tree,
@@ -131,10 +146,15 @@ def objects(root, source, out, sdk, cross):
     if any(s.startswith((b"omp_", b"__kmpc_", b"GOMP_")) for s in
            invoke([sdk / "llvm-nm", "-u", "_openmp_helpers.o"], out).split()):
         raise ValueError("OpenMP symbols in serial build")
-    for name in HISTORICAL:
+    extras = [name + ".o" for name in LLOYD if name in modules]
+    for name in extras:
+        symbols = invoke([sdk / "llvm-nm", "-u", name], out).split()
+        if any(s.startswith((b"omp_", b"__kmpc_", b"GOMP_")) for s in symbols):
+            raise ValueError("unresolved OpenMP symbol in " + name)
+    for name in [*HISTORICAL, *extras]:
         if (out / name).read_bytes()[:4] != b"\0asm":
             raise ValueError("non-WASM native helper")
-    return {name: digest(out / name) for name in HISTORICAL}
+    return {name: digest(out / name) for name in [*HISTORICAL, *extras]}
 
 
 def instrument(compact, metered, wabt, meter):
@@ -176,6 +196,13 @@ def main(args):
     manifest = HERE / "upstream-pins.json"
     check(manifest, "2457cb12424c6fc147488ab9f91157874545ec609a0aecf1422547b83b709fe9")
     pins = json.loads(manifest.read_text())
+    modules = dict(MODULES)
+    if args.lloyd:
+        extra = HERE / "kmeans-pins.json"
+        check(extra, KMEANS_PINS)
+        check(root / "scipy-build/scipy/linalg/cython_blas.pxd", BLAS_PXD)
+        pins.update(json.loads(extra.read_text()))
+        modules.update(LLOYD)
     for path, pin in pins.items():
         check(source / path, pin["sha256"])
     table = root / "l1-scipy-link/inittab.c"
@@ -184,6 +211,9 @@ def main(args):
     stamp = dict(scope="sklearn_161_five_helpers", guest_count=0, hosted=False,
                  source_count=len(pins), manifest_sha256=digest(manifest),
                  recipe_inputs=312, builder_sha256=digest(Path(__file__)))
+    if args.lloyd:
+        stamp.update(scope="sklearn_161_gaussian_nb_and_lloyd", modules=list(modules.values()),
+                     kmeans_manifest_sha256=KMEANS_PINS, scipy_blas_pxd_sha256=BLAS_PXD)
     if not args.build:
         print(json.dumps(dict(stamp, stage="inputs_only")))
         return
@@ -193,32 +223,32 @@ def main(args):
     save(out / "started.json", stamp)
     start = time.monotonic()
     try:
-        compiled = objects(root, source, out, sdk, cross)
+        compiled = objects(root, source, out, sdk, cross, pins, modules)
         stamp.update(objects=compiled, historical_matches={
-            n: pin == HISTORICAL[n] for n, pin in compiled.items()})
+            n: compiled[n] == pin for n, pin in HISTORICAL.items()})
         save(out / "objects.json", stamp)
-        (out / "register.c").write_bytes(table.read_bytes() + table_extension())
+        (out / "register.c").write_bytes(table.read_bytes() + table_extension(modules))
         invoke([sdk / "clang", "--target=wasm32-wasip1", "-Oz",
                 "-I" + str(root / "Python-3.15.2/Include"), "-I" + str(cross),
                 "-c", "register.c", "-o", "register.o"], out)
         compact, metered = out / "compact.wasm", out / "metered.wasm"
         link[link.index("python.wasm")] = str(compact)
         i = link.index("Modules/inittab.o")
-        link[i:i+1] = [out / "register.o"] + [out / name for name in HISTORICAL]
+        link[i:i+1] = [out / "register.o"] + [out / name for name in compiled]
         invoke([*link, "-Wl,--strip-all", "-Wl,--threads=1", "-Wl,--compress-relocations"], cross)
         stamp["compact_sha256"] = digest(compact)
         stamp["functions"], stamp["loops"] = instrument(compact, metered, wabt, meter)
         raw = metered.read_bytes()
         abi = inspect(raw)
         exports = [(name, kind) for name, kind, _ in abi["exports"]]
+        stamp.update(metered_bytes=len(raw), metered_sha256=digest(metered), memory=abi["memory"])
         if len(raw) >= 32 * 1024**2 or abi["memory"] != [640, 1536]:
             raise ValueError("WASM resource limits")
         if exports != [("memory", 2), ("_start", 0), ("__l1_remaining", 3)]:
             raise ValueError("WASM ABI mismatch")
         if any(mod != "wasi_snapshot_preview1" for mod, _, _ in abi["imports"]):
             raise ValueError("unexpected import namespace")
-        stamp.update(metered_bytes=len(raw), metered_sha256=digest(metered),
-                     memory=abi["memory"], status="PASS")
+        stamp["status"] = "PASS"
     except Exception as error:
         stamp.update(status="FAIL", reason=str(error)[:1600])
         raise
@@ -233,5 +263,7 @@ if __name__ == "__main__":
     for name in ("root", "source", "wabt", "out"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--support", type=Path, default=HERE.parent / "cvxpy-osqp")
+    parser.add_argument("--lloyd", action="store_true",
+                        help="also include scikit-learn's original Cython BLAS, common and Lloyd kernels")
     parser.add_argument("--build", action="store_true")
     main(parser.parse_args())

@@ -1,0 +1,115 @@
+// Dry run by default. One fixed original scikit-learn estimator per new receipt.
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {gunzipSync} from 'node:zlib';
+
+import {spawnSync} from 'node:child_process';
+
+const args = process.argv.slice(2);
+const execute = args.at(-1) === '--run';
+if (execute) args.pop();
+const model = args.shift();
+if (!["gaussian", "kmeans"].includes(model) || args.length !== 6)
+  throw Error('usage: node run_classical.mjs gaussian|kmeans LX_REPO PAIR_A LINK_DIR PROJECT_ZIP SERIAL_ZIP NEW_RECEIPT [--run]');
+const [root, runtime, link, projectArg, serialArg, target] = args.map(p => resolve(p));
+const hash = x => createHash('sha256').update(x).digest('hex');
+const loader = resolve(runtime, 'site-wasi-runtime.mjs');
+const loaderSha = hash(readFileSync(loader));
+assert.equal(loaderSha, 'a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83');
+const shim = {
+  'shim/dist/debug.js': 'a91848ee180529e2a60c05dfb9584cad19cd4e1c6f391fdb76a938bcae4c0328',
+  'shim/dist/fd.js': '9e82e1fc1bfd3e3573f64349dc42b4b624ed61d24e5c553f2bb4d041444f166c',
+  'shim/dist/fs_mem.js': '85dbc9e0ee784d9ff8b55452644e00bf7058e32355aab974f8b71d7d85772324',
+  'shim/dist/fs_opfs.js': '4b96aaeb5ac5986cf802cbf22b975c656682d22a38248160c96fc2ded5644869',
+  'shim/dist/index.js': '7e2fd52ee3f728bb0b1d6e449724e0f13e3d586bb25bde6e02a66366175b5605',
+  'shim/dist/strace.js': 'ece435d3784d928d02bff4d015b7cb686f8c06de8536ff9f8ebc38a8f403a3be',
+  'shim/dist/wasi.js': '168eb977a826f75ab0c39f9322f78cc58dbd5b233019ad1d6a7e940af8a7c4aa',
+  'shim/dist/wasi_defs.js': '0db0f42ba330749a7b05095ea1fd0ff63fd2b30e84cead30fe4c28359d15f194',
+  'shim/package.json': '4025e157abfadd44037158899001a4ea0407651c2ee9c8a9f51d5c9d0ecf613c',
+};
+for (const [name, want] of Object.entries(shim))
+  assert.equal(hash(readFileSync(resolve(runtime, name))), want, name);
+const project = readFileSync(projectArg), dependencies = readFileSync(serialArg);
+const stdlib = gunzipSync(readFileSync(resolve(runtime, 'research-integrated.zip.gz')),
+                          {maxOutputLength:64*1024*1024});
+const file = name => resolve(root, name);
+assert.equal(hash(readFileSync(file("project-bundle.mjs"))), "27c9bfbfe22248f5bac368a853e7924ed98b7d816acc68bb7e3100df19dfa51e");
+assert.equal(hash(readFileSync(file("transfer-session.mjs"))), "df5f8296dd6cfb1d898a0faddc00413497af0c0db1ae4b48c09c79cca2714e1e");
+const {l1ProjectEntry, l1LoadBundle, l1ProjectProgram} = await import(pathToFileURL(file("project-bundle.mjs")));
+const key = "research-runner/v1/datasets/";
+const data = [project,dependencies];
+const ids = data.map(hash);
+assert.deepEqual(ids, ['09cd8e03b66d7dfb5995051e4ff8024f79383311efb7e5ff108912a3a2017f8d',
+                       '99803bfd5f642efb2cf9c1ae5aca4925bb4343d18726683842c14adc8ff34cb0']);
+const store = {async get(path) {
+  const bytes = data[ids.findIndex(id=>path === key+id)];
+  if (!bytes) return null;
+  return {size:bytes.length, body:new Blob([bytes]).stream()};
+}};
+for (const [i,id] of ids.entries()) assert.deepEqual(Buffer.from(await l1LoadBundle(store, id)), data[i]);
+const job = {entry_module:model + "_fixture", project_id:ids[0],dependency_id:ids[1],argv:[]};
+assert(l1ProjectEntry.test(job.entry_module));
+const source = l1ProjectProgram(job);
+assert.equal(hash(source), model === "gaussian"
+    ? "81b69e1632c7e49f0f165b3d5f1403902d668c1f8317b37305db2b3020632a46"
+    : "841f506fb8df0a0f817da3ecb588aa6b0a83cdbaab190dfea34ffd8c64327479");
+const validator = source.split("name = " + JSON.stringify(job.entry_module))[0];
+assert(validator.endsWith("    return used\n"));
+const preflight = spawnSync("python3", ["-IB", "-", projectArg, serialArg], {input:validator+
+  'entries = _validate(sys.argv[1])\nassert "gaussian_fixture.py" in entries and "kmeans_fixture.py" in entries\n' +
+  'deps = _validate(sys.argv[2])\nassert not entries & deps\nprint(len(entries),len(deps))\n', encoding:"utf8"});
+assert.equal(preflight.status, 0, preflight.stderr);
+assert.equal(preflight.stdout, "45 51\n");
+
+assert.equal(hash(stdlib), 'b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1');
+assert(project.length <= 256 * 1024 && dependencies.length <= 256 * 1024);
+assert(Buffer.byteLength(source) <= 16 * 1024);
+const expected = model === "kmeans" ? "KMeans 1.6.1 legacy 1.0 [0, 0, 0, 1, 1, 1, 0, 1, 0, 1]\nweighted 20.750000 [0, 1, 2, 0, 0, 0, 0, 1]\n"
+       : "GaussianNB 1.6.1 [6.0, 7.0] [-2, 7, -2, 7, -2, 7, 7, -2]\np7 0.00018373 0.99795063 0.34759669 0.88807574 0.26717742 0.74094518 0.95688940 0.31654954\n";
+const fuel = 650_000_000;
+const identity = {
+  scope: 'lx_project_sklearn_161_' + model, entry_module:job.entry_module, hosted: false, fuel_cap: fuel,
+  project_sha256: hash(project), dependencies_sha256: hash(dependencies),
+  fixed_sha256: hash(source), expected_stdout_sha256: hash(expected),
+  stdlib_sha256: hash(stdlib), loader_sha256: loaderSha,
+  runner_sha256:hash(readFileSync(new URL(import.meta.url))), node:process.version
+};
+if (!execute) {
+  console.log(JSON.stringify({...identity, stage:"project_loader_and_archive_checks_only", native_checked:false, guest_count:0}));
+} else {
+  const receipt = JSON.parse(readFileSync(resolve(link, 'link-result.json'), 'utf8'));
+  const wasm = readFileSync(resolve(link, 'metered.wasm'));
+  assert.equal(receipt.status,'PASS');
+  assert.equal(receipt.scope, "sklearn_161_gaussian_nb_and_lloyd");
+  assert.equal(receipt.builder_sha256, "649d56ad7574d6d33939e9ee212b4582a5590522124f40c19d980e34b6e895a4");
+  assert.equal(receipt.kmeans_manifest_sha256, "8dbd62523bf6dfeea4d4d7300b9bc19bcc24a3dae82029de8916430d6855e448");
+  assert.equal(receipt.hosted, false);
+  assert.equal(receipt.guest_count,0);
+  assert.equal(receipt.metered_sha256,hash(wasm));
+  assert.deepEqual(receipt.memory,[640,1536]);
+  assert.equal(receipt.metered_bytes,wasm.length);
+  assert(wasm.length < 32 * 1024 * 1024);
+  identity.wasm_sha256 = hash(wasm);
+  mkdirSync(target);
+  const save = (file,row) => writeFileSync(resolve(target,file),JSON.stringify(row,null,2)+'\n',{flag:'wx'});
+  save('started.json', identity);
+  const start = performance.now();
+  const noPlot = Object.fromEntries([['matplotlibrc', [0, 0]],
+    ...Array.from({length: 203}, (_, i) => ['unused'+i, [0, 0]])]);
+  const {createWasiRunner} = await import(pathToFileURL(loader).href);
+  const run = createWasiRunner(new WebAssembly.Module(wasm), stdlib, new Uint8Array(0), noPlot);
+  const result = run(source, {fuel, projectFiles:[
+    {name:'project.zip',data:project}, {name:'dependencies.zip',data:dependencies}
+  ]});
+  const ok = result.exit_code === 0 && result.termination === null && result.stderr === ''
+             && result.stdout === expected && result.fuel_used > 0 && result.fuel_used <= fuel;
+  const record = {...identity, status:ok?'PASS':'FAIL', guest_count:1,
+    wall_ms_including_compile:Math.round(performance.now()-start),
+    stdout_bytes:Buffer.byteLength(result.stdout), stdout_sha256:hash(result.stdout), result};
+  save('terminal.json',record);
+  console.log(JSON.stringify(record));
+  if (!ok) process.exitCode=1;
+}
