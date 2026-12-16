@@ -1,0 +1,1 @@
+{"unit":"um","sample_interval_us":50,"channels":["ref","axial","radial"],"segments":[{"id":"B","start_us":1000,"samples":[[0,-1,null],[9,0,null],[null,11,null]]},{"id":"Z","start_us":9900,"samples":[]},{"id":"A","start_us":500,"samples":[[null,-5,0],[0,2,7]]},{"id":"K","start_us":23000,"samples":[[32767,null,-32768]]}]}
