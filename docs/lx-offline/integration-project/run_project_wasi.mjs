@@ -24,6 +24,7 @@ const runtimePins={
  plot_assets:'empty-test-placeholders-204'
 };
 const profiles={
+ '--ode-calibration':{requestID:'public-v38-ode-calibration-once',projectSize:7297,expectedProject:'5cd34cace79ee5dbbe0aed981174cc233b7097c0fbde43d8260709bd8c359531',expectedInput:'229d2d9f86cd69050a8b704fc28a697062d45b0bd09cf2bc405afc194233afa3',caseIDs:['coupled-calibration'],tool:'../coupled-ode-calibration/project_tool.py',toolPin:'ded63a1902b78d746bc5584bdfa0de2d14b1a9b6'},
  '--robust-fit':{requestID:'public-v38-robust-once',projectSize:9770,expectedProject:'388ca1d16ed6b6c8bc78142e22c7637a7336b62b1a3e037768900dcd1912326b',expectedInput:'8afce6c87a737afc0c40f49f59185ba488aed0dd6c2873b1f7182a16ed47d9ff',caseIDs:['thermal-outliers'],tool:'../robust-relaxation/project_tool.py',toolPin:'b08361921a5532329fe5330c011e98936cc5c037'},
  '--joint-compatibility':{requestID:'public-v38-compat-once',projectSize:17136,expectedProject:'4969ea2b29252326d942c99876dace4801a432c966de74f959c90534abbf21ef',expectedInput:'a3b344ed390120b0aa0a45c287523db4a82fb503f63acf46681cf352fb00faf5',caseIDs:['joint-relaxation'],tool:'../joint-compatibility/project_tool.py',toolPin:'adf44e389f9ec9d138fcb4ab8dd763a3a536cf7f'},
  '--joint-fit':{requestID:'public-v38-joint-fit-once',projectSize:10817,expectedProject:'8eef7c5d4c3018881e8419de9c76513606c61dc07575b0f85b154df1d763dc51',expectedInput:'5007ca90b76e6615aac69234ad12732cf0a5f0738809cdff2461cdf98c58f1c6',caseIDs:['joint-relaxation'],tool:'../joint-relaxation/project_tool.py',toolPin:'3526242fbb2e4d57b3364e3abc3cf08e286899c7'},
@@ -49,9 +50,10 @@ const profiles={
   tool:'../thermal-relaxation/project_tool.py',toolPin:'461cfdff58e34e43fba6cd4f3be923d7f9225a6b'},
 };
 const args=process.argv.slice(2);
-const profileMode=['--gaussian-risk','--thermal-fit','--joint-fit','--joint-compatibility','--robust-fit'].includes(args[0])?args.shift():'integration';
+const profileMode=['--gaussian-risk','--thermal-fit','--joint-fit','--joint-compatibility','--robust-fit','--ode-calibration'].includes(args[0])?args.shift():'integration';
 const {requestID,projectSize,expectedProject,expectedInput,caseIDs,tool,toolPin}=profiles[profileMode];
 const hash=b=>createHash('sha256').update(b).digest('hex');
+if(profileMode==='--ode-calibration')runtimePins.stdlib='ecb7536bb21eaab4a11e80769e33ee4a91b891d0a6e666db33e51cfadb02f1db';
 const build=hash(JSON.stringify({schema:'lx.offline-project-runtime/v1',workerPins,runtimePins}));
 if(args.length===1 && args[0]==='--runtime-build'){console.log(build);process.exit(0);}
 assert.ok(args.length===4 || args.length===5,
@@ -77,7 +79,7 @@ function gitBlob(p){
  return createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 }
 for(const [f,expected] of Object.entries(workerPins))assert.equal(gitBlob(path.join(base,f)),expected,f);
-const wasm=pin(wamPath,27543386,runtimePins.wasm),zip=pin(zipPath,14993179,runtimePins.stdlib);
+const wasm=pin(wamPath,27543386,runtimePins.wasm),zip=pin(zipPath,profileMode==='--ode-calibration'?15114028:14993179,runtimePins.stdlib);
 pin(loaderPath,6570,runtimePins.loader);
 const shim=path.join(path.dirname(loaderPath),'shim');
 const shimDist=path.join(shim,'dist');
