@@ -1,0 +1,42 @@
+--- a/inittab.c
++++ b/inittab.c
+@@ -56,6 +56,8 @@
+ extern PyObject *PyInit__ufuncs(void);
+ extern PyObject *PyInit__ufuncs_cxx(void);
+ extern PyObject *PyInit_cython_special(void);
++extern PyObject *PyInit__core(void);
++extern PyObject *PyInit__highs_options(void);
+ 
+ /* Each init function runs inside the package context of its dotted name. */
+ static PyObject *ctx_0(void)
+@@ -494,6 +496,22 @@
+ {
+     const char *old = _PyImport_SwapPackageContext("scipy.special.cython_special");
+     PyObject *m = PyInit_cython_special();
++    _PyImport_SwapPackageContext(old);
++    return m;
++}
++
++static PyObject *ctx_55(void)
++{
++    const char *old = _PyImport_SwapPackageContext("scipy.optimize._highspy._core");
++    PyObject *m = PyInit__core();
++    _PyImport_SwapPackageContext(old);
++    return m;
++}
++
++static PyObject *ctx_56(void)
++{
++    const char *old = _PyImport_SwapPackageContext("scipy.optimize._highspy._highs_options");
++    PyObject *m = PyInit__highs_options();
+     _PyImport_SwapPackageContext(old);
+     return m;
+ }
+@@ -563,4 +581,6 @@
+     PyImport_AppendInittab("scipy.special._ufuncs", ctx_52);
+     PyImport_AppendInittab("scipy.special._ufuncs_cxx", ctx_53);
+     PyImport_AppendInittab("scipy.special.cython_special", ctx_54);
+-}
++    PyImport_AppendInittab("scipy.optimize._highspy._core", ctx_55);
++    PyImport_AppendInittab("scipy.optimize._highspy._highs_options", ctx_56);
++}
