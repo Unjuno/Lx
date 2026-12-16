@@ -1,0 +1,59 @@
+{
+  "kind": "retained-pinned-highs-c-api-link-only",
+  "start_utc": "2026-12-16T04:48:17.741138Z",
+  "terminal_utc": "2026-12-16T04:48:25.111188Z",
+  "elapsed_seconds": 7.367,
+  "prior_blocked_terminal_sha256": "67f6485db51038c9652ddc3003a6792b6573f7d1a666ffe6f751b8090f6ab128",
+  "started_sha256": "e0cb44f005a985dfbecfde9ab6ecb845f15cee08c1f28e0d4c5bcadefdcad900",
+  "terminal_sha256": "d92ebc599166fcf563509c078670ac6f7a1feae66dc9482cf1b669522376393f",
+  "state": "blocked-import-policy",
+  "recompiled": false,
+  "link_exit": 0,
+  "raw_validate_exit": 0,
+  "metered_validate_exit": 0,
+  "guest_instances": 0,
+  "object_sha256": "a5f67bcfb3cfd262659edcefe62457a810c609e057ac19bcd42eb942831a7714",
+  "unwind_sha256": "7f54f7d31f7c31cf7921b7ea1c4addda6c72771eecf33a34cf491d8033d2feb9",
+  "raw_wasm": {
+    "sha256": "5f280617c719b1a6692f51bb10fe7767009f643b5b434f11bae0eb960e0ad4f1",
+    "bytes": 7965461
+  },
+  "metered_wasm": {
+    "sha256": "89aad54b3b79e0333079205f32fb9a7f33bf4a9f79b4bea979b777e0347efb81",
+    "bytes": 7711357
+  },
+  "memory_pages": {
+    "initial": 20,
+    "maximum": 1536
+  },
+  "exports": [
+    "_start",
+    "memory",
+    "__l1_remaining"
+  ],
+  "meter": {
+    "functions": 8575,
+    "loop_headers": 7946
+  },
+  "wasi_preview1_imports": [
+    "environ_get",
+    "environ_sizes_get",
+    "clock_time_get",
+    "fd_close",
+    "fd_fdstat_get",
+    "fd_fdstat_set_flags",
+    "fd_prestat_get",
+    "fd_prestat_dir_name",
+    "fd_read",
+    "fd_seek",
+    "fd_write",
+    "path_open",
+    "proc_exit",
+    "sched_yield"
+  ],
+  "blocked_on": [
+    "environ_get",
+    "environ_sizes_get",
+    "path_open"
+  ]
+}
