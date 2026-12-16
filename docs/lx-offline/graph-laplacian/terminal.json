@@ -1,0 +1,257 @@
+{
+  "schema": "lx.offline-project-acceptance/v1",
+  "scope": "in-process repository MCP and simulated object store; actual public WASI only when run; no hosted Site",
+  "protocol_commit": "9d07b010bd58ea7a81d6006998e2fec49fd75abf",
+  "worker_pins": {
+    "worker.mjs": "b7293e9470971170710651394166d3b1ef80f15b",
+    "research-runner.mjs": "5a2ca35d190e61d9385049b56418bf37aaa7e796",
+    "project-bundle.mjs": "64b2416507a6db201eaa811ab50c342051018964",
+    "runner-diagnostics.mjs": "e1d1452d27dd285dbd70e6bb5a35ab91ea500957",
+    "multipart-probe.mjs": "a01107eb92424b730104ed2729943304d2936b3c",
+    "numeric.mjs": "cda108658289051c0929ebbe7898126f150523fe",
+    "l1-script.mjs": "8a0149082a4815a9cb26d43472c881990e36078b",
+    "transfer-session.mjs": "5c8689561d7e5fbf693588a05bd2fb1a28fe59ec"
+  },
+  "runtime_pins": {
+    "wasm": "fc6351db24627f44399f1565612c1ee4438c9241468026a4c73372dfb347a096",
+    "stdlib": "e0819607f2fb2140c83c13bc0c82aaca40c672c781f6a162cbefcec93d0a79cf",
+    "loader": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5",
+    "shim_dist": "699778ae49064945dae446582301c8b2b619b0dd1051fc2a3442506b70a8fea9",
+    "shim_package": "4025e157abfadd44037158899001a4ea0407651c2ee9c8a9f51d5c9d0ecf613c",
+    "plot_assets": "empty-test-placeholders-204"
+  },
+  "runtime_build": "a354ef5b1b5d7c8cb23a741aebef7c336610066303a9d96cb0f28f279511df88",
+  "node": "v24.24.0",
+  "profile": {
+    "case_ids": [
+      "directed-in",
+      "directed-out",
+      "symmetrized",
+      "normalized",
+      "directed-normalized",
+      "loops-only",
+      "one-vertex"
+    ],
+    "entry_module": "lx_integration_entry",
+    "entry_sha256": "513ed9305222953c94c9fc324135dc95c5bd529ebe496385481054c6d63552b7",
+    "input_bytes": 3690,
+    "input_sha256": "f07ddb1890cf0cfecb63d9d66455792a7128f3fcac702be89f7ab0b73cefa57a",
+    "oracle_sha256": "3d102bb5789c885730d95ea69a6d2596630ef138d5a859dc94c25a9fa8b4f4a0",
+    "project_bytes": 7732,
+    "project_id": "4017e955f4c8ddf4fbe411156e3806ce08d5066efa2e667b04d0abe488c02c17",
+    "request_id": "public-v38-laplacian-once",
+    "runtime_build": "a354ef5b1b5d7c8cb23a741aebef7c336610066303a9d96cb0f28f279511df88",
+    "schema": "lx.parameterized-project/v1",
+    "workload_sha256": "d4d280dad75ac44bb510dc8f35c8202ad50c1901cac67a268ed6e3005eacc248"
+  },
+  "memory_initial_mib": 40,
+  "memory_max_mib": 96,
+  "fuel_cap": 650000000,
+  "stdout_cap": 4000,
+  "stderr_cap": 2000,
+  "state": "terminal",
+  "start_commit": "d3db0d26c5b4a6185fd38dbe9d7b7155e69585d3",
+  "verified": true,
+  "utc": "2026-12-16T06:16:47.593Z",
+  "instances": 1,
+  "callbacks": 1,
+  "claims": 1,
+  "terminal_writes": 1,
+  "repeat_read_identical": true,
+  "guest_elapsed_ms": 1702.648456,
+  "accepted": {
+    "site": "L1",
+    "job_id": "928a405e080d4f218274d5fc0fd38c86",
+    "state": "queued",
+    "submitted_at": 1797401805817,
+    "execution_manifest": {
+      "schema": "l1.execution/v1",
+      "runtime": "site-wasi-python",
+      "runtime_build": "a354ef5b1b5d7c8cb23a741aebef7c336610066303a9d96cb0f28f279511df88",
+      "request_fingerprint": "ce581080ed800d955394fbd29ff9acd85f068514d8b153ead1ddc1ad5f81dd58",
+      "source_sha256": "d601237e12a652d6c0e2cd9d7b77e7e1c2b569ec493ece7af867d9cc3e4b2946",
+      "source_bytes": 1599,
+      "file_versions": [],
+      "project": {
+        "project_id": "4017e955f4c8ddf4fbe411156e3806ce08d5066efa2e667b04d0abe488c02c17",
+        "entry_module": "lx_integration_entry",
+        "argv": []
+      },
+      "python_version": "3.15.2",
+      "abi": "wasi_snapshot_preview1",
+      "limits": {
+        "fuel": 650000000,
+        "guest_linear_memory_bytes": 100663296,
+        "stdout_bytes": 4000,
+        "stderr_bytes": 2000
+      }
+    },
+    "language": "site-wasi-python",
+    "dispatch": "wait_until"
+  },
+  "result": {
+    "site": "L1",
+    "job_id": "928a405e080d4f218274d5fc0fd38c86",
+    "state": "succeeded",
+    "submitted_at": 1797401805817,
+    "attempt_id": "9ddb3103f62e44f3a6faeb4cf53229d8",
+    "start_committed_at": 1797401805820,
+    "stop_observed": true,
+    "execution_manifest": {
+      "schema": "l1.execution/v1",
+      "runtime": "site-wasi-python",
+      "runtime_build": "a354ef5b1b5d7c8cb23a741aebef7c336610066303a9d96cb0f28f279511df88",
+      "request_fingerprint": "ce581080ed800d955394fbd29ff9acd85f068514d8b153ead1ddc1ad5f81dd58",
+      "source_sha256": "d601237e12a652d6c0e2cd9d7b77e7e1c2b569ec493ece7af867d9cc3e4b2946",
+      "source_bytes": 1599,
+      "file_versions": [],
+      "project": {
+        "project_id": "4017e955f4c8ddf4fbe411156e3806ce08d5066efa2e667b04d0abe488c02c17",
+        "entry_module": "lx_integration_entry",
+        "argv": []
+      },
+      "python_version": "3.15.2",
+      "abi": "wasi_snapshot_preview1",
+      "limits": {
+        "fuel": 650000000,
+        "guest_linear_memory_bytes": 100663296,
+        "stdout_bytes": 4000,
+        "stderr_bytes": 2000
+      }
+    },
+    "started_at": 1797401805820,
+    "finished_at": 1797401807528,
+    "language": "site-wasi-python",
+    "result": {
+      "exit_code": 0,
+      "stdout": "{\"api_module\": \"scipy.sparse.csgraph._laplacian\", \"cases\": [{\"applied\": [[-5.0, -4.0], [6.0, -8.0], [-1.0, 12.0], [0.0, 0.0]], \"degree_scale\": [1.0, 2.0, 3.0, 0.0], \"function_scale\": [1.0, 2.0, 3.0, 0.0], \"id\": \"directed-in\", \"laplacian\": [[1.0, -2.0, -0.0, -0.0], [-0.0, 2.0, -3.0, -0.0], [-1.0, -0.0, 3.0, -0.0], [-0.0, -0.0, -0.0, 0.0]]}, {\"applied\": [[-4.0, -4.0], [9.0, -6.0], [-1.0, 4.0], [0.0, 0.0]], \"degree_scale\": [2.0, 3.0, 1.0, 0.0], \"function_scale\": [2.0, 3.0, 1.0, 0.0], \"id\": \"directed-out\", \"laplacian\": [[2.0, -2.0, -0.0, -0.0], [-0.0, 3.0, -3.0, -0.0], [-1.0, -0.0, 1.0, -0.0], [-0.0, -0.0, -0.0, 0.0]]}, {\"applied\": [[-3.0, -8.0], [13.0, -2.0], [-10.0, 10.0], [0.0, 0.0]], \"degree_scale\": [3.0, 5.0, 4.0, 0.0], \"function_scale\": [3.0, 5.0, 4.0, 0.0], \"id\": \"symmetrized\", \"laplacian\": [[3.0, -2.0, -1.0, -0.0], [-2.0, 5.0, -3.0, -0.0], [-1.0, -3.0, 4.0, -0.0], [-0.0, -0.0, -0.0, 0.0]]}, {\"applied\": [[-0.5491933384829659, -2.1874960973678963], [2.4836022205056776, -0.6832815729997479], [-2.3011363143446237, 2.658359213500127], [0.0, 0.0]], \"degree_scale\": [1.7320508075688772, 2.23606797749979, 2.0, 1.0], \"function_scale\": [1.7320508075688772, 2.23606797749979, 2.0, 1.0], \"id\": \"normalized\", \"laplacian\": [[1.0, -0.5163977794943223, -0.2886751345948129, -0.0], [-0.5163977794943223, 1.0, -0.6708203932499369, -0.0], [-0.2886751345948129, -0.6708203932499369, 1.0, -0.0], [-0.0, -0.0, -0.0, 0.0]]}, {\"applied\": [[-3.2426406871192848, -2.82842712474619], [0.0, 0.0], [-3.0, 2.0]], \"degree_scale\": [1.4142135623730951, 1.0, 1.0], \"function_scale\": [1.4142135623730951, 1.0, 1.0], \"id\": \"directed-normalized\", \"laplacian\": [[1.0, -1.414213562373095, -0.0], [-0.0, 0.0, -0.0], [-0.0, -1.0, 1.0]]}, {\"applied\": [[0.0, 0.0], [0.0, 0.0]], \"degree_scale\": [1.0, 1.0], \"function_scale\": [1.0, 1.0], \"id\": \"loops-only\", \"laplacian\": [[0.0, -0.0], [-0.0, 0.0]]}, {\"applied\": [[0.0, 0.0]], \"degree_scale\": [0.0], \"function_scale\": [0.0], \"id\": \"one-vertex\", \"laplacian\": [[0.0]]}], \"input_sha256\": \"f07ddb1890cf0cfecb63d9d66455792a7128f3fcac702be89f7ab0b73cefa57a\", \"outcome\": \"passed\", \"schema\": 1, \"scipy\": \"1.18.1\"}\n",
+      "stderr": "",
+      "termination": null,
+      "fuel_used": 178787911,
+      "language": "site-wasi-python",
+      "runtime": "site_worker",
+      "python_version": "3.15.2"
+    }
+  },
+  "receipt": {
+    "job_id": "928a405e080d4f218274d5fc0fd38c86",
+    "attempt_id": "9ddb3103f62e44f3a6faeb4cf53229d8",
+    "stop_observed": true,
+    "finished_at": 1797401807528,
+    "outcome": {
+      "state": "succeeded",
+      "result": {
+        "exit_code": 0,
+        "stdout": "{\"api_module\": \"scipy.sparse.csgraph._laplacian\", \"cases\": [{\"applied\": [[-5.0, -4.0], [6.0, -8.0], [-1.0, 12.0], [0.0, 0.0]], \"degree_scale\": [1.0, 2.0, 3.0, 0.0], \"function_scale\": [1.0, 2.0, 3.0, 0.0], \"id\": \"directed-in\", \"laplacian\": [[1.0, -2.0, -0.0, -0.0], [-0.0, 2.0, -3.0, -0.0], [-1.0, -0.0, 3.0, -0.0], [-0.0, -0.0, -0.0, 0.0]]}, {\"applied\": [[-4.0, -4.0], [9.0, -6.0], [-1.0, 4.0], [0.0, 0.0]], \"degree_scale\": [2.0, 3.0, 1.0, 0.0], \"function_scale\": [2.0, 3.0, 1.0, 0.0], \"id\": \"directed-out\", \"laplacian\": [[2.0, -2.0, -0.0, -0.0], [-0.0, 3.0, -3.0, -0.0], [-1.0, -0.0, 1.0, -0.0], [-0.0, -0.0, -0.0, 0.0]]}, {\"applied\": [[-3.0, -8.0], [13.0, -2.0], [-10.0, 10.0], [0.0, 0.0]], \"degree_scale\": [3.0, 5.0, 4.0, 0.0], \"function_scale\": [3.0, 5.0, 4.0, 0.0], \"id\": \"symmetrized\", \"laplacian\": [[3.0, -2.0, -1.0, -0.0], [-2.0, 5.0, -3.0, -0.0], [-1.0, -3.0, 4.0, -0.0], [-0.0, -0.0, -0.0, 0.0]]}, {\"applied\": [[-0.5491933384829659, -2.1874960973678963], [2.4836022205056776, -0.6832815729997479], [-2.3011363143446237, 2.658359213500127], [0.0, 0.0]], \"degree_scale\": [1.7320508075688772, 2.23606797749979, 2.0, 1.0], \"function_scale\": [1.7320508075688772, 2.23606797749979, 2.0, 1.0], \"id\": \"normalized\", \"laplacian\": [[1.0, -0.5163977794943223, -0.2886751345948129, -0.0], [-0.5163977794943223, 1.0, -0.6708203932499369, -0.0], [-0.2886751345948129, -0.6708203932499369, 1.0, -0.0], [-0.0, -0.0, -0.0, 0.0]]}, {\"applied\": [[-3.2426406871192848, -2.82842712474619], [0.0, 0.0], [-3.0, 2.0]], \"degree_scale\": [1.4142135623730951, 1.0, 1.0], \"function_scale\": [1.4142135623730951, 1.0, 1.0], \"id\": \"directed-normalized\", \"laplacian\": [[1.0, -1.414213562373095, -0.0], [-0.0, 0.0, -0.0], [-0.0, -1.0, 1.0]]}, {\"applied\": [[0.0, 0.0], [0.0, 0.0]], \"degree_scale\": [1.0, 1.0], \"function_scale\": [1.0, 1.0], \"id\": \"loops-only\", \"laplacian\": [[0.0, -0.0], [-0.0, 0.0]]}, {\"applied\": [[0.0, 0.0]], \"degree_scale\": [0.0], \"function_scale\": [0.0], \"id\": \"one-vertex\", \"laplacian\": [[0.0]]}], \"input_sha256\": \"f07ddb1890cf0cfecb63d9d66455792a7128f3fcac702be89f7ab0b73cefa57a\", \"outcome\": \"passed\", \"schema\": 1, \"scipy\": \"1.18.1\"}\n",
+        "stderr": "",
+        "termination": null,
+        "fuel_used": 178787911,
+        "language": "site-wasi-python",
+        "runtime": "site_worker",
+        "python_version": "3.15.2"
+      }
+    }
+  },
+  "certificate": {
+    "certificate": {
+      "cases": [
+        {
+          "degree": [
+            "1",
+            "2",
+            "3",
+            "0"
+          ],
+          "energy": [],
+          "id": "directed-in",
+          "max_error": 0,
+          "normalized": false,
+          "symmetrized": false
+        },
+        {
+          "degree": [
+            "2",
+            "3",
+            "1",
+            "0"
+          ],
+          "energy": [],
+          "id": "directed-out",
+          "max_error": 0,
+          "normalized": false,
+          "symmetrized": false
+        },
+        {
+          "degree": [
+            "3",
+            "5",
+            "4",
+            "0"
+          ],
+          "energy": [
+            "36",
+            "36"
+          ],
+          "id": "symmetrized",
+          "max_error": 0,
+          "normalized": false,
+          "symmetrized": true
+        },
+        {
+          "degree": [
+            "3",
+            "5",
+            "4",
+            "0"
+          ],
+          "energy": [],
+          "id": "normalized",
+          "max_error": 8.336942962302705e-16,
+          "normalized": true,
+          "symmetrized": true
+        },
+        {
+          "degree": [
+            "2",
+            "0",
+            "1"
+          ],
+          "energy": [],
+          "id": "directed-normalized",
+          "max_error": 3.7611501537150655e-16,
+          "normalized": true,
+          "symmetrized": false
+        },
+        {
+          "degree": [
+            "0",
+            "0"
+          ],
+          "energy": [],
+          "id": "loops-only",
+          "max_error": 0,
+          "normalized": true,
+          "symmetrized": false
+        },
+        {
+          "degree": [
+            "0"
+          ],
+          "energy": [],
+          "id": "one-vertex",
+          "max_error": 0,
+          "normalized": false,
+          "symmetrized": false
+        }
+      ],
+      "scipy": "1.18.1"
+    },
+    "fuel_used": 178787911,
+    "input_sha256": "f07ddb1890cf0cfecb63d9d66455792a7128f3fcac702be89f7ab0b73cefa57a",
+    "job_id": "928a405e080d4f218274d5fc0fd38c86",
+    "project_id": "4017e955f4c8ddf4fbe411156e3806ce08d5066efa2e667b04d0abe488c02c17",
+    "request_fingerprint": "ce581080ed800d955394fbd29ff9acd85f068514d8b153ead1ddc1ad5f81dd58",
+    "runtime_build": "a354ef5b1b5d7c8cb23a741aebef7c336610066303a9d96cb0f28f279511df88",
+    "stdout_sha256": "6ec4fb0262f490e6b71a2e05d323eaf75acf9c3676e01daacaf26c49c91e04e0"
+  }
+}

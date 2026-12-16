@@ -25,3 +25,7 @@ node "$gate" --scipy-graph-laplacian "$work/runtime/ode.wasm" "$work/graph.zip" 
 ```
 
 The last command is [zero-instance admission](preflight.json). This job returns the Laplacian matrix, the original callable product and both degree/scale arrays, not a sparse object. The independent verifier separates incoming/outgoing degrees, checks the normalization for zero selected degree and records both graph energies as exactly 36 in the symmetric fixture. The profile replaces only three pinned scoped ZIP entries and checks the archive for duplicates; the base runtime and other profiles remain unchanged.
+
+## Verified offline WASI result
+
+The one pinned ordinary job passed all seven fixture classes. Incoming and outgoing degrees and unnormalized coefficients were exact; the independent Decimal reference agreed with normalized coefficients and callable matrix application to a maximum absolute difference of 8.34e-16. Both symmetric graph energy calculations gave exactly 36. The job stopped normally and a second read recovered the same result without another guest. It used 178,787,911 fuel and 1.703 seconds of guest time. See [START](started.json) and [terminal receipt](terminal.json). These are offline LX results, not hosted deployment or production verification.
