@@ -140,6 +140,13 @@ def compact_registry_and_objects(u, env):
         "-o", "Modules/getbuildinfo.o", "../../Modules/getbuildinfo.c", cwd=w, env=stamps)
 
 
+def upstream_stage_env(build):
+    """Use the pinned upstream build.sh environment when dispatching individual steps."""
+    return {**os.environ, "LANG": "C", "LC_ALL": "C", "TZ": "UTC", "MAKEFLAGS": "-j3",
+            "UV_OFFLINE": "1", "GIT_CEILING_DIRECTORIES": str(build),
+            "SOURCE_DATE_EPOCH": "1767225600", "PYTHONHASHSEED": "0"}
+
+
 def compile_workbench(archive, downloads, lx, root, lock):
     require(not any(x.isspace() for x in str(root)), "upstream Make recipes require a no-space build path")
     root.mkdir()
@@ -179,8 +186,7 @@ def compile_workbench(archive, downloads, lx, root, lock):
         "--no-deps", d / host_numpy, cwd=u)
     for name in ("l1-37_qhull.sh", "l1-38_openblas.sh"):
         shutil.copyfile(HERE / name, u / "scripts/steps" / name)
-    env = {**os.environ, "LANG": "C", "LC_ALL": "C", "TZ": "UTC", "MAKEFLAGS": "-j3",
-           "UV_OFFLINE": "1", "GIT_CEILING_DIRECTORIES": str(b)}
+    env = upstream_stage_env(b)
     for step in ("20_cpython.sh", "30_zlib.sh", "l1-37_qhull.sh", "l1-38_openblas.sh", "40_numpy.sh", "57_scipy.sh"):
         run("sh", u / "scripts/steps" / step, cwd=u, env=env)
     compact_registry_and_objects(u, env)
