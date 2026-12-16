@@ -1,6 +1,6 @@
 # ASE through the ordinary LX project route
 
-**Host genuine ASE verified; offline WASI admitted but not run.** No Sites
+**Host and ordinary local offline WASI verified.** No Sites
 changes. Two nonperiodic Ar₂ fixtures use upstream ASE 3.25.0 LennardJones
 and reconstruct the structure through Atoms.fromdict. On host SciPy
 1.17.0 / NumPy 2.3.5 the exact official wheel matched both complete
@@ -31,3 +31,31 @@ submits a fresh isolated job, verifies its exact queued ID, continues it
 once, and reads it twice. Never call continuation after an uncertain stop.
 No binaries checked in. Refer to the [source fixture](../ase-argon/) for
 acquisition details and [ordinary project precedent](../qutip-project-entry/).
+
+## Observed guest outcome
+
+Use the public `LennardJones(directory="/work")` parameter to reference
+only the already-mounted read-only project directory. The project sets
+`HOME=/work` and `ASE_CONFIG_PATH=/work/ase-disabled.ini` inside the guest
+before importing ASE. The nonexistent config is intentional. No runtime,
+permissions, or package archives were changed between the attempts.
+
+- Initial attempt: upstream ASE import failed because there was no home.
+- HOME-only attempt: progressed to upstream Calculator.calculate(), but the
+  default directory led to its directory creation path (traceback truncated
+  by the existing cap at upstream calculator.py:865).
+- Explicit /work: one claim; exit 0; stop observed; two identical read-only
+  recoveries; 396,598,523 of 650M fuel; 3.015 s in this local run. Both
+  structures matched exactly. Independent analytic energy and force errors
+  were at most 1.05e-17 eV and 4.17e-17 eV/angstrom respectively.
+
+Exact full START and terminal receipts, including both failures, are checked
+in. To recheck the recorded result without executing the guest:
+
+```sh
+python -c 'import json; print(json.load(open("journal/terminal.json"))["result"]["result"]["stdout"], end="")' > recovered-result.json
+node independent.mjs recovered-result.json
+```
+
+This is a local conditional-storage seam, not hosted acceptance. No output
+is a claim of Cu/EMT, full ASE coverage, or a Sites deployment.

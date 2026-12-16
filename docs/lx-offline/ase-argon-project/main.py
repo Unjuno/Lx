@@ -1,6 +1,10 @@
 """Execute genuine ASE 3.25.0 in memory using a data-only project fixture."""
 import hashlib,json,sys
 from zipfile import ZipFile
+import os
+# Use only the existing read-only project mount; never read a host ASE config.
+os.environ["HOME"]="/work"
+os.environ["ASE_CONFIG_PATH"]="/work/ase-disabled.ini"
 import numpy as np
 import ase
 from ase import Atoms
@@ -21,7 +25,9 @@ def run(raw):
         p=np.array(case["positions"],dtype=float)
         require(p.shape==(2,3) and 3.3<=np.linalg.norm(p[1]-p[0])<=5)
         a=Atoms("Ar2",positions=p,cell=[20,20,20],pbc=False)
-        a.calc=LennardJones(epsilon=.0103,sigma=3.4,rc=10.2,smooth=False)
+        if not os.path.isdir("/work"):
+            raise RuntimeError("ASE project preopen is not a directory")
+        a.calc=LennardJones(epsilon=.0103,sigma=3.4,rc=10.2,smooth=False,directory="/work")
         e=float(a.get_potential_energy())
         f=a.get_forces()
         b=Atoms.fromdict(a.todict())
