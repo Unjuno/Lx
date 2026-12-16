@@ -1,0 +1,67 @@
+{
+  "attempt_id": "lightgbm-booster-api-object-link-20261216T0102Z",
+  "status": "reserved-before-compiler",
+  "previous_stage_start": "bd0eb763df25d87aeadbd935d27b34064681d9a3",
+  "previous_terminal_sha256": "4a5a64a3f7df73a9f02fa8eacfbf552dd452b4c850e705ad9f98af7681192f44",
+  "previous_stage_first_blocker": "Without USE_SOCKET or USE_MPI, upstream src/network/network.cpp warns undefined inline Linkers::Recv, ::Send and ::SendRecv; warning-free gate refused it. No link occurred.",
+  "existing_driver_rebuilt": false,
+  "existing_provider_objects": {
+    "io/config_auto.cpp": {
+      "bytes": 627437,
+      "sha256": "599fd49c0e2b8af261366e230765b72deb8d399c7038b13daf2d090a08086690"
+    },
+    "io/config.cpp": {
+      "bytes": 559496,
+      "sha256": "4815b51b349de71652c798f4522db3f4ba86dba1fd0e2113ca11ed3c1f92619a"
+    },
+    "io/dataset_loader.cpp": {
+      "bytes": 1018826,
+      "sha256": "bf2b7372d9b116b729d4c3b283a5a27aa8cc49a359dc9ca47cce5ed4e72017c9"
+    },
+    "io/dataset.cpp": {
+      "bytes": 1148173,
+      "sha256": "57387b7fdfa6879c37aac7f7ed1e166cf56c1499ce102e797fc2303b9b533be1"
+    },
+    "treelearner/serial_tree_learner.cpp": {
+      "bytes": 4647598,
+      "sha256": "e083f6ba3d5529449b9400d1eb5172d5a445263dfd9b6a2802d33c56b5f49220"
+    },
+    "io/bin.cpp": {
+      "bytes": 1966455,
+      "sha256": "25f0ac09b727f217835fb47777889e6e9afac5b3979f61873ea41da9889898d0"
+    }
+  },
+  "source_archive_sha256": "cb1c59720eb569389c0ba74d14f52351b573af489f230032a1c9f314f8bab7fe",
+  "sdk_archive_sha256": "b761e3a0721dbae9c09a0059e5fdb2bf917d1b4a8a7b430fb3b5aafb0984b2c4",
+  "next_upstream_provider_pins": {
+    "io/file_io.cpp": "7be1c477d008a4d2112eba13c2a40abaa436a54d742e17006707040bf90b9593",
+    "io/json11.cpp": "67f89a7bd8c6fba373abf8b35bf99f7d59aefef15745b243b6636b27b88f6d63",
+    "io/metadata.cpp": "da5f1f5ed55aabefa789f1780b2f62e84098e09528fa5a2a78e585abc09a13c0",
+    "io/parser.cpp": "8ebc43e2f45175ae09ff54020c71bddf78ad74c080a2ba9822ebe64a77152ce5",
+    "io/train_share_states.cpp": "7ad679149f1871d327383f55b6f173d2e296438a947734bc25e689debfc0fef0",
+    "io/tree.cpp": "0d5f59647140af32ddcb342a4780b0f6945df37eafe5abe3bfa12fb9278f33ba",
+    "treelearner/feature_histogram.cpp": "ac3c781e1cc726f725e187cb087b2981635c6cf0c52100b964f8e5032d9d5cff",
+    "treelearner/gradient_discretizer.cpp": "1a0a7c56abb909d7c40dad27ad42e8959d60904c949b62937855e14cacc679e5",
+    "utils/openmp_wrapper.cpp": "106aae7d6ee89bf2a780d1324657ef5e3d308f582a75e876a0e159e2a4cf63b2",
+    "boosting/boosting.cpp": "d1f3649987c2311553a8f3771319ab4d8fc5a0f47be5ac46182088f4ff0936ed",
+    "boosting/gbdt.cpp": "66f370c737709623608b17af671a5a9fbbcd5fc37b859a6d09379a1eaee32716",
+    "boosting/gbdt_model_text.cpp": "8461fd96b377b6ba87e796ee911dc2abd8593063840ec5fe7bdb7c0cc7095414",
+    "boosting/gbdt_prediction.cpp": "7aa3e0dc25d71bd46af0bc3ea146d0c93d4ff5393296d94643e4e02eb81f34fb",
+    "boosting/prediction_early_stop.cpp": "e94295060c87397e7ac1642ce1bdd959dda2577ccbacb68a6bd4de15f972fad3",
+    "boosting/sample_strategy.cpp": "01ec75472f199fd95cf4b247a1946c2c5a5c602b11e9bf6a176e63a701f49757",
+    "treelearner/tree_learner.cpp": "574dbf1d89d08e377cbe767df301566d1d932a4236f661ea2957c23d6e576e59",
+    "treelearner/linear_tree_learner.cpp": "ed355925ae9a734b8bca0645cab189e3d28b2edf647e3882af3d9d6863aafa25",
+    "treelearner/data_parallel_tree_learner.cpp": "8f4dbc690d2d445263eaa6eb721b1a65b1459ab08793190ce7e250f1459ec6a8",
+    "treelearner/feature_parallel_tree_learner.cpp": "f68e65f0c3a40d1fcc5366c788e48875775625b93aa01521a0d51f07a2ae28fd",
+    "treelearner/voting_parallel_tree_learner.cpp": "9b577330322003f07b602f7050769b7496880eeadc71b187ab4da002e3321ee7",
+    "metric/metric.cpp": "3f3d311a24e0834f9493102c2cedd1cb0738a6d5e45a7f7befb83e1bde2126fa",
+    "metric/dcg_calculator.cpp": "410d6b6c2a2822c7a36f26f1f7eaf84c767f4f387acb0c6f8e8bace9f97e0e10",
+    "objective/objective_function.cpp": "2ce83bf44da2d06b523ee9f22df7000d813362f21791d19683dbbfa734eccc69"
+  },
+  "local_sources": {
+    "serial_network_wasip1.cc": "9731f2b8d91634854cd99d707ac153b1ff89f92e28f6d2079808ebc2d0976e67",
+    "booster_probe.cc": "5c66b1372947548570d6c0e86ef1085573b3e513ec496b214c2572deb9cfbada"
+  },
+  "description": "One-machine shim defines rank 0 and one machine; every distributed operation fails explicitly. No fabricated successful Linkers. Upstream dataset, config, objective, Booster, serial tree learner, predictor, parser and model serialization remain unchanged. Probe fixes serial one-machine regression at its API boundary.",
+  "guest": "FORBIDDEN pending release slot GO"
+}
