@@ -1,0 +1,31 @@
+{
+  "baseline_registration_count": 13,
+  "candidate_registration_count": 14,
+  "base_objects": 263,
+  "reused_booster_objects": 31,
+  "inittab_sha256": "714ea4c7d2fdbf33592e08c7d9ef53905273fa3330ae5e5efafb8ad744914a43",
+  "guest_allowed": false,
+  "compiler_runs": 2,
+  "link_runs": 1,
+  "status": "admitted-not-run",
+  "raw_bytes": 57851871,
+  "raw_sha256": "ec425d8cdc75afdf6778b1b8c4b624d672c830bea3ffd45682b36d4401b4521f",
+  "phase": "fixed-binary-native-relink-meter-admission",
+  "durable_start_commit": "7e86024edf4063ba21cf52716088452d21e4c89e",
+  "compiler_exit_code": 0,
+  "meter_and_admission_exit_code": 0,
+  "stop_observed": true,
+  "entries": 44459,
+  "loops": 36362,
+  "charges": 80821,
+  "admission_manifest_sha256": "39008d988c42d91466800ddc4564b12198e827d2281221bc012625a332d7ee30",
+  "module_sha256": "e4be25d4a10a0271aa9c5fb6a3aebc29f26438fcec459ae436e5f2a8d726f3f5",
+  "module_bytes": 21067493,
+  "unchanged_import_count": 42,
+  "memory_pages": [
+    640,
+    1536
+  ],
+  "guest_started": false,
+  "sites_changed": false
+}
