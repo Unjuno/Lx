@@ -15,6 +15,11 @@ the linked pages contain the separate execution receipts.
 single-target CSR jobs. Both weighted examples passed separate exact
 rational checks on this same offline WASI build.
 
+[Regression forest preflight](FOREST.md) includes the scikit-learn
+1.6.1 tree build recipe, a numeric job packer, and checks against the
+legacy SHAP workflow. Host controls have passed; the forest and SHAP
+native guests have not been established by this preflight.
+
 ## Earlier weighted GaussianNB preflight
 
 The original raw-input [preflight evidence](preflight.json) refers to the

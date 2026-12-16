@@ -1,0 +1,22 @@
+{
+  "sklearn/neighbors/_quad_tree.pyx": {
+    "sha256": "a1b40442301c6b3a1547c468aadf983fb9a80576895ea77eea011f0685f571c3",
+    "git_blob": "f1ef4e64f30feedede5d9a17b33c0105e3a28b92"
+  },
+  "sklearn/utils/_random.pyx": {
+    "sha256": "1f5a6512789fd760f107664a07c1ff9a40b95b15eb3c7a5e1516d32d2c594142",
+    "git_blob": "f0e649e60fe7c83bff5b5c6d1419bc142feaed1c"
+  },
+  "shap/cext/_cext.cc": {
+    "sha256": "7e7d1fc8851d5e08ca1cab10fe4f87ffbe1239aa209bf4e7314a6183609760b1",
+    "git_blob": "d1f1bfbec806fd893967c2890fb71e1463bb2fec"
+  },
+  "shap/cext/tree_shap.h": {
+    "sha256": "a1075dbd24ce1fb978a8687e86a6249f6a9d100d51fb8e5b45fbd8606c9ef7c2",
+    "git_blob": "9570ed824c9943aabd793afa5d0f49e51ab6c41d"
+  },
+  "shap/LICENSE": {
+    "sha256": "cf5c26305c632e5451b6eed7e0964a36c4cec1102f0c6467db063b3483a19127",
+    "git_blob": "10ad600d6ac6ced9c6cc4ab9798f9d1d39e4c0a0"
+  }
+}
