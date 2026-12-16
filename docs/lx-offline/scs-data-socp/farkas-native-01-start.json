@@ -1,0 +1,37 @@
+{
+  "phase": "START",
+  "time": "2026-12-16T07:00:30.047Z",
+  "head": "b4795c48c148a0bcb2c4f5447bfc2fe98f988727",
+  "sources": "C/verifier/JSON/frame 59fd13189d2aebf342e5293589975668d47b14ad71d0313f5a0593dd60bf9f50 b1729b5e80a151a0697d340fdedde4a4723114a56985e6d5f5e9869942fc138f 0a8fde4c915b3226b8b15d18c3f25189079dbcaf9235af5d6ff56cbe69026584 92923e9a054348fb2c907ce7cb8cb66b9f94ac52fbf815a8eabcb99a21ca2842\ntest_exact_witness (__main__.Tests.test_exact_witness) ... ok\ntest_input_shape_unchanged (__main__.Tests.test_input_shape_unchanged) ... ok\ntest_original_feasible_output (__main__.Tests.test_original_feasible_output) ... ok\ntest_wrong_witnesses (__main__.Tests.test_wrong_witnesses) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.002s\n\nOK\n",
+  "preflight": "MemAvailable:    4560000 kB\nFilesystem     1M-blocks  Used Available Use% Mounted on\n/dev/vdb           19987 17558      1389  93% /workspace\nd299ebacc9fc8a7d3a5c7d509fa2b2823d496bae10b0767968b24570eb0bb1e8  scs-radius-pr133-native01/build/libscsdir.a\n",
+  "flags": [
+    "--target=wasm32-wasip1",
+    "-Oz",
+    "-std=c11",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fno-color-diagnostics",
+    "-DCTRLC=0",
+    "-DNO_TIMER=1",
+    "-DNTIMER=1",
+    "-DNO_PRINTING=1",
+    "-DNO_READ_WRITE=1",
+    "-DNDEBUG=1",
+    "-Iinclude",
+    "-Ilinsys",
+    "-Ilinsys/cpu/direct",
+    "-Ilinsys/external/amd",
+    "-Ilinsys/external/qdldl"
+  ],
+  "link": [
+    "-lm",
+    "-Wl,--fatal-warnings",
+    "-Wl,--gc-sections",
+    "-Wl,--strip-all",
+    "-Wl,--max-memory=100663296"
+  ],
+  "wall": 120,
+  "compiler_slots": 1,
+  "guest_instances": 0,
+  "gate": "exact previously admitted seven Preview1 imports including scoped fd_read; private memory max1536, no start, 128KiB module, wrapper only"
+}
