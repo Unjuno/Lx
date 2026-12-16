@@ -1,0 +1,96 @@
+{
+  "scope": "offline public-v38 SciPy integration and sums; no Sites or general API parity",
+  "started_commit": "ef6908bd036fa00a8bb92a125b245c28a7b40792",
+  "started_blob": "bf496696bdec19dc2a4c7d9ccdc22806a6579cd1",
+  "ended_by": "guest returned and process exit observed",
+  "candidate_stdout_sha256": "67b4affa5122bf29d33af850acdb97644ce480733f8bb2dcfb4a75fa4cca12ed",
+  "archive_stdout_sha256": "67b4affa5122bf29d33af850acdb97644ce480733f8bb2dcfb4a75fa4cca12ed",
+  "stdout_byte_identical_to_archived_v33": true,
+  "fuel_delta": 504221,
+  "execution": {
+    "profile": "public-v38",
+    "wasm": "fc6351db24627f44399f1565612c1ee4438c9241468026a4c73372dfb347a096",
+    "zip": "f5117df147ff477e1b796249a3c28352ae3dd2e055eaf75b4b667a8063f803e9",
+    "fixture": "224bc47ab4bb7ef8fd1c3a2ddbe49a8b0ed197bebd55f535e84dcdce10f9c776",
+    "runner": "d205a1d7856826ea2ebbec6250bb7854c0ad7db3b41e515fde7b53cd1eb9d8cd",
+    "reference_receipt": "8dfa5f18a752d9d7567eabac9f6c9be66526b2f1cb43ada6e40d8d9b92a02fd4",
+    "fuel_cap": 650000000,
+    "memory_max_mib": 96,
+    "stdout_cap": 4000,
+    "stderr_cap": 2000,
+    "state": "terminal",
+    "utc": "2026-12-16T01:22:56.546Z",
+    "verified": true,
+    "instances": 1,
+    "elapsed_ms": 3657.490771,
+    "oracle": {
+      "finite_stride": {
+        "ref": 0.14705882352941177,
+        "tol": 2e-12,
+        "delta": 0,
+        "archivedDelta": 0
+      },
+      "infinite_tail": {
+        "ref": 0.015625,
+        "tol": 2e-10,
+        "delta": 9.157605229681565e-15,
+        "archivedDelta": 0
+      },
+      "log_gaussian": {
+        "ref": -799.4276350570753,
+        "tol": 2e-10,
+        "delta": 1.1368683772161603e-13,
+        "archivedDelta": 0
+      },
+      "singular_endpoint": {
+        "ref": 1.5707963267948966,
+        "tol": 2e-10,
+        "delta": 1.7763568394002505e-15,
+        "archivedDelta": 0
+      }
+    },
+    "exit_code": 0,
+    "stdout": "{\"cases\": {\"finite_stride\": {\"atol\": 2e-12, \"estimate\": 3.2653618371328135e-17, \"nfev\": 6, \"passed\": true, \"reference\": 0.14705882352941177, \"status\": 0, \"success\": true, \"value\": 0.14705882352941177}, \"infinite_tail\": {\"atol\": 2e-10, \"estimate\": 5.219173947690138e-13, \"nfev\": 345, \"passed\": true, \"reference\": 0.015625, \"status\": 0, \"success\": true, \"value\": 0.015624999999990842}, \"log_gaussian\": {\"atol\": 2e-10, \"estimate\": -834.414234503633, \"nfev\": 515, \"passed\": true, \"reference\": -799.4276350570753, \"status\": 0, \"success\": true, \"value\": -799.4276350570752}, \"singular_endpoint\": {\"atol\": 2e-10, \"estimate\": 5.956349910544306e-14, \"nfev\": 67, \"passed\": true, \"reference\": 1.5707963267948966, \"status\": 0, \"success\": true, \"value\": 1.5707963267948948}}, \"scipy\": \"1.18.1\"}\n",
+    "stderr": "",
+    "termination": null,
+    "fuel_used": 321278129,
+    "language": "site-wasi-python",
+    "runtime": "site_worker",
+    "python_version": "3.15.2",
+    "durable_start_commit": "ef6908bd036fa00a8bb92a125b245c28a7b40792"
+  },
+  "independent_decimal_oracle": {
+    "finite_stride": {
+      "reference": "0.147058823529411764705882352941176470588235294117647058823529",
+      "measured": "0.14705882352941177",
+      "target_error": "5.294117647058823529411764705882352941176471E-18",
+      "archived_error": "0E-17",
+      "atol": "2E-12"
+    },
+    "infinite_tail": {
+      "reference": "0.015625",
+      "measured": "0.015624999999990842",
+      "target_error": "9.158E-15",
+      "archived_error": "0E-18",
+      "atol": "2E-10"
+    },
+    "log_gaussian": {
+      "reference": "-799.427635057075299912928286324323470644176352593542344214243",
+      "measured": "-799.4276350570752",
+      "target_error": "9.9912928286324323470644176352593542344214243E-14",
+      "archived_error": "0E-13",
+      "atol": "2E-10"
+    },
+    "singular_endpoint": {
+      "reference": "1.57079632679489661923132169163975144209858469968755291048747",
+      "measured": "1.5707963267948948",
+      "target_error": "1.81923132169163975144209858469968755291048747E-15",
+      "archived_error": "0E-16",
+      "atol": "2E-10"
+    }
+  },
+  "pins": {
+    "loader": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5",
+    "readonly_run_adapter": "3bb2ca9ca501ecae97ad5b4201055ed99b9dfa02495c58ff9082a384d2de77a5"
+  }
+}
