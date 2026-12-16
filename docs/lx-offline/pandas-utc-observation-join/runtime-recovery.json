@@ -1,0 +1,24 @@
+{
+  "bytes": 23662355,
+  "fake_modules": 0,
+  "from_base": "c8c7b0e0a134134044a02ae3f211f2e65535d795650b73eaa26bcb80544e5b17",
+  "modified": {
+    "pandas/io/common.py": {
+      "from_pyc_sha256": "c7c050142a473c1bbfc1a7eb63efe809b27573b3681f4f60bc9cad7a3c86f75b",
+      "original_source_sha256": "aee8defb9ff8de70c75b05c430be54253e8d76304677bed7dcc13e5fcbd8cc3b",
+      "updated_source_sha256": "7395d463e781c0d0bc677d58627ba20caa597c3f607291c0e3989a6af8d411db"
+    },
+    "pandas/io/excel/_openpyxl.py": {
+      "from_pyc_sha256": "58bb1cc1cef61c5be084cadf4bc86f93312545c7838acebc91fca722560e328d",
+      "original_source_sha256": "a3604e544d8a75c5ab14ca0aa6b698e17ec5c4c4af779a0ab7d579578c9b2a35",
+      "updated_source_sha256": "8c5a1f572b4ec28ec1578b18a7355664272df4eaf1c53daec7eead337afcebce"
+    },
+    "pandas/io/parsers/readers.py": {
+      "from_pyc_sha256": "580742f71e8ed1e59dde69f7b05bf8070a32c6bc11b846217f110d1e268e3e03",
+      "original_source_sha256": "7453c3496101f5b515d97bf8ced4e7a23e8dc857a42b10d67a45f36f35607c1c",
+      "updated_source_sha256": "e1618eee4ad28b13ef227e804b1f5d98f987625913cacf783cbcda3f689a8c73"
+    }
+  },
+  "preserved": 4365,
+  "sha256": "f70662709806968cf17f65d877165959ad9269e11d9bbd4f35ba38221d1880b5"
+}
