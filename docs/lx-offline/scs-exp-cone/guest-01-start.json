@@ -1,0 +1,42 @@
+{
+  "phase": "START",
+  "attempt": "scs-exp-pr154-guest01",
+  "time": "2026-12-16T07:09:06.652Z",
+  "source": "cf01976acd1271e6751c94716e1850f2c58bf693",
+  "native_terminal": "5cc119d355a80c24196c15c3d1310988f65dcdd6",
+  "host_test": "fixture/oracle d0e4e27910753702720f9426e4c552e459511f9237c1e4c88e9f6e284bf938c1 6813f9b73e8717dce4c03d75da3e0b392eee1d7f991fb1229cf748cc0604794f\ntest_bounds (__main__.Tests.test_bounds) ... ok\ntest_positive (__main__.Tests.test_positive) ... ok\ntest_refusals (__main__.Tests.test_refusals) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.004s\n\nOK\n",
+  "preflight": "{\"sha\":\"880ccfe087ce066f1db21de17c7e284be445f032c39297fe49d472d72b00263a\",\"bytes\":84672,\"imports\":[\"clock_time_get\",\"fd_close\",\"fd_fdstat_get\",\"fd_seek\",\"fd_write\",\"proc_exit\"],\"exports\":[{\"name\":\"memory\",\"kind\":\"memory\"},{\"name\":\"_start\",\"kind\":\"function\"}],\"memoryPages\":[2,1536],\"startSection\":false,\"guestInstances\":0}\n64dae1cf5080f3435ed4a06af7a371f9501f4bb459c6af081b28f3a627bf0bf7  l1-runner-poc/ml-wasi-preflight/upstream-src/build/tools/wasmtime-v51.0.0-x86_64-linux/wasmtime\nrunner 04532e8bd1f26288ee4850660881ca811742a238a57705c2bf58e5804d87a045\nMemAvailable:    4510828 kB\nFilesystem     1M-blocks  Used Available Use% Mounted on\n/dev/vdb           19987 17559      1389  93% /workspace\n",
+  "options": [
+    "-C",
+    "cache=n,parallel-compilation=n",
+    "-W",
+    "fuel=650000000,timeout=20s,max-memory-size=100663296,threads=n,memory64=n,multi-memory=n,shared-memory=n",
+    "-S",
+    "inherit-network=n,allow-ip-name-lookup=n,tcp=n,udp=n,threads=n,inherit-env=n,inherit-stdin=n,preview0=n,max-io-size=2000"
+  ],
+  "wall": 20,
+  "per_stream_bytes": 2000,
+  "expected": {
+    "x": [
+      "exp(1)",
+      1,
+      1
+    ],
+    "s": [
+      0,
+      0,
+      1,
+      1,
+      "exp(1)"
+    ],
+    "dual": [
+      "-exp(1)",
+      0,
+      "-exp(1)",
+      0,
+      1
+    ],
+    "primal": "exp(1)",
+    "dual_bound": "exp(1)"
+  }
+}
