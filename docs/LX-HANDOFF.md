@@ -51,6 +51,11 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 - [SciPy log-rank](lx-offline/logrank/README.md): two right-censored groups; exact per-time counts, five finite results independently checked, and two undefined cases preserved as null; 2.536 seconds in one ordinary offline LX guest.
 - [Displaced periodic Cu₂/EMT](lx-offline/ase-copper-emt-displaced-project/README.md): official ASE gives a nonzero energy change, opposite forces and shear under a fixed-cell displacement; independent finite differences agree and both structures are exact. One offline guest, 2.775 seconds; no claim of full relaxation or EOS.
 
+- [Project-local HiGHS CLI](lx-offline/scipy-highs-milp/c-api-job/PROJECT-JOBS.md): opt-in stage/run/status/result on immutable IDs. A fresh blend LP gave a certified 53/5 in one guest and both later read-only result processes returned the same bytes without changing any of eleven journal hashes. This is an offline CLI, not the hosted worker.
+- [Grouped vs row cross-validation](lx-offline/group-cv-161/README.md): original sklearn splits and GaussianNB, 54 held-out predictions on a deliberately identity-correlated synthetic fixture. All 27 row-split test records share a training subject versus zero in the group split; balanced accuracy 1.0 vs 0.5 is a demonstration, not a dataset performance claim.
+- [Irregular CF duration windows](lx-offline/netcdf4-cf-duration-weighted/README.md): genuine xarray/h5netcdf/Pyfive reads and rereads a bounded compressed NetCDF4 result, preserves coverage even where the weighted mean is omitted. Independent native reader and exact arithmetic checked all six cells; one offline 5.178-second guest. Output template is not a general NetCDF writer.
+- [SciPy Kruskal–Wallis](lx-offline/kruskal-wallis/README.md): original statistic for three groups, with four finite cases and explicit all-tied null. Independently verified in one 2.518-second offline guest.
+
 These are source, recipes and receipts on GitHub; no hosted Sites rollout is implied.
 
 ## Safe recovery
