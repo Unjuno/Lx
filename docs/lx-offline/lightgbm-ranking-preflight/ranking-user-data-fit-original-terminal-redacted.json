@@ -1,0 +1,15 @@
+{
+  "original_terminal_sha256": "a0275d90d8b50432953743b6366eb157230290886dbd02c720de4e7c0993254a",
+  "omitted_only": "stdout.model (compressed model text payload)",
+  "original_fit_archived_and_byte_verified": true,
+  "terminal": {
+    "exit_code": 0,
+    "stdout": "{\"manifest\":{\"columns\":[\"x\"],\"model_bytes\":537,\"model_sha256\":\"84514214135089d3c2083b2e5b03670c482795ecced1bff8441ccfa17f0d4031\",\"objective\":\"lambdarank\",\"schema\":\"lx-lightgbm-lambdarank-model-v1\",\"source_table_sha256\":\"79d3aac4cbe342086e6455f4ddb094b70b704f801184741ca09d027080184379\"},\"metrics\":{\"k\":4,\"mean_ndcg\":0.6572230828465936,\"queries\":[{\"id\":\"held0\",\"leaves\":[[0],[1]],\"ndcg\":0.6309297535714575,\"rank\":[\"te0_0\",\"te0_1\"],\"scores\":[0.7590166107719611,-0.7073318187183188]},{\"id\":\"held1\",\"leaves\":[[1],[0]],\"ndcg\":0.6309297535714575,\"rank\":[\"te1_1\",\"te1_0\"],\"scores\":[-0.7073318187183188,0.7590166107719611]},{\"id\":\"held2\",\"leaves\":[[0],[1]],\"ndcg\":0.7098097413968655,\"rank\":[\"te2_0\",\"te2_1\"],\"scores\":[0.7590166107719611,-0.7073318187183188]}],\"undefined_queries\":0}}\n",
+    "stderr": "",
+    "termination": null,
+    "fuel_used": 59924102,
+    "language": "site-wasi-python",
+    "runtime": "site_worker",
+    "python_version": "3.15.2"
+  }
+}
