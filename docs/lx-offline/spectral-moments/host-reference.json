@@ -1,0 +1,56 @@
+{
+  "certificate": {
+    "cases": [
+      {
+        "area_exact": "6",
+        "centroid_offset_exact": "-1/2",
+        "id": "constant-band",
+        "max_scaled_error": 1.4802973661668753e-16,
+        "status": "ok",
+        "variance_exact": "3/4"
+      },
+      {
+        "area_exact": "32/3",
+        "centroid_offset_exact": "0",
+        "id": "quadratic-symmetric",
+        "max_scaled_error": 5.551115123125783e-17,
+        "status": "ok",
+        "variance_exact": "3/4"
+      },
+      {
+        "area_exact": "703/144",
+        "centroid_offset_exact": "15909/28120",
+        "id": "asymmetric-irregular",
+        "max_scaled_error": 1.1410707563662384e-16,
+        "status": "ok",
+        "variance_exact": "803723619/790734400"
+      },
+      {
+        "area_exact": "703/48",
+        "centroid_offset_exact": "15909/28120",
+        "id": "amplitude-x3",
+        "max_scaled_error": 1.6617022283223183e-16,
+        "status": "ok",
+        "variance_exact": "803723619/790734400"
+      },
+      {
+        "id": "zero-power",
+        "status": "zero-power"
+      },
+      {
+        "id": "unresolved-support",
+        "status": "unresolved-support"
+      }
+    ],
+    "scipy": "1.18.1"
+  },
+  "refusals": [
+    "unbalanced",
+    "negative-baseline",
+    "repeated",
+    "even-grid",
+    "nonfinite",
+    "boolean-power"
+  ],
+  "scope": "host NumPy with exact donor SciPy Python modules; no WASI"
+}
