@@ -1,0 +1,50 @@
+{
+  "scope": "offline SciPy complex ZVODE Adams; not a QuTiP import, general solver validation or Sites deployment",
+  "original_started_sha256": "3b63fc2b239ece5d87af7467cc121e618689c4d03e256369cd426750ccc869a7",
+  "original_terminal_sha256": "7512bfcfc9e9812404c0c08899a2e4af178b158ae41ef687960d217b756ae3b9",
+  "started": {
+    "wasm": "fc6351db24627f44399f1565612c1ee4438c9241468026a4c73372dfb347a096",
+    "zip": "ecb7536bb21eaab4a11e80769e33ee4a91b891d0a6e666db33e51cfadb02f1db",
+    "fixture": "dbd343fcc3e83db8e0b4cefc94d844ca5f32ad5d7d23ea1b491d3ef783319783",
+    "oracle_script": "b41341e3882f1032cadac7ea6e13f0f3ca64ee0e22d632d8b4aa9448449bfbf1",
+    "runner": "f20621b2ee3e3389102aa53e23a271a40a4468cf43510aad3d687d5e4a672d01",
+    "loader": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5",
+    "fuel_cap": 650000000,
+    "memory_max_mib": 96,
+    "stdout_cap": 4000,
+    "stderr_cap": 2000,
+    "state": "pending_or_started",
+    "utc": "2026-12-16T00:15:18.292Z"
+  },
+  "terminal": {
+    "wasm": "fc6351db24627f44399f1565612c1ee4438c9241468026a4c73372dfb347a096",
+    "zip": "ecb7536bb21eaab4a11e80769e33ee4a91b891d0a6e666db33e51cfadb02f1db",
+    "fixture": "dbd343fcc3e83db8e0b4cefc94d844ca5f32ad5d7d23ea1b491d3ef783319783",
+    "oracle_script": "b41341e3882f1032cadac7ea6e13f0f3ca64ee0e22d632d8b4aa9448449bfbf1",
+    "runner": "f20621b2ee3e3389102aa53e23a271a40a4468cf43510aad3d687d5e4a672d01",
+    "loader": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5",
+    "fuel_cap": 650000000,
+    "memory_max_mib": 96,
+    "stdout_cap": 4000,
+    "stderr_cap": 2000,
+    "state": "terminal",
+    "utc": "2026-12-16T00:15:21.596Z",
+    "verified": true,
+    "instances": 1,
+    "elapsed_ms": 3297.556951,
+    "oracle": {
+      "component_checks": 20,
+      "max_component_error": "6.84689353236276829247063816528597373094809685972096510274033491545E-10",
+      "max_norm_error": "1.60594054785192507295044E-9",
+      "norm_checks": 5
+    },
+    "exit_code": 0,
+    "stdout": "{\"method\": 1, \"rows\": [{\"a\": [1.0, 0.0], \"b\": [0.0, 0.0], \"ok\": true, \"t\": 0.0}, {\"a\": [0.866025404469128, 0.0], \"b\": [0.0, -0.5000000004200238], \"ok\": true, \"t\": 1.0471975511965976}, {\"a\": [0.7071067815251478, 0.0], \"b\": [0.0, -0.7071067815736931], \"ok\": true, \"t\": 1.5707963267948966}, {\"a\": [0.5000000000656415, 0.0], \"b\": [0.0, -0.8660254039936233], \"ok\": true, \"t\": 2.0943951023931953}, {\"a\": [-7.404548502121244e-11, 0.0], \"b\": [0.0, -0.9999999996308792], \"ok\": true, \"t\": 3.141592653589793}], \"scipy\": \"1.18.1\", \"solver\": \"zvode\"}\n",
+    "stderr": "",
+    "termination": null,
+    "fuel_used": 418155459,
+    "language": "site-wasi-python",
+    "runtime": "site_worker",
+    "python_version": "3.15.2"
+  }
+}
