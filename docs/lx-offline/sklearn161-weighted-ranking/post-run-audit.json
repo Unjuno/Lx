@@ -1,0 +1,28 @@
+{
+  "independent": {
+    "active_records": 11,
+    "independent": "pairwise_tie_auc_and_exact_threshold_blocks",
+    "max_abs_error": 1.1102230246251565e-16,
+    "negative_weight": 12,
+    "positive_weight": 6,
+    "scalar_checks": 111,
+    "scores": {
+      "original": {
+        "ap": "5/8",
+        "auc": "29/36",
+        "pauc": "130/189"
+      },
+      "reversed_order": {
+        "ap": "5/8",
+        "auc": "29/36",
+        "pauc": "130/189"
+      },
+      "reversed_scores": {
+        "ap": "113/420",
+        "auc": "7/36",
+        "pauc": "3/7"
+      }
+    }
+  },
+  "terminal_sha256": "8ceb9879632a3edb0dfa14341c2299635a92ae3383e9e23e74cb963b8d3e24be"
+}
