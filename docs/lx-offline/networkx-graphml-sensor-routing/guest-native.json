@@ -1,0 +1,1 @@
+{"graphml_sha256": "c3d12cab54f944992ae94a17b7264555304866fcd605941c4c06913210697772", "reader": "networkx.readwrite.graphml", "version": "3.7", "vertices": [["S", true, 0], ["A", true, 3], ["B", true, 3], ["T", true, 7], ["U", false, null]]}

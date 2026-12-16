@@ -1,0 +1,33 @@
+{
+  "host_cases": 33,
+  "host_edges": 112,
+  "pinned": {
+    "bytes": 2449,
+    "directed_edges": 7,
+    "disabled": [
+      "e2",
+      "e6"
+    ],
+    "enabled_zero": [
+      "e3"
+    ],
+    "graphml_sha256": "c3d12cab54f944992ae94a17b7264555304866fcd605941c4c06913210697772",
+    "ordered_nodes": [
+      "S",
+      "A",
+      "B",
+      "T",
+      "U"
+    ],
+    "parallel_connections": 1,
+    "signed_shortest_delays": {
+      "A": 3,
+      "B": 3,
+      "S": 0,
+      "T": 7,
+      "U": null
+    },
+    "units": "microseconds"
+  },
+  "refused": 12
+}

@@ -1,0 +1,70 @@
+{
+  "elapsed_s": 3.3327125340001658,
+  "exit_code": 0,
+  "fuel_cap": 650000000,
+  "fuel_used": 456150632,
+  "initial_memory_mib": 40,
+  "instances": 1,
+  "language": "site-wasi-python",
+  "max_memory_mib": 96,
+  "oracle": {
+    "bytes": 2449,
+    "directed_edges": 7,
+    "disabled": [
+      "e2",
+      "e6"
+    ],
+    "enabled_zero": [
+      "e3"
+    ],
+    "graphml_sha256": "c3d12cab54f944992ae94a17b7264555304866fcd605941c4c06913210697772",
+    "ordered_nodes": [
+      "S",
+      "A",
+      "B",
+      "T",
+      "U"
+    ],
+    "parallel_connections": 1,
+    "signed_shortest_delays": {
+      "A": 3,
+      "B": 3,
+      "S": 0,
+      "T": 7,
+      "U": null
+    },
+    "units": "microseconds"
+  },
+  "python_version": "3.15.2",
+  "runner": "98e6f5ed890c4fc4eeb064b4c3668d432285dbd5812e4d21db9639befd8cf42b",
+  "runtime": "site_worker",
+  "scope": "ordinary-lx-networkx-graphml-sensor-route",
+  "sha256": {
+    "input.graphml": "f007959827a206fd437040763197140dc6be5a886b4ff6978ad2f288bd1ca85a",
+    "oracle.py": "bed7e0c6b07dda3ea2869746c3195a611f64a6af937c6aee14820ac738265059",
+    "project-bundle.mjs": "27c9bfbfe22248f5bac368a853e7924ed98b7d816acc68bb7e3100df19dfa51e",
+    "project.zip": "fe06c065de30dc0026a161e8dabe79870e6484ed98e76790df96dd689bec3e94",
+    "python315-metered.wasm": "b8a646b5fba1e48be1a91c1b3b3708f46ed53431e0f0a2fecb2e0a8750742806",
+    "python315.zip": "f70662709806968cf17f65d877165959ad9269e11d9bbd4f35ba38221d1880b5",
+    "shim/dist/debug.js": "a91848ee180529e2a60c05dfb9584cad19cd4e1c6f391fdb76a938bcae4c0328",
+    "shim/dist/fd.js": "9e82e1fc1bfd3e3573f64349dc42b4b624ed61d24e5c553f2bb4d041444f166c",
+    "shim/dist/fs_mem.js": "85dbc9e0ee784d9ff8b55452644e00bf7058e32355aab974f8b71d7d85772324",
+    "shim/dist/fs_opfs.js": "4b96aaeb5ac5986cf802cbf22b975c656682d22a38248160c96fc2ded5644869",
+    "shim/dist/index.js": "7e2fd52ee3f728bb0b1d6e449724e0f13e3d586bb25bde6e02a66366175b5605",
+    "shim/dist/strace.js": "ece435d3784d928d02bff4d015b7cb686f8c06de8536ff9f8ebc38a8f403a3be",
+    "shim/dist/wasi.js": "168eb977a826f75ab0c39f9322f78cc58dbd5b233019ad1d6a7e940af8a7c4aa",
+    "shim/dist/wasi_defs.js": "0db0f42ba330749a7b05095ea1fd0ff63fd2b30e84cead30fe4c28359d15f194",
+    "shim/package.json": "4025e157abfadd44037158899001a4ea0407651c2ee9c8a9f51d5c9d0ecf613c",
+    "site-wasi-runtime.mjs": "df1834a2125acb0153d42aa8278964d0d523b5437eb092f30e0c4a4c469b22c0",
+    "transfer-session.mjs": "df5f8296dd6cfb1d898a0faddc00413497af0c0db1ae4b48c09c79cca2714e1e"
+  },
+  "started_sha256": "a25e9e2ecea2761d3f012ccd1f39233036b1e2506326974507c41522f942b1e9",
+  "state": "terminal",
+  "stderr": "",
+  "stderr_cap": 2000,
+  "stdout": "{\"base64\":\"PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0ndXRmLTgnPz4KPGdyYXBobWwgeG1sbnM9Imh0dHA6Ly9ncmFwaG1sLmdyYXBoZHJhd2luZy5vcmcveG1sbnMiIHhtbG5zOnhzaT0iaHR0cDovL3d3dy53My5vcmcvMjAwMS9YTUxTY2hlbWEtaW5zdGFuY2UiIHhzaTpzY2hlbWFMb2NhdGlvbj0iaHR0cDovL2dyYXBobWwuZ3JhcGhkcmF3aW5nLm9yZy94bWxucyBodHRwOi8vZ3JhcGhtbC5ncmFwaGRyYXdpbmcub3JnL3htbG5zLzEuMC9ncmFwaG1sLnhzZCI+PGtleSBpZD0iZW5hYmxlZCIgZm9yPSJlZGdlIiBhdHRyLm5hbWU9ImVuYWJsZWQiIGF0dHIudHlwZT0iYm9vbGVhbiIgLz48a2V5IGlkPSJkZWxheV91cyIgZm9yPSJlZGdlIiBhdHRyLm5hbWU9ImRlbGF5X3VzIiBhdHRyLnR5cGU9ImxvbmciIC8+PGtleSBpZD0ibWluaW11bV9kZWxheV91cyIgZm9yPSJub2RlIiBhdHRyLm5hbWU9Im1pbmltdW1fZGVsYXlfdXMiIGF0dHIudHlwZT0ibG9uZyIgLz48a2V5IGlkPSJyZWFjaGFibGUiIGZvcj0ibm9kZSIgYXR0ci5uYW1lPSJyZWFjaGFibGUiIGF0dHIudHlwZT0iYm9vbGVhbiIgLz48a2V5IGlkPSJ0ZXJtaW5hbCIgZm9yPSJub2RlIiBhdHRyLm5hbWU9InRlcm1pbmFsIiBhdHRyLnR5cGU9ImJvb2xlYW4iIC8+PGtleSBpZD0ibm9kZV9yb2xlIiBmb3I9Im5vZGUiIGF0dHIubmFtZT0ibm9kZV9yb2xlIiBhdHRyLnR5cGU9InN0cmluZyIgLz48a2V5IGlkPSJ1bml0cyIgZm9yPSJncmFwaCIgYXR0ci5uYW1lPSJ1bml0cyIgYXR0ci50eXBlPSJzdHJpbmciIC8+PGtleSBpZD0ic2NlbmFyaW8iIGZvcj0iZ3JhcGgiIGF0dHIubmFtZT0ic2NlbmFyaW8iIGF0dHIudHlwZT0ic3RyaW5nIiAvPjxncmFwaCBlZGdlZGVmYXVsdD0iZGlyZWN0ZWQiPjxub2RlIGlkPSJTIj48ZGF0YSBrZXk9Im5vZGVfcm9sZSI+cm9vdDwvZGF0YT48ZGF0YSBrZXk9InRlcm1pbmFsIj5mYWxzZTwvZGF0YT48ZGF0YSBrZXk9InJlYWNoYWJsZSI+dHJ1ZTwvZGF0YT48ZGF0YSBrZXk9Im1pbmltdW1fZGVsYXlfdXMiPjA8L2RhdGE+PC9ub2RlPjxub2RlIGlkPSJBIj48ZGF0YSBrZXk9Im5vZGVfcm9sZSI+cmVsYXk8L2RhdGE+PGRhdGEga2V5PSJ0ZXJtaW5hbCI+ZmFsc2U8L2RhdGE+PGRhdGEga2V5PSJyZWFjaGFibGUiPnRydWU8L2RhdGE+PGRhdGEga2V5PSJtaW5pbXVtX2RlbGF5X3VzIj4zPC9kYXRhPjwvbm9kZT48bm9kZSBpZD0iQiI+PGRhdGEga2V5PSJub2RlX3JvbGUiPnJlbGF5PC9kYXRhPjxkYXRhIGtleT0idGVybWluYWwiPmZhbHNlPC9kYXRhPjxkYXRhIGtleT0icmVhY2hhYmxlIj50cnVlPC9kYXRhPjxkYXRhIGtleT0ibWluaW11bV9kZWxheV91cyI+MzwvZGF0YT48L25vZGU+PG5vZGUgaWQ9IlQiPjxkYXRhIGtleT0ibm9kZV9yb2xlIj5zYW1wbGU8L2RhdGE+PGRhdGEga2V5PSJ0ZXJtaW5hbCI+dHJ1ZTwvZGF0YT48ZGF0YSBrZXk9InJlYWNoYWJsZSI+dHJ1ZTwvZGF0YT48ZGF0YSBrZXk9Im1pbmltdW1fZGVsYXlfdXMiPjc8L2RhdGE+PC9ub2RlPjxub2RlIGlkPSJVIj48ZGF0YSBrZXk9Im5vZGVfcm9sZSI+c2FtcGxlPC9kYXRhPjxkYXRhIGtleT0idGVybWluYWwiPnRydWU8L2RhdGE+PGRhdGEga2V5PSJyZWFjaGFibGUiPmZhbHNlPC9kYXRhPjwvbm9kZT48ZWRnZSBzb3VyY2U9IlMiIHRhcmdldD0iQSIgaWQ9ImUwIj48ZGF0YSBrZXk9ImRlbGF5X3VzIj4xMDwvZGF0YT48ZGF0YSBrZXk9ImVuYWJsZWQiPnRydWU8L2RhdGE+PC9lZGdlPjxlZGdlIHNvdXJjZT0iUyIgdGFyZ2V0PSJBIiBpZD0iZTEiPjxkYXRhIGtleT0iZGVsYXlfdXMiPjM8L2RhdGE+PGRhdGEga2V5PSJlbmFibGVkIj50cnVlPC9kYXRhPjwvZWRnZT48ZWRnZSBzb3VyY2U9IlMiIHRhcmdldD0iQiIgaWQ9ImUyIj48ZGF0YSBrZXk9ImRlbGF5X3VzIj4xPC9kYXRhPjxkYXRhIGtleT0iZW5hYmxlZCI+ZmFsc2U8L2RhdGE+PC9lZGdlPjxlZGdlIHNvdXJjZT0iQSIgdGFyZ2V0PSJCIiBpZD0iZTMiPjxkYXRhIGtleT0iZGVsYXlfdXMiPjA8L2RhdGE+PGRhdGEga2V5PSJlbmFibGVkIj50cnVlPC9kYXRhPjwvZWRnZT48ZWRnZSBzb3VyY2U9IkEiIHRhcmdldD0iVCIgaWQ9ImU0Ij48ZGF0YSBrZXk9ImRlbGF5X3VzIj45PC9kYXRhPjxkYXRhIGtleT0iZW5hYmxlZCI+dHJ1ZTwvZGF0YT48L2VkZ2U+PGVkZ2Ugc291cmNlPSJCIiB0YXJnZXQ9IlQiIGlkPSJlNSI+PGRhdGEga2V5PSJkZWxheV91cyI+NDwvZGF0YT48ZGF0YSBrZXk9ImVuYWJsZWQiPnRydWU8L2RhdGE+PC9lZGdlPjxlZGdlIHNvdXJjZT0iVCIgdGFyZ2V0PSJVIiBpZD0iZTYiPjxkYXRhIGtleT0iZGVsYXlfdXMiPjE8L2RhdGE+PGRhdGEga2V5PSJlbmFibGVkIj5mYWxzZTwvZGF0YT48L2VkZ2U+PGRhdGEga2V5PSJzY2VuYXJpbyI+c2Vuc29yLWxhdGVuY3k8L2RhdGE+PGRhdGEga2V5PSJ1bml0cyI+bWljcm9zZWNvbmRzPC9kYXRhPjwvZ3JhcGg+PC9ncmFwaG1sPg==\",\"graphml_sha256\":\"c3d12cab54f944992ae94a17b7264555304866fcd605941c4c06913210697772\",\"input_sha256\":\"f007959827a206fd437040763197140dc6be5a886b4ff6978ad2f288bd1ca85a\"}\n",
+  "stdout_cap": 4000,
+  "termination": null,
+  "utc": "2026-12-16T06:27:10.956617+00:00",
+  "verified": true
+}
