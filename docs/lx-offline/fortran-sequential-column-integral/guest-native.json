@@ -1,0 +1,1 @@
+{"byte_identical_native_write": true, "coverage": [1245, 1470, 0, 1595], "digest": "8987ab14806903e2b1531bfef80fb9b0a6b2bccd361ed418f2af05811781da6c", "ids": [4294967297, -4294967301, 73, 6323938622], "integral": [19600, 0, 0, 6380], "observed": [1, 1, 0, 1], "reader": "scipy.io._fortran"}
