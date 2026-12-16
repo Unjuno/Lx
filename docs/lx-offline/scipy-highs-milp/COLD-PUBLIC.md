@@ -45,3 +45,9 @@ Expected final WASM after all gates: 31,880,986 bytes, SHA-256 `7109a7980aa34506
 A successful build writes no guest execution receipt, deploys nothing, and must not be mistaken for the existing [two-case offline MILP test](guest-receipt.json).
 
 The upstream CPython, NumPy, SciPy, Qhull and OpenBLAS sources come from the archives under their own licenses. The carried tooling is derived from the pinned wasi-python source; see its [Apache-2.0 license notice](UPSTREAM-LICENSE.txt).
+
+## Fresh public-source stage, December 16
+
+The complete [public download lock](public-downloads.json) passed **18/18**, and the 50 public v38 parts reproduced the exact ODE donor and HiGHS Python ZIP. The [fresh-stage start](cold-source-started.json) and [blocked terminal](cold-source-terminal.json) record one clean dependency build, not a final relink. CPython WASI, zlib, Qhull, OpenBLAS, and NumPy reached the SciPy configuration gate. Fresh OpenBLAS and zlib matched the retained archives byte-for-byte. The stage stopped after 1,040.418 s because SciPy's `f2py -v` required `SOURCE_DATE_EPOCH`; no native HiGHS link or optimization guest started.
+
+The corrected recipe passes the pinned upstream `SOURCE_DATE_EPOCH=1767225600` and `PYTHONHASHSEED=0` to individual build steps, preserving the separate historical GetBuildInfo epoch. A version-only probe against the untouched staged tools succeeded with this change (`f2py 2.5.4`, exit 0). The revised full cold staging and native SHA-256 reproduction have **not** been rerun yet.

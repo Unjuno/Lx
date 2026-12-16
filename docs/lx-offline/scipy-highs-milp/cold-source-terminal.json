@@ -1,0 +1,25 @@
+{
+  "caps": {
+    "disk_growth_bytes": 4026531840,
+    "logical_cpus": 2,
+    "min_available_memory_bytes": 536870912,
+    "min_mount_free_bytes": 536870912,
+    "outer_timeout_s": 1200,
+    "wall_guard_period_s": 5
+  },
+  "elapsed_s": 1040.418,
+  "ending_utc": "2026-12-16T02:20:46.217629+00:00",
+  "exit_code": 1,
+  "log_sha256": "a4659f1bc67c6522c08552a17320ec818f4f85adf86c311cf7ab7b2f12e6311a",
+  "native_highs_links": 0,
+  "optimization_guests": 0,
+  "peak_disk_growth_bytes": 2994585600,
+  "public_checkout": "2ba790b0ee7a5d9890b75092e748915b4606f599",
+  "reason": null,
+  "recipe_sha256": "890f56061131ee1e63b68faf31ed2d8e4a599496b25777a0880ad37b26de1a8e",
+  "scope": "fresh-public-source-dependencies-only",
+  "start_sha256": "cf625dbce82f11aafa253c579be04615ecf0bb1da110f15444ff1c02b2689546",
+  "state": "blocked",
+  "upstream_archive_sha256": "1bedf431c3c4e4a4219b5c1db6b075dec80a5ceebd076e4642f26adcbf999b19",
+  "utc": "2026-12-16T02:03:25.784063+00:00"
+}
