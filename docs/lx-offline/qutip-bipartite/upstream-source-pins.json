@@ -1,0 +1,25 @@
+{
+  "upstream_commit": "d1ce80d4e982a1fbcbd0efc9c4bbceb6f963e077",
+  "license": "QuTiP upstream license; the prior runtime notices are retained unchanged",
+  "dependency_proofs": {
+    "open_system_verified_merge": "c838e1f73c888910bb0524a91736d588e1358805",
+    "json_model_verified_merge": "649bd323a9436387b1e5472fc44d8de53760877c"
+  },
+  "sources": {
+    "qutip/partial_transpose.py": {
+      "bytes": 3569,
+      "git_blob": "01fd5dfb68394ed2809f41ad490deeaf63f298e4",
+      "sha256": "6dda71363d8118bd234d96710a2cad4ae39033093297e1088b3e4d885a6cd1c3"
+    },
+    "qutip/entropy.py": {
+      "bytes": 10850,
+      "git_blob": "ba301e6f044a489e0bac1252eb4b0443faf07a2e",
+      "sha256": "9b6ead9cf8b333defb5f5bafdfbeae9f8096846a002830924930503e9a1ce665"
+    }
+  },
+  "host_provenance": {
+    "qutip": "5.2.0",
+    "scipy": "1.18.1",
+    "numpy": "2.5.4"
+  }
+}

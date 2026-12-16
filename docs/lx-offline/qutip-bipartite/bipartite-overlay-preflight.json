@@ -1,0 +1,19 @@
+{
+  "built_or_linked": false,
+  "changed_member": "qutip/__init__.py",
+  "fuel_cap": 650000000,
+  "guest_executed": false,
+  "imports": 42,
+  "memory_max_mib": 96,
+  "previous_json_model_terminal": "24969dfac4e12aba4dfac2362132af3c3bb31752c27749fcda12081835e5c27f",
+  "previous_mesolve_terminal": "c2673cced88de8d434fac66fed6f268d1da052b48efa82ba39ca04c12496cfd3",
+  "previous_zip_sha256": "dc00b9312f15f08785939a96e93e828e9ef24b7b1779159e980c07b8e11377d4",
+  "source_git_blobs": {
+    "qutip/entropy.py": "ba301e6f044a489e0bac1252eb4b0443faf07a2e",
+    "qutip/partial_transpose.py": "01fd5dfb68394ed2809f41ad490deeaf63f298e4"
+  },
+  "status": "bipartite_archive_prepared",
+  "upstream_commit": "d1ce80d4e982a1fbcbd0efc9c4bbceb6f963e077",
+  "wasm_sha256": "4e94f643108ba34ce178f537d92e162ce48127c73aeeed778060d236cffd33d8",
+  "zip_sha256": "015998040bc0fa04e259d960812dc31cb192aeaf7fdc8a71985e36038220dabf"
+}
