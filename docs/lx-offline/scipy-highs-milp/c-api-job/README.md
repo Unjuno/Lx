@@ -1,6 +1,6 @@
 # Bounded HiGHS C API jobs (source candidate)
 
-This adds a **data-only** route for sparse LP/MILP models to the genuine HiGHS 1.12.0 WASI C API. It does not replace the [verified fixed freight experiment](../c-api-probe/) or the [existing SciPy LX job adapter](../lx-job/). The data bridge is staged; its C/WASI candidate has not been compiled, linked, or run. This is not a Site deployment.
+This adds a **data-only** route for sparse LP/MILP models to the genuine HiGHS 1.12.0 WASI C API. It does not replace the [verified fixed freight experiment](../c-api-probe/) or the [existing SciPy LX job adapter](../lx-job/). The data bridge has passed a strict C/WASI build and static admission; it has not run a guest. This is not a Site deployment.
 
 Use the same `lx.highs.sparse.v1` JSON, with up to 32 KiB source data, 64 rows, 64 columns, 512 nonzeros and coefficients/bounds within ±100,000. Input is **never code**. The provisional transport is exactly one bounded binary frame on standard input. There is no guest file path, repository access, shell, environment, network, externally supplied solver flag or generated program. The future LX host can convert an authorized immutable JSON dataset and supply the resulting frame to fd 0; the existing public LX MCP surface does not currently invoke this new path.
 
@@ -29,3 +29,9 @@ The two 2,856-byte frames have SHA-256 `e40d653fff1e96cb0a0faafd502ec6c42cb78386
 PYTHONDONTWRITEBYTECODE=1 python3 test_model.py
 node test_stdin.mjs
 ```
+
+## Static build and admission
+
+[START](build-started.json), [terminal](build-terminal.json), [ABI](build-abi.json) are exact machine records. The one isolated retained-input build completed in 6.671 s with one CPU. The metered module is 7,705,461 bytes, SHA-256 `fa1cddafa25f2c610c376f142ad50513520e096dbc80972b6a4ec51720f49d28`. Raw and metered validation passed; private memory starts at 20 pages, max 1,536 (96 MiB), and the same 11 WASI function imports remain. Environment, file-open, socket and randomness imports are absent. The solver members and deny-only object stay identical to the fixed experiment, and instrumentation covers 8,576 entries and 7,952 loops. **No guest has consumed either frame.**
+
+A data-mode run requires a new exact-artifact host that binds the canonical frame to the original dataset. This binary reads one whole frame and exits: LP and MILP therefore need separate admitted guest runs and journals. Test guest-side rejection of a malformed frame separately, not as evidence of a successful LP or MILP. The host must refuse invalid user JSON before any launch.
