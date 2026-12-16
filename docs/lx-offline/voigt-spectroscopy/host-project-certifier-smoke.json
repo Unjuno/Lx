@@ -1,0 +1,57 @@
+{
+  "bundle_sha256": "d417e11e2b9e8ca68887539bd3fdee686bd8c78579138a52aac9ec1eaf651b36",
+  "certificate": {
+    "cases": [
+      {
+        "id": "gaussian-limit",
+        "limit": "gaussian",
+        "max_relative_error": 7.219728026131121e-17,
+        "minimum_per_ghz": 4.292767471326121e-32,
+        "points": 5
+      },
+      {
+        "id": "lorentz-limit",
+        "limit": "lorentz",
+        "max_relative_error": 8.941674044274268e-17,
+        "minimum_per_ghz": 0.0007952776669176532,
+        "points": 5
+      },
+      {
+        "id": "mixed",
+        "limit": "voigt",
+        "max_relative_error": 3.3369338426443226e-16,
+        "minimum_per_ghz": 0.002702753575599624,
+        "points": 7
+      },
+      {
+        "id": "scaled-mixed",
+        "limit": "voigt",
+        "max_relative_error": 3.3369338426443226e-16,
+        "minimum_per_ghz": 0.001351376787799812,
+        "points": 7
+      },
+      {
+        "id": "narrow-lorentz-wing",
+        "limit": "voigt",
+        "max_relative_error": 1.7342280002760526e-14,
+        "minimum_per_ghz": 2.258219115139612e-13,
+        "points": 5
+      },
+      {
+        "id": "wide-lorentz-component",
+        "limit": "voigt",
+        "max_relative_error": 7.042720190224683e-16,
+        "minimum_per_ghz": 0.09877678540725318,
+        "points": 5
+      }
+    ],
+    "scipy": "1.17.0"
+  },
+  "negative_controls": [
+    "gaussian-limit",
+    "narrow-lorentz-wing",
+    "scaled-mixed"
+  ],
+  "scope": "simulated envelope, genuine host SciPy numeric outputs; not a WASI terminal",
+  "stdout_bytes": 1298
+}

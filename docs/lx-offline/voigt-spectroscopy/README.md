@@ -6,4 +6,18 @@ The data-only wrapper calls original `scipy.special.voigt_profile`. A zero Loren
 
 The [independent Decimal-240 oracle](verify_workload.py) uses closed-form Gaussian/Lorentz limits and the power series for a complex complementary error function rather than calling SciPy or floating-point Faddeeva kernels. It verifies evenness, physical GHz rescaling, and relative error in the weak Lorentz wing. Original host SciPy 1.17 agreed at all 34 points across six cases, max relative error 1.729e-14. The weak mixed wing remains about 2.2582e-13 per GHz, not zero. Seven refused inputs include the zero-width delta and unauthorized ranges. Run `python3 -B host_check.py`. See [host evidence](host-reference.json).
 
-The compact public v38 base `scipy/special/__init__.py` imports the original ufunc module and the metered WASM contains the `scipy.special.cython_special.voigt_profile` binding. Those are static checks only; no native build, zero-instance admission, WASI guest, or Sites change.
+The compact public v38 base `scipy/special/__init__.py` imports the original ufunc module and the metered WASM contains the `scipy.special.cython_special.voigt_profile` binding. Those are static checks only; no native build, WASI guest, or Sites change.
+
+## Ordinary LX zero-instance admission
+
+```sh
+p=docs/lx-offline/voigt-spectroscopy
+w=$(mktemp -d)
+python3 -IB docs/lx-offline/scipy-ode-bdf/recover_v38.py . "$w/runtime" --profile integration
+gate=docs/lx-offline/integration-project/run_project_wasi.mjs
+python3 -IB "$p/project_tool.py" prepare "$p/example.json" "$w/prepared" \
+  --request-id public-v38-voigt-spectroscopy-once --runtime-build "$(node "$gate" --scipy-voigt-spectroscopy --runtime-build)"
+node "$gate" --scipy-voigt-spectroscopy "$w/runtime/ode.wasm" "$w/runtime/integration-base.zip" "$w/runtime/loader.mjs" "$w/prepared"
+```
+
+The [pin gate](preflight.json) accepts the exact 4,887-byte project with zero guests, callbacks, claims and terminal writes. WASM, ZIP, loader and worker are unchanged. Limits are 96 MiB maximum linear memory, 650M fuel and 4,000/2,000 output bytes. The [separate simulated-receipt host certifier](host-project-certifier-smoke.json) verified all 34 host points (1,298 bytes output). It refused a zero Gaussian tail, a zero weak Lorentz wing, and an incorrect scaled-profile core value. There is no WASI result yet.
