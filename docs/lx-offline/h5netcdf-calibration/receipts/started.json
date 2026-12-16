@@ -1,0 +1,23 @@
+{
+  "archive": "ed91adfd37beb88864d5f6864959e85c33d423a8b3f1378bbbdddf2d86eada2f",
+  "fuel_cap": 650000000,
+  "initial_memory_mib": 40,
+  "input_mode": "pinned-v35-tar",
+  "max_memory_mib": 96,
+  "runner": "d140fcce09636f5da7cae02dbc96ac8404f7b05dcb5d446ae55c2d702b09cc87",
+  "scope": "offline-h5netcdf-pyfive-calibration",
+  "sha256": {
+    "dependencies.zip": "125b1319178f2d6ea41b262fb2100875667212418353de7308be99b065353292",
+    "fixtures.zlib-b64.json": "36a0aac73d13951861d83ec57c4931c78db73559f9128b5b202e9f1fb36e1336",
+    "oracle.py": "29070e7f4acb3df62155651f16df6ab8a712bbd13f7510b1703d8d8dc6365422",
+    "probe.py": "de590460a1ad5fec067eaaa4367bb5d27c16faf80b7774a820c49ad881525ed4",
+    "project.zip": "3930e512c8a5371682e0f80e4fc415147dffda2022c3d67a3f3d304be3d2f17c",
+    "python315-metered.wasm": "fc6351db24627f44399f1565612c1ee4438c9241468026a4c73372dfb347a096",
+    "python315.zip": "ecb7536bb21eaab4a11e80769e33ee4a91b891d0a6e666db33e51cfadb02f1db",
+    "site-wasi-runtime.mjs": "d000e0e974afead7125cbe76add16d98d147260ebcd7d2fd5c8b19a30ee4dbe9"
+  },
+  "state": "pending_or_started",
+  "stderr_cap": 2000,
+  "stdout_cap": 4000,
+  "utc": "2026-12-16T01:24:40.096938+00:00"
+}

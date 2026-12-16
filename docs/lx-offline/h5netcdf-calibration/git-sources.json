@@ -1,0 +1,38 @@
+{
+  "h5netcdf": {
+    "git": "h5netcdf/h5netcdf",
+    "revision": "8914c0abcb87b02c27c0e08e8db5f9a036f91820",
+    "files": {
+      "h5netcdf/__init__.py": "28bbee08c0eba830f61e3960017d3e1806dd62ca",
+      "h5netcdf/core.py": "19d3b1c515a4537c751db4d08b23d6db4d78747b",
+      "h5netcdf/utils.py": "db2a13400e7664cb078d9037b7c40a52d1958df1",
+      "h5netcdf/attrs.py": "86c2b3646c9bd552caa01cd8094734949136fd51",
+      "h5netcdf/dimensions.py": "42022258c35f3a4bf2dfcf5a3be117bf4f1339d8",
+      "h5netcdf/legacyapi.py": "3130f395c994452dea6f70820b1c25717618b652",
+      "LICENSE": "a51175c5916d8616fdf3a9a5a0f13c6fb60fbc89",
+      "pyproject.toml": "d891e5e26483c52d92d4ddd4856a44420de610d1"
+    }
+  },
+  "pyfive": {
+    "git": "NCAS-CMS/pyfive",
+    "revision": "52a28c2909c1d77806fe8021acc888e370de8d9d",
+    "files": {
+      "pyfive/__init__.py": "1e6d6f44c494be79ff2286df39490058d3a14d05",
+      "pyfive/core.py": "77745f1fc122ed43bf6393302237af56c70543fb",
+      "pyfive/high_level.py": "77fc6f4ed13c90cbb7e9715fdc5b79f84e6ccfc9",
+      "pyfive/dataobjects.py": "166b161da8421cc0bb926805e6564166d3f1dd5f",
+      "pyfive/misc_low_level.py": "95b00ff8b97fb1ac7fcf6826cf3546643cf1aaf0",
+      "pyfive/h5py.py": "779ef79d52656a495d6c299fdf41b7ccd62f4c78",
+      "pyfive/h5t.py": "3348b49456df3f9286497035c51be5cbcf4b6a39",
+      "pyfive/p5t.py": "7a30ece6c73a42ab0b21641c93a32254d8dae16e",
+      "pyfive/utilities.py": "86555c35c5b4f405b2be386805c9eb8cd645c3e0",
+      "pyfive/inspect.py": "c6da15bbe57a3edbcc8f399e9c9982b524807ed5",
+      "LICENSE.txt": "3ff5dc7bbbed3f9bda9f66105fdd60c53c632761",
+      "pyproject.toml": "64d5c8f3004d523f8ef92cfdde2e436cbbcabbe3",
+      "pyfive/datatype_msg.py": "5fe2bc20feb304dda2d02af42e5e2d66fdee224e",
+      "pyfive/btree.py": "46b79210a769cbd77022b9354ac98300f49a3494",
+      "pyfive/h5d.py": "0e48f65cf6c92292a0057a088075459300206b64",
+      "pyfive/indexing.py": "b0d6c4bc0461013a376014e54ab70bcb31db5d53"
+    }
+  }
+}
