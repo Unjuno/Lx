@@ -16,3 +16,7 @@ Ran 3 tests in 0.006s
 OK
 
 ```
+
+## Observed offline WASI result
+
+The exact fixed SCS wrapper ran once (225 iterations, 239.708 ms, exit 0, empty stderr). The shared budget and active cap, signed primal/dual SOC and exponential-cone conditions, complementary slackness, and both objectives were independently checked. Both objectives agreed with the exact value 6, and the largest certified residual was about 4.32e−10 < 1e−6. [START](guest-01-start.json), [terminal](guest-01-terminal.json), and [stdout](guest-01-stdout.json). No arbitrary input or hosted compatibility is established.
