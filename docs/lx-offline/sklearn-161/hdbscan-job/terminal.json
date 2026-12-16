@@ -1,0 +1,42 @@
+{
+  "scope": "lx_project_hdbscan_040",
+  "entry_module": "lx_model",
+  "hosted": false,
+  "fuel_cap": 650000000,
+  "input_sha256": "f38ec95e4e1516185b7ea94a55219722024e04ea78ad427ac17d1e0747efe8e5",
+  "project_sha256": "8f6a1417f9c0a6e7528225faf504699142fde4bfcfb360d978bde88613bc6a54",
+  "project_bytes": 174550,
+  "dependencies_sha256": "99803bfd5f642efb2cf9c1ae5aca4925bb4343d18726683842c14adc8ff34cb0",
+  "fixed_sha256": "0cb03048d8ce4993c9b199e3dc2a7ce7713e8687c1040bc99e1e7845db2fcb32",
+  "stdlib_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+  "loader_sha256": "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83",
+  "node": "v24.24.0",
+  "runner_sha256": "fad33b578cb6ca0fcbf8920458573c2de3ae06ad898a7a8c2485b739eeb97b7d",
+  "wasm_sha256": "41ee019e910298dddaa79378887eaf371a37fc656f6a8e1880799e5f3e532aa0",
+  "status": "COMPLETED",
+  "guest_count": 1,
+  "verification": {
+    "rows": 96,
+    "clusters": 3,
+    "noise": 0,
+    "ari": 1,
+    "probability_min": 0.2920858649820128,
+    "probability_max": 1,
+    "max_probability_error": 4.4231285301066237e-13,
+    "last_within_cloud_join": 0.40737202175017356,
+    "first_cross_cloud_edge": 7.734121844821761
+  },
+  "guest_wall_ms": 4113,
+  "stdout_bytes": 1276,
+  "stdout_sha256": "574f2133c1d6cecb552518c06dcb9f2e05d93a7555b521dd7da92510390ab900",
+  "result": {
+    "exit_code": 0,
+    "stdout": "{\"model\":\"hdbscan\",\"labels\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2],\"ari\":1.0,\"probabilities\":\"46hFQiT85z8AAAAAAADwPxM1FaQD9eQ/jb/Zt1027T+SIp4lHU7oPwAAAAAAAPA/BHLUEh1I6T83LSfgRP/uPwRy1BIdSOk/AAAAAAAA8D8AAAAAAADwP1GImtagH+0/AAAAAAAA8D8AAAAAAADwP27JXDyG5+A/ya3fhtXU3D/jFh3HTcHoP2p5UsM/neo/pUAMCTiK5z85ecLCGT3jP+5Wh0SLBu0/Xl8QDY9d6T8AAAAAAADwPxRY3OZgzug/Ny0n4ET/7j8AAAAAAADwP3snO5bAk+o/2lOZchHN4j953Pv4kXDjPwAAAAAAAPA/IwxtfPGn6T8AAAAAAADwP+X4T2dZPOc/AAAAAAAA8D/7yI6TNOnrP6VU+lqG1uo/Fta0ZxrL2j9WSU+VXyvsP7XRNwVt6uU/UxHhBx3x2z8PTy7rjiTkPwAAAAAAAPA/5fhPZ1k85z8AAAAAAADwPwAAAAAAAPA/pu8NBFLU5j8AAAAAAADwP+7ZH7X+SOY/AAAAAAAA8D9BCQP6dTzqPz/3G6qryOI/AAAAAAAA8D8AAAAAAADwP5rTTmqSzNc/AAAAAAAA8D8IWBdzF/rqP4aVQ96BJuw/WQPP6dPF6D9e6y68oJbqPwAAAAAAAPA/0bLOuspg5j8XmgD/moLvPzE+I3xKoeU/AAAAAAAA8D+tPog+1rniP4aibPqK0+o/AAAAAAAA8D8AAAAAAADwPxuLl1Y15ew/AAAAAAAA8D9YZ4l2lIPoPzZltiBbutg/AAAAAAAA8D8CMW/mzbTkP5VMouQAWOY/AAAAAAAA8D/LKSAb2aDjPxTkCxzdmN0/TA4gj0Kq7D8AAAAAAADwP3t0aE/ri9k/fHiFrI961z8AAAAAAADwP6Q3MF35neY/9koZh4sk2z8AAAAAAADwP/+vnNar/Oc/9y5u6Yix0j8t2bfRJbHaPwAAAAAAAPA/AAAAAAAA8D8yFViFdIPvPwAAAAAAAPA/Y9byug4y7j+CbArvr63rP3t0aE/ri9k/\"}\n",
+    "stderr": "",
+    "termination": null,
+    "fuel_used": 542634511,
+    "language": "site-wasi-python",
+    "runtime": "site_worker",
+    "python_version": "3.15.2"
+  }
+}
