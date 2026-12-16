@@ -1,0 +1,20 @@
+{
+  "attempt_id": "lx-python-lgbm-reload-20261216T0134Z",
+  "scope": "One fresh offline Python guest reloads the exact genuine LightGBM model learned by the previous terminal. Recompute held-out prediction/leaf digests and diagnostics; no retraining.",
+  "fit_terminal_commit": "59c55e4a62cf28d365c8282c40e9f7786680595d",
+  "module_sha256": "42795589c1caa9086c47a059a31fb951a0bacdde31d6db4a99b8f9cc84e7489d",
+  "manifest_sha256": "7246c1bf7e5c33ca1120ad9698fc7c746015f9ad70951927b7e303104d80fe1e",
+  "model_sha256": "8cd81da45b4705ea3bab77112494e4d77243b54eb1c0288e3485c4bf8644e6d2",
+  "transfer_sha256": "f9d3f2cf0fc0a80e63c535c5feab808f74d501f5e25ed6e710f34516677ea061",
+  "expected_sha256": "8ea13ddc71644619e29f45cdb538c9c84e1f5fe5e0f7a02d24a7485738612df2",
+  "memory_pages": [
+    640,
+    1536
+  ],
+  "heldout_sha256": "1ec74c51fe42c11588c50adbefa907d5c7eca19a77bb8829ded85dbba9dfb885",
+  "reload_code_sha256": "df51b268d9498778ce1e55647516d3c1a55b847c60dd7c148d838bda8ea4e1b5",
+  "fuel": 100000000,
+  "guest_limit": 1,
+  "retry": "no replay after uncertainty or failure",
+  "status": "reserved-before-reload"
+}
