@@ -11,7 +11,7 @@ python3 -IB build_kruskal.py src khost/scipy/stats
 python3 -B host_kruskal.py
 ```
 
-[Host evidence](host-reference.json) covers the upstream tied example (H=7, p≈0.0301973834), unequal group sizes, identical groups, two-group inference, all-tied undefined inference, and 96 seeded cases with maximum error 1.27e-14. The generated upstream functions use host SciPy 1.17.0's compiled kernel; the host-only test adapts the vendor package location and ignores an unsupported metadata-only argument. No native build, WASI guest, or Hosted Sites change.
+[Host evidence](host-reference.json) covers the upstream tied example (H=7, p≈0.0301973834), unequal group sizes, identical groups, two-group inference, all-tied undefined inference, and 96 seeded cases with maximum error 1.27e-14. The generated upstream functions use host SciPy 1.17.0's compiled kernel; the host-only test adapts the vendor package location and ignores an unsupported metadata-only argument. That host-only comparison is distinct from the target measurement below.
 
 ## Ordinary offline LX job
 
@@ -32,3 +32,7 @@ node "$gate" --scipy-kruskal "$work/runtime/ode.wasm" "$work/kruskal.zip" "$work
 ```
 
 The last command performs [zero-instance admission](preflight.json), not execution. The original SciPy functions receive two or three bounded independent groups; the exact tied ranks, tie factors and H are recorded by the independent rational verifier. All-tied samples yield `state:"undefined"` and null H/p-value. No host-version adapter is included in the target overlay.
+
+## Measured offline acceptance
+
+One actual public WASI guest executed original SciPy 1.18.1 through repository MCP. The [terminal](terminal.json) records 2.518 s and 333,235,976 of 650,000,000 fuel, one observed stop, and two identical reads of the same result. Four finite statistics and their chi-square tails matched the independent rational/analytic reference within 4.885e-15. The tied example verified H=7, p≈0.0301973834, and the all-tied fixture returned explicit nulls. No hosted change and no guest replay.
