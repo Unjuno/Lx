@@ -1,0 +1,11 @@
+{
+  "attempt": "osqp-pr87-a2",
+  "phase": "START",
+  "at": "2026-12-16T05:49:20.176Z",
+  "base": "485859eba974641269a03539be5fd75d90aa7ec1",
+  "command": "bash time (timeout -k 5s 120s python3 -B build_sparse.py source SDK artifact --build)",
+  "archive_expected": "d872c46f12992ff77f15f2eff478647526a217e28b5b0b938b07aef3ac697c3c",
+  "resources": "one serial compiler, 4 GiB MemAvailable including 1 GiB reservation, 512 MiB disk, no guest",
+  "preflight": "e122fd798011ed035c25cd038326cf1cd81756dcd84e6c3ba48781ecbb850f91  build_sparse.py\na38fbc697be3e3306fc2fbeebb5bc02cd066001cde1967fd64c0d5f45fb2b7c0  source-manifest.json\n{\"sources_sha256\": \"1439287c8396c3ca3dc34f7d0bc39516aef4f59b4a569ce434955ffd7ebb9fc6\", \"fixture_sha256\": \"84ad9982199b6b31b96cff62df9a18cba8bd70366f6e069f784af25f33cad1e8\", \"units\": 28, \"config\": {\"generated/osqp_configure.h\": \"1e7326c61914eeb84a8f73062f3e4f5ca0e17bb47fea5b0143605d9b59085cbb\", \"generated/qdldl_types.h\": \"426202a7282fb76ae9f87ceab4a3d5cd2ffdffe47ede6e0f272485c41af0ff79\", \"generated/qdldl_version.h\": \"144db8f98b3e5f5214ade27b7d1491c196620ff9e41d4af6a0a4b443f872c9f4\"}}\nMemAvailable:    5893628 kB\nFilesystem     1M-blocks  Used Available Use% Mounted on\n/dev/vdb           19987 17275      1673  92% /workspace\ntime is a shell keyword\n",
+  "prior_terminal": "56debca445dbb6efcd5c7e45bc57db8e97f9268f"
+}
