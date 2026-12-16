@@ -31,4 +31,18 @@ The [host verifier](verify_workload.py) does not import SciPy. It includes direc
 
 A valid input can still fail. The guest reports each failed case by ID with a reason (nonconvergence, evaluation budget, nonfinite result, or solver exception) and returns a nonzero batch exit. It omits a failed estimate rather than presenting it as a value. The independent oracle never certifies an incomplete batch or a result outside its bounds. This bounded workload is not a general arbitrary-function integration API, a proof of performance for every permitted input, or a measurement of production memory/latency.
 
-The six-case example passed the independent oracle in a **host-only** SciPy 1.17.0 diagnostic: worst log-mass error bound 3.44e−10 and worst series relative error bound 4.57e−10. A 291-case host solver-only corner scan also completed, including the slow cubic series at start 64 and shift 64; it was not a 291-case independent certificate. A second [six-case host boundary receipt](host-boundary-receipt.json) certifies scale endpoints `1e-6` and `1000`, center magnitude 1000, log weights ±1200, and series start/shift 64. These cases used at most 4,641 reported evaluations. The worst independent log-mass bound was `3.31e-6` on the tiny-mass corner, and the worst relative series bound was `4.57e-10`. The host certifier took 3.688 seconds, separately from solver time. These are representative boundaries, not a proof for all parameter combinations. A separate SciPy 1.18.1 guest receipt is required before calling the parameterized WASI envelope verified.
+The six-case example passed the independent oracle in a **host-only** SciPy 1.17.0 diagnostic: worst log-mass error bound 3.44e−10 and worst series relative error bound 4.57e−10. A 291-case host solver-only corner scan also completed, including the slow cubic series at start 64 and shift 64; it was not a 291-case independent certificate. A second [six-case host boundary receipt](host-boundary-receipt.json) certifies scale endpoints `1e-6` and `1000`, center magnitude 1000, log weights ±1200, and series start/shift 64. These cases used at most 4,641 reported evaluations. The worst independent log-mass bound was `3.31e-6` on the tiny-mass corner, and the worst relative series bound was `4.57e-10`. The host certifier took 3.688 seconds, separately from solver time. These are representative boundaries, not a proof for all parameter combinations. ### Observed public-v38 envelope
+
+The [separately journaled offline WASI test](public-v38-validation/terminal.json) passed all six cases in `example.json` with SciPy 1.18.1. The validated examples include width 0.00390625 with standardized slope 12, a log mass of −1110.858, the slow cubic series at start and shift 64, and a positive sum of approximately 5.24e−23.
+
+| Measure | Observed |
+| --- | ---: |
+| Worst independent log-mass absolute error bound | 3.44e−10 |
+| Worst independent series relative error bound | 4.57e−10 |
+| Solver evaluations (largest case / total) | 4,641 / 6,892 |
+| Fuel used / configured cap | 339,190,682 / 650,000,000 |
+| Guest elapsed time, local | 2.812 s |
+| Stdout / stderr | 942 bytes / 0 bytes |
+| Guests / observed exit | 1 / 0 |
+
+The 96 MiB cap is not a peak measurement. These are six measured offline cases, not general capacity or a Sites acceptance result. The separate host boundary receipt covers additional combinations; only the six cases in this WASI receipt have this measured public runtime evidence.

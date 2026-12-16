@@ -1,0 +1,92 @@
+{
+  "scope": "One offline public-v38 SciPy 1.18.1 parameterized guest; no Sites or full accepted-domain guarantee",
+  "started_commit": "ac16e0ac5b8a8e58e292b5b67c2237ab09b5dc3e",
+  "started_blob": "3cbe9c634932042409f334c924b63925e4306f9a",
+  "stop_observed": true,
+  "stdout_sha256": "3ec3c06ccae071b4348caa6fe98764b7d00c38bfd337d6fc947d4648d7180615",
+  "stdout_bytes": 942,
+  "state": "terminal",
+  "verified": true,
+  "error": null,
+  "guest": {
+    "profile": "public-v38-parameterized-integration",
+    "wasm": "fc6351db24627f44399f1565612c1ee4438c9241468026a4c73372dfb347a096",
+    "zip": "f5117df147ff477e1b796249a3c28352ae3dd2e055eaf75b4b667a8063f803e9",
+    "loader": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5",
+    "source": "e7509d1aa133cbb235b5abcda6057ee7c6d16f02bb6c59432ba27eb3f732abd0",
+    "oracle": "ab709d56d7170b0ab3532835213e905a5d65b83935ad364233e93fedf7533743",
+    "input": "9cb86458bfa96d6c2b07cbbe8d209e9409202d4590e66150d2e4e0cb3ac54e42",
+    "case_ids": [
+      "narrow-tiny-weight",
+      "broad-negative-slope",
+      "flat-in-log-domain",
+      "cubic-heavy-tail",
+      "shifted-cubic-tail",
+      "steep-small-series"
+    ],
+    "fuel_cap": 650000000,
+    "memory_max_mib": 96,
+    "stdout_cap": 4000,
+    "stderr_cap": 2000,
+    "state": "guest_terminal",
+    "utc": "2026-12-16T01:44:07.435Z",
+    "instances": 1,
+    "guest_elapsed_ms": 2811.5207680000003,
+    "start_commit": "ac16e0ac5b8a8e58e292b5b67c2237ab09b5dc3e",
+    "exit_code": 0,
+    "stdout": "{\"cases\": [{\"id\": \"narrow-tiny-weight\", \"kind\": \"logistic_gaussian\", \"log_kernel_mass\": 0.40415031012597324, \"nfev\": 515, \"state\": \"ok\", \"status\": 0, \"value\": -905.1410271343536}, {\"id\": \"broad-negative-slope\", \"kind\": \"logistic_gaussian\", \"log_kernel_mass\": -0.024894290899283522, \"nfev\": 259, \"state\": \"ok\", \"status\": 0, \"value\": -3.07898414184397}, {\"id\": \"flat-in-log-domain\", \"kind\": \"logistic_gaussian\", \"log_kernel_mass\": -11.081067610988805, \"nfev\": 515, \"state\": \"ok\", \"status\": 0, \"value\": -1110.8579240596746}, {\"id\": \"cubic-heavy-tail\", \"kind\": \"power_sum\", \"nfev\": 289, \"state\": \"ok\", \"status\": 0, \"value\": 0.9015426773717673}, {\"id\": \"shifted-cubic-tail\", \"kind\": \"power_sum\", \"nfev\": 4641, \"state\": \"ok\", \"status\": 0, \"value\": 0.03075692800772953}, {\"id\": \"steep-small-series\", \"kind\": \"power_sum\", \"nfev\": 673, \"state\": \"ok\", \"status\": 0, \"value\": 5.239979529138681e-23}], \"outcome\": \"passed\", \"schema\": 1, \"scipy\": \"1.18.1\"}\n",
+    "stderr": "",
+    "termination": null,
+    "fuel_used": 339190682,
+    "language": "site-wasi-python",
+    "runtime": "site_worker",
+    "python_version": "3.15.2"
+  },
+  "failures": [],
+  "oracle": {
+    "scipy": "1.18.1",
+    "cases": [
+      {
+        "id": "narrow-tiny-weight",
+        "oracle_evaluations": 32769,
+        "nfev": 515,
+        "kernel_abs_error_bound": "2.875326146500752316913892762838549456295760750606661894217E-10",
+        "log_mass_abs_error_bound": "1.9195100984543954326671714833836169381247916951746971286E-10"
+      },
+      {
+        "id": "broad-negative-slope",
+        "oracle_evaluations": 32769,
+        "nfev": 259,
+        "kernel_abs_error_bound": "3.3540625792468739523397860119730997879017895039063282209107E-10",
+        "log_mass_abs_error_bound": "3.438605396822865504053887587538091969196799089833503960617E-10"
+      },
+      {
+        "id": "flat-in-log-domain",
+        "oracle_evaluations": 0,
+        "nfev": 515,
+        "kernel_abs_error_bound": "1.38223812296297870599442001558608980800047712834726E-22",
+        "log_mass_abs_error_bound": "4.7647411902476492439565328273014967881370119834629E-15"
+      },
+      {
+        "id": "cubic-heavy-tail",
+        "oracle_evaluations": 1024,
+        "nfev": 289,
+        "relative_error_bound": "3.8874058840458863994609368145682916793921346512771392426665184060602E-10"
+      },
+      {
+        "id": "shifted-cubic-tail",
+        "oracle_evaluations": 32768,
+        "nfev": 4641,
+        "relative_error_bound": "4.5669968764371889351748858189181990782369787920036313602565647786462E-10"
+      },
+      {
+        "id": "steep-small-series",
+        "oracle_evaluations": 512,
+        "nfev": 673,
+        "relative_error_bound": "4.6020558689354482853181586476099766849252414266796906144872523521595E-14"
+      }
+    ]
+  },
+  "adapter": "4a8944135c87192ee3ba77b055ba78740fd6f618fef5ecff86948833dbb25eae",
+  "runner": "2f074122df0cead5ad6830d0b103a2d225baa3047f0dbc53baa0a5e2be4659ce"
+}
