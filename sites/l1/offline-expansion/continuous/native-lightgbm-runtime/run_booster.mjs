@@ -5,8 +5,9 @@ import {join, resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {createHash} from "node:crypto";
 
-const [mode,archive,rawPath,modulePath,manifestPath,oraclePath,fixtures,out] = process.argv.slice(2);
-assert(["preflight","run-once"].includes(mode) && process.argv.length === 10);
+const [mode,archive,rawPath,modulePath,manifestPath,oraclePath,fixtures,out,which] = process.argv.slice(2);
+assert((mode === "preflight" && process.argv.length === 10) ||
+       (mode === "run-once" && process.argv.length === 11 && ["0","1"].includes(which)));
 const sha = b => createHash("sha256").update(b).digest("hex");
 const profile = {
   "python315-l1.zip": "6c5c01c14bfffc7cbc2a7031b0806f40bef814069a5d9dc2eca417ef6bd58276",
@@ -106,6 +107,7 @@ if (mode==="preflight") {
   };
   record("attempt.json",evidence);
   for (const [i,[name,oracle,train]] of cases.entries()) {
+    if (String(i) !== which) continue;
     const job={fixture:name,train_sha256:oracle.train_sha256,guest_starts:1};
     record("started-"+i+".json",job);
     const start=performance.now();

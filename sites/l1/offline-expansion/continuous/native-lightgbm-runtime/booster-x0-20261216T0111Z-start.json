@@ -1,0 +1,14 @@
+{
+  "attempt_id": "lgbm-booster-x0-20261216T0111Z",
+  "status": "reserved-not-started",
+  "admission_commit": "5ca4f436a9127dcd101f3cb24c8689682a105018",
+  "module_sha256": "112c47caff6c1d1b2190e41be42a01a001dacdf2a35b76c2cc95441b834f859f",
+  "manifest_sha256": "71adefc0fa2d6840a78d492316aff313aba608e6f100da34f04358b975dfaade",
+  "training": "train-split-x0.tsv",
+  "training_sha256": "721cb76b2ffbe08629dc14fc4fd038f1acc340922816fbdfe7c3d335fd1956c5",
+  "fuel_cap": 25000000,
+  "max_pages": 1536,
+  "guest_cases": 1,
+  "site_changed": false,
+  "stop_on_unknown_or_failure": true
+}
