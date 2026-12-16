@@ -2,13 +2,14 @@
   "upstream": "cvxgrp/scs",
   "commit": "775a04634e40177573871c9cb6baae254342de39",
   "version": "3.2.7",
-  "closure": "27 explicitly named SCS direct C translation units, full pinned repo available as the source of truth (upstream CMake AMD glob reconciliation still required before compilation); no native evidence",
+  "closure": "28 source compile units: 12 upstream common, direct/private.c, QDLDL source, 14 upstream AMD glob matches. Every AMD/QDLDL source/header read back against exact commit directory records.",
   "defines": [
     "CTRLC=0",
     "NO_TIMER=1",
     "NTIMER=1",
     "NO_PRINTING=1",
-    "NO_READ_WRITE=1"
+    "NO_READ_WRITE=1",
+    "NDEBUG=1"
   ],
   "unset_defines": [
     "USE_LAPACK",
@@ -188,6 +189,11 @@
       "sha256": "dae1333aea9f49dab6ad38dd628aab1956921b46d288ddc2b0ea2ade83c46266",
       "compile": true
     },
+    "linsys/external/amd/amd_dump.c": {
+      "git_blob": "e58aaf55522ebc71a44e1ca1ba953aa69b3c89d6",
+      "sha256": "85215ca792ebee328574302e585b111c7ea54ab9727888b897d7f37a3cdeb05c",
+      "compile": true
+    },
     "linsys/external/amd/amd_global.c": {
       "git_blob": "43ab93c03c28bb5eb0036c7618b7b5c223f49ab2",
       "sha256": "0141e325deee3876f4917352db5529005f33745d5d0d62bd7537ca4ad60dc97f",
@@ -313,5 +319,12 @@
       "sha256": "4f0810a8f1b673abc14c54a5d85959d9c0e7a0472a23b1757717c7580be33dfc",
       "compile": true
     }
-  }
+  },
+  "toolchain_sha256": {
+    "clang": "061f88b9f4c48f3742434c2513d5038ab7fa4dc27abff5cb13b5eaedcb51d6ea",
+    "wasm-ld": "ec1daef61bc84256bf7c4a8491b3ea9abcc7163d9aaf6aa8e8bc6faa18f99043",
+    "llvm-ar": "aff24388a6589b45837cff1b50c7efaa203efa0e5f1e5f679b70b2d8feded9cf",
+    "llvm-nm": "54cfa94e7cbf1e4c13b7be58c4df63c7d1981f69898187f9e289e44ce8f135f0"
+  },
+  "fixture_sha256": "afb0366e83f05d6b93fa404ed49e9453dfce40eeedf8700584c03bf6cbdfcbc8"
 }
