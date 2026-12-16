@@ -16,3 +16,7 @@ Ran 3 tests in 0.004s
 OK
 
 ```
+
+## Observed offline WASI result
+
+The exact admitted direct SCS guest ran once (175 iterations, 199.689 ms), exited 0, and emitted no stderr. Computed primal and dual values were `2.7182818260111454` and `2.7182818277963690`; the independent rational certificate verified both exponential-cone domains and the reference optimum `exp(1)`, with maximum residual below `2.45e-9`. See [START](guest-01-start.json), [terminal](guest-01-terminal.json) and [stdout](guest-01-stdout.json). This is a fixed offline fixture, not general exponential-cone input or Hosted Sites compatibility.
