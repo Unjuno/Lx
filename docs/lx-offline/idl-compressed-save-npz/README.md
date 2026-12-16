@@ -1,0 +1,20 @@
+# Offline LX: compressed IDL SAVE and typed rank-5 scientific archive
+
+A normal LX project reads a real `SR 00 06` compressed IDL SAVE file using SciPy's original per-record zlib parser. It preserves a rank-five Float32 tensor and three original scalar data types in a genuine, pickle-free NumPy compressed NPZ, and reports exact integer sums and nonzero counts by the last tensor axis. This is distinct from the earlier uncompressed IDL profile; neither implies general support for arbitrary SAVE files.
+
+## Scope and provenance
+
+- Original official SciPy 1.18.1 `_idl.py` SHA `3718a06c360c1da8b8b9afc195ffe0706d94e895632d90529dcd1ffcfa580aa1` and `various_compressed.sav` SHA `1feee973e442431e72ebf21b1e4d6107a39f9e1bee3f25ba109ab813023d88c7` from pinned source archive `52c4b7422442aba924d03ad4019852b08a92e64ea187b933135687bfe2747307`. License included. Adapter `c3a1bcd0ac469fb310e0fd843a242e0076d7abacf365a79d5f7b8993b4732f05` allows owned BytesIO for input and decompressed output; it leaves all genuine compression, record/header, numeric and structure readers unchanged.
+- A bounded guard validates signature, eight exact record types, strict forward offsets, zero high/aux fields, exact zlib EOF/no trailing frames, expected byte length of each inflated record and separate exact end record. Total permitted uncompressed record bodies 8,432 bytes. Full headers and unchanged data from reference are SHA-pinned before stock parser runs; only 5,760 payload bytes of the Float32 tensor can vary, with finite quarter-grid values of magnitude at most 1024 and at most 64 nonzero. This is not arbitrary decompression/untrusted compressed file admission.
+- `fixture.py` starts from real upstream compressed SAVE, replaces a few values in the valid ARRAY5D record, deterministically recompresses only that record and updates the forward pointers. This ensures the verified nonzero fixture exercises order-sensitive layout. Pinned derived file SHA `59bda77b0c2b221f8a590e826e058e514955190a949f4dbc1aa60cb5d60c7bc3`.
+- Exact shapes/types: big-endian Float32 (4,3,4,6,5), UInt8 scalar, original Float32 and Complex128 scalar storage bits, Int64 tensor-axis quarter-unit sums and UInt16 counts. Original structure record is parsed in the bounded fixture but not exported or claimed to be supported for arbitrary data.
+
+## Reproduce
+
+Extract `scipy-1.18.1/scipy/io/tests/data/various_compressed.sav` from the pinned source archive as `original.sav`. Run `python3 -B adapt.py`, `python3 -B fixture.py` and `python3 -B host_checks.py` (26 test variations, 37,440 tensor values and 9 refusals). `python3 -B pack.py project.zip` creates ordinary source ZIP with inert Base64 `source.txt`; the unchanged runtime comes from [pandas runtime recovery](../pandas-utc-observation-csv/) and exact pins in `preflight.json`. Run `python3 -B gate.py STAGING` for zero-instance admission. Guest execution requires explicit allocation, original caps and fresh START/terminal journal; do not replay uncertainty.
+
+`python3 -IB oracle.py < result.json` independently verifies all compression frames, data-order, NPY dtypes and exact scalar/tensor/summary bytes. `python3 -IB native_readback.py < result.json` opens the same pinned input with unmodified external SciPy and inspects the returned native NPZ with stock NumPy (`allow_pickle=False`). No binary files committed or Site changes.
+
+## Observed offline result
+
+One exact ordinary-wrapper guest passed, exit 0 without trap/stderr. It consumed 137,799,235 / 650,000,000 fuel in 1.742560 seconds under a 96 MiB maximum. Exact native NPZ is 1,308 bytes with SHA-256 `1d431ea36b391e45128e12bf35fef90f670a159a0401f3cd7e5bb061f985cd13`; exact stdout bytes match the host reference. Original linked START and terminal are under `receipts/`. Independent recorded oracle verified all 1,440 tensor cells, each typed scalar byte sequence, and exact last-axis quarter-unit sums `[12,14,-11,136,-93]` and counts `[2,3,1,3,3]`. The same returned bytes were checked against stock desktop SciPy's compressed reader and native NumPy readback, without relaunching the guest.
