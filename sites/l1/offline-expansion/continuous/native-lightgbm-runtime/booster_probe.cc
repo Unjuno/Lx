@@ -1,9 +1,14 @@
 // Bounded, file-driven WASIp1 regression smoke command using upstream C API.
 #include <LightGBM/c_api.h>
+#include <cerrno>
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
 #include <memory>
+#include <cstring>
+#include <cstdlib>
+#include <string>
+#include <utility>
 #include <vector>
 
 namespace {
@@ -14,9 +19,55 @@ int Fail(const char* stage, bool lgbm = false) {
   return 1;
 }
 
-bool End(std::FILE* file) {
-  char extra;
-  return std::fscanf(file, " %c", &extra) == EOF && std::feof(file);
+bool Space(int c) { return c == ' ' || c == '\n' || c == '\r' || c == '\t'; }
+
+bool Token(std::FILE* f, char (&s)[64]) {
+  int c;
+  do { c = std::fgetc(f); } while (Space(c));
+  size_t i = 0;
+  while (c != EOF && !Space(c)) {
+    if (c < 33 || c > 126 || i == sizeof(s) - 1) return false;
+    s[i++] = static_cast<char>(c);
+    c = std::fgetc(f);
+  }
+  s[i] = '\0';
+  return i && !std::ferror(f);
+}
+
+bool Int(std::FILE* f, int lo, int hi, int* out) {
+  char buf[64], *end;
+  if (!Token(f, buf)) return false;
+  errno = 0;
+  const long v = std::strtol(buf, &end, 10);
+  if (errno || *end || v < lo || v > hi) return false;
+  *out = static_cast<int>(v);
+  return true;
+}
+
+bool Real(std::FILE* f, double* out) {
+  char buf[64], *end;
+  if (!Token(f, buf)) return false;
+  errno = 0;
+  const double v = std::strtod(buf, &end);
+  if (errno || *end || !std::isfinite(v)) return false;
+  *out = v;
+  return true;
+}
+
+bool Real(std::FILE* f, float* out) {
+  char buf[64], *end;
+  if (!Token(f, buf)) return false;
+  errno = 0;
+  const float v = std::strtof(buf, &end);
+  if (errno || *end || !std::isfinite(v)) return false;
+  *out = v;
+  return true;
+}
+
+bool End(std::FILE* f) {
+  int c;
+  do { c = std::fgetc(f); } while (Space(c));
+  return c == EOF && std::feof(f) && !std::ferror(f);
 }
 
 bool Predict(BoosterHandle booster, const std::vector<double>& matrix,
@@ -33,44 +84,54 @@ bool Predict(BoosterHandle booster, const std::vector<double>& matrix,
   return true;
 }
 
-void Vector(const std::vector<double>& values) {
-  std::putchar('[');
-  for (size_t i = 0; i < values.size(); ++i) std::printf("%s%.17g", i ? "," : "", values[i]);
-  std::putchar(']');
+void Vector(std::string* out, const std::vector<double>& values) {
+  out->push_back('[');
+  for (size_t i = 0; i < values.size(); ++i) {
+    char buf[64];
+    std::snprintf(buf, sizeof(buf), "%s%.17g", i ? "," : "", values[i]);
+    out->append(buf);
+  }
+  out->push_back(']');
 }
 
-void String(const char* values, int64_t count) {
-  std::putchar('"');
-  for (int64_t i = 0; i < count; ++i) {
+void String(std::string* out, const char* values, size_t count) {
+  out->push_back('"');
+  for (size_t i = 0; i < count; ++i) {
     const unsigned char c = values[i];
-    if (c == '\\' || c == '"') std::printf("\\%c", c);
-    else if (c < 32 || c > 126) std::printf("\\u%04x", static_cast<unsigned>(c));
-    else std::putchar(c);
+    if (c == '\\' || c == '"') {
+      out->push_back('\\');
+      out->push_back(c);
+    } else if (c < 32 || c > 126) {
+      char buf[7];
+      std::snprintf(buf, sizeof(buf), "\\u%04x", static_cast<unsigned>(c));
+      out->append(buf);
+    } else {
+      out->push_back(c);
+    }
   }
-  std::putchar('"');
+  out->push_back('"');
 }
 }  // namespace
 
 int main() {
-  File train(std::fopen("/workspace/train.tsv", "rb"), std::fclose);
-  File test(std::fopen("/workspace/predict.tsv", "rb"), std::fclose);
+  File train(std::fopen("/work/train.tsv", "rb"), std::fclose);
+  File test(std::fopen("/work/predict.tsv", "rb"), std::fclose);
   if (!train || !test) return Fail("missing train.tsv or predict.tsv");
   int nr = 0, nc = 0, rounds = 0, nt = 0, test_cols = 0;
-  if (std::fscanf(train.get(), "%d%d%d", &nr, &nc, &rounds) != 3 ||
-      nr < 4 || nr > 1024 || nc < 1 || nc > 32 || rounds < 1 || rounds > 8 ||
-      std::fscanf(test.get(), "%d%d", &nt, &test_cols) != 2 ||
-      nt < 1 || nt > 128 || test_cols != nc) return Fail("invalid dimensions or rounds");
+  if (!Int(train.get(), 4, 1024, &nr) || !Int(train.get(), 1, 32, &nc) ||
+      !Int(train.get(), 1, 8, &rounds) || !Int(test.get(), 1, 128, &nt) ||
+      !Int(test.get(), nc, nc, &test_cols)) return Fail("invalid dimensions or rounds");
   std::vector<double> x(static_cast<size_t>(nr) * nc), query(static_cast<size_t>(nt) * nc);
   std::vector<float> y(nr);
   for (int i = 0; i < nr; ++i) {
     for (int j = 0; j < nc; ++j) {
       double& v = x[i * nc + j];
-      if (std::fscanf(train.get(), "%lf", &v) != 1 || !std::isfinite(v)) return Fail("invalid feature");
+      if (!Real(train.get(), &v)) return Fail("invalid feature");
     }
-    if (std::fscanf(train.get(), "%f", &y[i]) != 1 || !std::isfinite(y[i])) return Fail("invalid label");
+    if (!Real(train.get(), &y[i])) return Fail("invalid label");
   }
   for (double& v : query) {
-    if (std::fscanf(test.get(), "%lf", &v) != 1 || !std::isfinite(v)) return Fail("invalid prediction feature");
+    if (!Real(test.get(), &v)) return Fail("invalid prediction feature");
   }
   if (!End(train.get()) || !End(test.get())) return Fail("unexpected trailing input");
   const char* params =
@@ -117,12 +178,26 @@ int main() {
       !Predict(reloaded, query, nt, nc, C_API_PREDICT_LEAF_INDEX, &loaded_leaves) ||
       learned != trees || loaded_scores != scores || loaded_leaves != leaves)
     return Fail("model round-trip differs");
-  std::printf("{\"trees\":%d,\"loaded_iterations\":%d,\"scores\":", trees, learned);
-  Vector(scores);
-  std::printf(",\"leaf_indices\":");
-  Vector(leaves);
-  std::printf(",\"model\":");
-  String(serialized.data(), need - 1);
-  std::puts("}");
+  // Archived LX stdout is capped at 4,000 bytes. Never emit truncated JSON.
+  std::string result = "{\"trees\":" + std::to_string(trees) +
+      ",\"loaded_iterations\":" + std::to_string(learned) +
+      ",\"model_bytes\":" + std::to_string(need - 1) + ",\"scores\":";
+  Vector(&result, scores);
+  result += ",\"leaf_indices\":";
+  Vector(&result, leaves);
+  std::string full = result + ",\"saved_model\":";
+  String(&full, serialized.data(), static_cast<size_t>(need - 1));
+  if (full.size() < 3980) {
+    result = std::move(full);
+  } else {
+    const char* first_tree = std::strstr(serialized.data(), "Tree=0\n");
+    const char* tree_end = std::strstr(serialized.data(), "end of trees");
+    if (!first_tree || !tree_end || tree_end < first_tree) return Fail("missing serialized tree");
+    result += ",\"saved_model\":null,\"tree_text\":";
+    String(&result, first_tree, static_cast<size_t>(tree_end - first_tree));
+  }
+  result += '}';
+  if (result.size() >= 3980) return Fail("result exceeds archived LX stdout budget");
+  std::puts(result.c_str());
   return std::ferror(stdout) ? 1 : 0;
 }
