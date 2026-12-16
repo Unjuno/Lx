@@ -1,0 +1,15 @@
+import assert from "node:assert/strict";
+import {boundedStdin, MAX_WIRE} from "./stdin.mjs";
+const input=Uint8Array.from({length:100},(_,i)=>i), memory=new ArrayBuffer(512), d=new DataView(memory);
+const read=boundedStdin(input,()=>memory);
+d.setUint32(0,64,true);d.setUint32(4,30,true);d.setUint32(8,508,true);d.setUint32(12,20,true);
+assert.equal(read(0,0,2,32),21);
+d.setUint32(8,160,true);
+assert.equal(read(0,0,2,32),0);assert.equal(d.getUint32(32,true),50);
+assert.deepEqual(new Uint8Array(memory,64,30),input.slice(0,30));
+assert.deepEqual(new Uint8Array(memory,160,20),input.slice(30,50));
+assert.equal(read(1,0,2,32),8);
+assert.equal(read(0,0,2,32),0);assert.equal(d.getUint32(32,true),50);
+assert.equal(read(0,0,2,32),0);assert.equal(d.getUint32(32,true),0);
+assert.throws(()=>boundedStdin(new Uint8Array(MAX_WIRE+1),()=>memory),RangeError);
+console.log("bounded frame-only stdin, invalid pointer/descriptor refusal, no partial advance, EOF");
