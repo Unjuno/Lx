@@ -1,0 +1,38 @@
+{
+  "source_ref": "8957207b78d6ccd1b4654a9dd9c9041b657478ab",
+  "source_sha256": "144f623143c9360fd77322a4f86acb06dc198814dbd2669724c63e6457b907bd",
+  "source_url": "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/8957207b78d6ccd1b4654a9dd9c9041b657478ab/inst/extdata/penguins_raw.csv",
+  "attribution": "Allison Horst, Alison Hill, Kristen Gorman; palmerpenguins (CC0)",
+  "publication": "https://allisonhorst.github.io/palmerpenguins/",
+  "source_rows": 344,
+  "excluded_unknown_label_rows": 11,
+  "features": [
+    "Flipper Length (mm)",
+    "Body Mass (g)",
+    "Delta 15 N (o/oo)",
+    "Delta 13 C (o/oo)"
+  ],
+  "positive_label": "FEMALE",
+  "negative_label": "MALE",
+  "split": "sha256(studyName|Species|Island|nest prefix), first 64 bits big-endian modulo five; holdout 1",
+  "holdout_choice": "fold 1 selected for containing original measurement gaps, before fitting",
+  "missing_encoding": "original NA becomes an empty CSV field, no added missing values or imputation",
+  "partition_groups": [
+    131,
+    39
+  ],
+  "train": {
+    "rows": 256,
+    "positive": 127,
+    "missing_rows": 4,
+    "missing_cells": 7
+  },
+  "holdout": {
+    "rows": 77,
+    "positive": 38,
+    "missing_rows": 5,
+    "missing_cells": 10
+  },
+  "train_sha256": "54a46a75fc7c39770b6768cabfdc2d6412ca09847313a79c0e82863204c481d0",
+  "holdout_sha256": "9eb31d56fa33271f29cbad4db9bf612f0db5a15e6a3542971dadd14fe8782345"
+}

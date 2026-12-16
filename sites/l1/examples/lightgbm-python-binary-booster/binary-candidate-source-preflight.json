@@ -1,0 +1,52 @@
+{
+  "status": "source-and-host-only",
+  "old_model_grammar_test": {
+    "exit": 2,
+    "stderr": "binary numeric grammar not supported"
+  },
+  "candidate_model_grammar_test": {
+    "exit": 0,
+    "stdout": "legacy and binary accept; 4 negatives reject"
+  },
+  "host_alternative": {
+    "algorithm": "scikit-learn HistGradientBoostingClassifier, no LightGBM",
+    "train_rows": 256,
+    "heldout_rows": 77,
+    "auc": 0.9078947368421053,
+    "accuracy": 0.8571428571428571,
+    "logloss": 0.4002199710275995,
+    "baseline_logloss": 0.6930762359661641,
+    "confusion_ascending": [
+      31,
+      8,
+      3,
+      35
+    ]
+  },
+  "pins": {
+    "baseline_registration_count": 13,
+    "candidate_registration_count": 14,
+    "baseline_cp_objects": 263,
+    "upstream_lightgbm_objects": 31,
+    "inittab_sha256": "714ea4c7d2fdbf33592e08c7d9ef53905273fa3330ae5e5efafb8ad744914a43",
+    "source_sha256": {
+      "lx_lightgbm.cc": "07712fb3d8871b5ff7af76a6f41e7847f1ce5fa4d7d937a167f48b6c589f8af8",
+      "serial_model_gate.hpp": "a354319fa1b1ee39824effff321632b9584024e5d1511d7d7ad95214f5d1dd5d",
+      "build_python_binary.py": "3e38eece9f3cf8e9ab53ebd4cd1f718bbfb16c675f301f84afb47d5a186ca294",
+      "meter_python_booster.py": "bf611e735abf48efc4a6da5e602089086060bc197d9a13aeb371500af26beeb6",
+      "run_python_binary.mjs": "cf3294131ed43ea898cb1a117c57782deb0ae762ec15d746fbf9870017268cb6",
+      "binary_oracle.py": "d6da309c5e2ea3fc669def7a4a2079c0c2c289861dfce59f09d1d3274f82704c",
+      "fit_binary.py": "5ee0b5abc9916595978f9c3db5d6ffa4e1d4d0dc1d1d9b15adf53d12e8b95b0f",
+      "reload_binary.py": "63ec466f37c101ebb0b12fb333284e21ae4396547060606b3cef32237dc1da8d",
+      "test_binary_model_gate.cc": "7ed8a59ec57c1bcb72555e7b1fb91612514004a89972c6e2c753be5795feed4a",
+      "prepare_binary_penguins.py": "0ea584590ce3778274dbbb200b0d9bffac78aadd8ef47a98ed44625c40500c3c",
+      "binary-train.csv": "54a46a75fc7c39770b6768cabfdc2d6412ca09847313a79c0e82863204c481d0",
+      "binary-holdout.csv": "9eb31d56fa33271f29cbad4db9bf612f0db5a15e6a3542971dadd14fe8782345",
+      "binary-penguins-source.json": "3c4ce0b7f5d9f22884463f77ff5e74dc91aa3114f12f657c14de3f05fa3bbad7"
+    }
+  },
+  "wasip1_compiler_runs": 0,
+  "wasip1_link_runs": 0,
+  "guest_started": false,
+  "sites_changed": false
+}
