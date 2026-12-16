@@ -1,0 +1,83 @@
+{
+  "scope": "Actual repository project submit/result path with simulated storage and an explicit host adapter; no guest and no Site",
+  "repository_protocol_commit": "1f7c9daf277fa9a767b295863874b46da696e472",
+  "project": {
+    "case_ids": [
+      "narrow-tiny-weight",
+      "broad-negative-slope",
+      "flat-in-log-domain",
+      "cubic-heavy-tail",
+      "shifted-cubic-tail",
+      "steep-small-series"
+    ],
+    "entry_module": "lx_integration_entry",
+    "entry_sha256": "513ed9305222953c94c9fc324135dc95c5bd529ebe496385481054c6d63552b7",
+    "input_bytes": 1070,
+    "input_sha256": "9cb86458bfa96d6c2b07cbbe8d209e9409202d4590e66150d2e4e0cb3ac54e42",
+    "oracle_sha256": "ab709d56d7170b0ab3532835213e905a5d65b83935ad364233e93fedf7533743",
+    "project_bytes": 8908,
+    "project_id": "631f9db1d9c55c13d0866b22bbee3a93eba0b6f41363cb9e2b2c86c484ffc7ae",
+    "request_id": "test-model-project",
+    "runtime_build": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "schema": "lx.parameterized-project/v1",
+    "workload_sha256": "e7509d1aa133cbb235b5abcda6057ee7c6d16f02bb6c59432ba27eb3f732abd0"
+  },
+  "host_scipy_independent_bounds": {
+    "cases": [
+      {
+        "id": "narrow-tiny-weight",
+        "kernel_abs_error_bound": "2.875326146500752316913892762838549456295760750606661894217E-10",
+        "log_mass_abs_error_bound": "1.9195100984543954326671714833836169381247916951746971286E-10",
+        "nfev": 515,
+        "oracle_evaluations": 32769
+      },
+      {
+        "id": "broad-negative-slope",
+        "kernel_abs_error_bound": "3.3540614867842953474558908511571379124236945083872465323308E-10",
+        "log_mass_abs_error_bound": "3.438605396822865504053887587538091969196799089833503960617E-10",
+        "nfev": 259,
+        "oracle_evaluations": 32769
+      },
+      {
+        "id": "flat-in-log-domain",
+        "kernel_abs_error_bound": "1.38223812296297870599442001558608980800047712834726E-22",
+        "log_mass_abs_error_bound": "4.7647411902476492439565328273014967881370119834629E-15",
+        "nfev": 515,
+        "oracle_evaluations": 0
+      },
+      {
+        "id": "cubic-heavy-tail",
+        "nfev": 289,
+        "oracle_evaluations": 1024,
+        "relative_error_bound": "3.8874058840458863994609368145682916793921346512771392426665184060602E-10"
+      },
+      {
+        "id": "shifted-cubic-tail",
+        "nfev": 4641,
+        "oracle_evaluations": 32768,
+        "relative_error_bound": "4.5669968764371889351748858189181990782369787920036313602565647786462E-10"
+      },
+      {
+        "id": "steep-small-series",
+        "nfev": 673,
+        "oracle_evaluations": 512,
+        "relative_error_bound": "4.6020558689354482853181586476099766849252414266796906144872523521595E-14"
+      }
+    ],
+    "scipy": "1.17.0"
+  },
+  "receipt_checks": {
+    "simulated_callback_invocations": 1,
+    "recovery_reads_identical": true,
+    "altered_request_with_same_id": "idempotency_conflict",
+    "synthetic_receipt_certificate_rows": 6,
+    "rejections": [
+      "REJECT wrong job not the original accepted job",
+      "REJECT wrong build runtime execution manifest mismatch",
+      "REJECT wrong fingerprint not the original accepted job",
+      "REJECT tampered input digest result belongs to different input bytes",
+      "REJECT unobserved stop unknown or failed stop; do not replay"
+    ]
+  },
+  "note": "The runtime_build is a synthetic fixture fingerprint, not a deployed LX build. The attached host model calculation used SciPy 1.17.0. No numeric value or runtime claim from the synthetic receipt is a WASI measurement."
+}
