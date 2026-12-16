@@ -1,0 +1,7 @@
+{
+  "sklearn/naive_bayes.py": {
+    "version": "1.6.1",
+    "git_blob": "0bb2daab25d0b43f584527e6a588cb567fa92bbd",
+    "sha256": "02f86c5df52b5908f20580f64b3862eb5d2915392cb0ddd542a155c255581648"
+  }
+}
