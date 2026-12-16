@@ -1,0 +1,30 @@
+{
+  "phase": "TERMINAL",
+  "start_commit": "e8399c445a70118d25bf723f02003ec32e44cfd6",
+  "prior_failed_terminal": "ac5d346d4e91e9e48151c52d221581b77b70e6c0",
+  "status": "VERIFIED_WITH_TOLERANCE",
+  "exact_certificate": {
+    "x": [
+      1,
+      2,
+      1
+    ],
+    "row_activity": [
+      4,
+      0,
+      3
+    ],
+    "dual": [
+      1,
+      2,
+      -3,
+      0,
+      0,
+      0
+    ],
+    "optimum": "-17/2"
+  },
+  "observed_process_stop": true,
+  "engine_launches": 1,
+  "complete_transcript": "run_mixed_qp.py: OK\nmixed_qp.py: OK\nproduction_rows.json: OK\n{\"capture_stop_reason\": null, \"certificate\": {\"dual_bound\": \"-450500000000000003978338452103945551/53000000000000000000000000000000000\", \"metrics\": {\"complementarity\": \"267828384351174834371193/50000000000000000000000000000000\", \"feasibility\": \"8927613/5000000000000000\", \"objective_report\": \"31180023756157093/50000000000000000000000000000000\", \"stationarity\": \"2561031/12500000000000000\", \"weak_duality_gap\": \"173562589972486729422573029/53000000000000000000000000000000000\"}, \"objective\": \"-425000000163738296180023756157093/50000000000000000000000000000000\", \"status\": \"verified\"}, \"engine_process_launched\": true, \"exit\": 0, \"guest_instantiation\": \"unobserved\", \"status\": \"verified\", \"stderr_bytes\": 0, \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"stdout_bytes\": 237, \"stdout_sha256\": \"1ef0a6de6b28035fca5e070fdef1b57e4cd6381259d778b6836b854b7c2b659b\", \"wall_ms\": 349.607}\n36893da3a631ec1c00fd08c05bab9364686721159f0660848859a3b6018d1f5b  START.json\nSTART.json\n{\n  \"artifact\": \"dec9425c87bea566fd5185becdc1e54a5356e778056274577ffc84e5332bade6\",\n  \"engine\": \"64dae1cf5080f3435ed4a06af7a371f9501f4bb459c6af081b28f3a627bf0bf7\",\n  \"json_input\": \"714bfde127125af724fef9008142606f7136b3fb03c529ec422a1b70be0bea5d\",\n  \"mem_available_kib\": 5351996,\n  \"options\": [\n    \"-C\",\n    \"cache=n,parallel-compilation=n\",\n    \"-W\",\n    \"fuel=650000000,timeout=20s,max-memory-size=100663296,threads=n,memory64=n,multi-memory=n,shared-memory=n\",\n    \"-S\",\n    \"inherit-network=n,allow-ip-name-lookup=n,tcp=n,udp=n,threads=n,inherit-env=n,inherit-stdin=y,preview0=n,max-io-size=2000\"\n  ],\n  \"output_cap_each\": 2000,\n  \"remote_start\": \"e8399c445a70118d25bf723f02003ec32e44cfd6\",\n  \"wall_s\": 20,\n  \"wire_bytes\": 172,\n  \"wire_input\": \"e0b6dee84351d2b06a551e755937bcda95d9e42210de0207bf39b6f6d681af63\"\n}\nb389038d89e2cc949df8239e6456d9cd4fc5bca6dfa07be15939c29458b74ce6  TERMINAL.json\nTERMINAL.json\n{\n  \"capture_stop_reason\": null,\n  \"certificate\": {\n    \"dual_bound\": \"-450500000000000003978338452103945551/53000000000000000000000000000000000\",\n    \"metrics\": {\n      \"complementarity\": \"267828384351174834371193/50000000000000000000000000000000\",\n      \"feasibility\": \"8927613/5000000000000000\",\n      \"objective_report\": \"31180023756157093/50000000000000000000000000000000\",\n      \"stationarity\": \"2561031/12500000000000000\",\n      \"weak_duality_gap\": \"173562589972486729422573029/53000000000000000000000000000000000\"\n    },\n    \"objective\": \"-425000000163738296180023756157093/50000000000000000000000000000000\",\n    \"status\": \"verified\"\n  },\n  \"engine_process_launched\": true,\n  \"exit\": 0,\n  \"guest_instantiation\": \"unobserved\",\n  \"status\": \"verified\",\n  \"stderr_bytes\": 0,\n  \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n  \"stdout_bytes\": 237,\n  \"stdout_sha256\": \"1ef0a6de6b28035fca5e070fdef1b57e4cd6381259d778b6836b854b7c2b659b\",\n  \"wall_ms\": 349.607\n}\n1ef0a6de6b28035fca5e070fdef1b57e4cd6381259d778b6836b854b7c2b659b  stdout\nstdout\n{\"schema\":\"lx.osqp.mixed-rows.v1\",\"osqp\":\"1.0.0\",\"status\":1,\"iter\":325,\"x\":[1.0000000017866308,1.9999999953863916,1.0000000028280858],\"dual\":[0.99999996063098062,2.0000000369061777,-2.9999999367263661,0,0,0],\"value\":-8.5000000032747653}\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  stderr\nstderr\n{\"verified\": {\"status\": \"verified\", \"objective\": \"-425000000163738296180023756157093/50000000000000000000000000000000\", \"dual_bound\": \"-450500000000000003978338452103945551/53000000000000000000000000000000000\", \"metrics\": {\"feasibility\": \"8927613/5000000000000000\", \"stationarity\": \"2561031/12500000000000000\", \"complementarity\": \"267828384351174834371193/50000000000000000000000000000000\", \"objective_report\": \"31180023756157093/50000000000000000000000000000000\", \"weak_duality_gap\": \"173562589972486729422573029/53000000000000000000000000000000000\"}}, \"row_activity\": [\"4.0000000000011082\", \"-1.0414550E-9\", \"2.9999999982144774\"], \"active_types\": [\"equality\", \"upper\", \"lower\"], \"fields_changed_vs_rejected_output\": [\"schema\"]}\nguest process stopped; runner exit 0\n"
+}
