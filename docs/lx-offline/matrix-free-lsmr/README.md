@@ -27,3 +27,7 @@ node "$gate" --scipy-matrix-free-lsmr "$work/runtime/ode.wasm" "$work/lsmr.zip" 
 ```
 
 Omitting a durable START token performs [zero-instance admission](preflight.json). The scoped ZIP recipe preserves the original LSMR solver member byte-for-byte and replaces only five pinned import/adapter records; there are no duplicate paths and there is no change to the existing base runtime or other profiles. The bounded job caps the aggregate number of sensors and returns parameters, equation and normal residuals, and forward/adjoint probes. The exact rational verifier independently checks the probe vectors and certifies the unanchored and one-iteration outcomes.
+
+## Measured offline acceptance
+
+One public WASI guest ran original SciPy 1.18.1 LSMR through repository MCP. The [terminal](terminal.json) confirms 1.648 s and 179,436,883 of 650,000,000 fuel, normal observed stop and two identical saved-job reads. All four numerical solutions matched the exact rational reference within 5.106e-15; independent forward and adjoint probes matched exactly, and maximum independently recomputed normal residual was 6.101e-14. The unanchored calculation was not represented as solved, and the one-iteration case returned status 7 as expected. No replay or hosted change.
