@@ -6,12 +6,12 @@ The independent verifier requires optimal termination in each case, all lower/up
 
 **Status:** the independent oracle accepted a known mathematically exact feasible reference and rejected a feasible but more expensive cycle move, a fractional flow, wrong cost, and nonoptimal status (10/10 malformed or nonoptimal records refused across both modes). The dual-case launcher passed syntax validation. **No sparse guest has been run.** A host oracle demonstration is not a solver receipt.
 
-Once the pinned compact MILP pair and the public v43 loader and sibling `shim/` tree are recovered, the admission-only step is:
+Once the pinned compact MILP pair and the public v43 loader and sibling `shim/` tree are recovered by the [ODE recovery helper](../../scipy-ode-bdf/RECOVERY.md), the admission-only step is:
 
 ```sh
 node --wasm-max-mem-pages=1536 run_once.mjs \
-  "$PAIR/highs-metered.wasm" "$PAIR/highs-stdlib.zip" "$RECOVERED/site-wasi-runtime.mjs" \
+  "$PAIR/highs-metered.wasm" "$PAIR/highs-stdlib.zip" "$RECOVERED/loader.mjs" \
   "$OUT/fresh-sparse-journal" verify
 ```
 
-Use Node.js 24.24.0. Only when authorized, and with the same nonexistent journal path, replace `verify` by `run`. The launcher uses the unchanged 650,000,000 tick, 96 MiB and one-thread limits. It creates a durable started record before instantiation and a terminal record after the oracle. If only started is present, leave execution status unknown; do not use a fresh journal to replay it.
+Use Node.js 24.24.0. Only when authorized, and with the same nonexistent journal path, replace `verify` by `run`. Use an outer timeout of 20 seconds with a two-second termination grace. The launcher uses the unchanged 650,000,000 tick, 96 MiB and one-thread limits. It creates a durable started record before instantiation and a terminal record after the oracle. If only started is present, leave execution status unknown; do not use a fresh journal to replay it.

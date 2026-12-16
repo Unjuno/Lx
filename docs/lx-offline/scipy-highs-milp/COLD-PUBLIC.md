@@ -4,7 +4,7 @@
 
 ## 1. Recover the Python side
 
-Use the LX checkout containing [the publicly pinned v38 recovery](../scipy-ode-bdf/RECOVERY.md) from commit `2ba790b0ee7a5d9890b75092e748915b4606f599` or later with identical recovery bytes. Use the SciPy 1.18.1 sdist pinned in [public-downloads.json](public-downloads.json). The reference Python ZIP uses Python 3.12.16 with zlib 1.4, and the check rejects any byte difference. This stage builds no native code.
+Use the LX checkout containing [the publicly pinned v38 recovery](../scipy-ode-bdf/RECOVERY.md) from commit `2ba790b0ee7a5d9890b75092e748915b4606f599` or later with identical recovery bytes. Use the SciPy 1.18.1 sdist pinned in [public-downloads.json](public-downloads.json). The reference Python ZIP uses Python 3.12.16 with zlib 1.4, and the check rejects any byte difference. This stage builds no native code. Create the output parent directory first; never replace an existing ZIP.
 
 ```sh
 cd "$LX/docs/lx-offline/scipy-highs-milp"
