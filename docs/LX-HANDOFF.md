@@ -162,6 +162,10 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 - [Complement Naive Bayes](lx-offline/cnb-sklearn161/README.md): original scikit-learn on weighted three-class counts, dense and CSR, both normalization modes. One 3.531-second offline run with 204 independently checked values and two refusals; six held-out samples include empty and unseen-feature inputs.
 - [Combined spectral unmixing](lx-offline/spectral-unmixing/README.md): one ordinary data-only LX project combined authentic SciPy Voigt/Simpson with NumPy eigh to recover known two-line powers (2 and 5 µW). All six cases, including ambiguous and nonphysical cases, independently verified. Same-job recovery read identical; no relaunch.
 
+- [Nonlinear sensor uncertainty](lx-offline/sympy-gaussian-calibration/README.md): exact SymPy moments for two fixed independent Gaussian input fixtures and a zero-scale refusal. Independent Fraction formulas and numerical quadrature agree; this does not certify the discarded general multivariate path.
+- [LightGBM frequency compression](lx-offline/lightgbm-ranking-preflight/FREQUENCY-COMPRESSION.md): six frequency-weighted unique rows and 20 duplicates produced identical scores, leaves and gain on one fixed shallow-regression fixture. Fourfold weights gave fourfold gain; not a guarantee across binning, objectives or leaf-count choices.
+- [Typed median-to-PLS pipeline](lx-offline/typed-pls-sklearn161/README.md): original scikit-learn imputer and calibration in one held-out pipeline. One offline guest matched 60 independent numeric checks and six schema refusals, with fitted artifacts invariant under held-out-only changes. Custom data still requires separate admission.
+
 These are source, recipes and receipts on GitHub; no hosted Sites rollout is implied.
 
 ## Safe recovery
