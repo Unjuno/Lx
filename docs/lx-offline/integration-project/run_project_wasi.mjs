@@ -24,6 +24,7 @@ const runtimePins={
  plot_assets:'empty-test-placeholders-204'
 };
 const profiles={
+ '--joint-fit':{requestID:'public-v38-joint-fit-once',projectSize:10817,expectedProject:'8eef7c5d4c3018881e8419de9c76513606c61dc07575b0f85b154df1d763dc51',expectedInput:'5007ca90b76e6615aac69234ad12732cf0a5f0738809cdff2461cdf98c58f1c6',caseIDs:['joint-relaxation'],tool:'../joint-relaxation/project_tool.py',toolPin:'3526242fbb2e4d57b3364e3abc3cf08e286899c7'},
  integration:{
   requestID:'public-v38-project-integration-once',projectSize:8908,
   expectedProject:'631f9db1d9c55c13d0866b22bbee3a93eba0b6f41363cb9e2b2c86c484ffc7ae',
@@ -46,7 +47,7 @@ const profiles={
   tool:'../thermal-relaxation/project_tool.py',toolPin:'461cfdff58e34e43fba6cd4f3be923d7f9225a6b'},
 };
 const args=process.argv.slice(2);
-const profileMode=['--gaussian-risk','--thermal-fit'].includes(args[0])?args.shift():'integration';
+const profileMode=['--gaussian-risk','--thermal-fit','--joint-fit'].includes(args[0])?args.shift():'integration';
 const {requestID,projectSize,expectedProject,expectedInput,caseIDs,tool,toolPin}=profiles[profileMode];
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const build=hash(JSON.stringify({schema:'lx.offline-project-runtime/v1',workerPins,runtimePins}));
