@@ -1,0 +1,22 @@
+{
+  "archive": "ed91adfd37beb88864d5f6864959e85c33d423a8b3f1378bbbdddf2d86eada2f",
+  "fuel_cap": 650000000,
+  "initial_memory_mib": 40,
+  "input_mode": "pinned-v35-tar",
+  "max_memory_mib": 96,
+  "runner": "250cd85b76bfd0e7e1255e0943b39503a6f26c8918b0ffea62b75450260c8569",
+  "scope": "offline-openpyxl-calibration",
+  "sha256": {
+    "dependencies.zip": "6a1b24f8f32057e10633bc2bc03bd7ff181f437b5dcbb244318a09453e8d264d",
+    "oracle.py": "7a660fd11af3f89218888340ed47d8414395b48b58929864b2698dac617f9a56",
+    "probe.py": "e8159259cf6fa647db62def1a5da49134a318e6c275fedc27e75695539f50855",
+    "project.zip": "a9a1d466598c86129bfea31673bcdcfac14cdc48af336c6d4d4d8d471b80c5a8",
+    "python315-metered.wasm": "fc6351db24627f44399f1565612c1ee4438c9241468026a4c73372dfb347a096",
+    "python315.zip": "ecb7536bb21eaab4a11e80769e33ee4a91b891d0a6e666db33e51cfadb02f1db",
+    "site-wasi-runtime.mjs": "d000e0e974afead7125cbe76add16d98d147260ebcd7d2fd5c8b19a30ee4dbe9"
+  },
+  "state": "pending_or_started",
+  "stderr_cap": 2000,
+  "stdout_cap": 4000,
+  "utc": "2026-12-16T01:59:45.836584+00:00"
+}
