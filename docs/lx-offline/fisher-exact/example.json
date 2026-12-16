@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "cases": [
+    {
+      "id": "legacy-two",
+      "table": [
+        [
+          1,
+          9
+        ],
+        [
+          11,
+          3
+        ]
+      ],
+      "alternative": "two-sided"
+    },
+    {
+      "id": "legacy-less",
+      "table": [
+        [
+          1,
+          9
+        ],
+        [
+          11,
+          3
+        ]
+      ],
+      "alternative": "less"
+    },
+    {
+      "id": "legacy-greater",
+      "table": [
+        [
+          1,
+          9
+        ],
+        [
+          11,
+          3
+        ]
+      ],
+      "alternative": "greater"
+    },
+    {
+      "id": "zero-cross",
+      "table": [
+        [
+          7,
+          0
+        ],
+        [
+          0,
+          11
+        ]
+      ],
+      "alternative": "two-sided"
+    },
+    {
+      "id": "zero-diagonal",
+      "table": [
+        [
+          0,
+          8
+        ],
+        [
+          9,
+          0
+        ]
+      ],
+      "alternative": "two-sided"
+    },
+    {
+      "id": "empty-margin",
+      "table": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "alternative": "two-sided"
+    },
+    {
+      "id": "equal-two-modes",
+      "table": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "alternative": "two-sided"
+    },
+    {
+      "id": "upper-tail",
+      "table": [
+        [
+          10,
+          1
+        ],
+        [
+          2,
+          13
+        ]
+      ],
+      "alternative": "two-sided"
+    }
+  ]
+}
