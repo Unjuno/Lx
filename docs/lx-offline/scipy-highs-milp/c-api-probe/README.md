@@ -15,6 +15,7 @@ SDK="$U/build/tools/wasi-sdk-34.0-x86_64-linux"
 NINJA="$U/build/tools/pylib/bin/ninja"
 "$NINJA" -j1 -C "$B" scipy/optimize/_highspy/libhighs.a
 python3 -BI fixture.py > "$OUT/freight-fixture.h"
+python3 -BI preflight.py "$U" solve_freight.c "$OUT/freight-fixture.h"
 "$SDK/bin/clang" --target=wasm32-wasip1 -O2 -std=c17 \
   -I"$S" -I"$B/subprojects/highs/highs" -I"$OUT" \
   -c solve_freight.c -o "$OUT/solve_freight.o"
@@ -38,3 +39,5 @@ python3 -BI fixture.py --verify "$OUT/stdout.jsonl"
 The independent checker requires every variable/row bound, integer constraint, recomputed objective, and equality to the exact certified optimum. Expected objectives are `18457/21` and `898`; the MILP proof covers all eight masks. C API output has a distinct schema and is never represented as SciPy output.
 
 **Staging checks performed:** pinned SDK syntax-only compilation with warnings as errors passed; generated header SHA-256 `24bba6d4f6a492e2ee1a412922c5e1c2f10c174bd2a4c18af47c10c938668587`. The checker accepted values taken from the two already-verified archived calculations when put into test envelopes, and rejected a tampered fractional MILP variable. These are checker tests, not C API solver results. No change to the existing tested SciPy profile or Sites.
+
+**Retained build-input admission passed without linking:** full ordered thin-archive member identity (176 objects, 8,249,402 bytes), 30 compiler dependencies, six SDK tools/config entries, and all ten SDK linker inputs resolved by `clang++ -###`. A modified fixture header was rejected. The checker does not produce object code or start a solver. A successful cold build still needs its own admission on the rebuilt inputs.
