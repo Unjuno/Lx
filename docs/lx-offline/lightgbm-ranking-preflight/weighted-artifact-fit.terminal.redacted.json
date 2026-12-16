@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "fuel_used": 42595252,
+  "language": "site-wasi-python",
+  "original_terminal_sha256": "53be0bd3c6d214b5f085baf3e9a54586ca56bcead14c706892b9a09898e27757",
+  "python_version": "3.15.2",
+  "reload_started": false,
+  "runtime": "site_worker",
+  "saved_local_mode": "0600",
+  "stderr": "",
+  "stdout": "{\"metrics\":{\"gain\":[135.1999969482422],\"leaves\":[[0],[0],[1],[1]],\"scores\":[2.499999999999998,2.499999999999998,9.0,9.0]},\"model_payload_redacted\":true,\"model_sha256\":\"80e8b8a332b63838d00c69a5c5377d738538e8cb3039fda0e8dc8391c85d6a19\",\"model_size\":493,\"phase\":\"artifact-fit\",\"training_calls\":1}\n",
+  "termination": null
+}
