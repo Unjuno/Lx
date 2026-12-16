@@ -1,0 +1,14 @@
+{
+  "attempt_id": "lx-python-lightgbm-v1-20261216T0131Z",
+  "scope": "Two new objects (binding and inittab), one strict relink; existing CPython/LightGBM objects not recompiled. Original meter only after link success.",
+  "preflight_commit": "d0071b7b06855fd6dac66cec298e5d46304b95a6",
+  "binding_sha256": "46055f40c2ee5e5a3e125fb099e6340df1a8b366a57759b9645e5798397c79d0",
+  "model_gate_sha256": "e9764c4d1b2db0e78305ac9c7cbd8cef95b976482e96feacc6bdfecac1e31abb",
+  "baseline_closure_sha256": "970adf88a2f6df54abe13473b0dd8ac17d80511fe65ec28938a4a8b5eb3e59cd",
+  "existing_booster_object_count": 31,
+  "initial_memory_pages": 640,
+  "max_memory_pages": 1536,
+  "guest_authorized": false,
+  "status": "reserved-before-compiler",
+  "retry": "stop if failed or unknown"
+}

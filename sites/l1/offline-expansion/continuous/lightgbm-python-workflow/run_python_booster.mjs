@@ -143,8 +143,11 @@ if (mode==="preflight") {
       expected_sha256=sha(wanted);
     } else {
       assert.equal(proof.phase,"reload");
-      for (const name of ["trees","gain","splits","score_sha256","leaf_sha256","model_sha256","rmse"])
+      for (const name of ["trees","splits","score_sha256","leaf_sha256","model_sha256","rmse"])
         assert.deepEqual(proof[name],priorProof[name],name);
+      assert.equal(proof.gain.length,priorProof.gain.length);
+      assert(proof.gain.every((a,i)=>Math.abs(a-priorProof.gain[i])<=
+        Math.max(1e-8,1e-5*Math.max(Math.abs(a),Math.abs(priorProof.gain[i])))));
     }
     const terminal={...admission,stage:mode,status:"PASS",expected_sha256,proof,elapsed_ms,
       stdout_bytes:Buffer.byteLength(r.stdout),stdout_sha256:sha(r.stdout),fuel,fuel_used:r.fuel_used,stop_observed:true};

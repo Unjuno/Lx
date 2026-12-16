@@ -32,7 +32,12 @@ proof = {"phase":"reload","trees":lgb.num_trees(b),"gain":lgb.feature_importance
          "model_sha256":hashlib.sha256(model).hexdigest(),
          "rmse":math.sqrt(math.fsum((a-y)**2 for a,y in zip(score,held_y))/len(held))}
 for key,value in proof.items():
-    if key != "phase":
+    if key == "gain":
+        # Upstream model text rounds individual float32 split gains.
+        assert len(value) == len(receipt[key])
+        assert all(math.isclose(a,b,rel_tol=1e-5,abs_tol=1e-8)
+                   for a,b in zip(value,receipt[key]))
+    elif key != "phase":
         assert value == receipt[key], key
 assert lgb.model_to_string(b)  # Output is valid; exact persisted inputs and predictions are pinned above.
 print(json.dumps(proof,separators=(",",":")))
