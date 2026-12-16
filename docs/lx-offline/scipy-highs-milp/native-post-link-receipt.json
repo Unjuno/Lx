@@ -1,0 +1,56 @@
+{
+  "state": "built-validated-no-guest",
+  "link_attempts": 1,
+  "additional_links": 0,
+  "guests": 0,
+  "utc": "2026-12-16T00:41:04.918593+00:00",
+  "predecessor_receipt_sha256": "e1868bf55b5545988b09e3b143f9a7ee5b94cf4c9377850e376ff8767b74728b",
+  "stripped": {
+    "bytes": 38716953,
+    "sha256": "75a0c8e47fe40cf901c748c713dca3497abe47bdf34f3562e9809e5ddcc9373a"
+  },
+  "optimization_flags": [
+    "-Oz",
+    "--enable-mutable-globals",
+    "--enable-sign-ext",
+    "--enable-reference-types",
+    "--enable-exception-handling",
+    "--enable-bulk-memory",
+    "--enable-bulk-memory-opt",
+    "--enable-multivalue",
+    "--enable-nontrapping-float-to-int",
+    "--enable-simd"
+  ],
+  "optimized": {
+    "bytes": 31469072,
+    "sha256": "579f852342b8cf55acacea0c77811248c252243831b52878225988f5fa3920c0"
+  },
+  "instrumentation": [
+    32755,
+    70176
+  ],
+  "metered": {
+    "bytes": 31880986,
+    "sha256": "7109a7980aa3450683b28132254628c9957e6d28a7665448d95e8204692a07b6"
+  },
+  "abi": {
+    "import_count": 42,
+    "exact_donor_imports": true,
+    "memory_max_mib": 96,
+    "export_names": [
+      [
+        "func",
+        "_start"
+      ],
+      [
+        "global",
+        "__l1_remaining"
+      ],
+      [
+        "memory",
+        "memory"
+      ]
+    ]
+  },
+  "ended_utc": "2026-12-16T00:44:58.186783+00:00"
+}

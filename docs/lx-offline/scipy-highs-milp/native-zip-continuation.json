@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "scope": "offline-retained-workbench-rebuild-continuation",
+  "state": "built-validated-no-guest",
+  "utc": "2026-12-16T01:40:49.575123+00:00",
+  "native_started_sha256": "14e6288caf7e5da9968e31c2b7ca3e16344ffe50c7c73afbbff152574566062d",
+  "native_terminal_sha256": "d42642fbd7c951b603e5b8684ce0967f259aa0fe62975e4a4a5f2077aeceedbf",
+  "native_result": "exact final WASM passed before ZIP output write; source workspace reached capacity",
+  "partial_zip_sha256": "9e3d830890d392b27ced12f9db7e2ad9251183b90aebbe469e20f2b636deba4b",
+  "partial_zip_bytes": 10485760,
+  "native_links": 1,
+  "additional_native_links": 0,
+  "guest_instances": 0,
+  "wasm_sha256": "7109a7980aa3450683b28132254628c9957e6d28a7665448d95e8204692a07b6",
+  "wasm_bytes": 31880986,
+  "zip_sha256": "94cc47c737de59e47c282ef0dfd2e9670de01b0641a39cb283cf980c63b8b0ff",
+  "zip_bytes": 15134095,
+  "exact_donor_imports": true,
+  "memory_max_mib": 96
+}
