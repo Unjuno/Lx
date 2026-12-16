@@ -61,6 +61,11 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 - [SciPy SOS filter response](lx-offline/sos-response/README.md): original response functions and 45 independently checked complex samples, including a repeated near-unit pole. One 2.272-second offline guest; not a whole scipy.signal port.
 - [ASE POSCAR blocked evidence](lx-offline/ase-poscar-project/README.md): the source and independent target are staged, but two execution attempts and one diagnostic exposed a missing distribution metadata file. The genuine-wheel recovery recipe is unexecuted. This is not an ASE POSCAR runtime pass.
 
+- [Portable GaussianNB](lx-offline/sklearn161-numeric-model/README.md): two distinct offline jobs trained and predicted using a strict 279-byte numeric artifact, no pickle or training rows in predict. All 24 probabilities matched and independent max error was 6.66e−16. Only the scoped estimator schema is supported.
+- [ASE Morse](lx-offline/ase-morse-project/README.md): six dimer distances verify energies, signed force pairs, switch region and exact cutoff zero. Initial scalar serialization failure and corrected 3.205-second passing guest are retained separately.
+- [Typed compressed NPZ](lx-offline/numpy-typed-npz-observations/README.md): NumPy numeric data with pickle disabled; independently verified mixed endianness, Unicode, units, timestamp order and real zero versus missing or absent in one 1.819-second guest.
+- [SciPy FIR](lx-offline/fir-filter/README.md): original scalar-denominator filtering; samples and every chunk boundary state tested exactly in one 2.213-second guest, plus six frequency cross-checks. No IIR claim.
+
 These are source, recipes and receipts on GitHub; no hosted Sites rollout is implied.
 
 ## Safe recovery
