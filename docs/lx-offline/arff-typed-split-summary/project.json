@@ -1,0 +1,10 @@
+{
+  "bytes": 9935,
+  "members": {
+    "job.py": "24b3a600e3c8388d3938a76e9348e15d705cc8625e80a92f6177d21cd263b546",
+    "scipy-license.txt": "221e59f5e910fd7f94e44f0dac77436a11338c285c6346232e4a850a50da0e94",
+    "source.txt": "57d77ad413e6a237c892c7ae68ca8341b5f69be405cc5dde2fa5e48ee0806b66",
+    "stream_arff.py": "924281a6b06b1b74a1cad51645c379fcfce9cebf7e974c269a987ea2e160e3e9"
+  },
+  "sha256": "2476d6694ae886c8a9b0d4082bcc4722ccad0f0923de8c3f92e44da51da095bc"
+}
