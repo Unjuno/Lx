@@ -1,0 +1,66 @@
+{
+  "host": "1.17.0",
+  "function": "scipy.stats._stats_py",
+  "guest_instances": 0,
+  "cases": {
+    "three-tied": {
+      "state": "verified",
+      "tie": "5/7",
+      "ranks": [
+        "6",
+        "18",
+        "12"
+      ],
+      "h": "7",
+      "p": 0.0301973834223185,
+      "max_error": 0
+    },
+    "unbalanced": {
+      "state": "verified",
+      "tie": "107/110",
+      "ranks": [
+        "17",
+        "11",
+        "38"
+      ],
+      "h": "511/214",
+      "p": 0.3030294651004236,
+      "max_error": 4.884981308350689e-15
+    },
+    "all-tied": {
+      "state": "undefined",
+      "tie": "0",
+      "ranks": [
+        "6",
+        "6",
+        "3"
+      ]
+    },
+    "two-groups": {
+      "state": "verified",
+      "tie": "51/56",
+      "ranks": [
+        "11",
+        "17"
+      ],
+      "h": "175/51",
+      "p": 0.06396891699082888,
+      "max_error": 3.552713678800501e-15
+    },
+    "identical": {
+      "state": "verified",
+      "tie": "9/10",
+      "ranks": [
+        "15",
+        "15",
+        "15"
+      ],
+      "h": "0",
+      "p": 1,
+      "max_error": 0
+    }
+  },
+  "stress_count": 96,
+  "stress_max_error": 1.2656542480726785e-14,
+  "permutation_invariant": true
+}

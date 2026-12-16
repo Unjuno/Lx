@@ -24,6 +24,7 @@ const runtimePins={
  plot_assets:'empty-test-placeholders-204'
 };
 const profiles={
+ '--scipy-kruskal':{requestID:'public-v38-kruskal-once',projectSize:4692,expectedProject:'6be1410ed7a63b534f8adc02aaa5d5a66e5f0bc27cf30a507bcecdbd26f98c92',expectedInput:'64a1b03b1618b680240818323782ab58b133d7a8d9a0bb586574ddb722f447a4',caseIDs:["three-tied","unbalanced","all-tied","two-groups","identical"],tool:'../kruskal-wallis/project_tool.py',toolPin:'4d7d6ac53062b740e070f2f74b7aa690d453a4a9'},
  '--scipy-logrank':{requestID:'public-v38-logrank-once',projectSize:6857,expectedProject:'c476d441e8a6bf7b521c5e5e7a1c8c416dbea9b32abb5fd2e06600b494e2ef34',expectedInput:'29b7f23920981d6fbd77a905a91549b4e715034a52010da188c75047754cd595',caseIDs:["ties","less","greater","swapped","identical","all-censored","zero-overlap"],tool:'../logrank/project_tool.py',toolPin:'f4915fd9e9ad43a592f2da2020821de075eed320'},
  '--scipy-kaplan-meier':{requestID:'public-v38-km-once',projectSize:5138,expectedProject:'d4cd6639c78985eb07057f6712809edfa47dd4e65d0a539939437ccd4169bd2f',expectedInput:'62bf09c2e084be64fbaa60c2015abfc199a4af258e591fe7ea954a470a3e3e73',caseIDs:["ties","all-censored","simultaneous-final-events","uncensored"],tool:'../kaplan-meier/project_tool.py',toolPin:'01c28f8984f78225491f801b76f5eac7a109b2fb'},
  '--scipy-fisher-exact':{requestID:'public-v38-fisher-exact-once',projectSize:5059,expectedProject:'1c98187f97aadc306ca70a6100c48635194f25b2be0c0ff1477c3722b4d0dfd2',expectedInput:'96e5316ddcceeb5114095956bbbc275bb8dc306fa4aef50e4ed41c065ae16cc2',caseIDs:["legacy-two","legacy-less","legacy-greater","zero-cross","zero-diagonal","empty-margin","equal-two-modes","upper-tail"],tool:'../fisher-exact/project_tool.py',toolPin:'0c503fb1b84db452b9b174b5fa237e55fac9c8cf'},
@@ -58,7 +59,7 @@ const profiles={
   tool:'../thermal-relaxation/project_tool.py',toolPin:'461cfdff58e34e43fba6cd4f3be923d7f9225a6b'},
 };
 const args=process.argv.slice(2);
-const profileMode=['--gaussian-risk','--thermal-fit','--joint-fit','--joint-compatibility','--robust-fit','--ode-calibration','--stiff-forecast','--stiff-restart-a','--stiff-restart-b','--mean-coverage','--scipy-binomtest','--scipy-fisher-exact','--scipy-kaplan-meier','--scipy-logrank'].includes(args[0])?args.shift():'integration';
+const profileMode=['--gaussian-risk','--thermal-fit','--joint-fit','--joint-compatibility','--robust-fit','--ode-calibration','--stiff-forecast','--stiff-restart-a','--stiff-restart-b','--mean-coverage','--scipy-binomtest','--scipy-fisher-exact','--scipy-kaplan-meier','--scipy-logrank','--scipy-kruskal'].includes(args[0])?args.shift():'integration';
 const {requestID,projectSize,expectedProject,expectedInput,caseIDs,tool,toolPin}=profiles[profileMode];
 const hash=b=>createHash('sha256').update(b).digest('hex');
 if(['--ode-calibration','--stiff-forecast','--stiff-restart-a','--stiff-restart-b'].includes(profileMode))runtimePins.stdlib='ecb7536bb21eaab4a11e80769e33ee4a91b891d0a6e666db33e51cfadb02f1db';
@@ -66,6 +67,7 @@ if(profileMode==='--scipy-binomtest')runtimePins.stdlib='82d2c2a1c1dacf6538ac143
 if(profileMode==='--scipy-fisher-exact')runtimePins.stdlib='a669482d2382e4b2c33079734090c13de585bdc2710f98e7bd43b3bfd97afff3';
 if(profileMode==='--scipy-kaplan-meier')runtimePins.stdlib='ae5bf1c18b5e4f40712110b4c10d9a3854a0dade6a362caec8dae019148c4eb7';
 if(profileMode==='--scipy-logrank')runtimePins.stdlib='59007a00d8841826546a37cbbd0374b8f01ccc17a55a9e4c6b7fb5dda927b987';
+if(profileMode==='--scipy-kruskal')runtimePins.stdlib='bf12d10fe01c1b8b55d4f623a4b30c03a1ff5f73e20e5346b7a473c26fe4714a';
 const build=hash(JSON.stringify({schema:'lx.offline-project-runtime/v1',workerPins,runtimePins}));
 if(args.length===1 && args[0]==='--runtime-build'){console.log(build);process.exit(0);}
 assert.ok(args.length===4 || args.length===5,
@@ -91,7 +93,7 @@ function gitBlob(p){
  return createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 }
 for(const [f,expected] of Object.entries(workerPins))assert.equal(gitBlob(path.join(base,f)),expected,f);
-const wasm=pin(wamPath,27543386,runtimePins.wasm),zip=pin(zipPath,profileMode==='--scipy-logrank'?14978094:profileMode==='--scipy-kaplan-meier'?14968017:profileMode==='--scipy-fisher-exact'?14945915:profileMode==='--scipy-binomtest'?15039636:['--ode-calibration','--stiff-forecast','--stiff-restart-a','--stiff-restart-b'].includes(profileMode)?15114028:14993179,runtimePins.stdlib);
+const wasm=pin(wamPath,27543386,runtimePins.wasm),zip=pin(zipPath,profileMode==='--scipy-kruskal'?14976311:profileMode==='--scipy-logrank'?14978094:profileMode==='--scipy-kaplan-meier'?14968017:profileMode==='--scipy-fisher-exact'?14945915:profileMode==='--scipy-binomtest'?15039636:['--ode-calibration','--stiff-forecast','--stiff-restart-a','--stiff-restart-b'].includes(profileMode)?15114028:14993179,runtimePins.stdlib);
 pin(loaderPath,6570,runtimePins.loader);
 const shim=path.join(path.dirname(loaderPath),'shim');
 const shimDist=path.join(shim,'dist');

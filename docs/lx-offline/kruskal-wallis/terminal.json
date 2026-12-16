@@ -1,0 +1,228 @@
+{
+  "schema": "lx.offline-project-acceptance/v1",
+  "scope": "in-process repository MCP and simulated object store; actual public WASI only when run; no hosted Site",
+  "protocol_commit": "9d07b010bd58ea7a81d6006998e2fec49fd75abf",
+  "worker_pins": {
+    "worker.mjs": "b7293e9470971170710651394166d3b1ef80f15b",
+    "research-runner.mjs": "5a2ca35d190e61d9385049b56418bf37aaa7e796",
+    "project-bundle.mjs": "64b2416507a6db201eaa811ab50c342051018964",
+    "runner-diagnostics.mjs": "e1d1452d27dd285dbd70e6bb5a35ab91ea500957",
+    "multipart-probe.mjs": "a01107eb92424b730104ed2729943304d2936b3c",
+    "numeric.mjs": "cda108658289051c0929ebbe7898126f150523fe",
+    "l1-script.mjs": "8a0149082a4815a9cb26d43472c881990e36078b",
+    "transfer-session.mjs": "5c8689561d7e5fbf693588a05bd2fb1a28fe59ec"
+  },
+  "runtime_pins": {
+    "wasm": "fc6351db24627f44399f1565612c1ee4438c9241468026a4c73372dfb347a096",
+    "stdlib": "bf12d10fe01c1b8b55d4f623a4b30c03a1ff5f73e20e5346b7a473c26fe4714a",
+    "loader": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5",
+    "shim_dist": "699778ae49064945dae446582301c8b2b619b0dd1051fc2a3442506b70a8fea9",
+    "shim_package": "4025e157abfadd44037158899001a4ea0407651c2ee9c8a9f51d5c9d0ecf613c",
+    "plot_assets": "empty-test-placeholders-204"
+  },
+  "runtime_build": "071e60bda1e5015b7978433b2b22e4aa05384a27be87e07a05842bc029ca5fe6",
+  "node": "v24.24.0",
+  "profile": {
+    "case_ids": [
+      "three-tied",
+      "unbalanced",
+      "all-tied",
+      "two-groups",
+      "identical"
+    ],
+    "entry_module": "lx_integration_entry",
+    "entry_sha256": "513ed9305222953c94c9fc324135dc95c5bd529ebe496385481054c6d63552b7",
+    "input_bytes": 1152,
+    "input_sha256": "64a1b03b1618b680240818323782ab58b133d7a8d9a0bb586574ddb722f447a4",
+    "oracle_sha256": "660c85ce30609355becbffb17fa5b84898ab2bd8a4950bdfab941f644aa7fa57",
+    "project_bytes": 4692,
+    "project_id": "6be1410ed7a63b534f8adc02aaa5d5a66e5f0bc27cf30a507bcecdbd26f98c92",
+    "request_id": "public-v38-kruskal-once",
+    "runtime_build": "071e60bda1e5015b7978433b2b22e4aa05384a27be87e07a05842bc029ca5fe6",
+    "schema": "lx.parameterized-project/v1",
+    "workload_sha256": "4a74d54bea578d7da04dfa39afa4326c2552b8eec71c4c035eae0093dd673339"
+  },
+  "memory_initial_mib": 40,
+  "memory_max_mib": 96,
+  "fuel_cap": 650000000,
+  "stdout_cap": 4000,
+  "stderr_cap": 2000,
+  "state": "terminal",
+  "start_commit": "405e1b9032359ea2f6a2a7b84cc1d4863b906058",
+  "verified": true,
+  "utc": "2026-12-16T05:34:48.728Z",
+  "instances": 1,
+  "callbacks": 1,
+  "claims": 1,
+  "terminal_writes": 1,
+  "repeat_read_identical": true,
+  "guest_elapsed_ms": 2518.439754,
+  "accepted": {
+    "site": "L1",
+    "job_id": "d882e3393a254ec69541359ff5007609",
+    "state": "queued",
+    "submitted_at": 1797399286123,
+    "execution_manifest": {
+      "schema": "l1.execution/v1",
+      "runtime": "site-wasi-python",
+      "runtime_build": "071e60bda1e5015b7978433b2b22e4aa05384a27be87e07a05842bc029ca5fe6",
+      "request_fingerprint": "ea0879808e6aebf50c62d628d8304754462496c54e4a32281400805539c505ad",
+      "source_sha256": "d601237e12a652d6c0e2cd9d7b77e7e1c2b569ec493ece7af867d9cc3e4b2946",
+      "source_bytes": 1599,
+      "file_versions": [],
+      "project": {
+        "project_id": "6be1410ed7a63b534f8adc02aaa5d5a66e5f0bc27cf30a507bcecdbd26f98c92",
+        "entry_module": "lx_integration_entry",
+        "argv": []
+      },
+      "python_version": "3.15.2",
+      "abi": "wasi_snapshot_preview1",
+      "limits": {
+        "fuel": 650000000,
+        "guest_linear_memory_bytes": 100663296,
+        "stdout_bytes": 4000,
+        "stderr_bytes": 2000
+      }
+    },
+    "language": "site-wasi-python",
+    "dispatch": "wait_until"
+  },
+  "result": {
+    "site": "L1",
+    "job_id": "d882e3393a254ec69541359ff5007609",
+    "state": "succeeded",
+    "submitted_at": 1797399286123,
+    "attempt_id": "6ff4a88be1ae47ff8dedfab3c7ceffaa",
+    "start_committed_at": 1797399286124,
+    "stop_observed": true,
+    "execution_manifest": {
+      "schema": "l1.execution/v1",
+      "runtime": "site-wasi-python",
+      "runtime_build": "071e60bda1e5015b7978433b2b22e4aa05384a27be87e07a05842bc029ca5fe6",
+      "request_fingerprint": "ea0879808e6aebf50c62d628d8304754462496c54e4a32281400805539c505ad",
+      "source_sha256": "d601237e12a652d6c0e2cd9d7b77e7e1c2b569ec493ece7af867d9cc3e4b2946",
+      "source_bytes": 1599,
+      "file_versions": [],
+      "project": {
+        "project_id": "6be1410ed7a63b534f8adc02aaa5d5a66e5f0bc27cf30a507bcecdbd26f98c92",
+        "entry_module": "lx_integration_entry",
+        "argv": []
+      },
+      "python_version": "3.15.2",
+      "abi": "wasi_snapshot_preview1",
+      "limits": {
+        "fuel": 650000000,
+        "guest_linear_memory_bytes": 100663296,
+        "stdout_bytes": 4000,
+        "stderr_bytes": 2000
+      }
+    },
+    "started_at": 1797399286125,
+    "finished_at": 1797399288646,
+    "language": "site-wasi-python",
+    "result": {
+      "exit_code": 0,
+      "stdout": "{\"api_module\": \"scipy.stats._stats_py\", \"cases\": [{\"h\": 7.0, \"id\": \"three-tied\", \"pvalue\": 0.0301973834223185, \"state\": \"ok\"}, {\"h\": 2.3878504672897245, \"id\": \"unbalanced\", \"pvalue\": 0.3030294651004228, \"state\": \"ok\"}, {\"h\": null, \"id\": \"all-tied\", \"pvalue\": null, \"state\": \"undefined\"}, {\"h\": 3.431372549019604, \"id\": \"two-groups\", \"pvalue\": 0.06396891699082903, \"state\": \"ok\"}, {\"h\": 0.0, \"id\": \"identical\", \"pvalue\": 1.0, \"state\": \"ok\"}], \"input_sha256\": \"64a1b03b1618b680240818323782ab58b133d7a8d9a0bb586574ddb722f447a4\", \"outcome\": \"passed\", \"schema\": 1, \"scipy\": \"1.18.1\"}\n",
+      "stderr": "",
+      "termination": null,
+      "fuel_used": 333235976,
+      "language": "site-wasi-python",
+      "runtime": "site_worker",
+      "python_version": "3.15.2"
+    }
+  },
+  "receipt": {
+    "job_id": "d882e3393a254ec69541359ff5007609",
+    "attempt_id": "6ff4a88be1ae47ff8dedfab3c7ceffaa",
+    "stop_observed": true,
+    "finished_at": 1797399288646,
+    "outcome": {
+      "state": "succeeded",
+      "result": {
+        "exit_code": 0,
+        "stdout": "{\"api_module\": \"scipy.stats._stats_py\", \"cases\": [{\"h\": 7.0, \"id\": \"three-tied\", \"pvalue\": 0.0301973834223185, \"state\": \"ok\"}, {\"h\": 2.3878504672897245, \"id\": \"unbalanced\", \"pvalue\": 0.3030294651004228, \"state\": \"ok\"}, {\"h\": null, \"id\": \"all-tied\", \"pvalue\": null, \"state\": \"undefined\"}, {\"h\": 3.431372549019604, \"id\": \"two-groups\", \"pvalue\": 0.06396891699082903, \"state\": \"ok\"}, {\"h\": 0.0, \"id\": \"identical\", \"pvalue\": 1.0, \"state\": \"ok\"}], \"input_sha256\": \"64a1b03b1618b680240818323782ab58b133d7a8d9a0bb586574ddb722f447a4\", \"outcome\": \"passed\", \"schema\": 1, \"scipy\": \"1.18.1\"}\n",
+        "stderr": "",
+        "termination": null,
+        "fuel_used": 333235976,
+        "language": "site-wasi-python",
+        "runtime": "site_worker",
+        "python_version": "3.15.2"
+      }
+    }
+  },
+  "certificate": {
+    "certificate": {
+      "cases": [
+        {
+          "h": "7",
+          "id": "three-tied",
+          "max_error": 0,
+          "p": 0.0301973834223185,
+          "ranks": [
+            "6",
+            "18",
+            "12"
+          ],
+          "state": "verified",
+          "tie": "5/7"
+        },
+        {
+          "h": "511/214",
+          "id": "unbalanced",
+          "max_error": 4.884981308350689e-15,
+          "p": 0.3030294651004236,
+          "ranks": [
+            "17",
+            "11",
+            "38"
+          ],
+          "state": "verified",
+          "tie": "107/110"
+        },
+        {
+          "id": "all-tied",
+          "ranks": [
+            "6",
+            "6",
+            "3"
+          ],
+          "state": "undefined",
+          "tie": "0"
+        },
+        {
+          "h": "175/51",
+          "id": "two-groups",
+          "max_error": 3.552713678800501e-15,
+          "p": 0.06396891699082888,
+          "ranks": [
+            "11",
+            "17"
+          ],
+          "state": "verified",
+          "tie": "51/56"
+        },
+        {
+          "h": "0",
+          "id": "identical",
+          "max_error": 0,
+          "p": 1,
+          "ranks": [
+            "15",
+            "15",
+            "15"
+          ],
+          "state": "verified",
+          "tie": "9/10"
+        }
+      ],
+      "scipy": "1.18.1"
+    },
+    "fuel_used": 333235976,
+    "input_sha256": "64a1b03b1618b680240818323782ab58b133d7a8d9a0bb586574ddb722f447a4",
+    "job_id": "d882e3393a254ec69541359ff5007609",
+    "project_id": "6be1410ed7a63b534f8adc02aaa5d5a66e5f0bc27cf30a507bcecdbd26f98c92",
+    "request_fingerprint": "ea0879808e6aebf50c62d628d8304754462496c54e4a32281400805539c505ad",
+    "runtime_build": "071e60bda1e5015b7978433b2b22e4aa05384a27be87e07a05842bc029ca5fe6",
+    "stdout_sha256": "f07024d11a918115732696c18e2f54be4d23e6aab8cd3af43d11cefa075087da"
+  }
+}
