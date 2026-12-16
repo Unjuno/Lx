@@ -1,0 +1,55 @@
+{
+  "state": "observed-stop-success",
+  "start": "5dbfddaefcd7637993f441a2ca38de1ed0659f2f",
+  "fit_terminal": "36d65676f0a0db27cd0fb591226bcba5b31da289",
+  "phase": "reload",
+  "terminal_sha256": "bd7d53dfb774dced4d16fc1a286220af85e2c6abd495ba715c71c38e8360d3a3",
+  "exit_code": 0,
+  "fuel_used": 44733185,
+  "memory_bytes": 100663296,
+  "training_calls": 0,
+  "independent_oracle": true,
+  "exact_fit_result_equality": true,
+  "results": {
+    "merged": {
+      "leaves": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "ndcg_heldout": [
+        0.6309297535714575,
+        0.6309297535714575,
+        0.7098097413968655
+      ],
+      "scores": [
+        0.7590166107719611,
+        -0.7073318187183188
+      ],
+      "sha256": "84514214135089d3c2083b2e5b03670c482795ecced1bff8441ccfa17f0d4031"
+    },
+    "pairs": {
+      "leaves": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "ndcg_heldout": [
+        1,
+        1,
+        1
+      ],
+      "scores": [
+        -0.7589961876482646,
+        0.7589961876482646
+      ],
+      "sha256": "b9fd95f5796e316589b7022319ebd296c4cb9f61ebe73a1ef9f0a360794f2120"
+    }
+  }
+}
