@@ -24,6 +24,7 @@ const runtimePins={
  plot_assets:'empty-test-placeholders-204'
 };
 const profiles={
+ '--joint-compatibility':{requestID:'public-v38-compat-once',projectSize:17136,expectedProject:'4969ea2b29252326d942c99876dace4801a432c966de74f959c90534abbf21ef',expectedInput:'a3b344ed390120b0aa0a45c287523db4a82fb503f63acf46681cf352fb00faf5',caseIDs:['joint-relaxation'],tool:'../joint-compatibility/project_tool.py',toolPin:'adf44e389f9ec9d138fcb4ab8dd763a3a536cf7f'},
  '--joint-fit':{requestID:'public-v38-joint-fit-once',projectSize:10817,expectedProject:'8eef7c5d4c3018881e8419de9c76513606c61dc07575b0f85b154df1d763dc51',expectedInput:'5007ca90b76e6615aac69234ad12732cf0a5f0738809cdff2461cdf98c58f1c6',caseIDs:['joint-relaxation'],tool:'../joint-relaxation/project_tool.py',toolPin:'3526242fbb2e4d57b3364e3abc3cf08e286899c7'},
  integration:{
   requestID:'public-v38-project-integration-once',projectSize:8908,
@@ -47,7 +48,7 @@ const profiles={
   tool:'../thermal-relaxation/project_tool.py',toolPin:'461cfdff58e34e43fba6cd4f3be923d7f9225a6b'},
 };
 const args=process.argv.slice(2);
-const profileMode=['--gaussian-risk','--thermal-fit','--joint-fit'].includes(args[0])?args.shift():'integration';
+const profileMode=['--gaussian-risk','--thermal-fit','--joint-fit','--joint-compatibility'].includes(args[0])?args.shift():'integration';
 const {requestID,projectSize,expectedProject,expectedInput,caseIDs,tool,toolPin}=profiles[profileMode];
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const build=hash(JSON.stringify({schema:'lx.offline-project-runtime/v1',workerPins,runtimePins}));
@@ -83,7 +84,7 @@ assert.equal(hash(JSON.stringify(fs.readdirSync(shimDist).sort().map(name=>[name
 pin(path.join(shim,'package.json'),1373,runtimePins.shim_package);
 const project=pin(path.join(dir,'project.zip'),projectSize,expectedProject);
 const prepared=JSON.parse(read(path.join(dir,'manifest.json'),16384));
-const upload=JSON.parse(read(path.join(dir,'dataset-put.args.json'),16384));
+const upload=JSON.parse(read(path.join(dir,'dataset-put.args.json'),4*Math.ceil(projectSize/3)+1024));
 const submit=JSON.parse(read(path.join(dir,'project-run.args.json'),4096));
 assert.equal(prepared.project_id,expectedProject);
 assert.equal(prepared.input_sha256,expectedInput);
