@@ -37,6 +37,11 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 - [pandas reconciliation to XLSX](lx-offline/pandas-reconciliation-xlsx/README.md): one guest produced a complete XLSX; the same output, not a replay, independently verified 110 cell positions with typed blanks, zero, false, UTC text and conflicts. The first verifier's import failure remains in the original receipt.
 - [UMAP → HDBSCAN user data](lx-offline/umap-057/USER-JOBS.md): fixed dense layout with 16–96 distinct numeric rows and 1–6 features; labels optional. One 60×4 example ran in 3.351 seconds and all 1,770 pair assignments matched independent verification. No arbitrary UMAP settings or general accuracy guarantee.
 
+- [SciPy 2×2 Fisher exact test](lx-offline/fisher-exact/README.md): legacy two-sided p = 41/14858; eight cases certified from one 2.482-second offline run. The original harness and the repaired host-only certification are retained separately.
+- [OME-TIFF lossless ROI](lx-offline/ome-tiff-roi/README.md): 48 UInt16 pixels across four time/channel planes, with metadata and independent exact bytes checked, in one 2.639-second offline run.
+- [scikit-learn Gaussian process](lx-offline/gpr-161/README.md): genuine upstream estimator and fixed RBF, bounded distance adapter; independent five-query posterior (including 25 covariance entries) and likelihood in 3.502 seconds. No optimizer or full sklearn distribution.
+- [ASE Ar₂ Lennard-Jones](lx-offline/ase-argon-project/README.md): official ASE 3.25.0 and genuine cKDTree, two exact structure readbacks and independently matched energy/forces in one passing 3.015-second offline run. Two failed attempts are retained; Cu/EMT is not yet certified.
+
 These are source, recipes and receipts on GitHub; no hosted Sites rollout is implied.
 
 ## Safe recovery
