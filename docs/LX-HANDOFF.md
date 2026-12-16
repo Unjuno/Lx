@@ -159,6 +159,9 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 - [SCS power cone](lx-offline/scs-power-cone/README.md): original direct SCS capacity optimization with expected exact solution 8. One standalone 218.255 ms offline run with signed primal and dual cone constraints and an independent residual certificate.
 - [LightGBM operating threshold](lx-offline/lightgbm-ranking-preflight/BINARY-OPERATING-THRESHOLDS.md): original binary boosting across one and three rounds. Held-out probabilities, confusion counts, losses and same-guest reload match independent checks on a fixed synthetic fixture; not a recommendation or generalization guarantee.
 
+- [Complement Naive Bayes](lx-offline/cnb-sklearn161/README.md): original scikit-learn on weighted three-class counts, dense and CSR, both normalization modes. One 3.531-second offline run with 204 independently checked values and two refusals; six held-out samples include empty and unseen-feature inputs.
+- [Combined spectral unmixing](lx-offline/spectral-unmixing/README.md): one ordinary data-only LX project combined authentic SciPy Voigt/Simpson with NumPy eigh to recover known two-line powers (2 and 5 µW). All six cases, including ambiguous and nonphysical cases, independently verified. Same-job recovery read identical; no relaunch.
+
 These are source, recipes and receipts on GitHub; no hosted Sites rollout is implied.
 
 ## Safe recovery
