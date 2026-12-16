@@ -1,0 +1,59 @@
+{
+  "host_variants": 64,
+  "pinned": {
+    "bytes": 204,
+    "calibrated_imag_col_major": [
+      1.0,
+      0.125,
+      0.0,
+      -2.5,
+      -2.0,
+      8.0
+    ],
+    "calibrated_real_col_major": [
+      0.5,
+      -0.25,
+      -3.75,
+      0.0,
+      1.0,
+      6.0
+    ],
+    "energy_exact": [
+      "85/64",
+      "325/16",
+      "105"
+    ],
+    "gain_col_major": [
+      0.5,
+      1.25,
+      2.0
+    ],
+    "mat_sha256": "8ddfa788a9e2951873129adcecc846899a0b9a9fa7c6ca4f01b21daa3907900a",
+    "output_types": {
+      "energy": 0,
+      "gain": 1,
+      "signal_cal": 1,
+      "tags": 3
+    },
+    "records": [
+      "tags",
+      "gain",
+      "signal_cal",
+      "energy"
+    ],
+    "signal_shape": [
+      2,
+      3
+    ],
+    "tags_col_major": [
+      -4,
+      32767,
+      0,
+      -32768,
+      19,
+      5
+    ]
+  },
+  "refused": 12,
+  "signal_cells": 1084
+}
