@@ -1,0 +1,17 @@
+{
+  "scope": "lx_project_sklearn161_probability_calibration",
+  "stage": "authorized_dispatch_intent_not_execution",
+  "synthetic": true,
+  "guest_count": 0,
+  "maximum_dispatches": 1,
+  "no_replay": true,
+  "hosted": false,
+  "memory_floor_bytes": 3221225472,
+  "scratch_floor_bytes": 536870912,
+  "admission_sha256": "9087d97b61d9da67d8b8890acaeac463f30bccb61003d8bb01507c91bc32b97d",
+  "input_sha256": "b4ac0ea20efe528ad638fce29ca1f65cda51b91134b6aabeb1841d3682657712",
+  "project_sha256": "878ae27e4ec412c5b4008c9c6988c61da0cadfd773678d19d4119b780c839752",
+  "wasm_sha256": "5d2b525eb6ec60ec7263447df6faa4b29b3d5e954d9b11d55a59bb0bfffa4122",
+  "runner_sha256": "fa2cc219787cf72dbda9068dd8ed1b9b229a1e6faabf5e623a7a2dbe58c53e58",
+  "fuel_cap": 650000000
+}
