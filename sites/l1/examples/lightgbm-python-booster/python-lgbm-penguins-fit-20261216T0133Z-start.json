@@ -1,0 +1,19 @@
+{
+  "attempt_id": "lx-python-lgbm-realfit-20261216T0133Z",
+  "scope": "One offline archived-LX Python guest. Compare original two C API baselines, fit real numeric tabular Penguins data, preserve exact model text plus transport, verify held-out metrics.",
+  "admission_commit": "9d3463d87c0a1e7b6233f0ea8b8d9bc96ec2cd23",
+  "module_sha256": "42795589c1caa9086c47a059a31fb951a0bacdde31d6db4a99b8f9cc84e7489d",
+  "manifest_sha256": "7246c1bf7e5c33ca1120ad9698fc7c746015f9ad70951927b7e303104d80fe1e",
+  "fit_sha256": "39f111a647499cdfe752aaa8a046512142edd055cb1e6662d1de062772048e08",
+  "train_sha256": "edeea1d0f5666731ab73b834af203142665acacd82e4fa9715954e0d52665716",
+  "heldout_sha256": "1ec74c51fe42c11588c50adbefa907d5c7eca19a77bb8829ded85dbba9dfb885",
+  "memory_pages": [
+    640,
+    1536
+  ],
+  "fuel": 130000000,
+  "guest_limit": 1,
+  "reload_authorized": false,
+  "retry": "do not retry after uncertainty or failure",
+  "status": "reserved-before-fit"
+}

@@ -1,0 +1,13 @@
+{
+  "status": "verified-inputs-only",
+  "baseline_registration_count": 13,
+  "candidate_registration_count": 14,
+  "base_objects": 263,
+  "reused_booster_objects": 31,
+  "inittab_sha256": "714ea4c7d2fdbf33592e08c7d9ef53905273fa3330ae5e5efafb8ad744914a43",
+  "compiler_runs": 0,
+  "link_runs": 0,
+  "guest_started": false,
+  "zip_sha256": "6c5c01c14bfffc7cbc2a7031b0806f40bef814069a5d9dc2eca417ef6bd58276",
+  "numpy_python_package_found": false
+}
