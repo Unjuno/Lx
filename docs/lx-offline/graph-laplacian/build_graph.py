@@ -3,6 +3,8 @@ import ast
 from hashlib import sha256
 from pathlib import Path
 import sys
+from io import BytesIO
+from zipfile import ZipFile, ZipInfo, ZIP_STORED
 
 PIN="d542baff9575532b96c1ea02f3142c15ae56a108ec8aba3faf636e4f4ad3f655"
 
@@ -49,10 +51,49 @@ __all__=["compare_forms"]
     return {"sparse/__init__.py":b'"""Scoped NumPy graph profile, no sparse-matrix compatibility."""\n',
             "sparse/csgraph/__init__.py":ns.encode(),"sparse/csgraph/_laplacian.py":kernel.encode()}
 
+REPLACED={
+ "sparse/__init__.py":"b74dd4da3bcbfcd955f62ada2de00a75da90aac35397f915361c1a60ca71e674",
+ "sparse/csgraph/__init__.py":"ce7ac4778f0914b76571ebe5f0814348cd74e1897562f5c2d0efdff0e516013b",
+ "sparse/csgraph/_laplacian.py":"d542baff9575532b96c1ea02f3142c15ae56a108ec8aba3faf636e4f4ad3f655",
+}
+BASE="1f9ebd363d980a52e0fa81c32ba31d5d13b6fc12cfe551f8d31b0024487b3362"
+
+def overlay(base,src):
+    if sha256(base).hexdigest()!=BASE:
+        raise ValueError("incorrect public compact base")
+    files=generate(src)
+    output=BytesIO(base)
+    with ZipFile(output,"a") as z:
+        prior=set(z.namelist())
+        if len(prior)!=len(z.infolist()):
+            raise ValueError("duplicate donor paths")
+        for path,b in sorted(files.items()):
+            name="scipy/"+path
+            if sha256(z.read(name)).hexdigest()!=REPLACED[path]:
+                raise ValueError("unexpected scoped donor member: "+path)
+            # Drop only the pinned obsolete central-directory record. Old
+            # local data remains unreachable, untouched members are unchanged.
+            z.filelist.remove(z.NameToInfo.pop(name))
+            i=ZipInfo(name,(1980,1,1,0,0,0));i.create_system=3;i.external_attr=0o100644<<16
+            compile(b,name,"exec");z.writestr(i,b,compress_type=ZIP_STORED)
+    with ZipFile(output) as z:
+        if set(z.namelist())!=prior or len(z.infolist())!=len(prior) or z.testzip() is not None:
+            raise ValueError("bad scoped overlay directory")
+        if any(z.read("scipy/"+path)!=b for path,b in files.items()):
+            raise ValueError("overlay readback mismatch")
+    return output.getvalue()
+
 if __name__=="__main__":
-    src,out=map(Path,sys.argv[1:])
-    for name,b in generate(src).items():
-        dst=out/name;dst.parent.mkdir(parents=True,exist_ok=True)
-        compile(b,name,"exec")
-        with dst.open("xb") as f:f.write(b)
-        print(sha256(b).hexdigest(),name)
+    if len(sys.argv)==4:
+        src,base,out=map(Path,sys.argv[1:])
+        b=overlay(base.read_bytes(),src)
+        with out.open("xb") as f:f.write(b)
+        print(sha256(b).hexdigest(),len(b),out.name)
+    else:
+        src,out=map(Path,sys.argv[1:])
+        for name,b in generate(src).items():
+            dest=out/name
+            dest.parent.mkdir(parents=True,exist_ok=True)
+            compile(b,name,"exec")
+            with dest.open("xb") as f:f.write(b)
+            print(sha256(b).hexdigest(),name)

@@ -7,3 +7,21 @@ The [source recipe](build_graph.py) pins SciPy [e4e854ea](https://github.com/sci
 The [independent oracle](oracle_graph.py) counts directed weighted degrees directly, constructs signed coefficients using 70-digit Decimal square roots, and verifies both returned matrix and callable products. For symmetrized unnormalized input it also checks the identity xᵀLx = Σ w(i,j)(x(i)−x(j))² over unordered edges. [Host evidence](host-reference.json): seven cases, maximum numerical error 8.34e-16, self-loop invariance, and five invalid-input refusals. The degenerate fixtures include isolated vertices, only self-loops, and a single vertex.
 
 For a clean reproduction, fetch the pinned `scipy/sparse/csgraph/_laplacian.py` into `src`, copy these scripts to a temporary work directory, and run `python3 -IB build_graph.py src ghost/scipy` then `python3 -B host_graph.py`. Host proof only; no target guest, native build, or hosted change.
+
+## Ordinary offline LX job
+
+```sh
+p=docs/lx-offline/graph-laplacian
+work=$(mktemp -d)
+python3 -IB docs/lx-offline/scipy-ode-bdf/recover_v38.py . "$work/runtime" --profile integration
+mkdir "$work/src"
+rev=e4e854eaa8f18d807cd3496028e257e36caa93cc
+curl -fLsS "https://raw.githubusercontent.com/scipy/scipy/$rev/scipy/sparse/csgraph/_laplacian.py" -o "$work/src/_laplacian.py"
+python3 -IB "$p/build_graph.py" "$work/src" "$work/runtime/integration-base.zip" "$work/graph.zip"
+gate=docs/lx-offline/integration-project/run_project_wasi.mjs
+python3 -IB "$p/project_tool.py" prepare "$p/example.json" "$work/prepared" \
+  --request-id public-v38-laplacian-once --runtime-build "$(node "$gate" --scipy-graph-laplacian --runtime-build)"
+node "$gate" --scipy-graph-laplacian "$work/runtime/ode.wasm" "$work/graph.zip" "$work/runtime/loader.mjs" "$work/prepared"
+```
+
+The last command is [zero-instance admission](preflight.json). This job returns the Laplacian matrix, the original callable product and both degree/scale arrays, not a sparse object. The independent verifier separates incoming/outgoing degrees, checks the normalization for zero selected degree and records both graph energies as exactly 36 in the symmetric fixture. The profile replaces only three pinned scoped ZIP entries and checks the archive for duplicates; the base runtime and other profiles remain unchanged.
