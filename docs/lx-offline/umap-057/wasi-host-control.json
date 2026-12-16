@@ -1,0 +1,20 @@
+{
+  "scope": "host_verifier_control",
+  "host_det": "sklearn_1.8.0",
+  "bytes": 2322,
+  "check": {
+    "trustworthiness": 0.9497159090909091,
+    "edges": 1176,
+    "pairs": 4560,
+    "ari": 1,
+    "clusters": 3,
+    "noise": 0,
+    "probability_min": 0.5333183660359779
+  },
+  "corrupt_rejects": 5,
+  "python_sources_ast_checked": 4,
+  "node_syntax_checked": true,
+  "wasm_count": 0,
+  "guest_count": 0,
+  "hosted": false
+}
