@@ -1,0 +1,48 @@
+{
+  "phase": "START",
+  "attempt": "scs-unbounded-pr171-guest01",
+  "time": "2026-12-16T07:28:33.051Z",
+  "source": "554e133079ad74942cbe7c80ad1d2ed1c589e8b5",
+  "native_terminal": "9f83bff3e5a82b18d9009090f212e1245627ccaf",
+  "host_test": "C/oracle/JSON/frame 53d62cefda9848f38f0c35c3ddf41498816ad2e98825abf217f709cf21753f8a 646111cb5d53bf2eb1c28436cf1fb4dc812f90b6d0ef82cb7aeb171685bb234c 258d046cce0ffab0f7d84b51e87cc01b4f66628e5dcb25e6266b6047b872a27a 7d168286b7c747fef8d26c0f95042192263bd9c3b4656d6254e216616e363faf\ntest_anchor_and_ray_needed (__main__.Tests.test_anchor_and_ray_needed) ... ok\ntest_exact (__main__.Tests.test_exact) ... ok\ntest_prior_unchanged (__main__.Tests.test_prior_unchanged) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.003s\n\nOK\n",
+  "preflight": "{\"sha\":\"00d32e616984b4396dbe940d3a8b4244be8981674259c616e09f51e9e4bea446\",\"bytes\":88114,\"imports\":[\"clock_time_get\",\"fd_close\",\"fd_fdstat_get\",\"fd_read\",\"fd_seek\",\"fd_write\",\"proc_exit\"],\"exports\":[{\"name\":\"memory\",\"kind\":\"memory\"},{\"name\":\"_start\",\"kind\":\"function\"}],\"memoryPages\":[2,1536],\"startSection\":false,\"guestInstances\":0}\n64dae1cf5080f3435ed4a06af7a371f9501f4bb459c6af081b28f3a627bf0bf7  l1-runner-poc/ml-wasi-preflight/upstream-src/build/tools/wasmtime-v51.0.0-x86_64-linux/wasmtime\ndata_soc 1787e478f0febb1b31f2f3b646fce822e74b6f216d8768621efba6ca0b8a12fb\nverify_farkas b1729b5e80a151a0697d340fdedde4a4723114a56985e6d5f5e9869942fc138f\nverify_recession 646111cb5d53bf2eb1c28436cf1fb4dc812f90b6d0ef82cb7aeb171685bb234c\nrun_recession a3c6f00d9ccf0d7cae7b87cab750d939e7ed42e3bed3eff755caa74e241f0e95\nPASS exact anchor and ray, canonical private stdin+EOF\nMemAvailable:    4450876 kB\nFilesystem     1M-blocks  Used Available Use% Mounted on\n/dev/vdb           19987 17588      1360  93% /workspace\n",
+  "options": [
+    "-C",
+    "cache=n,parallel-compilation=n",
+    "-W",
+    "fuel=650000000,timeout=20s,max-memory-size=100663296,threads=n,memory64=n,multi-memory=n,shared-memory=n",
+    "-S",
+    "inherit-network=n,allow-ip-name-lookup=n,tcp=n,udp=n,threads=n,inherit-env=n,inherit-stdin=y,preview0=n,max-io-size=2000"
+  ],
+  "wall": 20,
+  "per_stream_bytes": 2000,
+  "expected": {
+    "status": -1,
+    "result": "primal_unbounded",
+    "anchor": [
+      5,
+      3,
+      4
+    ],
+    "anchor_slack": [
+      0,
+      0,
+      5,
+      3,
+      4
+    ],
+    "ray_x": [
+      1,
+      0,
+      0
+    ],
+    "ray_s": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "objective_direction": -1
+  }
+}
