@@ -1,0 +1,21 @@
+{
+  "independent": {
+    "exact_optimum": "939/32",
+    "expected_heldout": [
+      "81/32",
+      "2187/2048",
+      "6561/8192"
+    ],
+    "expected_parameters": [
+      "8",
+      "3/4"
+    ],
+    "independent": "exact_convex_pair_lower_bound_with_unique_inlier_parameters",
+    "max_objective_error": 0,
+    "max_parameter_error": 5.86676485170301e-09,
+    "max_prediction_error": 2.8735649415523312e-08,
+    "min_perturbation_gap": "7009361259385261263454231111707619329/348449143727040986586495598010130648530944",
+    "starts": 2
+  },
+  "terminal_sha256": "bd04da6d587d7ee720d196e0f300de117200e640db2a37b29dbe544cfdb54bdc"
+}
