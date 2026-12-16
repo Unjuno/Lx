@@ -1,0 +1,41 @@
+# Weak definitions that more than one archive of python.wasm's link defines, each read by a review
+# and allowed (spec 044, Decision 6; scripts/weak_duplicates.py, run by step 60 before the link).
+#
+# One pattern per line, and on the same line `# <reason>`: which pinned header the code comes from,
+# which archives compile it, and why their copies are the same code (one header, one pinned
+# version, one compiler and one set of flags, so one definition). A pattern is fnmatch, against the
+# symbol's name and its demangled form, or `scope:<pattern>`, against a C++ name's outermost scope
+# (its namespace or class). A pattern without a reason stops the build, and so does a pattern that
+# matches no weak definition of the link, so this list never outlives what it allows. A line that
+# starts with `#` is a comment.
+#
+# Allowed by rule, never listed here: the C++ standard library (a mangled name whose outermost
+# scope is std::, with its vtables, type information, guard variables and the lambdas inside its
+# functions), the C++ runtime's __cxa_* and __cxxabiv1::, and clang's __clang_call_terminate.
+#
+# Never to be listed: a weak definition with C linkage whose copies differ, or that keeps state of
+# its own file, as scikit-learn's bounded_rand_int does (svm/src/newrand/newrand.h); such a name is
+# renamed per file instead (recipes/sklearn-renames/). Each C-linkage entry below says why it is
+# neither.
+#
+# The first link with this gate (spec 044's build, 2026-10-20) found 1,186 such names in 270
+# archives, all but one from packages already on main; scikit-learn's one, a lambda inside
+# std::vector<int>::emplace_back in _hashing_fast and _vector_sentinel, is the std:: rule's.
+
+# pybind11 3.1.0: header-only, from the pinned pybind11-3.1.0-py3-none-any.whl that steps 55 and 57
+# unpack, compiled into contourpy, seven matplotlib modules (_backend_agg, _c_internal_utils,
+# _image, _path, _qhull, _tri, ft2font) and six scipy modules (fft._duccfft.pyduccfft,
+# io._fast_matrix_market._fmm_core, optimize._highspy._core and _highs_options, optimize._pava_pybind,
+# spatial._distance_pybind).
+
+# numpy's API table for f2py, made weak on purpose by spec 037.
+
+# scipy 1.18.1's special functions: the xsf subproject's headers.
+
+# HiGHS, from scipy 1.18.1's subprojects/highs: the library (libhighs.a) and its two binding modules
+# (scipy.optimize._highspy._core and _highs_options) include the same headers.
+
+# matplotlib 3.11.2's own headers, included by several of its modules.
+
+# numpy 2.5.4's floating-point flag word, from this project's own recipe (spec 099).
+wasi_python_fe_flags  # C linkage, data, weak on purpose: recipes/npy_fenv_flags.h, force-included into every numpy C and C++ compile by recipes/wasi-numpy.cross, defines `__attribute__((weak)) int wasi_python_fe_flags;` in every numpy object (numpy's module archives and the static libraries their .deps name: 17 of the link's archives at numpy 2.5.2), so the link keeps one 4-byte word that every numpy file raises into and reads; every copy is the same zero-filled int, and sharing one object across files is the point, not state of one file (build/link/python.map shows one definition)

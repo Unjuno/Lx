@@ -1,0 +1,47 @@
+{
+  "state": "blocked",
+  "utc": "2026-12-16T00:40:04.942267+00:00",
+  "guest_instances": 0,
+  "attempts": 1,
+  "pins": {
+    "log": "1f2856864edf3d87cea744a2ed207b50205c828c101ae1ab1ea32e7dbb1dc040",
+    "reg": "cf12d9e7507dff93fb4ba66a4ce5fcb8c3158f2a4e135af8ecb6b8f4bee5f44b",
+    "donor": "fc6351db24627f44399f1565612c1ee4438c9241468026a4c73372dfb347a096",
+    "union": "67c2536259dfe7321602bb3b081b89c39e3e275c5772c6afcee5928bc2851c3f",
+    "gate": "11248f9e5ee9b28fd3bf323975e5233ecd48b747c67aa947937fead7b4cc6dd7",
+    "core": "74b42609e3638da9ec50006a8ebd2d14bf6600aebd2c4aebb9f76205f4174720",
+    "options": "9ba724a14b5d92d912079e6acb30e5e16a4b600a0930931b86e7a4c578b6386e",
+    "lib": "60514d2b58c512c4695635df7c4711fd2de5d6041c7dda1f0e430bef9d109a9a",
+    "clang": "061f88b9f4c48f3742434c2513d5038ab7fa4dc27abff5cb13b5eaedcb51d6ea",
+    "wasmld": "ec1daef61bc84256bf7c4a8491b3ea9abcc7163d9aaf6aa8e8bc6faa18f99043",
+    "ar": "aff24388a6589b45837cff1b50c7efaa203efa0e5f1e5f679b70b2d8feded9cf",
+    "nm": "54cfa94e7cbf1e4c13b7be58c4df63c7d1981f69898187f9e289e44ce8f135f0",
+    "meter": "de214b5d87e5417ac125d0aec8a3e9cc00e3c0970fea64447596d29bb1fd4503",
+    "binopt": "8f25e9fd5db0fc5f210003aaa432922feb2e52d309e430def2f929e34da9466b",
+    "strip": "007614e8451b339e3908d9de8858894b57013349e463bcd19893ef4c2d9690e2",
+    "wasm2wat": "0665f017ce4c164b2115a487d5b3bf2bf4a466aebc1023db037099e7b6fca2f5",
+    "wat2wasm": "d391e7573bc1268dfc54b23312f5fa7950cffa956b16d4cfedb0ae19a09c36b1",
+    "validate": "7b00c92f24233ac8b4a9b5b6415124c2f5464830ee458788c89571dc07f4828c"
+  },
+  "duplicate_gate": {
+    "archives": 72,
+    "weak_symbols": 13670,
+    "unreviewed": 0,
+    "stale_pruned": 9
+  },
+  "highs_members": {
+    "count": 176,
+    "total_bytes": 8249402,
+    "ordered_sha256_lines_sha256": "5ec50fc7b44c0fcc383638c97bc69d0dfb981691516a7b350905a8500fb7b534"
+  },
+  "raw": {
+    "bytes": 71736265,
+    "sha256": "1c537ddb6a6a7f7c8f403f14e3ebad66a0ab9a32d95fec08f3e5c2cf222fc9b5"
+  },
+  "stripped": {
+    "bytes": 38716953,
+    "sha256": "75a0c8e47fe40cf901c748c713dca3497abe47bdf34f3562e9809e5ddcc9373a"
+  },
+  "reason": "optimize failed, exit 1",
+  "ended_utc": "2026-12-16T00:40:13.902681+00:00"
+}
