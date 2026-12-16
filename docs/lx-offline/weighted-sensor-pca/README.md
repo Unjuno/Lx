@@ -25,3 +25,17 @@ The last command is [zero-instance admission](preflight.json), not execution. It
 ## Verified offline result
 
 One ordinary LX job with genuine NumPy 2.5.4 returned all four expected weighted covariance and eigenspectrum results. Independent exact comparisons gave maximum absolute error 5.0e-15. The tied mode returned no projector; constant data returned neither a projector nor explained fraction; rank-one input retained the unique mode. The guest exited 0 with empty stderr at 1.501 seconds and 178,082,359 fuel, and repeating the result request did not launch another guest. See [START](started.json) and [terminal](terminal.json). The unchanged public runtime was exercised offline, not on hosted Sites.
+
+## Read a verified result without rerunning
+
+Imagine three sensor channels recording the same physical system with unequal confidence. The first [data-only example](example.json) records six observations in opposite pairs around a large baseline, with pair weights 3, 2, and 1. After centering each channel, the leading mode in the direction `(1,2,2)` accounts for **50% of weighted variance**. The returned projector represents the mode without choosing an arbitrary sign. The other cases show when **not** to display a direction: tied modes have no unique projector; constant data have no explained fraction.
+
+From a clean checkout, run:
+
+```sh
+python3 -IB docs/lx-offline/weighted-sensor-pca/read_saved_example.py
+```
+
+This uses only the host standard library. It regenerates the exact 7,000-byte project in memory from pinned JSON, checks the immutable START and terminal, re-applies the independent oracle, and prints the saved covariance, projector, explained fraction and job ID. Limit pins are 96 MiB maximum linear memory, 650M fuel and 4,000/2,000 stdout/stderr bytes. It never invokes Node, a guest, or a network service. The verified output uses job `4d79fbac8e2a4592a54ee98d73918de0`. A one-byte receipt edit is refused.
+
+To prepare your own sample, edit a **copy** of the JSON and use `project_tool.py prepare` with a new request ID. That validates the data and writes a bundle, but the historical admission gate and exact oracle bind this published fixture only; they do not certify a changed input or imply hosted availability.
