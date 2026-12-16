@@ -1,0 +1,1 @@
+{"schema":"lx.osqp.tridiag-budget.v1","p_diag":[4,5,3],"p_offdiag":[1,-1],"q":[-7,-9,0],"lower":[0,0,0],"upper":[1,4,4],"budget":4}
