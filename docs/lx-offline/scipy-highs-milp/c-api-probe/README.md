@@ -1,0 +1,40 @@
+# HiGHS C API probe (source only)
+
+This is a separate fixed-fixture candidate, not a replacement for the verified SciPy HiGHS profile or the ordinary LX data-job adapter. The proposed guest calls the genuine HiGHS 1.12.0 C API, with no Python runtime or pybind11 binding in the guest. It is not a general-purpose C API job service. No final WASI link or solver run has been verified.
+
+The public [SciPy source recovery](../COLD-PUBLIC.md) provides the exact patched vendored HiGHS and the pinned WASI SDK. Use it through the corrected Meson configuration. Then build only the existing C++ static archive target; this path does not require the killed `highs_bindings.cpp` translation unit. Configuration may still require the original public toolchain prerequisites, including Python/NumPy compiler-side tools. Do not introduce a Linux runtime dependency. On the retained pinned graph, `ninja -t graph` found 709 dependency arcs and a compile of `highs_c_api.cpp`, but none of `highs_bindings.cpp`. The retained genuine thin archive exports `Highs_passLp`, `Highs_passMip`, `Highs_getSolution`, and version queries. A thin archive hash alone is not proof of its referenced members: keep the original member digest checks before using it.
+
+## Proposed build (not executed end to end)
+
+With `U` the authenticated source root and `OUT` a fresh disk-backed case directory, use the existing guarded upstream configuration environment (`SOURCE_DATE_EPOCH=1767225600`, no network wraps). From the directory containing this README:
+
+```sh
+B="$U/build/scipy-build"
+S="$U/build/scipy-1.18.1/subprojects/highs/highs"
+SDK="$U/build/tools/wasi-sdk-34.0-x86_64-linux"
+NINJA="$U/build/tools/pylib/bin/ninja"
+"$NINJA" -j1 -C "$B" scipy/optimize/_highspy/libhighs.a
+python3 -BI fixture.py > "$OUT/freight-fixture.h"
+"$SDK/bin/clang" --target=wasm32-wasip1 -O2 -std=c17 \
+  -I"$S" -I"$B/subprojects/highs/highs" -I"$OUT" \
+  -c solve_freight.c -o "$OUT/solve_freight.o"
+"$SDK/bin/clang++" --target=wasm32-wasip1 -fwasm-exceptions \
+  -Wl,-z,stack-size=1048576 -Wl,--max-memory=100663296 \
+  "$OUT/solve_freight.o" "$B/scipy/optimize/_highspy/libhighs.a" \
+  -lwasi-emulated-getpid -lwasi-emulated-process-clocks -lwasi-emulated-signal \
+  -lwasi-emulated-mman -lsetjmp -o "$OUT/solve_freight.wasm"
+```
+
+Treat these as candidate build commands until the actual link, imports, memory declaration and meter pass. Do not add permissive unresolved symbols or unreviewed shims to force a link. A future authorized separate guest must have a durable start/terminal journal, explicit fuel/time/output limits, unchanged 96 MiB ceiling and no automatic replay. This code does not configure launch or hosted deployment.
+
+## Independent numerical acceptance
+
+`fixture.py` pins the two original sparse dataset bytes and checks the complete exact certificates before producing C arrays. Both problems have 31 rows, 60 columns and 120 nonzeros. The C runner issues original C API LP/MILP calls, requests one HiGHS thread and emits two records only for optimal solutions. On actual saved stdout run:
+
+```sh
+python3 -BI fixture.py --verify "$OUT/stdout.jsonl"
+```
+
+The independent checker requires every variable/row bound, integer constraint, recomputed objective, and equality to the exact certified optimum. Expected objectives are `18457/21` and `898`; the MILP proof covers all eight masks. C API output has a distinct schema and is never represented as SciPy output.
+
+**Staging checks performed:** pinned SDK syntax-only compilation with warnings as errors passed; generated header SHA-256 `24bba6d4f6a492e2ee1a412922c5e1c2f10c174bd2a4c18af47c10c938668587`. The checker accepted values taken from the two already-verified archived calculations when put into test envelopes, and rejected a tampered fractional MILP variable. These are checker tests, not C API solver results. No change to the existing tested SciPy profile or Sites.
