@@ -1,0 +1,70 @@
+{
+  "host_scipy": "1.17.0",
+  "generated_sources": true,
+  "independent_cases": {
+    "ties": {
+      "risk": [
+        7,
+        6,
+        3,
+        2,
+        1
+      ],
+      "deaths": [
+        1,
+        2,
+        0,
+        1,
+        0
+      ],
+      "survival": [
+        "6/7",
+        "4/7",
+        "4/7",
+        "2/7",
+        "2/7"
+      ]
+    },
+    "all-censored": {
+      "risk": [
+        2,
+        1
+      ],
+      "deaths": [
+        0,
+        0
+      ],
+      "survival": [
+        "1",
+        "1"
+      ]
+    },
+    "simultaneous-final-events": {
+      "risk": [
+        2
+      ],
+      "deaths": [
+        2
+      ],
+      "survival": [
+        "0"
+      ]
+    },
+    "uncensored": {
+      "risk": [
+        3,
+        2
+      ],
+      "deaths": [
+        1,
+        2
+      ],
+      "survival": [
+        "2/3",
+        "0"
+      ]
+    }
+  },
+  "host_previous_step_parity": true,
+  "target_guest_instances": 0
+}
