@@ -1,0 +1,81 @@
+{
+  "exact_pairs": 1401,
+  "host_cases": 41,
+  "pinned": {
+    "archive_sha256": "08d39f607f3f63b7dd49f5d5b59916dfbda1d122896c470128f2556335a7f026",
+    "bytes": 2014,
+    "channels": [
+      "ref",
+      "axial",
+      "radial"
+    ],
+    "exact_data_mask_pairs": 18,
+    "interval_us": 50,
+    "lengths": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "measured_zeros": 4,
+    "missing": 6,
+    "segment": [
+      "B",
+      "Z",
+      "A",
+      "K"
+    ],
+    "start_us": [
+      1000,
+      9900,
+      500,
+      23000
+    ],
+    "sums": [
+      [
+        9,
+        10,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        -3,
+        7
+      ],
+      [
+        32767,
+        0,
+        -32768
+      ]
+    ],
+    "valid_count": [
+      [
+        2,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ]
+  },
+  "refused": 12,
+  "source_frames": 467
+}

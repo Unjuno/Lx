@@ -1,0 +1,117 @@
+{
+  "elapsed_s": 1.6854477309998401,
+  "exit_code": 0,
+  "fuel_cap": 650000000,
+  "fuel_used": 138034595,
+  "initial_memory_mib": 40,
+  "instances": 1,
+  "language": "site-wasi-python",
+  "max_memory_mib": 96,
+  "oracle": {
+    "archive_sha256": "08d39f607f3f63b7dd49f5d5b59916dfbda1d122896c470128f2556335a7f026",
+    "bytes": 2014,
+    "channels": [
+      "ref",
+      "axial",
+      "radial"
+    ],
+    "exact_data_mask_pairs": 18,
+    "interval_us": 50,
+    "lengths": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "measured_zeros": 4,
+    "missing": 6,
+    "segment": [
+      "B",
+      "Z",
+      "A",
+      "K"
+    ],
+    "start_us": [
+      1000,
+      9900,
+      500,
+      23000
+    ],
+    "sums": [
+      [
+        9,
+        10,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        -3,
+        7
+      ],
+      [
+        32767,
+        0,
+        -32768
+      ]
+    ],
+    "valid_count": [
+      [
+        2,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ]
+  },
+  "python_version": "3.15.2",
+  "runner": "eb85873559e4cfc3efb7d2ebbd315cb58500e08bab4f3744fcced4b471d643e8",
+  "runtime": "site_worker",
+  "scope": "ordinary-lx-einops-variable-tensor-packing",
+  "sha256": {
+    "oracle.py": "f3d11bcda2ac1236d000e4a31235b675c125e5fc8a5733bdaadc3e377ad94b55",
+    "project-bundle.mjs": "27c9bfbfe22248f5bac368a853e7924ed98b7d816acc68bb7e3100df19dfa51e",
+    "project.zip": "ed96e3442d2c396380a1d8247847dbea7055de55783da454df7c161b27e224ff",
+    "python315-metered.wasm": "b8a646b5fba1e48be1a91c1b3b3708f46ed53431e0f0a2fecb2e0a8750742806",
+    "python315.zip": "f70662709806968cf17f65d877165959ad9269e11d9bbd4f35ba38221d1880b5",
+    "sensors.json": "2ba3ddc88cb89fadcbdf2a8ead006bbdbb79203ba34b11663accb9bbceb4db10",
+    "shim/dist/debug.js": "a91848ee180529e2a60c05dfb9584cad19cd4e1c6f391fdb76a938bcae4c0328",
+    "shim/dist/fd.js": "9e82e1fc1bfd3e3573f64349dc42b4b624ed61d24e5c553f2bb4d041444f166c",
+    "shim/dist/fs_mem.js": "85dbc9e0ee784d9ff8b55452644e00bf7058e32355aab974f8b71d7d85772324",
+    "shim/dist/fs_opfs.js": "4b96aaeb5ac5986cf802cbf22b975c656682d22a38248160c96fc2ded5644869",
+    "shim/dist/index.js": "7e2fd52ee3f728bb0b1d6e449724e0f13e3d586bb25bde6e02a66366175b5605",
+    "shim/dist/strace.js": "ece435d3784d928d02bff4d015b7cb686f8c06de8536ff9f8ebc38a8f403a3be",
+    "shim/dist/wasi.js": "168eb977a826f75ab0c39f9322f78cc58dbd5b233019ad1d6a7e940af8a7c4aa",
+    "shim/dist/wasi_defs.js": "0db0f42ba330749a7b05095ea1fd0ff63fd2b30e84cead30fe4c28359d15f194",
+    "shim/package.json": "4025e157abfadd44037158899001a4ea0407651c2ee9c8a9f51d5c9d0ecf613c",
+    "site-wasi-runtime.mjs": "df1834a2125acb0153d42aa8278964d0d523b5437eb092f30e0c4a4c469b22c0",
+    "transfer-session.mjs": "df5f8296dd6cfb1d898a0faddc00413497af0c0db1ae4b48c09c79cca2714e1e"
+  },
+  "started_sha256": "262b7c1991bbd9adc3f95ed39bcca459255768d2c67ce198c663ed3256385bdf",
+  "state": "terminal",
+  "stderr": "",
+  "stderr_cap": 2000,
+  "stdout": "{\"base64\":\"UEsDBC0AAAAIAAAAIQAffkHs//////////8KABQAdmFsdWVzLm5weQEAEACkAAAAAAAAAF8AAAAAAAAAm+wX6hsQychQxlCtnpJanFykbqWgbpNppK6joJ6WX1RSlJgXn1+UkgoSd0vMKU4FihdnJBakAvkaZjoKxpo6CrUKZAMuBob//xkYOBkggBtM/v4PIpkY2Bn+1wMZDQBQSwMELQAAAAgAAAAhANLbX7n//////////wkAFAB2YWxpZC5ucHkBABAAkgAAAAAAAABRAAAAAAAAAJvsF+obEMnIUMZQrZ6SWpxcpG6loF6TZKiuo6Cell9UUpSYF59flJIKEndLzClOBYoXZyQWpAL5GmY6CsaaOgq1CmQDLkZGBiBiACEwYGAEAFBLAwQtAAAACAAAACEAsfXT+f//////////CwAUAGxlbmd0aHMubnB5AQAQAIgAAAAAAAAATAAAAAAAAACb7BfqGxDJyFDGUK2eklqcXKRupaBuU2qkrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RomOpo6CrUKFAAuZgYGBiYGRgYAUEsDBC0AAAAIAAAAIQCmveb8//////////8MABQAc3RhcnRfdXMubnB5AQAQAJAAAAAAAAAAVQAAAAAAAACb7BfqGxDJyFDGUK2eklqcXKRupaBuU2qirqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RomOpo6CrUKFACuF8wMDGvUGBi+MDIw3IhkYAAAUEsDBC0AAAAIAAAAIQAHvSPZ//////////8LABQAc2VnbWVudC5ucHkBABAAoAAAAAAAAABQAAAAAAAAAJvsF+obEMnIUMZQrZ6SWpxcpG6loF4TbKGuo6Cell9UUpSYF59flJIKEndLzClOBYoXZyQWpAL5GiY6mjoKtQoUAC4nBgiIgtKOUNobSgMAUEsDBC0AAAAIAAAAIQCtjCZM//////////8LABQAY2hhbm5lbC5ucHkBABAAmAAAAAAAAABVAAAAAAAAAJvsF+obEMnIUMZQrZ6SWpxcpG6loF4TbKGuo6Cell9UUpSYF59flJIKEndLzClOBYoXZyQWpAL5GsY6mjoKtQoUAK6i1DQGEEisyEzMAdJFiSlgBgBQSwMELQAAAAgAAAAhANHZ/gn//////////wgAFAB1bml0Lm5weQEAEACCAAAAAAAAAEQAAAAAAAAAm+wX6hsQychQxlCtnpJanFykbqWgXhNspK6joJ6WX1RSlJgXn1+UkgoSd0vMKU4FihdnJBakAvkamjoKtQoUAa7SXABQSwMELQAAAAgAAAAhAIya/NT//////////w8AFABpbnRlcnZhbF91cy5ucHkBABAAhAAAAAAAAABGAAAAAAAAAJvsF+obEMnIUMZQrZ6SWpxcpG6loG5TaqKuo6Cell9UUpSYF59flJIKEndLzClOBYoXZyQWpAL5Gpo6CrUKFAEuIwYGBgBQSwMELQAAAAgAAAAhAExe6bf//////////wcAFABzdW0ubnB5AQAQAOAAAAAAAAAAWwAAAAAAAACb7BfqGxDJyFDGUK2eklqcXKRupaBuk2mhrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RomOgrGmjoKtQpkAy5OBgjgYiAN/P0PAexQ/v96NAUNEHkAUEsDBC0AAAAIAAAAIQANa1tK//////////8PABQAdmFsaWRfY291bnQubnB5AQAQAJgAAAAAAAAAUwAAAAAAAACb7BfqGxDJyFDGUK2eklqcXKRupaBuU2qkrqOgnpZfVFKUmBefX5SSChJ3S8wpTgWKF2ckFqQC+RomOgrGmjoKtQpkAy4mBmYGGGBkYAJCRjALAFBLAQItAy0AAAAIAAAAIQAffkHsXwAAAKQAAAAKAAAAAAAAAAAAAACAAQAAAAB2YWx1ZXMubnB5UEsBAi0DLQAAAAgAAAAhANLbX7lRAAAAkgAAAAkAAAAAAAAAAAAAAIABmwAAAHZhbGlkLm5weVBLAQItAy0AAAAIAAAAIQCx9dP5TAAAAIgAAAALAAAAAAAAAAAAAACAAScBAABsZW5ndGhzLm5weVBLAQItAy0AAAAIAAAAIQCmveb8VQAAAJAAAAAMAAAAAAAAAAAAAACAAbABAABzdGFydF91cy5ucHlQSwECLQMtAAAACAAAACEAB70j2VAAAACgAAAACwAAAAAAAAAAAAAAgAFDAgAAc2VnbWVudC5ucHlQSwECLQMtAAAACAAAACEArYwmTFUAAACYAAAACwAAAAAAAAAAAAAAgAHQAgAAY2hhbm5lbC5ucHlQSwECLQMtAAAACAAAACEA0dn+CUQAAACCAAAACAAAAAAAAAAAAAAAgAFiAwAAdW5pdC5ucHlQSwECLQMtAAAACAAAACEAjJr81EYAAACEAAAADwAAAAAAAAAAAAAAgAHgAwAAaW50ZXJ2YWxfdXMubnB5UEsBAi0DLQAAAAgAAAAhAExe6bdbAAAA4AAAAAcAAAAAAAAAAAAAAIABZwQAAHN1bS5ucHlQSwECLQMtAAAACAAAACEADWtbSlMAAACYAAAADwAAAAAAAAAAAAAAgAH7BAAAdmFsaWRfY291bnQubnB5UEsFBgAAAAAKAAoAOQIAAI8FAAAAAA==\",\"input_sha256\":\"2ba3ddc88cb89fadcbdf2a8ead006bbdbb79203ba34b11663accb9bbceb4db10\",\"npz_sha256\":\"08d39f607f3f63b7dd49f5d5b59916dfbda1d122896c470128f2556335a7f026\"}\n",
+  "stdout_cap": 4000,
+  "termination": null,
+  "utc": "2026-12-16T06:40:44.641522+00:00",
+  "verified": true
+}

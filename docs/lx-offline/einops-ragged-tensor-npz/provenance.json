@@ -1,0 +1,24 @@
+{
+  "exact_python_modules": 17,
+  "runtime_archive_sha256": "f70662709806968cf17f65d877165959ad9269e11d9bbd4f35ba38221d1880b5",
+  "sources": {
+    "einops/__init__.py": "3303dc6161872ac244d14c6585fed832ffd27fabeef56f58f7c872d6644ceb39",
+    "einops/_backends.py": "bf8b2719deba7d559e2b433c7b794d27d8fbfea99df11311c895544d0079b257",
+    "einops/_torch_specific.py": "41780b14b0c88036bf22ab6fe6072e704783dcb1c02d81c985a5d12a00b97f80",
+    "einops/array_api.py": "ee643ee328655adaa6b6f71367223ea660ce4836e4deaa52084c65e3e566d7ea",
+    "einops/einops.py": "be6c7921675efde3eeceb3c32d9655c3ffb442c6ab7b593c61145a2ade592fef",
+    "einops/experimental/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "einops/experimental/indexing.py": "c8515f956dfe915ebfe4f3c953bfe3389b090425825a513874696ef60c123d7a",
+    "einops/layers/__init__.py": "8e28f0118d3b62bdeb071f0de73c19fb9a9f6e5f8a5f605c4432bc3491436960",
+    "einops/layers/_einmix.py": "310afaaf299f330fa7cc59a1bda2c271e7b4a3b022f1ad659a5bb19dd5830235",
+    "einops/layers/flax.py": "1e4ecbdf5c11d811cbeb7f79d3ed21cb78afc38adcf0d920196f639f500ab3ef",
+    "einops/layers/keras.py": "8f10fd66060b5ac28c902230a236c1352ad8e9cd697d762113600c65ad293570",
+    "einops/layers/oneflow.py": "76370a119449ad6bf14ee4ac3b88c9559a2389e2a20cf754a4fe123a983fcd33",
+    "einops/layers/paddle.py": "6021df7d407885aef01bec4439e47d5dc4cf978f0aaf9ee4fe7044c7e27a1550",
+    "einops/layers/tensorflow.py": "323180a4c6e46ff83001d1b26bbb867cf67ba25c844ec4736f0ca67c91e28bd1",
+    "einops/layers/torch.py": "055f8fce3a228c653d44679ad47085b88331e3271c89ccfbebb3348c90c81fa5",
+    "einops/packing.py": "1197862e03110fbf2107ed1ef34b9b5ef587ba4874fceff02427f41db6ddca5a",
+    "einops/parsing.py": "bcd3d8700b39e3e28b5f546d6e4ca91a9b12a6e8f35648ff7509199548a72d8c"
+  },
+  "wheel_sha256": "54058201ac7087911181bfec4af6091bb59380360f069276601256a76af08193"
+}
