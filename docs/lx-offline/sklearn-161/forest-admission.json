@@ -1,0 +1,31 @@
+{
+  "scope": "strict_v8_loader_admission_only",
+  "guest_count": 0,
+  "hosted": false,
+  "node": "v24.24.0",
+  "sha256": "22f96086a033bffd3f5acf1121ae61a69fc60377f6f6dbbc0fe3777d9c591a77",
+  "size": 33210220,
+  "imports": 42,
+  "exports": [
+    {
+      "name": "memory",
+      "kind": "memory"
+    },
+    {
+      "name": "_start",
+      "kind": "function"
+    },
+    {
+      "name": "__l1_remaining",
+      "kind": "global"
+    }
+  ],
+  "memory_pages": [
+    640,
+    1536
+  ],
+  "loader": "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83",
+  "functions": 35099,
+  "loops": 73749,
+  "admitted": true
+}

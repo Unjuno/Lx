@@ -15,10 +15,12 @@ the linked pages contain the separate execution receipts.
 single-target CSR jobs. Both weighted examples passed separate exact
 rational checks on this same offline WASI build.
 
-[Regression forest preflight](FOREST.md) includes the scikit-learn
-1.6.1 tree build recipe, a numeric job packer, and checks against the
-legacy SHAP workflow. Host controls have passed; the forest and SHAP
-native guests have not been established by this preflight.
+[Regression forests and Tree SHAP](FOREST.md) use a separate metered
+profile. A [single WASI job](forest-api/terminal.json) trained 24 trees,
+predicted 24 rows including eight held out, and computed all 48
+historical attributions through the scoped SHAP 0.47.2 TreeExplainer
+API. Its CPU kernel and the scikit-learn 1.6.1 tree kernels are native
+to the WASI build, not a fallback to a Linux wheel.
 
 ## Earlier weighted GaussianNB preflight
 

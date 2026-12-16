@@ -1,6 +1,45 @@
 # Regression forests and tree attribution in offline LX
 
-**Preflight only. No new WASI module or guest execution is claimed.**
+**One offline LX WASI job passed.** It trained a 24-tree
+`sklearn.ensemble.RandomForestRegressor` (1.6.1), predicted 24 rows,
+then called `shap.TreeExplainer(model).shap_values(X)` (0.47.2)
+on 16 rows with the upstream CPU extension. This is a scoped port, not
+a complete distribution or a hosted deployment.
+
+[Start](forest-api/started.json) · [Terminal](forest-api/terminal.json) ·
+[Project check](forest-project-check.json) · [Native admission](forest-admission.json)
+
+| Checked offline | Result |
+| --- | --- |
+| Training | 128 rows, 3 features; 709 split choices checked |
+| All predictions | 24, including 8 held out; max absolute error 1.78×10⁻¹⁵ overall and on held-out rows |
+| Tree SHAP | 48 contributions vs. direct enumeration; max absolute error 4.44×10⁻¹⁵ |
+| Additivity | max absolute error 7.11×10⁻¹⁵ |
+| Historical Linux check | same top feature (0); largest difference in mean absolute attribution 8.88×10⁻¹⁶ |
+| Resources | 560,585,644 of 650,000,000 fuel; 3,712 bytes stdout; 6,265 ms including module compilation and audit |
+| Termination | exit 0, empty stderr, no interruption |
+
+The terminal's `shap_package: false` and
+`reference_uses_python_tree_explainer: false` describe the **independent
+verifiers**. They reconstruct the result without SHAP. The guest itself
+uses the [packed Python entry point](pack_tree_api.py) and checks the
+module origins, including the statically linked `shap._cext`. To inspect
+the baseline, predictions and contributions without a build or a new fit,
+run this from the directory containing this file:
+
+```sh
+python -IB verify_tree_api.py forest-job.json forest-api/terminal.json
+```
+
+## Runtime and scope
+
+The [metered command](forest-meter/link-result.json) contains 33,210,220
+bytes (344,212 bytes below 32 MiB), with 35,099 function entries and
+73,749 loop entries audited. All 42 WASI signatures match the classical
+reference. Linear memory has 640 initial and 1,536 maximum pages (40
+and 96 MiB). These are configured limits, not observed peak memory.
+Fuel counts instrumented operations, not elapsed CPU seconds.
+
 [Host controls](forest-preflight.json) passed seven tests using
 scikit-learn 1.8.0. For the 24-tree fixture, the independent checker
 audited 709 splits; maximum prediction error on eight held-out rows was
@@ -54,7 +93,7 @@ python -IB test_forest.py "$FOREST_SRC" classical/project.zip classical/dependen
 python -IB build_forest.py "$LX_BUILD" "$SKLEARN_SOURCE" "$FOREST_SRC" "$WABT_BIN" forest-link --support "$RECIPES/cvxpy-osqp" --shap-kernel
 ```
 
-The first command runs host controls only; it packs the 193,939-byte,
+The first command above runs host controls only; it packs the 193,939-byte,
 48-member project twice and checks byte identity. To save this input
 without launching a guest:
 
@@ -62,19 +101,94 @@ without launching a guest:
 python -IB pack_forest.py "$FOREST_SRC" classical/project.zip classical/dependencies.zip forest-job.json forest-project.zip
 ```
 
-The second build command verifies 312 link
-inputs, 29 NumPy headers, compiler and source pins; add `--build` once
-in a fresh output directory to build and meter. The recipe uses the
+The builder verifies 312 link inputs, 29 NumPy headers, compiler
+and source pins. The build command defaults to a dry run. For a new
+build, use a fresh output directory and append `--build` once. See the
+separate metering step below for this specific artifact. The recipe uses the
 existing Cython 3.3.0 shared utility, the WASI NumPy headers, and renames
 the initialiser of `sklearn.utils._random` at compile time to avoid the
 CPython built-in name. The [host reference](test_forest.py) was run using
 scikit-learn 1.8.0; this does **not** stand in for guest 1.6.1.
 
-Before any execution, admit a completed build with
-`node admit_forest.mjs "$PAIR_A_DIR" forest-link`, then verify the
+## How the native meter works
+
+The original [builder](build_forest.py) compiles the 13 extension
+modules, then links a 32,774,599-byte command. In this run its original
+whole-module WAT conversion returned no module header (see the
+[original terminal](forest-link/link-result.json)). This is a failed
+metering attempt, **not** a successful build receipt. Do not retry an
+unknown build. The additional step below accepts only the exact
+completed compact artifact:
+`5f2b988e595418567a77dd3e7db6149ec169ab3c8120a948432155e14196f520`.
+It neither rebuilds extensions nor modifies the original directory.
+
+[Binary metering](meter_forest.py) uses the pinned WABT 1.0.39
+[reader](forest_marks.cpp) to locate the end of each local declaration
+list and each loop block type. The [first reader check](forest-meter-history.json) failed closed on
+an exception-reference local ([terminal](forest-meter-control/link-result.json)).
+The [next check](forest-meter-check/link-result.json) stopped before
+reading offsets: the [prior script](https://github.com/Unjuno/Lx/blob/b34146c4400da43efd97043ee9080234b768ae94/docs/lx-offline/sklearn-161/meter_forest.py)
+hashed a path instead of its contents. The corrected script hashes the
+reader bytes. It then passed using the unchanged compact file.
+
+The corrected auditor includes WABT's `0x69` exception-reference local,
+alongside numeric and vector locals. Its validation requires the existing
+[classical metered reference](link-result.json), including the exact
+fuel calls at 35,808 function entries and 74,023 loops. It inserts the
+same decrement operation and audits the resulting binary again. It
+also checks the imported names **and** signatures, exports, memory
+limits and V8 validation. A compact, unmetered file must never be used for jobs.
+
+```sh
+python -IB meter_forest.py link forest-link "$WABT_BIN" forest-meter
+```
+
+The default is a pin check. On the matching development host, append
+`--build` once to create a new metered output directory. The WABT
+distribution must include its C++ headers and static library; the
+host reader uses the pinned GCC 14 C++ compiler. The optional
+`--reader` argument permits reuse of the exact previous reader binary
+instead. It does not relax the audit or the resource limits.
+
+Before any execution, admit a completed, metered build with
+`node admit_forest.mjs "$PAIR_A_DIR" forest-meter`, then verify the
 project and dependency ZIPs through the original LX project loader.
 Neither a host result nor a successful link proves a guest result.
 Never resubmit an unresolved attempt.
+
+## Run the combined job
+
+Build and admit the metered command as above. Then check the real LX
+project loader and ZIP limits without starting any guest:
+
+```sh
+node run_forest.mjs tree_api "$LX_REPO" "$PAIR_A_DIR" forest-meter classical/project.zip classical/dependencies.zip forest-api-run forest-job.json "$FOREST_SRC"
+```
+
+After both checks pass, append `--run` **once** to the command above
+with a fresh destination. A start without a terminal record is not an
+invitation to repeat the job. Recover the numbers from the terminal
+record without fitting a second time:
+
+```sh
+python -IB verify_tree_api.py forest-job.json forest-api-run/terminal.json
+```
+
+The project runs one real `RandomForestRegressor.fit` followed by
+`predict` and `shap.TreeExplainer(model).shap_values(X)`. Its declared
+maximum output is bounded even for a full depth-5 binary tree: 31 splits
+of two bytes and 32 single-byte leaves per tree use 2,256 bytes over
+24 trees. At most 24 predictions, one baseline and 48 values occupy
+584 additional bytes. Two base64 fields plus the JSON envelope and final
+newline use at most **3,852 bytes**, below the 4,000-byte cap. This is a
+size bound, not a guarantee that every fit will finish within its fuel
+or memory limits.
+
+Two other entry points are available for diagnostics. `forest` returns
+plain predictions and a witness. `tree_shap` takes that successful
+fit-only terminal as a final path argument and calls the native kernel
+without refitting. Do not pass a `tree_api` terminal to `tree_shap`.
+Only the combined path has a WASI execution receipt here.
 
 ## How to audit a result
 
@@ -92,7 +206,7 @@ byte stdout cap. **Keep input and witness together and private**: the
 witness conveys structure from the training data. It is not a general
 model interchange format.
 
-The proposed second-stage module reconstructs the same fitted trees without
+The optional split-path second stage reconstructs the same fitted trees without
 refitting, then uses the actual [SHAP CPU
 extension](https://github.com/shap/shap/blob/v0.47.2/shap/cext/_cext.cc)
 with raw output, tree-path-dependent weighting, and no missing values.
@@ -103,7 +217,7 @@ values](https://github.com/Unjuno/Lx/blob/eb36f74e482edd41fbb5911754a28160037a12
 To bound stdout it explains at most the first 16 rows or 96 feature
 contributions, whichever fills first.
 
-This narrow native call is not `shap.TreeExplainer`. The original
+That split path does not call `shap.TreeExplainer`. The full upstream
 [Python entry](https://github.com/shap/shap/blob/v0.47.2/shap/explainers/_tree.py)
 also imports pandas, maskers, Explanation, a base explainer, and SHAP
 utility modules. A full import and common execution paths need separate
@@ -128,7 +242,7 @@ agreed with the independent coalition reference to 1.16×10⁻¹⁴ absolute.
 This test does not use the native extension or launch WASI. The
 [other preflight tests](forest-preflight.json) also have no guest starts.
 
-## Original TreeExplainer API path: packer preflight only
+## Scope of the combined TreeExplainer API path
 
 To accept the original `shap.TreeExplainer(m).shap_values(X)` call
 without a Linux Python wheel, [the one-job packer](pack_tree_api.py)
@@ -156,8 +270,8 @@ python -IB pack_tree_api.py "$FOREST_SRC" classical/project.zip classical/depend
 [Host controls](tree-api-preflight.json) verified the same 204,399-byte
 project twice, 57 members, eight upstream code blocks and five rejected
 corruptions. The strict LX loader accepted this ZIP and the unchanged
-classical dependency ZIP without starting a guest. These checks did
-**not** prove that a WASI fit or explanation completed.
+classical dependency ZIP without starting a guest. Those checks are
+separate from the [actual WASI result](forest-api/terminal.json).
 
 To fit the 4,000-byte stdout ceiling, [the decoder](verify_tree_api.py)
 reads predictions, a scalar expected value and at most 48 contributions
