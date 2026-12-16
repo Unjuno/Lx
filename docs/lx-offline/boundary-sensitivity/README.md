@@ -1,0 +1,9 @@
+# Boundary-aware model sensitivity (source/host only)
+
+The [legacy Linux acceptance](https://github.com/Unjuno/Lx/blob/eb36f74e482edd41fbb5911754a28160037a12a3/recovery/linux-cpu/verify_linux_cpu.py) checked an ordinary dense solve and HiGHS linear programming, not sensitivity at a model-domain boundary. The archived LX catalog has FFT, KDTree, LP, SciPy ODE, integration and existing calibrated model recipes; none of these determines the local slope of a bounded model when centered samples would fall outside its domain. This candidate is a new workflow, not a claim of old fixture parity.
+
+Use genuine `scipy.differentiate.derivative` for slopes of two bounded response families. For time in [0,4], use forward differences at 0, centered differences strictly inside where samples fit, and backward at 4. Model evaluation must reject any out-of-domain sample. Do not accept executable input or silently convert nonconvergence to a value. This source phase provides an independent 80-digit Decimal oracle, not an LX runtime overlay or tested public API.
+
+- Upstream revision `e4e854eaa8f18d807cd3496028e257e36caa93cc`; path `scipy/differentiate/_differentiate.py`; verified Git blob `2779f37e0ea6c72ccad1655a9692243da5c59e91`; SHA-256 `0ea78f4e88f000a330b5af615a401239b23fb63c7e027c414a665b7cdea58c97`.
+- The compact public donor has the iterative engine, array API and _RichResult module; it does not include scipy.differentiate. Closure still needs verification.
+- `python3 -IB oracle.py` evaluates seven analytic formulas without NumPy/SciPy at all. Host SciPy 1.17.0 feasibility probe with `initial_step=.125`, step directions +1/0/−1, and atol 1e-11/rtol 1e-10: seven converged, 11–13 evaluations each, no out-of-domain calls, maximum absolute error 4.663e-12. This does not validate target SciPy 1.18.1.
