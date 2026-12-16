@@ -24,6 +24,7 @@ const runtimePins={
  plot_assets:'empty-test-placeholders-204'
 };
 const profiles={
+ '--scipy-matrix-free-lsmr':{requestID:'public-v38-lsmr-once',projectSize:7951,expectedProject:'17d74c491307b4afafed5a8dca06f8bdddd255b40f39bdff2d7b78619b8d3924',expectedInput:'cd6b735838567650efaba4cb0d15e6b0ecebfc9b59a8de770217d96da2f918c9',caseIDs:["anchored-noisy","damped","gradient-only-damped","unanchored","iteration-cap","zero"],tool:'../matrix-free-lsmr/project_tool.py',toolPin:'44b6c70cf752b46bca0005bcadba07de71780b41'},
  '--scipy-heat-inverse':{requestID:'public-v38-heat-inverse-once',projectSize:5877,expectedProject:'e2139a4b17efe4a2074fb401c4c44b3a19332a43e95c3e6a09aec6883b6a1d18',expectedInput:'410f3783c299623c833a3fc6bf6dd72a639e282e2c5155d85da37a8782c60b9e',caseIDs:["mixed-heating","mixed-cooling","tiny-flux","radiation-only","pure-convection-endpoint","outside-bracket","unidentifiable"],tool:'../heat-flux-inverse/project_tool.py',toolPin:'6e0a33c52509cb453d4701ae8da172b36da8f84d'},
  '--scipy-krogh':{requestID:'public-v38-krogh-once',projectSize:5887,expectedProject:'74c13407b64c7d20b50bbd0a13a7833589d4455dfdcf736a2ceb1ad25199bc4b',expectedInput:'73a2093cf4f040de66e543f6035f3386c8830f579d8637fd5e1ba41df86ea708',caseIDs:["calibration-slope","curvature","close-nodes","arbitrary-readings","unsorted","too-many-repeats","too-close","extrapolation"],tool:'../krogh-calibration/project_tool.py',toolPin:'56d05c93c0d8d3b2cc8c9732565880ac60ed0411'},
  '--scipy-fir-filter':{requestID:'public-v38-fir-once',projectSize:6148,expectedProject:'4ef5edf13ed6dde3b9620b22c9ffb549677704254c182fcb97be2078e42227f5',expectedInput:'02413c2216e1b980f8bf378c5e8b753d565bd1cdc454d1bfd9a54b5e8dbaadf8',caseIDs:["impulse","prime-and-chunk","one-tap","zero-input-tail"],tool:'../fir-filter/project_tool.py',toolPin:'7e974c59792602817288e1275aae7a0ff4ce7658'},
@@ -63,7 +64,7 @@ const profiles={
   tool:'../thermal-relaxation/project_tool.py',toolPin:'461cfdff58e34e43fba6cd4f3be923d7f9225a6b'},
 };
 const args=process.argv.slice(2);
-const profileMode=['--gaussian-risk','--thermal-fit','--joint-fit','--joint-compatibility','--robust-fit','--ode-calibration','--stiff-forecast','--stiff-restart-a','--stiff-restart-b','--mean-coverage','--scipy-binomtest','--scipy-fisher-exact','--scipy-kaplan-meier','--scipy-logrank','--scipy-kruskal','--scipy-sos-response','--scipy-fir-filter','--scipy-krogh','--scipy-heat-inverse'].includes(args[0])?args.shift():'integration';
+const profileMode=['--gaussian-risk','--thermal-fit','--joint-fit','--joint-compatibility','--robust-fit','--ode-calibration','--stiff-forecast','--stiff-restart-a','--stiff-restart-b','--mean-coverage','--scipy-binomtest','--scipy-fisher-exact','--scipy-kaplan-meier','--scipy-logrank','--scipy-kruskal','--scipy-sos-response','--scipy-fir-filter','--scipy-krogh','--scipy-heat-inverse','--scipy-matrix-free-lsmr'].includes(args[0])?args.shift():'integration';
 const {requestID,projectSize,expectedProject,expectedInput,caseIDs,tool,toolPin}=profiles[profileMode];
 const hash=b=>createHash('sha256').update(b).digest('hex');
 if(['--ode-calibration','--stiff-forecast','--stiff-restart-a','--stiff-restart-b'].includes(profileMode))runtimePins.stdlib='ecb7536bb21eaab4a11e80769e33ee4a91b891d0a6e666db33e51cfadb02f1db';
@@ -76,6 +77,7 @@ if(profileMode==='--scipy-sos-response')runtimePins.stdlib='f161c7795f688765da8b
 if(profileMode==='--scipy-fir-filter')runtimePins.stdlib='24a2cef2dd055e8addbb967a4936bafae13f7d6be2d33a5fb960e49baaf447b6';
 if(profileMode==='--scipy-krogh')runtimePins.stdlib='e6ba77d5cd19a3abd9701596c93e5e4a1ae8e82b2bca700c0108f8b5bab22211';
 if(profileMode==='--scipy-heat-inverse')runtimePins.stdlib='204c89341f670a0701cc6549571eece7a97b8c405188226358906ae1be2b3dcd';
+if(profileMode==='--scipy-matrix-free-lsmr')runtimePins.stdlib='f4a56be15eabb22d261a234491995fa32e65d3866de366991cc51cc83ebc8580';
 const build=hash(JSON.stringify({schema:'lx.offline-project-runtime/v1',workerPins,runtimePins}));
 if(args.length===1 && args[0]==='--runtime-build'){console.log(build);process.exit(0);}
 assert.ok(args.length===4 || args.length===5,
@@ -101,7 +103,7 @@ function gitBlob(p){
  return createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 }
 for(const [f,expected] of Object.entries(workerPins))assert.equal(gitBlob(path.join(base,f)),expected,f);
-const wasm=pin(wamPath,27543386,runtimePins.wasm),zip=pin(zipPath,profileMode==='--scipy-heat-inverse'?15023641:profileMode==='--scipy-krogh'?14947713:profileMode==='--scipy-fir-filter'?14957556:profileMode==='--scipy-sos-response'?14948443:profileMode==='--scipy-kruskal'?14976311:profileMode==='--scipy-logrank'?14978094:profileMode==='--scipy-kaplan-meier'?14968017:profileMode==='--scipy-fisher-exact'?14945915:profileMode==='--scipy-binomtest'?15039636:['--ode-calibration','--stiff-forecast','--stiff-restart-a','--stiff-restart-b'].includes(profileMode)?15114028:14993179,runtimePins.stdlib);
+const wasm=pin(wamPath,27543386,runtimePins.wasm),zip=pin(zipPath,profileMode==='--scipy-matrix-free-lsmr'?14932994:profileMode==='--scipy-heat-inverse'?15023641:profileMode==='--scipy-krogh'?14947713:profileMode==='--scipy-fir-filter'?14957556:profileMode==='--scipy-sos-response'?14948443:profileMode==='--scipy-kruskal'?14976311:profileMode==='--scipy-logrank'?14978094:profileMode==='--scipy-kaplan-meier'?14968017:profileMode==='--scipy-fisher-exact'?14945915:profileMode==='--scipy-binomtest'?15039636:['--ode-calibration','--stiff-forecast','--stiff-restart-a','--stiff-restart-b'].includes(profileMode)?15114028:14993179,runtimePins.stdlib);
 pin(loaderPath,6570,runtimePins.loader);
 const shim=path.join(path.dirname(loaderPath),'shim');
 const shimDist=path.join(shim,'dist');
