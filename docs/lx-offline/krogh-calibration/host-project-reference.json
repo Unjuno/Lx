@@ -1,0 +1,90 @@
+{
+  "nonfinite_json_rejected": true,
+  "scipy": "1.17.0",
+  "cases": [
+    {
+      "id": "calibration-slope",
+      "state": "verified",
+      "coefficients": [
+        "2",
+        "-3",
+        "1",
+        "1/2"
+      ],
+      "max_abs_by_derivative_order": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "curvature",
+      "state": "verified",
+      "coefficients": [
+        "-1",
+        "1/2",
+        "2",
+        "1",
+        "-1/2",
+        "2"
+      ],
+      "max_abs_by_derivative_order": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "close-nodes",
+      "state": "verified",
+      "coefficients": [
+        "1",
+        "0",
+        "1",
+        "1/2",
+        "2",
+        "-1/2"
+      ],
+      "max_abs_by_derivative_order": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "arbitrary-readings",
+      "state": "verified",
+      "coefficients": [
+        "184/175",
+        "9/35",
+        "422/175",
+        "-664/175"
+      ],
+      "max_abs_by_derivative_order": [
+        0,
+        0,
+        5.329070518200751e-15
+      ]
+    },
+    {
+      "id": "unsorted",
+      "state": "refused",
+      "reason": "node-order-or-repeat"
+    },
+    {
+      "id": "too-many-repeats",
+      "state": "refused",
+      "reason": "node-order-or-repeat"
+    },
+    {
+      "id": "too-close",
+      "state": "refused",
+      "reason": "site-separation"
+    },
+    {
+      "id": "extrapolation",
+      "state": "refused",
+      "reason": "extrapolation"
+    }
+  ]
+}

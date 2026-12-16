@@ -1,0 +1,64 @@
+{
+  "host": "1.17.0",
+  "upstream": "scipy.interpolate._polyint",
+  "cases": {
+    "calibration-slope": {
+      "coefficients": [
+        "2",
+        "-3",
+        "1",
+        "1/2"
+      ],
+      "max_abs_by_derivative_order": [
+        0,
+        0,
+        0
+      ]
+    },
+    "curvature": {
+      "coefficients": [
+        "-1",
+        "1/2",
+        "2",
+        "1",
+        "-1/2",
+        "2"
+      ],
+      "max_abs_by_derivative_order": [
+        0,
+        0,
+        0
+      ]
+    },
+    "close-nodes": {
+      "coefficients": [
+        "1",
+        "0",
+        "1",
+        "1/2",
+        "2",
+        "-1/2"
+      ],
+      "max_abs_by_derivative_order": [
+        0,
+        0,
+        0
+      ]
+    },
+    "arbitrary-readings": {
+      "coefficients": [
+        "184/175",
+        "9/35",
+        "422/175",
+        "-664/175"
+      ],
+      "max_abs_by_derivative_order": [
+        0,
+        0,
+        5.329070518200751e-15
+      ]
+    }
+  },
+  "refusals": 5,
+  "guest_instances": 0
+}
