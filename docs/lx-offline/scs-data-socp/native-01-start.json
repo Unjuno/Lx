@@ -1,0 +1,37 @@
+{
+  "phase": "START",
+  "time": "2026-12-16T06:51:22.195Z",
+  "head": "0e44f4e77cb9855b15cb3714616e3884ceabb9d3",
+  "sources": "C/Python/JSON/frame 803ffb20cc723b4745f7340f674e9e5720359d96ce00bf3fc7b2e539a30e3680 1787e478f0febb1b31f2f3b646fce822e74b6f216d8768621efba6ca0b8a12fb 7b0bf27bb6e172e81f114f21ccd6136571e46b653b1ab5ef68adb2ce5f9c3a2e 641eeab9a4efeb0061c17bbb1f083fd881a718fe62d026541a6c9c40fda9060c 132\ntest_exact (__main__.Tests.test_exact) ... ok\ntest_false_output_rejects (__main__.Tests.test_false_output_rejects) ... ok\ntest_frame (__main__.Tests.test_frame) ... ok\ntest_producer_schema (__main__.Tests.test_producer_schema) ... ok\ntest_structural_rejects (__main__.Tests.test_structural_rejects) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.004s\n\nOK\n",
+  "preflight": "MemAvailable:    5369524 kB\nFilesystem     1M-blocks  Used Available Use% Mounted on\n/dev/vdb           19987 17498      1450  93% /workspace\nd299ebacc9fc8a7d3a5c7d509fa2b2823d496bae10b0767968b24570eb0bb1e8  scs-radius-pr133-native01/build/libscsdir.a\n",
+  "flags": [
+    "--target=wasm32-wasip1",
+    "-Oz",
+    "-std=c11",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fno-color-diagnostics",
+    "-DCTRLC=0",
+    "-DNO_TIMER=1",
+    "-DNTIMER=1",
+    "-DNO_PRINTING=1",
+    "-DNO_READ_WRITE=1",
+    "-DNDEBUG=1",
+    "-Iinclude",
+    "-Ilinsys",
+    "-Ilinsys/cpu/direct",
+    "-Ilinsys/external/amd",
+    "-Ilinsys/external/qdldl"
+  ],
+  "link": [
+    "-lm",
+    "-Wl,--fatal-warnings",
+    "-Wl,--gc-sections",
+    "-Wl,--strip-all",
+    "-Wl,--max-memory=100663296"
+  ],
+  "wall": 120,
+  "compiler_slots": 1,
+  "guest_instances": 0,
+  "gate": "exact verified six Preview1 functions plus fd_read only; private memory max1536, no start, 128KiB module, wrapper only"
+}
