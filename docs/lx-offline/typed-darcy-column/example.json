@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "cases": [
+    {
+      "id": "uniform-gradient",
+      "left_mm": 100,
+      "right_mm": 40,
+      "hydraulic_npy_base64": "k05VTVBZAQB2AHsnZGVzY3InOiAnPGkyJywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDQsIDIpLCB9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoKAAAACgAAAAoAAAAKAAAA"
+    },
+    {
+      "id": "recharge-and-pump",
+      "left_mm": 80,
+      "right_mm": 95,
+      "hydraulic_npy_base64": "k05VTVBZAQB2AHsnZGVzY3InOiAnPGkyJywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDQsIDIpLCB9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoCAAoABQD7/wMADwAHAAAA"
+    },
+    {
+      "id": "sealed-interface",
+      "left_mm": 20,
+      "right_mm": 35,
+      "hydraulic_npy_base64": "k05VTVBZAQB2AHsnZGVzY3InOiAnPGkyJywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDQsIDIpLCB9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoEAAoAAAD8/wUACAAGAAAA"
+    },
+    {
+      "id": "left-sealed",
+      "left_mm": 20,
+      "right_mm": 18,
+      "hydraulic_npy_base64": "k05VTVBZAQB2AHsnZGVzY3InOiAnPGkyJywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDQsIDIpLCB9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoAAAUABAD5/wIABAAFAAAA"
+    },
+    {
+      "id": "closed-island-unbalanced",
+      "left_mm": 100,
+      "right_mm": 0,
+      "hydraulic_npy_base64": "k05VTVBZAQB2AHsnZGVzY3InOiAnPGkyJywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDQsIDIpLCB9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoEAAAAAAAKAAMAAAAAAAAA"
+    },
+    {
+      "id": "closed-island-unanchored",
+      "left_mm": 100,
+      "right_mm": 0,
+      "hydraulic_npy_base64": "k05VTVBZAQB2AHsnZGVzY3InOiAnPGkyJywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDQsIDIpLCB9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoEAAAAAAAKAAMA9v8AAAAA"
+    }
+  ]
+}
