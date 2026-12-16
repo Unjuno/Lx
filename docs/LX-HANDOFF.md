@@ -127,6 +127,11 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 - [Genuine SCS second-order cone](lx-offline/scs-soc-audit/README.md): original direct sparse C solver on an exact radius-five fixture, separately verified primal and dual cone membership and gap. One 358.503 ms standalone offline guest; no data-input or hosted SCS claim.
 - [Minimum future hosted check](lx-offline/HOSTED-GATE.md): specifies artifact and access checks first, then one scientific run and repeated same-job reads only if separately authorized and pins match. The audit itself did not access Sites.
 
+- [Transient heat penetration](lx-offline/thermal-penetration/README.md): genuine SciPy erfc/erfcx and an independent Decimal-250 oracle, including cooling signs, exact zero input and the nonzero η=12 far tail. Seven checks in one 2.337-second ordinary offline guest.
+- [Numeric MATLAB Level 4](lx-offline/mat4-numeric-calibration/README.md): genuine SciPy numeric reader/writer with unsupported optional strings/squeeze explicitly rejected; little/big-endian column-major real and complex arrays. One 3.288-second ordinary offline guest; independent parser and stock SciPy reproduced all 204 output bytes.
+- [Ledoit–Wolf covariance](lx-offline/sklearn161-ledoit-wolf/README.md): genuine sklearn shrinkage and precision on a rank-deficient sensor fixture, six held-out scores and both block sizes under a rational oracle. One 3.531-second guest. Not a calibrated anomaly threshold.
+- [Symbolic teaching optics](lx-offline/sympy-paraxial-optics/README.md): genuine SymPy paraxial ABCD for two fixed ideal layouts, exact rational ray/q and inverse references. One 3.842-second ordinary offline guest, no equipment or arbitrary model expressions.
+
 These are source, recipes and receipts on GitHub; no hosted Sites rollout is implied.
 
 ## Safe recovery
