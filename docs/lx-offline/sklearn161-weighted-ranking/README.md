@@ -1,0 +1,7 @@
+# Offline LX: weighted binary ranking metrics
+
+Evaluate held-out binary scores with original scikit-learn 1.6.1 ROC AUC, standardized partial AUC and average precision, and retain ROC/precision–recall curve points and thresholds. This is a synthetic imbalanced example, not a performance claim for a real classifier. The 13 rows include tied scores and two zero-weight rows. Their omission leaves 11 active records (positive class weight 6, negative weight 12). The end point for the ROC threshold at positive infinity uses JSON null; the guest asserts that the upstream value is positive infinity before writing it.
+
+Weighted ROC AUC is 29/36, average precision 5/8, and standardized pAUC at FPR 0.25 is 130/189. Reversing row order leaves all three unchanged; score reversal makes AUC 7/36 and AP 113/420. The independent oracle uses weighted pair comparisons with half-credit for ties, exact-rational threshold blocks and separate partial-area integration. All 111 scalar checks agree within 1.12e-16.
+
+The figure is from exactly one observed offline WASI guest, 563,008,784/650M fuel, 3,637ms, 1,271 output bytes, exit 0 and empty stderr. The original sklearn binary method bodies and real archived SciPy trapezoid are preserved. Multiclass, multilabel, and new model training are out of scope. `dispatch.json`, START and terminal are retained. `python3 -IB oracle.py` checks the saved stdout without replaying a guest. No Sites change or binary is included.
