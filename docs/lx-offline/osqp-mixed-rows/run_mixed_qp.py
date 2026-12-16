@@ -6,7 +6,7 @@ import json, os, selectors, shutil, subprocess, sys, time
 from mixed_qp import certify, frame
 
 WASMTIME = "64dae1cf5080f3435ed4a06af7a371f9501f4bb459c6af081b28f3a627bf0bf7"
-WASM = "d62eb2b98147904fa1b1718d576be45c2edd592efd7543202d01f274cf27c695"
+WASM = "dec9425c87bea566fd5185becdc1e54a5356e778056274577ffc84e5332bade6"
 OPTIONS = ["-C","cache=n,parallel-compilation=n","-W","fuel=650000000,timeout=20s,max-memory-size=100663296,threads=n,memory64=n,multi-memory=n,shared-memory=n","-S","inherit-network=n,allow-ip-name-lookup=n,tcp=n,udp=n,threads=n,inherit-env=n,inherit-stdin=y,preview0=n,max-io-size=2000"]
 def write(path, data):
     with path.open("xb") as f:
