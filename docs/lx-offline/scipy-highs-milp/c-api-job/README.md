@@ -1,0 +1,31 @@
+# Bounded HiGHS C API jobs (source candidate)
+
+This adds a **data-only** route for sparse LP/MILP models to the genuine HiGHS 1.12.0 WASI C API. It does not replace the [verified fixed freight experiment](../c-api-probe/) or the [existing SciPy LX job adapter](../lx-job/). The data bridge is staged; its C/WASI candidate has not been compiled, linked, or run. This is not a Site deployment.
+
+Use the same `lx.highs.sparse.v1` JSON, with up to 32 KiB source data, 64 rows, 64 columns, 512 nonzeros and coefficients/bounds within ±100,000. Input is **never code**. The provisional transport is exactly one bounded binary frame on standard input. There is no guest file path, repository access, shell, environment, network, externally supplied solver flag or generated program. The future LX host can convert an authorized immutable JSON dataset and supply the resulting frame to fd 0; the existing public LX MCP surface does not currently invoke this new path.
+
+```sh
+python3 -B model.py ../lx-job/freight-lp.json > freight.lxh
+python3 -B model.py ../lx-job/freight-lp.json --stdout saved-stdout.json \
+  --certificate ../lx-job/freight-lp.certificate.json
+```
+
+Output verification does not launch a solver. A reported optimum only becomes independently certified when the supplied certificate matches the original model bytes and the computed primal optimum. Without a certificate the verifier reports feasibility only. It will not certify infeasibility from a solver status alone. Certificates are the existing exact rational dual, Farkas, or bounded integer-cover format. This does not generate such proofs for arbitrary inputs.
+
+## Framing and confinement
+
+- Frame: ASCII `LXH1`, three unsigned little-endian 32-bit values `n,m,nnz` plus reserved zero, 64 lowercase model-SHA characters, then `n` columns, `m` rows, and `nnz` nonzeros. A column is four little-endian signed 32-bit words `cost,lo,hi,integrality`; a row is a bound-presence bitmask and two signed bounds (zero placeholder for omitted sides); a nonzero is unsigned `col,row` plus signed value. Nonzeros are strictly increasing by `(col,row)`, every row must be nonempty, and no trailing data is allowed. Maximum frame size is 8,020 bytes.
+- `model.py` uses the already reviewed JSON limits, hashes exact input bytes and canonicalizes CSC order. `solve_job.c` separately rejects malformed frames before constructing a solver, checks finite bounds, and uses the same one-thread genuine HiGHS with random seed zero and exact MIP gap request. It calls LP for continuous models and MILP for mixed/integer ones. Unsupported statuses and parse errors do not produce an accepted solution.
+- `stdin.mjs` supplies only the fixed frame to fd 0, then EOF; all ranges are checked before advancing. It neither opens a file nor grants any new import. The final host dispatcher must bind the frame to the authenticated original JSON bytes and allow the same import set as the proven fixed guest. It must preserve the environment/file-open deny-only boundary, no inherited environment, no preopens, and unchanged memory/fuel/output limits. The transport is not a public safe runnable launcher until the target Wasm and verifier are pinned.
+- Before linking a candidate, retain exactly the same genuine archive/member and SDK pins, use the existing deny-only three wrappers, and apply the same 96 MiB memory cap and fail-closed import/metering gates. New C source and all compile/header inputs require their own identity checks; do not reuse the fixed-fixture object or its artifact hash. Each later guest needs its own durable start/terminal and must not be replayed when outcome is unknown.
+
+## Evidence so far
+
+Host-only tests accepted the archived LP/MILP solutions when mapped to the candidate's explicit result schema, checked all primal bounds/objective and independent optima `18457/21` and `898`, refused a falsified objective, and confirmed an independent exact infeasibility certificate with a separate one-variable model. The stdin test refuses bad descriptors and pointers without consuming input and enforces EOF and frame-size limits.
+
+The two 2,856-byte frames have SHA-256 `e40d653fff1e96cb0a0faafd502ec6c42cb78386c41723577d26b06840cc7d81` (LP) and `b4693aecc3bbd50444c5d7d7ccd39bb26954a00714011978508955690c94d747` (MILP). These tests establish wire equivalence and certificate behavior, **not** that the new guest solves a user-supplied model.
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 test_model.py
+node test_stdin.mjs
+```
