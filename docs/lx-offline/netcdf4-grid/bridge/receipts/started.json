@@ -1,0 +1,22 @@
+{
+  "archive": "ed91adfd37beb88864d5f6864959e85c33d423a8b3f1378bbbdddf2d86eada2f",
+  "fuel_cap": 650000000,
+  "initial_memory_mib": 40,
+  "input_mode": "pinned-v35-tar",
+  "max_memory_mib": 96,
+  "runner": "148197dc2d85e22e9bbb8c6d2957a9467dedd8512c7642a8b6511f4de583f893",
+  "scope": "offline-netcdf4-geotiff-bridge",
+  "sha256": {
+    "dependencies.zip": "3f7a62b7090668e09323ab6782c6af70c3c79928152dba1be331caaeeebf6dec",
+    "oracle.py": "1b3661538db7c26f9c710d76d0cd7375e0f09ed9bccdb512eadb3c47e1b3da6d",
+    "probe.py": "11b44c5b062e868b9a64750b146600f627c1c2f1d89d28e4979bcb0d202b0667",
+    "project.zip": "b7695fceef36c6c08e70b334fd1d30dbb8ace9976aa6d5b10dab29bbb3430b92",
+    "python315-metered.wasm": "fc6351db24627f44399f1565612c1ee4438c9241468026a4c73372dfb347a096",
+    "python315.zip": "ecb7536bb21eaab4a11e80769e33ee4a91b891d0a6e666db33e51cfadb02f1db",
+    "site-wasi-runtime.mjs": "d000e0e974afead7125cbe76add16d98d147260ebcd7d2fd5c8b19a30ee4dbe9"
+  },
+  "state": "pending_or_started",
+  "stderr_cap": 2000,
+  "stdout_cap": 4000,
+  "utc": "2026-12-16T01:47:28.148929+00:00"
+}
