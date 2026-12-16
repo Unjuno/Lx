@@ -1,0 +1,208 @@
+{
+  "schema": "lx.offline-project-acceptance/v1",
+  "scope": "in-process repository MCP and simulated object store; actual public WASI only when run; no hosted Site",
+  "protocol_commit": "9d07b010bd58ea7a81d6006998e2fec49fd75abf",
+  "worker_pins": {
+    "worker.mjs": "b7293e9470971170710651394166d3b1ef80f15b",
+    "research-runner.mjs": "5a2ca35d190e61d9385049b56418bf37aaa7e796",
+    "project-bundle.mjs": "64b2416507a6db201eaa811ab50c342051018964",
+    "runner-diagnostics.mjs": "e1d1452d27dd285dbd70e6bb5a35ab91ea500957",
+    "multipart-probe.mjs": "a01107eb92424b730104ed2729943304d2936b3c",
+    "numeric.mjs": "cda108658289051c0929ebbe7898126f150523fe",
+    "l1-script.mjs": "8a0149082a4815a9cb26d43472c881990e36078b",
+    "transfer-session.mjs": "5c8689561d7e5fbf693588a05bd2fb1a28fe59ec"
+  },
+  "runtime_pins": {
+    "wasm": "fc6351db24627f44399f1565612c1ee4438c9241468026a4c73372dfb347a096",
+    "stdlib": "4906224b873f202456548265a5f85ee62da67cf45c511c145b2325af86eeaeb6",
+    "loader": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5",
+    "shim_dist": "699778ae49064945dae446582301c8b2b619b0dd1051fc2a3442506b70a8fea9",
+    "shim_package": "4025e157abfadd44037158899001a4ea0407651c2ee9c8a9f51d5c9d0ecf613c",
+    "plot_assets": "empty-test-placeholders-204"
+  },
+  "runtime_build": "082b4a5f51742e1be31b845b786f44cfd4a23ca9bfabdf31756f017707938bde",
+  "node": "v24.24.0",
+  "profile": {
+    "case_ids": [
+      "constant-band",
+      "quadratic-symmetric",
+      "asymmetric-irregular",
+      "amplitude-x3",
+      "zero-power",
+      "unresolved-support"
+    ],
+    "entry_module": "lx_integration_entry",
+    "entry_sha256": "513ed9305222953c94c9fc324135dc95c5bd529ebe496385481054c6d63552b7",
+    "input_bytes": 1561,
+    "input_sha256": "d5b264c2adac3e1ff772c6ef979f3bb9ed9ebef269836e84fdb3a4d9559e582a",
+    "oracle_sha256": "d0b8bd652c84a6690cab2d2355a680e4c2d97ac7c7708850770b0fca58f4c9ca",
+    "project_bytes": 5842,
+    "project_id": "4ff0ee0eda6a229be63b8604d1aa65e90d8621cac6eb22775e5c0dd36687b85b",
+    "request_id": "public-v38-spectral-moments-once",
+    "runtime_build": "082b4a5f51742e1be31b845b786f44cfd4a23ca9bfabdf31756f017707938bde",
+    "schema": "lx.parameterized-project/v1",
+    "workload_sha256": "2bbf51c393b50ea41a03ff68b9e6d884ef8081d5f781896f654fc33dcc6a6b62"
+  },
+  "memory_initial_mib": 40,
+  "memory_max_mib": 96,
+  "fuel_cap": 650000000,
+  "stdout_cap": 4000,
+  "stderr_cap": 2000,
+  "state": "terminal",
+  "start_commit": "232d69483db3e92d1c74ef62de75f59c3463dab6",
+  "verified": true,
+  "utc": "2026-12-16T07:11:09.088Z",
+  "instances": 1,
+  "callbacks": 1,
+  "claims": 1,
+  "terminal_writes": 1,
+  "repeat_read_identical": true,
+  "guest_elapsed_ms": 2248.547386,
+  "accepted": {
+    "site": "L1",
+    "job_id": "473c8526f8cb4824b62d5fd4366cab20",
+    "state": "queued",
+    "submitted_at": 1797405066738,
+    "execution_manifest": {
+      "schema": "l1.execution/v1",
+      "runtime": "site-wasi-python",
+      "runtime_build": "082b4a5f51742e1be31b845b786f44cfd4a23ca9bfabdf31756f017707938bde",
+      "request_fingerprint": "c30dd65fb5a6c4ac9335d4ef6e0e1ec1860895c90b786946b8967d3237728d58",
+      "source_sha256": "d601237e12a652d6c0e2cd9d7b77e7e1c2b569ec493ece7af867d9cc3e4b2946",
+      "source_bytes": 1599,
+      "file_versions": [],
+      "project": {
+        "project_id": "4ff0ee0eda6a229be63b8604d1aa65e90d8621cac6eb22775e5c0dd36687b85b",
+        "entry_module": "lx_integration_entry",
+        "argv": []
+      },
+      "python_version": "3.15.2",
+      "abi": "wasi_snapshot_preview1",
+      "limits": {
+        "fuel": 650000000,
+        "guest_linear_memory_bytes": 100663296,
+        "stdout_bytes": 4000,
+        "stderr_bytes": 2000
+      }
+    },
+    "language": "site-wasi-python",
+    "dispatch": "wait_until"
+  },
+  "result": {
+    "site": "L1",
+    "job_id": "473c8526f8cb4824b62d5fd4366cab20",
+    "state": "succeeded",
+    "submitted_at": 1797405066738,
+    "attempt_id": "05588f421fdf40e18ea44de4509fc2bd",
+    "start_committed_at": 1797405066745,
+    "stop_observed": true,
+    "execution_manifest": {
+      "schema": "l1.execution/v1",
+      "runtime": "site-wasi-python",
+      "runtime_build": "082b4a5f51742e1be31b845b786f44cfd4a23ca9bfabdf31756f017707938bde",
+      "request_fingerprint": "c30dd65fb5a6c4ac9335d4ef6e0e1ec1860895c90b786946b8967d3237728d58",
+      "source_sha256": "d601237e12a652d6c0e2cd9d7b77e7e1c2b569ec493ece7af867d9cc3e4b2946",
+      "source_bytes": 1599,
+      "file_versions": [],
+      "project": {
+        "project_id": "4ff0ee0eda6a229be63b8604d1aa65e90d8621cac6eb22775e5c0dd36687b85b",
+        "entry_module": "lx_integration_entry",
+        "argv": []
+      },
+      "python_version": "3.15.2",
+      "abi": "wasi_snapshot_preview1",
+      "limits": {
+        "fuel": 650000000,
+        "guest_linear_memory_bytes": 100663296,
+        "stdout_bytes": 4000,
+        "stderr_bytes": 2000
+      }
+    },
+    "started_at": 1797405066745,
+    "finished_at": 1797405069000,
+    "language": "site-wasi-python",
+    "result": {
+      "exit_code": 0,
+      "stdout": "{\"cases\": [{\"area_uw\": 6.000000000000001, \"centroid_ghz\": 99.5, \"centroid_offset_ghz\": -0.49999999999999994, \"id\": \"constant-band\", \"rms_width_ghz\": 0.8660254037844386, \"status\": \"ok\"}, {\"area_uw\": 10.666666666666666, \"centroid_ghz\": 240.0, \"centroid_offset_ghz\": 0.0, \"id\": \"quadratic-symmetric\", \"rms_width_ghz\": 0.8660254037844386, \"status\": \"ok\"}, {\"area_uw\": 4.881944444444445, \"centroid_ghz\": 999999.5657539119, \"centroid_offset_ghz\": 0.5657539118065433, \"id\": \"asymmetric-irregular\", \"rms_width_ghz\": 1.0081799336928474, \"status\": \"ok\"}, {\"area_uw\": 14.645833333333336, \"centroid_ghz\": 999999.5657539119, \"centroid_offset_ghz\": 0.5657539118065432, \"id\": \"amplitude-x3\", \"rms_width_ghz\": 1.0081799336928472, \"status\": \"ok\"}, {\"area_uw\": 0, \"centroid_ghz\": null, \"centroid_offset_ghz\": null, \"id\": \"zero-power\", \"rms_width_ghz\": null, \"status\": \"zero-power\"}, {\"area_uw\": 0, \"centroid_ghz\": null, \"centroid_offset_ghz\": null, \"id\": \"unresolved-support\", \"rms_width_ghz\": null, \"status\": \"unresolved-support\"}], \"input_sha256\": \"d5b264c2adac3e1ff772c6ef979f3bb9ed9ebef269836e84fdb3a4d9559e582a\", \"kernel\": \"scipy.integrate._quadrature.simpson\", \"outcome\": \"passed\", \"schema\": 1, \"scipy\": \"1.18.1\"}\n",
+      "stderr": "",
+      "termination": null,
+      "fuel_used": 281638794,
+      "language": "site-wasi-python",
+      "runtime": "site_worker",
+      "python_version": "3.15.2"
+    }
+  },
+  "receipt": {
+    "job_id": "473c8526f8cb4824b62d5fd4366cab20",
+    "attempt_id": "05588f421fdf40e18ea44de4509fc2bd",
+    "stop_observed": true,
+    "finished_at": 1797405069000,
+    "outcome": {
+      "state": "succeeded",
+      "result": {
+        "exit_code": 0,
+        "stdout": "{\"cases\": [{\"area_uw\": 6.000000000000001, \"centroid_ghz\": 99.5, \"centroid_offset_ghz\": -0.49999999999999994, \"id\": \"constant-band\", \"rms_width_ghz\": 0.8660254037844386, \"status\": \"ok\"}, {\"area_uw\": 10.666666666666666, \"centroid_ghz\": 240.0, \"centroid_offset_ghz\": 0.0, \"id\": \"quadratic-symmetric\", \"rms_width_ghz\": 0.8660254037844386, \"status\": \"ok\"}, {\"area_uw\": 4.881944444444445, \"centroid_ghz\": 999999.5657539119, \"centroid_offset_ghz\": 0.5657539118065433, \"id\": \"asymmetric-irregular\", \"rms_width_ghz\": 1.0081799336928474, \"status\": \"ok\"}, {\"area_uw\": 14.645833333333336, \"centroid_ghz\": 999999.5657539119, \"centroid_offset_ghz\": 0.5657539118065432, \"id\": \"amplitude-x3\", \"rms_width_ghz\": 1.0081799336928472, \"status\": \"ok\"}, {\"area_uw\": 0, \"centroid_ghz\": null, \"centroid_offset_ghz\": null, \"id\": \"zero-power\", \"rms_width_ghz\": null, \"status\": \"zero-power\"}, {\"area_uw\": 0, \"centroid_ghz\": null, \"centroid_offset_ghz\": null, \"id\": \"unresolved-support\", \"rms_width_ghz\": null, \"status\": \"unresolved-support\"}], \"input_sha256\": \"d5b264c2adac3e1ff772c6ef979f3bb9ed9ebef269836e84fdb3a4d9559e582a\", \"kernel\": \"scipy.integrate._quadrature.simpson\", \"outcome\": \"passed\", \"schema\": 1, \"scipy\": \"1.18.1\"}\n",
+        "stderr": "",
+        "termination": null,
+        "fuel_used": 281638794,
+        "language": "site-wasi-python",
+        "runtime": "site_worker",
+        "python_version": "3.15.2"
+      }
+    }
+  },
+  "certificate": {
+    "certificate": {
+      "cases": [
+        {
+          "area_exact": "6",
+          "centroid_offset_exact": "-1/2",
+          "id": "constant-band",
+          "max_scaled_error": 1.6666666666666665e-16,
+          "status": "ok",
+          "variance_exact": "3/4"
+        },
+        {
+          "area_exact": "32/3",
+          "centroid_offset_exact": "0",
+          "id": "quadratic-symmetric",
+          "max_scaled_error": 6.25e-17,
+          "status": "ok",
+          "variance_exact": "3/4"
+        },
+        {
+          "area_exact": "703/144",
+          "centroid_offset_exact": "15909/28120",
+          "id": "asymmetric-irregular",
+          "max_scaled_error": 1.1379800853485065e-16,
+          "status": "ok",
+          "variance_exact": "803723619/790734400"
+        },
+        {
+          "area_exact": "703/48",
+          "centroid_offset_exact": "15909/28120",
+          "id": "amplitude-x3",
+          "max_scaled_error": 1.8549075391180653e-16,
+          "status": "ok",
+          "variance_exact": "803723619/790734400"
+        },
+        {
+          "id": "zero-power",
+          "status": "zero-power"
+        },
+        {
+          "id": "unresolved-support",
+          "status": "unresolved-support"
+        }
+      ],
+      "scipy": "1.18.1"
+    },
+    "fuel_used": 281638794,
+    "input_sha256": "d5b264c2adac3e1ff772c6ef979f3bb9ed9ebef269836e84fdb3a4d9559e582a",
+    "job_id": "473c8526f8cb4824b62d5fd4366cab20",
+    "project_id": "4ff0ee0eda6a229be63b8604d1aa65e90d8621cac6eb22775e5c0dd36687b85b",
+    "request_fingerprint": "c30dd65fb5a6c4ac9335d4ef6e0e1ec1860895c90b786946b8967d3237728d58",
+    "runtime_build": "082b4a5f51742e1be31b845b786f44cfd4a23ca9bfabdf31756f017707938bde",
+    "stdout_sha256": "184b8177b8f4c6ed072bbfb5453826ab50c2fda88e551795b2a4585ff84829b3"
+  }
+}
