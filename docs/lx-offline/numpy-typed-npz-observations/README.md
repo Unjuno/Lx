@@ -1,0 +1,21 @@
+# Offline LX: typed NumPy NPZ observation archive
+
+Use native compressed NumPy interchange to avoid flattening scientific data and schema into spreadsheet strings. The ordinary LX project loads an actual NPZ of timestamped instrument observations and station metadata, computes station-level coverage and signed integer totals, then returns a real compressed NPZ. This uses genuine bundled NumPy `load` (pickle disabled) and `savez_compressed`, not a stand-in. The independent checker does not import NumPy. It parses ZIPs, NPY headers and bytes with the standard library.
+
+## Schema and scope
+
+- Input is an NPZ with exactly three arrays: `observations` (UInt16 sensor, big-endian Int64 POSIX seconds, big-endian Int16 raw counts, Boolean valid), `stations` (UInt16 sensor and up to 4 Unicode code points), and scalar `units` (exactly `count/4`). Input NPY header v1.0 and little/explicit big-endian fields as declared in code; no objects or pickles. Bounds: 6144 compressed bytes, up to 8192 expanded bytes per array, 256 observations and 24 stations. Duplicate station/sensor-time observations, unknown sensor labels, illegal epochs, nonzero placeholder for invalid readings and unexpected layouts are rejected. Input min/max time uses all observed rows, not just usable values.
+- Output stores stations in metadata order and preserves labels, integer and Boolean types, time metadata and unit. Per row: sensor ID, observed count, valid count, sum of valid raw counts, first/last observation time, `value_present`, `row_present`. Absent or invalid values have numeric placeholder zero, separate from measured zero via the Boolean flags and counts. Epoch zero is also distinct from absent using `row_present`.
+- Pinned example: station 77 has 2 observations and no valid reading; 9 has signed sum 25; 42 has an exactly zero sum with valid readings; 11 is absent. Three nontrivial Unicode labels include 北, μ-9 and a non-BMP character. Output returned in Base64 intact; the output is native compressed NPZ, not a JSON table.
+- This is a bounded schema, not arbitrary `np.load` on untrusted archives, no NumPy API-wide or production compatibility claim. For tools with large or different schemas, validate/prepare those inputs separately. No Sites changes.
+
+## Reproduce
+
+1. Run `python3 -B fixture.py` for the byte-exact `input.npz`. This writer only uses the Python standard library.
+2. Run `python3 -B host_checks.py` for 30 generated input cases (3,826 observation rows) and 9 host refusals. `python3 -B pack.py project.zip` creates the same ordinary project wrapper which carries the NPZ in inert Base64 `source.txt`; `python3 -B -c 'from job import run;run("project.zip")'` gives the host reference. The output ZIP differs across some Python/zlib builds without changing the arrays; the independent oracle checks exact typed array bytes for metadata and all result values.
+3. To inspect received JSON, run `python3 -IB oracle.py < result.json` from the directory with the regenerated pinned `input.npz`. This code validates ZIP CRC, NPY little/big-endian fields, Unicode scalar bytes, row layout and independent integer reductions.
+4. Reconstruct the unchanged runtime pair using the [pandas observation profile](../pandas-utc-observation-csv/) and `preflight.json`. In a clean staging directory with the pinned runtime and project, `python3 -B gate.py STAGING` validates SHA/ABI without instantiating the guest. To run once, use the original caps and a fresh durable start/terminal journal with explicit allocation; do not replay an unresolved start.
+
+## Observed offline result
+
+Exactly one pinned ordinary-wrapper guest on NumPy 2.5.4 and CPython 3.15.2 WASI exited 0, without trap or stderr, in 1.819331 s using 130,294,654 / 650,000,000 fuel under the 96 MiB admission cap. Original linked START and terminal journals are under `receipts/`. The guest's complete 782-byte compressed NPZ (`b0ccb1f5139c52abe2b852616d30b996ba073a96ea542dcb23e4adcb4390b5ad`) and stdout are byte-identical to the host reference for this pinned fixture. `guest-oracle.json` independently certifies the returned data from that same guest with no repeat. The genuine NumPy format implementation is from the pinned runtime; no NumPy binaries or copy of NumPy source are included in this change. No inference about live hosted LX is made from this test.
