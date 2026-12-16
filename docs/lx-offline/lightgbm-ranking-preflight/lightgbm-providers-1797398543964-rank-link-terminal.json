@@ -1,0 +1,21 @@
+{
+  "baseline_registration_count": 13,
+  "candidate_registration_count": 14,
+  "base_objects": 263,
+  "reused_booster_objects": 31,
+  "inittab_sha256": "714ea4c7d2fdbf33592e08c7d9ef53905273fa3330ae5e5efafb8ad744914a43",
+  "guest_allowed": false,
+  "compiler_runs": 2,
+  "link_runs": 1,
+  "status": "linked-metered-static-admitted-not-run",
+  "raw_bytes": 57856599,
+  "raw_sha256": "cb0ba7817ed4688e659bd6a3af784cbd5836ce14792d29ae334f20487cd424b2",
+  "start": "2298f42c8e1692437f28f37b957898aa1c5270a5",
+  "metered_sha256": "afd877923dbd25e5a692e343a8088d6b662ff853652169f36718caea262f1ddb",
+  "metered_bytes": 21071826,
+  "meter_functions": 44462,
+  "meter_loop_headers": 36364,
+  "archive_sha256": "5a64e19d54f0142d9950db0dd78c5d336ccf06ff6e86048b113ffb08a7e8a503",
+  "archive_bytes": 23116825,
+  "private_pinned_v0_byte_cmp": "identical"
+}
