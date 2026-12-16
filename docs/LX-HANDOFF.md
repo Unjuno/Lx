@@ -30,6 +30,15 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 | Robust thermal parameter estimation | Original SciPy Huber vs ordinary estimate on the same outlier fixture, independent residual and local uncertainty checks; normal LX path with one guest and read-only repeat recovery. | [Recipe and receipt](lx-offline/robust-relaxation/README.md); synthetic fixture only, bounded search, no general convergence guarantee. |
 | scikit-learn 1.6.1 | Original weighted GaussianNB fit/predict and dense Lloyd KMeans fit/predict/transform, including the original Linux KMeans fixture, passed two strict offline WASI guests. | [PR #17 recipes and evidence](lx-offline/sklearn-161/CLASSICAL.md): 4.74 s and 4.90 s, scoped source build with no full-wheel or Sites coverage. Added data-only KMeans/GaussianNB and weighted dense/sparse linear regression under [the same profile](lx-offline/sklearn-161/README.md). |
 
+## Latest verified offline additions (2026-12-16)
+
+- [SciPy 1.18.1 `binomtest`](lx-offline/binomtest/README.md): eight exact and Wilson inference cases passed in one regular in-process LX/WASI job (3.245 seconds). Use the supplied data schema; the rest of `scipy.stats` is not covered.
+- [Strict HiGHS C API fixture](lx-offline/scipy-highs-milp/c-api-probe/README.md): the fixed freight case certified LP `18457/21` and MILP `898` in one offline guest (0.432 seconds), with environment and path access denied. This C fixture is not a generic data submission interface.
+- [pandas reconciliation to XLSX](lx-offline/pandas-reconciliation-xlsx/README.md): one guest produced a complete XLSX; the same output, not a replay, independently verified 110 cell positions with typed blanks, zero, false, UTC text and conflicts. The first verifier's import failure remains in the original receipt.
+- [UMAP → HDBSCAN user data](lx-offline/umap-057/USER-JOBS.md): fixed dense layout with 16–96 distinct numeric rows and 1–6 features; labels optional. One 60×4 example ran in 3.351 seconds and all 1,770 pair assignments matched independent verification. No arbitrary UMAP settings or general accuracy guarantee.
+
+These are source, recipes and receipts on GitHub; no hosted Sites rollout is implied.
+
 ## Safe recovery
 
 Use exact artifact hashes and independent receipts. A start without a terminal is unresolved, not permission to re-run. Save each accepted unit, exact next action, test command and limitation to main; intermediate binaries are not assumed to survive the cloud reset. Check actual branch ancestry and read back merged files. Keep current Sites unchanged unless the owner separately authorizes deployment. No CI or live Site results are implied by this document.
