@@ -1,0 +1,23 @@
+{
+  "status": "reserved-before-reload",
+  "phase": "independent-binary-with-prior-regression-reload",
+  "fit_terminal_commit": "4c9602b81e6187e000fcb947719113c1a39be95e",
+  "started_at_utc": "2026-12-16T01:57:54.867Z",
+  "module_sha256": "e4be25d4a10a0271aa9c5fb6a3aebc29f26438fcec459ae436e5f2a8d726f3f5",
+  "manifest_sha256": "39008d988c42d91466800ddc4564b12198e827d2281221bc012625a332d7ee30",
+  "reload_sha256": "63ec466f37c101ebb0b12fb333284e21ae4396547060606b3cef32237dc1da8d",
+  "model_sha256": "faef028ed352b356b1ca37e7d54f352efd332ee5f09c38b1c7877891fbc28a2e",
+  "model_bytes": 5900,
+  "saved_transport_sha256": "eec02d86d758f340226c20a40b8b7a09b84848f9cb31127add695bd9b4ab8b99",
+  "expected_sha256": "f49937a521f5a0c498d1ca7de65069afefcf0bf6708e1e20a41917644c4a106c",
+  "regression_model_sha256": "8cd81da45b4705ea3bab77112494e4d77243b54eb1c0288e3485c4bf8644e6d2",
+  "heldout_sha256": "9eb31d56fa33271f29cbad4db9bf612f0db5a15e6a3542971dadd14fe8782345",
+  "memory_pages": [
+    640,
+    1536
+  ],
+  "fuel": 100000000,
+  "invocations_maximum": 1,
+  "retraining_allowed": false,
+  "sites_changed": false
+}

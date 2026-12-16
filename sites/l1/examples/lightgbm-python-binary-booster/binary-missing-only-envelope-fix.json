@@ -1,0 +1,34 @@
+{
+  "status": "source-and-host-only; new native admission and guest unverified",
+  "prior_known_failed_fit_commit": "ea238644eb4b2d5842159f90277979144ac40c87",
+  "prior_guest_stopped": true,
+  "prior_stderr": "q_text = lgb.model_to_string(q): RuntimeError: upstream model outside LX's numeric serial envelope",
+  "diagnosis": "pinned upstream tree text formats the upper bound of the last nonmissing numerical bin as exact inf; unlike ToJSON, ToString does not clamp it to 1e300",
+  "provenance": [
+    "LightGBM 4.6.0 src/io/bin.cpp:391-393 appends the NaN bin after normal bins",
+    "src/treelearner/feature_histogram.hpp non-reverse NaN branch can split at the last nonmissing bin, with default_left=false",
+    "src/treelearner/serial_tree_learner.cpp:783-805 forwards the double threshold to Tree::Split",
+    "src/io/tree.cpp:61-73 preserves threshold; ToString:351-352 serializes with high precision helper",
+    "include/LightGBM/utils/common.h:1218-1224 uses lower-case {:.17g}; vendored fmt fmt/format.h:2211 writes exact inf",
+    "src/io/tree.cpp:769-770 reads via StringToArray<double>, with AtofPrecise/strtod fallback for inf"
+  ],
+  "delta": "exact lowercase positive inf allowed only as threshold of binary numeric NaN-missing default-right split (decision type 8)",
+  "host_red": {
+    "exit": 2,
+    "stderr": "native missing-only +inf threshold rejected"
+  },
+  "host_green": {
+    "exit": 0,
+    "stdout": "legacy, finite binary and native binary missing-only grammar PASS; 13 refusals PASS"
+  },
+  "original_inputs_reverified": true,
+  "compiler_runs": 0,
+  "link_runs": 0,
+  "guest_started": false,
+  "sites_changed": false,
+  "hashes": {
+    "serial_model_gate.hpp": "6e66d56a35b4025f7bc6f7cc9bc43f8ec7101464eccd2d8745ba778dbfdffa77",
+    "build_python_binary.py": "32a808f5bd15460c53395797ac6f049622c858910620900fb527d54939601416",
+    "test_missing_only_envelope.cc": "10d3b31cf4be3ef202172cfa0eea8f3ed21792bab116f75a2db2a5e6bd1bd4ec"
+  }
+}

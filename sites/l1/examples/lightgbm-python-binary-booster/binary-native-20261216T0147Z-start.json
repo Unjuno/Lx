@@ -1,0 +1,23 @@
+{
+  "phase": "binary-native-relink-meter-admission",
+  "status": "reserved-before-processes",
+  "source_commit": "49bde5c2468ff7d18fd3c9336ee202a2a4fe6b56",
+  "started_at_utc": "2026-12-16T01:48:01.244Z",
+  "limits": {
+    "bridge_compiles": 1,
+    "registration_compiles": 1,
+    "links": 1,
+    "meter_passes": 1,
+    "guest_calls": 0,
+    "initial_pages": 640,
+    "maximum_pages": 1536,
+    "archive_import_count": 42,
+    "storage_bytes_per_guest_input": 8192
+  },
+  "source_pins": {
+    "binding": "07712fb3d8871b5ff7af76a6f41e7847f1ce5fa4d7d937a167f48b6c589f8af8",
+    "gate": "a354319fa1b1ee39824effff321632b9584024e5d1511d7d7ad95214f5d1dd5d"
+  },
+  "guest_allowed": false,
+  "sites_changed": false
+}

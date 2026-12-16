@@ -1,0 +1,22 @@
+{
+  "status": "reserved-before-fit",
+  "native_admission_commit": "562534355f4265eddf3ad4df4abd539bd0d67b16",
+  "phase": "binary-fit-and-legacy-regression-refit",
+  "started_at_utc": "2026-12-16T01:49:41.389Z",
+  "module_sha256": "72a70c154a41c272fccf701aaeff6f9cd7a4ab78aa4b7a9346cb0657d5c1eb00",
+  "manifest_sha256": "284d652a1b8fe32a912fb9d59209922c9e3d3e167014b3bc100d9fb50a688512",
+  "fit_sha256": "5ee0b5abc9916595978f9c3db5d6ffa4e1d4d0dc1d1d9b15adf53d12e8b95b0f",
+  "oracle_sha256": "d6da309c5e2ea3fc669def7a4a2079c0c2c289861dfce59f09d1d3274f82704c",
+  "train_sha256": "54a46a75fc7c39770b6768cabfdc2d6412ca09847313a79c0e82863204c481d0",
+  "heldout_sha256": "9eb31d56fa33271f29cbad4db9bf612f0db5a15e6a3542971dadd14fe8782345",
+  "regression_train_sha256": "edeea1d0f5666731ab73b834af203142665acacd82e4fa9715954e0d52665716",
+  "regression_heldout_sha256": "1ec74c51fe42c11588c50adbefa907d5c7eca19a77bb8829ded85dbba9dfb885",
+  "memory_pages": [
+    640,
+    1536
+  ],
+  "fuel": 130000000,
+  "invocations_maximum": 1,
+  "reload_allowed": false,
+  "sites_changed": false
+}

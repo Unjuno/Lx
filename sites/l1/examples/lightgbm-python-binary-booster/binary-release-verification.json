@@ -1,0 +1,58 @@
+{
+  "scope": "verified isolated archived LX WASIp1; not a live Sites release",
+  "fit_terminal_commit": "4c9602b81e6187e000fcb947719113c1a39be95e",
+  "reload_reservation_commit": "61e19637d26c2f3c87b05a747bcde822afb5d339",
+  "prior_known_failed_attempt_commit": "ea238644eb4b2d5842159f90277979144ac40c87",
+  "module_sha256": "e4be25d4a10a0271aa9c5fb6a3aebc29f26438fcec459ae436e5f2a8d726f3f5",
+  "manifest_sha256": "39008d988c42d91466800ddc4564b12198e827d2281221bc012625a332d7ee30",
+  "memory_pages": [
+    640,
+    1536
+  ],
+  "imports": 42,
+  "classification": {
+    "train_rows": 256,
+    "holdout_rows": 77,
+    "holdout_missing_rows": 5,
+    "actual_nan_branch_visits": 29,
+    "trees": 6,
+    "auc": 0.895748987854251,
+    "accuracy": 0.8571428571428571,
+    "logloss": 0.40931310234755125,
+    "prior_logloss": 0.6930762359661641,
+    "confusion_tn_fp_fn_tp": [
+      31,
+      8,
+      3,
+      35
+    ],
+    "model_bytes": 5900,
+    "model_sha256": "faef028ed352b356b1ca37e7d54f352efd332ee5f09c38b1c7877891fbc28a2e",
+    "score_sha256": "9cd758fa7bc7e1fd85fd7603130f13a002f4e0c1d85960e6c301194b1126514b",
+    "leaf_sha256": "199c0a3f38ca733eaebea0b9f6d9c728d3088424c64c9e93dc09e3275031f4da",
+    "probabilities_bitwise_equal_between_guests": 77,
+    "leaf_indices_bitwise_equal_between_guests": 462,
+    "max_oracle_error": 5.551115123125783e-17,
+    "max_relative_gain_delta": 4.777306220086249e-7,
+    "runtime_refusal_count": 13
+  },
+  "regression": {
+    "old_model_sha256": "8cd81da45b4705ea3bab77112494e4d77243b54eb1c0288e3485c4bf8644e6d2",
+    "refit_model_and_old_reload_exact": true,
+    "score_sha256": "ad4c82a874f95e51020629d2860916a118ae9b4d506a38459ade2c9ab47d8023",
+    "leaf_sha256": "f7408b8e3a30d5aba972e6b66c5f6267784f17c24f22efc5878880881d6c3503",
+    "score_count": 69,
+    "leaf_count": 552
+  },
+  "fit": {
+    "elapsed_ms": 1264.589,
+    "fuel_used": 46326791,
+    "fuel_cap": 130000000
+  },
+  "reload": {
+    "elapsed_ms": 665.154,
+    "fuel_used": 42577407,
+    "fuel_cap": 100000000
+  },
+  "sites_changed": false
+}
