@@ -39,5 +39,19 @@
       1536
     ]
   },
-  "stage_limit": "No forest metering or guest success is claimed by this history file."
+  "stage_limit": "No forest metering or guest success is claimed by this history file.",
+  "reader_record_correction": {
+    "stage": "reader receipt metadata",
+    "exit_code": 1,
+    "reason": "digest received a Path instead of reader bytes; no code transformation",
+    "terminal": "forest-meter-check/link-result.json",
+    "terminal_sha256": "e89ce90e19e239f5ca4c596f5d6312208fcd677eef37dcdab6f0ad692236013a",
+    "corrected_dry_run_pins": {
+      "stage": "pins_only",
+      "compact_sha256": "5f2b988e595418567a77dd3e7db6149ec169ab3c8120a948432155e14196f520",
+      "guest_count": 0,
+      "reader_sha256": "0c8421b6f17eeab30cf9a7ade4e62d1678167da72463741a49043665a23c6886",
+      "meter_sha256": "77b91ff9abfe2daa7ea0ac46e8cd86d854a5ad70c26e1f0406ff7f351415d59d"
+    }
+  }
 }

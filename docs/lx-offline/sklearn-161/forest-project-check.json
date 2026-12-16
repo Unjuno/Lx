@@ -1,0 +1,18 @@
+{
+  "scope": "lx_project_sklearn_161_tree_api",
+  "entry_module": "lx_model",
+  "hosted": false,
+  "fuel_cap": 650000000,
+  "input_sha256": "459b478adfb2e57c2e36f7fae1315184dbfb2dff165a19d20f8b1da4e210794b",
+  "project_sha256": "fc28f1ce0e97eac1bd058567df91c938d5a64970549f26d8c890f781d1f012de",
+  "project_bytes": 204399,
+  "dependencies_sha256": "99803bfd5f642efb2cf9c1ae5aca4925bb4343d18726683842c14adc8ff34cb0",
+  "fixed_sha256": "0cb03048d8ce4993c9b199e3dc2a7ce7713e8687c1040bc99e1e7845db2fcb32",
+  "stdlib_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+  "loader_sha256": "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83",
+  "node": "v24.24.0",
+  "runner_sha256": "423c6e1f523f2fb40c38f16a2e9efa07801530524e0472ee63ea87c3daf5abcf",
+  "stage": "project_loader_and_archive_checks_only",
+  "native_checked": false,
+  "guest_count": 0
+}

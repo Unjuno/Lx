@@ -12,6 +12,16 @@ const data = gunzipSync(readFileSync(resolve(runtime,'research-integrated.zip.gz
 assert.equal(sha(data), "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1");
 const receipt=JSON.parse(readFileSync(resolve(dir,"link-result.json")));
 assert.equal(receipt.status,"PASS");
+assert.equal(receipt.stage,"binary_meter");
+assert.equal(receipt.meter_sha256,"77b91ff9abfe2daa7ea0ac46e8cd86d854a5ad70c26e1f0406ff7f351415d59d");
+assert.equal(receipt.reference_sha256,"6f271516cf21d1d66272a33d55459a90ca5d7e9171998e721731bde907c915eb");
+assert.equal(receipt.compact_sha256,"5f2b988e595418567a77dd3e7db6149ec169ab3c8120a948432155e14196f520");
+assert.equal(receipt.wasm_import_signatures_sha256,"aeab0938e1dc9e4afaf61c77d908ce565c389e6b38fa74cb9264ca3fdc8ddbd2");
+assert.equal(receipt.reference_functions,35808);
+assert.equal(receipt.reference_loops,74023);
+assert.equal(receipt.functions,35099);
+assert.equal(receipt.loops,73749);
+assert.equal(receipt.metered_sha256,"22f96086a033bffd3f5acf1121ae61a69fc60377f6f6dbbc0fe3777d9c591a77");
 assert.equal(receipt.builder_sha256, "4a6c4f7a70fc8ab2cbf3883bf8d51f1fe6432f4f36e390a8a14f3315b7fd6a3b");
 assert.equal(receipt.guest_count,0);
 assert.deepEqual(receipt.memory,[640,1536]);

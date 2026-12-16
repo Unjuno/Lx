@@ -217,12 +217,17 @@ def main(args):
             and not stamp["hosted"] and stamp["status"] in ("PASS", "FAIL"), "wrong build")
     require(num(layout(baseline)[3][1])[0] == 35809 and num(layout(src)[3][1])[0] == 35099,
             "native code count")
+    if args.reader:
+        stamp["reader_sha256"] = digest(args.reader.read_bytes())
+        require(stamp["reader_sha256"] == READER, "reader changed")
     stamp.update(stage="binary_meter", marker_sha256=SOURCE, meter_sha256=digest(Path(__file__).read_bytes()),
                  reference_sha256=CLASSICAL, libwabt_sha256=LIB, host_cxx_sha256=CXX,
                  wasm_import_signatures_sha256=IMPORTS, prior_status=stamp.pop("status"),
                  prior_elapsed_s=stamp.pop("elapsed_s"), prior_reason=stamp.pop("reason", None))
     if not args.build:
-        print(json.dumps(dict(stage="pins_only", compact_sha256=COMPACT, guest_count=0)))
+        print(json.dumps(dict(stage="pins_only", compact_sha256=COMPACT, guest_count=0,
+                              reader_sha256=stamp.get("reader_sha256"),
+                              meter_sha256=stamp["meter_sha256"])))
         return
     dest.mkdir()
     save(dest / "started.json", stamp)
@@ -234,7 +239,7 @@ def main(args):
             exe = dest / "forest_marks"
             subprocess.run([args.compiler, "-std=c++17", "-O1", "-I", inc.parent, marker,
                             lib, "-o", exe], check=True, timeout=45)
-        stamp["reader_sha256"] = digest(exe)
+        stamp["reader_sha256"] = digest(exe.read_bytes())
         stamp["reused_reader"] = bool(args.reader)
         stamp["reference_loops"] = walk(baseline, boundaries(exe, ref), 35808, audit=True)
         require(stamp["reference_loops"] == 74023, "classical loop count")
