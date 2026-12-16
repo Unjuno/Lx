@@ -1,0 +1,7 @@
+# Offline LX: incremental weighted GaussianNB
+
+Read synthetic records from a bounded JSON-line stream; update genuine scikit-learn 1.6.1 `GaussianNB.partial_fit` without retaining previous training rows. Each of three fresh estimators sees each of the 11 weighted training rows once. The first chunk does not contain two of the predeclared classes. The three plans use at most five rows per chunk, and one plan uses only single rows. The scored holdout is eight separate observations. Model class bodies are byte-for-byte identical to pinned upstream.
+
+An independent exact rational weighted Welford oracle validates masses after every update, final means/variances/priors, and computes held-out Gaussian-density posteriors separately. The 117 numerical comparisons pass with maximum delta 8.89e-16. All labels match; max posterior delta across chunk plans is 7.78e-16. Final class weights are [8,9,5]. Each estimator uses `var_smoothing=0` and predicts only after all classes have strictly positive feature variances on this fixture. This does not claim partition equivalence for other smoothing settings, arbitrary external input, concept drift or cross-job update persistence.
+
+Exactly one offline WASI guest, 543,737,510/650M fuel, 4,117 ms, 2,754 stdout bytes, exit 0, empty stderr. `dispatch.json`, `guest/started.json`, and `guest/terminal.json` retain permanent execution evidence. The saved output was independently checked without a rerun. Feed stdout to `python3 -IB oracle.py` to reproduce that audit. No binary or hosted change.

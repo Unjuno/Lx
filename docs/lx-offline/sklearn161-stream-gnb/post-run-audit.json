@@ -1,0 +1,17 @@
+{
+  "independent": {
+    "class_mass": [
+      8,
+      9,
+      5
+    ],
+    "heldout_rows": 8,
+    "independent": "exact_weighted_welford",
+    "independent_checks": 117,
+    "max_abs_error": 8.881784197001252e-16,
+    "partition_posterior_max_abs": 7.771561172376096e-16,
+    "partitions": 3,
+    "train_rows": 11
+  },
+  "terminal_sha256": "272f1e9da8888ace8ff5ff1b529d725b4edd82be9bd8bdabcf6aa98fdbf79c0c"
+}

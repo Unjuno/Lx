@@ -1,0 +1,1 @@
+{"host_support_sklearn": "1.8.0", "independent": {"class_mass": [8, 9, 5], "heldout_rows": 8, "independent": "exact_weighted_welford", "independent_checks": 117, "max_abs_error": 8.881784197001252e-16, "partition_posterior_max_abs": 7.771561172376096e-16, "partitions": 3, "train_rows": 11}, "model_sources": "1.6.1", "stdout_bytes": 2753}
