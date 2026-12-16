@@ -1,0 +1,23 @@
+{
+  "schema": "lx.lightgbm.project-source/v1",
+  "dataset_origin": "Palmer Penguins CC0 (Allison Horst, Alison Hill, Kristen Gorman)",
+  "binary_source_preparation": "https://github.com/Unjuno/Lx/blob/53fa2d9b1b9b3df902821de5f65fad9653dd7fa7/sites/l1/examples/lightgbm-python-binary-booster/binary-penguins-source.json",
+  "regression_source_preparation": "https://github.com/Unjuno/Lx/blob/432fe5f6d2b3ca7a382132b48372e2eecc797bc3/sites/l1/examples/lightgbm-python-booster/penguins-source.json",
+  "binary_train_sha256": "54a46a75fc7c39770b6768cabfdc2d6412ca09847313a79c0e82863204c481d0",
+  "binary_holdout_sha256": "9eb31d56fa33271f29cbad4db9bf612f0db5a15e6a3542971dadd14fe8782345",
+  "regression_train_sha256": "edeea1d0f5666731ab73b834af203142665acacd82e4fa9715954e0d52665716",
+  "regression_holdout_sha256": "1ec74c51fe42c11588c50adbefa907d5c7eca19a77bb8829ded85dbba9dfb885",
+  "fit_fixture_sha256": "f57ac760fa4cf2acf6c4f49eae1fd61924e1b796907d0e5205753593ff657e4d",
+  "source_files_sha256": {
+    "tabular.py": "4e9154fb65eb5cbe9880f0520a562790f76c99963e4ba064a5647b05135b2ccf",
+    "lx_lightgbm_table.py": "207ed10b351e521f67d48d320b034ded9f131f0acae169544340534e4e64e975",
+    "project_tool.py": "6cc43d4d4520ae886ef55574925913a146725147fbe97435f75a2742c9c3304d",
+    "project_test.py": "9b7df5b1fc7bcab4d4ab1676db31866231ac84f0c5b081aa859b0dec131f5279",
+    "run_project_wasi.mjs": "b683bc8cbabb665a25927a5971a3236a6986fd260bdace69d770a5a6704e6512",
+    "make_example.py": "75f3e1f66a3306b0741b034561f9c97296043a5192fb772a840e8e27eba77df8",
+    "example-workload.json": "f57ac760fa4cf2acf6c4f49eae1fd61924e1b796907d0e5205753593ff657e4d",
+    "verify_projects.py": "a620a97a927db0486d221590c255293a9a2657e6c42ebba07ecc7d9ad7d4fdca",
+    "project-preflight.json": "4586c2ae4d1dcea71037dfbe899b4e3e677a10fd0a211660c0cf3633f453f986"
+  },
+  "site_changed": false
+}
