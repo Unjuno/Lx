@@ -1,0 +1,174 @@
+{
+  "schema": "lx.offline-project-acceptance/v1",
+  "scope": "in-process repository MCP and simulated object store; actual public WASI only when run; no hosted Site",
+  "protocol_commit": "9d07b010bd58ea7a81d6006998e2fec49fd75abf",
+  "worker_pins": {
+    "worker.mjs": "b7293e9470971170710651394166d3b1ef80f15b",
+    "research-runner.mjs": "5a2ca35d190e61d9385049b56418bf37aaa7e796",
+    "project-bundle.mjs": "64b2416507a6db201eaa811ab50c342051018964",
+    "runner-diagnostics.mjs": "e1d1452d27dd285dbd70e6bb5a35ab91ea500957",
+    "multipart-probe.mjs": "a01107eb92424b730104ed2729943304d2936b3c",
+    "numeric.mjs": "cda108658289051c0929ebbe7898126f150523fe",
+    "l1-script.mjs": "8a0149082a4815a9cb26d43472c881990e36078b",
+    "transfer-session.mjs": "5c8689561d7e5fbf693588a05bd2fb1a28fe59ec"
+  },
+  "runtime_pins": {
+    "wasm": "fc6351db24627f44399f1565612c1ee4438c9241468026a4c73372dfb347a096",
+    "stdlib": "ecb7536bb21eaab4a11e80769e33ee4a91b891d0a6e666db33e51cfadb02f1db",
+    "loader": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5",
+    "shim_dist": "699778ae49064945dae446582301c8b2b619b0dd1051fc2a3442506b70a8fea9",
+    "shim_package": "4025e157abfadd44037158899001a4ea0407651c2ee9c8a9f51d5c9d0ecf613c",
+    "plot_assets": "empty-test-placeholders-204"
+  },
+  "runtime_build": "25237daf2eac80e08f496d1be57acbe6e1789be3a2cfed61a8552b34977eba8e",
+  "node": "v24.24.0",
+  "profile": {
+    "case_ids": [
+      "coupled-calibration"
+    ],
+    "entry_module": "lx_integration_entry",
+    "entry_sha256": "513ed9305222953c94c9fc324135dc95c5bd529ebe496385481054c6d63552b7",
+    "input_bytes": 818,
+    "input_sha256": "229d2d9f86cd69050a8b704fc28a697062d45b0bd09cf2bc405afc194233afa3",
+    "oracle_sha256": "bb9caf7e96af1798b4a4802749296d9baf977c8cbce3c485da9b81ab23e66949",
+    "project_bytes": 7297,
+    "project_id": "5cd34cace79ee5dbbe0aed981174cc233b7097c0fbde43d8260709bd8c359531",
+    "request_id": "public-v38-ode-calibration-once",
+    "runtime_build": "25237daf2eac80e08f496d1be57acbe6e1789be3a2cfed61a8552b34977eba8e",
+    "schema": "lx.parameterized-project/v1",
+    "workload_sha256": "b39c2325ff670b152d9541a7abf0302663df39b0ec687550d3e75672233099f4"
+  },
+  "memory_initial_mib": 40,
+  "memory_max_mib": 96,
+  "fuel_cap": 650000000,
+  "stdout_cap": 4000,
+  "stderr_cap": 2000,
+  "state": "terminal",
+  "start_commit": "bab5069a4ede85b8d7a9f66f8972ffa13b578ae4",
+  "verified": true,
+  "utc": "2026-12-16T03:34:22.959Z",
+  "instances": 1,
+  "callbacks": 1,
+  "claims": 1,
+  "terminal_writes": 1,
+  "repeat_read_identical": true,
+  "guest_elapsed_ms": 3443.795636,
+  "accepted": {
+    "site": "L1",
+    "job_id": "164115c5672446e0a6fabe381ea7c64f",
+    "state": "queued",
+    "submitted_at": 1797392059229,
+    "execution_manifest": {
+      "schema": "l1.execution/v1",
+      "runtime": "site-wasi-python",
+      "runtime_build": "25237daf2eac80e08f496d1be57acbe6e1789be3a2cfed61a8552b34977eba8e",
+      "request_fingerprint": "56fac4e2e29002157ef1d94900c091972a8e32b025b210c348e8622e3587b21e",
+      "source_sha256": "d601237e12a652d6c0e2cd9d7b77e7e1c2b569ec493ece7af867d9cc3e4b2946",
+      "source_bytes": 1599,
+      "file_versions": [],
+      "project": {
+        "project_id": "5cd34cace79ee5dbbe0aed981174cc233b7097c0fbde43d8260709bd8c359531",
+        "entry_module": "lx_integration_entry",
+        "argv": []
+      },
+      "python_version": "3.15.2",
+      "abi": "wasi_snapshot_preview1",
+      "limits": {
+        "fuel": 650000000,
+        "guest_linear_memory_bytes": 100663296,
+        "stdout_bytes": 4000,
+        "stderr_bytes": 2000
+      }
+    },
+    "language": "site-wasi-python",
+    "dispatch": "wait_until"
+  },
+  "result": {
+    "site": "L1",
+    "job_id": "164115c5672446e0a6fabe381ea7c64f",
+    "state": "succeeded",
+    "submitted_at": 1797392059229,
+    "attempt_id": "692358006f8348fd86a69e8fead61e2c",
+    "start_committed_at": 1797392059231,
+    "stop_observed": true,
+    "execution_manifest": {
+      "schema": "l1.execution/v1",
+      "runtime": "site-wasi-python",
+      "runtime_build": "25237daf2eac80e08f496d1be57acbe6e1789be3a2cfed61a8552b34977eba8e",
+      "request_fingerprint": "56fac4e2e29002157ef1d94900c091972a8e32b025b210c348e8622e3587b21e",
+      "source_sha256": "d601237e12a652d6c0e2cd9d7b77e7e1c2b569ec493ece7af867d9cc3e4b2946",
+      "source_bytes": 1599,
+      "file_versions": [],
+      "project": {
+        "project_id": "5cd34cace79ee5dbbe0aed981174cc233b7097c0fbde43d8260709bd8c359531",
+        "entry_module": "lx_integration_entry",
+        "argv": []
+      },
+      "python_version": "3.15.2",
+      "abi": "wasi_snapshot_preview1",
+      "limits": {
+        "fuel": 650000000,
+        "guest_linear_memory_bytes": 100663296,
+        "stdout_bytes": 4000,
+        "stderr_bytes": 2000
+      }
+    },
+    "started_at": 1797392059231,
+    "finished_at": 1797392062679,
+    "language": "site-wasi-python",
+    "result": {
+      "exit_code": 0,
+      "stdout": "{\"cases\": [{\"ambient_loss\": 0.4691951061122581, \"chi2\": 1.512469921942031, \"gradient\": 1.8793983258547087e-08, \"id\": \"coupled-calibration\", \"local_se\": 0.003924595286436942, \"ode_rhs_calls\": 1470, \"predictions\": [[1.4211393287243537, 0.16331478941602068], [1.7008870905309517, 0.2631969270461534], [1.9974058400578814, 0.39647061865828304], [2.277298830047607, 0.5519201186876568], [2.5530986097753607, 0.737068988163768], [2.7399028308352062, 0.88217015621128], [2.8839348231656756, 1.005300878086733], [2.9895655426858627, 1.1016929038998065]], \"refined_predictions\": [[1.4211393302195794, 0.16331478845280414], [1.7008870852360445, 0.26319693169960384], [1.997405875622388, 0.39647058520106226], [2.2772989528540615, 0.5519200070353747], [2.5530988776159362, 0.737068757157774], [2.739903280331192, 0.8821697964629892], [2.8839354090352973, 1.0053004696829462], [2.9895660486515165, 1.1016926415713668]], \"refinement_difference\": 5.858696217053705e-07, \"standardized_residuals\": [[0.3398882908117888, 0.3006404854005169], [-0.3833986489682806, -0.19758482384616555], [0.36319600192937784, -0.19399153354292403], [-0.3544283317464222, 0.31184621719141936], [0.39857265917868645, -0.17878129590579994], [-0.3180353054931177, -0.16929209471799878], [0.4310061055225134, 0.3406497021683247], [-0.28844857713791566, -0.14991690250483747]], \"state\": \"ok\"}], \"input_sha256\": \"229d2d9f86cd69050a8b704fc28a697062d45b0bd09cf2bc405afc194233afa3\", \"outcome\": \"passed\", \"schema\": 1, \"scipy\": \"1.18.1\"}\n",
+      "stderr": "",
+      "termination": null,
+      "fuel_used": 454812754,
+      "language": "site-wasi-python",
+      "runtime": "site_worker",
+      "python_version": "3.15.2"
+    }
+  },
+  "receipt": {
+    "job_id": "164115c5672446e0a6fabe381ea7c64f",
+    "attempt_id": "692358006f8348fd86a69e8fead61e2c",
+    "stop_observed": true,
+    "finished_at": 1797392062679,
+    "outcome": {
+      "state": "succeeded",
+      "result": {
+        "exit_code": 0,
+        "stdout": "{\"cases\": [{\"ambient_loss\": 0.4691951061122581, \"chi2\": 1.512469921942031, \"gradient\": 1.8793983258547087e-08, \"id\": \"coupled-calibration\", \"local_se\": 0.003924595286436942, \"ode_rhs_calls\": 1470, \"predictions\": [[1.4211393287243537, 0.16331478941602068], [1.7008870905309517, 0.2631969270461534], [1.9974058400578814, 0.39647061865828304], [2.277298830047607, 0.5519201186876568], [2.5530986097753607, 0.737068988163768], [2.7399028308352062, 0.88217015621128], [2.8839348231656756, 1.005300878086733], [2.9895655426858627, 1.1016929038998065]], \"refined_predictions\": [[1.4211393302195794, 0.16331478845280414], [1.7008870852360445, 0.26319693169960384], [1.997405875622388, 0.39647058520106226], [2.2772989528540615, 0.5519200070353747], [2.5530988776159362, 0.737068757157774], [2.739903280331192, 0.8821697964629892], [2.8839354090352973, 1.0053004696829462], [2.9895660486515165, 1.1016926415713668]], \"refinement_difference\": 5.858696217053705e-07, \"standardized_residuals\": [[0.3398882908117888, 0.3006404854005169], [-0.3833986489682806, -0.19758482384616555], [0.36319600192937784, -0.19399153354292403], [-0.3544283317464222, 0.31184621719141936], [0.39857265917868645, -0.17878129590579994], [-0.3180353054931177, -0.16929209471799878], [0.4310061055225134, 0.3406497021683247], [-0.28844857713791566, -0.14991690250483747]], \"state\": \"ok\"}], \"input_sha256\": \"229d2d9f86cd69050a8b704fc28a697062d45b0bd09cf2bc405afc194233afa3\", \"outcome\": \"passed\", \"schema\": 1, \"scipy\": \"1.18.1\"}\n",
+        "stderr": "",
+        "termination": null,
+        "fuel_used": 454812754,
+        "language": "site-wasi-python",
+        "runtime": "site_worker",
+        "python_version": "3.15.2"
+      }
+    }
+  },
+  "certificate": {
+    "certificate": {
+      "cases": [
+        {
+          "analytic_reference_rate": "0.469195204781211437239685",
+          "analytic_se": "0.00392459678659710852564785",
+          "id": "coupled-calibration",
+          "max_errors": {
+            "predictions": "6.4654929390637e-7",
+            "refined_predictions": "6.0679672206371e-8",
+            "standardized_residuals": "2.1551643136812e-5"
+          },
+          "rate_abs_error": "9.866895333724e-8"
+        }
+      ],
+      "scipy": "1.18.1"
+    },
+    "fuel_used": 454812754,
+    "input_sha256": "229d2d9f86cd69050a8b704fc28a697062d45b0bd09cf2bc405afc194233afa3",
+    "job_id": "164115c5672446e0a6fabe381ea7c64f",
+    "project_id": "5cd34cace79ee5dbbe0aed981174cc233b7097c0fbde43d8260709bd8c359531",
+    "request_fingerprint": "56fac4e2e29002157ef1d94900c091972a8e32b025b210c348e8622e3587b21e",
+    "runtime_build": "25237daf2eac80e08f496d1be57acbe6e1789be3a2cfed61a8552b34977eba8e",
+    "stdout_sha256": "36f18c3c867f88c14e71a17c94caf2f50d5bed5e863530b044590aae72b2c433"
+  }
+}
