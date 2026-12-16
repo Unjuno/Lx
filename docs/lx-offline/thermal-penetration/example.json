@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "cases": [
+    {
+      "id": "surface",
+      "depth_m": 0,
+      "time_s": 1,
+      "diffusivity_m2_s": 0.0001,
+      "conductivity_w_m_k": 2,
+      "step_k": 20
+    },
+    {
+      "id": "near",
+      "depth_m": 0.01,
+      "time_s": 1,
+      "diffusivity_m2_s": 0.0001,
+      "conductivity_w_m_k": 2,
+      "step_k": 20
+    },
+    {
+      "id": "deep",
+      "depth_m": 0.04,
+      "time_s": 1,
+      "diffusivity_m2_s": 0.0001,
+      "conductivity_w_m_k": 2,
+      "step_k": 20
+    },
+    {
+      "id": "far-tail",
+      "depth_m": 0.24,
+      "time_s": 1,
+      "diffusivity_m2_s": 0.0001,
+      "conductivity_w_m_k": 2,
+      "step_k": 20
+    },
+    {
+      "id": "surface-time-x4",
+      "depth_m": 0,
+      "time_s": 4,
+      "diffusivity_m2_s": 0.0001,
+      "conductivity_w_m_k": 2,
+      "step_k": 20
+    },
+    {
+      "id": "sign-cooling",
+      "depth_m": 0.01,
+      "time_s": 1,
+      "diffusivity_m2_s": 0.0001,
+      "conductivity_w_m_k": 2,
+      "step_k": -5
+    },
+    {
+      "id": "zero-step",
+      "depth_m": 0.01,
+      "time_s": 1,
+      "diffusivity_m2_s": 0.0001,
+      "conductivity_w_m_k": 2,
+      "step_k": 0
+    }
+  ]
+}

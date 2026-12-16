@@ -1,0 +1,211 @@
+{
+  "schema": "lx.offline-project-acceptance/v1",
+  "scope": "in-process repository MCP and simulated object store; actual public WASI only when run; no hosted Site",
+  "protocol_commit": "9d07b010bd58ea7a81d6006998e2fec49fd75abf",
+  "worker_pins": {
+    "worker.mjs": "b7293e9470971170710651394166d3b1ef80f15b",
+    "research-runner.mjs": "5a2ca35d190e61d9385049b56418bf37aaa7e796",
+    "project-bundle.mjs": "64b2416507a6db201eaa811ab50c342051018964",
+    "runner-diagnostics.mjs": "e1d1452d27dd285dbd70e6bb5a35ab91ea500957",
+    "multipart-probe.mjs": "a01107eb92424b730104ed2729943304d2936b3c",
+    "numeric.mjs": "cda108658289051c0929ebbe7898126f150523fe",
+    "l1-script.mjs": "8a0149082a4815a9cb26d43472c881990e36078b",
+    "transfer-session.mjs": "5c8689561d7e5fbf693588a05bd2fb1a28fe59ec"
+  },
+  "runtime_pins": {
+    "wasm": "fc6351db24627f44399f1565612c1ee4438c9241468026a4c73372dfb347a096",
+    "stdlib": "1f9ebd363d980a52e0fa81c32ba31d5d13b6fc12cfe551f8d31b0024487b3362",
+    "loader": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5",
+    "shim_dist": "699778ae49064945dae446582301c8b2b619b0dd1051fc2a3442506b70a8fea9",
+    "shim_package": "4025e157abfadd44037158899001a4ea0407651c2ee9c8a9f51d5c9d0ecf613c",
+    "plot_assets": "empty-test-placeholders-204"
+  },
+  "runtime_build": "896f57ca32c7a4a6ede56a9ec238a6a44aee9d32fc166208596058676f6ddfb3",
+  "node": "v24.24.0",
+  "profile": {
+    "case_ids": [
+      "surface",
+      "near",
+      "deep",
+      "far-tail",
+      "surface-time-x4",
+      "sign-cooling",
+      "zero-step"
+    ],
+    "entry_module": "lx_integration_entry",
+    "entry_sha256": "513ed9305222953c94c9fc324135dc95c5bd529ebe496385481054c6d63552b7",
+    "input_bytes": 1172,
+    "input_sha256": "b29ee571f859117fdeff5de918224ffcaa0a55f5143040ba3c1fa13b56069c65",
+    "oracle_sha256": "3b8b9093c003335a8ea2122570be165ebab786623c17acf21c97c342dae880a3",
+    "project_bytes": 4736,
+    "project_id": "acfc9f775540a2f5de28f530a67c8189486d0f0613f32df85eb7f9f001fcf723",
+    "request_id": "public-v38-thermal-penetration-once",
+    "runtime_build": "896f57ca32c7a4a6ede56a9ec238a6a44aee9d32fc166208596058676f6ddfb3",
+    "schema": "lx.parameterized-project/v1",
+    "workload_sha256": "39a9c150a685fb81831551b81bf40077a2adf10e5342b003671dbb8362ce00ca"
+  },
+  "memory_initial_mib": 40,
+  "memory_max_mib": 96,
+  "fuel_cap": 650000000,
+  "stdout_cap": 4000,
+  "stderr_cap": 2000,
+  "state": "terminal",
+  "start_commit": "8d7d2f40d99b08dba6bec4f696213b05e8cb21f6",
+  "verified": true,
+  "utc": "2026-12-16T06:50:34.142Z",
+  "instances": 1,
+  "callbacks": 1,
+  "claims": 1,
+  "terminal_writes": 1,
+  "repeat_read_identical": true,
+  "guest_elapsed_ms": 2336.9134090000002,
+  "accepted": {
+    "site": "L1",
+    "job_id": "ee6f82a0635b40639816e48b78141c9a",
+    "state": "queued",
+    "submitted_at": 1797403831704,
+    "execution_manifest": {
+      "schema": "l1.execution/v1",
+      "runtime": "site-wasi-python",
+      "runtime_build": "896f57ca32c7a4a6ede56a9ec238a6a44aee9d32fc166208596058676f6ddfb3",
+      "request_fingerprint": "c6fe8d884ce83448a46392b886cc84dfc6232295905f6592263c7b7b2d2d9583",
+      "source_sha256": "d601237e12a652d6c0e2cd9d7b77e7e1c2b569ec493ece7af867d9cc3e4b2946",
+      "source_bytes": 1599,
+      "file_versions": [],
+      "project": {
+        "project_id": "acfc9f775540a2f5de28f530a67c8189486d0f0613f32df85eb7f9f001fcf723",
+        "entry_module": "lx_integration_entry",
+        "argv": []
+      },
+      "python_version": "3.15.2",
+      "abi": "wasi_snapshot_preview1",
+      "limits": {
+        "fuel": 650000000,
+        "guest_linear_memory_bytes": 100663296,
+        "stdout_bytes": 4000,
+        "stderr_bytes": 2000
+      }
+    },
+    "language": "site-wasi-python",
+    "dispatch": "wait_until"
+  },
+  "result": {
+    "site": "L1",
+    "job_id": "ee6f82a0635b40639816e48b78141c9a",
+    "state": "succeeded",
+    "submitted_at": 1797403831704,
+    "attempt_id": "372811651cfd438fbbbab2324ee99f44",
+    "start_committed_at": 1797403831706,
+    "stop_observed": true,
+    "execution_manifest": {
+      "schema": "l1.execution/v1",
+      "runtime": "site-wasi-python",
+      "runtime_build": "896f57ca32c7a4a6ede56a9ec238a6a44aee9d32fc166208596058676f6ddfb3",
+      "request_fingerprint": "c6fe8d884ce83448a46392b886cc84dfc6232295905f6592263c7b7b2d2d9583",
+      "source_sha256": "d601237e12a652d6c0e2cd9d7b77e7e1c2b569ec493ece7af867d9cc3e4b2946",
+      "source_bytes": 1599,
+      "file_versions": [],
+      "project": {
+        "project_id": "acfc9f775540a2f5de28f530a67c8189486d0f0613f32df85eb7f9f001fcf723",
+        "entry_module": "lx_integration_entry",
+        "argv": []
+      },
+      "python_version": "3.15.2",
+      "abi": "wasi_snapshot_preview1",
+      "limits": {
+        "fuel": 650000000,
+        "guest_linear_memory_bytes": 100663296,
+        "stdout_bytes": 4000,
+        "stderr_bytes": 2000
+      }
+    },
+    "started_at": 1797403831706,
+    "finished_at": 1797403834055,
+    "language": "site-wasi-python",
+    "result": {
+      "exit_code": 0,
+      "stdout": "{\"cases\": [{\"eta\": 0.0, \"id\": \"surface\", \"inward_flux_w_m2\": 2256.758334191025, \"ratio\": 1.0, \"scaled_ratio\": 1.0, \"stored_energy_j_m2\": 4513.516668382051, \"temperature_step_k\": 20.0}, {\"eta\": 0.5, \"id\": \"near\", \"inward_flux_w_m2\": 1757.5651578708896, \"ratio\": 0.4795001221869535, \"scaled_ratio\": 0.6156903441929258, \"stored_energy_j_m2\": 4513.516668382051, \"temperature_step_k\": 9.59000244373907}, {\"eta\": 2.0, \"id\": \"deep\", \"inward_flux_w_m2\": 41.333970708184104, \"ratio\": 0.004677734981047266, \"scaled_ratio\": 0.2553956763105058, \"stored_energy_j_m2\": 4513.516668382051, \"temperature_step_k\": 0.09355469962094533}, {\"eta\": 12.0, \"id\": \"far-tail\", \"inward_flux_w_m2\": 6.532503647797608e-60, \"ratio\": 1.3562611692059047e-64, \"scaled_ratio\": 0.04685422101489376, \"stored_energy_j_m2\": 4513.516668382051, \"temperature_step_k\": 2.712522338411809e-63}, {\"eta\": 0.0, \"id\": \"surface-time-x4\", \"inward_flux_w_m2\": 1128.3791670955125, \"ratio\": 1.0, \"scaled_ratio\": 1.0, \"stored_energy_j_m2\": 9027.033336764101, \"temperature_step_k\": 20.0}, {\"eta\": 0.5, \"id\": \"sign-cooling\", \"inward_flux_w_m2\": -439.3912894677224, \"ratio\": 0.4795001221869535, \"scaled_ratio\": 0.6156903441929258, \"stored_energy_j_m2\": -1128.3791670955127, \"temperature_step_k\": -2.3975006109347676}, {\"eta\": 0.5, \"id\": \"zero-step\", \"inward_flux_w_m2\": 0.0, \"ratio\": 0.4795001221869535, \"scaled_ratio\": 0.6156903441929258, \"stored_energy_j_m2\": 0.0, \"temperature_step_k\": 0.0}], \"features\": [\"erfc\", \"erfcx\"], \"input_sha256\": \"b29ee571f859117fdeff5de918224ffcaa0a55f5143040ba3c1fa13b56069c65\", \"outcome\": \"passed\", \"schema\": 1, \"scipy\": \"1.18.1\"}\n",
+      "stderr": "",
+      "termination": null,
+      "fuel_used": 332508479,
+      "language": "site-wasi-python",
+      "runtime": "site_worker",
+      "python_version": "3.15.2"
+    }
+  },
+  "receipt": {
+    "job_id": "ee6f82a0635b40639816e48b78141c9a",
+    "attempt_id": "372811651cfd438fbbbab2324ee99f44",
+    "stop_observed": true,
+    "finished_at": 1797403834055,
+    "outcome": {
+      "state": "succeeded",
+      "result": {
+        "exit_code": 0,
+        "stdout": "{\"cases\": [{\"eta\": 0.0, \"id\": \"surface\", \"inward_flux_w_m2\": 2256.758334191025, \"ratio\": 1.0, \"scaled_ratio\": 1.0, \"stored_energy_j_m2\": 4513.516668382051, \"temperature_step_k\": 20.0}, {\"eta\": 0.5, \"id\": \"near\", \"inward_flux_w_m2\": 1757.5651578708896, \"ratio\": 0.4795001221869535, \"scaled_ratio\": 0.6156903441929258, \"stored_energy_j_m2\": 4513.516668382051, \"temperature_step_k\": 9.59000244373907}, {\"eta\": 2.0, \"id\": \"deep\", \"inward_flux_w_m2\": 41.333970708184104, \"ratio\": 0.004677734981047266, \"scaled_ratio\": 0.2553956763105058, \"stored_energy_j_m2\": 4513.516668382051, \"temperature_step_k\": 0.09355469962094533}, {\"eta\": 12.0, \"id\": \"far-tail\", \"inward_flux_w_m2\": 6.532503647797608e-60, \"ratio\": 1.3562611692059047e-64, \"scaled_ratio\": 0.04685422101489376, \"stored_energy_j_m2\": 4513.516668382051, \"temperature_step_k\": 2.712522338411809e-63}, {\"eta\": 0.0, \"id\": \"surface-time-x4\", \"inward_flux_w_m2\": 1128.3791670955125, \"ratio\": 1.0, \"scaled_ratio\": 1.0, \"stored_energy_j_m2\": 9027.033336764101, \"temperature_step_k\": 20.0}, {\"eta\": 0.5, \"id\": \"sign-cooling\", \"inward_flux_w_m2\": -439.3912894677224, \"ratio\": 0.4795001221869535, \"scaled_ratio\": 0.6156903441929258, \"stored_energy_j_m2\": -1128.3791670955127, \"temperature_step_k\": -2.3975006109347676}, {\"eta\": 0.5, \"id\": \"zero-step\", \"inward_flux_w_m2\": 0.0, \"ratio\": 0.4795001221869535, \"scaled_ratio\": 0.6156903441929258, \"stored_energy_j_m2\": 0.0, \"temperature_step_k\": 0.0}], \"features\": [\"erfc\", \"erfcx\"], \"input_sha256\": \"b29ee571f859117fdeff5de918224ffcaa0a55f5143040ba3c1fa13b56069c65\", \"outcome\": \"passed\", \"schema\": 1, \"scipy\": \"1.18.1\"}\n",
+        "stderr": "",
+        "termination": null,
+        "fuel_used": 332508479,
+        "language": "site-wasi-python",
+        "runtime": "site_worker",
+        "python_version": "3.15.2"
+      }
+    }
+  },
+  "certificate": {
+    "certificate": {
+      "cases": [
+        {
+          "eta": "0E+2",
+          "id": "surface",
+          "max_scaled_error": 1.5606796565570765e-16,
+          "ratio": "1"
+        },
+        {
+          "eta": "0.5",
+          "id": "near",
+          "max_scaled_error": 1.5606796565570765e-16,
+          "ratio": "0.4795001221869534623172533461080354712635484242420362999411942743528064782831464290852117812652122429670338756138056087639345853094091092253937819019749630578058814363026605711349410581860887341087626095940926114841943065716099090102239474375459326888"
+        },
+        {
+          "eta": "2",
+          "id": "deep",
+          "max_scaled_error": 2.1979585649227508e-16,
+          "ratio": "0.0046777349810472658379307436327470713891082029599399232616476737995627192800048226323709919803193195120606712844052442147357641928719201828727840356231642029426738141603070910600200605838724378588458839548771755687909450025548694413938436067393276471"
+        },
+        {
+          "eta": "12",
+          "id": "far-tail",
+          "max_scaled_error": 3.5923736880904617e-16,
+          "ratio": "1.356261169205904212780306156590417572666782233288104929912379537485356904852124632255935612505367544864404370977661022697040237893990353661956061456017893221449648914304540551019401159529E-64"
+        },
+        {
+          "eta": "0E+2",
+          "id": "surface-time-x4",
+          "max_scaled_error": 6.548876570748186e-17,
+          "ratio": "1"
+        },
+        {
+          "eta": "0.5",
+          "id": "sign-cooling",
+          "max_scaled_error": 1.2160462500159505e-16,
+          "ratio": "0.4795001221869534623172533461080354712635484242420362999411942743528064782831464290852117812652122429670338756138056087639345853094091092253937819019749630578058814363026605711349410581860887341087626095940926114841943065716099090102239474375459326888"
+        },
+        {
+          "eta": "0.5",
+          "id": "zero-step",
+          "max_scaled_error": 1.2160462500159505e-16,
+          "ratio": "0.4795001221869534623172533461080354712635484242420362999411942743528064782831464290852117812652122429670338756138056087639345853094091092253937819019749630578058814363026605711349410581860887341087626095940926114841943065716099090102239474375459326888"
+        }
+      ],
+      "scipy": "1.18.1"
+    },
+    "fuel_used": 332508479,
+    "input_sha256": "b29ee571f859117fdeff5de918224ffcaa0a55f5143040ba3c1fa13b56069c65",
+    "job_id": "ee6f82a0635b40639816e48b78141c9a",
+    "project_id": "acfc9f775540a2f5de28f530a67c8189486d0f0613f32df85eb7f9f001fcf723",
+    "request_fingerprint": "c6fe8d884ce83448a46392b886cc84dfc6232295905f6592263c7b7b2d2d9583",
+    "runtime_build": "896f57ca32c7a4a6ede56a9ec238a6a44aee9d32fc166208596058676f6ddfb3",
+    "stdout_sha256": "6dcecaa28bd4ccb0ea20ca98aef8f3915f74119124a0754b3d153e8dfe19e20b"
+  }
+}
