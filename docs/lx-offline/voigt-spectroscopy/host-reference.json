@@ -1,0 +1,59 @@
+{
+  "certificate": {
+    "cases": [
+      {
+        "id": "gaussian-limit",
+        "limit": "gaussian",
+        "max_relative_error": 6.418004668056469e-17,
+        "minimum_per_ghz": 4.292767471326121e-32,
+        "points": 5
+      },
+      {
+        "id": "lorentz-limit",
+        "limit": "lorentz",
+        "max_relative_error": 7.519141327696185e-17,
+        "minimum_per_ghz": 0.0007952776669176532,
+        "points": 5
+      },
+      {
+        "id": "mixed",
+        "limit": "voigt",
+        "max_relative_error": 2.467691567286758e-16,
+        "minimum_per_ghz": 0.002702753575599624,
+        "points": 7
+      },
+      {
+        "id": "scaled-mixed",
+        "limit": "voigt",
+        "max_relative_error": 2.467691567286758e-16,
+        "minimum_per_ghz": 0.001351376787799812,
+        "points": 7
+      },
+      {
+        "id": "narrow-lorentz-wing",
+        "limit": "voigt",
+        "max_relative_error": 1.728895010049098e-14,
+        "minimum_per_ghz": 2.258219115139612e-13,
+        "points": 5
+      },
+      {
+        "id": "wide-lorentz-component",
+        "limit": "voigt",
+        "max_relative_error": 6.899824339877051e-16,
+        "minimum_per_ghz": 0.09877678540725318,
+        "points": 5
+      }
+    ],
+    "scipy": "1.17.0"
+  },
+  "refusals": [
+    "delta",
+    "negative-width",
+    "mixed-width-range",
+    "offset-outside-range",
+    "nonfinite",
+    "boolean-width",
+    "too-many-points"
+  ],
+  "scope": "host SciPy; no WASI"
+}

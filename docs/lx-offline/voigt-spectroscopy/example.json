@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "cases": [
+    {
+      "id": "gaussian-limit",
+      "sigma_ghz": 0.5,
+      "gamma_ghz": 0,
+      "offset_ghz": [
+        -6,
+        -0.5,
+        0,
+        0.5,
+        6
+      ]
+    },
+    {
+      "id": "lorentz-limit",
+      "sigma_ghz": 0,
+      "gamma_ghz": 0.25,
+      "offset_ghz": [
+        -10,
+        -0.25,
+        0,
+        0.25,
+        10
+      ]
+    },
+    {
+      "id": "mixed",
+      "sigma_ghz": 0.5,
+      "gamma_ghz": 0.3,
+      "offset_ghz": [
+        -6,
+        -1,
+        -0.5,
+        0,
+        0.5,
+        1,
+        6
+      ]
+    },
+    {
+      "id": "scaled-mixed",
+      "sigma_ghz": 1,
+      "gamma_ghz": 0.6,
+      "offset_ghz": [
+        -12,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        12
+      ]
+    },
+    {
+      "id": "narrow-lorentz-wing",
+      "sigma_ghz": 1,
+      "gamma_ghz": 1e-10,
+      "offset_ghz": [
+        -12,
+        -8,
+        0,
+        8,
+        12
+      ]
+    },
+    {
+      "id": "wide-lorentz-component",
+      "sigma_ghz": 0.125,
+      "gamma_ghz": 1,
+      "offset_ghz": [
+        -1.5,
+        -0.125,
+        0,
+        0.125,
+        1.5
+      ]
+    }
+  ]
+}
