@@ -1,0 +1,43 @@
+{
+  "phase": "TERMINAL",
+  "time": "2026-12-16T07:13:32.632Z",
+  "start": "7e5e21d6155b7c52f06f6f7727056bcc59c37931",
+  "run": {
+    "chunk_id": "365235",
+    "wall_time_seconds": 0.428410541,
+    "exit_code": 0,
+    "original_token_count": 102,
+    "output": "/workspace/scratch/ac864d2e1baf/scs-power-pr160-native01/solve_power.c: OK\n/workspace/scratch/ac864d2e1baf/scs-radius-pr133-native01/build/libscsdir.a: OK\n\nreal\t0m0.353s\nuser\t0m0.161s\nsys\t0m0.091s\n4903d4413c534e9626516620a63f0336ab39a91f9498b55aa6edb34ff29650c0  /workspace/scratch/ac864d2e1baf/scs-power-pr160-native01/power.wasm\n84701 /workspace/scratch/ac864d2e1baf/scs-power-pr160-native01/power.wasm\n"
+  },
+  "static": {
+    "sha": "4903d4413c534e9626516620a63f0336ab39a91f9498b55aa6edb34ff29650c0",
+    "bytes": 84701,
+    "imports": [
+      "clock_time_get",
+      "fd_close",
+      "fd_fdstat_get",
+      "fd_seek",
+      "fd_write",
+      "proc_exit"
+    ],
+    "exports": [
+      {
+        "name": "memory",
+        "kind": "memory"
+      },
+      {
+        "name": "_start",
+        "kind": "function"
+      }
+    ],
+    "memoryPages": [
+      2,
+      1536
+    ],
+    "startSection": false,
+    "guestInstances": 0
+  },
+  "audit": "{\"sha\":\"4903d4413c534e9626516620a63f0336ab39a91f9498b55aa6edb34ff29650c0\",\"bytes\":84701,\"imports\":[\"clock_time_get\",\"fd_close\",\"fd_fdstat_get\",\"fd_seek\",\"fd_write\",\"proc_exit\"],\"exports\":[{\"name\":\"memory\",\"kind\":\"memory\"},{\"name\":\"_start\",\"kind\":\"function\"}],\"memoryPages\":[2,1536],\"startSection\":false,\"guestInstances\":0}\n1545a9ac3a152841bbaea56c94bfcbd97a20f5e1be87b4a8563b71c0f247796d  scs-power-pr160-native01/terminal.log\n9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  scs-power-pr160-native01/exit\n",
+  "status": "STATICALLY_ADMITTED_NO_STDIN",
+  "guest_instances": 0
+}
