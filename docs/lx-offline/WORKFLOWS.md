@@ -1,6 +1,6 @@
 # LX offline: what you can run and how we checked it
 
-This is a crosswalk of observed runs, not a count of installed libraries or a hosted Sites compatibility list. Start with the [runtime profile catalog](PROFILES.md) to recover the exact WASM, decoded ZIP, loader and mounts for a recipe. Do not mix overlays or infer that separate rows can run together.
+This is a crosswalk of observed runs, not a count of installed libraries or a hosted Sites compatibility list. See the separate [hosted acceptance gate](HOSTED-GATE.md). Start with the [runtime profile catalog](PROFILES.md) to recover the exact WASM, decoded ZIP, loader and mounts for a recipe. Do not mix overlays or infer that separate rows can run together.
 
 | Work you want to do | Exact offline entry and observed evidence | What this does **not** prove |
 | --- | --- | --- |
