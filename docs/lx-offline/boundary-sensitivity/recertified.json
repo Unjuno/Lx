@@ -1,0 +1,74 @@
+{
+  "certificate": {
+    "certificate": {
+      "cases": [
+        {
+          "direction": 1,
+          "id": "lower-bound-right",
+          "max_error": 2.84e-14,
+          "nfev": 11,
+          "sample_max": "0.125",
+          "sample_min": "0.0"
+        },
+        {
+          "direction": 0,
+          "id": "interior-centered",
+          "max_error": 4.4413617904919354e-14,
+          "nfev": 11,
+          "sample_max": "2.125",
+          "sample_min": "1.875"
+        },
+        {
+          "direction": -1,
+          "id": "upper-bound-left",
+          "max_error": 5.106757599797989e-14,
+          "nfev": 11,
+          "sample_max": "4.0",
+          "sample_min": "3.875"
+        },
+        {
+          "direction": 0,
+          "id": "stiff-decay-centered",
+          "max_error": 4.447353004162133e-14,
+          "nfev": 13,
+          "sample_max": "0.375",
+          "sample_min": "0.125"
+        },
+        {
+          "direction": 1,
+          "id": "zero-response-right",
+          "max_error": 0,
+          "nfev": 11,
+          "sample_max": "0.125",
+          "sample_min": "0.0"
+        },
+        {
+          "direction": 1,
+          "id": "lower-bound-positive",
+          "max_error": 1.819e-12,
+          "nfev": 11,
+          "sample_max": "0.125",
+          "sample_min": "0.0"
+        },
+        {
+          "direction": 0,
+          "id": "interior-log-centered",
+          "max_error": 1.0558571428571428e-13,
+          "nfev": 11,
+          "sample_max": "1.375",
+          "sample_min": "1.125"
+        }
+      ],
+      "scipy": "1.18.1"
+    },
+    "fuel_used": 284987717,
+    "input_sha256": "3c9edcdab157bf1545e89976f9c2b6349812a4ba955f75beef71374f98402c58",
+    "job_id": "6bca07b032d34db385086a04be70b204",
+    "project_id": "9489752830a98cb27c605b6345d2151fb9704afb95568ed79a634a40d2771c4c",
+    "request_fingerprint": "54a344925c7a7b1502426e139d33df5dcecec7d2fa166b851973d4e9c1b4b07e",
+    "runtime_build": "03cf4ef93d2e7bbf6008114ddceb7dcf703155c2083e3b0f8633a954eff80e92",
+    "stdout_sha256": "f178f8923b272609f8189f38770e77f3c4f93ad619cc6379df578d89456b901c"
+  },
+  "scope": "post-run host certification of original captured WASI result; no replay",
+  "start_commit": "d6bb3e07546e9be359d1139fe3088990325acd98"
+}

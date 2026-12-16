@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "cases": [
+    {
+      "id": "lower-bound-right",
+      "model": "exp-response",
+      "amplitude": 8,
+      "rate": 0.5,
+      "time": 0
+    },
+    {
+      "id": "interior-centered",
+      "model": "exp-response",
+      "amplitude": 8,
+      "rate": 0.5,
+      "time": 2
+    },
+    {
+      "id": "upper-bound-left",
+      "model": "exp-response",
+      "amplitude": 8,
+      "rate": 0.5,
+      "time": 4
+    },
+    {
+      "id": "stiff-decay-centered",
+      "model": "exp-response",
+      "amplitude": 2,
+      "rate": 7,
+      "time": 0.25
+    },
+    {
+      "id": "zero-response-right",
+      "model": "exp-response",
+      "amplitude": 0,
+      "rate": 0.5,
+      "time": 0
+    },
+    {
+      "id": "lower-bound-positive",
+      "model": "log-response",
+      "amplitude": 3,
+      "rate": 2,
+      "time": 0
+    },
+    {
+      "id": "interior-log-centered",
+      "model": "log-response",
+      "amplitude": 3,
+      "rate": 2,
+      "time": 1.25
+    }
+  ]
+}

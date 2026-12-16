@@ -1,0 +1,151 @@
+{
+  "certificate": {
+    "cases": [
+      {
+        "direction": 1,
+        "id": "lower-bound-right",
+        "max_error": 4.4853010194856324e-14,
+        "nfev": 11,
+        "sample_max": "0.125",
+        "sample_min": "0"
+      },
+      {
+        "direction": 0,
+        "id": "interior-centered",
+        "max_error": 2.7142502737915292e-15,
+        "nfev": 11,
+        "sample_max": "2.125",
+        "sample_min": "1.875"
+      },
+      {
+        "direction": -1,
+        "id": "upper-bound-left",
+        "max_error": 4.662090220262889e-12,
+        "nfev": 11,
+        "sample_max": "4",
+        "sample_min": "3.875"
+      },
+      {
+        "direction": 0,
+        "id": "stiff-decay-centered",
+        "max_error": 2.4964559768207168e-14,
+        "nfev": 13,
+        "sample_max": "0.375",
+        "sample_min": "0.125"
+      },
+      {
+        "direction": 1,
+        "id": "zero-response-right",
+        "max_error": 0,
+        "nfev": 11,
+        "sample_max": "0.125",
+        "sample_min": "0"
+      },
+      {
+        "direction": 1,
+        "id": "lower-bound-positive",
+        "max_error": 1.795008586213953e-12,
+        "nfev": 11,
+        "sample_max": "0.125",
+        "sample_min": "0"
+      },
+      {
+        "direction": 0,
+        "id": "interior-log-centered",
+        "max_error": 7.781077369730026e-14,
+        "nfev": 11,
+        "sample_max": "1.375",
+        "sample_min": "1.125"
+      }
+    ],
+    "scipy": "1.18.1"
+  },
+  "numpy": "2.3.5",
+  "raw": {
+    "api_module": "scipy.differentiate._differentiate",
+    "cases": [
+      {
+        "df": 3.999999999999955,
+        "direction": 1,
+        "error": 4.929390229335695e-14,
+        "id": "lower-bound-right",
+        "nfev": 11,
+        "sample_max": 0.125,
+        "sample_min": 0,
+        "samples": 11,
+        "status": 0
+      },
+      {
+        "df": 1.471517764685772,
+        "direction": 0,
+        "error": 8.881784197001252e-16,
+        "id": "interior-centered",
+        "nfev": 11,
+        "sample_max": 2.125,
+        "sample_min": 1.875,
+        "samples": 11,
+        "status": 0
+      },
+      {
+        "df": 0.5413411329511129,
+        "direction": -1,
+        "error": 4.4190207049155106e-12,
+        "id": "upper-bound-left",
+        "nfev": 11,
+        "sample_max": 4,
+        "sample_min": 3.875,
+        "samples": 11,
+        "status": 0
+      },
+      {
+        "df": 2.432835208306207,
+        "direction": 0,
+        "error": 2.1578294706614543e-12,
+        "id": "stiff-decay-centered",
+        "nfev": 13,
+        "sample_max": 0.375,
+        "sample_min": 0.125,
+        "samples": 13,
+        "status": 0
+      },
+      {
+        "df": 0,
+        "direction": 1,
+        "error": 0,
+        "id": "zero-response-right",
+        "nfev": 11,
+        "sample_max": 0.125,
+        "sample_min": 0,
+        "samples": 11,
+        "status": 0
+      },
+      {
+        "df": 5.999999999998205,
+        "direction": 1,
+        "error": 3.1514080234273933e-10,
+        "id": "lower-bound-positive",
+        "nfev": 11,
+        "sample_max": 0.125,
+        "sample_min": 0,
+        "samples": 11,
+        "status": 0
+      },
+      {
+        "df": 1.7142857142856365,
+        "direction": 0,
+        "error": 5.684341886080802e-14,
+        "id": "interior-log-centered",
+        "nfev": 11,
+        "sample_max": 1.375,
+        "sample_min": 1.125,
+        "samples": 11,
+        "status": 0
+      }
+    ],
+    "outcome": "passed",
+    "schema": 1,
+    "scipy": "1.18.1"
+  },
+  "refusals": 6,
+  "scope": "host NumPy, exact donor SciPy Python closure"
+}
