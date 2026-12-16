@@ -1,0 +1,25 @@
+{
+  "phase": "fixed-binary-native-relink-meter-admission",
+  "status": "reserved-before-processes",
+  "source_commit": "dd4f257d835df269c5d0f528f46e6e83c1307d88",
+  "prior_attempt_failed_commit": "ea238644eb4b2d5842159f90277979144ac40c87",
+  "expected_changed_input": "source model gate handling exact positive inf on decision type 8",
+  "started_at_utc": "2026-12-16T01:54:48.683Z",
+  "source_hashes": {
+    "serial_model_gate.hpp": "6e66d56a35b4025f7bc6f7cc9bc43f8ec7101464eccd2d8745ba778dbfdffa77",
+    "build_python_binary.py": "32a808f5bd15460c53395797ac6f049622c858910620900fb527d54939601416",
+    "test_missing_only_envelope.cc": "10d3b31cf4be3ef202172cfa0eea8f3ed21792bab116f75a2db2a5e6bd1bd4ec"
+  },
+  "limits": {
+    "bridge_compiles": 1,
+    "registration_compiles": 1,
+    "links": 1,
+    "meter_passes": 1,
+    "guest_calls": 0,
+    "initial_pages": 640,
+    "maximum_pages": 1536,
+    "archive_import_count": 42
+  },
+  "guest_allowed": false,
+  "sites_changed": false
+}
