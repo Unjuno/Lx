@@ -1,0 +1,37 @@
+{
+  "absolute_saved": 1289453,
+  "limits": {
+    "fuel_cap": 650000000,
+    "initial_memory_mib": 40,
+    "max_memory_mib": 96,
+    "python_version": "3.15.2",
+    "stderr_cap": 2000,
+    "stdout_cap": 4000
+  },
+  "optimized_fuel": 575735165,
+  "optimized_uninstrumented_elapsed_s": 8.16935730699879,
+  "original_fuel": 577024618,
+  "original_uninstrumented_elapsed_s": 6.465579323999918,
+  "percent_saved": 0.22346585566302476,
+  "receipts": {
+    "optimized": "b3e0e2384a30b2caf8e43cc1b2a2b798e69a02b6c2697583a960f07b11c323ce",
+    "published_normal_baseline": "02cdc409df319a3abac6e7c37e31efd9b32190dcba0fef971339d07e999c7980",
+    "trace": "883f826e2f4bf72506e412f01c8efbad3dc2ba86e91e7f3fdb2f2a72c5fa2cee"
+  },
+  "trace_fuel": 577058690,
+  "trace_overhead_vs_baseline": 34072,
+  "trace_per_phase": {
+    "alignment_and_types": 1636071,
+    "envelopes": 128665,
+    "h5netcdf": 165145159,
+    "left_loaded": 81743287,
+    "numpy": 211,
+    "result_and_shutdown": 16769131,
+    "right_loaded": 2719916,
+    "serialized": 6805,
+    "stdlib": 68763334,
+    "xarray": 240146111
+  },
+  "typed_output_sha256": "adc5d259043a38f21e5027797063cd52e1c7433ccbe08cd0966f65a56803f773",
+  "verified_cells": 16
+}
