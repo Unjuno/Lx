@@ -1,0 +1,12 @@
+{
+  "legacy_scipy_version": "1.15.3",
+  "archive_scipy_version": "1.18.1",
+  "archive_upstream_commit": "e4e854eaa8f18d807cd3496028e257e36caa93cc",
+  "exact_optimizer_git_blob": "47fbd2320eec85ad30ed42354a290e1ba49fad6b",
+  "exact_optimizer_sha256": "f5ad5bc0ec01d9f0adafad622631a59ab8efc90019f41efbbef19c8b2feaf430",
+  "exact_fmin_sha256": "822a406267b5f39dbfc207a7bf29ac2e5ff7357de763995a52acd1669e038e3e",
+  "exact_nelder_mead_sha256": "6319f4da0f9e910af620080994fad1651b8b43354caf85e22ab4620e61f0e8f0",
+  "legacy_optimizer_git_blob": "4c0214daad371c51c5b860e4773e2bb01faf123d",
+  "legacy_optimizer_sha256": "03396305249fef000efc6f56f29920fa8dc87651f331da7926e9613067283913",
+  "archived_hash_facts": "scipy/version.py 318 76c439fe556df030423da9c852b801dc7a59f7d1e9d285f995486674374c6c0b\n\n\"\"\"\nModule to expose more detailed version info for the installed `scipy`\n\"\"\"\nversion = \"1.18.1\"\nfull_version = version\nshort_version = version.split('.dev')[0]\ngit_revision = \"e4e854eaa8f18d807cd3496028e257e36caa93cc\"\nrelease = 'dev' not in version and '+' not in version\n\nif not release:\n    version = full_version\n\nscipy/optimize/_optimize.py 149865 f5ad5bc0ec01d9f0adafad622631a59ab8efc90019f41efbbef19c8b2feaf430\nfmin 822a406267b5f39dbfc207a7bf29ac2e5ff7357de763995a52acd1669e038e3e\n_minimize_neldermead 6319f4da0f9e910af620080994fad1651b8b43354caf85e22ab4620e61f0e8f0\nscipy/optimize/_linesearch.py 27861 4df4258e0754a4f92ab39d24762a7e93bba599d14c73dd66f933cf3420865f91\nscipy/optimize/_numdiff.py 37231 280ba3142f5280b19de590302732e830303589072e7b414ee00b8341ba613a84\nscipy/optimize/_differentiable_functions.py 29965 24da020df0a95f54d8af8f6c87fdc89e85fab9e72e8c5898b1e79d59b947e172\nscipy/_lib/_util.py 47122 360d46a50bff6c1c4959fd10e6e5088c08ac80370fcfd649613b119f86372a7f\n"
+}
