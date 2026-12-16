@@ -13,6 +13,7 @@ ARCHIVE = "968f4739eed8cdf5f955bd2057b48458cc12772b8c7e5649afc292ee2af53719"
 WASM = "fc6351db24627f44399f1565612c1ee4438c9241468026a4c73372dfb347a096"
 DONOR_GZIP = "927e5b5cc75775fc55144a1fd3853744d65ab7d08a3323a06bb3bd4f843b988c"
 DONOR_ZIP = "bd23e9c97d9afbffe3dfa079ce1019046f4f7a10bd95eb39df9729acdf9c8191"
+INTEGRATION_BASE_ZIP = "1f9ebd363d980a52e0fa81c32ba31d5d13b6fc12cfe551f8d31b0024487b3362"
 ODE_ZIP = "ecb7536bb21eaab4a11e80769e33ee4a91b891d0a6e666db33e51cfadb02f1db"
 ODE_GZIP = "c622ee6fe715d95c58afef1e8a7126603395396cdc53f38614c69f50a1f752d8"
 LOADER = "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5"
@@ -71,7 +72,7 @@ def compact(raw, count, donor_count):
 
 
 def construct(root, *, profile="ode"):
-    if profile not in {"ode", "meshio"}:
+    if profile not in {"ode", "meshio", "integration"}:
         raise ValueError("unknown runtime profile")
     source = root / "recovery"
     manifest = json.loads(member(source / "manifest.json", 32768))
@@ -106,11 +107,17 @@ def construct(root, *, profile="ode"):
     inv = json.dumps([[name, sha(content)] for name, content in files.items()], separators=(",", ":")).encode()
     if sha(inv) != SHIM_INV:
         raise ValueError("shim inventory mismatch")
-    if profile == "ode":
+    if profile != "meshio":
         loader_path = root / "recovery/v43/source/fixtures/site-wasi/site-wasi-runtime.mjs"
         loader = pin(member(loader_path, 6570), LOADER, 6570, "v43 loader")
     with gzip.GzipFile(fileobj=io.BytesIO(gz)) as stream:
         raw = pin(stream.read(17039143), DONOR_ZIP, 17039142, "v38 stdlib ZIP")
+    if profile == "integration":
+        base = pin(compact(raw, 1988, 2653), INTEGRATION_BASE_ZIP, 14930890, "special-function base ZIP")
+        return {
+            "ode.wasm": wasm, "integration-base.zip": base, "loader.mjs": loader,
+            "shim/package.json": meta, **{"shim/dist/" + name: b for name, b in files.items()},
+        }
     ode = pin(compact(raw, 2011, 2653), ODE_ZIP, 15114028, "compact ODE ZIP")
     # Python versions can choose a different gzip OS byte. Normalize just that
     # framing byte; validate the entire historical gzip including its payload.
@@ -127,7 +134,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkout", type=Path)
     parser.add_argument("fresh_output", type=Path, nargs="?")
-    parser.add_argument("--profile", choices=("ode", "meshio"), default="ode")
+    parser.add_argument("--profile", choices=("ode", "meshio", "integration"), default="ode")
     args = parser.parse_args()
     result = construct(args.checkout, profile=args.profile)
     if args.fresh_output is not None:
