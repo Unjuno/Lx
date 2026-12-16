@@ -4,6 +4,7 @@ import unittest
 from decimal import Decimal
 from pathlib import Path
 import runpy
+from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parent
 model = runpy.run_path(str(ROOT / "workload.py"))
@@ -35,9 +36,9 @@ class WorkloadTests(unittest.TestCase):
         case = model["read_workload"](
             b'{"schema":1,"cases":[{"id":"one","kind":"power_sum","start":1,"shift":0,"power":3,"weight":1}]}'
         )
-        report = {"schema":1,"scipy":"1.18.1","cases":[
+        report = {"schema":1,"scipy":"1.18.1","outcome":"passed","cases":[
             {"id":"one","kind":"power_sum","value":Decimal("1.202056903159594"),
-             "nfev":481,"status":0}]}
+             "nfev":481,"status":0,"state":"ok"}]}
         checked = oracle["check_results"](case, report)
         self.assertLess(Decimal(checked["cases"][0]["relative_error_bound"]), Decimal("1e-8"))
         report["cases"][0]["value"] = Decimal("1.203")
@@ -46,6 +47,19 @@ class WorkloadTests(unittest.TestCase):
         report["cases"][0]["id"] = "other"
         with self.assertRaisesRegex(ValueError, "identity"):
             oracle["check_results"](case, report)
+
+    def test_valid_nonconvergence_cannot_certify(self):
+        case = model["read_workload"](
+            b'{"schema":1,"cases":[{"id":"tail","kind":"power_sum","start":64,"shift":64,"power":3,"weight":1000}]}'
+        )[0]
+        result = SimpleNamespace(status=-4, success=False, nfev=4641)
+        row = model["result_row"](case, {"value":0.0307569280077}, result)
+        self.assertEqual(row["state"], "failed")
+        self.assertEqual(row["reason"], "nonconvergence")
+        self.assertNotIn("value", row)
+        report = {"schema":1, "scipy":"1.18.1", "outcome":"failed", "cases":[row]}
+        with self.assertRaisesRegex(ValueError, "tail:nonconvergence"):
+            oracle["check_results"]([case], report)
 
 
 if __name__ == "__main__":

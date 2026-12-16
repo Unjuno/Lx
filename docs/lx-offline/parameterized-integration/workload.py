@@ -84,13 +84,24 @@ def read_workload(blob):
     return normalized
 
 
+def result_row(row, values, result):
+    status, nfev = int(result.status), int(result.nfev)
+    base = dict(id=row["id"], kind=row["kind"], status=status, nfev=nfev)
+    if not 0 < nfev <= 16384:
+        return dict(base, state="failed", reason="evaluation-budget")
+    if status != 0 or not bool(result.success):
+        return dict(base, state="failed", reason="nonconvergence")
+    if not all(math.isfinite(v) for v in values.values()):
+        return dict(base, state="failed", reason="nonfinite-result")
+    return dict(base, state="ok", **values)
+
+
 def solve(cases):
     import numpy as np
     import scipy
     from scipy.integrate import nsum, tanhsinh
 
-    rows = []
-    for row in cases:
+    def solve_one(row):
         if row["kind"] == "logistic_gaussian":
             a, b = float(row["a"]), float(row["b"])
 
@@ -119,15 +130,21 @@ def solve(cases):
                 return weight * x**(-power) * v * np.polynomial.polynomial.polyval(v, coeff) / (1-v)**m
 
             result = nsum(correction, float(row["start"]), np.inf, maxterms=4096,
-                          tolerances={"rtol": 5e-10})
+                          tolerances={"rtol": 5e-9})
             baseline = weight * (row["start"]+shift-0.5)**(-m) / m
             values = dict(value=baseline-float(result.sum))
-        require(all(math.isfinite(v) for v in values.values()), f"{row['id']}: nonfinite")
-        status, nfev = int(result.status), int(result.nfev)
-        require(status == 0 and bool(result.success) and 0 < nfev <= 16384,
-                f"{row['id']}: solver status {status}; evaluations {nfev}")
-        rows.append(dict(id=row["id"], kind=row["kind"], status=status, nfev=nfev, **values))
-    return dict(schema=1, scipy=scipy.__version__, cases=rows)
+        return result_row(row, values, result)
+
+    rows = []
+    for row in cases:
+        try:
+            results = solve_one(row)
+        except (ValueError, FloatingPointError, OverflowError, RuntimeError) as exc:
+            results = dict(id=row["id"], kind=row["kind"], state="failed",
+                           reason="solver-exception", detail=str(exc)[:120])
+        rows.append(results)
+    outcome = "passed" if all(r["state"] == "ok" for r in rows) else "failed"
+    return dict(schema=1, scipy=scipy.__version__, outcome=outcome, cases=rows)
 
 
 def main():
@@ -138,6 +155,8 @@ def main():
     if sys.platform == "wasi":
         require(result["scipy"] == "1.18.1", "unexpected guest SciPy")
     print(json.dumps(result, sort_keys=True, allow_nan=False))
+    if result["outcome"] != "passed":
+        raise SystemExit(2)
 
 
 if __name__ == "__main__":

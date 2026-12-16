@@ -40,9 +40,9 @@
       "id": "shifted-cubic-tail",
       "kind": "power_sum",
       "start": 64,
-      "shift": 48,
+      "shift": 64,
       "power": 3,
-      "weight": 230
+      "weight": 1000
     },
     {
       "id": "steep-small-series",

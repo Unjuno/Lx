@@ -77,11 +77,18 @@ function save(name,record){
 }
 save('started.json',{...id,state:'pending_or_started',utc:new Date().toISOString()});
 const stamp=performance.now();
-let out,oracleResult,err,verified=false,guestElapsed;
+let out,oracleResult,err,failures=[],verified=false,guestElapsed;
 try{
     out=run(source.toString('utf8'),{fuel:id.fuel_cap,workspaceFiles:[{name:'workload.json',content:inputText}]});
     guestElapsed=performance.now()-stamp;
     assert.equal(instances,1);
+    if(out.exit_code===2 && out.termination===null && Buffer.byteLength(out.stdout)<=id.stdout_cap){
+        const failed=JSON.parse(out.stdout);
+        assert.equal(failed.outcome,'failed');
+        failures=failed.cases.filter(row=>row.state==='failed');
+        assert.ok(failures.length>0);
+        throw Error('solver did not certify: '+failures.map(x=>x.id+':'+x.reason).join(', '));
+    }
     assert.equal(out.exit_code,0);
     assert.equal(out.termination,null);
     assert.equal(out.stderr,'');
@@ -95,7 +102,7 @@ try{
     verified=true;
 }catch(e){err=String(e).slice(0,500);}
 const record={...id,state:'terminal',utc:new Date().toISOString(),instances,verified,guest_elapsed_ms:guestElapsed,
-    total_elapsed_ms:performance.now()-stamp,error:err,oracle_result:oracleResult,...out};
+    total_elapsed_ms:performance.now()-stamp,error:err,failures,oracle_result:oracleResult,...out};
 save('terminal.json',record);
 console.log(JSON.stringify(record));
 if(!verified)process.exitCode=1;

@@ -75,12 +75,14 @@ def gaussian_interval(a, b):
 def series_interval(row):
     start, shift, p, weight = (row[k] for k in ("start", "shift", "power", "weight"))
     first = LOW.divide(weight, (start+shift)**p)
+    integral = LOW.divide(weight, (p-1)*(start+shift)**(p-1))
+    whole_lower = max(first, integral)
     n = start+511
     while True:
         # Integral-test bracketing for the positive decreasing original terms.
         tail0 = LOW.divide(weight, (p-1)*(n+1+shift)**(p-1))
         tail1 = HIGH.divide(weight, (p-1)*(n+shift)**(p-1))
-        if HIGH.subtract(tail1, tail0) <= LOW.multiply(D("5e-9"), first):
+        if HIGH.subtract(tail1, tail0) <= LOW.multiply(D("1e-9"), whole_lower):
             break
         n = start+2*(n-start+1)-1
         check(n-start+1 <= 65536, "series oracle evaluation cap")
@@ -96,6 +98,9 @@ def check_results(cases, report, expected_scipy="1.18.1"):
     check(report["schema"] == 1 and report["scipy"] == expected_scipy, "wrong schema/SciPy")
     rows = report["cases"]
     check(len(rows) == len(cases), "result count")
+    failed = [f"{row.get('id', '?')}:{row.get('reason', 'unknown')}" for row in rows if row.get("state") != "ok"]
+    check(report.get("outcome") == "passed" and not failed,
+          "solver failed; no certification: " + ", ".join(failed))
     checked = []
     with localcontext() as ctx:
         ctx.prec = 80
