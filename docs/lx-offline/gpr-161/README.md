@@ -1,8 +1,26 @@
 # Fixed RBF Gaussian-process posterior in LX
 
-**Host fit and no-instance admission only; the scientific WASI guest
-has not run.** This profile extends the scikit-learn 1.6.1 path to
-regression with uncertainty, not another point-estimate-only model.
+**One verified fit in offline LX WASI.** This profile extends
+scikit-learn 1.6.1 to regression with uncertainty, not another
+point-estimate-only model.
+
+| Result | Measured |
+|---|---:|
+| Posterior means and standard deviations | 5 each; max errors 4.72e−16 and 1.67e−16 |
+| Posterior covariance | 25 entries; max error 1.12e−16 |
+| Log marginal likelihood | −7.59218650793124; error 1.78e−15 |
+| Fuel | 541,519,602 / 650,000,000 |
+| Runner-call elapsed time | 3,502 ms |
+| Result | 767 bytes; exit 0 and empty stderr |
+
+The runner time excludes compilation of the WASM module. The
+[actual start](wasi-receipt/started.json) and [terminal](wasi-receipt/terminal.json)
+come from one fit with no replay. To recheck the saved values without
+running a guest:
+
+```sh
+python3 -IB -c 'import json,sys;sys.stdout.write(json.load(open("wasi-receipt/terminal.json"))["result"]["stdout"])' | python3 -IB gpr_check.py
+```
 
 | Candidate | Decision |
 |---|---|
