@@ -1,0 +1,1 @@
+{"schema":"lx.osqp.diagonal-budget.v1","p_diag":[2,4],"q":[-7,2],"lower":[0,0],"upper":[1,4],"budget":2}
