@@ -1,5 +1,8 @@
 # UMAP → HDBSCAN in offline LX WASI
 
+For custom numeric data, see [the bounded project job format](USER-JOBS.md).
+Its ZIP and host witnesses passed; the distinct user-data guest is not yet recorded.
+
 The [historical 96×6 dataset](wasi-job.json) now runs end to end in one
 strict LX guest. UMAP 0.5.7's dense neighbor graph and serial Euclidean
 layout produce 96×2 coordinates. The verified contrib HDBSCAN 0.8.40
