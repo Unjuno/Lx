@@ -1,0 +1,117 @@
+{
+  "scope": "verified actual saved WASI result materialized host-only; no replay",
+  "with_numpy_readback": {
+    "dtype": "<f8",
+    "shape": [
+      9
+    ],
+    "files": 4
+  },
+  "certificate": {
+    "cases": [
+      {
+        "flux_ul_s": [
+          "150",
+          "150",
+          "150",
+          "150"
+        ],
+        "head_mm": [
+          "100",
+          "85",
+          "70",
+          "55",
+          "40"
+        ],
+        "id": "uniform-gradient",
+        "law_error": 1.4210854715202004e-14,
+        "mass_balance_error": 1.1368683772161603e-13,
+        "max_error": 5.684341886080802e-14,
+        "output_npy_sha256": "30357ce63a0506bd26f8ba2437ff9ffcea4d398efd0561d045a2311d461dcc1e",
+        "state": "solved"
+      },
+      {
+        "flux_ul_s": [
+          "-4520/247",
+          "-2050/247",
+          "-3285/247",
+          "420/247"
+        ],
+        "head_mm": [
+          "80",
+          "22020/247",
+          "22430/247",
+          "23525/247",
+          "95"
+        ],
+        "id": "recharge-and-pump",
+        "law_error": 0,
+        "mass_balance_error": 4.263256414560601e-14,
+        "max_error": 2.5372416718235158e-14,
+        "output_npy_sha256": "f729220906b5c073da1a3c3176e1f19fd7bdf9d03daa6498409dc526515d6e9c",
+        "state": "solved"
+      },
+      {
+        "flux_ul_s": [
+          "-10",
+          "0",
+          "-4",
+          "4"
+        ],
+        "head_mm": [
+          "20",
+          "45/2",
+          "523/15",
+          "107/3",
+          "35"
+        ],
+        "id": "sealed-interface",
+        "law_error": 0,
+        "mass_balance_error": 2.1316282072803006e-14,
+        "max_error": 2.1316282072803006e-14,
+        "output_npy_sha256": "aa528bcdea64636fb9b3989c330d455402a0ba1ec7008d63e98b4ab0711b353e",
+        "state": "solved"
+      },
+      {
+        "flux_ul_s": [
+          "0",
+          "5",
+          "-2",
+          "2"
+        ],
+        "head_mm": [
+          "20",
+          "373/20",
+          "87/5",
+          "92/5",
+          "18"
+        ],
+        "id": "left-sealed",
+        "law_error": 0,
+        "mass_balance_error": 7.105427357601002e-15,
+        "max_error": 7.105427357601002e-15,
+        "output_npy_sha256": "3707af7b75c4bcf0ace6fdd1fe700c76304d4f8290c7ac036f512d494e44a804",
+        "state": "solved"
+      },
+      {
+        "id": "closed-island-unbalanced",
+        "output_npy_sha256": null,
+        "state": "closed-island-unbalanced"
+      },
+      {
+        "id": "closed-island-unanchored",
+        "output_npy_sha256": null,
+        "state": "closed-island-unanchored"
+      }
+    ],
+    "numpy": "2.5.4",
+    "scipy": "1.18.1"
+  },
+  "fields": {
+    "left-sealed": "3707af7b75c4bcf0ace6fdd1fe700c76304d4f8290c7ac036f512d494e44a804",
+    "recharge-and-pump": "f729220906b5c073da1a3c3176e1f19fd7bdf9d03daa6498409dc526515d6e9c",
+    "sealed-interface": "aa528bcdea64636fb9b3989c330d455402a0ba1ec7008d63e98b4ab0711b353e",
+    "uniform-gradient": "30357ce63a0506bd26f8ba2437ff9ffcea4d398efd0561d045a2311d461dcc1e"
+  },
+  "job_id": "b4eaad50f19e42afa845cef67506621b"
+}
