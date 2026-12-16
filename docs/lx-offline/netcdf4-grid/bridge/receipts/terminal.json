@@ -1,0 +1,60 @@
+{
+  "archive": "ed91adfd37beb88864d5f6864959e85c33d423a8b3f1378bbbdddf2d86eada2f",
+  "elapsed_s": 3.3861445490001643,
+  "exit_code": 0,
+  "fuel_cap": 650000000,
+  "fuel_used": 353971709,
+  "initial_memory_mib": 40,
+  "input_mode": "pinned-v35-tar",
+  "instances": 1,
+  "language": "site-wasi-python",
+  "max_memory_mib": 96,
+  "oracle": {
+    "cells": [
+      -48,
+      -201,
+      -354,
+      0,
+      -117,
+      -234,
+      96,
+      15,
+      -66,
+      240,
+      195,
+      150
+    ],
+    "epsg": 4326,
+    "netcdf_bytes": 8795,
+    "netcdf_sha256": "45a04ed24aea80f7d309e8eb9ef65b2ee4973dd4e44483a56cfcec62cc60120d",
+    "peak": [
+      -73.8125,
+      50.25
+    ],
+    "sum": -324,
+    "tiff_bytes": 393,
+    "tiff_sha256": "0c7a09dadc5b109c7415c39ec19d0ca51bda3e491ca1380f8f4276512d3a1cbe"
+  },
+  "python_version": "3.15.2",
+  "runner": "148197dc2d85e22e9bbb8c6d2957a9467dedd8512c7642a8b6511f4de583f893",
+  "runtime": "site_worker",
+  "scope": "offline-netcdf4-geotiff-bridge",
+  "sha256": {
+    "dependencies.zip": "3f7a62b7090668e09323ab6782c6af70c3c79928152dba1be331caaeeebf6dec",
+    "oracle.py": "1b3661538db7c26f9c710d76d0cd7375e0f09ed9bccdb512eadb3c47e1b3da6d",
+    "probe.py": "11b44c5b062e868b9a64750b146600f627c1c2f1d89d28e4979bcb0d202b0667",
+    "project.zip": "b7695fceef36c6c08e70b334fd1d30dbb8ace9976aa6d5b10dab29bbb3430b92",
+    "python315-metered.wasm": "fc6351db24627f44399f1565612c1ee4438c9241468026a4c73372dfb347a096",
+    "python315.zip": "ecb7536bb21eaab4a11e80769e33ee4a91b891d0a6e666db33e51cfadb02f1db",
+    "site-wasi-runtime.mjs": "d000e0e974afead7125cbe76add16d98d147260ebcd7d2fd5c8b19a30ee4dbe9"
+  },
+  "started_sha256": "c85b3ae421e674a77735b61d6d2da4776e39ac5e49ada325c96b928b7def24c3",
+  "state": "terminal",
+  "stderr": "",
+  "stderr_cap": 2000,
+  "stdout": "{\"grid\":{\"file\":\"eNrtmE9o01Acx997aUeo2Va1syqi2fTWUTbbyTxMHWlmh10rbRFxzpnZjAXWVto4JwjTk3gSPIh4clcPnnbzoOBhF0FQRDx59rQNbw6seXnvLU1dkV1kyu9Dm+T9+f3y/f3e76UlD9Opsc7Q4RCRZSRocCb7WHuA90/9iL3PpVN5oqwQNiRJLSathAjCdDwcpsfNIJtd5lYdEXrEAczb+E6C+EeIGDFu81v1HEEBemfc9p5oH9qWdytTd135ncMYu/4JxjjAR8VZilDFe3uP8R4VRWUUXXKugm4sUojF8pkbPEZ+XYG2upSY6x91IJlO1TKjhQLaT5NDpTjf1PiEni2M57LTBW00oyPlihO4YxBkBtnRCd2df47PL85ZddX5GGrFtLXUmFqyymalblUr6swtW61UbW9owahZxsy8GVcFSUQFEcd/F1Ko/+msad8ozSZTVtkqobCMtjJAvNKY+rT+ew5FFUg7zKEV/MdzmNhZDlmdH33de4nlsIjxCTeHxKtDqbUexVmh5s0egyE3l7EA83xvzwF6IoSmGCPWK67kqOuDSOig517iZ5F20j7tOpMScaKMeFFq1WqtZFUM26z7Y3VqQtQMadqBNH7lKluQbmfJIs3rlRkvFNEhvpRUrsyrq9WTm0XZu25u0zkbT5de5rT0Bdl9DkhYBBHm9so8DYUqGKAK8vqYntezms4UnCJMQcmwjbppe1K2CgPJYeSPFTcrcxDPKoH1/PuT7RQpf12RaK+uNqJUkXjObq3Q4prQxJe8i22c6ax2sVa9adZsy1lsuoP6eLoXzBrVMHKyv+JWxUgyfjqe6J8rzQ6NDMYHk/Gh5Z5nmwjYlZzXchn2C+0vEPFvYK1l84n+BPH7edMNuQQAAAAAAAAAAACA3Uoxr+v0JWHrG7/jf7Ab7vO3272+BAAAAAAAAP4PFq+9un7m0fJk//2lrw/efvzZaKyuN85KUhh/a1z+gmY+RF/8Ak3FXmw=\",\"input_sha256\":\"39021d8591700a28fcec961522ac7ceab2b38a758f1f9f694063e8b40ca0127f\",\"maximum\":240,\"sha256\":\"45a04ed24aea80f7d309e8eb9ef65b2ee4973dd4e44483a56cfcec62cc60120d\",\"shape\":[4,3],\"total\":-324},\"map\":{\"epsg\":4326,\"first_center\":[-73.8125,51.75],\"maximum\":240,\"maximum_center\":[-73.8125,50.25],\"pixel_sum\":-324,\"sha256\":\"0c7a09dadc5b109c7415c39ec19d0ca51bda3e491ca1380f8f4276512d3a1cbe\",\"shape\":[4,3],\"tiff\":\"SUkqAAgAAAAQAAABBAABAAAAAwAAAAEBBAABAAAABAAAAAIBAwABAAAAEAAAAAMBAwABAAAACAAAAAYBAwABAAAAAQAAABEBBAACAAAAzgAAABUBAwABAAAAAQAAABYBBAABAAAAAgAAABcBAwACAAAAFQAUABoBBQABAAAA1gAAABsBBQABAAAA3gAAACgBAwABAAAAAQAAAFMBAwABAAAAAgAAAA6DDAADAAAA5gAAAIKEDAAGAAAA/gAAAK+HAwAUAAAALgEAAAAAAABgAQAAdQEAAAEAAAABAAAAAQAAAAEAAAAAAAAAAADYPwAAAAAAAOA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIBSwAAAAAAAAEpAAAAAAAAAAAABAAEAAAAEAAAEAAABAAIAAQQAAAEAAQAACAAAAQDmEAYIAAABAI4jAAAAAAAAAAAAAHicu/Df/P+8fwwM3f/F/gMAMhQHQXicS2DgZ9j3/wPDYYZpDAAb4wR2\"},\"recovered\":\"45a04ed24aea80f7d309e8eb9ef65b2ee4973dd4e44483a56cfcec62cc60120d\"}\n",
+  "stdout_cap": 4000,
+  "termination": null,
+  "utc": "2026-12-16T01:47:31.565707+00:00",
+  "verified": true
+}
