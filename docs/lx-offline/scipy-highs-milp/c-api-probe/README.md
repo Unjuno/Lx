@@ -61,3 +61,15 @@ A candidate can deny these capabilities at the local ABI boundary instead of cha
 ```
 
 The new wrapper returns zero sizes for an empty environment and always returns NOTCAPABLE for path opening. It does not read a path, write an opened descriptor, call the host, or replace the solver. Source-to-IR inspection confirmed those behaviors, with all signatures checked against the exact SDK. The fixture object reproduced byte-for-byte and all genuine HiGHS members remained pinned. The separate [static admission receipt](deny-admission-receipt.json) records 11 WASI imports with all three forbidden imports removed, an explicit 96 MiB memory maximum, and complete entry/loop instrumentation. Existing denied imports remain denied. The raw and metered module both passed Wasm validation. **No guest or numerical execution has been performed for this new candidate.** A later guest needs an exact artifact pin, no preopened directories, no inherited environment, bounded input/output and time/fuel guards. The old rejected candidate remains rejected.
+
+## Exact one-run host
+
+`run_once.mjs` (SHA-256 `45c63d4a36b803eafd850aecc8f19118682370866aba55321dcd13f2525f725c`) admits only the 7,711,069-byte deny-only module. Node 24.24.0 check:
+
+```sh
+node --wasm-max-mem-pages=1536 run_once.mjs CANDIDATE.wasm verify
+```
+
+This actually passed on the exact admitted artifact: 11 exact imports, private 20/1536-page memory, no automatic start section, all seven verifier/data/certificate files pinned, independently certified fixture header match, **zero instances**. The host self-test checked no preopens, EOF standard input, bounded output, invalid descriptors/pointers, and refusal to start on a wrong artifact or an existing journal. Actual archived LP/MILP numerical records were checked independently; they do not represent a run of the new candidate.
+
+A separately authorized invocation uses `run FRESH_JOURNAL` instead of `verify`. Only this mode may instantiate once after the durable start. It uses no inherited WASI environment or preopened directories, a deny-by-absence import table, a guest-specific worker with a 20-second wall ceiling, 650,000,000 function-entry/loop fuel ticks, 96 MiB declared linear-memory cap, and 4000/2000-byte stdout/stderr caps. The independent certificate must validate both results. An interrupted start with no terminal, or terminal of uncertain execution, cannot be automatically replayed. No host, connector, deploy or Network capabilities are available to the guest.
