@@ -1,4 +1,4 @@
-Same authenticated SCS SOCP data, direct archive and capability surface. Only genuine `SCS_INFEASIBLE=-2` from both call and info yields `primal_infeasible`, with a dual Farkas witness and no primal/slack vector or objective. Other statuses and failed witnesses stay failures. The original solved path and strict validator are reused without numerical changes; the earlier true guest stdout was re-read from main and independently accepted by wrapper dispatch. This is source/host evidence, not a new feasible or infeasible guest.
+Same authenticated SCS SOCP data, direct archive and capability surface. Only genuine `SCS_INFEASIBLE=-2` from both call and info yields `primal_infeasible`, with a dual Farkas witness and no primal/slack vector or objective. Other statuses and failed witnesses stay failures. The original solved path and strict validator are reused without numerical changes; the earlier true guest stdout was re-read from main and independently accepted by wrapper dispatch. The original feasible case was rechecked from its saved output; the new infeasible case was run separately once offline.
 
 In the fixture, x=0 and −x≤−1 are inconsistent. The last three rows carry a genuine radius cone. Exact normalized y=(1,1,0,0,0) is feasible for the dual zero/orthant/SOC product, Aᵀy=0, bᵀy=−1. If a primal existed, 0≤yᵀs=bᵀy−xᵀAᵀy=−1. The checker requires both dual domains and normalized negativity within rational tolerances; no bogus or inaccurate status, extra primal fields or zero witness can pass.
 
@@ -15,3 +15,7 @@ Ran 4 tests in 0.002s
 OK
 
 ```
+
+## Observed standalone WASI result
+
+One authenticated 124-byte fixture ran in 340.882 ms and exited 0 with empty stderr. The exact saved output was 135 bytes (SHA-256 `a818c4731b72d6f73dbbade034f1e6aaa9ba247136c05f270d9af05903b06fd2`). The independent verifier found separation exactly −1 and stationarity residual 1.441e−13, with no primal result. See the [START](farkas-guest-01-start.json), [terminal](farkas-guest-01-terminal.json) and [stdout](farkas-guest-01-stdout.json). No hosted deployment or general solver parity is established.
