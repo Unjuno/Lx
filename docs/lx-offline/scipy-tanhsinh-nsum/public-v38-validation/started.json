@@ -1,0 +1,22 @@
+{
+  "state": "pending_or_started",
+  "profile": "public-v38",
+  "attempt": "lx-integration-public-v38-first",
+  "utc": "2026-12-16T01:22:42.746Z",
+  "scope": "exactly one bounded offline WASI numerical equivalent check; no Sites",
+  "source_commit": "74db5f2f30cc3230a82760437c5a0a55503a7bde",
+  "wasm": "fc6351db24627f44399f1565612c1ee4438c9241468026a4c73372dfb347a096",
+  "zip": "f5117df147ff477e1b796249a3c28352ae3dd2e055eaf75b4b667a8063f803e9",
+  "fixture": "224bc47ab4bb7ef8fd1c3a2ddbe49a8b0ed197bebd55f535e84dcdce10f9c776",
+  "loader": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5",
+  "runner": "d205a1d7856826ea2ebbec6250bb7854c0ad7db3b41e515fde7b53cd1eb9d8cd",
+  "streaming_journal_adapter": "3bb2ca9ca501ecae97ad5b4201055ed99b9dfa02495c58ff9082a384d2de77a5",
+  "reference_receipt": "8dfa5f18a752d9d7567eabac9f6c9be66526b2f1cb43ada6e40d8d9b92a02fd4",
+  "preflight_instances": 0,
+  "fuel_cap": 650000000,
+  "memory_max_mib": 96,
+  "stdout_cap": 4000,
+  "stderr_cap": 2000,
+  "outer_timeout_s": 20,
+  "replay": "never retry an unresolved start"
+}
