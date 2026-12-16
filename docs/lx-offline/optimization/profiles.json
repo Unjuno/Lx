@@ -1,0 +1,216 @@
+{
+  "schema": 1,
+  "scope": "offline-only; fixed fixture evidence; selecting a profile neither deploys nor starts LX",
+  "qualification_source_commit": "bd0eb763df25d87aeadbd935d27b34064681d9a3",
+  "default_local_limits": {
+    "linear_memory_mib": 96,
+    "fuel_ticks": 650000000,
+    "stdout_bytes": 4000,
+    "stderr_bytes": 2000
+  },
+  "profiles": {
+    "highs-compact": {
+      "problem": "Linear objective and constraints; integer variables or all-continuous relaxation.",
+      "solver": "SciPy 1.18.1 milp / vendored HiGHS 1.12.0; 1 thread",
+      "runtime_wasm_cap_mib": 32,
+      "artifacts": {
+        "wasm": {
+          "sha256": "7109a7980aa3450683b28132254628c9957e6d28a7665448d95e8204692a07b6",
+          "bytes": 31880986
+        },
+        "stdlib": {
+          "sha256": "94cc47c737de59e47c282ef0dfd2e9670de01b0641a39cb283cf980c63b8b0ff",
+          "bytes": 15134095
+        },
+        "loader": {
+          "sha256": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5"
+        }
+      },
+      "cases": [
+        "Integer fixture: x=(2,0), minimum -6.",
+        "Continuous relaxation: x=(4/3,4/3), minimum -20/3."
+      ],
+      "runner_notes": "Use run_once.mjs in ../scipy-highs-milp with verify; no public linprog claim for this pair.",
+      "guide": "../scipy-highs-milp/README.md",
+      "receipts": [
+        "../scipy-highs-milp/guest-receipt.json"
+      ]
+    },
+    "highs-linprog": {
+      "problem": "Use when the linprog API or the verified optimal/infeasible/unbounded status cases are needed.",
+      "solver": "SciPy 1.18.1 linprog(method='highs') / vendored HiGHS 1.12.0",
+      "runtime_wasm_cap_mib": 64,
+      "artifacts": {
+        "wasm": {
+          "sha256": "57725f4dbeb6cff303383e0ed5823f57bd3b3c0298b915ee5d8c8e65370a7db7",
+          "bytes": 59621439
+        },
+        "stdlib": {
+          "sha256": "0de7855f5eee7fd9ea4c7bdefccd970d0a3b60b53079126ffdcfaf61b81a752d",
+          "bytes": 17167873
+        },
+        "loader": {
+          "sha256": "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83"
+        }
+      },
+      "cases": [
+        "Legacy LP: x=(3,0), minimum 3.",
+        "Separate status suite: optimal/infeasible/unbounded -> 0/2/3."
+      ],
+      "runner_notes": "Archived local stage only. Historical runner needs additional baseline material and starts a guest; do not invoke it to merely check files.",
+      "guide": "https://github.com/Unjuno/Lx/blob/bd0eb763df25d87aeadbd935d27b34064681d9a3/sites/l1/offline-expansion/native-linprog/fft-acceptance/README.md",
+      "receipts": [
+        "https://github.com/Unjuno/Lx/blob/bd0eb763df25d87aeadbd935d27b34064681d9a3/sites/l1/offline-expansion/native-linprog/fft-acceptance/lp-result.log",
+        "https://github.com/Unjuno/Lx/blob/bd0eb763df25d87aeadbd935d27b34064681d9a3/sites/l1/offline-expansion/native-linprog/status-probe/highs-status-result.json"
+      ]
+    },
+    "cvxpy-qp": {
+      "problem": "Convex quadratic objective with affine constraints, written as a CVXPY model.",
+      "solver": "CVXPY 1.6.5 / upstream SCIPY canonicalizer / native OSQP 1.0.4",
+      "runtime_wasm_cap_mib": 32,
+      "artifacts": {
+        "wasm": {
+          "sha256": "9014215437871724f946421266839b674ef2c598a4d0876b504cdedd728bb981",
+          "bytes": 32847111
+        },
+        "stdlib": {
+          "sha256": "3289ffc0378051d94210b8e4cdcc06ab7a3224b13088ac838d9c5fd54b5af29d",
+          "bytes": 15880331
+        },
+        "loader": {
+          "sha256": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5"
+        },
+        "project": {
+          "sha256": "20d4e2e3005169b39d7ef1781aff9a6758b0e364e9951b9baf62df53f874549e",
+          "bytes": 255380
+        },
+        "fonts": {
+          "sha256": "4e7ca73111eb681e91889c923f5d646ea33d91a7356d8c3564e24522eadb8776",
+          "bytes": 9647776
+        },
+        "path_table_sha256": "16323419eb3ed4ea0850370bcfcc28f357ec7119effbb23b22701430c6584cf8"
+      },
+      "cases": [
+        "Fixed QP: x=(2,4), minimum 5, inequality dual 2."
+      ],
+      "runner_notes": "Specify solver=cp.OSQP and canon_backend=cp.SCIPY_CANON_BACKEND. Use the declared project and asset archives.",
+      "guide": "https://github.com/Unjuno/Lx/blob/bd0eb763df25d87aeadbd935d27b34064681d9a3/sites/l1/offline-expansion/continuous/cvxpy-osqp/METERED-CVXPY.md",
+      "receipts": [
+        "https://github.com/Unjuno/Lx/blob/bd0eb763df25d87aeadbd935d27b34064681d9a3/sites/l1/offline-expansion/continuous/cvxpy-osqp/cvxpy-canon-result.json"
+      ]
+    },
+    "osqp-matrices": {
+      "problem": "Convex QP already represented as sparse P, q, A, l and u.",
+      "solver": "OSQP 1.0.4 Python API / builtin binding",
+      "runtime_wasm_cap_mib": 32,
+      "artifacts": {
+        "wasm": {
+          "sha256": "9014215437871724f946421266839b674ef2c598a4d0876b504cdedd728bb981",
+          "bytes": 32847111
+        },
+        "stdlib": {
+          "sha256": "1f9ebd363d980a52e0fa81c32ba31d5d13b6fc12cfe551f8d31b0024487b3362"
+        },
+        "loader": {
+          "sha256": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5"
+        },
+        "project": {
+          "sha256": "20d4e2e3005169b39d7ef1781aff9a6758b0e364e9951b9baf62df53f874549e",
+          "bytes": 255380
+        },
+        "fonts": {
+          "sha256": "4e7ca73111eb681e91889c923f5d646ea33d91a7356d8c3564e24522eadb8776",
+          "bytes": 9647776
+        },
+        "path_table_sha256": "16323419eb3ed4ea0850370bcfcc28f357ec7119effbb23b22701430c6584cf8"
+      },
+      "cases": [
+        "Fixed sparse QP: x=(0,1.4,2.6), minimum 26/5 including the known constant."
+      ],
+      "runner_notes": "Use OSQP(algebra='builtin'). This reuses the CVXPY QP WASM but not its stdlib ZIP.",
+      "guide": "https://github.com/Unjuno/Lx/blob/bd0eb763df25d87aeadbd935d27b34064681d9a3/sites/l1/offline-expansion/continuous/cvxpy-osqp/METERED-OSQP.md",
+      "receipts": [
+        "https://github.com/Unjuno/Lx/blob/bd0eb763df25d87aeadbd935d27b34064681d9a3/sites/l1/offline-expansion/continuous/cvxpy-osqp/lx-result.json"
+      ]
+    },
+    "cvxpy-conic": {
+      "problem": "Continuous second-order or exponential cone; also the verified sparse SOC calibration shape.",
+      "solver": "CVXPY 1.6.5 / SCIPY canonicalizer / native SCS 3.3.2 direct AMD/QDLDL",
+      "runtime_wasm_cap_mib": 32,
+      "artifacts": {
+        "wasm": {
+          "sha256": "23547b3420ac41798ddd39fc97fd8d1ee6ce90c907c732f3a82db24bfb15cf6c",
+          "bytes": 32441945
+        },
+        "stdlib": {
+          "sha256": "3289ffc0378051d94210b8e4cdcc06ab7a3224b13088ac838d9c5fd54b5af29d",
+          "bytes": 15880331
+        },
+        "loader": {
+          "sha256": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5"
+        },
+        "project": {
+          "sha256": "ff3a57a55902af92e16b5a746c502f34812b79569f98f3b06facddc509807764",
+          "bytes": 10786
+        },
+        "fonts": {
+          "sha256": "4e7ca73111eb681e91889c923f5d646ea33d91a7356d8c3564e24522eadb8776",
+          "bytes": 9647776
+        },
+        "path_table_sha256": "16323419eb3ed4ea0850370bcfcc28f357ec7119effbb23b22701430c6584cf8"
+      },
+      "cases": [
+        "Norm epigraph, one SOC and equality: minimum 5.",
+        "Two exponential cones and one equality: minimum 4.",
+        "Sparse calibration: 64 parameters, 191 SOCs, canonical 574×255, minimum 1396."
+      ],
+      "runner_notes": "Specify solver=cp.SCS and canon_backend=cp.SCIPY_CANON_BACKEND, with SCS direct QDLDL. Do not use this profile for PSD order >1.",
+      "guide": "https://github.com/Unjuno/Lx/blob/bd0eb763df25d87aeadbd935d27b34064681d9a3/sites/l1/offline-expansion/continuous/cvxpy-scs-abi/corrected/README.md",
+      "receipts": [
+        "https://github.com/Unjuno/Lx/blob/bd0eb763df25d87aeadbd935d27b34064681d9a3/sites/l1/offline-expansion/continuous/cvxpy-scs-abi/corrected/lx-result.json",
+        "https://github.com/Unjuno/Lx/blob/bd0eb763df25d87aeadbd935d27b34064681d9a3/sites/l1/offline-expansion/continuous/cvxpy-scs-abi/exponential/lx-result.json",
+        "https://github.com/Unjuno/Lx/blob/bd0eb763df25d87aeadbd935d27b34064681d9a3/sites/l1/offline-expansion/continuous/cvxpy-scs-abi/calibration/lx-result.json"
+      ]
+    },
+    "cvxpy-psd2": {
+      "problem": "The tested real symmetric 2×2 semidefinite cone and affine equality.",
+      "solver": "CVXPY 1.6.5 / SCIPY canonicalizer / distinct LAPACK-enabled SCS 3.3.2",
+      "runtime_wasm_cap_mib": 32,
+      "artifacts": {
+        "wasm": {
+          "sha256": "4a76f5e9862181693f481de292160c77eb2994512e7f75c970895f854cdd2ff8",
+          "bytes": 32453156
+        },
+        "stdlib": {
+          "sha256": "3289ffc0378051d94210b8e4cdcc06ab7a3224b13088ac838d9c5fd54b5af29d",
+          "bytes": 15880331
+        },
+        "loader": {
+          "sha256": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5"
+        },
+        "project": {
+          "sha256": "ff3a57a55902af92e16b5a746c502f34812b79569f98f3b06facddc509807764",
+          "bytes": 10786
+        },
+        "fonts": {
+          "sha256": "4e7ca73111eb681e91889c923f5d646ea33d91a7356d8c3564e24522eadb8776",
+          "bytes": 9647776
+        },
+        "path_table_sha256": "16323419eb3ed4ea0850370bcfcc28f357ec7119effbb23b22701430c6584cf8"
+      },
+      "cases": [
+        "Fixed PSD order-2 fixture: minimum 2."
+      ],
+      "runner_notes": "Use this LAPACK-enabled WASM, not the SOC/EXP WASM. No larger, complex, or mixed cone/parity claim.",
+      "guide": "https://github.com/Unjuno/Lx/blob/bd0eb763df25d87aeadbd935d27b34064681d9a3/sites/l1/offline-expansion/continuous/cvxpy-scs-abi/psd/README.md",
+      "receipts": [
+        "https://github.com/Unjuno/Lx/blob/bd0eb763df25d87aeadbd935d27b34064681d9a3/sites/l1/offline-expansion/continuous/cvxpy-scs-abi/psd/lx-result.json"
+      ]
+    }
+  },
+  "cold_checkout": {
+    "selector_available": true,
+    "solver_binaries_included": false,
+    "guest_reproduction_requires_retained_artifacts": true
+  }
+}
