@@ -1,0 +1,46 @@
+{
+  "phase": "TERMINAL",
+  "time": "2026-12-16T06:13:00.084Z",
+  "start": "ad2ce3b7b588a23b0976a3e3e037d78db692b506",
+  "run": {
+    "chunk_id": "e17964",
+    "wall_time_seconds": 0.374843211,
+    "exit_code": 0,
+    "original_token_count": 183,
+    "output": "/workspace/scratch/ac864d2e1baf/osqp-tridiag-pr114-native01/solve_tridiag_qp.c: OK\n/workspace/scratch/ac864d2e1baf/l1-runner-poc/ml-wasi-preflight/upstream-src/build/tools/wasi-sdk-34.0-x86_64-linux/bin/clang: OK\n/workspace/scratch/ac864d2e1baf/l1-runner-poc/ml-wasi-preflight/upstream-src/build/tools/wasi-sdk-34.0-x86_64-linux/bin/wasm-ld: OK\nlibosqp-qdldl.a: OK\ngenerated/osqp_configure.h: OK\ngenerated/qdldl_types.h: OK\ngenerated/qdldl_version.h: OK\n\nreal\t0m0.378s\nuser\t0m0.208s\nsys\t0m0.122s\n716128ee18169a9602ff73d10a31b3b9cd4c151d6e10e4013831549ba525ba91  /workspace/scratch/ac864d2e1baf/osqp-tridiag-pr114-native01/solve_tridiag_qp.wasm\n76605 /workspace/scratch/ac864d2e1baf/osqp-tridiag-pr114-native01/solve_tridiag_qp.wasm\n"
+  },
+  "static": {
+    "sha": "716128ee18169a9602ff73d10a31b3b9cd4c151d6e10e4013831549ba525ba91",
+    "bytes": 76605,
+    "imports": [
+      "clock_time_get",
+      "fd_close",
+      "fd_fdstat_get",
+      "fd_prestat_get",
+      "fd_prestat_dir_name",
+      "fd_read",
+      "fd_seek",
+      "fd_write",
+      "proc_exit"
+    ],
+    "exports": [
+      {
+        "name": "memory",
+        "kind": "memory"
+      },
+      {
+        "name": "_start",
+        "kind": "function"
+      }
+    ],
+    "memoryPages": [
+      2,
+      1536
+    ],
+    "startSection": false,
+    "guestInstances": 0
+  },
+  "audit": "{\"sha\":\"716128ee18169a9602ff73d10a31b3b9cd4c151d6e10e4013831549ba525ba91\",\"bytes\":76605,\"imports\":[\"clock_time_get\",\"fd_close\",\"fd_fdstat_get\",\"fd_prestat_get\",\"fd_prestat_dir_name\",\"fd_read\",\"fd_seek\",\"fd_write\",\"proc_exit\"],\"exports\":[{\"name\":\"memory\",\"kind\":\"memory\"},{\"name\":\"_start\",\"kind\":\"function\"}],\"memoryPages\":[2,1536],\"startSection\":false,\"guestInstances\":0}\n64bd23c58a2fe472e38c8a80bed188c0e7ea6efa1db4fd2a5f1ddbfb668ec8d0  osqp-tridiag-pr114-native01/terminal.log\n9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  osqp-tridiag-pr114-native01/exit\n",
+  "status": "STATICALLY_ADMITTED_AUTHENTICATED_STDIN_ONLY",
+  "guest_instances": 0
+}
