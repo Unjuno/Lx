@@ -1,0 +1,1 @@
+{"results":[{"invariants":[7,10],"eliminant":["1","-7","10"],"roots":[["2",1],["5",1]],"basis_reductions":["0","0"]},{"invariants":[6,9],"eliminant":["1","-6","9"],"roots":[["3",2]],"basis_reductions":["0","0"]},{"invariants":[2,5],"eliminant":["1","-2","5"],"roots":[],"basis_reductions":["0","0"]}],"version":"1.14.0"}
