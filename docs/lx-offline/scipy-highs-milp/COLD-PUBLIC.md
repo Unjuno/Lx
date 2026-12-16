@@ -1,6 +1,6 @@
 # Cold recovery of the compact SciPy/HiGHS profile
 
-**Evidence:** the Python ZIP was reconstructed byte-for-byte from the public ODE donor and official SciPy source. The native input gate was replayed successfully on the retained workbench. A clean native workbench has not yet been compiled and the native SHA has **not** been reproduced from a fresh checkout. This is an offline build path, not a claim of new production or general package support.
+**Evidence:** the Python ZIP was reconstructed byte-for-byte from the public ODE donor and official SciPy source. The exact metered WASM was reproduced in one native relink on the retained workbench. The ZIP output write met ENOSPC after WASM validation; the exact ZIP was then regenerated on another filesystem without relinking. See [native start](native-rebuild-started.json), [native terminal](native-rebuild-terminal.json), and [ZIP continuation](native-zip-continuation.json). Both files passed the [fixed-charge sparse WASI test](sparse-transport/guest-receipt.json). A clean native workbench has still not been built from a fresh checkout. This is offline evidence, not a production or general SciPy claim.
 
 ## 1. Recover the Python side
 

@@ -16,7 +16,7 @@ For node potentials `p`, a flow with demand/supply vector `b` and residual costs
 - For the continuous solution, the best activation at any fixed flow is `y=x/cap` on each fee lane; substitute that into cost and verify a global bound of `18457/21`.
 - For the integer solution, reason over all eight binary masks. Close unactivated lanes, add the purchased fees and apply a separately supplied potential to each capacity set. The smallest bound is 898 at mask `101` and the solution attains it. The oracle does not enumerate freight vectors or trust the solver's reported gap.
 
-**Evidence:** the unchanged fixture solved both cases with native host SciPy 1.17.0; the independent oracle rejected 14 adversarial records, including a feasible but nonoptimal cost-920 allocation. See [host diagnostic receipt](host-receipt.json). This host run is not accepted by the target gate. **The sparse SciPy 1.18.1 WASI guest is still unrun.** The [separate historical MILP receipt](../guest-receipt.json) does not cover this model.
+**Evidence:** the unchanged fixture solved both cases with native host SciPy 1.17.0; the independent oracle rejected 14 adversarial records, including a feasible but nonoptimal cost-920 allocation. See [host diagnostic receipt](host-receipt.json). This host run is not accepted by the target gate. **Both cases also passed in one actual SciPy 1.18.1 / Python 3.15.2 WASI guest.** Its [start record](guest-started.json) and [exact terminal receipt](guest-receipt.json) show 381,833,073/650,000,000 fuel, 3.828 s, exit 0, empty stderr, no trap, and the expected rational gap. The [separate historical MILP receipt](../guest-receipt.json) does not cover this model and was not replayed.
 
 ## Target admission and deliberate one-run test
 

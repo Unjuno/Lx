@@ -19,4 +19,4 @@ Use Node 24.24.0. The final argument `verify` checks the pins, imports, and memo
 
 ## Sparse fixed-charge allocation
 
-The [sparse freight fixture](sparse-transport/README.md) has 60 variables and 120 nonzeros. The same model's verified native-host LP and MILP costs are `18457/21` and `898`, with an exact `401/21` integrality gap. The target WASI sparse acceptance receipt is still pending.
+The [sparse freight fixture](sparse-transport/README.md) has 60 variables and 120 nonzeros. The same model's verified native-host LP and MILP costs are `18457/21` and `898`, with an exact `401/21` integrality gap. [Both cases passed](sparse-transport/guest-receipt.json) in one actual offline SciPy 1.18.1 WASI guest, with the rebuilt exact runtime pair, at 381,833,073/650,000,000 fuel in 3.828 s.
