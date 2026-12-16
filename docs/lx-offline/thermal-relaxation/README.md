@@ -70,7 +70,33 @@ bisection for interval endpoints, and an independent matrix inverse for
 covariance. It checks the actual retrieved object's build, input and job
 alongside all reported values.
 
-[The host reference](host-reference.json) fitted 14 synthetic measurements
-and passed all five tests. [Public-WASI admission](public-v38-validation/preflight.json)
-made no instance and no Site changes. Deployments and actual guest arithmetic
-are separate from admission.
+## Measured offline result
+
+[One public-v38 WASI job](public-v38-validation/terminal.json) ran through the ordinary repository project route in an in-process worker, with simulated object storage. The same job and attempt returned identical results on two read-only lookups. No hosted Site was used.
+
+The 14-point fit returned decay rate 0.4211448952, local standard error 0.0153005960, RMSE 0.14905736, and an approximate 95% profile interval of [0.3917864489, 0.4520740650]. That interval contains the synthetic generating rate 0.42; a single fixture does not establish statistical coverage. Against the independent reference, maximum absolute errors were 5.34e−13 for parameters, 4.55e−13 for residuals, and 8.72e−17 for interval endpoints.
+
+The guest used SciPy 1.18.1, 308,627,648 of 650,000,000 fuel, and 3.007 s locally. It exited normally with no stderr. The configured guest memory cap was 96 MiB, not measured peak memory. [Separate host evidence](host-reference.json) covers five unit tests and six held-out fits; it does not extend the WASI guarantee.
+
+## Reproduce admission and certify the saved result
+
+Use the [public cold recovery](../scipy-tanhsinh-nsum/README.md#cold-recovery-of-the-verified-public-profile)
+to obtain the uncompressed `$work/integration.zip`, `$work/runtime/ode.wasm`,
+and the v43 loader with its shim. With Node v24.24.0:
+
+```sh
+tool=docs/lx-offline/thermal-relaxation/project_tool.py
+gate=docs/lx-offline/integration-project/run_project_wasi.mjs
+fixture=docs/lx-offline/thermal-relaxation/example.json
+receipt=docs/lx-offline/thermal-relaxation/public-v38-validation/terminal.json
+python3 -IB "$tool" prepare "$fixture" "$work/thermal-prepared" \
+  --request-id public-v38-thermal-fit-once --runtime-build "$(node "$gate" --runtime-build)"
+node "$gate" --thermal-fit "$work/runtime/ode.wasm" "$work/integration.zip" \
+  "$work/runtime/loader.mjs" "$work/thermal-prepared"
+jq .accepted "$receipt" > "$work/thermal-accepted.json"
+jq .result "$receipt" > "$work/thermal-result.json"
+python3 -IB "$tool" certify "$work/thermal-prepared" "$work/thermal-accepted.json" "$work/thermal-result.json"
+```
+
+These commands do not submit or start a guest. The local harness's runtime
+fingerprint is not a hosted deployment ID.
