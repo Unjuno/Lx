@@ -24,6 +24,7 @@ const runtimePins={
  plot_assets:'empty-test-placeholders-204'
 };
 const profiles={
+ '--mean-coverage':{requestID:'public-v38-mean-coverage-once',projectSize:4859,expectedProject:'9fc6570aec7422dd435fc65e7f227bb2d27cf7c4593556f678542a523e3a31b3',expectedInput:'1cc3fee9e6fb91614c0ecb561d8f7d763c4b75493369e5fe40a1717d302264c0',caseIDs:['mean-coverage'],tool:'../mean-coverage/project_tool.py',toolPin:'5345918edf1860c65a556cb10d1b72ab2eaeb305'},
  '--stiff-restart-b':{requestID:'public-v38-stiff-segment-b',projectSize:6019,expectedProject:'bbba4cf11c562c02f22000c4089c1a4f15ac98cf1652e9188eff4dc6950c70ca',expectedInput:'8735d72f313b796e96be9b4b40f98c5d26de556057131c4e1a50ef731db6f845',caseIDs:['stiff-restart'],tool:'../stiff-restart/project_tool.py',toolPin:'8dbf16054bb730b61f4054b058af3e8bf2432866'},
  '--stiff-restart-a':{requestID:'public-v38-stiff-segment-a',projectSize:5649,expectedProject:'25c7bbe4cf2018b1d3e5c4fd015f1dc96de8ddafcde3b6df7f590e8a3ff758bc',expectedInput:'63b81efbdfc3dcbfbb38127832879a034c10060071de149933fa784613944978',caseIDs:['stiff-restart'],tool:'../stiff-restart/project_tool.py',toolPin:'8dbf16054bb730b61f4054b058af3e8bf2432866'},
  '--stiff-forecast':{requestID:'public-v38-stiff-forecast-once',projectSize:8620,expectedProject:'ece9e1ed0de775d0141fb60e1abeaccb619d34d63d350771c37b01e089a951a7',expectedInput:'423a8712d47755282699fe7921c0f74df54db4fee8ebbf487cb6e81a89832122',caseIDs:['stiff-forecast'],tool:'../stiff-forecast/project_tool.py',toolPin:'afe111eb26b8ef81f9144b8efe5bbb5eb79d2ff2'},
@@ -53,7 +54,7 @@ const profiles={
   tool:'../thermal-relaxation/project_tool.py',toolPin:'461cfdff58e34e43fba6cd4f3be923d7f9225a6b'},
 };
 const args=process.argv.slice(2);
-const profileMode=['--gaussian-risk','--thermal-fit','--joint-fit','--joint-compatibility','--robust-fit','--ode-calibration','--stiff-forecast','--stiff-restart-a','--stiff-restart-b'].includes(args[0])?args.shift():'integration';
+const profileMode=['--gaussian-risk','--thermal-fit','--joint-fit','--joint-compatibility','--robust-fit','--ode-calibration','--stiff-forecast','--stiff-restart-a','--stiff-restart-b','--mean-coverage'].includes(args[0])?args.shift():'integration';
 const {requestID,projectSize,expectedProject,expectedInput,caseIDs,tool,toolPin}=profiles[profileMode];
 const hash=b=>createHash('sha256').update(b).digest('hex');
 if(['--ode-calibration','--stiff-forecast','--stiff-restart-a','--stiff-restart-b'].includes(profileMode))runtimePins.stdlib='ecb7536bb21eaab4a11e80769e33ee4a91b891d0a6e666db33e51cfadb02f1db';
