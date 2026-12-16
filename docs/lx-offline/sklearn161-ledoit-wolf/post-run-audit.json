@@ -1,0 +1,28 @@
+{
+  "independent": {
+    "checks": 68,
+    "heldout_scores": [
+      "0",
+      "9080/1771",
+      "4434199840/2570587891",
+      "36320/1771",
+      "38047161280/7711763673",
+      "2177529280/7711763673"
+    ],
+    "independent": "exact_outer_product_frobenius_and_rational_inverse",
+    "max_abs_error": 7.105427357601002e-15,
+    "max_block_delta": 0,
+    "rank_after": 3,
+    "rank_before": 2,
+    "ranked_heldout": [
+      0,
+      5,
+      2,
+      4,
+      1,
+      3
+    ],
+    "shrinkage": "1449/9080"
+  },
+  "terminal_sha256": "9d6677a57aebb538ae776989ae41341fcda3031126889258d1a0bcb3cfe3c01d"
+}
