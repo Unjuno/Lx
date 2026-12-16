@@ -1,0 +1,57 @@
+{
+  "host": "1.17.0",
+  "upstream_function": "scipy.stats._survival",
+  "guest_instances": 0,
+  "cases": {
+    "ties": {
+      "expected": "151/42",
+      "variance": "468035/252252",
+      "state": "verified",
+      "max_error": 1.1102230246251565e-16,
+      "z": 0.29715139575888394,
+      "p": 0.7663509272801032
+    },
+    "less": {
+      "expected": "151/42",
+      "variance": "468035/252252",
+      "state": "verified",
+      "max_error": 1.1102230246251565e-16,
+      "z": 0.29715139575888394,
+      "p": 0.6168245363599484
+    },
+    "greater": {
+      "expected": "151/42",
+      "variance": "468035/252252",
+      "state": "verified",
+      "max_error": 5.551115123125783e-17,
+      "z": 0.29715139575888394,
+      "p": 0.3831754636400516
+    },
+    "swapped": {
+      "expected": "185/42",
+      "variance": "468035/252252",
+      "state": "verified",
+      "max_error": 2.7755575615628914e-16,
+      "z": -0.29715139575888394,
+      "p": 0.7663509272801032
+    },
+    "identical": {
+      "expected": "4",
+      "variance": "653/429",
+      "state": "verified",
+      "max_error": 0,
+      "z": 0,
+      "p": 1
+    },
+    "all-censored": {
+      "expected": "0",
+      "variance": "0",
+      "state": "undefined"
+    },
+    "zero-overlap": {
+      "expected": "1",
+      "variance": "0",
+      "state": "undefined"
+    }
+  }
+}
