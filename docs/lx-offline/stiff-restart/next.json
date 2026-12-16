@@ -1,0 +1,26 @@
+{
+  "checkpoint": {
+    "model_sha256": "0fb581bb0cab3618ea62d6e066c8c24a49d4d98bcfb2ff894b973aaf5234a117",
+    "origin_sha256": "63b81efbdfc3dcbfbb38127832879a034c10060071de149933fa784613944978",
+    "schema": "lx.bdf-state/v1",
+    "state": [
+      1.8331471518168765,
+      1.7898204894136454
+    ],
+    "time": 2.8
+  },
+  "checkpoint_sha256": "f8e16f8b1b66d58a5b3ea91efdfd74d88ee71e9e649fd53bb404715f03f396d7",
+  "mode": "continue",
+  "model": {
+    "coupling": 24.0,
+    "loss": 0.469,
+    "power": 2.1
+  },
+  "schema": 1,
+  "times": [
+    3.4,
+    4.2,
+    5.5,
+    7.5
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "scope": "Host only",
+  "scope": "Host only; test mutation operates on separate copy",
   "first": {
     "schema": 1,
     "outcome": "passed",
@@ -36,7 +36,7 @@
             1.1754126738882358
           ],
           [
-            1.8431471518168743,
+            1.8331471518168743,
             1.7898204894136434
           ]
         ],
@@ -45,7 +45,7 @@
           "model_sha256": "0fb581bb0cab3618ea62d6e066c8c24a49d4d98bcfb2ff894b973aaf5234a117",
           "time": 2.8,
           "state": [
-            1.8431471518168743,
+            1.8331471518168743,
             1.7898204894136434
           ],
           "origin_sha256": "63b81efbdfc3dcbfbb38127832879a034c10060071de149933fa784613944978"
@@ -113,10 +113,5 @@
       }
     ]
   },
-  "vs_uninterrupted": 8.073194646129878e-8,
-  "pins": {
-    "start.json": "63b81efbdfc3dcbfbb38127832879a034c10060071de149933fa784613944978",
-    "verify_workload.py": "311d0b16c9fea5e936ba853d2a27a5c5b4d9ee77e95dce0720ffad179534d9d7",
-    "workload.py": "fdce77a3aea26caf5cd560b064bab9bf0764250b6904afd0009dc960ee81bbc7"
-  }
+  "vs_uninterrupted": 8.073194646129878e-8
 }
