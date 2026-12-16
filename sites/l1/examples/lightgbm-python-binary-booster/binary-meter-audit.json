@@ -1,0 +1,14 @@
+{
+  "raw_sha256": "721537d80480dd7673c7681a56a8ad3a840d615455686c0c2e89ccebd633816a",
+  "stripped_sha256": "f2c7a5268f00a73384746f3795cf563e7b3d684cb8877230c0f46a9ee7232f4f",
+  "stripped_bytes": 21901939,
+  "metered_sha256": "72a70c154a41c272fccf701aaeff6f9cd7a4ab78aa4b7a9346cb0657d5c1eb00",
+  "metered_bytes": 21067497,
+  "entries": 44459,
+  "loops": 36362,
+  "charges": 80821,
+  "meter_sha256": "de214b5d87e5417ac125d0aec8a3e9cc00e3c0970fea64447596d29bb1fd4503",
+  "guest_started": false,
+  "stripped_wat_sha256": "47da530ffe6358303b569e9219f9d61cb5afc7113e3ae8a79e772831e89e0966",
+  "metered_wat_sha256": "a7eca7c46e05abd67f8c8dfc90a1fedc3849d02b61db26d94a6f23ade2a62002"
+}
