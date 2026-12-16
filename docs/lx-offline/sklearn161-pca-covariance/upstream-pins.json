@@ -1,0 +1,12 @@
+{
+  "sklearn/decomposition/_base.py": {
+    "version": "1.6.1",
+    "git_blob": "13202d56c50f41a27c9e76ea5af7ea94c2be613b",
+    "sha256": "9ef7cf7c2e2eadb70d23447d7cc7c404cf4517a9fdb3f48e5b0c7334d41c5b24"
+  },
+  "sklearn/decomposition/_pca.py": {
+    "version": "1.6.1",
+    "git_blob": "f8882a7a6b5d6013140938392653c6b3130d328c",
+    "sha256": "ed32a64c4d551016e7b029338a10c2b9f7e4e585b93f8495f0422c2d55eb5828"
+  }
+}
