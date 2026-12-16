@@ -1,0 +1,20 @@
+{
+  "scope": "host_kernel_prototype",
+  "shape": [
+    96,
+    2
+  ],
+  "a": 1.7502249632754288,
+  "b": 0.8420553925106006,
+  "trustworthiness": 0.95546875,
+  "reference_error": 0,
+  "edges": 1176,
+  "ari": 1,
+  "clusters": 3,
+  "noise": 0,
+  "hosted": false,
+  "guest_count": 0,
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "sklearn": "1.8.0"
+}

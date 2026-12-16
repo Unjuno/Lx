@@ -1,0 +1,11 @@
+{
+  "scope": "umap057_hdbscan040_one_link",
+  "hosted": false,
+  "guest_count": 0,
+  "builder_sha256": "9876fc63eb2b5bcf3fab1fd4b7aadfd57bd7f7fc437609532401cb2ba2dcca0c",
+  "seconds_cap": 480,
+  "memory_floor_bytes": 3221225472,
+  "disk_floor_bytes": 536870912,
+  "memory_start_bytes": 9512816640,
+  "scratch_start_bytes": 4999573504
+}

@@ -1,0 +1,18 @@
+{
+  "umap/umap_.py": {
+    "git_blob": "f5fef0d2bc40634daa029310aa58602e63b1a2df",
+    "sha256": "8e856dc692e5925fba92a344fe4f08c73a53a4b2ddffea51eefe1b1c803f05cb"
+  },
+  "umap/layouts.py": {
+    "git_blob": "1bf0feeed362b56b94ca0c997aa13890cf05068c",
+    "sha256": "8952720e64d31cd41ff88fc1b718e88e53baf542f96b442d1e4789aa7af68263"
+  },
+  "umap/utils.py": {
+    "git_blob": "5d1f633dcd363d2885689c18ecf0d906880dc8fc",
+    "sha256": "fd10eaa1c241e48a043c03d9b1c4e4957233834ecb54e10fe5e79eb2d9dc3c62"
+  },
+  "LICENSE.txt": {
+    "git_blob": "5e0d0b7ae409c33017451120ef17b44d3da0b1f6",
+    "sha256": "46fc974145ef85e0992ac3173d03ffe6cdf2611292950e323c5a69b9ca35ff1e"
+  }
+}
