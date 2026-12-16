@@ -1,0 +1,63 @@
+{
+  "schema": "lx.lightgbm-project-route/release-v1",
+  "fit_commit": "2c795decf8a1fa08eb63d8b615724ad71a05ad09",
+  "reload_reservation_commit": "9225332b9768cad05e66b461fa510f87614db9ab",
+  "fit_terminal_sha256": "218eb10bfa5554701a19ac703899be2a5af1264b61fe69195cff852bb8b3ff76",
+  "reload_terminal_sha256": "bcefc282aa0ab0375831b9ab613a34dd0d074235406b7a13c19c468566d02070",
+  "actual_scope": "two observed archived WASI guests through normal in-process LX MCP; no deployed Sites",
+  "fit": {
+    "job": "22f9446999c94f50b6f6dbd8ec810d80",
+    "attempt": "9bd73c58870e4d6183053ad129ff026e",
+    "effective_fuel_cap": 130000000,
+    "fuel": 71137090,
+    "elapsed_ms": 930.3039069999998,
+    "submit_calls": 1,
+    "result_reads": 3
+  },
+  "fresh_reload": {
+    "job": "f694027a9309446d87db2a4af64d41b8",
+    "attempt": "497ae49178aa44edb5996e2b000b67a4",
+    "effective_fuel_cap": 100000000,
+    "fuel": 68777038,
+    "elapsed_ms": 716.5123190000002,
+    "submit_calls": 1,
+    "result_reads": 3,
+    "training_invocations": 0
+  },
+  "predictions_bitwise_equal": 21,
+  "leaves_bitwise_equal": 63,
+  "model_checks": [
+    {
+      "job_id": "penguin_class",
+      "objective": "binary",
+      "training_rows": 256,
+      "predictions": 12,
+      "trees": 3,
+      "leaf_assignments": 36,
+      "missing_visits": 10,
+      "oracle_max_error": 2.7755575615628914e-17,
+      "model_sha256": "f3173299103c61bad06c149121d6e024442ebf22998e4a16836033f8301fa4ff",
+      "model_bytes": 1958,
+      "score_sha256": "980a85f3c0cb57e0baddcbf1f7fc8d42ed9e9f73e95e8208d70dd02a761f8acb",
+      "leaf_sha256": "0887994ba63b79201ffddf871d2f774cc2bc332e1e4f283f39063f2a681b83b9"
+    },
+    {
+      "job_id": "penguin_mass",
+      "objective": "regression",
+      "training_rows": 273,
+      "predictions": 9,
+      "trees": 3,
+      "leaf_assignments": 27,
+      "missing_visits": 0,
+      "oracle_max_error": 0,
+      "model_sha256": "202ee83089ff4bff0431dd781024b5b410cffdd4088174473d8acd497a13e9c8",
+      "model_bytes": 1681,
+      "score_sha256": "d7e19fdfc73a53540004ec817d8f002988d5a299fc51eccf8e52b0b0a80d816e",
+      "leaf_sha256": "503a02dad2b03729431dbd24a043fd8ddc3c32e90c5e38d6674e6e569980f66b"
+    }
+  ],
+  "runtime_build": "fd3364ddf365de5dd71c05e8745a40cb1a8f5bc63378aff43e61a12ed01b4807",
+  "wasm_sha256": "e4be25d4a10a0271aa9c5fb6a3aebc29f26438fcec459ae436e5f2a8d726f3f5",
+  "archive_memory_max_mib": 96,
+  "sites_changed": false
+}
