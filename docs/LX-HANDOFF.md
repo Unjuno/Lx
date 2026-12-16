@@ -42,6 +42,12 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 - [scikit-learn Gaussian process](lx-offline/gpr-161/README.md): genuine upstream estimator and fixed RBF, bounded distance adapter; independent five-query posterior (including 25 covariance entries) and likelihood in 3.502 seconds. No optimizer or full sklearn distribution.
 - [ASE Ar₂ Lennard-Jones](lx-offline/ase-argon-project/README.md): official ASE 3.25.0 and genuine cKDTree, two exact structure readbacks and independently matched energy/forces in one passing 3.015-second offline run. Two failed attempts are retained; Cu/EMT is not yet certified.
 
+- [HiGHS sparse data jobs](lx-offline/scipy-highs-milp/c-api-job/README.md): user-data CSC transport proved with LP and MILP certificates plus a malformed-frame refusal. [Separate infeasible LP](lx-offline/scipy-highs-milp/c-api-job/acceptance/README.md) returned no solution or objective and passed a Farkas proof. Standalone offline host only; ordinary LX integration is still separate.
+- [Float32 GeoTIFF with NoData](lx-offline/geotiff-float32-nodata/README.md): verified validity-aware aggregation and georeferencing, distinct null and observed zero, exact ties-to-even. GDAL and independent program agreed on the saved output; one LX run, 2.991 seconds.
+- [SciPy Kaplan–Meier](lx-offline/kaplan-meier/README.md): one ordinary offline LX guest, 2.262 seconds, four cohorts with exact risk sets and independently verified confidence intervals. Restricted previous-step adapter only.
+- [scikit-learn QDA](lx-offline/qda-161/README.md): original sklearn classifier, 18 held-out predictions and all posterior probabilities, log scores and covariances independently checked for two bounded fixtures. 3.861 seconds for one offline guest; no general accuracy or calibration claim.
+- [Periodic ASE Cu/EMT](lx-offline/ase-copper-emt-project/README.md): official ASE for a primitive periodic Cu lattice at two spacings. Exact structures and independently verified energy, force and stress; 2.770 seconds in one ordinary offline project. Displaced multi-atom cells are a separate scope.
+
 These are source, recipes and receipts on GitHub; no hosted Sites rollout is implied.
 
 ## Safe recovery
