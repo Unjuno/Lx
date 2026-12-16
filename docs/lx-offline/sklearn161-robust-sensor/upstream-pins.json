@@ -1,0 +1,12 @@
+{
+  "sklearn/impute/_base.py": {
+    "version": "1.6.1",
+    "git_blob": "7a8f2cc4483e2d5e7ff1988250619c2b989b1b02",
+    "sha256": "afec49cdd59ddcf84474dff335bf7793a951139f6ebea04d73483507a5f2bfa3"
+  },
+  "sklearn/preprocessing/_data.py": {
+    "version": "1.6.1",
+    "git_blob": "f0d1defe61ca9c498a9c40c0465473e46ece05ab",
+    "sha256": "7a9372b16841e98b63db143bf89dcc83cb548f849ba314c841ab2602ef874cae"
+  }
+}

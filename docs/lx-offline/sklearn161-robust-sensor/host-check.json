@@ -1,0 +1,1 @@
+{"host_support_sklearn": "1.8.0", "independent": {"cells_checked": 100, "heldout_rows": 5, "independent": "fraction_linear_percentiles", "indicator_columns": [0, 1], "max_abs_error": 1.0658141036401503e-14, "train_rows": 7}, "model_sources": "1.6.1"}
