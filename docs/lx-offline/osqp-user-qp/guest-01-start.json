@@ -1,0 +1,37 @@
+{
+  "phase": "START",
+  "attempt": "osqp-user-pr104-guest01",
+  "time": "2026-12-16T06:04:33.906Z",
+  "source": "827f47627e01310d19303201c33a3f6023700734",
+  "native_terminal": "093c89852f00294cd4c9d11fd11598319a032f97",
+  "frame": [
+    "7f7d6e8e813e4a2dacb40cb9687873495aac98a0136e89aa216293ab5565c809",
+    "98c632d70509b76c71f3a39527cc7b81cf77bb0af698214e46cdb412b554d717",
+    "48"
+  ],
+  "host_test": "bounded_qp 20260a7c7a279166f49512a5b8ea43b927843ed0bb5df36c492d0b2d6ed6dc55\nrun_user_qp f88c1c230643a30108d0d3fa66f10513bb665dbe9f37065e7c7f4cbafbd7595b\nPASS: 48-byte stdin/EOF, tamper, two length refusals and rational certificate\n",
+  "preflight": "{\"sha\":\"b6e4507f5ad76a9f295276b60aca6337f7f118326a3650cd4cd13b06112d8dcf\",\"bytes\":76356,\"imports\":[\"clock_time_get\",\"fd_close\",\"fd_fdstat_get\",\"fd_prestat_get\",\"fd_prestat_dir_name\",\"fd_read\",\"fd_seek\",\"fd_write\",\"proc_exit\"],\"exports\":[{\"name\":\"memory\",\"kind\":\"memory\"},{\"name\":\"_start\",\"kind\":\"function\"}],\"memoryPages\":[2,1536],\"startSection\":false,\"guestInstances\":0}\n64dae1cf5080f3435ed4a06af7a371f9501f4bb459c6af081b28f3a627bf0bf7  l1-runner-poc/ml-wasi-preflight/upstream-src/build/tools/wasmtime-v51.0.0-x86_64-linux/wasmtime\nMemAvailable:    5814540 kB\nFilesystem     1M-blocks  Used Available Use% Mounted on\n/dev/vdb           19987 17295      1652  92% /workspace\n",
+  "options": [
+    "-C",
+    "cache=n,parallel-compilation=n",
+    "-W",
+    "fuel=650000000,timeout=20s,max-memory-size=100663296,threads=n,memory64=n,multi-memory=n,shared-memory=n",
+    "-S",
+    "inherit-network=n,allow-ip-name-lookup=n,tcp=n,udp=n,threads=n,inherit-env=n,inherit-stdin=y,preview0=n,max-io-size=2000"
+  ],
+  "wall": 20,
+  "per_stream_bytes": 2000,
+  "expected": {
+    "x": [
+      1,
+      1
+    ],
+    "dual": [
+      -6,
+      11,
+      0
+    ],
+    "obj": -2,
+    "dual_bound": -2
+  }
+}
