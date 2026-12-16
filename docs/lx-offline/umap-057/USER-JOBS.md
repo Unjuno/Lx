@@ -1,5 +1,14 @@
 # Run the dense UMAP–HDBSCAN profile with numeric data
 
+The [one-shot WASI example](user-receipt/terminal.json) embedded a
+shuffled 60×4 dataset into 60×2. It found three groups of 20 and no
+noise, with ARI 1.0 and 1,770/1,770 independently checked pairs.
+Trustworthiness at five neighbors was 0.9653846154. It used
+549,385,717 of 650,000,000 fuel, took 3,351 ms after module
+compilation, and returned 1,484 bytes. The exact same native module
+was [reproduced](user-relink/guard-terminal.json) before this second
+dataset was admitted; no cap changed and the guest was not replayed.
+
 Use the [worked input](job-example.json) as a format example. Submit
 one UTF-8 JSON object; it contains data only.
 

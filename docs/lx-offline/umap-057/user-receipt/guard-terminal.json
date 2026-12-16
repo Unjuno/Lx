@@ -1,0 +1,12 @@
+{
+  "scope": "lx_project_umap057_hdbscan040_user",
+  "remote_intent": "88c8142749fb43ce2fcadc91d67957fe2ad16a68",
+  "memory_available_bytes": 7744921600,
+  "scratch_available_bytes": 2034991104,
+  "wasm_sha256": "5d2b525eb6ec60ec7263447df6faa4b29b3d5e954d9b11d55a59bb0bfffa4122",
+  "project_sha256": "15054ea1c0b69e77a1adde4191b6185a7a9615c7739bddbe54caf5f33e92ec7f",
+  "one_shot": true,
+  "hosted": false,
+  "exit_code": 0,
+  "guest_terminal_present": true
+}
