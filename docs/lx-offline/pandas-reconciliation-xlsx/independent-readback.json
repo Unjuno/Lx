@@ -1,0 +1,19 @@
+{
+  "blank_cells": 25,
+  "boolean_cells": 15,
+  "false_cells": 5,
+  "integer_cells": 14,
+  "numeric_zero_cells": 3,
+  "populated_cells": 85,
+  "quality_conflicts": 1,
+  "started_sha256": "5b95abd8f0b298651b1eb0bfe60a7c76ce243095bea9686373d187cf6681bdc2",
+  "stdout_bytes": 1409,
+  "stdout_sha256": "f3d42753e4625b9ff15b6b0461bd29a5c3b2c4f58e24e319134dcbbff4acc4ea",
+  "terminal_sha256": "f84b61e8d62029a92009450a06f3e793d7d0f8039b4133d74425ae4b4903fc18",
+  "timestamp_text_cells": 9,
+  "value_conflicts": 1,
+  "verified_after_readback": true,
+  "workbook_rows": 9,
+  "xlsx_bytes": 22648,
+  "xlsx_sha256": "47ed1f9ba47d6e096a7f121708f63c44af74eb8c4b43f300fd76b6020b2a52c5"
+}
