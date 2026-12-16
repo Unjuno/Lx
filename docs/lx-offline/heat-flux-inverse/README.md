@@ -6,7 +6,7 @@ For positive temperatures and nonnegative coefficients, the derivative is `h + 4
 
 The [inversion](invert_heat.py) calls true `scipy.optimize.elementwise.find_root`, whose original upstream path has already run in the [binomial profile](../binomtest/README.md). The [independent certifier](oracle_heat.py) uses 80-digit Decimal arithmetic with separately evaluated fourth powers and monotone bisection. The [host fixture](host_heat.py) verifies mixed heating/cooling, radiation-only inversion, tiny flux, an exact bracket edge, outside-bracket/no-identifiability outcomes and four invalid inputs. Worst surface-temperature error in the [host receipt](host-reference.json) is 1.137e-13 K. The tiny-flux case retains a 1.446759259258e-10 K increment rather than rounding it to zero.
 
-Run `python3 -B host_heat.py` from this directory with SciPy 1.17.0 or compatible installed. This host check does not certify the target WASI run; no hosted Sites change, native build or guest was attempted.
+Run `python3 -B host_heat.py` from this directory with SciPy 1.17.0 or compatible installed. The host check is distinct from the target measurement below.
 
 ## Pinned ordinary offline LX project
 
@@ -27,3 +27,7 @@ node "$gate" --scipy-heat-inverse "$work/runtime/ode.wasm" "$work/heat.zip" "$wo
 ```
 
 The last command is [zero-instance admission](preflight.json). The job input and result identify the exact SI units; mislabeled temperature units fail in preparation. The 80-digit project certifier checks independent root, delta and residual, reports exact special statuses, and requires a nonzero small temperature increment to be recovered within relative error 1e-11 on the tiny-flux case. The compact overlay carries four exact upstream optimizer modules and a namespace initializer, not the full `scipy.optimize` API.
+
+## Measured offline acceptance
+
+One actual public WASI guest ran genuine SciPy 1.18.1 elementwise root-finding through repository MCP. The [terminal](terminal.json) records 2.515 s and 287,710,229 of 650,000,000 fuel, normal observed stop, and identical reads of the same saved job. All seven physical/diagnostic outcomes and exact SI unit labels passed the independent 80-digit certifier. Maximum temperature error was 1.137e-13 K and maximum flux residual 8.323e-12 W/m². The tiny-flux case retained a 1.447e-10 K increase to within 9.188e-24 K. No replay or hosted changes.
