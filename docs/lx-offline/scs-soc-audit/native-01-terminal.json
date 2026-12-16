@@ -1,0 +1,43 @@
+{
+  "phase": "TERMINAL",
+  "time": "2026-12-16T06:44:09.033Z",
+  "start": "a9542a4c9b7d09684a271c34ab58f30daac89162",
+  "native": {
+    "chunk_id": "80aaa7",
+    "wall_time_seconds": 0.000031818,
+    "exit_code": 0,
+    "original_token_count": 1664,
+    "output": "In file included from linsys/cpu/direct/private.c:1:\nIn file included from linsys/cpu/direct/private.h:9:\nIn file included from linsys/external/amd/amd.h:46:\nlinsys/external/amd/SuiteSparse_config.h:159:9: warning: 'NTIMER' macro redefined [-Wmacro-redefined]\n  159 | #define NTIMER\n      |         ^\n<command line>:3:9: note: previous definition is here\n    3 | #define NTIMER 1\n      |         ^\n1 warning generated.\nIn file included from linsys/external/amd/SuiteSparse_config.c:27:\nlinsys/external/amd/SuiteSparse_config.h:159:9: warning: 'NTIMER' macro redefined [-Wmacro-redefined]\n  159 | #define NTIMER\n      |         ^\n<command line>:3:9: note: previous definition is here\n    3 | #define NTIMER 1\n      |         ^\n1 warning generated.\nIn file included from linsys/external/amd/amd_1.c:27:\nIn file included from linsys/external/amd/amd_internal.h:154:\nIn file included from linsys/external/amd/amd.h:46:\nlinsys/external/amd/SuiteSparse_config.h:159:9: warning: 'NTIMER' macro redefined [-Wmacro-redefined]\n  159 | #define NTIMER\n      |         ^\n<command line>:3:9: note: previous definition is here\n    3 | #define NTIMER 1\n      |         ^\n1 warning generated.\nIn file included from linsys/external/amd/amd_2.c:16:\nIn file included from linsys/external/amd/amd_internal.h:154:\nIn file included from linsys/external/amd/amd.h:46:\nlinsys/external/amd/SuiteSparse_config.h:159:9: warning: 'NTIMER' macro redefined [-Wmacro-redefined]\n  159 | #define NTIMER\n      |         ^\n<command line>:3:9: note: previous definition is here\n    3 | #define NTIMER 1\n      |         ^\n1 warning generated.\nIn file included from linsys/external/amd/amd_aat.c:18:\nIn file included from linsys/external/amd/amd_internal.h:154:\nIn file included from linsys/external/amd/amd.h:46:\nlinsys/external/amd/SuiteSparse_config.h:159:9: warning: 'NTIMER' macro redefined [-Wmacro-redefined]\n  159 | #define NTIMER\n      |         ^\n<command line>:3:9: note: previous definition is here\n    3 | #define NTIMER 1\n      |         ^\n1 warning generated.\nIn file included from linsys/external/amd/amd_control.c:16:\nIn file included from linsys/external/amd/amd_internal.h:154:\nIn file included from linsys/external/amd/amd.h:46:\nlinsys/external/amd/SuiteSparse_config.h:159:9: warning: 'NTIMER' macro redefined [-Wmacro-redefined]\n  159 | #define NTIMER\n      |         ^\n<command line>:3:9: note: previous definition is here\n    3 | #define NTIMER 1\n      |         ^\n1 warning generated.\nIn file included from linsys/external/amd/amd_defaults.c:15:\nIn file included from linsys/external/amd/amd_internal.h:154:\nIn file included from linsys/external/amd/amd.h:46:\nlinsys/external/amd/SuiteSparse_config.h:159:9: warning: 'NTIMER' macro redefined [-Wmacro-redefined]\n  159 | #define NTIMER\n      |         ^\n<command line>:3:9: note: previous definition is here\n    3 | #define NTIMER 1\n      |         ^\n1 warning generated.\nIn file included from linsys/external/amd/amd_dump.c:16:\nIn file included from linsys/external/amd/amd_internal.h:154:\nIn file included from linsys/external/amd/amd.h:46:\nlinsys/external/amd/SuiteSparse_config.h:159:9: warning: 'NTIMER' macro redefined [-Wmacro-redefined]\n  159 | #define NTIMER\n      |         ^\n<command line>:3:9: note: previous definition is here\n    3 | #define NTIMER 1\n      |         ^\n1 warning generated.\nIn file included from linsys/external/amd/amd_info.c:15:\nIn file included from linsys/external/amd/amd_internal.h:154:\nIn file included from linsys/external/amd/amd.h:46:\nlinsys/external/amd/SuiteSparse_config.h:159:9: warning: 'NTIMER' macro redefined [-Wmacro-redefined]\n  159 | #define NTIMER\n      |         ^\n<command line>:3:9: note: previous definition is here\n    3 | #define NTIMER 1\n      |         ^\n1 warning generated.\nIn file included from linsys/external/amd/amd_order.c:15:\nIn file included from linsys/external/amd/amd_internal.h:154:\nIn file included from linsys/external/amd/amd.h:46:\nlinsys/external/amd/SuiteSparse_config.h:159:9: warning: 'NTIMER' macro redefined [-Wmacro-redefined]\n  159 | #define NTIMER\n      |         ^\n<command line>:3:9: note: previous definition is here\n    3 | #define NTIMER 1\n      |         ^\n1 warning generated.\nIn file included from linsys/external/amd/amd_post_tree.c:13:\nIn file included from linsys/external/amd/amd_internal.h:154:\nIn file included from linsys/external/amd/amd.h:46:\nlinsys/external/amd/SuiteSparse_config.h:159:9: warning: 'NTIMER' macro redefined [-Wmacro-redefined]\n  159 | #define NTIMER\n      |         ^\n<command line>:3:9: note: previous definition is here\n    3 | #define NTIMER 1\n      |         ^\n1 warning generated.\nIn file included from linsys/external/amd/amd_postorder.c:13:\nIn file included from linsys/external/amd/amd_internal.h:154:\nIn file included from linsys/external/amd/amd.h:46:\nlinsys/external/amd/SuiteSparse_config.h:159:9: warning: 'NTIMER' macro redefined [-Wmacro-redefined]\n  159 | #define NTIMER\n      |         ^\n<command line>:3:9: note: previous definition is here\n    3 | #define NTIMER 1\n      |         ^\n1 warning generated.\nIn file included from linsys/external/amd/amd_preprocess.c:19:\nIn file included from linsys/external/amd/amd_internal.h:154:\nIn file included from linsys/external/amd/amd.h:46:\nlinsys/external/amd/SuiteSparse_config.h:159:9: warning: 'NTIMER' macro redefined [-Wmacro-redefined]\n  159 | #define NTIMER\n      |         ^\n<command line>:3:9: note: previous definition is here\n    3 | #define NTIMER 1\n      |         ^\n1 warning generated.\nIn file included from linsys/external/amd/amd_valid.c:36:\nIn file included from linsys/external/amd/amd_internal.h:154:\nIn file included from linsys/external/amd/amd.h:46:\nlinsys/external/amd/SuiteSparse_config.h:159:9: warning: 'NTIMER' macro redefined [-Wmacro-redefined]\n  159 | #define NTIMER\n      |         ^\n<command line>:3:9: note: previous definition is here\n    3 | #define NTIMER 1\n      |         ^\n1 warning generated.\n/workspace/scratch/ac864d2e1baf/scs-radius-pr133-native01/build/libscsdir.a:08-amd_dump.o: no symbols\n/workspace/scratch/ac864d2e1baf/scs-radius-pr133-native01/build/libscsdir.a:09-amd_global.o: no symbols\n/workspace/scratch/ac864d2e1baf/scs-radius-pr133-native01/build/libscsdir.a:20-ctrlc.o: no symbols\n{\"symbols\": [\"scs\", \"scs_version\", \"scs_set_default_settings\", \"QDLDL_factor\", \"QDLDL_solve\", \"amd_order\"], \"members\": 28, \"artifacts\": {\"libscsdir.a\": {\"bytes\": 68590, \"sha256\": \"d299ebacc9fc8a7d3a5c7d509fa2b2823d496bae10b0767968b24570eb0bb1e8\"}, \"radius.wasm\": {\"bytes\": 84703, \"sha256\": \"50ebee9aaa7bc152a1fe42322f2fe67439701989b0ba607a796f2fefc5fdc530\"}}}\n\nreal\t0m2.313s\nuser\t0m1.712s\nsys\t0m0.543s\n"
+  },
+  "admission": {
+    "sha": "50ebee9aaa7bc152a1fe42322f2fe67439701989b0ba607a796f2fefc5fdc530",
+    "bytes": 84703,
+    "imports": [
+      "clock_time_get",
+      "fd_close",
+      "fd_fdstat_get",
+      "fd_seek",
+      "fd_write",
+      "proc_exit"
+    ],
+    "exports": [
+      {
+        "name": "memory",
+        "kind": "memory"
+      },
+      {
+        "name": "_start",
+        "kind": "function"
+      }
+    ],
+    "memoryPages": [
+      2,
+      1536
+    ],
+    "startSection": false,
+    "guestInstances": 0
+  },
+  "audit": "{\"sha\":\"50ebee9aaa7bc152a1fe42322f2fe67439701989b0ba607a796f2fefc5fdc530\",\"bytes\":84703,\"imports\":[\"clock_time_get\",\"fd_close\",\"fd_fdstat_get\",\"fd_seek\",\"fd_write\",\"proc_exit\"],\"exports\":[{\"name\":\"memory\",\"kind\":\"memory\"},{\"name\":\"_start\",\"kind\":\"function\"}],\"memoryPages\":[2,1536],\"startSection\":false,\"guestInstances\":0}\na7f265d1b45edf94e94ade5ee9b9d550cca9b3a83e558d14054a394e720a28e4  scs-radius-pr133-native01/native.log\n9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  scs-radius-pr133-native01/native.exit\n",
+  "status": "STATICALLY_ADMITTED_FIXED_NO_STDIN",
+  "guest_instances": 0
+}
