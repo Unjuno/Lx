@@ -101,6 +101,12 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 
 - [SALib fractional-factorial blocked evidence](lx-offline/salib-ff-feasibility/README.md): pinned original source and independent Walsh aliasing oracle; eager pandas/multiprocess/dill/runtime closure not established even for the serial fixture. No authentic SALib import, guest run, or compatibility claim. AB and CD alias and cannot be separated by this design.
 
+- [svgwrite scientific SVG](lx-offline/svgwrite-calibration-svg/README.md): genuine archived svgwrite 1.4.3, independently verified exact geometry and typed metadata, plus native Inkscape readback of the same SVG. One 1.954-second offline guest, no package metadata or ASE change.
+- [SciPy boundary sensitivity](lx-offline/boundary-sensitivity/README.md): original derivative routine, seven one-sided or central cases independently verified with no out-of-domain samples. One 1.831-second guest; original host-hook error retained and only the captured result independently recertified.
+- [LambdaRank edge conditions](lx-offline/lightgbm-ranking-preflight/RANK-STRESS.md): authentic bounded fit with stable ties, zero-IDCG query excluded and independent NDCG. Missing/nonfinite input is rejected, not supported, including the correctly refused direct native bridge NaN case.
+- [scikit-fem plane-strain patch](lx-offline/skfem-elastic-patch/README.md): original vector elasticity in an ordinary 119-entry source dependency bundle under the existing limit; complete 9-node and 8-element independent checks and exact strain energy 367/80000. One 3.291-second guest. Source version bound by exact wheel/hash rather than undocumented metadata injection.
+- [NetworkX GraphML](lx-offline/networkx-graphml-sensor-routing/README.md): authentic graph reader, writer and Dijkstra with parallel edges, disabilities and zero delays preserved. Independent Bellman–Ford and unchanged native reader agreed on one 3.333-second offline run; explicit boolean text normalizer only.
+
 These are source, recipes and receipts on GitHub; no hosted Sites rollout is implied.
 
 ## Safe recovery
