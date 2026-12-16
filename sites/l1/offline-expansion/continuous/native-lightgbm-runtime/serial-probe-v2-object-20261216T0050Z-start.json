@@ -1,0 +1,14 @@
+{
+  "attempt_id": "lgbm-serial-v2-20261216T0050Z",
+  "recorded_utc": "2026-12-16T00:52:39Z",
+  "status": "reserved-before-compiler",
+  "scope": "One fresh wasm32-wasip1 object; no link, guest, deployment or output replay.",
+  "recipe_commit": "319c029e2ae0e625caa4dec6509e4ee9242c3dc5",
+  "recipe_sha256": "f1ad637437487735ac4270d0e68cf2387873b67c060466e45c4ff61cfeecd4d9",
+  "source_sha256": "cb1c59720eb569389c0ba74d14f52351b573af489f230032a1c9f314f8bab7fe",
+  "sdk_sha256": "b761e3a0721dbae9c09a0059e5fdb2bf917d1b4a8a7b430fb3b5aafb0984b2c4",
+  "preflight_compiler_runs": 0,
+  "compiler_timeout_seconds": 25,
+  "kill_grace_seconds": 2,
+  "retry": "Do not retry if no terminal receipt."
+}
