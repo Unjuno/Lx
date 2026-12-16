@@ -1,0 +1,43 @@
+{
+  "phase": "START",
+  "attempt": "osqp-mixed-pr121-guest02",
+  "time": "2026-12-16T06:33:46.864Z",
+  "source": "f95822f9b1de21d66957814112e45d3e3528dd3e",
+  "native_terminal": "b901cfa42109cc1afaa5f739336be69a84b5fbae",
+  "prior_failed_terminal": "ac5d346d4e91e9e48151c52d221581b77b70e6c0",
+  "frame": "C/source/fixture/frame d5d25ddbf7789048d4b6235a09e5de5c44027ff5f9b9d158c3ecbca530859ffd da58589bab4704d7b1d4364d1c94555d2a429985543cfde49ead9a02270c47fc 714bfde127125af724fef9008142606f7136b3fb03c529ec422a1b70be0bea5d e0b6dee84351d2b06a551e755937bcda95d9e42210de0207bf39b6f6d681af63",
+  "host_test": "candidate 0e1ba5c09748820497e19bc5a9f03a5c7a9e3f12f7aad485887001cd2e2a3d66\ntest_exact (__main__.Tests.test_exact) ... ok\ntest_frame (__main__.Tests.test_frame) ... ok\ntest_producer_schema (__main__.Tests.test_producer_schema) ... ok\ntest_refuse_counts (__main__.Tests.test_refuse_counts) ... ok\ntest_refuse_outputs (__main__.Tests.test_refuse_outputs) ... ok\ntest_refuse_rows (__main__.Tests.test_refuse_rows) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.004s\n\nOK\nMemAvailable:    5339748 kB\nFilesystem     1M-blocks  Used Available Use% Mounted on\n/dev/vdb           19987 17487      1461  93% /workspace\n",
+  "preflight": "{\"sha\":\"dec9425c87bea566fd5185becdc1e54a5356e778056274577ffc84e5332bade6\",\"bytes\":77444,\"imports\":[\"clock_time_get\",\"fd_close\",\"fd_fdstat_get\",\"fd_prestat_get\",\"fd_prestat_dir_name\",\"fd_read\",\"fd_seek\",\"fd_write\",\"proc_exit\"],\"exports\":[{\"name\":\"memory\",\"kind\":\"memory\"},{\"name\":\"_start\",\"kind\":\"function\"}],\"memoryPages\":[2,1536],\"startSection\":false,\"guestInstances\":0}\n64dae1cf5080f3435ed4a06af7a371f9501f4bb459c6af081b28f3a627bf0bf7  l1-runner-poc/ml-wasi-preflight/upstream-src/build/tools/wasmtime-v51.0.0-x86_64-linux/wasmtime\nMemAvailable:    5418732 kB\nFilesystem     1M-blocks  Used Available Use% Mounted on\n/dev/vdb           19987 17487      1461  93% /workspace\n",
+  "options": [
+    "-C",
+    "cache=n,parallel-compilation=n",
+    "-W",
+    "fuel=650000000,timeout=20s,max-memory-size=100663296,threads=n,memory64=n,multi-memory=n,shared-memory=n",
+    "-S",
+    "inherit-network=n,allow-ip-name-lookup=n,tcp=n,udp=n,threads=n,inherit-env=n,inherit-stdin=y,preview0=n,max-io-size=2000"
+  ],
+  "wall": 20,
+  "per_stream_bytes": 2000,
+  "expected": {
+    "x": [
+      1,
+      2,
+      1
+    ],
+    "row_activity": [
+      4,
+      0,
+      3
+    ],
+    "dual": [
+      1,
+      2,
+      -3,
+      0,
+      0,
+      0
+    ],
+    "obj": "-17/2",
+    "dual_bound": "-17/2"
+  }
+}
