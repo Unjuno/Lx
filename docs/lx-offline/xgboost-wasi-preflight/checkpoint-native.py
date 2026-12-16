@@ -164,9 +164,10 @@ def recover(plan, plan_sha, expected_stage, start, terminal_sha, receipt, archiv
             object_format(b)
             recovered.append((row["id"],b))
     require(sum(len(b) for _,b in recovered)<=MAX_STAGE,"checkpoint budget exceeded")
-    out.mkdir()
-    for name,b in recovered:
-        with (out/name).open("xb") as f: f.write(b)
+    if out is not None:
+        out.mkdir()
+        for name,b in recovered:
+            with (out/name).open("xb") as f: f.write(b)
     return {"objects":len(recovered),"stage":expected_stage,"bundle_sha256":sha(blob)}
 
 def main():
