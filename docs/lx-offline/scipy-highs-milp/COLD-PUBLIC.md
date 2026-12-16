@@ -33,8 +33,10 @@ python3 -BI stage_cold_native.py \
 python3 -BI rebuild_cold.py "$OUT/new-workbench" --cold-pins
 # Only after the prior audit passes, link once to a new directory:
 python3 -BI rebuild_cold.py "$OUT/new-workbench" --cold-pins \
-  --rebuild "$OUT/new-native"
+  --rebuild "$OUT/new-native" --wat-parent "$SCRATCH"
 ```
+
+Before linking, the recipe checks that the output and WAT directories are fresh and have space. The observed WAT files were 471,552,496 and 475,027,610 bytes. With separate filesystems, create `$SCRATCH` first with at least 1 GiB available and leave at least 256 MiB available for the result directory. On one filesystem, omit `--wat-parent` and provide at least 1.25 GiB available. The recipe verifies and saves the Python ZIP before starting the native link. These storage checks and the read-only native audit were reverified; the earlier exact rebuild used the original storage layout.
 
 The native audit compares 315 path-stable input identities (312 original link inputs plus the two HiGHS bindings and vendored solver archive). Only DWARF/debug records and their relocations are excluded from the portable object identities. Thin-archive order, path, member non-debug code/data/linking/relocations are included. The separate exact checks still cover 201 headers, 15 SDK libraries, 176 HiGHS members, the duplicate-symbol policy, registry and tools. It does not silently bless a separately built ABI. The rebuild also requires exact stripped, optimized and final WASM hashes and the ODE donor's exact 42 WASI imports. The result must fit the original memory and byte limits.
 

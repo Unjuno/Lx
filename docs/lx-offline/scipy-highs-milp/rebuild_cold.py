@@ -13,6 +13,7 @@ import os
 from pathlib import Path
 import re
 import shlex
+import shutil
 import subprocess
 import sys
 
@@ -226,10 +227,45 @@ def abi(wabt, p, root):
     return imports, exports
 
 
+def preflight_storage(out, wat_parent, workbench):
+    """Refuse low space before the first native link. Neither directory is created here."""
+    require(not out.is_relative_to(workbench), "output must be outside the retained inputs")
+    require(out.parent.is_dir() and not out.exists() and not out.is_symlink(), "output must be a fresh directory")
+    if wat_parent is None:
+        scratch = out
+        scratch_parent = out.parent
+    else:
+        scratch_parent = wat_parent.resolve()
+        require(scratch_parent.is_dir() and not scratch_parent.is_relative_to(workbench),
+                "WAT scratch parent must exist outside the retained inputs")
+        scratch = scratch_parent / (out.name + ".wat-scratch")
+        require(scratch != out and not scratch.exists() and not scratch.is_symlink(), "WAT scratch must be fresh")
+    same = out.parent.stat().st_dev == scratch_parent.stat().st_dev
+    gib = 1024 * 1024 * 1024
+    if same:
+        require(shutil.disk_usage(out.parent).free >= 5 * gib // 4,
+                "at least 1.25 GiB free required for result and WAT intermediates on one filesystem")
+    else:
+        require(shutil.disk_usage(out.parent).free >= gib // 4,
+                "at least 256 MiB free required for native results")
+        require(shutil.disk_usage(scratch_parent).free >= gib,
+                "at least 1 GiB free required for WAT intermediates")
+    return scratch
+
+
+def write_synced(path, data):
+    with path.open("xb") as fp:
+        fp.write(data)
+        fp.flush()
+        os.fsync(fp.fileno())
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("workbench", type=Path, help="relocatable retained ml-wasi-preflight tree")
     p.add_argument("--rebuild", metavar="FRESH_DIR", type=Path, help="otherwise audit only")
+    p.add_argument("--wat-parent", metavar="EXISTING_SCRATCH", type=Path,
+                   help="place the two large WAT intermediates on a separate scratch filesystem")
     p.add_argument("--cold-pins", action="store_true", help="compare source-built inputs excluding only DWARF metadata")
     cfg = p.parse_args()
     root = cfg.workbench.resolve()
@@ -264,15 +300,25 @@ def main():
     print("Input audit passed: 312 original inputs, 212 thin members, 15 SDK libraries, "
           "201 headers, 176 HiGHS members, 72 duplicate-gate archives, exact Python ZIP.", flush=True)
     if cfg.rebuild is None:
+        require(cfg.wat_parent is None, "--wat-parent requires --rebuild")
         print("No native output generated and no WASI guest started.")
         return
     out = cfg.rebuild.resolve()
-    require(not out.is_relative_to(root), "output must be outside the retained inputs")
+    scratch = preflight_storage(out, cfg.wat_parent, root)
     out.mkdir()
     journal = {"state": "started", "utc": datetime.now(timezone.utc).isoformat(),
                "native_links": 0, "guest_instances": 0}
-    (out / "started.json").write_text(json.dumps(journal, indent=2) + "\n")
+    write_synced(out / "started.json", (json.dumps(journal, indent=2) + "\n").encode())
     try:
+        if scratch != out:
+            scratch.mkdir()
+        # Save and verify the exact ZIP before starting any native work. An
+        # allocation failure then does not discard an expensive native link.
+        staging = out / "highs-stdlib.zip.partial"
+        zip_dest = out / "highs-stdlib.zip"
+        write_synced(staging, zipbytes)
+        pin(staging, EXPECTED_ZIP)
+        os.replace(staging, zip_dest)
         c = out / "inittab.c"
         o = out / "inittab.o"
         c.write_text(reg)
@@ -295,7 +341,7 @@ def main():
         pin(optimized, "579f852342b8cf55acacea0c77811248c252243831b52878225988f5fa3920c0")
         require(abi(wabt, optimized, root) == (donor_imports, donor_exports - {("global", "__l1_remaining")}),
                 "generated optimized module changed the donor ABI")
-        wat, metered = (out / n for n in ("unmetered.wat", "metered.wat"))
+        wat, metered = (scratch / n for n in ("unmetered.wat", "metered.wat"))
         final = out / "highs-metered.wasm"
         run(wabt / "wasm2wat", "--enable-all", optimized, "-o", wat, cwd=root)
         counts = ast.literal_eval(run(sys.executable, "-BI", meter, wat, metered, cwd=root).decode())
@@ -306,7 +352,7 @@ def main():
         require(final.stat().st_size == 31880986 and final.stat().st_size < CAP,
                 "metered candidate size does not match/admit")
         pin(final, EXPECTED_WASM)
-        (out / "highs-stdlib.zip").write_bytes(zipbytes)
+        pin(zip_dest, EXPECTED_ZIP)
         journal.update(state="built-validated-no-guest", wasm_sha256=EXPECTED_WASM, zip_sha256=EXPECTED_ZIP,
                        memory_max_mib=96, exact_donor_imports=True, **counts)
     except Exception as exc:
@@ -314,9 +360,7 @@ def main():
         raise
     finally:
         journal["ended_utc"] = datetime.now(timezone.utc).isoformat()
-        with (out / "terminal.json").open("x") as fp:
-            json.dump(journal, fp, indent=2)
-            fp.write("\n")
+        write_synced(out / "terminal.json", (json.dumps(journal, indent=2) + "\n").encode())
     print("Exact rebuilt runtime pair validated. No guest started.")
 
 
