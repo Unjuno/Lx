@@ -146,6 +146,11 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 - [Partial least squares calibration](lx-offline/pls-sklearn161/README.md): genuine scikit-learn 1.6.1 one-factor, two-output PLSRegression. Independent rational geometry checked 41 numeric values and five held-out inputs, including nuisance invariance; two invalid inputs were refused. One 3.460-second offline guest.
 - [Voigt spectral line profiles](lx-offline/voigt-spectroscopy/README.md): authentic SciPy 1.18.1 versus independent Decimal-240 reference at 34 points, including the weak positive Lorentz wing and both closed-form limits. One 2.365-second ordinary offline guest; maximum relative discrepancy 1.735e−14.
 
+- [Compressed IDL SAVE](lx-offline/idl-compressed-save-npz/README.md): authentic bounded IDL per-record decoding, rank-five Float32 tensor and extreme typed scalars. All 1,440 cells and 1,308 output bytes matched independent readers; main keeps the evidence and original digests, not the binary payload.
+- [SymPy lattice supercells](lx-offline/sympy-lattice-supercell/README.md): original integer Smith forms for two fixed coupled cells. Independent minors and enumeration confirm all 64 and 21 quotient classes, and the same saved job result read back twice.
+- [SCS exponential cone](lx-offline/scs-exp-cone/README.md): original direct SCS, one bounded fixed epigraph, independent primal/dual exponential domains and an exact interval oracle for exp(1). One 199.689 ms offline run, residual below 2.45e−9, no arbitrary input.
+- [Weighted LightGBM model portability](lx-offline/lightgbm-ranking-preflight/WEIGHTED-ARTIFACT.md): a separate artifact-producing fit matched the initial weighted model digest; a fresh guest imported the same authenticated 493-byte model with zero training and matched scores, leaves and gain. Model bytes were not published.
+
 These are source, recipes and receipts on GitHub; no hosted Sites rollout is implied.
 
 ## Safe recovery
