@@ -1,0 +1,66 @@
+{
+  "expected_refusals": 12,
+  "host_cases": 30,
+  "pinned": {
+    "bytes": 140,
+    "clipped_cells": 2,
+    "counts": [
+      [
+        0,
+        0
+      ],
+      [
+        8388607,
+        -8388608
+      ],
+      [
+        -8388608,
+        8388607
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        48,
+        -48
+      ],
+      [
+        480,
+        -480
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        16,
+        -16
+      ],
+      [
+        21,
+        -21
+      ],
+      [
+        -16,
+        16
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "exact_cells": 24,
+    "output_frames": 12,
+    "output_rate_hz": 24000,
+    "sha256": "5fe3b0a2a979201ab974feab3bf87f7569f7cb52ed4fd1c2e9ff7e5c4b102722",
+    "source_frames": 24,
+    "source_rate_hz": 48000,
+    "ties": 7
+  },
+  "verified_cells": 3842
+}

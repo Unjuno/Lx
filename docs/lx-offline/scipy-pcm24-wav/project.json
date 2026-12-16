@@ -1,0 +1,10 @@
+{
+  "bytes": 12372,
+  "members": {
+    "job.py": "86683f2a2ceb70b2c8f6ee9f1538c33226c0c617b2165d421dddab5bc1212651",
+    "scipy-license.txt": "221e59f5e910fd7f94e44f0dac77436a11338c285c6346232e4a850a50da0e94",
+    "source.txt": "874946d03d58d7eb2b0a2b1f39e75a76a34d488342e0609958b214ef8a6f5508",
+    "upstream_wavfile.py": "7ac89d96806f2909ade695811c9bf9a133d2b1d86bc044ea645ebf28e7b2ac78"
+  },
+  "sha256": "da8eab720649e8a2782b1371ca5f8bda61333d8428a589927af42e1b6b565ae0"
+}
