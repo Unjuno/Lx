@@ -10,3 +10,7 @@ Change only the tables in [example-workload.json](example-workload.json). This p
 One or two serial CPU LightGBM binary/regression jobs per project. 32 KiB of input JSON; 4–1,024 train and 1–128 prediction rows, 1–32 features and the same native model bounds. Some combinations of models and rows exceed the bounded response: use smaller trees or fewer rows. It rejects rather than truncates. No dependencies, caller code, extra data mounts, or production changes.
 
 The pinned [project preflight](project-preflight.json) exercises the real repository worker in process with simulated storage. It admitted the unchanged WASM and readonly project loader, with zero guest starts. Current entry evidence is source, schema and preflight only; not a hosted or complete fit result.
+
+## Read-only recovery, independently tested
+
+The [host route audit](route-recovery-host.json) exercises the same pinned worker entry, project loading and ledger with a synthetic execution callback. It simulates a lost result delivery: two reads recover the same acknowledged job after **one submit, one callback and one claim**. In a second isolated scenario the terminal write is lost: the slot reports `recovery_required` after the lease window and read-only polling starts nothing. The harness bans WebAssembly instances; this is evidence about routing and ambiguous completion, not a LightGBM guest result. Run `node test_recovery_route.mjs PINNED_WORKER_SOURCE PRIVATE_PREPARED` to repeat only this no-guest fault test.

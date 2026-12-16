@@ -1,0 +1,25 @@
+{
+  "scope": "pinned in-process LX worker with synthetic output; no WASI or model",
+  "scenarios": [
+    {
+      "state": "recovered_read_only",
+      "submit_calls": 1,
+      "synthetic_callbacks": 1,
+      "ledger_claims": 1,
+      "terminal_writes": 1,
+      "discarded_terminal_writes": 0,
+      "real_guests": 0,
+      "training_runs": 0
+    },
+    {
+      "state": "recovery_required",
+      "submit_calls": 1,
+      "synthetic_callbacks": 1,
+      "ledger_claims": 1,
+      "terminal_writes": 0,
+      "discarded_terminal_writes": 1,
+      "real_guests": 0,
+      "training_runs": 0
+    }
+  ]
+}
