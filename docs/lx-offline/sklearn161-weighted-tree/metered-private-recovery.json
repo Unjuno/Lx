@@ -1,0 +1,20 @@
+{
+  "verified": true,
+  "private_root": true,
+  "version": 0,
+  "archive_sha256": "ffbb14117e0d00194902ccf8e44706da34d854a8d7d195414c40d0591c30cea1",
+  "contents": {
+    "admission.json": "4f332b87d517727f0375bb888b8a32ed091beb4676a95ff6ef3c1bc513068f5a",
+    "guard-start.json": "7d86cb31116dae2e7a7ab0955637dafff4b7c3ba52aaa7c742a50ab6bfa8e766",
+    "guard-terminal.json": "90ea51d4178e1b4eaadf02648975ddea59ba94f48516f055db3c578a5b1db289",
+    "meter-start.json": "8ff28d0717c0d7bd8be3ceb86b18bde77c694e66c6c962576d2a9c630d50d3dc",
+    "meter-terminal.json": "83c29cc89daf505e40b586d0ba150bc172640636214c227a8342e7219dc8ab13",
+    "metered.wasm": "94190bc11f8b10ba2b4fcb48c20ab879e456b955e4c647cd11d11467dcd112ca",
+    "project.zip": "3bcf083986883143b142d13ca3cca56aa12fbf11a4cc9f185c0490999aa0ebac"
+  },
+  "archive_bytes": 9377480,
+  "library_identifiers_redacted": true,
+  "hosted": false,
+  "guest_count": 0,
+  "model_training_count": 0
+}

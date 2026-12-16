@@ -1,0 +1,44 @@
+{
+  "phase": "compact_link_only_complete",
+  "status": "PASS",
+  "native_build_count": 1,
+  "metering_count": 0,
+  "guest_count": 0,
+  "site_change": false,
+  "original_builder_terminal_sha": "ea76015b65adbb70fdd2bac107a050969ed03f32131cb4d2dd1d344b9944eb85",
+  "static_abi": {
+    "exports": [
+      "memory",
+      "_start"
+    ],
+    "guest_count": 0,
+    "imports": 42,
+    "memory": [
+      640,
+      1536
+    ],
+    "metering_count": 0,
+    "native_tree_registry_names": [
+      "sklearn.tree._utils",
+      "sklearn.tree._criterion",
+      "sklearn.tree._partitioner",
+      "sklearn.tree._splitter",
+      "sklearn.tree._tree"
+    ],
+    "raw_bytes": 32745510,
+    "raw_sha256": "3efe69a0e92caf8c1ee2f1bdfa77780227bae7b405e8dc6de878573740211140",
+    "terminal_sha256": "ea76015b65adbb70fdd2bac107a050969ed03f32131cb4d2dd1d344b9944eb85",
+    "zip_bytes": 9157782,
+    "zip_sha256": "a1c008f0250fc578e168f1a0cfed0fe7fa4261c540b89dbb1ff12832fc2974fc"
+  },
+  "private_exact_recovery": {
+    "verified": true,
+    "private_root": true,
+    "version": 0,
+    "archive_sha256": "a1c008f0250fc578e168f1a0cfed0fe7fa4261c540b89dbb1ff12832fc2974fc",
+    "inner_sha256": "3efe69a0e92caf8c1ee2f1bdfa77780227bae7b405e8dc6de878573740211140",
+    "archive_bytes": 9157782,
+    "compact_bytes": 32745510
+  },
+  "private_identifiers_omitted": true
+}

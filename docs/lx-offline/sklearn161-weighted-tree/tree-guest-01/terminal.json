@@ -1,0 +1,71 @@
+{
+  "scope": "lx_project_sklearn161_weighted_tree",
+  "entry_module": "lx_model",
+  "hosted": false,
+  "fuel_cap": 650000000,
+  "input_sha256": "5cf8540e2c39064e1b053b9ab6afdb664f9e28be0ac43164c31e21925475ade3",
+  "project_sha256": "3bcf083986883143b142d13ca3cca56aa12fbf11a4cc9f185c0490999aa0ebac",
+  "project_bytes": 175604,
+  "dependencies_sha256": "99803bfd5f642efb2cf9c1ae5aca4925bb4343d18726683842c14adc8ff34cb0",
+  "fixed_sha256": "0cb03048d8ce4993c9b199e3dc2a7ce7713e8687c1040bc99e1e7845db2fcb32",
+  "stdlib_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+  "loader_sha256": "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83",
+  "node": "v24.24.0",
+  "runner_sha256": "4dd00fce19920377267967ba535e7ec4238a4af52ecdcfdd12b546b3c3db8fbe",
+  "stage": "guest_terminal",
+  "native_checked": true,
+  "guest_count": 1,
+  "admitted": true,
+  "wasm_sha256": "94190bc11f8b10ba2b4fcb48c20ab879e456b955e4c647cd11d11467dcd112ca",
+  "wasm_bytes": 33180303,
+  "memory_pages": [
+    640,
+    1536
+  ],
+  "imports": 42,
+  "imports_signature_sha256": "aeab0938e1dc9e4afaf61c77d908ce565c389e6b38fa74cb9264ca3fdc8ddbd2",
+  "guarded_functions": 34978,
+  "guarded_loops": 73663,
+  "execution_runner_sha256": "91751a2e9c7ae9344f06c0b73d2dae2f12df33e17ada1dbbad9c53c09795afae",
+  "status": "COMPLETED",
+  "verification": {
+    "cells_checked": 141,
+    "every_split_unique": true,
+    "features": 2,
+    "heldout": 8,
+    "independent": "exhaustive_fraction_gini",
+    "leaf_predictions": [
+      2,
+      2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "max_abs_error": 1.1102230246251565e-16,
+    "nodes": 7,
+    "unweighted_root": [
+      0,
+      10.5
+    ],
+    "weighted_root": [
+      1,
+      3.5
+    ]
+  },
+  "guest_wall_ms": 4185,
+  "stdout_bytes": 1031,
+  "stdout_sha256": "6deedc6f217d271e8349667364cc9fb522631a9955d14907595a3b99d1c643e7",
+  "result": {
+    "exit_code": 0,
+    "stdout": "{\"classes\":[0,1,2],\"feature\":[1,0,-2,-2,0,-2,-2],\"threshold\":[3.5,6.5,-2.0,-2.0,10.5,-2.0,-2.0],\"children_left\":[1,2,-1,-1,5,-1,-1],\"children_right\":[4,3,-1,-1,6,-1,-1],\"value\":[[0.4117647058823529,0.20588235294117646,0.38235294117647056],[0.1111111111111111,0.0,0.8888888888888888],[0.0,0.0,1.0],[1.0,0.0,0.0],[0.52,0.28,0.2],[0.6190476190476191,0.14285714285714285,0.23809523809523808],[0.0,1.0,0.0]],\"counts\":[12,4,3,1,8,7,1],\"mass\":[34.0,9.0,8.0,1.0,25.0,21.0,4.0],\"impurity\":[0.6418685121107266,0.19753086419753085,0.0,0.0,0.6112,0.5396825396825398,0.0],\"importances\":[0.5456947040498443,0.45430529595015573],\"unweighted_root\":[0,10.5],\"leaves\":[2,2,3,5,5,6,3,5],\"pred\":[2,2,0,0,0,1,0,0],\"proba\":[[0.0,0.0,1.0],[0.0,0.0,1.0],[1.0,0.0,0.0],[0.6190476190476191,0.14285714285714285,0.23809523809523808],[0.6190476190476191,0.14285714285714285,0.23809523809523808],[0.0,1.0,0.0],[1.0,0.0,0.0],[0.6190476190476191,0.14285714285714285,0.23809523809523808]],\"paths\":[[0,1,2],[0,1,2],[0,1,3],[0,4,5],[0,4,5],[0,4,6],[0,1,3],[0,4,5]]}\n",
+    "stderr": "",
+    "termination": null,
+    "fuel_used": 543796942,
+    "language": "site-wasi-python",
+    "runtime": "site_worker",
+    "python_version": "3.15.2"
+  }
+}

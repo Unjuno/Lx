@@ -1,0 +1,30 @@
+{
+  "scope": "lx_project_sklearn161_weighted_tree",
+  "entry_module": "lx_model",
+  "hosted": false,
+  "fuel_cap": 650000000,
+  "input_sha256": "5cf8540e2c39064e1b053b9ab6afdb664f9e28be0ac43164c31e21925475ade3",
+  "project_sha256": "3bcf083986883143b142d13ca3cca56aa12fbf11a4cc9f185c0490999aa0ebac",
+  "project_bytes": 175604,
+  "dependencies_sha256": "99803bfd5f642efb2cf9c1ae5aca4925bb4343d18726683842c14adc8ff34cb0",
+  "fixed_sha256": "0cb03048d8ce4993c9b199e3dc2a7ce7713e8687c1040bc99e1e7845db2fcb32",
+  "stdlib_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+  "loader_sha256": "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83",
+  "node": "v24.24.0",
+  "runner_sha256": "4dd00fce19920377267967ba535e7ec4238a4af52ecdcfdd12b546b3c3db8fbe",
+  "stage": "guest_start",
+  "native_checked": true,
+  "guest_count": 0,
+  "admitted": true,
+  "wasm_sha256": "94190bc11f8b10ba2b4fcb48c20ab879e456b955e4c647cd11d11467dcd112ca",
+  "wasm_bytes": 33180303,
+  "memory_pages": [
+    640,
+    1536
+  ],
+  "imports": 42,
+  "imports_signature_sha256": "aeab0938e1dc9e4afaf61c77d908ce565c389e6b38fa74cb9264ca3fdc8ddbd2",
+  "guarded_functions": 34978,
+  "guarded_loops": 73663,
+  "execution_runner_sha256": "91751a2e9c7ae9344f06c0b73d2dae2f12df33e17ada1dbbad9c53c09795afae"
+}

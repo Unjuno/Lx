@@ -1,0 +1,30 @@
+{
+  "independent": {
+    "cells_checked": 141,
+    "every_split_unique": true,
+    "features": 2,
+    "heldout": 8,
+    "independent": "exhaustive_fraction_gini",
+    "leaf_predictions": [
+      2,
+      2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "max_abs_error": 1.1102230246251565e-16,
+    "nodes": 7,
+    "unweighted_root": [
+      0,
+      10.5
+    ],
+    "weighted_root": [
+      1,
+      3.5
+    ]
+  },
+  "terminal_sha256": "1c7ea1a09117871770b08d78f4e3b8a00a574f62dc6c0961cc10c1493c966f2d"
+}

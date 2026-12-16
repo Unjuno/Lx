@@ -1,0 +1,29 @@
+{
+  "scope": "sklearn_161_forest",
+  "guest_count": 0,
+  "hosted": false,
+  "source_count": 72,
+  "manifest_sha256": "2457cb12424c6fc147488ab9f91157874545ec609a0aecf1422547b83b709fe9",
+  "modules": [
+    "sklearn.__check_build._check_build",
+    "sklearn.utils._isfinite",
+    "sklearn.utils.sparsefuncs_fast",
+    "sklearn.utils.murmurhash",
+    "sklearn.utils._openmp_helpers",
+    "sklearn.utils._random",
+    "sklearn.neighbors._quad_tree",
+    "sklearn.tree._utils",
+    "sklearn.tree._criterion",
+    "sklearn.tree._partitioner",
+    "sklearn.tree._splitter",
+    "sklearn.tree._tree"
+  ],
+  "forest_sha256": "8100b743fb956e68eb62f3566eea553ccc744e1d88adae5cf2be61b09dd53446",
+  "native_sha256": "4623d42bf6493d896d048316d584a1776e2c3f33e654da646f32acc13ea5442c",
+  "numpy_headers_sha256": "a1805a622d688017d72c9643db0773904ac9d61cc1c47ec85b691c20763471c3",
+  "cython_utility_sha256": "55af314e3cb96c51665246031c05f65a655ee284042ce590cc5fd8f960ebe41c",
+  "helper_sha256": "649d56ad7574d6d33939e9ee212b4582a5590522124f40c19d980e34b6e895a4",
+  "recipe_inputs": 312,
+  "builder_sha256": "4a6c4f7a70fc8ab2cbf3883bf8d51f1fe6432f4f36e390a8a14f3315b7fd6a3b",
+  "shap_kernel": false
+}

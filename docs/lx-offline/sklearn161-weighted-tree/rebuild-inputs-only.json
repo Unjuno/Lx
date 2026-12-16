@@ -1,0 +1,88 @@
+{
+  "scope": "sklearn_161_forest",
+  "guest_count": 0,
+  "hosted": false,
+  "source_count": 72,
+  "manifest_sha256": "2457cb12424c6fc147488ab9f91157874545ec609a0aecf1422547b83b709fe9",
+  "modules": [
+    "sklearn.__check_build._check_build",
+    "sklearn.utils._isfinite",
+    "sklearn.utils.sparsefuncs_fast",
+    "sklearn.utils.murmurhash",
+    "sklearn.utils._openmp_helpers",
+    "sklearn.utils._random",
+    "sklearn.neighbors._quad_tree",
+    "sklearn.tree._utils",
+    "sklearn.tree._criterion",
+    "sklearn.tree._partitioner",
+    "sklearn.tree._splitter",
+    "sklearn.tree._tree"
+  ],
+  "forest_sha256": "8100b743fb956e68eb62f3566eea553ccc744e1d88adae5cf2be61b09dd53446",
+  "native_sha256": "4623d42bf6493d896d048316d584a1776e2c3f33e654da646f32acc13ea5442c",
+  "numpy_headers_sha256": "a1805a622d688017d72c9643db0773904ac9d61cc1c47ec85b691c20763471c3",
+  "cython_utility_sha256": "55af314e3cb96c51665246031c05f65a655ee284042ce590cc5fd8f960ebe41c",
+  "helper_sha256": "649d56ad7574d6d33939e9ee212b4582a5590522124f40c19d980e34b6e895a4",
+  "recipe_inputs": 312,
+  "builder_sha256": "4a6c4f7a70fc8ab2cbf3883bf8d51f1fe6432f4f36e390a8a14f3315b7fd6a3b",
+  "shap_kernel": false,
+  "stage": "inputs_only",
+  "native_build_count": 0,
+  "output_directory_created": false,
+  "physical": {
+    "link_inputs_bytes": 88591203,
+    "link_inputs_count": 312,
+    "physical": {
+      "builtin_cython_utility": {
+        "bytes": 199034,
+        "sha256": "55af314e3cb96c51665246031c05f65a655ee284042ce590cc5fd8f960ebe41c"
+      },
+      "clang": {
+        "bytes": 118616,
+        "sha256": "061f88b9f4c48f3742434c2513d5038ab7fa4dc27abff5cb13b5eaedcb51d6ea"
+      },
+      "clang++": {
+        "bytes": 118616,
+        "sha256": "061f88b9f4c48f3742434c2513d5038ab7fa4dc27abff5cb13b5eaedcb51d6ea"
+      },
+      "cython": {
+        "bytes": 415,
+        "sha256": "09d37cb29938c46953c2f2c86d4d03520f83a90bf8cc7dc79ebb62bbe31ec0eb"
+      },
+      "llvm-nm": {
+        "bytes": 110840,
+        "sha256": "54cfa94e7cbf1e4c13b7be58c4df63c7d1981f69898187f9e289e44ce8f135f0"
+      },
+      "python3": {
+        "bytes": 84096016,
+        "sha256": "92cd46cc9c4f7622a8501cf8e0282f5dd384edf3f8111239449e0bd95b8c6849"
+      },
+      "restored_sklearn_classical_project": {
+        "bytes": 191382,
+        "sha256": "09cd8e03b66d7dfb5995051e4ff8024f79383311efb7e5ff108912a3a2017f8d"
+      },
+      "serial_dependencies": {
+        "bytes": 194479,
+        "sha256": "99803bfd5f642efb2cf9c1ae5aca4925bb4343d18726683842c14adc8ff34cb0"
+      },
+      "wabt_wasm2wat": {
+        "bytes": 1477840,
+        "sha256": "0665f017ce4c164b2115a487d5b3bf2bf4a466aebc1023db037099e7b6fca2f5"
+      },
+      "wabt_wasm_validate": {
+        "bytes": 1353432,
+        "sha256": "7b00c92f24233ac8b4a9b5b6415124c2f5464830ee458788c89571dc07f4828c"
+      },
+      "wabt_wat2wasm": {
+        "bytes": 1700600,
+        "sha256": "d391e7573bc1268dfc54b23312f5fa7950cffa956b16d4cfedb0ae19a09c36b1"
+      },
+      "wasm-ld": {
+        "bytes": 4201984,
+        "sha256": "ec1daef61bc84256bf7c4a8491b3ea9abcc7163d9aaf6aa8e8bc6faa18f99043"
+      }
+    },
+    "recovered_sources_bytes": 580197,
+    "recovered_sources_count": 23
+  }
+}
