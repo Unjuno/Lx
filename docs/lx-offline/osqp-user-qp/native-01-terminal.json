@@ -1,0 +1,46 @@
+{
+  "phase": "TERMINAL",
+  "time": "2026-12-16T06:01:19.130Z",
+  "start": "ee98e140e398d082a69be06b8f2be38aafcfb43a",
+  "compile": {
+    "chunk_id": "791405",
+    "wall_time_seconds": 0.250787935,
+    "exit_code": 0,
+    "original_token_count": 179,
+    "output": "/workspace/scratch/ac864d2e1baf/osqp-user-pr104-native01/solve_user_qp.c: OK\n/workspace/scratch/ac864d2e1baf/l1-runner-poc/ml-wasi-preflight/upstream-src/build/tools/wasi-sdk-34.0-x86_64-linux/bin/clang: OK\n/workspace/scratch/ac864d2e1baf/l1-runner-poc/ml-wasi-preflight/upstream-src/build/tools/wasi-sdk-34.0-x86_64-linux/bin/wasm-ld: OK\nlibosqp-qdldl.a: OK\ngenerated/osqp_configure.h: OK\ngenerated/qdldl_types.h: OK\ngenerated/qdldl_version.h: OK\n\nreal\t0m0.300s\nuser\t0m0.153s\nsys\t0m0.109s\nb6e4507f5ad76a9f295276b60aca6337f7f118326a3650cd4cd13b06112d8dcf  /workspace/scratch/ac864d2e1baf/osqp-user-pr104-native01/solve_user_qp.wasm\n76356 /workspace/scratch/ac864d2e1baf/osqp-user-pr104-native01/solve_user_qp.wasm\n"
+  },
+  "admission": {
+    "sha": "b6e4507f5ad76a9f295276b60aca6337f7f118326a3650cd4cd13b06112d8dcf",
+    "bytes": 76356,
+    "imports": [
+      "clock_time_get",
+      "fd_close",
+      "fd_fdstat_get",
+      "fd_prestat_get",
+      "fd_prestat_dir_name",
+      "fd_read",
+      "fd_seek",
+      "fd_write",
+      "proc_exit"
+    ],
+    "exports": [
+      {
+        "name": "memory",
+        "kind": "memory"
+      },
+      {
+        "name": "_start",
+        "kind": "function"
+      }
+    ],
+    "memoryPages": [
+      2,
+      1536
+    ],
+    "startSection": false,
+    "guestInstances": 0
+  },
+  "audit_output": "{\"sha\":\"b6e4507f5ad76a9f295276b60aca6337f7f118326a3650cd4cd13b06112d8dcf\",\"bytes\":76356,\"imports\":[\"clock_time_get\",\"fd_close\",\"fd_fdstat_get\",\"fd_prestat_get\",\"fd_prestat_dir_name\",\"fd_read\",\"fd_seek\",\"fd_write\",\"proc_exit\"],\"exports\":[{\"name\":\"memory\",\"kind\":\"memory\"},{\"name\":\"_start\",\"kind\":\"function\"}],\"memoryPages\":[2,1536],\"startSection\":false,\"guestInstances\":0}\n6f6144e2736fc24e17d4196d03ed75a97c764e3f05c3138cf82fd7c938706553  osqp-user-pr104-native01/terminal.log\n9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  osqp-user-pr104-native01/exit\n",
+  "status": "STATICALLY_ADMITTED_WITH_AUTHENTICATED_STDIN_ONLY",
+  "guest_instances": 0
+}
