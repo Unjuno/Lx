@@ -1,0 +1,11 @@
+# Mixed sparse equality, cap and floor QP (offline verified)
+
+Genuine OSQP 1.0.0 / QDLDL solves finite mixed equality and bound rows with strictly diagonally dominant tridiagonal P, up to 8 variables and 8 user rows, max 24 nonzero coefficients. See [model, canonical wire and exact proof](DESIGN.md), [host checks](HOST-RECEIPT.md), and the [pinned 172-byte input preparation](GUEST-PREFLIGHT.md). Out-of-scope shapes and unsupported solver statuses are not presented as successful solutions.
+
+**Rebuild:** recover the byte-identical genuine archive and generated headers using the [pinned OSQP public-source builder](https://github.com/Unjuno/Lx/blob/c3a105e54d9c0e67cbd82ec1f1cbfb303f420420/docs/lx-offline/osqp-standalone-sparse/build_sparse.py). Use the exact [corrected-wrapper START](native-02-start.json) to link [the mixed adapter](solve_mixed_qp.c) only, with the unchanged solver and linker flags. The [admitted artifact terminal](native-02-terminal.json) pins 77,444 B, SHA-256 `dec9425c87bea566fd5185becdc1e54a5356e778056274577ffc84e5332bade6`, nine allowed Preview 1 imports, private memory 2→1536 pages, no start section. No binaries or downloaded dependencies in this pull request.
+
+**Strict one-shot result:** [START](guest-02-start.json), [terminal](guest-02-terminal.json), [exact 237 B stdout](guest-02-stdout.json). The authenticated input led to 325 iterations in 349.607 ms wall, exit 0 and empty stderr. Primal ≈(1,2,1), equality/cap/floor activities ≈(4,0,3), signed row multipliers ≈(1,2,−3) and zero box multipliers. Exact primal optimum and dual lower bound both −17/2. The solver output −8.5000000032747653 passed an independent rational LDL/KKT check; maximum residual ≈5.36e−9 under 1e−6. Approximate numeric feasibility is not exact feasibility.
+
+**Original failure retained:** [failed first terminal](guest-01-terminal.json) and [unmodified original output](guest-01-stdout.json). Solver status was solved but the adapter emitted the previous schema name. The consumer rejected it. The A2 source changed only the producer's schema string; all other decoded output fields, including every number, were checked equal to A1. Consumer schema and numerical tolerances were not relaxed.
+
+Neither the default LX profile nor any Site was deployed or changed.
