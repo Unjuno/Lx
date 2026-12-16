@@ -16,11 +16,17 @@ def custom(name, payload):
 
 
 HEADER = b"\0asm\1\0\0\0"
-BASE = (HEADER + section(10, b"\1\2\0\x0b") + section(11, b"\1\1\1\x01")
-        + custom("linking", b"\2\1"))
+TYPE = section(1, b"\1\x60\0\0")
+CODE = section(10, b"\1\x18\0" + b"\1" * 22 + b"\x0b")
+DATA_RAW = b"\1\0\x41\0\x0b\x0c" + b"\0" * 12
+DATA = section(11, DATA_RAW)
+LINK = custom("linking", b"\2\x08\x0b\2\0\x10\0\1\2\1d\0\0\x0c")
+CODE_RELOCS = custom("reloc.CODE", b"\1\1\0\2\0")
+DATA_RELOC_BODY = b"\2\1\x05\x06\1\x7f"  # One i32 memory relocation; signed addend -1.
+DATA_RELOCS = custom("reloc.DATA", DATA_RELOC_BODY)
 # Structural parser fixtures only. These are not evidence of executable code.
-VALID = (BASE + custom("reloc.CODE", b"\0\1\0\0\0")
-         + custom("reloc.DATA", b"\1\1\0\0\0"))
+BASE = HEADER + TYPE + CODE + DATA + LINK
+VALID = BASE + CODE_RELOCS
 
 
 class SerialProbeTests(TestCase):
@@ -49,16 +55,73 @@ class SerialProbeTests(TestCase):
             with self.assertRaises(ValueError):
                 gate.pinned(fixture, size, "0" * 64)
 
-    def test_sections(self):
-        for raw in [VALID, VALID.replace(b"\x0a\x04", b"\x0a\x84\x80\x80\x80\0")]:
-            self.assertEqual(gate.check_sections(raw), ["linking", "reloc.CODE", "reloc.DATA"])
+    def test_optional_data_relocations(self):
+        for raw, expects in [
+                (VALID, False),
+                (VALID + custom("reloc.DATA", b"\2\0"), True),
+                (VALID + DATA_RELOCS, True),
+                (VALID.replace(b"\x0a\x1a", b"\x0a\x9a\x80\x80\x80\0"), False),
+                (VALID.replace(DATA, section(11, b"\1\1\x0c" + b"\0" * 12)), False),
+                (VALID.replace(DATA, section(11, b"\1\2\0\x41\0\x0b\x0c" + b"\0" * 12)), False)]:
+            with self.subTest(expects=expects):
+                self.assertEqual(gate.check_sections(raw), [
+                    "linking", "reloc.CODE", *(["reloc.DATA"] if expects else [])])
 
-    def test_section_rejections(self):
-        for raw in [b"", HEADER, VALID[:-1], VALID + b"\0\xff\xff\xff\xff\xff",
-                    VALID + b"\0\x81", BASE, VALID.replace(b"CODE\0", b"CODE\1"),
-                    VALID.replace(b"DATA\1\1", b"DATA\1\0"),
-                    VALID.replace(b"linking\2", b"linking\1"),
-                    VALID + custom("linking", b"\x02\x01")]:
+    def test_custom_data_relocation(self):
+        fixture = VALID + custom(".debug_info", b"\0" * 8)
+        raw = fixture + custom("reloc..debug_info", b"\5\1\x09\0\0\0")
+        self.assertIn("reloc..debug_info", gate.check_sections(raw))
+        with self.assertRaisesRegex(ValueError, "custom relocation target"):
+            gate.check_sections(raw.replace(b"reloc..debug_info", b"reloc..debug_line"))
+
+    def test_reject_malformed_sections(self):
+        bad = [
+            b"", HEADER, VALID[:-1], VALID + b"\0\xff\xff\xff\xff\xff",
+            VALID + b"\0\x81", BASE, VALID + LINK, VALID + DATA,
+            VALID.replace(DATA, b""),
+            VALID.replace(DATA, section(11, b"\0")),
+            VALID.replace(DATA, section(11, b"\1\3")),
+            VALID.replace(DATA, section(11, b"\1\2\1")),
+            VALID.replace(DATA, section(11, DATA_RAW.replace(b"\x0b", b"\x0a", 1))),
+            VALID.replace(DATA, section(11, DATA_RAW[:-1])),
+            VALID.replace(DATA, section(11, DATA_RAW + b"\0")),
+            VALID.replace(LINK, custom("linking", b"\1\x08\x04\1\0\x10\0")),
+            VALID.replace(LINK, custom("linking", b"\2\x08\x04\3\0\x10\0")),
+            VALID.replace(LINK, custom("linking", b"\2\x08\x04\1\0\x10")),
+            VALID.replace(CODE, section(10, b"\1\2\0\x01")),
+            HEADER + TYPE + CODE + DATA + section(12, b"\2") + LINK + CODE_RELOCS,
+        ]
+        for raw in bad:
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                gate.check_sections(raw)
+
+    def test_reject_malformed_relocations(self):
+        bad_code = [
+            b"\2\1\0\2\0",                  # wrong target
+            b"\1\0",                       # no code relocations
+            b"\1\1\0\2",                  # truncated index
+            b"\1\2\0\2\0",                 # count exceeds entries
+            b"\1\1\x7f\2\0",               # unknown type
+            b"\1\1\0\1\0",                 # relocation in the vector header
+            b"\1\1\0\x18\0",               # relocation past function end
+            b"\1\1\0\2\2",                 # symbol index out of range
+            b"\1\1\6\2\1",                 # type index out of range
+            b"\1\2\0\x0a\0\0\2\0",         # descending offsets
+            b"\1\2\0\x02\0\0\6\0",         # overlapping byte ranges
+            b"\1\1\0\2\0\0",               # trailing byte
+        ]
+        bad_data = [
+            b"\1\1\x05\x06\0\x7f",         # wrong target
+            DATA_RELOC_BODY[:-1],          # truncated signed addend
+            DATA_RELOC_BODY[:-1] + b"\xff\xff\xff\xff\x0f",  # signed overflow
+            b"\2\1\x05\x05\0\0",           # before the data payload
+            b"\2\1\x05\x10\0\0",           # beyond the data payload
+            b"\2\0\0",                     # trailing byte after empty table
+        ]
+        for raw in [BASE + custom("reloc.CODE", x) for x in bad_code] + [
+                VALID + custom("reloc.DATA", x) for x in bad_data] + [
+                VALID + CODE_RELOCS, VALID + DATA_RELOCS * 2,
+                VALID + custom("reloc.OTHER", b"\1\0")]:
             with self.subTest(raw=raw), self.assertRaises(ValueError):
                 gate.check_sections(raw)
 

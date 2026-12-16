@@ -1,0 +1,30 @@
+{
+  "attempt_id": "lgbm-serial-v2-20261216T0050Z",
+  "historical_terminal_commit": "b0becf28963d66910798679eaaf434289401904e",
+  "historical_result": "original postcheck FAIL; unchanged",
+  "verification": "read-only repaired object validator PASS, not a new compile",
+  "existing_object_sha256": "5d8beec42aabff7ae8a5ba11dbc2c1dd9cc30831b6546b8bc68d09a240487fee",
+  "existing_object_bytes": 11988,
+  "recipe_sha256": "5da9035d6901856a5e939149a48283ea2ee720cbcf202e1e1f009637b7ed8492",
+  "tests_sha256": "0c3780f65efadaeb106eb4340094702a34cd09e915c3f021a6c22a0041b9f7ba",
+  "sections": [
+    "linking",
+    "reloc.CODE",
+    "producers",
+    "target_features"
+  ],
+  "data_section_bytes": 622,
+  "data_segments": 14,
+  "data_relocations": 0,
+  "code_relocations": 161,
+  "pinned_llvm_nm_exit": 0,
+  "required_undefined_symbols_passed": 9,
+  "undefined_symbols_sha256": "7678b36bbd0e4e571284d602c963d50669ce9d1f89b929a8023017a6b2150137",
+  "unit_tests": "8/8; includes absent, empty, and nonempty data relocation controls",
+  "mutations_of_exact_object_rejected": 6,
+  "existing_sdk_relocatable_object_controls_passed": 23,
+  "compiler_runs": 0,
+  "link_or_guest": false,
+  "sites_changed": false,
+  "relocation_layout_reference": "https://github.com/WebAssembly/tool-conventions/blob/main/Linking.md"
+}

@@ -124,47 +124,149 @@ def admit(blob, root, files, out=None):
             ar.extractall(out, filter="data")
 
 
-def uleb(raw, pos):
+def leb32(raw, pos, *, signed=False):
     value = 0
     for shift in range(0, 35, 7):
-        require(pos < len(raw), "truncated ULEB")
+        require(pos < len(raw), "truncated LEB")
         byte = raw[pos]
         pos += 1
-        require(shift != 28 or byte < 16, "u32 overflow")
         value |= (byte & 127) << shift
         if byte < 128:
+            if signed and byte & 64:
+                value -= 1 << (shift + 7)
+            lo, hi = (-(1 << 31), 1 << 31) if signed else (0, 1 << 32)
+            require(lo <= value < hi, "32-bit LEB overflow")
             return value, pos
-    raise ValueError("bad ULEB")
+    raise ValueError("oversized LEB")
+
+
+def uleb(raw, pos):
+    return leb32(raw, pos)
+
+
+def vector_spans(raw, *, data):
+    count, pos = uleb(raw, 0)
+    require(0 < count <= len(raw) - pos, "invalid segment or body count")
+    spans = []
+    for _ in range(count):
+        if data:
+            mode, pos = uleb(raw, pos)
+            require(mode in (0, 1, 2), "unsupported data mode")
+            if mode == 2:
+                memory, pos = uleb(raw, pos)
+                require(memory == 0, "unexpected data memory")
+            if mode != 1:
+                require(raw[pos:pos + 1] in (b"\x41", b"\x23"), "invalid data offset expression")
+                _, pos = leb32(raw, pos + 1, signed=raw[pos] == 0x41)
+                require(raw[pos:pos + 1] == b"\x0b", "unterminated data offset expression")
+                pos += 1
+        size, pos = uleb(raw, pos)
+        end = pos + size
+        require(end <= len(raw), "truncated data segment or code body")
+        if not data:
+            require(size >= 2 and raw[end - 1] == 0x0b, "invalid code body framing")
+        spans.append((pos, end))
+        pos = end
+    require(pos == len(raw), "trailing data or code bytes")
+    return spans
+
+
+def linking_symbol_count(raw):
+    version, pos = uleb(raw, 0)
+    require(version == 2, "unexpected linking metadata version")
+    count = None
+    seen = set()
+    while pos < len(raw):
+        kind, pos = uleb(raw, pos)
+        size, pos = uleb(raw, pos)
+        end = pos + size
+        require(end <= len(raw) and kind not in seen, "invalid linking subsection")
+        seen.add(kind)
+        if kind == 8:  # WASM_SYMBOL_TABLE
+            payload = raw[pos:end]
+            count, p = uleb(payload, 0)
+            require(0 < count <= (len(payload) - p) // 2, "invalid symbol count")
+        pos = end
+    require(count is not None, "missing linking symbol table")
+    return count
+
+
+# wasm32 relocation layout from WebAssembly tool-conventions. llvm-nm also
+# checks the underlying symbol kinds and whole object. No 64-bit relocations.
+WIDTH = {0: 5, 1: 5, 2: 4, 3: 5, 4: 5, 5: 4, 6: 5, 7: 5, 8: 4, 9: 4,
+         10: 5, 11: 5, 12: 5, 13: 4, 20: 5, 21: 5, 23: 4, 26: 4}
+ADDEND = {3, 4, 5, 8, 9, 11, 21, 23}
+
+
+def check_relocations(raw, sections, want, spans, symbols, types, target_name=None):
+    target, pos = uleb(raw, 0)
+    require(target < len(sections) and sections[target][0] == want, "relocation target")
+    if want == 0:
+        _, payload, name = sections[target]
+        require(name == target_name and not name.startswith("reloc."), "custom relocation target")
+        spans = [(0, len(payload))]
+    count, pos = uleb(raw, pos)
+    require(count <= (len(raw) - pos) // 3, "truncated relocation table")
+    require(want != 10 or count > 0, "empty code relocations")
+    span = previous_end = 0
+    for _ in range(count):
+        kind, pos = uleb(raw, pos)
+        offset, pos = uleb(raw, pos)
+        index, pos = uleb(raw, pos)
+        require(kind in WIDTH, "unsupported relocation type")
+        require(index < (types if kind == 6 else symbols), "relocation index")
+        if kind in ADDEND:
+            _, pos = leb32(raw, pos, signed=True)
+        end = offset + WIDTH[kind]
+        require(offset >= previous_end, "out-of-order or overlapping relocations")
+        while span < len(spans) and offset >= spans[span][1]:
+            span += 1
+        require(span < len(spans) and spans[span][0] <= offset and end <= spans[span][1],
+                "relocation outside payload or across boundary")
+        previous_end = end
+    require(pos == len(raw), "trailing relocation bytes")
 
 
 def check_sections(raw):
-    # Wasm producers may pad section sizes to 5 bytes. Do not use objdump -f.
+    # Pinned serial-probe structural gate, not a general WebAssembly validator.
     require(raw[:8] == b"\0asm\1\0\0\0", "not Wasm v1")
-    pos, ids, names = 8, [], []
+    pos, sections, customs, core = 8, [], {}, {}
     while pos < len(raw):
         kind = raw[pos]
         size, start = uleb(raw, pos + 1)
         pos = start + size
         require(pos <= len(raw), "truncated section")
+        payload = raw[start:pos]
+        name = None
         if kind == 0:
-            length, i = uleb(raw, start)
-            require(i + length <= pos, "invalid section name")
-            name = raw[i:i + length].decode("utf8")
-            names.append(name)
-            if name in ("linking", "reloc.CODE", "reloc.DATA"):
-                body = raw[i + length:pos]
-                tag, j = uleb(body, 0)
-                if name == "linking":
-                    require(tag == 2 and j < len(body), "linking metadata")
-                else:
-                    expected = 10 if name == "reloc.CODE" else 11
-                    require(tag < len(ids) and ids[tag] == expected, "relocation target")
-                    count, k = uleb(body, j)
-                    require(count > 0 and k < len(body), "empty relocations")
-        ids.append(kind)
-    for name in ("linking", "reloc.CODE", "reloc.DATA"):
-        require(names.count(name) == 1, "missing or duplicate " + name)
-    return names
+            length, i = uleb(payload, 0)
+            require(i + length <= len(payload), "invalid section name")
+            name = payload[i:i + length].decode("utf8")
+            if name == "linking" or name.startswith("reloc."):
+                require(name not in customs, "duplicate " + name)
+            payload = payload[i + length:]
+            customs[name] = payload
+        else:
+            require(kind <= 13 and kind not in core, "invalid or duplicate core section")
+            core[kind] = payload
+        sections.append((kind, payload, name))
+    require(10 in core and 11 in core, "missing code or data section")
+    require("linking" in customs and "reloc.CODE" in customs, "missing linking or code relocations")
+    code = vector_spans(core[10], data=False)
+    data = vector_spans(core[11], data=True)
+    if 12 in core:
+        count, end = uleb(core[12], 0)
+        require(count == len(data) and end == len(core[12]), "data count mismatch")
+    types = uleb(core[1], 0)[0] if 1 in core else 0
+    symbols = linking_symbol_count(customs["linking"])
+    check_relocations(customs["reloc.CODE"], sections, 10, code, symbols, types)
+    # A data section needs reloc.DATA only when its payload contains relocations.
+    if "reloc.DATA" in customs:
+        check_relocations(customs["reloc.DATA"], sections, 11, data, symbols, types)
+    for name, payload in customs.items():
+        if name.startswith("reloc.") and name not in ("reloc.CODE", "reloc.DATA"):
+            check_relocations(payload, sections, 0, [], symbols, types, name[6:])
+    return list(customs)
 
 
 def check_symbols(raw):
