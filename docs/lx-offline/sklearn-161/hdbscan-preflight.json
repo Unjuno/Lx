@@ -1,0 +1,50 @@
+{
+  "hdbscan-job.json": {
+    "scope": "host_sklearn_brute_reference_only",
+    "host_sklearn": "1.8.0",
+    "host_numpy": "2.3.5",
+    "guest_count": 0,
+    "hosted": false,
+    "upstream_fit_executed": false,
+    "project_sha256": "8f6a1417f9c0a6e7528225faf504699142fde4bfcfb360d978bde88613bc6a54",
+    "project_bytes": 174550,
+    "entries": 47,
+    "rejected_jobs": 9,
+    "rejected_outputs": 6,
+    "independent_reference": {
+      "rows": 96,
+      "clusters": 3,
+      "noise": 0,
+      "ari": 1,
+      "probability_min": 0.2920858649818662,
+      "probability_max": 1,
+      "max_probability_error": 3.4916514124461173e-13,
+      "last_within_cloud_join": 0.40737202175017356,
+      "first_cross_cloud_edge": 7.734121844821761
+    }
+  },
+  "hdbscan-noise.json": {
+    "scope": "host_sklearn_brute_reference_only",
+    "host_sklearn": "1.8.0",
+    "host_numpy": "2.3.5",
+    "guest_count": 0,
+    "hosted": false,
+    "upstream_fit_executed": false,
+    "project_sha256": "4a9e3792173e77a20d002a22d444dcbb1d5800d5b0fe6b2994f68f21650fa914",
+    "project_bytes": 174005,
+    "entries": 47,
+    "rejected_jobs": 9,
+    "rejected_outputs": 6,
+    "independent_reference": {
+      "rows": 68,
+      "clusters": 2,
+      "noise": 4,
+      "ari": 1,
+      "probability_min": 0,
+      "probability_max": 1,
+      "max_probability_error": 1.3322676295501878e-15,
+      "last_within_cloud_join": 1.6239978132481823,
+      "first_cross_cloud_edge": 3.9094845693660845
+    }
+  }
+}
