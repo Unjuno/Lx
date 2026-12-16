@@ -1,0 +1,30 @@
+{
+  "schema": "lx.lightgbm-project-route/start-v1",
+  "status": "reserved-before-dispatch",
+  "phase": "normal-project-fit-only",
+  "source_commit": "0940c72e5350720a233c41b5f471c934d600eeea",
+  "started_at_utc": "2026-12-16T02:22:10.262Z",
+  "operation": "fit",
+  "objectives": [
+    "binary",
+    "regression"
+  ],
+  "request_id": "lightgbm-table-fit-20261216t0205z",
+  "project_id": "ce278c83376d548ca8c3ae4e57678e782f004d6701ffd375a1394c306450dae3",
+  "project_bytes": 26133,
+  "input_sha256": "f57ac760fa4cf2acf6c4f49eae1fd61924e1b796907d0e5205753593ff657e4d",
+  "runtime_build": "fd3364ddf365de5dd71c05e8745a40cb1a8f5bc63378aff43e61a12ed01b4807",
+  "wasm_sha256": "e4be25d4a10a0271aa9c5fb6a3aebc29f26438fcec459ae436e5f2a8d726f3f5",
+  "preflight_sha256": "4586c2ae4d1dcea71037dfbe899b4e3e677a10fd0a211660c0cf3633f453f986",
+  "loader_sha256": "10db98df3149ab8200c939926486459058529dc0575ddc60858b2b35bf2f46c1",
+  "runner_sha256": "8b76186ffc79966b635fbe980e3ba51490b592876e39680d77a8a24706b42598",
+  "budget": {
+    "effective_fuel": 130000000,
+    "archive_memory_max_bytes": 100663296,
+    "submit_calls": 1,
+    "guest_invocations": 1,
+    "reload_allowed": false
+  },
+  "recovery": "durably bind authenticated acknowledgment; intentionally drop first result delivery after stop; read the same job without replay",
+  "sites_changed": false
+}
