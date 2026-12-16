@@ -1,0 +1,79 @@
+{
+  "certificate": {
+    "cases": [
+      {
+        "id": "unequal-two-state",
+        "max_balance_error": 2.7755575615628914e-17,
+        "max_error": 3.3306690738754696e-16,
+        "population": [
+          0.3515014624274595,
+          0.6484985375725405
+        ],
+        "tail_bound": 1.1553277416259395e-61
+      },
+      {
+        "id": "three-state-chain",
+        "max_balance_error": 1.3877787807814457e-17,
+        "max_error": 6.938893903907228e-16,
+        "population": [
+          0.26124998505072583,
+          0.2500838656569756,
+          0.4886661492922985
+        ],
+        "tail_bound": 4.946202679470038e-61
+      },
+      {
+        "id": "disconnected",
+        "max_balance_error": 0,
+        "max_error": 1.6653345369377348e-16,
+        "population": [
+          0.25,
+          0.25,
+          0.5
+        ],
+        "tail_bound": 1.2712812919369956e-61
+      },
+      {
+        "id": "exact-time-zero",
+        "max_balance_error": 0,
+        "max_error": 3.700743415417188e-17,
+        "population": [
+          0.25,
+          0.75
+        ],
+        "tail_bound": 0
+      },
+      {
+        "id": "short-time",
+        "max_balance_error": 4.411629933616147e-24,
+        "max_error": 3.700743415417188e-17,
+        "population": [
+          0.9999999750000009,
+          2.4999999062500022e-8
+        ],
+        "tail_bound": 9.688119609099436e-64
+      },
+      {
+        "id": "rate-time-bound",
+        "max_balance_error": 7.401486830834377e-17,
+        "max_error": 1.5543122344752192e-15,
+        "population": [
+          0.3333333333333335,
+          0.6666666666666665
+        ],
+        "tail_bound": 2.7565619806135315e-61
+      }
+    ],
+    "numpy": "2.3.5"
+  },
+  "refusals": [
+    "asymmetric",
+    "nonzero-diagonal",
+    "negative-rate",
+    "bad-mass",
+    "negative-time",
+    "beyond-rate-time",
+    "unnormalized"
+  ],
+  "scope": "host NumPy; no WASI"
+}
