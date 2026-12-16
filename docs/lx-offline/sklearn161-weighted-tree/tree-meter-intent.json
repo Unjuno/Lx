@@ -1,0 +1,19 @@
+{
+  "phase": "START_INTENT",
+  "scope": "offline_sklearn161_tree_binary_meter_only",
+  "raw_sha256": "3efe69a0e92caf8c1ee2f1bdfa77780227bae7b405e8dc6de878573740211140",
+  "raw_function_count": 34978,
+  "reference_module_sha256": "5d2b525eb6ec60ec7263447df6faa4b29b3d5e954d9b11d55a59bb0bfffa4122",
+  "reference_functions": 35073,
+  "reference_loops": 73634,
+  "wrapper_sha256": "0c32d023d16770b317b2851091a06be86390022267aa8e839ecda588eeeb9a4f",
+  "original_meter_sha256": "77b91ff9abfe2daa7ea0ac46e8cd86d854a5ad70c26e1f0406ff7f351415d59d",
+  "timeout_s": 180,
+  "min_scratch_KiB": 1048576,
+  "reservation_KiB": 1048576,
+  "min_additional_mem_KiB": 3145728,
+  "cpu_keys": 1,
+  "max_attempts": 1,
+  "guest_count": 0,
+  "prepared_utc": "2026-12-16T06:27:36.336Z"
+}
