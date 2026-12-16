@@ -1,0 +1,58 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+const [phase,directory,wasm,stdlib,loader,launch,out]=process.argv.slice(2);
+const sha=x=>createHash('sha256').update(x).digest('hex');
+const pin=(p,h)=>{const x=readFileSync(p);assert.equal(sha(x),h,p);return x};
+const wasmSha='afd877923dbd25e5a692e343a8088d6b662ff853652169f36718caea262f1ddb';
+const pins={'rank-guest-fixture.py':'33bc66dd0255b3d40783539b57813ad712ad646ae82e9b51b21ac8875b26ade8',
+'oracle_rank.py':'675258868365d08f66abd10ce212e8fed951131e42018a8e9f1ea231ee0f7be0',
+'check_model_rank.py':'ffa537da073a203cbedb9304a971b499b3404b21ed5430a6889cc8cd08f4cfa4'};
+const loaderPins=['a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83',
+'a91848ee180529e2a60c05dfb9584cad19cd4e1c6f391fdb76a938bcae4c0328',
+'9e82e1fc1bfd3e3573f64349dc42b4b624ed61d24e5c553f2bb4d041444f166c',
+'85dbc9e0ee784d9ff8b55452644e00bf7058e32355aab974f8b71d7d85772324',
+'4b96aaeb5ac5986cf802cbf22b975c656682d22a38248160c96fc2ded5644869',
+'7e2fd52ee3f728bb0b1d6e449724e0f13e3d586bb25bde6e02a66366175b5605',
+'ece435d3784d928d02bff4d015b7cb686f8c06de8536ff9f8ebc38a8f403a3be',
+'168eb977a826f75ab0c39f9322f78cc58dbd5b233019ad1d6a7e940af8a7c4aa',
+'0db0f42ba330749a7b05095ea1fd0ff63fd2b30e84cead30fe4c28359d15f194'];
+for(const [i,s] of ['site-wasi-runtime.mjs','debug.js','fd.js','fs_mem.js','fs_opfs.js','index.js','strace.js','wasi.js','wasi_defs.js'].entries()) pin(resolve(loader,i?'shim/dist/'+s:s),loaderPins[i]);
+assert.ok(['admit','fit','reload'].includes(phase));
+const bytes=pin(wasm,wasmSha);
+assert.ok(WebAssembly.validate(bytes));
+const m=new WebAssembly.Module(bytes);
+const imports=WebAssembly.Module.imports(m), ex=WebAssembly.Module.exports(m);
+assert.equal(imports.length,42);
+assert.ok(imports.every(v=>v.module==='wasi_snapshot_preview1'&&v.kind==='function'));
+assert.deepEqual(ex.map(x=>x.name+':'+x.kind).sort(),['_start:function','__l1_remaining:global','memory:memory'].sort());
+const {createWasiRunner}=await import(pathToFileURL(resolve(loader,'site-wasi-runtime.mjs')));
+const run=createWasiRunner(m,pin(stdlib,'6c5c01c14bfffc7cbc2a7031b0806f40bef814069a5d9dc2eca417ef6bd58276'),
+pin(resolve(directory,'plot.bin'),'4aec2b3be1c0e39e1a045617e04c4cbef204163a2cc73512fe8f3bf7d1079fb8'),
+JSON.parse(pin(resolve(directory,'plotpaths.json'),'47ad73eff3ca76e7f736aa3eae79867f39066be5cd1ace40eae76b354d5d679a')));
+const fixture=pin(resolve(directory,'rank-guest-fixture.py'),pins['rank-guest-fixture.py']).toString();
+const workspaceFiles=['oracle_rank.py','check_model_rank.py'].map(name=>({name,content:pin(resolve(directory,name),pins[name]).toString()}));
+if(phase==='admit'){assert.equal(launch,undefined);console.log(JSON.stringify({phase,sha256:wasmSha,imports:imports.length,instances:0,fit_fuel:130000000,reload_fuel:100000000}));}
+else {
+ assert.equal(process.env.LX_RANK_GUEST_GO,'yes');
+ const src=readFileSync(launch);assert.equal(sha(src),process.env.LX_RANK_START_PIN);
+ const go=JSON.parse(src),fuel=phase==='fit'?130000000:100000000;
+ assert.match(go.start,/^[0-9a-f]{40}$/);
+ assert.equal(go.phase,phase);assert.equal(go.wasm,wasmSha);assert.equal(go.fuel,fuel);
+ assert.equal(go.memory,100663296);assert.equal(go.loader,loaderPins[0]);
+ const modelPins=go.models??{};
+ if(phase==='reload'){
+  assert.deepEqual(Object.keys(modelPins).sort(),['merged','pairs']);
+  for(const key of ['pairs','merged']){
+   const name=key+'.txt', content=pin(resolve(directory,name),modelPins[key]).toString('ascii');
+   assert.ok(content.length>0&&content.length<=8192);
+   workspaceFiles.push({name,content});
+  }
+ }else assert.deepEqual(modelPins,{});
+ writeFileSync(out+'.started.json',JSON.stringify(go)+'\n',{flag:'wx'});
+ const result=run('PHASE='+JSON.stringify(phase)+'\nMODEL_PINS='+JSON.stringify(modelPins)+'\n'+fixture,{fuel,workspaceFiles});
+ writeFileSync(out+'.terminal.json',JSON.stringify(result)+'\n',{flag:'wx'});
+ assert.equal(result.exit_code,0);assert.equal(result.termination,null);assert.equal(result.stderr,'');
+}

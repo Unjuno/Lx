@@ -1,0 +1,58 @@
+{
+  "start": "c35279cb64ba63b9eb33dd65dc0424808f285b55",
+  "state": "observed-stop-success",
+  "phase": "fit",
+  "exit_code": 0,
+  "termination": null,
+  "fuel_used": 74958973,
+  "terminal_sha256": "d065bebc5f65f9d42351c8201e9531617468db8fa766e6816b1557e14628f9d9",
+  "results": {
+    "merged": {
+      "leaves": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "ndcg_heldout": [
+        0.6309297535714575,
+        0.6309297535714575,
+        0.7098097413968655
+      ],
+      "scores": [
+        0.7590166107719611,
+        -0.7073318187183188
+      ],
+      "sha256": "84514214135089d3c2083b2e5b03670c482795ecced1bff8441ccfa17f0d4031"
+    },
+    "pairs": {
+      "leaves": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "ndcg_heldout": [
+        1,
+        1,
+        1
+      ],
+      "scores": [
+        -0.7589961876482646,
+        0.7589961876482646
+      ],
+      "sha256": "b9fd95f5796e316589b7022319ebd296c4cb9f61ebe73a1ef9f0a360794f2120"
+    }
+  },
+  "private_checkpoint": {
+    "sha256": "29891780ec743313ce338edec488e7b8364da70cb7e8a8d526eaa5183af65cc0",
+    "bytes": 2555,
+    "readback": "byte-identical"
+  },
+  "independent_host_oracle": true,
+  "reload_launched": false
+}
