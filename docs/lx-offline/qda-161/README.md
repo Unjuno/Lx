@@ -1,7 +1,24 @@
 # Genuine quadratic discriminant analysis in LX
 
-**Host controls and strict no-instance admission only.** No scientific
-WASI guest has run for this package.
+**One verified offline LX WASI guest, with two genuine QDA fits.**
+
+| Check | Measured |
+|---|---:|
+| Binary and multiclass held-out decisions | 9 + 9 exactly matched |
+| Posterior probabilities | 45 values, max abs error 5.56e−16 |
+| Regularized covariance entries | 20 values, max abs error 4.45e−16 |
+| Scores and log probabilities | max abs error 8.89e−15 |
+| Fuel | 540,069,217 / 650,000,000 |
+| Runner-call time after WASM compilation | 3,861 ms |
+| Result | 3,166 bytes, exit 0, empty stderr |
+
+The [start](wasi-receipt/started.json) and [terminal](wasi-receipt/terminal.json)
+are from one guest, not the earlier host control. To verify the saved
+scientific result again without a guest:
+
+```sh
+python3 -IB -c 'import json,sys;sys.stdout.write(json.load(open("wasi-receipt/terminal.json"))["result"]["stdout"])' | python3 -IB qda_check.py
+```
 
 QDA adds class-dependent covariance and non-linear decision boundaries
 to the scikit-learn 1.6.1 LX suite. It makes a useful contrast to the
@@ -34,7 +51,7 @@ host result fit below the 4,000-byte result cap.
 
 The 166,797-byte project passed [strict admission](admission.json)
 on the existing metered module (42 WASI imports and 96 MiB configured
-maximum). Actual guest time, output, fuel and accuracy remain unmeasured.
+maximum). Its fixed caps were preserved for the recorded guest above.
 Use `pack_qda.py CLASSICAL_PROJECT DEPENDENCIES SKLEARN_SOURCE` to
 reproduce the project. The launcher `run_qda.mjs` dry-runs by
 default; it uses `LX_QDA_PROJECT_SHA` for `--admit`, and requires
