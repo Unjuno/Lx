@@ -1,0 +1,141 @@
+{
+  "elapsed_s": 1.6922550399995089,
+  "exit_code": 0,
+  "fuel_cap": 650000000,
+  "fuel_used": 132780222,
+  "initial_memory_mib": 40,
+  "instances": 1,
+  "language": "site-wasi-python",
+  "max_memory_mib": 96,
+  "oracle": {
+    "cdf2_sha256": "d9d45eb9737a53efffa657fb3460af7c03ccf2b0a045b99c227a660a91d4cb23",
+    "counts": [
+      3,
+      3,
+      4
+    ],
+    "output_bytes": 532,
+    "output_layout": {
+      "begin_offsets": {
+        "quality": 464,
+        "station_id": 444,
+        "temp_tenths": 456,
+        "time": 452
+      },
+      "header_bytes": 444,
+      "record_stride": 16,
+      "static_bytes": 8,
+      "station_order": [
+        77,
+        12,
+        42
+      ]
+    },
+    "output_records": 5,
+    "padding": "verified",
+    "source_layout": {
+      "begin_offsets": {
+        "quality": 464,
+        "station_id": 444,
+        "temp_tenths": 456,
+        "time": 452
+      },
+      "header_bytes": 444,
+      "record_stride": 16,
+      "static_bytes": 8,
+      "station_order": [
+        77,
+        12,
+        42
+      ]
+    },
+    "source_records": 2,
+    "sums_tenths": [
+      15,
+      -4,
+      286
+    ],
+    "time_order": [
+      100,
+      130,
+      160,
+      205,
+      240
+    ],
+    "typed_rows": [
+      [
+        100,
+        [
+          null,
+          0,
+          75
+        ]
+      ],
+      [
+        130,
+        [
+          12,
+          null,
+          -6
+        ]
+      ],
+      [
+        160,
+        [
+          0,
+          null,
+          17
+        ]
+      ],
+      [
+        205,
+        [
+          null,
+          -4,
+          200
+        ]
+      ],
+      [
+        240,
+        [
+          3,
+          0,
+          null
+        ]
+      ]
+    ]
+  },
+  "python_version": "3.15.2",
+  "runner": "6f7d7fa6ad01ce82beb16870d320cd673267b84e40174c7324043ac06c65fd92",
+  "runtime": "site_worker",
+  "scope": "ordinary-lx-netcdf-cdf2-record-append",
+  "sha256": {
+    "append.json": "d58d1b34c5c5535fad7dfc17556366f35c6f539fc0e95280d1895e33152ed943",
+    "input.nc": "b4805c1d57aceb02fc1a9033ce4df53432631204c35d63f92ca39d7f4dff5dfd",
+    "oracle.py": "603501538c7ffee0f9cdd6eee28da5204969b491e0e71618a191e2eecdda3328",
+    "project-bundle.mjs": "27c9bfbfe22248f5bac368a853e7924ed98b7d816acc68bb7e3100df19dfa51e",
+    "project.zip": "e4c794b870765b9296bd6a18153e56f467623b76318ddff599016839c2068514",
+    "python315-metered.wasm": "b8a646b5fba1e48be1a91c1b3b3708f46ed53431e0f0a2fecb2e0a8750742806",
+    "python315.zip": "f70662709806968cf17f65d877165959ad9269e11d9bbd4f35ba38221d1880b5",
+    "shim/dist/debug.js": "a91848ee180529e2a60c05dfb9584cad19cd4e1c6f391fdb76a938bcae4c0328",
+    "shim/dist/fd.js": "9e82e1fc1bfd3e3573f64349dc42b4b624ed61d24e5c553f2bb4d041444f166c",
+    "shim/dist/fs_mem.js": "85dbc9e0ee784d9ff8b55452644e00bf7058e32355aab974f8b71d7d85772324",
+    "shim/dist/fs_opfs.js": "4b96aaeb5ac5986cf802cbf22b975c656682d22a38248160c96fc2ded5644869",
+    "shim/dist/index.js": "7e2fd52ee3f728bb0b1d6e449724e0f13e3d586bb25bde6e02a66366175b5605",
+    "shim/dist/strace.js": "ece435d3784d928d02bff4d015b7cb686f8c06de8536ff9f8ebc38a8f403a3be",
+    "shim/dist/wasi.js": "168eb977a826f75ab0c39f9322f78cc58dbd5b233019ad1d6a7e940af8a7c4aa",
+    "shim/dist/wasi_defs.js": "0db0f42ba330749a7b05095ea1fd0ff63fd2b30e84cead30fe4c28359d15f194",
+    "shim/package.json": "4025e157abfadd44037158899001a4ea0407651c2ee9c8a9f51d5c9d0ecf613c",
+    "site-wasi-runtime.mjs": "df1834a2125acb0153d42aa8278964d0d523b5437eb092f30e0c4a4c469b22c0",
+    "transfer-session.mjs": "df5f8296dd6cfb1d898a0faddc00413497af0c0db1ae4b48c09c79cca2714e1e"
+  },
+  "started_sha256": "3e326ec40c0257ad543e1f088599cfd1de67db67ca7884068cf37e5f6a786733",
+  "state": "terminal",
+  "stderr": "",
+  "stderr_cap": 2000,
+  "stdout": "{\"append_sha256\":\"d58d1b34c5c5535fad7dfc17556366f35c6f539fc0e95280d1895e33152ed943\",\"base64\":\"Q0RGAgAAAAUAAAAKAAAAAgAAAAR0aW1lAAAAAAAAAAdzdGF0aW9uAAAAAAMAAAAMAAAAAQAAAAV0aXRsZQAAAAAAAAIAAAAZbWl4aW5nLWNoYW1iZXIgbW9uaXRvcmluZwAAAAAAAAsAAAAEAAAACnN0YXRpb25faWQAAAAAAAEAAAABAAAAAAAAAAAAAAADAAAACAAAAAAAAAG8AAAABHRpbWUAAAABAAAAAAAAAAwAAAABAAAABXVuaXRzAAAAAAAAAgAAABhzZWNvbmRzIHNpbmNlIDE5NzAtMDEtMDEAAAAEAAAABAAAAAAAAAHEAAAAC3RlbXBfdGVudGhzAAAAAAIAAAAAAAAAAQAAAAwAAAACAAAABXVuaXRzAAAAAAAAAgAAAAgwLjEgZGVnQwAAAApfRmlsbFZhbHVlAAAAAAADAAAAAYAAAAAAAAADAAAACAAAAAAAAAHIAAAAB3F1YWxpdHkAAAAAAgAAAAAAAAABAAAADAAAAAEAAAALZGVzY3JpcHRpb24AAAAAAgAAABUxIGFjY2VwdGVkLCAwIGludmFsaWQAAAAAAAABAAAABAAAAAAAAAHQAE0ADAAqgAEAAABkgAAAAABLgAAAAQGBAAAAggAMgAD/+oAAAQABgQAAAKAAAIAAABGAAAEAAYEAAADNgAD//ADIgAAAAQGBAAAA8AADAACAAIAAAQEAgQ==\",\"file_sha256\":\"d9d45eb9737a53efffa657fb3460af7c03ccf2b0a045b99c227a660a91d4cb23\",\"input_sha256\":\"b4805c1d57aceb02fc1a9033ce4df53432631204c35d63f92ca39d7f4dff5dfd\",\"sum_tenths\":[15,-4,286],\"valid_count\":[3,3,4]}\n",
+  "stdout_cap": 4000,
+  "termination": null,
+  "utc": "2026-12-16T06:56:14.958031+00:00",
+  "verified": true
+}
