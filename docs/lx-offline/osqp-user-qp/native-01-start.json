@@ -1,0 +1,33 @@
+{
+  "phase": "START",
+  "time": "2026-12-16T06:00:35.716Z",
+  "commit": "de3a61d57286e0292212e58a6c28a23573629a93",
+  "preflight": "d872c46f12992ff77f15f2eff478647526a217e28b5b0b938b07aef3ac697c3c  libosqp-qdldl.a\n1e7326c61914eeb84a8f73062f3e4f5ca0e17bb47fea5b0143605d9b59085cbb  generated/osqp_configure.h\n426202a7282fb76ae9f87ceab4a3d5cd2ffdffe47ede6e0f272485c41af0ff79  generated/qdldl_types.h\n144db8f98b3e5f5214ade27b7d1491c196620ff9e41d4af6a0a4b443f872c9f4  generated/qdldl_version.h\nMemAvailable:    5629376 kB\nFilesystem     1M-blocks  Used Available Use% Mounted on\n/dev/vdb           19987 17286      1662  92% /workspace\nc83fe2441aa27d7ef0f916a351fe8aec08b5c1b4052f64439e1ae199bea58f89\n",
+  "compile": [
+    "--target=wasm32-wasip1",
+    "-Oz",
+    "-std=c11",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-DNTIMER",
+    "-DNPRINT",
+    "-fno-color-diagnostics",
+    "-Igenerated",
+    "-Iosqp/include/public",
+    "-Iosqp/include/private",
+    "-Iosqp/algebra/builtin",
+    "-Iosqp/algebra/_common",
+    "-Iosqp/algebra/_common/lin_sys/qdldl",
+    "-Iosqp/algebra/_common/lin_sys/qdldl/amd/include",
+    "-Iqdldl/include"
+  ],
+  "link": [
+    "-lm",
+    "-Wl,--gc-sections",
+    "-Wl,--strip-all",
+    "-Wl,--max-memory=100663296"
+  ],
+  "max_seconds": 120,
+  "resource_limit": "4GiB before including 1GiB reserve; 512MiB free; one compiler; no guest",
+  "admit": "8 historical WASI Preview 1 imports plus fd_read only; no start section; 131072-byte module cap, max 8 initial pages and 1536 private maximum pages; stdin only via future authenticated canonical pipe"
+}
