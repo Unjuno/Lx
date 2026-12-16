@@ -79,6 +79,9 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 - [Fortran sequential records](lx-offline/fortran-sequential-column-integral/README.md): genuine SciPy framing with explicit bounded stream adaptation; retains signed Int64 ordering, column orientation, units and measured-zero versus missing. A separate native unmodified SciPy read and rewrote the same 220 bytes; one 1.688-second offline guest.
 - [Standalone OSQP/QDLDL sparse QP](lx-offline/osqp-standalone-sparse/README.md): 74,971-byte metered-engine-bound standalone module, original solver and independent rational optimum 26/5 with KKT error at most 1.111e−12. One passing 189 ms standalone offline Wasmtime run; prior failed records preserved. This is a fixed fixture, not unrestricted QP input or ordinary hosted LX.
 
+- [SciPy heat-flux inverse](lx-offline/heat-flux-inverse/README.md): original bracketed root finder, seven independently checked SI cases including small increments, explicit endpoint and no-solution statuses. One 2.515-second offline guest.
+- [scikit-learn weighted Ridge](lx-offline/sklearn161-weighted-ridge/README.md): original two-target SVD implementation on exactly rank-deficient features, with distinct positive target penalties. All 56 independent rational checks across coefficients, objectives and held-out predictions passed; 3.838 seconds in one offline guest. Scoped synthetic fixture.
+
 These are source, recipes and receipts on GitHub; no hosted Sites rollout is implied.
 
 ## Safe recovery
