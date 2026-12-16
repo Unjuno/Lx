@@ -1,4 +1,4 @@
-"""One-shot offline v35 assay. Default: inspect only, no Wasm compilation or guest."""
+"""Offline meshio assay on exact archived or recovered bytes. Default: inspect only."""
 import argparse
 from datetime import datetime, timezone
 import gzip
@@ -22,6 +22,12 @@ PINS = {
     "probe.py": "9ec25298cc307a92d393388495e730463d6d542728b430b78f10128eb22f00c5",
     "oracle.py": "78b2fd0f5f2661aa5060f206c01900e96349b31ef00dc1389a7e29af3baab8e9",
 }
+SHIM_META = "4025e157abfadd44037158899001a4ea0407651c2ee9c8a9f51d5c9d0ecf613c"
+SHIM_INV = "699778ae49064945dae446582301c8b2b619b0dd1051fc2a3442506b70a8fea9"
+SHIM_DIST = (
+    "debug.js", "fd.js", "fs_mem.js", "fs_opfs.js", "index.js",
+    "strace.js", "tsconfig.tsbuildinfo", "wasi.js", "wasi_defs.js",
+)
 NODE = """
 import {readFileSync as read} from 'node:fs';
 import {createWasiRunner} from './site-wasi-runtime.mjs';
@@ -74,15 +80,54 @@ def static_check(wasm):
     require([names[n] for n in ["_start", "memory", "__l1_remaining"]] == [0, 2, 3], "exports")
 
 
-def stage(archive):
+def read_local(path, cap):
+    require(not path.is_symlink() and path.is_file(), f"missing or unsafe file: {path}")
+    with path.open("rb") as stream:
+        data = stream.read(cap + 1)
+    require(len(data) <= cap, f"too large: {path}")
+    return data
+
+
+def project_inputs(project):
+    content = {f: read_local(ROOT / f, 16384) for f in ("probe.py", "oracle.py")}
+    content["project.zip"] = read_local(project, 262144)
+    return content
+
+
+def stage(archive, project=None):
     require(sha256(archive.read_bytes()).hexdigest() == TAR, "wrong v35 archive")
-    content = {f: (ROOT / f).read_bytes() for f in ("probe.py", "project.zip", "oracle.py")}
+    content = project_inputs(project or ROOT / "project.zip")
     shim = ["shim/package.json"] + ["shim/dist/" + f + ".js" for f in
             ("strace", "fs_opfs", "fs_mem", "fd", "wasi", "index", "debug", "wasi_defs")]
     with tarfile.open(archive) as tar:
         for name in ["python315-metered.wasm", "stdlib.bin", "site-wasi-runtime.mjs", *shim]:
             content[name] = tar.extractfile("dist/server/wasi/" + name).read()
     content["python315.zip"] = gzip.decompress(content.pop("stdlib.bin"))
+    return check_content(content)
+
+
+def stage_runtime(runtime, project):
+    content = project_inputs(project)
+    runtime_names = {
+        "python315-metered.wasm": ("ode.wasm", 27543386),
+        "python315.zip": ("ode.zip", 15114028),
+        "site-wasi-runtime.mjs": ("loader.mjs", 5033),
+    }
+    for name, (src, cap) in runtime_names.items():
+        content[name] = read_local(runtime / src, cap)
+    content["shim/package.json"] = read_local(runtime / "shim/package.json", 1373)
+    require(sha256(content["shim/package.json"]).hexdigest() == SHIM_META, "wrong shim package metadata")
+    inventory = []
+    for name in SHIM_DIST:
+        part = "shim/dist/" + name
+        content[part] = read_local(runtime / part, 65536)
+        inventory.append([name, sha256(content[part]).hexdigest()])
+    digest = sha256(json.dumps(inventory, separators=(",", ":")).encode()).hexdigest()
+    require(digest == SHIM_INV, "wrong shim distribution inventory")
+    return check_content(content)
+
+
+def check_content(content):
     for name, digest in PINS.items():
         require(sha256(content[name]).hexdigest() == digest, "wrong " + name)
     require(len(content["probe.py"]) <= 16384 and len(content["project.zip"]) <= 262144, "project size")
@@ -101,19 +146,33 @@ def journal(path, data):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("archive", type=Path)
+    parser.add_argument("archive", nargs="?", type=Path, help="exact v35 archive for the legacy route")
+    parser.add_argument("--runtime", type=Path, help="directory from recover_v38.py --profile meshio")
+    parser.add_argument("--project-zip", type=Path, default=ROOT / "project.zip")
     parser.add_argument("--run", action="store_true")
+    parser.add_argument("--journal", type=Path, help="new durable directory for one approved run")
     args = parser.parse_args()
-    content = stage(args.archive)
-    report = dict(scope="offline-v35-meshio-vtu", sha256=PINS, archive=TAR,
+    if (args.archive is None) == (args.runtime is None):
+        parser.error("provide the legacy archive or --runtime, not both")
+    if args.run != (args.journal is not None):
+        parser.error("--run requires --journal and vice versa")
+    if args.runtime is not None:
+        content = stage_runtime(args.runtime, args.project_zip)
+    else:
+        content = stage(args.archive, args.project_zip)
+    report = dict(scope="offline-meshio-vtu", sha256=PINS, archive=TAR if args.archive else None,
+                  input_mode="pinned-recovery-directory" if args.runtime else "pinned-v35-tar",
                   runner=sha256(Path(__file__).read_bytes()).hexdigest(),
                   fuel_cap=650000000, max_memory_mib=96, initial_memory_mib=40,
                   stdout_cap=4000, stderr_cap=2000)
     if not args.run:
         print(json.dumps(dict(report, state="preflight", instances=0), sort_keys=True))
         return
-    start, end = ROOT / "started.json", ROOT / "terminal.json"
-    require(not start.exists() and not end.exists(), "prior receipt; do not rerun")
+    require(not args.journal.exists() and not args.journal.is_symlink(), "prior journal; do not rerun")
+    require(subprocess.run(["node", "--version"], capture_output=True, text=True,
+                           timeout=5, check=True).stdout.strip() == "v24.24.0", "wrong Node version")
+    args.journal.mkdir()
+    start, end = args.journal / "started.json", args.journal / "terminal.json"
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         for name, blob in content.items():
