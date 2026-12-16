@@ -1,0 +1,236 @@
+{
+  "schema": "lx.offline-project-acceptance/v1",
+  "scope": "in-process repository MCP and simulated object store; actual public WASI only when run; no hosted Site",
+  "protocol_commit": "9d07b010bd58ea7a81d6006998e2fec49fd75abf",
+  "worker_pins": {
+    "worker.mjs": "b7293e9470971170710651394166d3b1ef80f15b",
+    "research-runner.mjs": "5a2ca35d190e61d9385049b56418bf37aaa7e796",
+    "project-bundle.mjs": "64b2416507a6db201eaa811ab50c342051018964",
+    "runner-diagnostics.mjs": "e1d1452d27dd285dbd70e6bb5a35ab91ea500957",
+    "multipart-probe.mjs": "a01107eb92424b730104ed2729943304d2936b3c",
+    "numeric.mjs": "cda108658289051c0929ebbe7898126f150523fe",
+    "l1-script.mjs": "8a0149082a4815a9cb26d43472c881990e36078b",
+    "transfer-session.mjs": "5c8689561d7e5fbf693588a05bd2fb1a28fe59ec"
+  },
+  "runtime_pins": {
+    "wasm": "fc6351db24627f44399f1565612c1ee4438c9241468026a4c73372dfb347a096",
+    "stdlib": "ae5bf1c18b5e4f40712110b4c10d9a3854a0dade6a362caec8dae019148c4eb7",
+    "loader": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5",
+    "shim_dist": "699778ae49064945dae446582301c8b2b619b0dd1051fc2a3442506b70a8fea9",
+    "shim_package": "4025e157abfadd44037158899001a4ea0407651c2ee9c8a9f51d5c9d0ecf613c",
+    "plot_assets": "empty-test-placeholders-204"
+  },
+  "runtime_build": "5578d3b4a3de07e2153bded152cece7f9456344480d6563c0da87701c67c6945",
+  "node": "v24.24.0",
+  "profile": {
+    "case_ids": [
+      "ties",
+      "all-censored",
+      "simultaneous-final-events",
+      "uncensored"
+    ],
+    "entry_module": "lx_integration_entry",
+    "entry_sha256": "513ed9305222953c94c9fc324135dc95c5bd529ebe496385481054c6d63552b7",
+    "input_bytes": 970,
+    "input_sha256": "62bf09c2e084be64fbaa60c2015abfc199a4af258e591fe7ea954a470a3e3e73",
+    "oracle_sha256": "9a66d3316e08845a9dcdf489bf9f2860f89bc64269c927944348812adc462421",
+    "project_bytes": 5138,
+    "project_id": "d4cd6639c78985eb07057f6712809edfa47dd4e65d0a539939437ccd4169bd2f",
+    "request_id": "public-v38-km-once",
+    "runtime_build": "5578d3b4a3de07e2153bded152cece7f9456344480d6563c0da87701c67c6945",
+    "schema": "lx.parameterized-project/v1",
+    "workload_sha256": "3646d3811afcaec40ead2fa309782a83d853fa003f6c63a822298ddb4a3523fe"
+  },
+  "memory_initial_mib": 40,
+  "memory_max_mib": 96,
+  "fuel_cap": 650000000,
+  "stdout_cap": 4000,
+  "stderr_cap": 2000,
+  "state": "terminal",
+  "start_commit": "d289af3b018cee408593e1644c4a8625aa9bcb3b",
+  "verified": true,
+  "utc": "2026-12-16T05:23:44.164Z",
+  "instances": 1,
+  "callbacks": 1,
+  "claims": 1,
+  "terminal_writes": 1,
+  "repeat_read_identical": true,
+  "guest_elapsed_ms": 2261.8869959999997,
+  "accepted": {
+    "site": "L1",
+    "job_id": "b21d64adea2e467b98b40ae51af74420",
+    "state": "queued",
+    "submitted_at": 1797398621811,
+    "execution_manifest": {
+      "schema": "l1.execution/v1",
+      "runtime": "site-wasi-python",
+      "runtime_build": "5578d3b4a3de07e2153bded152cece7f9456344480d6563c0da87701c67c6945",
+      "request_fingerprint": "7657bd111c89569e484fd39ea6521e1011e25894a6a7ee1362f449e06efa9381",
+      "source_sha256": "d601237e12a652d6c0e2cd9d7b77e7e1c2b569ec493ece7af867d9cc3e4b2946",
+      "source_bytes": 1599,
+      "file_versions": [],
+      "project": {
+        "project_id": "d4cd6639c78985eb07057f6712809edfa47dd4e65d0a539939437ccd4169bd2f",
+        "entry_module": "lx_integration_entry",
+        "argv": []
+      },
+      "python_version": "3.15.2",
+      "abi": "wasi_snapshot_preview1",
+      "limits": {
+        "fuel": 650000000,
+        "guest_linear_memory_bytes": 100663296,
+        "stdout_bytes": 4000,
+        "stderr_bytes": 2000
+      }
+    },
+    "language": "site-wasi-python",
+    "dispatch": "wait_until"
+  },
+  "result": {
+    "site": "L1",
+    "job_id": "b21d64adea2e467b98b40ae51af74420",
+    "state": "succeeded",
+    "submitted_at": 1797398621811,
+    "attempt_id": "67cc9d88e1bf4931bd414b3f0f0d0820",
+    "start_committed_at": 1797398621817,
+    "stop_observed": true,
+    "execution_manifest": {
+      "schema": "l1.execution/v1",
+      "runtime": "site-wasi-python",
+      "runtime_build": "5578d3b4a3de07e2153bded152cece7f9456344480d6563c0da87701c67c6945",
+      "request_fingerprint": "7657bd111c89569e484fd39ea6521e1011e25894a6a7ee1362f449e06efa9381",
+      "source_sha256": "d601237e12a652d6c0e2cd9d7b77e7e1c2b569ec493ece7af867d9cc3e4b2946",
+      "source_bytes": 1599,
+      "file_versions": [],
+      "project": {
+        "project_id": "d4cd6639c78985eb07057f6712809edfa47dd4e65d0a539939437ccd4169bd2f",
+        "entry_module": "lx_integration_entry",
+        "argv": []
+      },
+      "python_version": "3.15.2",
+      "abi": "wasi_snapshot_preview1",
+      "limits": {
+        "fuel": 650000000,
+        "guest_linear_memory_bytes": 100663296,
+        "stdout_bytes": 4000,
+        "stderr_bytes": 2000
+      }
+    },
+    "started_at": 1797398621817,
+    "finished_at": 1797398624083,
+    "language": "site-wasi-python",
+    "result": {
+      "exit_code": 0,
+      "stdout": "{\"api_module\": \"scipy.stats._survival\", \"cases\": [{\"cdf\": [0.1428571428571429, 0.4285714285714286, 0.4285714285714286, 0.7142857142857143, 0.7142857142857143], \"deaths\": [1, 2, 0, 1, 0], \"id\": \"ties\", \"intervals\": {\"linear\": [[0.5979179926117886, 1.0], [0.2048292523044059, 0.9380278905527368], [0.2048292523044059, 0.9380278905527368], [0.0, 0.7220547522939137], [0.0, 0.7220547522939137]], \"log-log\": [[0.3340538792922221, 0.9785610585261755], [0.17186601552877506, 0.8370827803491806], [0.17186601552877506, 0.8370827803491806], [0.014416943873052325, 0.6905950123655418], [0.014416943873052325, 0.6905950123655418]]}, \"query\": [1.0, 0.8571428571428571, 0.5714285714285714, 0.5714285714285714, 0.5714285714285714, 0.2857142857142857, 0.2857142857142857], \"risk\": [7, 6, 3, 2, 1], \"survival\": [0.8571428571428571, 0.5714285714285714, 0.5714285714285714, 0.2857142857142857, 0.2857142857142857], \"times\": [1.0, 2.0, 4.0, 5.0, 6.0]}, {\"cdf\": [0.0, 0.0], \"deaths\": [0, 0], \"id\": \"all-censored\", \"intervals\": {\"linear\": [[1.0, 1.0], [1.0, 1.0]], \"log-log\": [[null, null], [null, null]]}, \"query\": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], \"risk\": [2, 1], \"survival\": [1.0, 1.0], \"times\": [1.0, 4.0]}, {\"cdf\": [1.0], \"deaths\": [2], \"id\": \"simultaneous-final-events\", \"intervals\": {\"linear\": [[null, null]], \"log-log\": [[null, null]]}, \"query\": [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], \"risk\": [2], \"survival\": [0.0], \"times\": [1.0]}, {\"cdf\": [0.3333333333333333, 1.0], \"deaths\": [1, 2], \"id\": \"uncensored\", \"intervals\": {\"linear\": [[0.13323203596052124, 1.0], [null, null]], \"log-log\": [[0.05407342678651668, 0.945206387272047], [null, null]]}, \"query\": [1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0], \"risk\": [3, 2], \"survival\": [0.6666666666666667, 0.0], \"times\": [3.0, 4.0]}], \"input_sha256\": \"62bf09c2e084be64fbaa60c2015abfc199a4af258e591fe7ea954a470a3e3e73\", \"outcome\": \"passed\", \"schema\": 1, \"scipy\": \"1.18.1\"}\n",
+      "stderr": "",
+      "termination": null,
+      "fuel_used": 332165320,
+      "language": "site-wasi-python",
+      "runtime": "site_worker",
+      "python_version": "3.15.2"
+    }
+  },
+  "receipt": {
+    "job_id": "b21d64adea2e467b98b40ae51af74420",
+    "attempt_id": "67cc9d88e1bf4931bd414b3f0f0d0820",
+    "stop_observed": true,
+    "finished_at": 1797398624083,
+    "outcome": {
+      "state": "succeeded",
+      "result": {
+        "exit_code": 0,
+        "stdout": "{\"api_module\": \"scipy.stats._survival\", \"cases\": [{\"cdf\": [0.1428571428571429, 0.4285714285714286, 0.4285714285714286, 0.7142857142857143, 0.7142857142857143], \"deaths\": [1, 2, 0, 1, 0], \"id\": \"ties\", \"intervals\": {\"linear\": [[0.5979179926117886, 1.0], [0.2048292523044059, 0.9380278905527368], [0.2048292523044059, 0.9380278905527368], [0.0, 0.7220547522939137], [0.0, 0.7220547522939137]], \"log-log\": [[0.3340538792922221, 0.9785610585261755], [0.17186601552877506, 0.8370827803491806], [0.17186601552877506, 0.8370827803491806], [0.014416943873052325, 0.6905950123655418], [0.014416943873052325, 0.6905950123655418]]}, \"query\": [1.0, 0.8571428571428571, 0.5714285714285714, 0.5714285714285714, 0.5714285714285714, 0.2857142857142857, 0.2857142857142857], \"risk\": [7, 6, 3, 2, 1], \"survival\": [0.8571428571428571, 0.5714285714285714, 0.5714285714285714, 0.2857142857142857, 0.2857142857142857], \"times\": [1.0, 2.0, 4.0, 5.0, 6.0]}, {\"cdf\": [0.0, 0.0], \"deaths\": [0, 0], \"id\": \"all-censored\", \"intervals\": {\"linear\": [[1.0, 1.0], [1.0, 1.0]], \"log-log\": [[null, null], [null, null]]}, \"query\": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], \"risk\": [2, 1], \"survival\": [1.0, 1.0], \"times\": [1.0, 4.0]}, {\"cdf\": [1.0], \"deaths\": [2], \"id\": \"simultaneous-final-events\", \"intervals\": {\"linear\": [[null, null]], \"log-log\": [[null, null]]}, \"query\": [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], \"risk\": [2], \"survival\": [0.0], \"times\": [1.0]}, {\"cdf\": [0.3333333333333333, 1.0], \"deaths\": [1, 2], \"id\": \"uncensored\", \"intervals\": {\"linear\": [[0.13323203596052124, 1.0], [null, null]], \"log-log\": [[0.05407342678651668, 0.945206387272047], [null, null]]}, \"query\": [1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0], \"risk\": [3, 2], \"survival\": [0.6666666666666667, 0.0], \"times\": [3.0, 4.0]}], \"input_sha256\": \"62bf09c2e084be64fbaa60c2015abfc199a4af258e591fe7ea954a470a3e3e73\", \"outcome\": \"passed\", \"schema\": 1, \"scipy\": \"1.18.1\"}\n",
+        "stderr": "",
+        "termination": null,
+        "fuel_used": 332165320,
+        "language": "site-wasi-python",
+        "runtime": "site_worker",
+        "python_version": "3.15.2"
+      }
+    }
+  },
+  "certificate": {
+    "certificate": {
+      "cases": [
+        {
+          "deaths": [
+            1,
+            2,
+            0,
+            1,
+            0
+          ],
+          "id": "ties",
+          "max_error": 1.1102230246251565e-16,
+          "risk": [
+            7,
+            6,
+            3,
+            2,
+            1
+          ],
+          "survival": [
+            "6/7",
+            "4/7",
+            "4/7",
+            "2/7",
+            "2/7"
+          ]
+        },
+        {
+          "deaths": [
+            0,
+            0
+          ],
+          "id": "all-censored",
+          "max_error": 0,
+          "risk": [
+            2,
+            1
+          ],
+          "survival": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "deaths": [
+            2
+          ],
+          "id": "simultaneous-final-events",
+          "max_error": 0,
+          "risk": [
+            2
+          ],
+          "survival": [
+            "0"
+          ]
+        },
+        {
+          "deaths": [
+            1,
+            2
+          ],
+          "id": "uncensored",
+          "max_error": 1.1102230246251565e-16,
+          "risk": [
+            3,
+            2
+          ],
+          "survival": [
+            "2/3",
+            "0"
+          ]
+        }
+      ],
+      "scipy": "1.18.1"
+    },
+    "fuel_used": 332165320,
+    "input_sha256": "62bf09c2e084be64fbaa60c2015abfc199a4af258e591fe7ea954a470a3e3e73",
+    "job_id": "b21d64adea2e467b98b40ae51af74420",
+    "project_id": "d4cd6639c78985eb07057f6712809edfa47dd4e65d0a539939437ccd4169bd2f",
+    "request_fingerprint": "7657bd111c89569e484fd39ea6521e1011e25894a6a7ee1362f449e06efa9381",
+    "runtime_build": "5578d3b4a3de07e2153bded152cece7f9456344480d6563c0da87701c67c6945",
+    "stdout_sha256": "0a04cd07abdeff566c7702d51716b852a6c0dc57cec1f0c769b71d52fbee2f0e"
+  }
+}

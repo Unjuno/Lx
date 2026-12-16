@@ -1,0 +1,75 @@
+{
+  "scipy": "1.17.0",
+  "cases": [
+    {
+      "id": "ties",
+      "max_error": 1.1102230246251565e-16,
+      "risk": [
+        7,
+        6,
+        3,
+        2,
+        1
+      ],
+      "deaths": [
+        1,
+        2,
+        0,
+        1,
+        0
+      ],
+      "survival": [
+        "6/7",
+        "4/7",
+        "4/7",
+        "2/7",
+        "2/7"
+      ]
+    },
+    {
+      "id": "all-censored",
+      "max_error": 0,
+      "risk": [
+        2,
+        1
+      ],
+      "deaths": [
+        0,
+        0
+      ],
+      "survival": [
+        "1",
+        "1"
+      ]
+    },
+    {
+      "id": "simultaneous-final-events",
+      "max_error": 0,
+      "risk": [
+        2
+      ],
+      "deaths": [
+        2
+      ],
+      "survival": [
+        "0"
+      ]
+    },
+    {
+      "id": "uncensored",
+      "max_error": 1.1102230246251565e-16,
+      "risk": [
+        3,
+        2
+      ],
+      "deaths": [
+        1,
+        2
+      ],
+      "survival": [
+        "2/3",
+        "0"
+      ]
+    }
+  ]
+}

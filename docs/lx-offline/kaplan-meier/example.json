@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "cases": [
+    {
+      "id": "ties",
+      "events": [
+        1,
+        2,
+        2,
+        5
+      ],
+      "censored": [
+        2,
+        4,
+        6
+      ],
+      "query": [
+        0,
+        1,
+        2,
+        2.5,
+        4,
+        6,
+        20
+      ]
+    },
+    {
+      "id": "all-censored",
+      "events": [],
+      "censored": [
+        1,
+        4
+      ],
+      "query": [
+        0,
+        1,
+        2,
+        2.5,
+        4,
+        6,
+        20
+      ]
+    },
+    {
+      "id": "simultaneous-final-events",
+      "events": [
+        1,
+        1
+      ],
+      "censored": [],
+      "query": [
+        0,
+        1,
+        2,
+        2.5,
+        4,
+        6,
+        20
+      ]
+    },
+    {
+      "id": "uncensored",
+      "events": [
+        3,
+        4,
+        4
+      ],
+      "censored": [],
+      "query": [
+        0,
+        1,
+        2,
+        2.5,
+        4,
+        6,
+        20
+      ]
+    }
+  ]
+}
