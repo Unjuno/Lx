@@ -1,0 +1,43 @@
+{
+  "query_sha256": "25d73e3c8f95aedf998109a992641b2409a4b376b93225dc458f826022939090",
+  "cases": {
+    "train-split-x0.tsv": {
+      "gain": 8.0,
+      "feature": 0,
+      "cut": 3.5,
+      "scores": [
+        0.0,
+        0.0,
+        2.0,
+        2.0
+      ],
+      "leaf_indices": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "trees": 1,
+      "train_sha256": "721cb76b2ffbe08629dc14fc4fd038f1acc340922816fbdfe7c3d335fd1956c5"
+    },
+    "train-split-x1.tsv": {
+      "gain": 72.0,
+      "feature": 1,
+      "cut": 15.0,
+      "scores": [
+        4.0,
+        -2.0,
+        4.0,
+        -2.0
+      ],
+      "leaf_indices": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "trees": 1,
+      "train_sha256": "af7d4cd2cb55a9440744b67323e9f660940d8e990a9c434a1bc18063be3a9184"
+    }
+  }
+}

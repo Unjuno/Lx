@@ -1,0 +1,15 @@
+{
+  "raw_sha256": "76de59774c50f06e64cf442097cfb555a37f65ce086207e33e04302dda012d1c",
+  "stripped_sha256": "e99faf73e56314d15fbd73c683cbbad010f8003db8bc40ed9aaeaf92b3b332ef",
+  "stripped_bytes": 6779946,
+  "metered_sha256": "112c47caff6c1d1b2190e41be42a01a001dacdf2a35b76c2cc95441b834f859f",
+  "metered_bytes": 6298631,
+  "entries": 26043,
+  "loops": 8047,
+  "charges": 34090,
+  "meter_sha256": "de214b5d87e5417ac125d0aec8a3e9cc00e3c0970fea64447596d29bb1fd4503",
+  "guest_started": false,
+  "stripped_wat_sha256": "b5b02602c0358549f2b7d30c54fca4af940d04eef729bcfb5641ef6b1f3c6b16",
+  "metered_wat_sha256": "ffe54307ef928ca160748ae4024c786a44c4c48f65ee38587e8fcf92f714934d",
+  "historical_audit_refusal": "The initial audit mistook WABT's final data line's module-closing parenthesis; production meter output was unchanged and retained. Re-audit recognized the terminal parenthesis and made no edit to WAT instructions."
+}

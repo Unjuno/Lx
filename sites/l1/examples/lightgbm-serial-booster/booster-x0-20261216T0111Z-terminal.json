@@ -1,0 +1,33 @@
+{
+  "fixture": "train-split-x0.tsv",
+  "train_sha256": "721cb76b2ffbe08629dc14fc4fd038f1acc340922816fbdfe7c3d335fd1956c5",
+  "guest_starts": 1,
+  "status": "PASS",
+  "elapsed_ms": 96.626,
+  "fuel_used": 510417,
+  "scores": [
+    0,
+    0,
+    1.9999999999999996,
+    1.9999999999999996
+  ],
+  "leaves": [
+    0,
+    0,
+    1,
+    1
+  ],
+  "split_feature": 0,
+  "gain": 8,
+  "threshold": 3.5000000000000004,
+  "stdout_bytes": 534,
+  "stdout_sha256": "e5480261f722e14dd795184a890c1e128f28f0966274189f2e7d8afa180123f9",
+  "model_bytes": 3045,
+  "saved_model_sha256": null,
+  "stop_observed": true,
+  "start_commit": "e9762b55ef67d21dec75c3dd1624716633d94281",
+  "scope": "archived-local-LX",
+  "module_sha256": "112c47caff6c1d1b2190e41be42a01a001dacdf2a35b76c2cc95441b834f859f",
+  "booster_model_reload": "same normal scores and same leaf indices in memory",
+  "sites_changed": false
+}
