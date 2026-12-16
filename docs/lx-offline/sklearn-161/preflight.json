@@ -1,0 +1,46 @@
+{
+  "scope": "offline source reconstruction and static preflight only",
+  "guest_count": 0,
+  "hosted": false,
+  "model_accepted": false,
+  "project": {
+    "entry_count": 38,
+    "bytes": 162290,
+    "two_builds_byte_identical": true,
+    "crc_ok": true,
+    "unchanged_base_nb_and_gaussian_nb_bytes": 17244,
+    "unchanged_base_nb_and_gaussian_nb_sha256": "771034ca100fd583dba6b2ebf2a7c4b2490fea2bbc47adc8ed9d93fe0a1bec10"
+  },
+  "dependency": {
+    "entry_count": 51,
+    "bytes": 194430,
+    "crc_ok": true,
+    "overlapping_paths": 0
+  },
+  "native_input_check": {
+    "scope": "sklearn_161_five_helpers",
+    "guest_count": 0,
+    "hosted": false,
+    "source_count": 47,
+    "manifest_sha256": "2457cb12424c6fc147488ab9f91157874545ec609a0aecf1422547b83b709fe9",
+    "recipe_inputs": 312,
+    "builder_sha256": "72ede61a224b5eb4c9ef5089b113260dda5f913ef610f268eee1b8d7945df2d5",
+    "stage": "inputs_only"
+  },
+  "loader_input_check": {
+    "scope": "lx_offline_sklearn_161_weighted_gaussian_nb",
+    "hosted": false,
+    "fuel_cap": 650000000,
+    "project_sha256": "d8695681057c9e2ee4752c458574fd53fef834eb56f2adf89f14450a357216e8",
+    "dependencies_sha256": "40086b84f61d9376eb06cc953872483f3af632257d8e4e0831310b8e981e30b0",
+    "fixed_sha256": "d6a10487464f16399863f188ec3cd9acf2342da1403b5e2ae42fab2d86e0aea7",
+    "expected_stdout_sha256": "503b6466a84eed36be1c659fa06ac807d0622ee4885d49ed777ba27178596569",
+    "stdlib_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+    "loader_sha256": "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83",
+    "runner_sha256": "9645bedf349976533a7bcd8a088a7ed91823a4403bf521a5f8ed055c9fd34c5d",
+    "node": "v24.24.0",
+    "stage": "input_check_only",
+    "native_checked": false,
+    "guest_count": 0
+  }
+}
