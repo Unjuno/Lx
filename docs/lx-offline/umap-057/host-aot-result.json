@@ -1,0 +1,48 @@
+{
+  "scope": "compiled_host_ab",
+  "cython": "3.3.0",
+  "host_python": "3.12",
+  "cc": "GCC 14.2.0",
+  "fp_contract": "off",
+  "runs": [
+    {
+      "exit": 1,
+      "reason": "untyped_mask_overflow"
+    },
+    {
+      "exit": 1,
+      "reason": "array_not_contiguous"
+    },
+    {
+      "exit": 1,
+      "reason": "raw_numpy_scalar_reference_not_equivalent",
+      "max_violating_abs_error": 0.00037003
+    },
+    {
+      "exit": 0,
+      "reason": "explicit_arithmetic_reference"
+    }
+  ],
+  "artifact_sha256": {
+    "_umap_epoch.pyx": "64343a2dfd20c64f6e15d516b6700e0a1a6f2cb93610dce42f4f23cfbf067548",
+    "_umap_epoch.c": "9d5d67a4850c047b3cf41ec75e3b2c1b6888710fffe411b04243baf7633574ae",
+    "_umap_epoch.so": "ead8d831b0045607182f6cc7a6a897eed1827d12166821b68e40b16e6f644222",
+    "ab-typed.py": "c7e5d9f9a2f53baf6cd909de973a14c3b7e829e941f773007489b6547028d179",
+    "result-typed.json": "86775c6d5f07f2f235c9c57c24b7f32f3e885df415d9f0291b14bcd9f7e77e0e"
+  },
+  "layout": {
+    "epochs": 80,
+    "draws": 768,
+    "edges": 1176,
+    "reference_trustworthiness": 0.9497159090909091,
+    "candidate_trustworthiness": 0.9504261363636364,
+    "guest_count": 0,
+    "hosted": false
+  },
+  "clusters": {
+    "cluster_control": "sklearn_1.8.0",
+    "ari": 1,
+    "n_clusters": 3,
+    "n_noise": 0
+  }
+}

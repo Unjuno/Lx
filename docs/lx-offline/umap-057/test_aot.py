@@ -28,6 +28,34 @@ for _ in range(24):
     np.testing.assert_array_equal(state, init)
 
 
+# Independent scalar numeric profile: float32 coordinate differences and squared
+# distance; coefficients and the sum before writing a float32 element are float64.
+import ast as _ast
+class Arithmetic(_ast.NodeTransformer):
+    def visit_AugAssign(self, node):
+        node=self.generic_visit(node)
+        if isinstance(node.target, _ast.Subscript) and getattr(node.target.value,'id',None) in ('current','other'):
+            source=_ast.parse("target[d] = float(target[d]) + 0",mode='exec').body[0]
+            source.targets=[node.target]
+            source.value.left.args[0].value=node.target.value
+            source.value.right=node.value
+            return source
+        return node
+    def visit_BinOp(self, node):
+        node=self.generic_visit(node)
+        if isinstance(node.op,_ast.Mult) and getattr(node.left,'id',None)=='grad_coeff':
+            node.right=_ast.Call(func=_ast.Name(id='float',ctx=_ast.Load()),args=[node.right],keywords=[])
+        return node
+    def visit_Assign(self,node):
+        node=self.generic_visit(node)
+        if len(node.targets)==1 and getattr(node.targets[0],'id',None)=='dist_squared':
+            node.value=_ast.Call(func=_ast.Name(id='float',ctx=_ast.Load()),args=[node.value],keywords=[])
+        return node
+fixed=_ast.parse(extract(root,pins))
+f=next(n for n in fixed.body if isinstance(n,_ast.FunctionDef) and n.name=='_optimize_layout_euclidean_single_epoch')
+typed_reference=dict(kernels)
+exec(compile(_ast.fix_missing_locations(_ast.Module(body=[Arithmetic().visit(f)],type_ignores=[])),'typed_reference','exec'),typed_reference)
+
 def wrap(compare):
     calls = 0
 
@@ -43,14 +71,14 @@ def wrap(compare):
             target_neg, target_pos = nn.copy(), np_.copy()
             controls = (target, target, hi, ti, rows, eps, a, b, expected_state, gamma,
                         dim, move, alpha, pn, target_neg, target_pos, n, dens, *_rest)
-            kernels["_optimize_layout_euclidean_single_epoch"](*controls)
-        epoch(z, hi.astype("int64", copy=False), ti.astype("int64", copy=False),
+            typed_reference["_optimize_layout_euclidean_single_epoch"](*controls)
+        epoch(z, np.ascontiguousarray(hi,dtype="int64"), np.ascontiguousarray(ti,dtype="int64"),
               eps, state, pn, nn, np_, n, a, b, alpha)
         if compare:
             np.testing.assert_array_equal(state, expected_state)
             np.testing.assert_array_equal(nn, target_neg)
             np.testing.assert_array_equal(np_, target_pos)
-            np.testing.assert_allclose(z, target, rtol=2e-5, atol=2e-5)
+            np.testing.assert_array_equal(z, target)
         calls += 1
     return run, lambda: calls
 
@@ -84,3 +112,9 @@ assert trust > .90
 print(json.dumps(dict(epochs=count(),draws=32*24,edges=len(graph[0]),
     reference_trustworthiness=trustworthiness(x.tolist(),control.tolist()),
     candidate_trustworthiness=trust,guest_count=0,hosted=False)))
+
+from sklearn.cluster import HDBSCAN
+from sklearn.metrics import adjusted_rand_score
+labels=HDBSCAN(min_cluster_size=10,min_samples=5,algorithm='brute',n_jobs=1,copy=True).fit(trial).labels_
+print(json.dumps(dict(cluster_control='sklearn_1.8.0', ari=adjusted_rand_score(np.repeat(np.arange(3),32),labels),n_clusters=len(set(labels)-{-1}),n_noise=int(np.sum(labels==-1)))))
+assert len(set(labels)-{-1})==3 and adjusted_rand_score(np.repeat(np.arange(3),32),labels)>.95

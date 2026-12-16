@@ -8,11 +8,11 @@ cimport cython
 
 cdef inline int64_t step(int64_t state, uint64_t mask, int left, int mix, int right) noexcept:
     cdef uint64_t u = <uint64_t>state
-    cdef uint64_t v = (((u << mix) & 0xffffffff) ^ u)
+    cdef uint64_t v = (((u << mix) & (<uint64_t>0xffffffff)) ^ u)
     cdef uint64_t shift = v >> right
     if v >> 63:
-        shift |= (<uint64_t>-1) << (64 - right)
-    return <int64_t>((((u & mask) << left) & 0xffffffff) ^ shift)
+        shift |= (~<uint64_t>0) << (64 - right)
+    return <int64_t>((((u & mask) << left) & (<uint64_t>0xffffffff)) ^ shift)
 
 
 cdef inline int32_t draw(int64_t[:, ::1] rng, Py_ssize_t j) noexcept:
