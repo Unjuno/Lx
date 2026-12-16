@@ -112,6 +112,11 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 - [Weighted sklearn decision tree](lx-offline/sklearn161-weighted-tree/README.md): genuine sklearn 1.6.1 native tree closure, strict private recovery and metering; 141 independent rational Gini, path, class-probability and importance checks on one 4.185-second guest. Synthetic fixture only.
 - [Six reproducible offline entry points](lx-offline/WORKFLOWS.md): numerical, sparse and file recipes with exact terminal links and scope/limit boundaries. This index does not claim hosted availability.
 
+- [OSQP mixed linear rows](lx-offline/osqp-mixed-rows/README.md): original sparse QP, exact bounded authenticated input with equality, active upper and active lower rows. The strict checker correctly rejected an earlier mislabeled producer. Literal-only corrected guest matched the original numerical values and independent rational optimum −17/2 within tolerance.
+- [Recheck an existing sensor PCA result](lx-offline/weighted-sensor-pca/README.md): a standard-library saved-result example reconstructs the precise data-only job, verifies the original terminal and rejects a mutated receipt without starting a new guest.
+- [Pint and uncertainties metrology](lx-offline/pint-uncertainties-metrology/README.md): authentic archived packages, six exact converted SI nominal values and all 36 independently calculated covariance cells, including cancellation of a shared error in a difference. One 3.382-second offline guest, existing historical resource guards only.
+- [LambdaRank 1- vs 4-round ensemble](lx-offline/lightgbm-ranking-preflight/RANK-ENSEMBLE.md): genuine fit and fresh model-only reload with independent tree traversal and unchanged ranks/leaves. NDCG change is for this preregistered synthetic fixture only; no external benchmark or production parity.
+
 These are source, recipes and receipts on GitHub; no hosted Sites rollout is implied.
 
 ## Safe recovery
