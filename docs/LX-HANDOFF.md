@@ -88,6 +88,9 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 - [ASE spin DOS](lx-offline/ase-spin-dos-project/README.md): exact Gaussian density-of-states postprocessing from supplied levels, 27 samples and analytic moments independently checked. One passing 3.237-second guest; an earlier import failure is preserved. No electronic-structure solve.
 - [Streaming sklearn GaussianNB](lx-offline/sklearn161-stream-gnb/README.md): original `partial_fit` on three bounded batch partitions, independent online weighted moments and 117 checks. One 4.117-second offline guest. No arbitrary incremental model claim.
 
+- [SciPy matrix-free LSMR](lx-offline/matrix-free-lsmr/README.md): original numerical kernel for reconstructing a sparse sensor profile from observations and neighboring differences. Four rational references, exact forward/adjoint probes and explicit unanchored/iteration-limit statuses; one 1.648-second offline guest.
+- [LambdaRank inference on new unlabeled queries](lx-offline/lightgbm-ranking-preflight/RANK-INFERENCE.md): authentic prior saved model, independently new synthetic feature data and a verified schema, stable order for score ties, no training. One actual offline run checked two query groups/seven independent scores and ranks. Not an external-benchmark claim or open endpoint.
+
 These are source, recipes and receipts on GitHub; no hosted Sites rollout is implied.
 
 ## Safe recovery
