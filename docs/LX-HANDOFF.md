@@ -151,6 +151,9 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 - [SCS exponential cone](lx-offline/scs-exp-cone/README.md): original direct SCS, one bounded fixed epigraph, independent primal/dual exponential domains and an exact interval oracle for exp(1). One 199.689 ms offline run, residual below 2.45e−9, no arbitrary input.
 - [Weighted LightGBM model portability](lx-offline/lightgbm-ranking-preflight/WEIGHTED-ARTIFACT.md): a separate artifact-producing fit matched the initial weighted model digest; a fresh guest imported the same authenticated 493-byte model with zero training and matched scores, leaves and gain. Model bytes were not published.
 
+- [Diagonal Gaussian mixture](lx-offline/gmm-sklearn161/README.md): genuine scikit-learn 1.6.1, six held-out points and 33 Decimal comparisons, symmetric midpoint posterior and a nuisance-only density shift. Unregularized singular covariance was refused. One 3.502-second offline guest; fixed bounded scope.
+- [Measured spectral moments](lx-offline/spectral-moments/README.md): original SciPy Simpson on six fixed spectra. An independent rational oracle verified band power, centroid and RMS width, and distinguished zero power from a grid with insufficient support. One 2.249-second ordinary offline guest.
+
 These are source, recipes and receipts on GitHub; no hosted Sites rollout is implied.
 
 ## Safe recovery
