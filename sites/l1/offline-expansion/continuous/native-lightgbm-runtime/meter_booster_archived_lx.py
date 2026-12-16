@@ -38,10 +38,17 @@ call([sys.executable,"-B",str(meter),str(w),str(mw)])
 # except for a single charge at every original entry and loop header.
 entries=loops=0
 pending=False
+def unclosed(lines):
+    current=next(lines)
+    for following in lines:
+        yield current.rstrip("\n")
+        current=following
+    final=current.rstrip()
+    assert final.endswith(")")
+    if final[:-1]:
+        yield final[:-1]
 with w.open() as ir, mw.open() as mr:
-    for line in ir:
-        a=line.rstrip("\n")
-        if a==")":break
+    for a in unclosed(ir):
         if pending and not re.fullmatch(r"    \(local [^\n]*\)",a):
             assert next(mr).strip()=="call $l1_spend"
             pending=False

@@ -1,0 +1,92 @@
+{
+  "scope": "archived-local-LX",
+  "profile_sha256": "fd0db2b0d7f2c73729dd7f55e461a1faeb912891ecc075d08ff64d1d9ea5b3ea",
+  "raw_sha256": "e99faf73e56314d15fbd73c683cbbad010f8003db8bc40ed9aaeaf92b3b332ef",
+  "module_sha256": "112c47caff6c1d1b2190e41be42a01a001dacdf2a35b76c2cc95441b834f859f",
+  "manifest_sha256": "71adefc0fa2d6840a78d492316aff313aba608e6f100da34f04358b975dfaade",
+  "module_bytes": 6298631,
+  "limits": {
+    "initial_pages": 19,
+    "max_pages": 1536
+  },
+  "imports": [
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "environ_get",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "environ_sizes_get",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "clock_time_get",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_close",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_fdstat_get",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_fdstat_set_flags",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_prestat_get",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_prestat_dir_name",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_read",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_seek",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_write",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "path_open",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "proc_exit",
+      "kind": "function"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "random_get",
+      "kind": "function"
+    }
+  ],
+  "fixtures_sha256": [
+    "721cb76b2ffbe08629dc14fc4fd038f1acc340922816fbdfe7c3d335fd1956c5",
+    "af7d4cd2cb55a9440744b67323e9f660940d8e990a9c434a1bc18063be3a9184"
+  ],
+  "oracle_sha256": "c5d6cd1e2eb748f90df61b3ef74b1922c86ee59b0262de5fc3bb5334d6b4dba2",
+  "fuel_per_case": 25000000,
+  "status": "admission-only",
+  "guest_started": false
+}

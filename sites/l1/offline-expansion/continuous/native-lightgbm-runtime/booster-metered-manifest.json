@@ -1,0 +1,23 @@
+{
+  "scope": "archived-local-LX",
+  "raw_sha256": "e99faf73e56314d15fbd73c683cbbad010f8003db8bc40ed9aaeaf92b3b332ef",
+  "metered_sha256": "112c47caff6c1d1b2190e41be42a01a001dacdf2a35b76c2cc95441b834f859f",
+  "oracle_sha256": "c5d6cd1e2eb748f90df61b3ef74b1922c86ee59b0262de5fc3bb5334d6b4dba2",
+  "fuel_per_case": 25000000,
+  "imports": [
+    "environ_get",
+    "environ_sizes_get",
+    "clock_time_get",
+    "fd_close",
+    "fd_fdstat_get",
+    "fd_fdstat_set_flags",
+    "fd_prestat_get",
+    "fd_prestat_dir_name",
+    "fd_read",
+    "fd_seek",
+    "fd_write",
+    "path_open",
+    "proc_exit",
+    "random_get"
+  ]
+}
