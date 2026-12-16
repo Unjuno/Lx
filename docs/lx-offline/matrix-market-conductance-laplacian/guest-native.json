@@ -1,0 +1,1 @@
+{"dtype": "int64", "matrix_sha256": "3f95dca8229f46786766425ebad11ea1d6ad4496514df575390d04ff7a6def86", "output": [8, 8, 21, "coordinate", "integer", "general"], "reader": "scipy.io._fast_matrix_market"}
