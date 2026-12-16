@@ -49,3 +49,15 @@ The independent checker requires every variable/row bound, integer constraint, r
 Read-only disassembly of the pinned raw binary identifies the direct callers as SDK libc's local `__wasi_environ_get`, `__wasi_environ_sizes_get`, and `__wasi_path_open` wrappers. SDK `getenv` is used by locale selection and unwind diagnostic logging. `fopen` is called from HiGHS option logging, optional improving-solution output and explicit model/solution I/O. The fixed fixture supplies neither a log filename nor an improving-solution filename and never invokes files; this does not make the imports acceptable.
 
 A candidate can deny these capabilities at the local ABI boundary instead of changing the optimization algorithm: provide local functions that report an empty environment and unconditionally return NOTCAPABLE for path opening, with no forwarding. For any separately reviewed implementation, keep the strict import gate unchanged and require that all three forbidden imports are actually absent after linking. Leave the original validated numerical profile alone. This is a design proposal, not a compiled capability trim or an approved guest.
+
+## Separate deny-only candidate: static admission passed
+
+[`deny_capabilities.c`](deny_capabilities.c) is the only candidate source addition. Compile it separately with the pinned WASI SDK (`--target=wasm32-wasip1 -O2 -std=c17 -Wall -Wextra -Werror`); supply the resulting object alongside the exact fixture object in the strict link command. Use only these extra linker arguments:
+
+```text
+-Wl,--wrap=__wasi_environ_get
+-Wl,--wrap=__wasi_environ_sizes_get
+-Wl,--wrap=__wasi_path_open
+```
+
+The new wrapper returns zero sizes for an empty environment and always returns NOTCAPABLE for path opening. It does not read a path, write an opened descriptor, call the host, or replace the solver. Source-to-IR inspection confirmed those behaviors, with all signatures checked against the exact SDK. The fixture object reproduced byte-for-byte and all genuine HiGHS members remained pinned. The separate [static admission receipt](deny-admission-receipt.json) records 11 WASI imports with all three forbidden imports removed, an explicit 96 MiB memory maximum, and complete entry/loop instrumentation. Existing denied imports remain denied. The raw and metered module both passed Wasm validation. **No guest or numerical execution has been performed for this new candidate.** A later guest needs an exact artifact pin, no preopened directories, no inherited environment, bounded input/output and time/fuel guards. The old rejected candidate remains rejected.
