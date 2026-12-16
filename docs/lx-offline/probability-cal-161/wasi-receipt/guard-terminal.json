@@ -1,0 +1,13 @@
+{
+  "scope": "lx_project_sklearn161_probability_calibration",
+  "remote_intent": "085fc56fb15f6260e540f383891855fc68836b8b",
+  "memory_available_bytes": 6945316864,
+  "scratch_available_bytes": 1820663808,
+  "wasm_sha256": "5d2b525eb6ec60ec7263447df6faa4b29b3d5e954d9b11d55a59bb0bfffa4122",
+  "project_sha256": "878ae27e4ec412c5b4008c9c6988c61da0cadfd773678d19d4119b780c839752",
+  "one_shot": true,
+  "hosted": false,
+  "synthetic": true,
+  "exit_code": 0,
+  "guest_terminal_present": true
+}

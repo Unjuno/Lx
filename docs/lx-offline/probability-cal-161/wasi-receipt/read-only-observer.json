@@ -1,0 +1,16 @@
+{
+  "stage": "read_only_observer_of_saved_guest",
+  "guest_count": 0,
+  "hosted": false,
+  "original": {
+    "train": 8,
+    "calibration": 40,
+    "held_out": 32,
+    "raw_brier": 0.21112133672421052,
+    "adjusted_brier": 0.1875,
+    "prevalence_brier": 0.24125000000000002,
+    "max_abs_error": 2.7755575615628914e-16
+  },
+  "observer_holdout_label_invariance": true,
+  "flipped_label_brier": 0.3958333333333333
+}

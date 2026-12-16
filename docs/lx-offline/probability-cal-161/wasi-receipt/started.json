@@ -1,0 +1,16 @@
+{
+  "scope": "lx_project_sklearn161_probability_calibration",
+  "entry_module": "lx_model",
+  "hosted": false,
+  "fuel_cap": 650000000,
+  "input_sha256": "b4ac0ea20efe528ad638fce29ca1f65cda51b91134b6aabeb1841d3682657712",
+  "project_sha256": "878ae27e4ec412c5b4008c9c6988c61da0cadfd773678d19d4119b780c839752",
+  "project_bytes": 177415,
+  "dependencies_sha256": "99803bfd5f642efb2cf9c1ae5aca4925bb4343d18726683842c14adc8ff34cb0",
+  "fixed_sha256": "0cb03048d8ce4993c9b199e3dc2a7ce7713e8687c1040bc99e1e7845db2fcb32",
+  "stdlib_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+  "loader_sha256": "a457750026b2f1e8cad2ab8f707895e7ea2d267415ec9066a1b9dea940a1bb83",
+  "node": "v24.24.0",
+  "runner_sha256": "fa2cc219787cf72dbda9068dd8ed1b9b229a1e6faabf5e623a7a2dbe58c53e58",
+  "wasm_sha256": "5d2b525eb6ec60ec7263447df6faa4b29b3d5e954d9b11d55a59bb0bfffa4122"
+}
