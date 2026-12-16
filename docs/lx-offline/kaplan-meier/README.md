@@ -8,7 +8,7 @@ From this directory, in a temporary copy with `src` empty, fetch `_survival.py`,
 
 The [independent oracle](oracle.py) counts the risk set and failures directly, computes rational cumulative survival and checks both Greenwood intervals using the standard library's inverse normal CDF. Four cohorts cover same-time events and censoring, all-right-censored observations, same-time final events, and uncensored observations. The tied cohort's survival is exactly 6/7, 4/7, 4/7, 2/7, 2/7. Undefined log-log or terminal confidence bounds retain SciPy's NaN semantics rather than quietly becoming zero. The test also compares finite-time evaluator outputs with the original installed `interp1d` path.
 
-[Receipt](host-reference.json): generated sources passed on host SciPy 1.17.0. No native build, target WASI guest, or Hosted Sites change. No general stats or interpolation compatibility is claimed.
+[Receipt](host-reference.json): generated sources passed on host SciPy 1.17.0. The host check did not build native code or change Sites. No general stats or interpolation compatibility is claimed.
 
 ## Ordinary offline LX job
 
@@ -31,3 +31,7 @@ node "$gate" --scipy-kaplan-meier "$work/runtime/ode.wasm" "$work/km.zip" "$work
 ```
 
 Omitting a durable start ID runs admission only, not a guest. [Preflight](preflight.json) is pinned to the compact public WASI core, 14,968,017-byte overlay `ae5bf1c1…` and 5,138-byte project `d4cd6639…`. The data-only workload returns survival, complements, risk sets, failure counts, step queries and both pointwise 95% Greenwood interval methods. Undefined bounds are represented by JSON `null`, not zero. No extrapolated hazard, left/interval censoring or derived population survival claim is supported.
+
+## Measured offline acceptance
+
+One actual public WASI guest ran SciPy 1.18.1 through the repository MCP route. The [terminal](terminal.json) records 2.262 s and 332,165,320 of 650,000,000 fuel, successful stop, and identical reads of the same job without rerunning. Every risk-set and death count was exact; all four cohorts matched independently checked survival, CDF evaluation and both interval endpoints within 1.111e-16. The tied cohort matched 6/7, 4/7, 4/7, 2/7, 2/7. No changes were made to hosted Sites.
