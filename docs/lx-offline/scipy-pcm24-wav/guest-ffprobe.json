@@ -1,0 +1,18 @@
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "pcm_s32le",
+            "sample_fmt": "s32",
+            "sample_rate": "24000",
+            "channels": 2,
+            "bits_per_sample": 32,
+            "duration_ts": 12
+        }
+    ]
+}

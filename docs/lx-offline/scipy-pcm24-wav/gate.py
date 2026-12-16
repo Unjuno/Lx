@@ -1,0 +1,170 @@
+"""Admit the archived LX pandas+xarray pair; default never compiles/starts a guest."""
+import argparse
+from datetime import datetime,timezone
+from hashlib import sha256
+from io import BytesIO
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+import time
+
+R=Path(__file__).resolve().parent
+PINS = {
+    "oracle.py": "f928ba6ff24bc251f5e46e33174f10ebe8a2fba5253fe3da3b02c178d7847f49",
+    "input.wav": "b5f01ead4eed1285a10e95e07a22649fc8f04045722295c2df7e1206725174cd",
+    "python315.zip": "f70662709806968cf17f65d877165959ad9269e11d9bbd4f35ba38221d1880b5",
+    "project.zip": "da8eab720649e8a2782b1371ca5f8bda61333d8428a589927af42e1b6b565ae0",
+
+
+    "project-bundle.mjs": "27c9bfbfe22248f5bac368a853e7924ed98b7d816acc68bb7e3100df19dfa51e",
+    "transfer-session.mjs": "df5f8296dd6cfb1d898a0faddc00413497af0c0db1ae4b48c09c79cca2714e1e",
+
+
+    "python315-metered.wasm": "b8a646b5fba1e48be1a91c1b3b3708f46ed53431e0f0a2fecb2e0a8750742806",
+    "shim/dist/debug.js": "a91848ee180529e2a60c05dfb9584cad19cd4e1c6f391fdb76a938bcae4c0328",
+    "shim/dist/fd.js": "9e82e1fc1bfd3e3573f64349dc42b4b624ed61d24e5c553f2bb4d041444f166c",
+    "shim/dist/fs_mem.js": "85dbc9e0ee784d9ff8b55452644e00bf7058e32355aab974f8b71d7d85772324",
+    "shim/dist/fs_opfs.js": "4b96aaeb5ac5986cf802cbf22b975c656682d22a38248160c96fc2ded5644869",
+    "shim/dist/index.js": "7e2fd52ee3f728bb0b1d6e449724e0f13e3d586bb25bde6e02a66366175b5605",
+    "shim/dist/strace.js": "ece435d3784d928d02bff4d015b7cb686f8c06de8536ff9f8ebc38a8f403a3be",
+    "shim/dist/wasi.js": "168eb977a826f75ab0c39f9322f78cc58dbd5b233019ad1d6a7e940af8a7c4aa",
+    "shim/dist/wasi_defs.js": "0db0f42ba330749a7b05095ea1fd0ff63fd2b30e84cead30fe4c28359d15f194",
+    "shim/package.json": "4025e157abfadd44037158899001a4ea0407651c2ee9c8a9f51d5c9d0ecf613c",
+    "site-wasi-runtime.mjs": "df1834a2125acb0153d42aa8278964d0d523b5437eb092f30e0c4a4c469b22c0",
+}
+FILES = ("python315-metered.wasm","python315.zip","site-wasi-runtime.mjs","project.zip","project-bundle.mjs","transfer-session.mjs",
+         "shim/package.json","shim/dist/debug.js","shim/dist/fd.js","shim/dist/fs_mem.js","shim/dist/fs_opfs.js",
+         "shim/dist/index.js","shim/dist/strace.js","shim/dist/wasi.js","shim/dist/wasi_defs.js")
+NODE = """
+import {readFileSync as read} from 'node:fs';
+import {createWasiRunner} from './site-wasi-runtime.mjs';
+import {l1ProjectProgram} from './project-bundle.mjs';
+const project = {entry_module:'job',argv:[]};
+const wasm=new WebAssembly.Module(read('python315-metered.wasm'));
+const run=createWasiRunner(wasm,read('python315.zip'));
+const output=run(l1ProjectProgram(project),{fuel:650000000,
+  projectFiles:[{name:'project.zip',data:read('project.zip')}]});
+process.stdout.write(JSON.stringify(output));
+"""
+
+
+def require(ok,label):
+    if not ok:
+        raise ValueError(label)
+
+
+def read(path,cap,pin):
+    require(not path.is_symlink() and path.is_file() and 0<path.stat().st_size<=cap,str(path))
+    data=path.read_bytes()
+    require(sha256(data).hexdigest()==pin,str(path)+" changed")
+    return data
+
+
+def abi(raw):
+    p=BytesIO(raw)
+    require(p.read(8)==bytes.fromhex("0061736d01000000"),"WASM header")
+    def leb():
+        t=0
+        for bits in range(0,35,7):
+            b=p.read(1)[0]
+            t|=(b&127)<<bits
+            if b<128:return t
+        raise ValueError("LEB")
+    imports, exports, memory = set(), {}, None
+    while kind:=p.read(1):
+        length=leb()
+        end=p.tell()+length
+        if kind==bytes([2]):
+            for _ in range(leb()):
+                require(p.read(leb())==b"wasi_snapshot_preview1","import module")
+                label=p.read(leb()).decode("ascii")
+                require(label not in imports and leb()==0,"function import")
+                imports.add(label)
+                leb()
+        elif kind==bytes([5]):
+            memory=[leb(),leb(),leb(),leb()]
+        elif kind==bytes([7]):
+            for _ in range(leb()):
+                name=p.read(leb()).decode("ascii")
+                exports[name]=leb()
+                leb()
+        p.seek(end)
+    require(len(imports)==43 and "fd_renumber" in imports and memory==[1,1,640,1536],"memory and ABI")
+    require([exports.get(n) for n in ("_start","memory","__l1_remaining")]==[0,2,3],"metered exports")
+    require(b"pandas._libs.groupby" in raw and b"numpy._core._multiarray_umath" in raw,"native NumPy on pinned runtime")
+
+
+def load(runtime):
+    inputs={}
+    for name in FILES:
+        cap = 48<<20 if name.endswith(".wasm") else 32<<20 if name=="python315.zip" else 262144
+        inputs[name]=read(runtime/name,cap,PINS[name])
+    for name in ("oracle.py","input.wav"):
+        inputs[name]=read(R/name,65536,PINS[name])
+    abi(inputs["python315-metered.wasm"])
+    loader=inputs["site-wasi-runtime.mjs"]
+    require(loader.count(b"fd_pwrite fd_renumber fd_sync")==1 and b"__l1_remaining" in loader
+            and b"collect(4000)" in loader and b"collect(2000)" in loader,"fixed loader limits")
+    return inputs
+
+
+def journal(path,record):
+    with path.open("x") as stream:
+        json.dump(dict(record,utc=datetime.now(timezone.utc).isoformat()),stream,sort_keys=True,indent=2)
+        stream.write("\n")
+        stream.flush()
+        os.fsync(stream.fileno())
+
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("runtime",type=Path)
+    parser.add_argument("--run",action="store_true")
+    parser.add_argument("--journal",type=Path)
+    args=parser.parse_args()
+    if args.run != (args.journal is not None):
+        parser.error("--run and --journal must be paired")
+    data=load(args.runtime)
+    report=dict(scope="ordinary-lx-scipy-pcm24-stereo-wav",sha256=PINS,
+                runner=sha256(Path(__file__).read_bytes()).hexdigest(),
+                max_memory_mib=96,initial_memory_mib=40,fuel_cap=650000000,stdout_cap=4000,stderr_cap=2000)
+    if not args.run:
+        print(json.dumps(dict(report,state="preflight",instances=0),sort_keys=True))
+        return
+    require(not args.journal.exists() and not args.journal.is_symlink(),"prior journal; do not retry")
+    p=subprocess.run(["node","--version"],capture_output=True,text=True,timeout=5,check=True)
+    require(p.stdout.strip()=="v24.24.0","Node version")
+    args.journal.mkdir()
+    start,end=args.journal/"started.json",args.journal/"terminal.json"
+    with tempfile.TemporaryDirectory() as tmp:
+        root=Path(tmp)
+        for name,body in data.items():
+            destination=root/name
+            destination.parent.mkdir(parents=True,exist_ok=True)
+            with destination.open("xb") as f:f.write(body)
+        journal(start,dict(report,state="pending_or_started"))
+        mark=time.monotonic()
+        p=subprocess.run(["node","--input-type=module","-"],input=NODE,cwd=root,text=True,
+                         capture_output=True,timeout=90,check=True)
+        duration=time.monotonic()-mark
+        result=json.loads(p.stdout)
+        ok=(result["exit_code"]==0 and result["termination"] is None and not p.stderr
+            and not result["stderr"] and 0<result["fuel_used"]<=report["fuel_cap"]
+            and len(result["stdout"].encode())<=report["stdout_cap"])
+        audit=None
+        if ok:
+            q=subprocess.run(["python3","-IB","oracle.py"],cwd=root,text=True,input=result["stdout"],
+                             capture_output=True,timeout=15)
+            ok=q.returncode==0
+            audit=json.loads(q.stdout) if ok else q.stderr[-1200:]
+        receipt=dict(report,**result,state="terminal",instances=1,elapsed_s=duration,verified=ok,
+                     oracle=audit,started_sha256=sha256(start.read_bytes()).hexdigest())
+        journal(end,receipt)
+        print(json.dumps(receipt,sort_keys=True))
+        require(ok,"recorded unsuccessful terminal; do not retry")
+
+
+if __name__=="__main__":
+    main()
