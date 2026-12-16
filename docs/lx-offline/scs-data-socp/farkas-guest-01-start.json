@@ -1,0 +1,32 @@
+{
+  "phase": "START",
+  "attempt": "scs-farkas-pr148-guest01",
+  "time": "2026-12-16T07:02:43.488Z",
+  "source": "b4795c48c148a0bcb2c4f5447bfc2fe98f988727",
+  "native_terminal": "de6767e2e92ff433fcccf5b9e453446cc30b8a0e",
+  "host_test": "C/verifier/JSON/frame 59fd13189d2aebf342e5293589975668d47b14ad71d0313f5a0593dd60bf9f50 b1729b5e80a151a0697d340fdedde4a4723114a56985e6d5f5e9869942fc138f 0a8fde4c915b3226b8b15d18c3f25189079dbcaf9235af5d6ff56cbe69026584 92923e9a054348fb2c907ce7cb8cb66b9f94ac52fbf815a8eabcb99a21ca2842\ntest_exact_witness (__main__.Tests.test_exact_witness) ... ok\ntest_input_shape_unchanged (__main__.Tests.test_input_shape_unchanged) ... ok\ntest_original_feasible_output (__main__.Tests.test_original_feasible_output) ... ok\ntest_wrong_witnesses (__main__.Tests.test_wrong_witnesses) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.002s\n\nOK\n",
+  "preflight": "{\"sha\":\"d8beeaa9e202f59c2e346a784005c9bf750c0cf31e838b147a2f1921afa49282\",\"bytes\":87590,\"imports\":[\"clock_time_get\",\"fd_close\",\"fd_fdstat_get\",\"fd_read\",\"fd_seek\",\"fd_write\",\"proc_exit\"],\"exports\":[{\"name\":\"memory\",\"kind\":\"memory\"},{\"name\":\"_start\",\"kind\":\"function\"}],\"memoryPages\":[2,1536],\"startSection\":false,\"guestInstances\":0}\n64dae1cf5080f3435ed4a06af7a371f9501f4bb459c6af081b28f3a627bf0bf7  l1-runner-poc/ml-wasi-preflight/upstream-src/build/tools/wasmtime-v51.0.0-x86_64-linux/wasmtime\ndata_soc 1787e478f0febb1b31f2f3b646fce822e74b6f216d8768621efba6ca0b8a12fb\nverify_farkas b1729b5e80a151a0697d340fdedde4a4723114a56985e6d5f5e9869942fc138f\nrun_farkas 9dc5330ecd985b2260b1d0c08271c12148d24518875d680876092cb5e674bf54\nPASS canonical 124B private stdin and exact Farkas\nMemAvailable:    4539096 kB\nFilesystem     1M-blocks  Used Available Use% Mounted on\n/dev/vdb           19987 17559      1389  93% /workspace\n",
+  "options": [
+    "-C",
+    "cache=n,parallel-compilation=n",
+    "-W",
+    "fuel=650000000,timeout=20s,max-memory-size=100663296,threads=n,memory64=n,multi-memory=n,shared-memory=n",
+    "-S",
+    "inherit-network=n,allow-ip-name-lookup=n,tcp=n,udp=n,threads=n,inherit-env=n,inherit-stdin=y,preview0=n,max-io-size=2000"
+  ],
+  "wall": 20,
+  "per_stream_bytes": 2000,
+  "expected": {
+    "status": -2,
+    "result": "primal_infeasible",
+    "no_primal": true,
+    "dual": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "b_dot_y": -1
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "phase": "TERMINAL",
+  "time": "2026-12-16T07:01:01.411Z",
+  "start": "ccaa4e15f5f1ce362114b58c7a1bba3c76440a28",
+  "run": {
+    "chunk_id": "f8447a",
+    "wall_time_seconds": 0.397752993,
+    "exit_code": 0,
+    "original_token_count": 105,
+    "output": "/workspace/scratch/ac864d2e1baf/scs-farkas-pr148-native01/solve_data_soc_farkas.c: OK\n/workspace/scratch/ac864d2e1baf/scs-radius-pr133-native01/build/libscsdir.a: OK\n\nreal\t0m0.342s\nuser\t0m0.198s\nsys\t0m0.099s\nd8beeaa9e202f59c2e346a784005c9bf750c0cf31e838b147a2f1921afa49282  /workspace/scratch/ac864d2e1baf/scs-farkas-pr148-native01/farkas.wasm\n87590 /workspace/scratch/ac864d2e1baf/scs-farkas-pr148-native01/farkas.wasm\n"
+  },
+  "static": {
+    "sha": "d8beeaa9e202f59c2e346a784005c9bf750c0cf31e838b147a2f1921afa49282",
+    "bytes": 87590,
+    "imports": [
+      "clock_time_get",
+      "fd_close",
+      "fd_fdstat_get",
+      "fd_read",
+      "fd_seek",
+      "fd_write",
+      "proc_exit"
+    ],
+    "exports": [
+      {
+        "name": "memory",
+        "kind": "memory"
+      },
+      {
+        "name": "_start",
+        "kind": "function"
+      }
+    ],
+    "memoryPages": [
+      2,
+      1536
+    ],
+    "startSection": false,
+    "guestInstances": 0
+  },
+  "audit": "{\"sha\":\"d8beeaa9e202f59c2e346a784005c9bf750c0cf31e838b147a2f1921afa49282\",\"bytes\":87590,\"imports\":[\"clock_time_get\",\"fd_close\",\"fd_fdstat_get\",\"fd_read\",\"fd_seek\",\"fd_write\",\"proc_exit\"],\"exports\":[{\"name\":\"memory\",\"kind\":\"memory\"},{\"name\":\"_start\",\"kind\":\"function\"}],\"memoryPages\":[2,1536],\"startSection\":false,\"guestInstances\":0}\n07046dcbd66d3ab98278b972fc8c213ebf3e2812bd37a9a946501f8cdb1f52ea  scs-farkas-pr148-native01/terminal.log\n9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  scs-farkas-pr148-native01/exit\n",
+  "status": "STATICALLY_ADMITTED_AUTHENTICATED_STDIN_ONLY",
+  "guest_instances": 0
+}
