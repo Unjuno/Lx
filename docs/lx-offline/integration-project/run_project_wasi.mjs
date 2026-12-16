@@ -76,7 +76,7 @@ assert.deepEqual(submit,{project_id:expectedProject,request_id:requestID,entry_m
 assert.deepEqual(upload,{expected_sha256:expectedProject,base64:project.toString('base64')});
 for(const file of ['accepted.json','result.json'])assert.throws(()=>fs.lstatSync(path.join(dir,file)),{code:'ENOENT'});
 const pythonTool=fileURLToPath(new URL(gaussian?'../gaussian-uncertainty/project_tool.py':'project_tool.py',import.meta.url));
-assert.equal(gitBlob(pythonTool),gaussian?'2172e60910ff769f06af8bc624d6671bc63c4fb0':'b456e389514c9bd4fb0e2dc9f584da509be81400','certifier code pin');
+assert.equal(gitBlob(pythonTool),gaussian?'d51d25600314f2b1c46cad842cee94c93d509b15':'b456e389514c9bd4fb0e2dc9f584da509be81400','certifier code pin');
 
 // Compiling admits format and import checks without creating or running an instance.
 function leb(b,i){let n=0;for(let k=0;k<5;k++){assert.ok(i<b.length);const c=b[i++];n+=(c&127)*2**(7*k);if(c<128){assert.ok(n<=0xffffffff);return[n,i]}}throw Error('bad uleb')}

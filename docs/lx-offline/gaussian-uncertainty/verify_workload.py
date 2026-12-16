@@ -12,6 +12,19 @@ def references(case, dps):
     import mpmath as mp
     with mp.workdps(dps):
         a,b,rho=(mp.mpf(str(case[k])) for k in ("a","b","rho"))
+        pa=mp.erfc(a/mp.sqrt(2))/2
+        pb=mp.erfc(b/mp.sqrt(2))/2
+        if a+b<=mp.mpf("0.1"):
+            # The joint probability here exceeds 0.0318 by the lowest-rho
+            # orthant bound minus the mass of the two threshold strips.
+            # Starting at independence is therefore well-conditioned and
+            # avoids the thin boundary layer next to correlation -1.
+            def density(r):
+                scale=1-r*r
+                return mp.exp(-(a*a-2*r*a*b+b*b)/(2*scale))/(2*mp.pi*mp.sqrt(scale))
+            change=mp.quad(density,[0,rho/2,rho],method="gauss-legendre",maxdegree=9) if rho else 0
+            joint=pa*pb+change
+            return joint,pa+pb-joint,pa,pb
         left=(a+b)**2/8
         right=(a-b)**2/8
         end=mp.sqrt((1+rho)/(1-rho))
@@ -35,8 +48,6 @@ def references(case, dps):
         integral=mp.quad(lambda t: mp.exp(log_kernel(t)-pivot),sorted(knots),
                          method="gauss-legendre",maxdegree=9)
         joint=mp.exp(pivot)*integral/mp.pi
-        pa=mp.erfc(a/mp.sqrt(2))/2
-        pb=mp.erfc(b/mp.sqrt(2))/2
         return joint,pa+pb-joint,pa,pb
 
 

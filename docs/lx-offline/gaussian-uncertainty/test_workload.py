@@ -41,6 +41,11 @@ class RiskTests(unittest.TestCase):
                                solve(0.25,4.75,0.9)["log_joint_probability"], 10)
         self.assertGreater(solve(2,3,0.65)["joint_probability"],solve(2,3,-0.65)["joint_probability"])
 
+    def test_near_zero_threshold_oracle(self):
+        cases = self.read(self.dataset(0,1e-16,1e-12))
+        cert = self.verify(cases, self.solve(cases))
+        self.assertLess(float(cert["cases"][0]["relative_joint_error"]), 2e-9)
+
     def test_oracle_rejects_manipulated_result(self):
         cases = self.read(self.dataset(-0.65))
         result = self.solve(cases)

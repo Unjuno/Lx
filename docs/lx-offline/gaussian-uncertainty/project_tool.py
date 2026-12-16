@@ -11,6 +11,6 @@ scope = {"__name__": "lx_shared_project_tool", "__file__": str(compiler)}
 exec(compile(code, str(compiler), "exec"), scope)
 scope.update(PARAM=root,
              MODEL_SHA="9ad8593c541e5eaca76b7b4bc77c3ceaae86a8ff8d3cc335d68d6f2e54a77126",
-             ORACLE_SHA="8992883a06ad1a59828611cdeb3fd4018d6d60e162792bd9217b281758082eaf")
+             ORACLE_SHA="29abd655a2c0da4b5cfa35f5fa34666d9c4215e31208c36d1189021b5200ab3a")
 if __name__ == "__main__":
     scope["main"]()
