@@ -1,0 +1,14 @@
+{
+  "independent": {
+    "cells_checked": 100,
+    "heldout_rows": 5,
+    "independent": "fraction_linear_percentiles",
+    "indicator_columns": [
+      0,
+      1
+    ],
+    "max_abs_error": 1.0658141036401503e-14,
+    "train_rows": 7
+  },
+  "terminal_sha256": "78d0a1ec2f97c2712549cf6356d2604f18c95c7b5a92902d5565bd99fb6982a4"
+}
