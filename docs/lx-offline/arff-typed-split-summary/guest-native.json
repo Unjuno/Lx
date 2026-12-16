@@ -1,0 +1,1 @@
+{"count": [1, 3, 0, 2, 3, 1, 1, 1], "parser": "scipy.io.arff._arffread", "sha256": "87f6ace5c89923e1bbe49d6e33142e97fbb9e343973a316348aa9e68d095a343", "total": [null, 0, null, 5, 7, null, 0, -1], "types": ["nominal", "nominal", "numeric", "numeric", "numeric", "numeric", "numeric"]}
