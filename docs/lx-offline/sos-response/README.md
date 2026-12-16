@@ -13,7 +13,7 @@ python3 -IB build_sos.py src host/scipy/signal
 python3 -B host_sos.py
 ```
 
-The host uses SciPy 1.17.0, NumPy and mpmath. A host-only shim aliases the older location of the vendored Array API helper; the target recipe uses the original import path. Five unsupported/unstable cases are checked for refusal. No native build, WASI guest, or hosted change.
+The host uses SciPy 1.17.0, NumPy and mpmath. A host-only shim aliases the older location of the vendored Array API helper; the target recipe uses the original import path. Five unsupported/unstable cases are checked for refusal. The host check does not use the target WASI runtime.
 
 ## Ordinary offline LX job
 
@@ -34,3 +34,7 @@ node "$gate" --scipy-sos-response "$work/runtime/ode.wasm" "$work/sos.zip" "$wor
 ```
 
 The last command is [zero-instance admission](preflight.json). The data-only project supports at most five bounded stable cascades and 48 total frequency points. It reports frequency and both signed components of the response. The [independent project oracle](verify_workload.py) validates the complex values and saves separate absolute errors for real and imaginary components, plus analytic pole radii. Stability and input refusals remain in the host test. The selected polynomial branch does not call FFT.
+
+## Measured offline acceptance
+
+One actual public WASI guest used original SciPy 1.18.1 through repository MCP. The [terminal](terminal.json) records 2.272 s and 278,755,357 of 650,000,000 fuel, normal observed stop, and two identical reads of the same job. The independent 80-digit reference certified both signed components at all 45 frequencies. The repeated near-unit pole (radius 0.99609375) had worst real error 6.817e-13 and imaginary error 3.460e-12; ordinary cascade variants had worst complex error 4.475e-16. Reciprocal gain, section order and sampling-rate scaling agreed for this fixture. No replay or hosted Sites changes.
