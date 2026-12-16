@@ -1,0 +1,84 @@
+{
+  "scope": "verified actual saved WASI result materialized host-only; no replay",
+  "numpy_readback": {
+    "dtype": "<f8",
+    "shape": [
+      3
+    ],
+    "files": 5
+  },
+  "certificate": {
+    "cases": [
+      {
+        "expected_failure_probability": 0.4269672784187338,
+        "id": "repairable-two-stage",
+        "max_probability_error": 1.9760686760071381e-16,
+        "mean_exact_hours": "5",
+        "mean_relative_error": 0,
+        "output_npy_sha256": "3fbec3bcd0f93f6609df7ed42d8f369d4999ae895831122c09973aecdbe993af",
+        "poisson_tail_bound": 4.661322926748323e-63,
+        "status": "solved"
+      },
+      {
+        "expected_failure_probability": 0.6151250519203971,
+        "id": "three-stage",
+        "max_probability_error": 3.318104141914909e-16,
+        "mean_exact_hours": "6",
+        "mean_relative_error": 0,
+        "output_npy_sha256": "36573929999c6d06dd1b747b8ebb69aa17cc6a5c81529dc7f22cd6278ce65f27",
+        "poisson_tail_bound": 5.553272450195068e-63,
+        "status": "solved"
+      },
+      {
+        "expected_failure_probability": 0,
+        "id": "exact-time-zero",
+        "max_probability_error": 0,
+        "mean_exact_hours": "5",
+        "mean_relative_error": 0,
+        "output_npy_sha256": "938fdeb4891dc33c7a313207c0d99825ab4940e292a595c3391a22bad54d36f9",
+        "poisson_tail_bound": 0,
+        "status": "solved"
+      },
+      {
+        "expected_failure_probability": 0.00009835232632193411,
+        "id": "short-horizon",
+        "max_probability_error": 3.411067864988447e-17,
+        "mean_exact_hours": "5",
+        "mean_relative_error": 0,
+        "output_npy_sha256": "695f1b97ce3ce4e800d121ea04b4b99da6820c7f46f602fe63065d195d5e3a1a",
+        "poisson_tail_bound": 5.30711200085244e-64,
+        "status": "solved"
+      },
+      {
+        "expected_failure_probability": 0,
+        "id": "failure-blocked",
+        "max_probability_error": 0,
+        "mean_exact_hours": null,
+        "mean_relative_error": null,
+        "output_npy_sha256": null,
+        "poisson_tail_bound": 0,
+        "status": "failure-unreachable"
+      },
+      {
+        "expected_failure_probability": 0.7652771989546393,
+        "id": "rate-time-bound",
+        "max_probability_error": 4.469855065749213e-16,
+        "mean_exact_hours": "17/8",
+        "mean_relative_error": 1.8823529411764706e-16,
+        "output_npy_sha256": "45800c9e23c9ee88a7225ac192af94f928f4c0afdbc40176ceb0bb8c6c0396e7",
+        "poisson_tail_bound": 7.583532111731216e-63,
+        "status": "solved"
+      }
+    ],
+    "numpy": "2.5.4",
+    "scipy": "1.18.1"
+  },
+  "fields": {
+    "exact-time-zero": "938fdeb4891dc33c7a313207c0d99825ab4940e292a595c3391a22bad54d36f9",
+    "rate-time-bound": "45800c9e23c9ee88a7225ac192af94f928f4c0afdbc40176ceb0bb8c6c0396e7",
+    "repairable-two-stage": "3fbec3bcd0f93f6609df7ed42d8f369d4999ae895831122c09973aecdbe993af",
+    "short-horizon": "695f1b97ce3ce4e800d121ea04b4b99da6820c7f46f602fe63065d195d5e3a1a",
+    "three-stage": "36573929999c6d06dd1b747b8ebb69aa17cc6a5c81529dc7f22cd6278ce65f27"
+  },
+  "job_id": "06355605fa704f4580a299f270977eb2"
+}
