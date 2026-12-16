@@ -107,6 +107,11 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 - [scikit-fem plane-strain patch](lx-offline/skfem-elastic-patch/README.md): original vector elasticity in an ordinary 119-entry source dependency bundle under the existing limit; complete 9-node and 8-element independent checks and exact strain energy 367/80000. One 3.291-second guest. Source version bound by exact wheel/hash rather than undocumented metadata injection.
 - [NetworkX GraphML](lx-offline/networkx-graphml-sensor-routing/README.md): authentic graph reader, writer and Dijkstra with parallel edges, disabilities and zero delays preserved. Independent Bellman–Ford and unchanged native reader agreed on one 3.333-second offline run; explicit boolean text normalizer only.
 
+- [Weighted sensor PCA](lx-offline/weighted-sensor-pca/README.md): original NumPy eigensolver on three-channel weighted moments; four independent cases, absent dominant direction for tied or constant data and verified rank-one behavior. One 1.501-second offline guest.
+- [Mixed-traction scikit-fem](lx-offline/skfem-mixed-traction/README.md): two scoped meshes and all 34 node vectors verified against independent rational assembly. Observed mesh refinement decreased error on this manufactured solution only. One 3.033-second offline guest.
+- [Weighted sklearn decision tree](lx-offline/sklearn161-weighted-tree/README.md): genuine sklearn 1.6.1 native tree closure, strict private recovery and metering; 141 independent rational Gini, path, class-probability and importance checks on one 4.185-second guest. Synthetic fixture only.
+- [Six reproducible offline entry points](lx-offline/WORKFLOWS.md): numerical, sparse and file recipes with exact terminal links and scope/limit boundaries. This index does not claim hosted availability.
+
 These are source, recipes and receipts on GitHub; no hosted Sites rollout is implied.
 
 ## Safe recovery
