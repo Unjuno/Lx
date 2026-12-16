@@ -13,7 +13,7 @@ python3 -IB build_fir.py src sos_builder.py fhost/scipy/signal
 python3 -B host_fir.py
 ```
 
-[Host receipt](host-reference.json) is SciPy 1.17.0 plus the exact recovered upstream source functions. The host-only vendor alias does not change the numerical algorithm. No native build, target WASI guest or Hosted Sites changes.
+[Host receipt](host-reference.json) is SciPy 1.17.0 plus the exact recovered upstream source functions. The host-only vendor alias does not change the numerical algorithm. The host check is distinct from the target measurement below.
 
 ## Ordinary offline LX job
 
@@ -35,3 +35,7 @@ node "$gate" --scipy-fir-filter "$work/runtime/ode.wasm" "$work/fir.zip" "$work/
 ```
 
 Omitting a durable START ID performs [zero-instance admission](preflight.json). The data-only workload compares the unbroken FIR output and final state with the concatenated chunks and their individual boundary states. The 80-digit DTFT reference uses normalized FIR taps independently of the result, and checks both the actual impulse and the recovered SOS frequency response. The data-only job bounds the number of taps, samples and reported states. It accepts only scalar denominators; IIR is unsupported.
+
+## Measured offline acceptance
+
+One actual public WASI guest ran the original SciPy 1.18.1 FIR kernel through repository MCP. The [terminal](terminal.json) records 2.213 s and 279,208,029 of 650,000,000 fuel, one observed normal stop and two identical reads of the saved job. All samples and intermediate/ending states in the four fixtures matched the rational oracle exactly. All six SOS cross-checks matched the independently derived 80-digit DTFT within 1.395e-16. IIR remains unsupported. No replay or hosted Sites changes.
