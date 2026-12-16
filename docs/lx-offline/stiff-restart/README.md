@@ -19,3 +19,5 @@ The first real offline WASI project [saved its state at t=2.8](terminal-a.json).
 The [guest-free pair verification](pair-verification.json) certifies both receipts, binds B to A's actual saved checkpoint and compares B against an uninterrupted analytic trajectory from the original initial state. Maximum absolute error was 7.74e−8. Separately, host split versus uninterrupted BDF differed by at most 8.08e−8. These are numerical, not bitwise, comparisons.
 
 A used 438,262,163 fuel in 3.304 s; B used 435,042,950 fuel in 4.204 s, each under a 650M fuel and 96 MiB configured memory cap. No hosted Site was changed or tested.
+
+For a third or later segment, use the [receipt-bound continuation contract](CONTINUATION.md). It derives the next checkpoint from the certified predecessor's returned trajectory endpoint, not from its consumed-checkpoint digest. The no-guest tests already prepare a third segment from B and refuse mismatched predecessor receipts. Only A→B has been run in WASI; a third guest, replay of B, and byte-identical continuation of BDF's internal solver history are not implied.
