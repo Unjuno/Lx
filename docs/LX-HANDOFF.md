@@ -166,6 +166,12 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 - [LightGBM frequency compression](lx-offline/lightgbm-ranking-preflight/FREQUENCY-COMPRESSION.md): six frequency-weighted unique rows and 20 duplicates produced identical scores, leaves and gain on one fixed shallow-regression fixture. Fourfold weights gave fourfold gain; not a guarantee across binning, objectives or leaf-count choices.
 - [Typed median-to-PLS pipeline](lx-offline/typed-pls-sklearn161/README.md): original scikit-learn imputer and calibration in one held-out pipeline. One offline guest matched 60 independent numeric checks and six schema refusals, with fitted artifacts invariant under held-out-only changes. Custom data still requires separate admission.
 
+- [Mixed SCS risk and cost](lx-offline/scs-mixed-risk-cost/README.md): original SOC and exponential cones share a budget and allocation cap; exact optimum 6, independent cone/KKT certificate within 4.32e−10. One bounded fixed standalone offline run.
+- [Typed Darcy flow](lx-offline/typed-darcy-column/README.md): int16 NPY input, original SciPy banded solve, four typed float64 fields recovered from the same saved ordinary LX job. Exact independent rational flow and balance checks also distinguish two no-field island cases. No output payload tracked.
+- [LightGBM missingness-shift canary](lx-offline/lightgbm-ranking-preflight/MISSINGNESS-SHIFT-CANARY.md): synthetic aggregate AUC 3/4 fails to reveal a shifted cohort AUC 0 versus stable AUC 1. Independently checked with tie-aware ranks in one bounded offline guest. Not a production finding or general fairness claim.
+- [ASE Cube conservative reduction](lx-offline/ase-cube-conservative-coarsening/README.md): genuine direct Cube reader, bounded writer, exact integrated density 357/16 and matching triclinic cell and atoms. Two failed starts are retained; one corrected run passed and a stock ASE reader verified the saved bytes without replay.
+- [SymPy CAD spline](lx-offline/sympy-cad-spline/README.md): genuine cubic B-spline positions/tangents and rational verification of continuity from either side of two interior knots. Five samples and explicit invalid input refusals in one ordinary offline job.
+
 These are source, recipes and receipts on GitHub; no hosted Sites rollout is implied.
 
 ## Safe recovery
