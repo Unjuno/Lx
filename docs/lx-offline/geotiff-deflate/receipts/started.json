@@ -1,0 +1,22 @@
+{
+  "archive": "ed91adfd37beb88864d5f6864959e85c33d423a8b3f1378bbbdddf2d86eada2f",
+  "fuel_cap": 650000000,
+  "initial_memory_mib": 40,
+  "input_mode": "pinned-v35-tar",
+  "max_memory_mib": 96,
+  "runner": "8e4a780f6d750343534c06b68fcc8402207ed811781c75fc2316b8d2d0cd4ad3",
+  "scope": "offline-geotiff-deflate-grid",
+  "sha256": {
+    "dependencies.zip": "2cc527a3435347d125d1c6ad93a5914d3ec6fc17030520ffd452b66ec29c5080",
+    "oracle.py": "f61cd3e250695e6a58a4efa98e30ef16a41710a19a74f1179d62dd5f2f5ccb82",
+    "probe.py": "2402d303dbb7cb31cf8e6250d3435ccea25b56668552d5eca5924e106cd0a6d4",
+    "project.zip": "b7695fceef36c6c08e70b334fd1d30dbb8ace9976aa6d5b10dab29bbb3430b92",
+    "python315-metered.wasm": "fc6351db24627f44399f1565612c1ee4438c9241468026a4c73372dfb347a096",
+    "python315.zip": "ecb7536bb21eaab4a11e80769e33ee4a91b891d0a6e666db33e51cfadb02f1db",
+    "site-wasi-runtime.mjs": "d000e0e974afead7125cbe76add16d98d147260ebcd7d2fd5c8b19a30ee4dbe9"
+  },
+  "state": "pending_or_started",
+  "stderr_cap": 2000,
+  "stdout_cap": 4000,
+  "utc": "2026-12-16T01:43:04.653637+00:00"
+}
