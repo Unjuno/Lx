@@ -66,6 +66,10 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 - [Typed compressed NPZ](lx-offline/numpy-typed-npz-observations/README.md): NumPy numeric data with pickle disabled; independently verified mixed endianness, Unicode, units, timestamp order and real zero versus missing or absent in one 1.819-second guest.
 - [SciPy FIR](lx-offline/fir-filter/README.md): original scalar-denominator filtering; samples and every chunk boundary state tested exactly in one 2.213-second guest, plus six frequency cross-checks. No IIR claim.
 
+- [ASE EMT Cu shear](lx-offline/ase-copper-emt-shear-project/README.md): zero and two signed strain scales in one 2.699-second offline guest, independently checked. Energy and stress yield approximately 89.90 GPa for this EMT model, not an empirical Cu measurement.
+- [sklearn PCA with whitening](lx-offline/sklearn161-pca-covariance/README.md): genuine covariance-eigh fit and held-out transform/inverse; 110 independent checks, including unit covariance on training projections and held-out residuals. One 3.536-second offline guest.
+- [LightGBM LambdaRank](lx-offline/lightgbm-ranking-preflight/RANK-GUEST.md): genuine serial ranking on the identical 24 rows with different query groups; independently verified ranking reversal and held-out NDCG. A separate read-only model-reload guest reproduced scores, leaves and model digests without training. This is a bounded synthetic workflow, not arbitrary ranking input, a performance estimate, or hosted support.
+
 These are source, recipes and receipts on GitHub; no hosted Sites rollout is implied.
 
 ## Safe recovery
