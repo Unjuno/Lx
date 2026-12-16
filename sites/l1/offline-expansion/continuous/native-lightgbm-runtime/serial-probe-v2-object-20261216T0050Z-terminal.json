@@ -1,0 +1,51 @@
+{
+  "attempt_id": "lgbm-serial-v2-20261216T0050Z",
+  "scope": "Pinned LightGBM 4.6.0 upstream serial-training probe, wasm32-wasip1 relocatable object only",
+  "start_commit": "0a5aaee68aee41b08e1cbaab6f671cb599c01f8a",
+  "recipe_commit": "319c029e2ae0e625caa4dec6509e4ee9242c3dc5",
+  "recipe_sha256": "f1ad637437487735ac4270d0e68cf2387873b67c060466e45c4ff61cfeecd4d9",
+  "source_sha256": "cb1c59720eb569389c0ba74d14f52351b573af489f230032a1c9f314f8bab7fe",
+  "sdk_sha256": "b761e3a0721dbae9c09a0059e5fdb2bf917d1b4a8a7b430fb3b5aafb0984b2c4",
+  "probe_sha256": "beac15216089f0ace0067d62a3db66fcfb8fa5afd4f7f811c0b75edc1c8e7cae",
+  "compiler_sha256": "061f88b9f4c48f3742434c2513d5038ab7fa4dc27abff5cb13b5eaedcb51d6ea",
+  "inspector_sha256": "54cfa94e7cbf1e4c13b7be58c4df63c7d1981f69898187f9e289e44ce8f135f0",
+  "local_started_sha256": "6ff1c5b9289c635e601344d8b9ef612450aac3c11803768c83f03d823a937f98",
+  "local_terminal_sha256": "eb02d0e539c8299c129f8bd3453c37f8b7d8262739e8ac7a69378218e1b8790f",
+  "compiler_runs": 1,
+  "compiler_exit": 0,
+  "compiler_stdout_bytes": 0,
+  "compiler_stderr_bytes": 0,
+  "recipe_exit": 1,
+  "recipe_wall_seconds_including_unpack": 23.935,
+  "pinned_gate_error": "missing or duplicate reloc.DATA",
+  "comprehensive_gate_pass": false,
+  "object": {
+    "bytes": 11988,
+    "sha256": "5d8beec42aabff7ae8a5ba11dbc2c1dd9cc30831b6546b8bc68d09a240487fee",
+    "wasm_version": 1,
+    "linking_metadata_version": 2,
+    "code_relocations": 161,
+    "reloc_code_target_section_id": 10,
+    "data_section_bytes": 622,
+    "reloc_data_section_present": false
+  },
+  "read_only_undefined_check": {
+    "observed_count": 15,
+    "required_seen": 9,
+    "sha256": "7678b36bbd0e4e571284d602c963d50669ce9d1f89b929a8023017a6b2150137",
+    "required": [
+      "LGBM_DatasetCreateFromMat",
+      "LGBM_DatasetFree",
+      "LGBM_DatasetSetField",
+      "LightGBM::SerialTreeLearner::Init",
+      "LightGBM::SerialTreeLearner::Train",
+      "LightGBM::SerialTreeLearner constructor",
+      "LightGBM::SerialTreeLearner destructor",
+      "LightGBM::Config::Set",
+      "LightGBM::Config::Str2Map"
+    ]
+  },
+  "interpretation": "Object generation succeeded and read-only metadata/symbol checks independently identify the training probe. The exact published v2 gate did not pass. A data section is present without reloc.DATA; absence alone does not show malformed data. No retry or flag changes were made.",
+  "link_or_guest": false,
+  "sites_changed": false
+}
