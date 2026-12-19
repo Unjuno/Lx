@@ -31,14 +31,23 @@ does not submit or contact LX.
 
 ## Measured evidence and remaining gate
 
-[Local evidence](local-evidence.json) records the exact packaged-entry native
-smoke and two pinned archive inventories. The compact v38 integration ZIP
-and the original untrimmed v38 donor ZIP both lack pandas. Runtime admission
-therefore stopped before starting any guest; neither archive proves this
-two-operation workload. A separate [historical v41 smoke](../../../recovery/smoke-v41.mjs)
-covers pandas 3.1.0 CSV/groupby plus older NumPy/SciPy operations, but is not
-the exact fixture here and is not the current L1. A pandas-bearing candidate
-must be pinned and run before calling this guest verified.
+[Local evidence](local-evidence.json) separates three results:
+
+- The exact packaged entry passed on native Python with a simulated mount.
+- Neither the compact nor the full public v38 ZIP contains pandas. Admission
+  stopped before starting a guest in both cases.
+- One metered **public v59 WASI guest**, using the repository project launcher
+  and the same fixed ZIP, returned both original calculations. The independent
+  oracle confirmed the approximate solution [2, 3] (maximum absolute error
+  1e−15) and exact sums {"a":3,"b":4}. The guest returned normally in 2.672 s,
+  using 437,136,935 of 650,000,000 fuel, with exit 0, empty stderr and 384 bytes
+  of stdout. The evidence pins the WASM, decoded ZIP, loader, entry, input,
+  launch source and output hash.
+
+The v59 Python archive digest matches the v71 capability declaration; that
+does not attest the live v71 deployment or its loaded artifact. The public
+v59 test did not use the hosted Worker, authenticated MCP, receipt recovery,
+archival retention or any expiry policy.
 
 ## Before a hosted attempt
 

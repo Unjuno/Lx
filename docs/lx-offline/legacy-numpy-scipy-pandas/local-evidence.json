@@ -31,6 +31,77 @@
     "stdout_bytes": 384,
     "stdout_sha256": "c4fb8ac6befb04574cc68b918620e942bcc117c62b868169f5c4e01d2e737b0e"
   },
+  "public_v59_local": {
+    "certificate": {
+      "artifacts": {
+        "font_data": "4e7ca73111eb681e91889c923f5d646ea33d91a7356d8c3564e24522eadb8776",
+        "gzip_descriptor": "4b752497c8f6c7a2cb74791a9907d722a6f1a3c9cb6f38c996893653cd04405e",
+        "loader": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5",
+        "restore_attestation_sha256": "d7159049b12528767cfc096756f433a913682257f1f99e1372a8958c8b7f0984",
+        "wasm": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652",
+        "zip": "7e70ecf12328a7f7026fee3695ececf596727f310254aef23573efcae9fb1ea3"
+      },
+      "fuel": 650000000,
+      "fuel_used": 437136935,
+      "guest_ms": 2671.699204,
+      "independent_numerical_oracle": {
+        "absolute_error": "1/1000000000000000",
+        "case_id": "numpy-scipy-pandas",
+        "expected_group_sums": {
+          "a": 3,
+          "b": 4
+        },
+        "expected_solution": [
+          "2",
+          "3"
+        ],
+        "input_sha256": "c3cb58b3f8db4cdd00280a6448ed94600283f376c11e4dbccc024e7654b120ed",
+        "max_abs_residual": "13/5000000000000000",
+        "reported_versions": {
+          "numpy": "2.5.4",
+          "pandas": "3.1.0",
+          "scipy": "1.18.1"
+        }
+      },
+      "instances": 1,
+      "project_id": "0666e8abfd6e47612e336355d1ae6687899b5bd1c572d9a3f7ab9f1e9b1df4a2",
+      "schema": "lx.legacy-v59-private-workspace-check/v1",
+      "scope": "genuine public v59 guest and repository project program, local only; not hosted or retained",
+      "source_sha256": "d601237e12a652d6c0e2cd9d7b77e7e1c2b569ec493ece7af867d9cc3e4b2946",
+      "state": "certified-public-v59-local",
+      "stderr_cap": 2000,
+      "stdout_bytes": 384,
+      "stdout_cap": 4000,
+      "stdout_sha256": "028b3221c8bd8f81ee4dde584c0421f720cfde4e3ca3a928ed13ef2319ec93c1",
+      "utc": "2026-12-19T05:22:57.486Z",
+      "zip_package_inventory": {
+        "numpy/": 181,
+        "pandas/": 297,
+        "pandas/core/groupby/": 9,
+        "scipy/linalg/": 36
+      }
+    },
+    "entry_module": "lx_integration_entry",
+    "entry_sha256": "513ed9305222953c94c9fc324135dc95c5bd529ebe496385481054c6d63552b7",
+    "finished_utc": "2026-12-19T05:23:00.202Z",
+    "independent_oracle_sha256": "ce58e035a15bade075620c50be938ef49da6d7a617c1dbdbcd4e5fc070a6d5be",
+    "local_guest_returned_normally": true,
+    "not_covered": [
+      "signed-in hosted execution",
+      "hosted receipt or repeat result retrieval",
+      "live v71 artifact attestation",
+      "production retention",
+      "all legacy libraries"
+    ],
+    "scope": "Same fixed original Linux dense SciPy solve and pandas grouped sum through the repository project launcher on one local metered WASI guest.",
+    "terminal": {
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stdout": "{\"cases\": [{\"groups\": {\"a\": 3, \"b\": 4}, \"id\": \"numpy-scipy-pandas\", \"solution\": [2.000000000000001, 2.9999999999999996]}], \"input_sha256\": \"c3cb58b3f8db4cdd00280a6448ed94600283f376c11e4dbccc024e7654b120ed\", \"kernels\": {\"groupby\": \"pandas.DataFrame.groupby.sum\", \"solve\": \"scipy.linalg.solve\"}, \"numpy\": \"2.5.4\", \"outcome\": \"passed\", \"pandas\": \"3.1.0\", \"schema\": 1, \"scipy\": \"1.18.1\"}\n",
+      "termination": null
+    },
+    "workload_sha256": "5ca3858f395e18606c15646c76ab934367d74d48f09bcc774c3667ecf87f508e"
+  },
   "public_wasi_archive_inventory": [
     {
       "entries": 1988,
@@ -60,7 +131,7 @@
     }
   ],
   "schema": "lx.legacy-fixed-case-preparation/v1",
-  "scope": "isolated change and intrinsic local checks only; no Sites execution, storage, deployment, or CI",
+  "scope": "isolated preparation and local checks, including one public v59 WASI guest; no hosted execution, storage, deployment, or CI",
   "source_fixture": {
     "case": "numpy-scipy-pandas",
     "commit": "eb36f74e482edd41fbb5911754a28160037a12a3",
