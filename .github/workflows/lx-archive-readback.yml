@@ -30,6 +30,13 @@ on:
       - 'recovery/v59/source/fixtures/site-wasi/runtime-archive.json'
       - 'docs/lx-offline/legacy-control-step/**'
       - 'docs/lx-offline/legacy-operation-ledger/**'
+      - 'docs/lx-offline/legacy-base-files/**'
+      - 'docs/lx-offline/legacy-expected-failure/**'
+      - 'research-runner.mjs'
+      - 'numeric.mjs'
+      - 'l1-script.mjs'
+      - 'multipart-probe.mjs'
+      - 'runner-diagnostics.mjs'
 permissions:
   contents: read
 jobs:
@@ -54,6 +61,10 @@ jobs:
       - name: Test native dependency rules without captured sources
         run: python3 -B -m unittest discover -s docs/lx-offline/legacy-native-api-closure -p test_audit.py -v
 
+      - name: Verify base dispatcher and saved expected-failure evidence
+        run: |
+          node --test docs/lx-offline/legacy-base-files/suite.test.mjs
+          python3 -IB docs/lx-offline/legacy-expected-failure/verify_saved.py
       - name: Prove fixed LX Project archive readback without Sites
         shell: bash
         run: |
@@ -67,6 +78,7 @@ jobs:
           timeout 30s node "$fixture/archive_smoke.mjs" public-v59-wasi-run "$scratch/recomputed" "$scratch/v59"
           python3 -SIB "$fixture/verify_archive_smoke.py" public-v59-wasi-run "$scratch/recomputed"
           timeout 30s node docs/lx-offline/science-ci/archived_sympy.mjs public-v59-wasi "$scratch/sympy" "$scratch/v59"
+          timeout 60s node docs/lx-offline/legacy-base-files/run_wasi.mjs "$scratch/v59"
       - name: Verify saved Control Linux outputs independently
         run: python3 -SIB docs/lx-offline/legacy-control-step/test_verify_scoped_saved.py -v
       - name: Verify scientific migration ledger structure
