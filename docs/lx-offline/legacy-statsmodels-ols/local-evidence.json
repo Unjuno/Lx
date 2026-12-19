@@ -1,0 +1,309 @@
+{
+  "attempts": {
+    "HOSTA": {
+      "attempt": "HOSTA",
+      "certificate": {
+        "max_abs_error": 2.6645352591003757e-15,
+        "numeric_checks": 8
+      },
+      "code_sha256": "34a05928254eeb29adcf5fed91bc4dc80cd25673c5178b72cc42a9454180df01",
+      "deployment": false,
+      "elapsed_s": 2.233577,
+      "exit_code": 0,
+      "expected_guest_count": 0,
+      "fixture_sha256": "85b074f66cd03bac6f23b66f386cf9f624dcf00db04ec70b9c3de0b5bc981d9f",
+      "job_submitted_to_L1": false,
+      "observed": {
+        "libraries": {
+          "numpy": "2.3.5",
+          "pandas": "2.2.3",
+          "patsy": "1.0.3",
+          "scipy": "1.17.0",
+          "statsmodels": "0.14.5"
+        },
+        "native_lowess": {
+          "builtin": false,
+          "loaded": true
+        },
+        "output": [
+          {
+            "label": "legacy_six_points",
+            "params": [
+              0.9999999999999996,
+              2.0000000000000004
+            ],
+            "r_squared": 1.0,
+            "rss": 9.663546088957395e-30
+          },
+          {
+            "label": "independent_changed_input",
+            "params": [
+              4.000000000000003,
+              -1.0000000000000004
+            ],
+            "r_squared": 0.7446808510638299,
+            "rss": 6.0
+          }
+        ],
+        "platform": "linux",
+        "python": "3.12.16"
+      },
+      "profile": "host",
+      "run_returned": true,
+      "state": "succeeded",
+      "stderr": "",
+      "stdout": "{\"libraries\": {\"numpy\": \"2.3.5\", \"pandas\": \"2.2.3\", \"patsy\": \"1.0.3\", \"scipy\": \"1.17.0\", \"statsmodels\": \"0.14.5\"}, \"native_lowess\": {\"builtin\": false, \"loaded\": true}, \"output\": [{\"label\": \"legacy_six_points\", \"params\": [0.9999999999999996, 2.0000000000000004], \"r_squared\": 1.0, \"rss\": 9.663546088957395e-30}, {\"label\": \"independent_changed_input\", \"params\": [4.000000000000003, -1.0000000000000004], \"r_squared\": 0.7446808510638299, \"rss\": 6.0}], \"platform\": \"linux\", \"python\": \"3.12.16\"}\n",
+      "trap": null,
+      "truncated": []
+    },
+    "WASIA": {
+      "attempt": "WASIA",
+      "code_sha256": "34a05928254eeb29adcf5fed91bc4dc80cd25673c5178b72cc42a9454180df01",
+      "deployment": false,
+      "elapsed_s": 30.775716,
+      "exit_code": null,
+      "expected_guest_count": 1,
+      "fixture_sha256": "85b074f66cd03bac6f23b66f386cf9f624dcf00db04ec70b9c3de0b5bc981d9f",
+      "fuel_used": 650000000,
+      "job_submitted_to_L1": false,
+      "limits": {
+        "deadline_s": 16,
+        "fuel": 650000000,
+        "linear_memory_bytes": 100663296,
+        "output_bytes": 4000
+      },
+      "manifest_sha256": "61fe074b3295719217753b52809fb4e52e8e0828749dc424aa5b3a6b600bab87",
+      "profile": "wasi-lx-limits",
+      "run_returned": true,
+      "snapshot_sha256": "2ae99cea5ef4583cfe17a63aaba5eb0f3d9e2964ed6ce4fdedc82be123700e84",
+      "state": "failed_or_unverified",
+      "stderr": "",
+      "stdlib_sha256": "fe65b62b1742c8368a1b669bc8d11fd9ad85515efaa8d4456bb88aeaa6416be4",
+      "stdout": "",
+      "trap": "out of fuel",
+      "truncated": [],
+      "verification_issue": "run did not return an untruncated successful terminal",
+      "wasi_python": "0.1.7",
+      "wasmtime": "51.0.0"
+    },
+    "WASIB": {
+      "attempt": "WASIB",
+      "code_sha256": "34a05928254eeb29adcf5fed91bc4dc80cd25673c5178b72cc42a9454180df01",
+      "deployment": false,
+      "elapsed_s": 1.219361,
+      "exit_code": null,
+      "expected_guest_count": 1,
+      "fixture_sha256": "85b074f66cd03bac6f23b66f386cf9f624dcf00db04ec70b9c3de0b5bc981d9f",
+      "fuel_used": 1600000000,
+      "job_submitted_to_L1": false,
+      "limits": {
+        "deadline_s": 25,
+        "fuel": 1600000000,
+        "linear_memory_bytes": 201326592,
+        "output_bytes": 4000
+      },
+      "manifest_sha256": "61fe074b3295719217753b52809fb4e52e8e0828749dc424aa5b3a6b600bab87",
+      "profile": "wasi-diagnostic",
+      "run_returned": true,
+      "snapshot_sha256": "2ae99cea5ef4583cfe17a63aaba5eb0f3d9e2964ed6ce4fdedc82be123700e84",
+      "state": "failed_or_unverified",
+      "stderr": "",
+      "stdlib_sha256": "fe65b62b1742c8368a1b669bc8d11fd9ad85515efaa8d4456bb88aeaa6416be4",
+      "stdout": "",
+      "trap": "out of fuel",
+      "truncated": [],
+      "verification_issue": "run did not return an untruncated successful terminal",
+      "wasi_python": "0.1.7",
+      "wasmtime": "51.0.0"
+    },
+    "WASIC": {
+      "attempt": "WASIC",
+      "code_sha256": "ada85fea56be5e2b440d9e0af96390f18dc0c0d8ae2bf0ebb836e7490036a940",
+      "elapsed_s": 2.492967,
+      "engine": "wasi-python 0.1.7 / wasmtime51",
+      "exit_code": null,
+      "fixture_sha256": "85b074f66cd03bac6f23b66f386cf9f624dcf00db04ec70b9c3de0b5bc981d9f",
+      "fuel_used": 6400000000,
+      "guest_count": 1,
+      "hosted_jobs": 0,
+      "limits": {
+        "deadline_s": 17,
+        "fuel": 6400000000,
+        "memory_bytes": 201326592,
+        "output_bytes": 4000
+      },
+      "lx_worker_used": false,
+      "prior_closed": [
+        "out of fuel",
+        "out of fuel"
+      ],
+      "run_returned": true,
+      "stage": "instrumented_unmodified_donor",
+      "stage_marks": [
+        "lx-stage:boot",
+        "lx-stage:numpy",
+        "lx-stage:pandas",
+        "lx-stage:deps"
+      ],
+      "state": "failed_or_unverified",
+      "stderr": "lx-stage:boot\nlx-stage:numpy\nlx-stage:pandas\nlx-stage:deps\n",
+      "stdout": "",
+      "trap": "out of fuel",
+      "truncated": [],
+      "verification_issue": "partial or failed run"
+    },
+    "WASID": {
+      "attempt": "WASID",
+      "code_sha256": "eaeee32960580be6a31ed8b0472f7fa5bb6664ea1151400c184f018bf63c2d66",
+      "elapsed_s": 2.650002,
+      "engine": "wasi-python 0.1.7 / wasmtime51",
+      "exit_code": null,
+      "fixture_sha256": "85b074f66cd03bac6f23b66f386cf9f624dcf00db04ec70b9c3de0b5bc981d9f",
+      "fuel_used": 6400000000,
+      "guest_count": 1,
+      "hosted_jobs": 0,
+      "limits": {
+        "deadline_s": 17,
+        "fuel": 6400000000,
+        "memory_bytes": 201326592,
+        "output_bytes": 4000
+      },
+      "lx_worker_used": false,
+      "old_top_level_api_used": false,
+      "original_ols_and_add_constant": true,
+      "run_returned": true,
+      "stage": "narrow_unmodified_upstream_modules",
+      "stage_marks": [
+        "lx-stage:boot",
+        "lx-stage:numpy",
+        "lx-stage:pandas",
+        "lx-stage:deps"
+      ],
+      "state": "failed_or_unverified",
+      "stderr": "lx-stage:boot\nlx-stage:numpy\nlx-stage:pandas\nlx-stage:deps\n",
+      "stdout": "",
+      "trap": "out of fuel",
+      "truncated": [],
+      "verification_issue": "incomplete run"
+    },
+    "WASIE": {
+      "attempt": "WASIE",
+      "certificate": {
+        "max_abs_error": 2.6645352591003757e-15,
+        "numeric_checks": 8
+      },
+      "code_sha256": "ada85fea56be5e2b440d9e0af96390f18dc0c0d8ae2bf0ebb836e7490036a940",
+      "elapsed_s": 6.473491,
+      "engine": "wasi-python 0.1.7 / wasmtime51",
+      "exit_code": 0,
+      "fixture_sha256": "85b074f66cd03bac6f23b66f386cf9f624dcf00db04ec70b9c3de0b5bc981d9f",
+      "fuel_used": 17124514274,
+      "guest_count": 1,
+      "hosted_jobs": 0,
+      "limits": {
+        "deadline_s": 18,
+        "fuel": 24000000000,
+        "memory_bytes": 201326592,
+        "output_bytes": 4000
+      },
+      "non_marker_stderr": [],
+      "observed": {
+        "libraries": {
+          "numpy": "2.5.4",
+          "pandas": "3.1.0",
+          "patsy": "1.0.3",
+          "scipy": "1.18.1",
+          "statsmodels": "0.15.0"
+        },
+        "native_lowess": {
+          "builtin": true,
+          "loaded": true
+        },
+        "output": [
+          {
+            "label": "legacy_six_points",
+            "params": [
+              0.9999999999999991,
+              2.0
+            ],
+            "r_squared": 1.0,
+            "rss": 3.1554436208840472e-30
+          },
+          {
+            "label": "independent_changed_input",
+            "params": [
+              4.000000000000003,
+              -1.0000000000000009
+            ],
+            "r_squared": 0.7446808510638299,
+            "rss": 6.0
+          }
+        ],
+        "platform": "wasi",
+        "python": "3.15.2"
+      },
+      "old_top_level_api_used": true,
+      "prior_attempt": "WASIC",
+      "profile_is_lx": false,
+      "run_returned": true,
+      "stage": "isolated_donor_numerical_ceiling",
+      "stage_marks": [
+        "lx-stage:boot",
+        "lx-stage:numpy",
+        "lx-stage:pandas",
+        "lx-stage:deps",
+        "lx-stage:api",
+        "lx-stage:original"
+      ],
+      "state": "succeeded",
+      "stderr": "lx-stage:boot\nlx-stage:numpy\nlx-stage:pandas\nlx-stage:deps\nlx-stage:api\nlx-stage:original\n",
+      "stdout": "{\"libraries\": {\"numpy\": \"2.5.4\", \"pandas\": \"3.1.0\", \"patsy\": \"1.0.3\", \"scipy\": \"1.18.1\", \"statsmodels\": \"0.15.0\"}, \"native_lowess\": {\"builtin\": true, \"loaded\": true}, \"output\": [{\"label\": \"legacy_six_points\", \"params\": [0.9999999999999991, 2.0], \"r_squared\": 1.0, \"rss\": 3.1554436208840472e-30}, {\"label\": \"independent_changed_input\", \"params\": [4.000000000000003, -1.0000000000000009], \"r_squared\": 0.7446808510638299, \"rss\": 6.0}], \"platform\": \"wasi\", \"python\": \"3.15.2\"}\n",
+      "trap": null,
+      "truncated": []
+    }
+  },
+  "entry_abi": {
+    "donor_snapshot": {
+      "export": "run",
+      "import_namespaces": [
+        "host",
+        "wasi_snapshot_preview1"
+      ]
+    },
+    "v71_main": {
+      "export": "_start",
+      "import_namespaces": [
+        "wasi_snapshot_preview1"
+      ],
+      "wasm_sha256": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652"
+    }
+  },
+  "old_linux_receipt": "https://github.com/Unjuno/Lx/blob/eb36f74e482edd41fbb5911754a28160037a12a3/recovery/linux-cpu/verification-engineering.jsonl#L10",
+  "pins": {
+    "patsy": {
+      "filename": "patsy-1.0.3-py2.py3-none-any.whl",
+      "sha256": "d3dbebe8fd5f46e29912d030b63c6268647b59bf788a99e2af28a30234cf357c",
+      "size": 233318,
+      "url": "https://files.pythonhosted.org/packages/20/70/cd3cf5cff538323076a879edef02cce6f13f7d75e03d12f211b0a0dbd178/patsy-1.0.3-py2.py3-none-any.whl"
+    },
+    "statsmodels": {
+      "filename": "statsmodels-0.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "c3dd760a6fa80cd5e0371685c697bb9c2c0e6e1f394d975e596a1e6d0bbb9372",
+      "size": 10424154,
+      "url": "https://files.pythonhosted.org/packages/66/de/dc6bf2f6e8c8eb4c5815560ebdbdf2d69a767bc0f65fde34bc086cf5b36d/statsmodels-0.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
+    },
+    "wasi-python": {
+      "filename": "wasi_python-0.1.7-py3-none-any.whl",
+      "sha256": "56422778418171b1020d01e822ecba2393e9fcab704e90ecf6ae098469aa74fe",
+      "size": 129422965,
+      "url": "https://files.pythonhosted.org/packages/cc/9b/cf4dd5f322536a22386b7e8c03bf70fdb064b9e75abb8433b53b5291b253/wasi_python-0.1.7-py3-none-any.whl"
+    },
+    "wasmtime": {
+      "filename": "wasmtime-51.0.0-py3-none-manylinux1_x86_64.whl",
+      "sha256": "cb4a48bae3de3c0ca99a67e05debbe4bfe48bea7f25ac71ee42fb3fd681ef93c",
+      "size": 9533374,
+      "url": "https://files.pythonhosted.org/packages/37/86/b15ec450e98047a9a468f6c883ebe3fba259ea6ddd2503f20aa450c3e957/wasmtime-51.0.0-py3-none-manylinux1_x86_64.whl"
+    }
+  },
+  "schema": "lx.statsmodels-ols-local-evidence/v1"
+}

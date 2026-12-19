@@ -30,6 +30,14 @@ The [operation ledger](lx-offline/legacy-operation-ledger/README.md) identifies 
 
 The [original SymPy integral](lx-offline/legacy-sympy-interval/README.md) now has a genuine local WASI result: SymPy 1.14.0 returned the exact `1/3` in 3.202 seconds. An independently verified read using simulated storage returned the same job and attempt after the simulated 24-hour window, without a second guest. This pairing uses the pinned Sites-source WASM/loader and an earlier tracked Python ZIP. It is not the deployed Worker or a test of live storage.
 
+## More original cases: evidence by runtime
+
+- [Optuna 4.3.0 fixed in-memory grid](lx-offline/legacy-optuna-grid/README.md): original sampler/study APIs on real local WASI, four trials, optimum `x=2` / loss 0, 1.969 s. The unmodified attempt stopped because the runtime lacks native SQLite; the successful variant only defers that unused import. Simulated storage returned the same job after simulated +24 h. Real R2 upload, SQLite/RDB and hosted execution remain unverified.
+- [python-control 0.10.2 fixed step response](lx-offline/legacy-control-step/README.md): exact original API passed all 101 points on native Python and a separate public donor WASI. The donor took 5.434 s under different runtime and resource settings. Its engine-fuel units do not establish a cost in LX; the current LX SciPy/Matplotlib closure and hosted admission are not proved.
+- [Statsmodels fixed OLS](lx-offline/legacy-statsmodels-ols/README.md): the original top-level API passed on native 0.14.5 and on a separate version-0.15.0 WASI donor, with both fixed response patterns independently checked. This proof does not admit the old 0.14.5 top-level API on WASI, interchange the donor with LX, or establish L1 storage/readback.
+
+These examples do not change the pinned distribution audit or the historical operation-ledger snapshot. None has a verified current hosted end-to-end claim.
+
 ## What works and what does not
 
 | Area | Verified | Next maintainer action |

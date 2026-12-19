@@ -1,0 +1,2 @@
+{"best_params":{"x":2},"best_value":0.0,"case":"optuna","trials":[{"state":"COMPLETE","v":4.0,"x":0},{"state":"COMPLETE","v":1.0,"x":1},{"state":"COMPLETE","v":1.0,"x":3},{"state":"COMPLETE","v":0.0,"x":2}],"version":"4.3.0"}
+elapsed_secs 0.358773 NumPy 2.3.5
