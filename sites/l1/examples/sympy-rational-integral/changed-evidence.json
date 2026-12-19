@@ -1,0 +1,47 @@
+{
+  "scope": "existing Project; actual local metered WASI; simulated transport and object store; no hosted proof",
+  "fixture": "changed.json",
+  "mode": "lost-ack",
+  "ack_delivered_to_client": false,
+  "pre_pinned_fingerprint": true,
+  "disk_start_record_reread": true,
+  "wrong_fingerprint_refused": true,
+  "pinned_local_handler_and_launcher": true,
+  "execution_stop_observed": true,
+  "recovered_same_result_after_mock_24h": true,
+  "counts": {
+    "submit": 1,
+    "guest": 1,
+    "callback": 1,
+    "claim": 1,
+    "terminal": 1,
+    "archive": 1,
+    "rangeRead": 2,
+    "readWrite": 0
+  },
+  "external_calls": 0,
+  "elapsed_ms": 1913.380922,
+  "fuel": 255059056,
+  "project_sha256": "c9d9810f4ed5cb3c2d340dba63347b93244032448339b1e7663d111f3ce350de",
+  "input_sha256": "e70ad74418971830d557e55f1ac94b6c6c349033521e74948b958eebca4b49fe",
+  "artifact_sha256": "0f8d187d44c3845a185d800d051d36e8451d97da95f4b35e8e89904c7768b31b",
+  "artifact_bytes": 148,
+  "artifact": {
+    "input_sha256": "e70ad74418971830d557e55f1ac94b6c6c349033521e74948b958eebca4b49fe",
+    "result": [
+      -1,
+      9
+    ],
+    "schema": "lx.sympy.rational-integral-result/v1"
+  },
+  "artifact_base64": "eyJpbnB1dF9zaGEyNTYiOiJlNzBhZDc0NDE4OTcxODMwZDU1N2U1NWYxYWM5NGI2YzZjMzQ5MDMzNTIxZTc0OTQ4Yjk1OGVlYmNhNGI0OWZlIiwicmVzdWx0IjpbLTEsOV0sInNjaGVtYSI6Imx4LnN5bXB5LnJhdGlvbmFsLWludGVncmFsLXJlc3VsdC92MSJ9Cg==",
+  "oracle": {
+    "input_sha256": "e70ad74418971830d557e55f1ac94b6c6c349033521e74948b958eebca4b49fe",
+    "output_bytes": 148,
+    "output_sha256": "0f8d187d44c3845a185d800d051d36e8451d97da95f4b35e8e89904c7768b31b",
+    "result": [
+      -1,
+      9
+    ]
+  }
+}
