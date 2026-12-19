@@ -72,6 +72,27 @@ and runs no new guest. The CI observation above was instead `public-v59-wasi`;
 its local IDs are also synthetic and correspond to a different archive identity.
 No historical mode was needed to pass #197 and neither mode is a deployed ID.
 
+## Additional GitHub CI evidence (#200, #201, #203, #204)
+
+Each case below ran once in a fresh local WASI guest and passed two independent
+reads of that one attempt's saved result on CI disk. The separate local archive
+identifiers, results and artifact pins are in the JSON. No named output FD,
+deployed binding, hosted result retention or Sites call was tested.
+
+| Original case | Fresh computation and scope |
+| --- | --- |
+| `science-plus/ase` | [#200 CI](https://github.com/Unjuno/Lx/actions/runs/50515861903/job/155870072535), main `cb16f18b`: original ASE 3.25.0 Cu cubic FCC/EMT at 3.6 Å, 4 atoms, 78 periodic neighbors per atom, energy −0.02675507 eV, zero maximum force. The read-only ASE fixture loader is derived from v68 for CI; this is not the earlier two primitive-cell examples or hosted v70 capture. |
+| `engineering/dask` | [#201 CI](https://github.com/Unjuno/Lx/actions/runs/50516721565/job/155872769513), main `879b207e`: original Dask 2025.5.1 synchronous int64 sum, 100,000 records in 13 chunks, sum 4,999,950,000. LX NumPy 2.5.4 differs from old Linux 2.2.6. The distinct v68-derived read-only Dask fixture loader is CI-only; ordinary v59 dependency admission is still not proven and the older mock-bucket capture is separate. |
+| `engineering/control` | [#203 CI](https://github.com/Unjuno/Lx/actions/runs/50518672726/job/155878862147), main `6adb73f0`: genuine scoped Control 0.10.2 original continuous step, 101 points, final value 0.9932620530009145 and maximum error 3.92e−16 or less against the analytical solution. The v59 Project used an authentic SciPy `tf2ss` source sidecar and the native matrix exponential. FITPACK/DIERCKX interpolation was not used; the negative-gain **saved Linux** verification above is not a new WASI run. |
+| `base/optuna` | [#204 CI](https://github.com/Unjuno/Lx/actions/runs/50519451117/job/155881290062), main `da351576`: original Optuna 4.3.0 GridSampler seed 4, four trials in order `[0,1,3,2]`, best `x=2`, loss 0. The fixed read-only loader derives from v68 and uses the original compact Python ZIP. The fresh result matches the earlier local capture's bytes; no replay or additional Optuna candidate was included. |
+
+For #200, #201 and #204, the actual PR CI checkout and merge have identical Git
+trees. #203's trees differ only by the four files added for #202's independent
+PyWavelets compiler job. The archived Control workflow and its dependencies
+are unchanged; #202 is not a scientific run. These receipts bring fresh local
+WASI with CI-disk readback to nine of the 38 original scientific cases, not nine
+official LX cases. The three non-science rows stay separate.
+
 ## Evidence added after the pinned crosswalk
 
 The fixed JSON remains a snapshot, not a current hosted coverage counter. The
