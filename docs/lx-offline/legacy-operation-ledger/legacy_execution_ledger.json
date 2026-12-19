@@ -34,6 +34,23 @@
       "WASI scope and input/API/versions are independent columns and a compatible scientific result with another API cannot replace old API proof silently"
     ]
   },
+  "github_ci_runs": {
+    "pr192_archive_readback": {
+      "pr": 192,
+      "run_id": 50507111362,
+      "job_id": 155843024639,
+      "attempt": 1,
+      "conclusion": "success",
+      "tested_commit": "880a07ef66d159fbab9d81fb0e1783aef46c2b9c",
+      "merged_main_commit": "82e9250dacf5a05a0dcf10ee89685a5fa87ef8a7",
+      "shared_git_tree": "c3c8d4a8fd57c5f492222cb9e287305b5a7315b2",
+      "workflow": {
+        "path": ".github/workflows/lx-archive-readback.yml",
+        "git_blob_sha1": "bbfd351a13250076bf48b056d40cd4e2d4a85cfd"
+      },
+      "sites_calls": 0
+    }
+  },
   "rows": [
     {
       "profile": "base",
@@ -73,6 +90,56 @@
         }
       ],
       "historical_hosted_evidence": [],
+      "github_ci_evidence": [
+        {
+          "kind": "real_local_wasi_and_ci_disk_readback",
+          "github_run": "pr192_archive_readback",
+          "job_step": 9,
+          "mode": "public-v59-wasi-run",
+          "observed_utc": "2026-12-19T15:49:50.7815298Z",
+          "storage_scope": "temporary_ci_runner_disk_archive_only",
+          "local_wasi_executions": 1,
+          "independent_archive_read_processes": 2,
+          "physical_hosted_archive": false,
+          "sites_calls": 0,
+          "project_id": "0666e8abfd6e47612e336355d1ae6687899b5bd1c572d9a3f7ab9f1e9b1df4a2",
+          "input_sha256": "c3cb58b3f8db4cdd00280a6448ed94600283f376c11e4dbccc024e7654b120ed",
+          "stdout_sha256": "028b3221c8bd8f81ee4dde584c0421f720cfde4e3ca3a928ed13ef2319ec93c1",
+          "stdout_bytes": 384,
+          "fuel_used": 437077933,
+          "solution": [
+            "2",
+            "3"
+          ],
+          "group_sums": {
+            "a": 3,
+            "b": 4
+          },
+          "max_abs_residual": "13/5000000000000000",
+          "runtime": "reconstructed-public-v59",
+          "library_versions": {
+            "numpy": "2.5.4",
+            "pandas": "3.1.0",
+            "scipy": "1.18.1"
+          },
+          "material_sha256": {
+            "metered_wasm": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652",
+            "python_zip": "7e70ecf12328a7f7026fee3695ececf596727f310254aef23573efcae9fb1ea3",
+            "loader": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5"
+          },
+          "historical_capture_recheck": {
+            "mode": "published-wasi-readback",
+            "local_wasi_executions": 0,
+            "independent_archive_read_processes": 2,
+            "fuel_in_capture": 437136935
+          },
+          "source_git_blobs": {
+            "docs/lx-offline/legacy-numpy-scipy-pandas/restore_public_v59.py": "fa18fd02d3779e0bcc6ed31b56c4ce65c8fbd214",
+            "docs/lx-offline/legacy-numpy-scipy-pandas/archive_smoke.mjs": "5f33b4af6dd5b40ab73dd4eade2a5e2bd60e44b1",
+            "docs/lx-offline/legacy-numpy-scipy-pandas/verify_archive_smoke.py": "aaedfe700a36478b77ec86e47b5ae67f21aae390"
+          }
+        }
+      ],
       "current_v71_hosted_evidence": null,
       "join_state": "partial_or_offline_link_reviewed",
       "isolated_current_source_receipt_evidence": {
@@ -1012,6 +1079,39 @@
       "primary_dependency_list_exhaustive": false,
       "offline_workflow_evidence": [],
       "historical_hosted_evidence": [],
+      "github_ci_evidence": [
+        {
+          "kind": "saved_native_linux_outputs_rechecked",
+          "github_run": "pr192_archive_readback",
+          "job_step": 10,
+          "engine": "native-linux-captures",
+          "control_version": "0.10.2",
+          "saved_cases_points": {
+            "original": 101,
+            "negative_gain": 101
+          },
+          "total_response_points": 202,
+          "captured_stdout_sha256": {
+            "original": "ce65d25d0f2b66572126f2a80a10eefbc830856dd71327cad2124c78908fd60b",
+            "negative_gain": "ffd18620c08ed4bf8f1b1b5af45be8762fa657118d6f14d737f74a09ee76cdf6"
+          },
+          "max_abs_response_error": {
+            "original": "3.914301023850155627959342149412721844908979893344337908E-16",
+            "negative_gain": "4.744664521978453615275344071667600018201968247921305725E-16"
+          },
+          "unit_tests_passed": 7,
+          "ci_new_control_executions": 0,
+          "ci_new_wasi_executions": 0,
+          "lx_retained_result_reads": 0,
+          "physical_hosted_archive": false,
+          "sites_calls": 0,
+          "source_git_blobs": {
+            "docs/lx-offline/legacy-control-step/scoped-host-evidence.json": "2e62ca8f73e84cc959ed1bc2288d2f0d0000aca3",
+            "docs/lx-offline/legacy-control-step/verify_scoped_saved.py": "216f48851c240fde11dfe0cb8b6876c3eeb88cd9",
+            "docs/lx-offline/legacy-control-step/test_verify_scoped_saved.py": "77e97a642a28c9927a56d7669ad5761948b522f7"
+          }
+        }
+      ],
       "current_v71_hosted_evidence": null,
       "join_state": "crosswalk_review_open"
     },

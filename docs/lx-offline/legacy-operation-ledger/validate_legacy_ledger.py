@@ -60,6 +60,51 @@ def check_file(repo, revision, ref, *, expected_case=None):
                    "wrong original case: " + expected_case)
 
 
+def github_ci_case_keys(ledger, repo):
+    runs = ledger.get("github_ci_runs", {})
+    for record in runs.values():
+        demand(record["conclusion"] == "success" and record["sites_calls"] == 0
+               and all(oid(record[k]) for k in ("tested_commit", "merged_main_commit", "shared_git_tree")),
+               "invalid GitHub CI anchor")
+        demand(all(type(record[k]) is int and record[k] > 0
+                   for k in ("pr", "run_id", "job_id", "attempt")), "bad workflow identifier")
+        wf = record["workflow"]
+        demand(wf["path"] == ".github/workflows/lx-archive-readback.yml"
+               and oid(wf["git_blob_sha1"]), "wrong workflow pin")
+        if repo is not None:
+            for rev in (record["tested_commit"], record["merged_main_commit"]):
+                demand(git(repo, "rev-parse", rev + "^{tree}").decode().strip() == record["shared_git_tree"],
+                       "CI and merged tree differ")
+            demand(git(repo, "rev-parse", record["merged_main_commit"] + ":" + wf["path"]).decode().strip()
+                   == wf["git_blob_sha1"], "workflow blob differs")
+    joined = []
+    for row in ledger["rows"]:
+        for entry in row.get("github_ci_evidence", []):
+            key = (row["profile"], row["case"])
+            demand(entry["github_run"] in runs and entry["sites_calls"] == 0
+                   and entry["physical_hosted_archive"] is False and row["kind"] == "science",
+                   "CI evidence must not claim formal hosting")
+            rev = runs[entry["github_run"]]["merged_main_commit"]
+            for path, blob in entry["source_git_blobs"].items():
+                check_file(repo, rev, {"path": path, "git_blob_sha1": blob})
+            if entry["kind"] == "real_local_wasi_and_ci_disk_readback":
+                demand(key == ("base", "numpy-scipy-pandas") and entry["mode"] == "public-v59-wasi-run"
+                       and entry["storage_scope"] == "temporary_ci_runner_disk_archive_only"
+                       and entry["local_wasi_executions"] == 1 and entry["independent_archive_read_processes"] == 2
+                       and entry["historical_capture_recheck"]["local_wasi_executions"] == 0
+                       and all(sha256(entry[k]) for k in ("project_id", "input_sha256", "stdout_sha256")),
+                       "wrong local WASI or disk recovery scope")
+            else:
+                demand(entry["kind"] == "saved_native_linux_outputs_rechecked"
+                       and key == ("engineering", "control")
+                       and entry["ci_new_control_executions"] == entry["ci_new_wasi_executions"]
+                       == entry["lx_retained_result_reads"] == 0
+                       and entry["total_response_points"] == sum(entry["saved_cases_points"].values()),
+                       "wrong saved Linux verification scope")
+            joined.append(key)
+    return len(set(joined))
+
+
 def check(value, repo):
     demand(value.get("schema") == "lx.legacy-operation-proof-ledger/v1", "wrong schema")
     rows = value["rows"]
@@ -104,7 +149,7 @@ def check(value, repo):
     return {"scientific_cases":sum(sci_profiles.values()),"non_science":len(controls),
             "selected_offline_evidence_rows":sum(bool(r["offline_workflow_evidence"]) for r in rows),
             "selected_historical_hosted_evidence_rows":sum(bool(r["historical_hosted_evidence"]) for r in rows),
-            "admitted_current_v71_hosted_cases":total_hosted,"optional_local_git_resolved":repo is not None,
+            "admitted_current_v71_hosted_cases":total_hosted,"github_ci_evidence_rows":github_ci_case_keys(value, repo),"optional_local_git_resolved":repo is not None,
             "jobs_started":0}
 
 
