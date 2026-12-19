@@ -1,0 +1,32 @@
+{
+  "scope": "existing Project; changed geometry; real local WASI and simulated storage only",
+  "external_calls": 0,
+  "fallback": {
+    "fixture": "two-triangles.json",
+    "elapsed_ms": 1134.858119,
+    "fuel": 155556988,
+    "artifact_sha256": "70f9627fa2340a6e9f8fe70d17ec377901a6adb5b822627724a65a6e6d38de8f",
+    "bytes": 983,
+    "stops": true,
+    "recovered_same_result": true,
+    "counts": {
+      "guests": 1,
+      "claims": 1,
+      "terminals": 1,
+      "archives": 1,
+      "readWrites": 0,
+      "outputReads": 2,
+      "callbacks": 1
+    },
+    "oracle": {
+      "arrays": 5,
+      "bytes": 983,
+      "field_sum": 13.5,
+      "points": 4,
+      "scalars": 26,
+      "sha256": "70f9627fa2340a6e9f8fe70d17ec377901a6adb5b822627724a65a6e6d38de8f",
+      "triangles": 2
+    },
+    "artifact_base64": "PD94bWwgdmVyc2lvbj0iMS4wIj8+CjxWVEtGaWxlIHR5cGU9IlVuc3RydWN0dXJlZEdyaWQiIHZlcnNpb249IjAuMSIgYnl0ZV9vcmRlcj0iTGl0dGxlRW5kaWFuIiBjb21wcmVzc29yPSJ2dGtaTGliRGF0YUNvbXByZXNzb3IiPgo8IS0tVGhpcyBmaWxlIHdhcyBjcmVhdGVkIGJ5IG1lc2hpbyB2dW5rbm93bi0tPgo8VW5zdHJ1Y3R1cmVkR3JpZD4KPFBpZWNlIE51bWJlck9mUG9pbnRzPSI0IiBOdW1iZXJPZkNlbGxzPSIyIj4KPFBvaW50cz4KPERhdGFBcnJheSB0eXBlPSJGbG9hdDY0IiBOYW1lPSJQb2ludHMiIE51bWJlck9mQ29tcG9uZW50cz0iMyIgZm9ybWF0PSJiaW5hcnkiPgpBUUFBQUFDQUFBQmdBQUFBRndBQUFBPT1lSnhqWU1BTEhQQkxjNkRMTzZDSy83QUhBQ0x2QWtnPQo8L0RhdGFBcnJheT4KPC9Qb2ludHM+CjxDZWxscz4KPERhdGFBcnJheSB0eXBlPSJJbnQ2NCIgTmFtZT0iY29ubmVjdGl2aXR5IiBmb3JtYXQ9ImJpbmFyeSI+CkFRQUFBQUNBQUFBd0FBQUFGQUFBQUE9PWVKeGpZSUFBUmlqTmhNWm5SaE1IQUFEd0FBbz0KPC9EYXRhQXJyYXk+CjxEYXRhQXJyYXkgdHlwZT0iSW50NjQiIE5hbWU9Im9mZnNldHMiIGZvcm1hdD0iYmluYXJ5Ij4KQVFBQUFBQ0FBQUFRQUFBQURnQUFBQT09ZUp4alpvQUFOaWdOQUFCd0FBbz0KPC9EYXRhQXJyYXk+CjxEYXRhQXJyYXkgdHlwZT0iSW50MzIiIE5hbWU9InR5cGVzIiBmb3JtYXQ9ImJpbmFyeSI+CkFRQUFBQUNBQUFBSUFBQUFEZ0FBQUE9PWVKeGpaV0JnWUFWaUFBQkVBQXM9CjwvRGF0YUFycmF5Pgo8L0NlbGxzPgo8UG9pbnREYXRhPgo8RGF0YUFycmF5IHR5cGU9IkZsb2F0NjQiIE5hbWU9InRlbXBlcmF0dXJlIiBmb3JtYXQ9ImJpbmFyeSI+CkFRQUFBQUNBQUFBZ0FBQUFHUUFBQUE9PWVKeGpZQUFCZ1FOZ2l1R0JQWVNXY1lEUUtnNEFMRThDc0E9PQo8L0RhdGFBcnJheT4KPC9Qb2ludERhdGE+CjwvUGllY2U+CjwvVW5zdHJ1Y3R1cmVkR3JpZD4KPC9WVEtGaWxlPgo="
+  }
+}
