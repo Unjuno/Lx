@@ -42,6 +42,7 @@ on:
       - 'l1-script.mjs'
       - 'multipart-probe.mjs'
       - 'runner-diagnostics.mjs'
+      - 'docs/lx-offline/skfem-poisson-vtu/**'
 permissions:
   contents: read
 jobs:
@@ -97,6 +98,7 @@ jobs:
           git -C "$scratch/skfem-source" -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
           python3 -SIB docs/lx-offline/science-ci/prepare_poisson_profile.py build "$scratch/skfem-source" "$scratch/skfem-profile.zip"
           timeout 30s node docs/lx-offline/science-ci/archived_poisson.mjs public-v59-wasi "$scratch/poisson" "$scratch/skfem-profile.zip" "$scratch/v59"
+          timeout 30s node docs/lx-offline/science-ci/archived_portable_fem.mjs public-v59-wasi "$scratch/portable-fem" "$scratch/meshio-vtu.zip" "$scratch/skfem-profile.zip" "$scratch/v59"
           timeout 60s node docs/lx-offline/legacy-base-files/run_wasi.mjs "$scratch/v59"
       - name: Verify saved Control Linux outputs independently
         run: python3 -SIB docs/lx-offline/legacy-control-step/test_verify_scoped_saved.py -v
