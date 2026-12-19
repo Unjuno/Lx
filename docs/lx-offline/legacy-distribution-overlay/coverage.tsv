@@ -1,0 +1,115 @@
+distribution	legacy_version	historical_bucket	strongest_reviewed_evidence	observed_added_runtimes	receipt_ids	exact_original_api	formal_current_v71_execution_and_recovery
+affine	3.0.1	exact_version_wasi	lx_scoped_exact_version				not_admitted
+alembic	1.20.1	unverified	unverified_under_this_audit				not_admitted
+arviz	0.21.0	unverified	unverified_under_this_audit				not_admitted
+ase	3.25.0	exact_version_wasi	lx_scoped_exact_version				not_admitted
+attrs	26.1.0	unverified	unverified_under_this_audit				not_admitted
+cachetools	8.0.5	unverified	unverified_under_this_audit				not_admitted
+certifi	2026.11.20	unverified	unverified_under_this_audit				not_admitted
+cffi	2.1.1	unverified	unverified_under_this_audit				not_admitted
+cftime	1.6.6.1	unverified	unverified_under_this_audit				not_admitted
+clarabel	0.11.1	unverified	unverified_under_this_audit				not_admitted
+click	8.5.1	unverified	unverified_under_this_audit				not_admitted
+click-plugins	1.1.1.2	unverified	unverified_under_this_audit				not_admitted
+cligj	0.7.2	unverified	unverified_under_this_audit				not_admitted
+cloudpickle	3.1.3	unverified	unverified_under_this_audit				not_admitted
+colorlog	6.12.0	unverified	unverified_under_this_audit				not_admitted
+cons	0.4.7	unverified	unverified_under_this_audit				not_admitted
+contourpy	1.4.0	unverified	unverified_under_this_audit				not_admitted
+control	0.10.2	unverified	other_wasm_runtime	reference_wasi	control	control	not_admitted
+crc32c	2.9.post0	unverified	unverified_under_this_audit				not_admitted
+cvxpy	1.6.5	unverified	unverified_under_this_audit				not_admitted
+cycler	0.12.1	unverified	unverified_under_this_audit				not_admitted
+dask	2025.5.1	unverified	lx_scoped_exact_version	lx_local_wasi	dask	dask	not_admitted
+dill	0.4.1	unverified	unverified_under_this_audit				not_admitted
+donfig	0.8.1.post1	unverified	unverified_under_this_audit				not_admitted
+duckdb	1.3.0	unverified	unverified_under_this_audit				not_admitted
+etuples	0.3.10	unverified	unverified_under_this_audit				not_admitted
+filelock	4.5.3	unverified	unverified_under_this_audit				not_admitted
+fonttools	4.69.1	unverified	unverified_under_this_audit				not_admitted
+fsspec	2026.9.0	unverified	unverified_under_this_audit				not_admitted
+gmpy2	2.2.1	unverified	unverified_under_this_audit				not_admitted
+h5netcdf	1.8.3	exact_version_wasi	lx_scoped_exact_version				not_admitted
+h5py	3.13.0	unverified	other_wasm_runtime	pyodide_wasm	h5py	h5py	not_admitted
+hdbscan	0.8.40	exact_version_wasi	lx_scoped_exact_version				not_admitted
+highspy	1.10.0	different_or_substitute	lx_different_version_or_substitute	host_native,reference_wasi	highs,highs-native	highs-native	not_admitted
+imageio	2.38.2	unverified	unverified_under_this_audit				not_admitted
+jax	0.5.3	unverified	unverified_under_this_audit				not_admitted
+jaxlib	0.5.3	unverified	unverified_under_this_audit				not_admitted
+jinja2	3.1.6	unverified	unverified_under_this_audit				not_admitted
+joblib	1.6.0	unverified	unverified_under_this_audit				not_admitted
+kiwisolver	1.5.1	unverified	unverified_under_this_audit				not_admitted
+lazy-loader	0.6	unverified	unverified_under_this_audit				not_admitted
+lightgbm	4.6.0	exact_version_wasi	lx_scoped_exact_version				not_admitted
+llvmlite	0.44.0	unverified	unverified_under_this_audit				not_admitted
+locket	1.0.0	unverified	unverified_under_this_audit				not_admitted
+logical-unification	0.4.7	unverified	unverified_under_this_audit				not_admitted
+mako	1.4.3	unverified	unverified_under_this_audit				not_admitted
+markdown-it-py	4.3.0	unverified	unverified_under_this_audit				not_admitted
+markupsafe	3.0.4	unverified	unverified_under_this_audit				not_admitted
+matplotlib	3.10.3	unverified	unverified_under_this_audit				not_admitted
+mdurl	0.1.2	unverified	unverified_under_this_audit				not_admitted
+meshio	5.3.5	exact_version_wasi	lx_scoped_exact_version	lx_local_wasi	mesh-app,meshio,pair	meshio	not_admitted
+minikanren	1.0.5	unverified	unverified_under_this_audit				not_admitted
+ml-dtypes	0.7.0	unverified	unverified_under_this_audit				not_admitted
+mpmath	1.3.0	unverified	unverified_under_this_audit				not_admitted
+multipledispatch	1.0.0	unverified	unverified_under_this_audit				not_admitted
+multiprocess	0.70.19	unverified	unverified_under_this_audit				not_admitted
+netcdf4	1.7.2	different_or_substitute	lx_different_version_or_substitute	lx_local_wasi	netcdf		not_admitted
+networkx	3.7	exact_version_wasi	lx_scoped_exact_version				not_admitted
+numba	0.61.2	unverified	unverified_under_this_audit				not_admitted
+numcodecs	0.17.1	unverified	unverified_under_this_audit				not_admitted
+numpy	2.2.6	different_or_substitute	lx_different_version_or_substitute				not_admitted
+numpyro	0.18.0	unverified	unverified_under_this_audit				not_admitted
+opt-einsum	3.4.0	unverified	unverified_under_this_audit				not_admitted
+optuna	4.3.0	unverified	lx_scoped_exact_version	lx_local_wasi	optuna	optuna	not_admitted
+osqp	1.0.4	different_or_substitute	lx_different_version_or_substitute				not_admitted
+packaging	26.4	unverified	unverified_under_this_audit				not_admitted
+pandas	2.2.3	different_or_substitute	lx_different_version_or_substitute	lx_local_wasi	solvers		not_admitted
+partd	1.4.2	unverified	unverified_under_this_audit				not_admitted
+patsy	1.0.3	exact_version_wasi	lx_scoped_exact_version				not_admitted
+pillow	13.0.0	unverified	unverified_under_this_audit				not_admitted
+polars	1.30.0	unverified	unverified_under_this_audit				not_admitted
+pyamg	5.3.0	unverified	native_only	host_native	pyamg	pyamg	not_admitted
+pyarrow	20.0.0	unverified	unverified_under_this_audit				not_admitted
+pycparser	3.12	unverified	unverified_under_this_audit				not_admitted
+pygments	2.21.0	unverified	unverified_under_this_audit				not_admitted
+pymc	5.23.0	unverified	unverified_under_this_audit				not_admitted
+pynndescent	0.8.0	unverified	unverified_under_this_audit				not_admitted
+pyparsing	3.3.3	unverified	unverified_under_this_audit				not_admitted
+pyproj	3.7.1	unverified	unverified_under_this_audit				not_admitted
+pyscf	2.8.0	unverified	unverified_under_this_audit				not_admitted
+pytensor	2.31.7	unverified	unverified_under_this_audit				not_admitted
+python-dateutil	4.0.0	unverified	unverified_under_this_audit				not_admitted
+python-flint	0.7.1	unverified	unverified_under_this_audit				not_admitted
+pytz	2026.6	unverified	unverified_under_this_audit				not_admitted
+pywavelets	1.8.0	unverified	standalone_kernel_only	standalone_wasm	db2		not_admitted
+pyyaml	6.0.4	unverified	unverified_under_this_audit				not_admitted
+qutip	5.2.0	exact_version_wasi	lx_scoped_exact_version				not_admitted
+rasterio	1.4.3	different_or_substitute	lx_different_version_or_substitute				not_admitted
+rich	15.0.0	unverified	unverified_under_this_audit				not_admitted
+salib	1.5.1	unverified	other_wasm_runtime	reference_wasi	salib	salib	not_admitted
+scikit-fem	11.0.0	exact_version_wasi	lx_scoped_exact_version	lx_local_wasi	heat,pair,scikit-fem	scikit-fem	not_admitted
+scikit-image	0.25.2	unverified	unverified_under_this_audit				not_admitted
+scikit-learn	1.6.1	exact_version_wasi	lx_scoped_exact_version				not_admitted
+scipy	1.15.3	different_or_substitute	lx_different_version_or_substitute	lx_local_wasi	solvers		not_admitted
+scs	3.3.2	different_or_substitute	lx_different_version_or_substitute				not_admitted
+setuptools	84.2.1	unverified	unverified_under_this_audit				not_admitted
+shap	0.47.2	exact_version_wasi	lx_scoped_exact_version				not_admitted
+shapely	2.1.1	unverified	unverified_under_this_audit				not_admitted
+slicer	0.0.8	unverified	unverified_under_this_audit				not_admitted
+sqlalchemy	2.1.10	unverified	unverified_under_this_audit				not_admitted
+statsmodels	0.14.5	unverified	other_wasm_runtime	reference_wasi	statsmodels-alternate,statsmodels-subset		not_admitted
+sympy	1.14.0	exact_version_wasi	lx_scoped_exact_version	lx_local_wasi	integral,sympy	sympy	not_admitted
+threadpoolctl	3.8.0	unverified	unverified_under_this_audit				not_admitted
+tifffile	2026.12.12	exact_version_wasi	lx_scoped_exact_version				not_admitted
+toolz	1.2.0	unverified	unverified_under_this_audit				not_admitted
+torch	2.7.1+cpu	unverified	unverified_under_this_audit				not_admitted
+tqdm	4.70.1	unverified	unverified_under_this_audit				not_admitted
+typing-extensions	4.16.0	unverified	unverified_under_this_audit				not_admitted
+tzdata	2026.6	unverified	unverified_under_this_audit				not_admitted
+umap-learn	0.5.7	exact_version_wasi	lx_scoped_exact_version				not_admitted
+xarray	2026.9.0	exact_version_wasi	lx_scoped_exact_version				not_admitted
+xarray-einstats	0.11.0	unverified	unverified_under_this_audit				not_admitted
+xgboost-cpu	3.0.2	unverified	unverified_under_this_audit				not_admitted
+zarr	3.0.8	unverified	unverified_under_this_audit				not_admitted
