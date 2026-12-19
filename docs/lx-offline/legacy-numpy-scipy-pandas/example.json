@@ -1,0 +1,1 @@
+{"schema":1,"cases":[{"id":"numpy-scipy-pandas","matrix":[[3,1],[1,2]],"rhs":[9,8],"keys":["a","a","b"],"values":[1,2,4]}]}
