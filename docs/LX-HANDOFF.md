@@ -24,6 +24,12 @@ Updated 2026-12-19 JST. Scope: offline development and read-only comparison with
 
 [Measurements and hashes](lx-offline/legacy-numpy-scipy-pandas/local-evidence.json) apply only to the identified case and runtime. They do not change the older pinned 114-distribution audit or imply a deployment.
 
+## Original Linux operation crosswalk
+
+The [operation ledger](lx-offline/legacy-operation-ledger/README.md) identifies 38 documented scientific cases and three separate isolation/expected-failure checks from the four original Linux logs. This is a different denominator from the pinned 114 distributions and the historical v70 hosted catalog. It records source, input/API/version and result-recovery scope separately. A missing evidence join is not proof that a case is unavailable, and the ledger has no admitted current v71 end-to-end entries.
+
+The [original SymPy integral](lx-offline/legacy-sympy-interval/README.md) now has a genuine local WASI result: SymPy 1.14.0 returned the exact `1/3` in 3.202 seconds. An independently verified read using simulated storage returned the same job and attempt after the simulated 24-hour window, without a second guest. This pairing uses the pinned Sites-source WASM/loader and an earlier tracked Python ZIP. It is not the deployed Worker or a test of live storage.
+
 ## What works and what does not
 
 | Area | Verified | Next maintainer action |

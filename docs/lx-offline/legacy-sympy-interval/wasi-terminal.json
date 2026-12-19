@@ -1,0 +1,71 @@
+{
+  "scope": "isolated actual metered WASI on verified bundled donor; in-process researchCall, simulated R2 and +24h clock, no hosted call",
+  "archives": 1,
+  "attempt_id": "35506dc2416944c2adba3c1ddf504321",
+  "callback_count": 1,
+  "claim_count": 1,
+  "execution_manifest": {
+    "schema": "l1.execution/v1",
+    "runtime": "site-wasi-python",
+    "runtime_build": "local-development",
+    "request_fingerprint": "e01f82e9880192198684d12d873b9e6337c22ea4b751df0d0e5700e70ef56c44",
+    "source_sha256": "ceb8b1ff81a7b7154d226fcaecc9a4520d3758a6d0c8002d3c8c34974c931c2c",
+    "source_bytes": 1885,
+    "file_versions": [],
+    "result_retention": "archived",
+    "project": {
+      "project_id": "18fd355471ba186572053eab8efae4fc321fa60c0cf75303b0e6f9d4393a55de",
+      "entry_module": "lx_legacy_sympy_interval",
+      "argv": []
+    },
+    "python_version": "3.15.2",
+    "abi": "wasi_snapshot_preview1",
+    "limits": {
+      "fuel": 650000000,
+      "guest_linear_memory_bytes": 100663296,
+      "stdout_bytes": 4000,
+      "stderr_bytes": 2000
+    }
+  },
+  "fuel_used": 251542067,
+  "guest_ms": 3201.789,
+  "independent": {
+    "expected": "1/3",
+    "sympy": "1.14.0"
+  },
+  "instances": 1,
+  "job_id": "31bbc5af0d8d4ffa920ffbedd36bd448",
+  "output": "{\"case\":\"sympy\",\"integral\":{\"denominator\":3,\"numerator\":1},\"schema\":1,\"sympy\":\"1.14.0\"}\n",
+  "project_bytes": 621,
+  "pins": {
+    "project": "18fd355471ba186572053eab8efae4fc321fa60c0cf75303b0e6f9d4393a55de",
+    "wasm": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652",
+    "zip": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+    "loader": "2bf406022e920be4e1ff72c6e8ae0edfd14808e1cba5fd07499b344ff575c880"
+  },
+  "plot_assets": "204 zero-byte placeholders; no plotting",
+  "receipt": {
+    "site": "L1",
+    "request_id": "offline-sympy-exact-original-20261219-once",
+    "request_fingerprint": "e01f82e9880192198684d12d873b9e6337c22ea4b751df0d0e5700e70ef56c44",
+    "job_id": "31bbc5af0d8d4ffa920ffbedd36bd448",
+    "submitted_at": 1797658873897,
+    "state": "succeeded",
+    "dispatch": "not_requested",
+    "attempt_id": "35506dc2416944c2adba3c1ddf504321",
+    "stop_observed": true
+  },
+  "readonly_after_simulated_expiry_same": true,
+  "real_site_r2_zip": "not tested",
+  "source_commit": "685e18134ccd34147fe5642e724baf42fcde4b73",
+  "stdout_sha256": "326c6639cc97e59e340af6183c39e91a55749f6384f8da667ade9a9e9979e9fd",
+  "terminal_writes": 1,
+  "utc": "2026-12-19T05:41:17.178Z",
+  "writes": 6,
+  "reproduction": {
+    "research_runner_sha256": "570943835c17cf577b6be6a818dca82b9f8255cdc027fec1128763004d96d66c",
+    "shim_inventory_sha256": "699778ae49064945dae446582301c8b2b619b0dd1051fc2a3442506b70a8fea9",
+    "shim_executed_js_sha256": "b9143065cc62c1ee3b3e667f555cfeba4eeec3def960061834a81cf93e2a47ef",
+    "scope": "the recorded run used the same researchCall and WASI checks in a one-shot local harness; the checked-in entry adds explicit artifact arguments, receipts and a no-replay journal"
+  }
+}
