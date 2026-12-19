@@ -1,0 +1,60 @@
+{
+  "negative_rejections": 9,
+  "profiles": {
+    "control": {
+      "candidate_sha256": "97bf54d4d425e94d6b0ab3dd09e3d4ac61736595b8ab2e3f43580c0ca1b46e91",
+      "code_executed": false,
+      "guests_started": 0,
+      "legacy_body_sha256": "f976aaf30a60f473b3e7b4fcd48fbd73b80d0010eb5d73a1653322dab7ae5c6d",
+      "legacy_case": "control",
+      "scope": "static input contract only",
+      "source_commit": "eb36f74e482edd41fbb5911754a28160037a12a3",
+      "source_model_checks": [
+        "same time grid",
+        "same transfer function and response call"
+      ]
+    },
+    "highs": {
+      "candidate_sha256": "50c667153e18c6928b59c9ff7289a4d937ae47cf973870109c649f0ce6a15467",
+      "code_executed": false,
+      "guests_started": 0,
+      "legacy_body_sha256": "e8edab7bbe813cbd8b4ed5585891316741b49469551e9fe05c0fafe40d723390",
+      "legacy_case": "highs",
+      "scope": "static input contract only",
+      "source_commit": "eb36f74e482edd41fbb5911754a28160037a12a3",
+      "source_model_checks": [
+        "same addVar bounds and cost",
+        "same addRow",
+        "same linprog literal model"
+      ]
+    },
+    "poisson-fem": {
+      "candidate_sha256": "ff33843b2ec176035e253c1f72aa1471b4ca6136becd4630d77cf6ad9a8b2055",
+      "code_executed": false,
+      "guests_started": 0,
+      "legacy_body_sha256": "68535856a5966f7218d3b1d8860d2dcc66a721381349e69bec65bd8d1f5ac080",
+      "legacy_case": "poisson-fem",
+      "scope": "static input contract only",
+      "source_commit": "eb36f74e482edd41fbb5911754a28160037a12a3",
+      "source_model_checks": [
+        "same load and error functions",
+        "same three levels",
+        "same discretization and condensed solve"
+      ]
+    },
+    "salib": {
+      "candidate_sha256": "96c869a3c0d563e7ebaa15687ff3f7d06fd6f623a8a4527dd1d0e733687b6d22",
+      "code_executed": false,
+      "guests_started": 0,
+      "legacy_body_sha256": "d4e5f881d44a5b6167a5a2cc3b776b438b4e0d5db4c15cd341ee83ed88bcbee1",
+      "legacy_case": "salib",
+      "scope": "static input contract only",
+      "source_commit": "eb36f74e482edd41fbb5911754a28160037a12a3",
+      "source_model_checks": [
+        "same problem",
+        "same sample/analyze seed and flags",
+        "same response formula"
+      ]
+    }
+  }
+}
