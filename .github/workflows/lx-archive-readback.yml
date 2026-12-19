@@ -8,6 +8,25 @@ on:
       - 'docs/lx-offline/legacy-distribution-overlay/**'
       - 'docs/lx-offline/legacy-native-api-closure/**'
       - 'docs/lx-offline/site-runtime-provenance/**'
+      - 'docs/lx-offline/legacy-numpy-scipy-pandas/**'
+      - 'docs/lx-offline/integration-project/lx_integration_entry.py'
+      - 'docs/lx-offline/integration-project/project_tool.py'
+      - 'project-bundle.mjs'
+      - 'transfer-session.mjs'
+      - 'scripts/pack-scipy-windows.py'
+      - 'recovery/manifest.json'
+      - 'recovery/parts/**'
+      - 'recovery/upstream/scipy-1.18.1-windows.py'
+      - 'recovery/v41-delta.json'
+      - 'recovery/v41-parts/**'
+      - 'recovery/v43/**'
+      - 'recovery/v47/**'
+      - 'recovery/v49/**'
+      - 'recovery/v52/**'
+      - 'recovery/v54/**'
+      - 'recovery/v56/**'
+      - 'recovery/v59/source/fixtures/site-wasi/runtime-archive.json'
+      - 'docs/lx-offline/legacy-control-step/**'
 permissions:
   contents: read
 jobs:
@@ -31,3 +50,18 @@ jobs:
         run: python3 -B docs/lx-offline/legacy-distribution-overlay/test_verify.py -v
       - name: Test native dependency rules without captured sources
         run: python3 -B -m unittest discover -s docs/lx-offline/legacy-native-api-closure -p test_audit.py -v
+
+      - name: Prove fixed LX Project archive readback without Sites
+        shell: bash
+        run: |
+          set -euo pipefail
+          fixture=docs/lx-offline/legacy-numpy-scipy-pandas
+          scratch=$(mktemp -d "$RUNNER_TEMP/lx-archive-smoke.XXXXXX")
+          node "$fixture/archive_smoke.mjs" published-wasi-readback "$scratch/published"
+          python3 -SIB "$fixture/verify_archive_smoke.py" published-wasi-readback "$scratch/published"
+          python3 -SIB "$fixture/test_archive_smoke.py" "$scratch/published" -v
+          timeout 120s python3 -SIB "$fixture/restore_public_v59.py" "$scratch/v59"
+          timeout 30s node "$fixture/archive_smoke.mjs" public-v59-wasi-run "$scratch/recomputed" "$scratch/v59"
+          python3 -SIB "$fixture/verify_archive_smoke.py" public-v59-wasi-run "$scratch/recomputed"
+      - name: Verify saved Control Linux outputs independently
+        run: python3 -SIB docs/lx-offline/legacy-control-step/test_verify_scoped_saved.py -v

@@ -1,0 +1,76 @@
+{
+  "directory": {
+    "control": "0.10.2",
+    "directory_bytes": 580766,
+    "directory_dependency_id": "d4c7b3a4efb480298f2a02c2f44b118b353753de8588fde7b6859a4b1b967e18",
+    "directory_files": 13,
+    "previous_directory_bytes": 1331154,
+    "python_control_patches": [
+      "scoped entry and defaults",
+      "plot import deferred to plot method"
+    ],
+    "required_dependencies": [
+      "numpy",
+      "scipy.linalg",
+      "scipy.interpolate",
+      "scipy.signal"
+    ],
+    "schema": "lx.legacy-control-step-scoped-preparation/v1",
+    "scope": "source directory preparation only; no runtime, transport, or deployment proof",
+    "upstream_commit": "abeb0e46a3d56c98b4534f73202a5a7ef5a0af87"
+  },
+  "durability_boundary": "This saved native replay checked the same producer hashes and stores raw outputs. None come from LX or a persistent store.",
+  "native": {
+    "control": "0.10.2",
+    "negative_gain": {
+      "error": "4.744664521978453615275344071667600018201968247921305725E-16",
+      "final_output": -0.3333182000234121,
+      "points": 101,
+      "stdout_sha256": "ffd18620c08ed4bf8f1b1b5af45be8762fa657118d6f14d737f74a09ee76cdf6",
+      "time_error": "1E-15"
+    },
+    "numpy": "2.3.5",
+    "observed_real_kernel_calls": {
+      "expm": 2,
+      "tf2ss": 2
+    },
+    "original": {
+      "error": "3.914301023850155627959342149412721844908979893344337908E-16",
+      "final_output": 0.9932620530009145,
+      "points": 101,
+      "stdout_sha256": "ce65d25d0f2b66572126f2a80a10eefbc830856dd71327cad2124c78908fd60b",
+      "time_error": "1E-15"
+    },
+    "scipy": "1.17.0",
+    "scope": "native-only; no WASI, Sites, or saved result"
+  },
+  "retained_native_raw": {
+    "capture_elapsed_seconds": 1.024,
+    "capture_tests_passed": 4,
+    "files": {
+      "negative_gain": {
+        "bytes": 3029,
+        "name": "scoped-native-negative-gain.json"
+      },
+      "original": {
+        "bytes": 2886,
+        "name": "scoped-native-original.json"
+      }
+    },
+    "producer_source_sha256": {
+      "prepare_scoped_step.py": "49dafa66948f41557d05ef1b4022236bd8ec6a00a29633671f828455b72d4f28",
+      "test_scoped_step.py": "d15e80f904004cfb849c5f6bb4a2dd07529bbca13425c142a9fb51fb19debc93"
+    },
+    "recorded_at_utc": "2026-12-19T15:39:57.989875+00:00",
+    "scope": "native-host-samples; no LX launcher or storage"
+  },
+  "schema": "lx.legacy-control-step-scoped-host/v1",
+  "scope": "Native-only fixed exercise and variant; no new WASI guest, transport, deployed L1, or saved-result retrieval",
+  "tests": {
+    "commands": "CONTROL_SOURCE_DIR=/pinned/source OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -IB test_scoped_step.py -v",
+    "elapsed_seconds": 1.247,
+    "failed": 0,
+    "matplotlib_import_forbidden": true,
+    "passed": 4
+  }
+}

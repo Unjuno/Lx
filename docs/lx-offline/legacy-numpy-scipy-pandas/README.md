@@ -29,6 +29,37 @@ request or runtime build ID the authorized operator records. Test IDs and
 local runtime stamps must never be used for a hosted attempt. The compiler
 does not submit or contact LX.
 
+## Offline archive smoke (GitHub CI)
+
+The PR check uses public, fixed recovery files from the checkout; it does
+not deploy a Worker, use a Sites project ID, install Python packages, or
+contact a live LX instance. With Node 24, Python 3 and `zstd` already
+available, run from the repository root:
+
+```sh
+fixture=docs/lx-offline/legacy-numpy-scipy-pandas
+scratch=$(mktemp -d)
+node "$fixture/archive_smoke.mjs" published-wasi-readback "$scratch/published"
+python3 -SIB "$fixture/verify_archive_smoke.py" published-wasi-readback "$scratch/published"
+python3 -SIB "$fixture/test_archive_smoke.py" "$scratch/published" -v
+python3 -SIB "$fixture/restore_public_v59.py" "$scratch/v59"
+node "$fixture/archive_smoke.mjs" public-v59-wasi-run "$scratch/recomputed" "$scratch/v59"
+python3 -SIB "$fixture/verify_archive_smoke.py" public-v59-wasi-run "$scratch/recomputed"
+```
+
+The first path rechecks the captured v59 stdout and starts no guest.
+The second verifies the published guest materials and starts one metered
+WASI guest on the unchanged project ZIP. Both save the result to local
+disk, open it twice from separate processes through the archive-only
+adapter, and check the bytes and numerical result independently. A
+missing archive must not fall back to the ordinary result path. Neither
+test attests a hosted deployment, job, or archive. Temporary IDs are fixtures.
+
+For a separate native Linux comparison, use `native-run` in both smoke
+commands with a new output directory and pre-installed NumPy, SciPy and
+pandas. It measures one native run with an emulated project mount. It
+does not count as a WASI run.
+
 ## Measured evidence and remaining gate
 
 [Local evidence](local-evidence.json) separates three results:
