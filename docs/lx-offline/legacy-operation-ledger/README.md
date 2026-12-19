@@ -35,3 +35,25 @@ Later scoped receipts:
 Use the [shared native build preflight](NATIVE-PREFLIGHT.md) before a cold
 build. Do not change the pinned origin counts or hosted-evidence labels on the
 basis of an import, diagnostic, alternate API, or mock-storage result.
+
+## Local workflow and recovery diagnostics
+
+- [Original three-level Poisson solve](../legacy-poisson-three-level/README.md):
+  unmodified scikit-fem 11.0.0 computes the original 81, 289 and 1,089 DOF
+  case in one real local WASI guest, with independent numerical verification
+  and a same-result read after a simulated 24 hours. The public compact
+  ZIP and in-process storage are not deployed L1 evidence.
+- [Lost acknowledgement and result lookup](../legacy-v71-ack-recovery/README.md):
+  exact v71 source consumes the fixed SciPy/pandas project (PR #178) in a
+  local storage/callback simulation. Original request and attempt IDs recover
+  the archived output twice, including after a simulated 72 hours, with no
+  real guest or resubmission. This is not a full Worker artifact or hosted
+  recovery certification.
+- [OLS diagnostic on a separate public V8 donor](../legacy-statsmodels-ols-v8-memory/README.md):
+  the same entry and data pass at the comparison cap of 192 MiB and fail
+  during SciPy import at 96 MiB. This is not the deployed LX ABI, meter, old
+  `statsmodels.api`, or a claim about LX memory consumption.
+- [Expected failure](../legacy-expected-failure/README.md): a separate local
+  infrastructure check observes the original ValueError and terminal stop;
+  a lower fuel limit stops before the exception. Neither result counts
+  toward the 38 scientific workflows.

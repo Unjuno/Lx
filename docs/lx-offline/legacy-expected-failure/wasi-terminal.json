@@ -1,0 +1,66 @@
+{
+  "scope": "isolated actual metered WASI on verified bundled donor; in-process researchCall, simulated R2 and +24h clock, no hosted call",
+  "archives": 1,
+  "attempt_id": "42a0e8f7650d4210b90780b7d914c801",
+  "callback_count": 1,
+  "claim_count": 1,
+  "execution_manifest": {
+    "schema": "l1.execution/v1",
+    "runtime": "site-wasi-python",
+    "runtime_build": "local-development",
+    "request_fingerprint": "b9010ad55aa99a6d1471926fa36f83541abd2b70571b4dbd119f177931d544e7",
+    "source_sha256": "876a44a741f195937ffff8367b034987a06936248618a93a927a9f5f94063b3c",
+    "source_bytes": 42,
+    "file_versions": [],
+    "result_retention": "archived",
+    "python_version": "3.15.2",
+    "abi": "wasi_snapshot_preview1",
+    "limits": {
+      "fuel": 650000000,
+      "guest_linear_memory_bytes": 100663296,
+      "stdout_bytes": 4000,
+      "stderr_bytes": 2000
+    }
+  },
+  "case": "expected-failure",
+  "exit_code": 1,
+  "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    raise ValueError('fixed expected failure')\nValueError: fixed expected failure\n",
+  "stop_observed": true,
+  "first_state": "failed",
+  "fuel_used": 70157953,
+  "guest_ms": 634.072,
+  "instances": 1,
+  "job_id": "e6f658e3bf4147ffb02052e146fccc8e",
+  "output": "",
+  "pins": {
+    "wasm": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652",
+    "zip": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+    "loader": "2bf406022e920be4e1ff72c6e8ae0edfd14808e1cba5fd07499b344ff575c880"
+  },
+  "plot_assets": "204 zero-byte placeholders; no plotting",
+  "receipt": {
+    "site": "L1",
+    "request_id": "offline-expected-failure-legacy-l28-full-budget-once",
+    "request_fingerprint": "b9010ad55aa99a6d1471926fa36f83541abd2b70571b4dbd119f177931d544e7",
+    "job_id": "e6f658e3bf4147ffb02052e146fccc8e",
+    "submitted_at": 1797659493298,
+    "state": "failed",
+    "dispatch": "not_requested",
+    "attempt_id": "42a0e8f7650d4210b90780b7d914c801",
+    "stop_observed": true
+  },
+  "readonly_after_simulated_expiry_same": true,
+  "real_site_r2_zip": "not tested",
+  "source_commit": "685e18134ccd34147fe5642e724baf42fcde4b73",
+  "old_case": "eb36f74e482edd41fbb5911754a28160037a12a3:L28",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "terminal_writes": 1,
+  "utc": "2026-12-19T05:51:33.941Z",
+  "writes": 5,
+  "prior_budget_attempt": {
+    "scope": "different isolated fuel-bound request",
+    "fuel_limit": 64000000,
+    "observed_exit_code": 124,
+    "fixture_exception_not_observed": true
+  }
+}

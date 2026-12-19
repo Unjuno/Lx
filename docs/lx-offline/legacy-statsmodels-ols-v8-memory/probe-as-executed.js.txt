@@ -1,0 +1,84 @@
+import fs from "node:fs";
+import {execFileSync} from "node:child_process";
+import {createHash} from "node:crypto";
+import {pathToFileURL} from "node:url";
+import assert from "node:assert/strict";
+const [r,g,shim]=process.argv.slice(1);
+const h=b=>createHash("sha256").update(b).digest("hex");
+const root=r+"/lx-exact-ols-preflight", stock=r+"/wasi/wasi_python/artifacts";
+const commit="685e18134ccd34147fe5642e724baf42fcde4b73";
+const source=execFileSync("git",["-C",g,"show",commit+":project-bundle.mjs"],{encoding:"utf8"});
+const inner=source.replace(/^import[^\n]+\n/,"").replace(/^export \{[^\n]+\};\s*$/m,"");
+const fn=new Function("l1TransferDigest",inner+"\nreturn {l1DirectoryFiles,l1ProjectProgram,l1InlineDependencyProgram};")(async x=>h(x));
+const metadata=JSON.parse(fs.readFileSync(root+"/manifest.json","utf8"));
+const pyzip=fs.readFileSync(stock+"/python-stdlib.zip");
+const was=fs.readFileSync(stock+"/python-snapshot.wasm");
+assert.equal(h(was),"2ae99cea5ef4583cfe17a63aaba5eb0f3d9e2964ed6ce4fdedc82be123700e84");
+assert.equal(h(pyzip),"fe65b62b1742c8368a1b669bc8d11fd9ad85515efaa8d4456bb88aeaa6416be4");
+assert.equal(h(fs.readFileSync(shim)),"7e2fd52ee3f728bb0b1d6e449724e0f13e3d586bb25bde6e02a66366175b5605");
+const project=fs.readFileSync(root+"/project.zip"), directory=fs.readFileSync(root+"/directory.lxd");
+assert.equal(h(project),metadata.project_id);assert.equal(h(directory),metadata.directory_dependency_id);
+const files=fn.l1DirectoryFiles(directory);
+assert.equal(files.length,70);for(const x of files)assert.equal(h(x.data),metadata.package_file_sha256[x.path]);
+const {WASI,File,OpenFile,ConsoleStdout,PreopenDirectory,Directory}=await import(pathToFileURL(shim));
+const ro=b=>{const f=new File(new ArrayBuffer(0),{readonly:true});f.data=b;return f};
+const tree=new Map();
+for(const {path,data} of files){
+  const parts=path.split("/");let curr=tree;
+  for(const part of parts.slice(0,-1)){if(!curr.has(part))curr.set(part,new Map());curr=curr.get(part);}
+  curr.set(parts.at(-1),data);
+}
+const nested=tree=>[...tree].map(([k,v])=>[k,v instanceof Map ? new Directory(nested(v)):ro(v)]);
+function sink(limit){
+  const data=new Uint8Array(limit);
+  let n=0,total=0;
+  return {handle:new ConsoleStdout(bytes=>{total+=bytes.length;const add=Math.min(limit-n,bytes.length);data.set(bytes.subarray(0,add),n);n+=add}),
+  output:()=>Buffer.from(data.subarray(0,n)).toString("utf8"),truncated:()=>total>n,size:()=>n};
+}
+const out=sink(4000),err=sink(4000);
+const code=fn.l1InlineDependencyProgram(0,true);
+const projectProgram=fn.l1ProjectProgram({entry_module:metadata.entry_module,argv:[]});
+const fds=[new OpenFile(ro(new Uint8Array())),out.handle,err.handle,
+  new PreopenDirectory("/usr/local/lib",[["python315.zip",ro(pyzip)]]),
+  new PreopenDirectory("/work",[["project.zip",ro(project)],["experiment.py",ro(new TextEncoder().encode(projectProgram))]]),
+  new PreopenDirectory("/lx-deps",nested(tree))];
+const args=["/usr/local/bin/python.wasm","-c",code], env=["PYTHON_COLORS=0","MPLBACKEND=Agg"];
+const wasi=new WASI(args,env,fds,{debug:false});
+const start=performance.now();
+const compiled=await WebAssembly.compile(was);
+const compileMs=performance.now()-start;
+const allow=new Set("args_get args_sizes_get environ_get environ_sizes_get clock_res_get clock_time_get fd_close fd_fdstat_get fd_filestat_get fd_pread fd_prestat_get fd_prestat_dir_name fd_read fd_readdir fd_seek fd_tell fd_write path_filestat_get path_open proc_exit random_get".split(" "));
+const deny=new Set("fd_advise fd_allocate fd_datasync fd_fdstat_set_flags fd_filestat_set_size fd_filestat_set_times fd_pwrite fd_renumber fd_sync path_create_directory path_filestat_set_times path_link path_readlink path_remove_directory path_rename path_symlink path_unlink_file poll_oneoff sched_yield sock_accept sock_recv sock_send sock_shutdown".split(" "));
+const imports=WebAssembly.Module.imports(compiled);
+const unknown=imports.filter(x=>x.kind!=="function"||!(x.module==="wasi_snapshot_preview1"&&(allow.has(x.name)||deny.has(x.name)))&&!(x.module==="host"&&x.name==="call"));
+const context={target:"public donor diagnostic in V8, not current LX/L1",v71_project_wrapper:commit,
+ scope:"original unchanged numerical operations, exact old package Python subset, scoped entry",
+ donor_wasm_sha256:h(was),donor_zip_sha256:h(pyzip),shim_sha256:h(fs.readFileSync(shim)),
+ project_id:h(project),dependency_id:h(directory),compile_ms:compileMs,guests:0,hosted_jobs:0,custom_lx_meter:false};
+if(unknown.length){ console.log(JSON.stringify({...context,state:"rejected_unknown_import",unknown}));process.exit(0);}
+const b=Object.create(null);
+for(const x of imports){
+ if(x.module!=="wasi_snapshot_preview1")continue;
+ const z=wasi.wasiImport[x.name];
+ if(allow.has(x.name))assert.equal(typeof z,"function");
+ b[x.name]=deny.has(x.name)?()=>76:z;
+}
+if(b.args_sizes_get){
+ const bytes=args.reduce((s,x)=>s+Buffer.byteLength(x,"utf8")+1,0);
+ b.args_sizes_get=(count,size)=>{const d=new DataView(wasi.inst.exports.memory.buffer);d.setUint32(count,args.length,true);d.setUint32(size,bytes,true);return 0;};
+}
+const po=b.path_open;
+b.path_open=(fd,df,p,n,o,base,inherit,flags,outfd)=>(o&13)!==0||(base&(64n|128n|4194304n|8388608n))!==0n?76:po(fd,df,p,n,o,base,inherit,flags,outfd);
+const wr=b.fd_write;
+b.fd_write=(fd,a,n,w)=>(fd===1||fd===2)?wr(fd,a,n,w):76;
+let door=0;
+const runStart=performance.now();
+const ins=new WebAssembly.Instance(compiled,{wasi_snapshot_preview1:b,host:{call:()=>{door++;return -1}}});
+let exit,trap=null;
+try {
+  wasi.initialize(ins);
+  exit=ins.exports.run();
+} catch(e){exit=null;trap={name:e.name,code:e.code??null,message:String(e.message??"").slice(0,200)};}
+console.log(JSON.stringify({...context,state:exit===0&&!out.truncated()&&!err.truncated()?"returned_success":"failed",
+  guests:1,exit,trap,exec_ms:performance.now()-runStart,linear_bytes_at_return:ins.exports.memory.buffer.byteLength,
+  denied_host_calls:door,stdout:out.output(),stderr:err.output(),stdout_truncated:out.truncated(),stderr_truncated:err.truncated()}));

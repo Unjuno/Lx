@@ -1,0 +1,118 @@
+{
+  "scope": "actual local WASI with genuine v71 source handler, public compact donor, in-process mock R2 only",
+  "pins": {
+    "source": "570943835c17cf577b6be6a818dca82b9f8255cdc027fec1128763004d96d66c",
+    "wasm": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652",
+    "zip": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+    "loader": "2bf406022e920be4e1ff72c6e8ae0edfd14808e1cba5fd07499b344ff575c880",
+    "shim": "699778ae49064945dae446582301c8b2b619b0dd1051fc2a3442506b70a8fea9"
+  },
+  "project": {
+    "directory_bytes": 622740,
+    "directory_dependency_id": "32f2cb282e8bee724e52d3bb3eac206c9115cb4c4b2e14dbf89ec8febc7ad3a5",
+    "directory_files": 140,
+    "entry_module": "lx_legacy_poisson_fem",
+    "project_bytes": 1898,
+    "project_id": "dec385423acb219ec4d6b55608ced4a29c39a6fe3d3ab0c509ad8148e0fb23ae",
+    "schema": "lx.legacy-poisson-fem-prep/v1",
+    "scope": "prepare only; no hosted registration or execution"
+  },
+  "request_id": "offline-old-poisson-3depths-poisson-three-liquid-01",
+  "opts": {
+    "fuel": 650000000,
+    "retain_result": true,
+    "directory_dependency_id": "32f2cb282e8bee724e52d3bb3eac206c9115cb4c4b2e14dbf89ec8febc7ad3a5"
+  },
+  "placeholder_assets": 204,
+  "started_utc": "2026-12-19T06:01:51.562Z",
+  "guest_ms": 2998.916127,
+  "callbacks": 1,
+  "claims": 1,
+  "terminalWrites": 1,
+  "archives": 1,
+  "invocations": 1,
+  "writes": 7,
+  "output": {
+    "site": "L1",
+    "job_id": "2c2eaf83cc7d43349771e8bf870f154d",
+    "state": "succeeded",
+    "submitted_at": 1797660111572,
+    "attempt_id": "43f2bd59a5324207adf78f93bf36fff2",
+    "start_committed_at": 1797660111577,
+    "stop_observed": true,
+    "execution_manifest": {
+      "schema": "l1.execution/v1",
+      "runtime": "site-wasi-python",
+      "runtime_build": "local-development",
+      "request_fingerprint": "57dc5256716929c2328c1a74e797233519e208e6cc6a5535ffd34def48a529cd",
+      "source_sha256": "b7ca415c57b70f238dd949d624880c84516f7252324aeab4abb285b12ad0ab6f",
+      "source_bytes": 1882,
+      "file_versions": [],
+      "result_retention": "archived",
+      "project": {
+        "project_id": "dec385423acb219ec4d6b55608ced4a29c39a6fe3d3ab0c509ad8148e0fb23ae",
+        "entry_module": "lx_legacy_poisson_fem",
+        "argv": []
+      },
+      "directory_dependency_id": "32f2cb282e8bee724e52d3bb3eac206c9115cb4c4b2e14dbf89ec8febc7ad3a5",
+      "python_version": "3.15.2",
+      "abi": "wasi_snapshot_preview1",
+      "limits": {
+        "fuel": 650000000,
+        "guest_linear_memory_bytes": 100663296,
+        "stdout_bytes": 4000,
+        "stderr_bytes": 2000
+      }
+    },
+    "started_at": 1797660111577,
+    "finished_at": 1797660114583,
+    "language": "site-wasi-python",
+    "result": {
+      "exit_code": 0,
+      "stdout": "{\"case\":\"poisson-fem\",\"numpy\":\"2.5.4\",\"ratios\":[3.9300251739963894,3.9820290970607046],\"rows\":[{\"dofs\":81,\"l2_error\":0.021133671333828423,\"probes\":[0.9872476041504578,0.6980894756049609,0.14633968199172],\"refinement\":3,\"relative_residual\":1.4331014290788924e-15},{\"dofs\":289,\"l2_error\":0.005377490066390053,\"probes\":[0.9967934243916119,0.7048393898294683,0.038150974007332514],\"refinement\":4,\"relative_residual\":7.957733819916555e-15},{\"dofs\":1089,\"l2_error\":0.001350439671663724,\"probes\":[0.9991971964993299,0.7065391133872634,0.009619695688528338],\"refinement\":5,\"relative_residual\":3.292688799845372e-14}],\"schema\":1,\"scikit-fem\":\"11.0.0\",\"scipy\":\"1.18.1\"}\n",
+      "stderr": "",
+      "termination": null,
+      "stdout_truncated": false,
+      "stderr_truncated": false,
+      "stdout_captured_bytes": 660,
+      "stderr_captured_bytes": 0,
+      "stdout_total_bytes": 660,
+      "stderr_total_bytes": 0,
+      "fuel_used": 456594009,
+      "language": "site-wasi-python",
+      "runtime": "site_worker",
+      "python_version": "3.15.2"
+    }
+  },
+  "std_output_sha256": "44160a5363f9c13e716a9f821a220abb5061dc98218472eee227519fc9991e89",
+  "storage": "directory staged under its hash into mock R2",
+  "certificate": {
+    "checked_ratios": 2,
+    "dofs": [
+      81,
+      289,
+      1089
+    ],
+    "exact_load_reference_l2": [
+      0.021132773474225482,
+      0.0053774350100060184,
+      0.0013504362485495997
+    ],
+    "largest_l2_disagreement": 8.97859602940615e-7,
+    "largest_node_disagreement": 7.505175825262e-8,
+    "levels": 3,
+    "probes": 9
+  },
+  "receipt": {
+    "site": "L1",
+    "request_id": "offline-old-poisson-3depths-poisson-three-liquid-01",
+    "request_fingerprint": "57dc5256716929c2328c1a74e797233519e208e6cc6a5535ffd34def48a529cd",
+    "job_id": "2c2eaf83cc7d43349771e8bf870f154d",
+    "submitted_at": 1797660111572,
+    "state": "succeeded",
+    "dispatch": "not_requested",
+    "attempt_id": "43f2bd59a5324207adf78f93bf36fff2",
+    "stop_observed": true
+  },
+  "same_after_mock_24h": true
+}
