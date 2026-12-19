@@ -1,6 +1,6 @@
 # LX development handoff
 
-Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep this document on main so another maintainer can continue without the originating chat or cloud workspace.
+Updated 2026-12-19 JST. Scope: offline development and read-only comparison with existing Sites; no Sites deployment. Keep this document on main so another maintainer can continue without the originating chat or cloud workspace.
 
 ## Start here
 
@@ -9,6 +9,20 @@ Updated 2026-12-16 JST. Scope: offline development; no Sites deployment. Keep th
 - [114-distribution legacy audit](lx-offline/legacy-coverage-audit/README.md): 16 exact-version scoped WASI workflows, 8 different-version or scoped substitute workflows, 90 unverified on the pinned main. Next priority is uncovered authentic dependencies, not more fixtures in already covered libraries.
 - [Verified work and coverage snapshot](https://github.com/Unjuno/Lx/tree/4dc75da89dade6f1db636a8d52b55b6fcc14a08a/sites/l1/offline-expansion/continuous) is the immutable starting point for staged integration. It is not a dependency on a moving development branch.
 - Merge small reviewed changes into main, starting with documentation, usable offline workflows and their evidence. Do not merge the whole divergence or change deployment/configuration as a side effect. Update this page in every batch that changes what the next maintainer should do.
+
+## 2026-12-19: fixed legacy SciPy solve and pandas groupby
+
+[Reproduce the exact old Linux input and inspect the evidence](lx-offline/legacy-numpy-scipy-pandas/README.md). The accepted scope is one fixed synthetic case: the solution is `[2, 3]` and the grouped sums are `{"a":3,"b":4}`. The 4,346-byte deterministic project does not require a separate Linux service.
+
+| Environment | Status for this case | What was established |
+| --- | --- | --- |
+| Local native CPython | **PASS** | Exact prepared project entry, emulated mount: NumPy 2.3.5, SciPy 1.17.0, pandas 2.2.3; independent numerical checks and 16 input refusals. Not WASI. |
+| Public v59 scientific core, local WASI | **PASS** | One metered guest, 2.672 s, 437,136,935 of 650M fuel, exit 0, NumPy 2.5.4, SciPy 1.18.1 and pandas 3.1.0. Both results passed the independent oracle. Standard project entry, not the hosted MCP or saved-result retrieval. |
+| Public v38 compact and full archives | **BLOCKED before execution** | Both pinned ZIPs contain zero pandas entries. No guest or calculation was started on them. |
+| Existing owner-only L1 v71 | **NOT RUN for this case** | The live declared compressed and decoded Python ZIP pins match the reconstructed v59 archive (decoded 33,388,683 B, SHA-256 `7e70ecf12328a7f7026fee3695ececf596727f310254aef23573efcae9fb1ea3`). This is not a readback of the deployed Worker and R2 bytes. No submission or repeat read of this project's saved result has been verified on L1. |
+| Legacy statsmodels 0.14.5 OLS | **NOT PROVEN on WASI** | [The old Linux fixture passed](https://github.com/Unjuno/Lx/blob/eb36f74e482edd41fbb5911754a28160037a12a3/recovery/linux-cpu/verification-engineering.jsonl#L10). The Linux wheel is not a WASI build, and the different-version 0.15.0 recipe does not certify 0.14.5. |
+
+[Measurements and hashes](lx-offline/legacy-numpy-scipy-pandas/local-evidence.json) apply only to the identified case and runtime. They do not change the older pinned 114-distribution audit or imply a deployment.
 
 ## What works and what does not
 
