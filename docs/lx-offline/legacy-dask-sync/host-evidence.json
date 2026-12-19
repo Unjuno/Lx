@@ -1,0 +1,22 @@
+{
+  "scope": "host rehearsal before WASI; not deployed",
+  "r1": {
+    "state": "known_refusal",
+    "reason": "ModuleNotFoundError: No module named 'tlz'",
+    "real_wasi_guests": 0
+  },
+  "r2": {
+    "state": "succeeded",
+    "data": {
+      "records": 100000,
+      "chunks": 13,
+      "sum": 4999950000
+    },
+    "versions": {
+      "dask": "2025.5.1",
+      "numpy": "2.3.5"
+    },
+    "real_wasi_guests": 0,
+    "host_wall_seconds": 0.5724
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "artifacts": {
+    "directory_dependency": {
+      "bytes": 1953254,
+      "paths": 145,
+      "sha256": "65caef52738e6bae38406b6b68e7629d84ba5cb97ffbe8f6d9ed82fa1c42e1a0"
+    },
+    "project": {
+      "bytes": 769,
+      "paths": 1,
+      "sha256": "71d785bbcb83d698a56b9b8e7fb2853d704af8e25df454c57b54a37950688d55"
+    },
+    "small_dependency_a": {
+      "bytes": 256838,
+      "paths": 84,
+      "sha256": "a642b4cc79b7265014555c963ad11a404378dac32a274db0e1c134c18fff71d0"
+    },
+    "small_dependency_b": {
+      "bytes": 256168,
+      "paths": 45,
+      "sha256": "bb419ca856b196202df94e4f6a8f6596150aaf5b012eeec4a8f710de18e60b73"
+    }
+  },
+  "format": "one directory and two pure-source ZIPs",
+  "omitted_not_claimed": "Dask test/bag/dataframe/experimental array-expression subtrees and PyYAML platform binary",
+  "packages": {
+    "click": {
+      "expanded_bytes": 446724,
+      "files": 20,
+      "version": "8.5.1"
+    },
+    "cloudpickle": {
+      "expanded_bytes": 67162,
+      "files": 5,
+      "version": "3.1.3"
+    },
+    "dask": {
+      "expanded_bytes": 1520176,
+      "files": 91,
+      "version": "2025.5.1"
+    },
+    "fsspec": {
+      "expanded_bytes": 803939,
+      "files": 60,
+      "version": "2026.9.0"
+    },
+    "locket": {
+      "expanded_bytes": 8459,
+      "files": 3,
+      "version": "1.0.0"
+    },
+    "packaging": {
+      "expanded_bytes": 519592,
+      "files": 25,
+      "version": "26.4"
+    },
+    "partd": {
+      "expanded_bytes": 45648,
+      "files": 16,
+      "version": "1.4.2"
+    },
+    "pyyaml": {
+      "expanded_bytes": 220304,
+      "files": 19,
+      "version": "6.0.4"
+    },
+    "toolz": {
+      "expanded_bytes": 206103,
+      "files": 35,
+      "version": "1.2.0"
+    }
+  },
+  "scope": "fixed original Dask synchronous array workload; no WASI or Site claim"
+}
