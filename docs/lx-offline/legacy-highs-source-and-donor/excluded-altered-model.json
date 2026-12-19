@@ -1,0 +1,14 @@
+{
+  "approved_as_original_first": false,
+  "old_transcription": {
+    "upper": "+inf",
+    "cost": 0
+  },
+  "canonical_first": {
+    "upper": 10,
+    "cost": 1
+  },
+  "observed_candidate_boundary": 2,
+  "prior_wasi_alternative_stdout_sha256": "2fdb26907787220dc21a592837724a9bb72bf00795d693fd5533ffc15e3263ff",
+  "scope": "discarded evidence for original first model; second SciPy mathematics is independent; no hosted jobs"
+}

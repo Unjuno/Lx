@@ -1,0 +1,33 @@
+{
+  "attempt": "isolated-corrected-bounds-and-positive-cost-01",
+  "certificate": {
+    "counter_cost": -10,
+    "counter_x": 10,
+    "highs_version": "1.12.0",
+    "interface": "SciPy-vendored-native-core",
+    "old_cost": 2,
+    "old_x": 2,
+    "second_cost": 3,
+    "second_x": [
+      3,
+      0
+    ]
+  },
+  "elapsed_s": 2.5143893229997047,
+  "exit": 0,
+  "fuel": 4598221190,
+  "fuel_unit": "Wasmtime",
+  "guest_instances": 1,
+  "output": "{\"case\":\"highs-old-and-counter\",\"interface\":\"SciPy-vendored-native-core\",\"negative_cost_counter\":{\"bounds\":[0.0,10.0],\"cost\":-1.0,\"objective\":-10.0,\"row_coefficient\":1.0,\"row_lower\":2.0,\"row_upper\":\"+inf\",\"version\":\"1.12.0\",\"x\":10.0},\"original_first\":{\"bounds\":[0.0,10.0],\"cost\":1.0,\"objective\":2.0,\"row_coefficient\":1.0,\"row_lower\":2.0,\"row_upper\":\"+inf\",\"version\":\"1.12.0\",\"x\":2.0},\"original_scipy\":{\"objective\":3.0,\"status\":0,\"success\":true,\"x\":[3.0,0.0]},\"platform\":\"wasi\",\"schema\":1,\"scipy\":\"1.18.1\"}\n",
+  "pins": {
+    "snapshot": "2ae99cea5ef4583cfe17a63aaba5eb0f3d9e2964ed6ce4fdedc82be123700e84",
+    "stdlib_zip": "fe65b62b1742c8368a1b669bc8d11fd9ad85515efaa8d4456bb88aeaa6416be4"
+  },
+  "production_jobs": 0,
+  "scope": "public WASI donor, SciPy-vendored HiGHS 1.12 alternative, not the original highspy package or production",
+  "source_sha256": "50c667153e18c6928b59c9ff7289a4d937ae47cf973870109c649f0ce6a15467",
+  "stderr": "",
+  "stdout_sha256": "6ea480301ac488f0d479a876b92079d0d196b4a48bf58e5b1541616186cee113",
+  "trap": null,
+  "truncated": []
+}

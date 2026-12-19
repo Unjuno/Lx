@@ -1,0 +1,331 @@
+{
+  "generation": [
+    {
+      "canonical_scipy_ref": "e4e854eaa8f18d807cd3496028e257e36caa93cc",
+      "elapsed_s": 12.068,
+      "generator": "Cython 3.3.0 pure wheel",
+      "numpy_tag": "v2.5.4",
+      "scope": "Cython C generation only, no target C compilation, archives, link, guest, Site, or runtime modification",
+      "sources": {
+        "numpy/__init__.cython-30.pxd": {
+          "bytes": 49586,
+          "git_blob": "5b59d4df8f7c8345ad12e0669a52ac5b9743c716",
+          "sha256": "5ebeacf05054237c65c891ad5ba4ad63c700f77281f619adb18e363a50adea8b",
+          "url": "https://github.com/numpy/numpy/blob/v2.5.4/numpy/__init__.cython-30.pxd"
+        },
+        "numpy/__init__.pxd": {
+          "bytes": 387,
+          "git_blob": "ddb904c1fd68676157e21b87dce1a03b422e1a27",
+          "sha256": "d1eb7b2564edcd634940165b1adddf59c04059e237ea6d8f5f68ed63768a1117",
+          "url": "https://github.com/numpy/numpy/blob/v2.5.4/numpy/__init__.pxd"
+        },
+        "scipy/special/cython_special.pxd": {
+          "bytes": 16521,
+          "git_blob": "7a6fbae7a279708ab702ef544c7b17250f81f6c1",
+          "sha256": "52b4dd4081acfb63bac4aca545593cbf2bcb33912bc5987410d851735909a0ac",
+          "url": "https://github.com/scipy/scipy/blob/e4e854eaa8f18d807cd3496028e257e36caa93cc/scipy/special/cython_special.pxd"
+        },
+        "scipy/stats/_stats.pxd": {
+          "bytes": 709,
+          "git_blob": "e01565f75fe232446e4b8b0b50fdf645c8506108",
+          "sha256": "4ffec8ac3aa021a84a304095e5602dc6db2857dd5705544cdf9f640173c8870c",
+          "url": "https://github.com/scipy/scipy/blob/e4e854eaa8f18d807cd3496028e257e36caa93cc/scipy/stats/_stats.pxd"
+        },
+        "scipy/stats/_stats.pyx": {
+          "bytes": 27210,
+          "git_blob": "567a2bceadacb609468b1f68c9e2a0108bcf00a9",
+          "sha256": "de1368dab08c654cce5a321fb47a590b9dc415336a61defd97e4c34be484f7dc",
+          "url": "https://github.com/scipy/scipy/blob/e4e854eaa8f18d807cd3496028e257e36caa93cc/scipy/stats/_stats.pyx"
+        }
+      },
+      "state": "generated_uncompiled",
+      "steps": [
+        {
+          "bytes": 1128442,
+          "elapsed_s": 2.445755,
+          "exit": 0,
+          "expected_initializer": true,
+          "file": "_cyutility.c",
+          "sha256": "650c431a47f4b3adb14cb78b0783b45aa9c718bbbb62bec6f7ebe3b3c80e7e7f",
+          "stderr": "",
+          "stdout": ""
+        },
+        {
+          "bytes": 1987076,
+          "elapsed_s": 3.281145,
+          "exit": 0,
+          "expected_initializer": true,
+          "file": "_stats.c",
+          "sha256": "db1d8bcb5d0bb1514654c2b2bfe8546d62215a86134aa66ce1610c21737672be",
+          "stderr": "",
+          "stdout": ""
+        }
+      ],
+      "tool_sha256": "9b24b5c8cd536946b62086fcafee6d5509d3f549f72d553d2336af87ffbe0da1"
+    },
+    {
+      "elapsed_s": 6.15394,
+      "numpy_declarations_reused": "exact upstream 2.5.4; build markers unused in runtime",
+      "same_cython_as_prior": "3.3.0 pure wheel",
+      "scope": "C generation for shared SciPy only; no compile/link, guest, Site, or L1 change",
+      "shared_existing_generator_c": "650c431a47f4b3adb14cb78b0783b45aa9c718bbbb62bec6f7ebe3b3c80e7e7f",
+      "sobol_patch_rule": "encode upstream two hunks exactly; no change to Sobol arithmetic",
+      "sobol_patched_sha256": "8523d6b8951404d57c77e660044f354f214fd48f2c5ce457d620836f7b60860e",
+      "source_meta": {
+        "recipes/patches/scipy-1.18.1/0004-stats-sobol-without-a-temporary-file.patch": {
+          "bytes": 725,
+          "sha256": "2510faf66e9d5321bf58e11566ef1bd381c1be410052fd0d6fe90d0d2df60e58",
+          "source_git_blob": "e5364e1730c852cf48888f886620b12de818c915",
+          "url": "https://github.com/ClayGendron/wasi-python/blob/7fbabcec286837441dfa7a4ea160ee4bba7777b8/recipes/patches/scipy-1.18.1/0004-stats-sobol-without-a-temporary-file.patch"
+        },
+        "scipy/ndimage/src/_ni_label.pyx": {
+          "bytes": 18923,
+          "sha256": "1bdc7e72096acefd3990c42885bd34308561177a4429a26b345051aa7279058d",
+          "source_git_blob": "47da5161d92e0a83e84c18ab6a25ffa7f0d93fff",
+          "url": "https://github.com/scipy/scipy/blob/e4e854eaa8f18d807cd3496028e257e36caa93cc/scipy/ndimage/src/_ni_label.pyx"
+        },
+        "scipy/stats/_ansari_swilk_statistics.pyx": {
+          "bytes": 15147,
+          "sha256": "09cebe2adbe24ad0871401ce2343d440cdd8d34304a97ba74e5692f1451dbbf6",
+          "source_git_blob": "7fd302288cd43672d0ee8e420834892aa6e4a476",
+          "url": "https://github.com/scipy/scipy/blob/e4e854eaa8f18d807cd3496028e257e36caa93cc/scipy/stats/_ansari_swilk_statistics.pyx"
+        },
+        "scipy/stats/_sobol.pyx": {
+          "bytes": 12258,
+          "sha256": "b83490ebeb5a078e59def0737402926706bfe3c07beb1176fcdcd0c65096c8fd",
+          "source_git_blob": "836156369878a0216f1f74da8ad3a5ebf4344cfc",
+          "url": "https://github.com/scipy/scipy/blob/e4e854eaa8f18d807cd3496028e257e36caa93cc/scipy/stats/_sobol.pyx"
+        }
+      },
+      "state": "generated_uncompiled",
+      "steps": [
+        {
+          "bytes": 944569,
+          "elapsed_s": 2.183904,
+          "exit": 0,
+          "expected_initializer": true,
+          "file": "_sobol.c",
+          "sha256": "3eb3f4e02a4fa1148b1e23ea7bdae34fc03d2f92c588fa83104a3230998217c3",
+          "stderr": "",
+          "stdout": ""
+        },
+        {
+          "bytes": 615833,
+          "elapsed_s": 1.90628,
+          "exit": 0,
+          "expected_initializer": true,
+          "file": "_ansari_swilk_statistics.c",
+          "sha256": "092b151ceb40e662e8762235c0f721b79866e3f5c23f50117e6964a4af869138",
+          "stderr": "",
+          "stdout": ""
+        },
+        {
+          "bytes": 1206302,
+          "elapsed_s": 2.053513,
+          "exit": 0,
+          "expected_initializer": true,
+          "file": "_ni_label.c",
+          "sha256": "f3016c978f9bd8833f2266725581fdc2e9f4a7116eacb743ca4d5356efbfba3b",
+          "stderr": "",
+          "stdout": ""
+        }
+      ]
+    },
+    {
+      "cpp_sources": {
+        "scipy/scipy_config.h.in": {
+          "blob": "f996fcc457d08937346ebbb1cb2d73ef6f839f3d",
+          "sha256": "dba0c08b45a01b84e20ce7692296813229fa89ef9aecdf03cb784ae6a3bab52f",
+          "source": "https://github.com/scipy/scipy/blob/e4e854eaa8f18d807cd3496028e257e36caa93cc/scipy/scipy_config.h.in"
+        },
+        "scipy/stats/_qmc_cy.pyx": {
+          "blob": "45749967e94de9c1cb3c99cab0c3227d82c4c467",
+          "sha256": "6c42cb0d326ca236f90071169bbd3906acf221c39fe8a5fc5ad65abb0097bc85",
+          "source": "https://github.com/scipy/scipy/blob/e4e854eaa8f18d807cd3496028e257e36caa93cc/scipy/stats/_qmc_cy.pyx"
+        },
+        "scipy/stats/_qmvnt_cy.pyx": {
+          "blob": "b647b865524331a7c4aefe02600ab9b49ecc59da",
+          "sha256": "f5ab56020bd80b10f151446590d39f99e475be3bb0945d0a78dc4648c5d815af",
+          "source": "https://github.com/scipy/scipy/blob/e4e854eaa8f18d807cd3496028e257e36caa93cc/scipy/stats/_qmvnt_cy.pyx"
+        }
+      },
+      "elapsed_s": 4.395,
+      "ndimage_input_inventory_only": {
+        "scipy/_build_utils/src/npy_2_compat.h": {
+          "blob": "1d6d512f95b5047d8677663bae54193e20b6a592",
+          "url": "https://github.com/scipy/scipy/blob/e4e854eaa8f18d807cd3496028e257e36caa93cc/scipy/_build_utils/src/npy_2_compat.h"
+        },
+        "scipy/_build_utils/src/npy_2_complexcompat.h": {
+          "blob": "29d38b2bd65cd1481030fda2aa607034a68b53b8",
+          "url": "https://github.com/scipy/scipy/blob/e4e854eaa8f18d807cd3496028e257e36caa93cc/scipy/_build_utils/src/npy_2_complexcompat.h"
+        },
+        "scipy/_lib/src/ccallback.h": {
+          "blob": "53b2a8e98f44937252e88fa19615c0a23ebad351",
+          "url": "https://github.com/scipy/scipy/blob/e4e854eaa8f18d807cd3496028e257e36caa93cc/scipy/_lib/src/ccallback.h"
+        },
+        "scipy/ndimage/src/nd_image.c": {
+          "blob": "7f2d336d98f386c1bb9d16524bfcb90c56904045",
+          "url": "https://github.com/scipy/scipy/blob/e4e854eaa8f18d807cd3496028e257e36caa93cc/scipy/ndimage/src/nd_image.c"
+        },
+        "scipy/ndimage/src/nd_image.h": {
+          "blob": "4a4ebedf2d745abfbf24e7161d3435acc7e6d73b",
+          "url": "https://github.com/scipy/scipy/blob/e4e854eaa8f18d807cd3496028e257e36caa93cc/scipy/ndimage/src/nd_image.h"
+        },
+        "scipy/ndimage/src/ni_filters.c": {
+          "blob": "8d063dd2a3c55fefd0871185c5fb4b6d3fe39c5e",
+          "url": "https://github.com/scipy/scipy/blob/e4e854eaa8f18d807cd3496028e257e36caa93cc/scipy/ndimage/src/ni_filters.c"
+        },
+        "scipy/ndimage/src/ni_filters.h": {
+          "blob": "a289110eb79a35905fb1f47e62cfd2110dbb165f",
+          "url": "https://github.com/scipy/scipy/blob/e4e854eaa8f18d807cd3496028e257e36caa93cc/scipy/ndimage/src/ni_filters.h"
+        },
+        "scipy/ndimage/src/ni_fourier.c": {
+          "blob": "66f1a3b6a9ead314bddef5bbcba0080408840be7",
+          "url": "https://github.com/scipy/scipy/blob/e4e854eaa8f18d807cd3496028e257e36caa93cc/scipy/ndimage/src/ni_fourier.c"
+        },
+        "scipy/ndimage/src/ni_fourier.h": {
+          "blob": "f5a029d201dedb71ff3a3e37c93238bb60afdaed",
+          "url": "https://github.com/scipy/scipy/blob/e4e854eaa8f18d807cd3496028e257e36caa93cc/scipy/ndimage/src/ni_fourier.h"
+        },
+        "scipy/ndimage/src/ni_interpolation.c": {
+          "blob": "85d3264ec50f48fbbbddf20d796e8e04a272aed3",
+          "url": "https://github.com/scipy/scipy/blob/e4e854eaa8f18d807cd3496028e257e36caa93cc/scipy/ndimage/src/ni_interpolation.c"
+        },
+        "scipy/ndimage/src/ni_interpolation.h": {
+          "blob": "53d3e2d6b193d59d2d3d72b1d7173d052e0ea1d2",
+          "url": "https://github.com/scipy/scipy/blob/e4e854eaa8f18d807cd3496028e257e36caa93cc/scipy/ndimage/src/ni_interpolation.h"
+        },
+        "scipy/ndimage/src/ni_measure.c": {
+          "blob": "2689f8c0ecbd7b45fa19e00cbf4010fc9264783a",
+          "url": "https://github.com/scipy/scipy/blob/e4e854eaa8f18d807cd3496028e257e36caa93cc/scipy/ndimage/src/ni_measure.c"
+        },
+        "scipy/ndimage/src/ni_measure.h": {
+          "blob": "13b207fa57538d55925918f92127d33ba192ac41",
+          "url": "https://github.com/scipy/scipy/blob/e4e854eaa8f18d807cd3496028e257e36caa93cc/scipy/ndimage/src/ni_measure.h"
+        },
+        "scipy/ndimage/src/ni_morphology.c": {
+          "blob": "2e53e59123d9124a8c7dfcbbbfd854c747c8aecb",
+          "url": "https://github.com/scipy/scipy/blob/e4e854eaa8f18d807cd3496028e257e36caa93cc/scipy/ndimage/src/ni_morphology.c"
+        },
+        "scipy/ndimage/src/ni_morphology.h": {
+          "blob": "a2dfb5aa638b0a953bca589b1593587c8b48a81a",
+          "url": "https://github.com/scipy/scipy/blob/e4e854eaa8f18d807cd3496028e257e36caa93cc/scipy/ndimage/src/ni_morphology.h"
+        },
+        "scipy/ndimage/src/ni_splines.c": {
+          "blob": "9284ef8424ef403bcee29bcfcbf242e6b7fb372b",
+          "url": "https://github.com/scipy/scipy/blob/e4e854eaa8f18d807cd3496028e257e36caa93cc/scipy/ndimage/src/ni_splines.c"
+        },
+        "scipy/ndimage/src/ni_splines.h": {
+          "blob": "019f07fc29794a149f54bed2b306a4c2c4ae6d87",
+          "url": "https://github.com/scipy/scipy/blob/e4e854eaa8f18d807cd3496028e257e36caa93cc/scipy/ndimage/src/ni_splines.h"
+        },
+        "scipy/ndimage/src/ni_support.c": {
+          "blob": "934ac74d20082e414c18038ab9de29b9c904c957",
+          "url": "https://github.com/scipy/scipy/blob/e4e854eaa8f18d807cd3496028e257e36caa93cc/scipy/ndimage/src/ni_support.c"
+        },
+        "scipy/ndimage/src/ni_support.h": {
+          "blob": "8dd0cd7b2416aaa6541ba046cdd0c8069216f67e",
+          "url": "https://github.com/scipy/scipy/blob/e4e854eaa8f18d807cd3496028e257e36caa93cc/scipy/ndimage/src/ni_support.h"
+        }
+      },
+      "remaining_target_build": [
+        "exact WASI Python3.15.2 headers and target pyconfig",
+        "NumPy2.5.4 target-generated C headers",
+        "Meson generated scipy_config.h + WASI setjmp and existing component ABI",
+        "target archives and link registry",
+        "metered runtime/closure validation"
+      ],
+      "scope": "C++ generation and ndimage source-pin inventory only; no native linker or guest, upload, or L1",
+      "sobol_direction_table": {
+        "bytes": 589334,
+        "git_blob": "da96d4517d802795764c9226e887ea086f6aacc5",
+        "status": "public metadata not fetched"
+      },
+      "state": "generated_uncompiled",
+      "steps": [
+        {
+          "bytes": 586826,
+          "elapsed_s": 2.318827,
+          "exit": 0,
+          "expected_initializer": true,
+          "file": "_qmc_cy.cpp",
+          "sha256": "70d0fd2ece0f207bcc22c1ddb6ae3b7b588e78fb5d76b1607d46cb33c8a521e8",
+          "stderr": "",
+          "stdout": ""
+        },
+        {
+          "bytes": 616779,
+          "elapsed_s": 2.06773,
+          "exit": 0,
+          "expected_initializer": true,
+          "file": "_qmvnt_cy.cpp",
+          "sha256": "d1d3ac8cf747d516787cc73a3b26d5fc0823db030b955ecb8e8cf97cd6f315a9",
+          "stderr": "",
+          "stdout": ""
+        }
+      ]
+    }
+  ],
+  "local_special": {
+    "elapsed_ms": 2306.343242,
+    "empty_plot_assets_for_nonplot_diagnostic": true,
+    "fuel_limit": 650000000,
+    "guest_starts": 1,
+    "independent_points": [
+      {
+        "error": 0,
+        "kernel": "stdtr",
+        "passed": true
+      },
+      {
+        "error": 2.220446049250313e-16,
+        "kernel": "stdtrit",
+        "passed": true
+      },
+      {
+        "error": 0,
+        "kernel": "fdtr",
+        "passed": true
+      },
+      {
+        "error": 0,
+        "kernel": "fdtri",
+        "passed": true
+      },
+      {
+        "error": 0,
+        "kernel": "chdtr",
+        "passed": true
+      },
+      {
+        "error": 1.1102230246251565e-16,
+        "kernel": "chdtrc",
+        "passed": true
+      }
+    ],
+    "loader_sha256": "2bf406022e920be4e1ff72c6e8ae0edfd14808e1cba5fd07499b344ff575c880",
+    "local_decoded_zip_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+    "lx_target_zip_used": false,
+    "passed": 6,
+    "result": {
+      "exit_code": 0,
+      "fuel_used": 318869220,
+      "language": "site-wasi-python",
+      "python_version": "3.15.2",
+      "runtime": "site_worker",
+      "stderr": "",
+      "stderr_captured_bytes": 0,
+      "stderr_total_bytes": 0,
+      "stderr_truncated": false,
+      "stdout": "{\"observed\": [{\"kernel\": \"stdtr\", \"native_ufunc\": true, \"state\": \"computed\", \"value\": 0.75}, {\"kernel\": \"stdtrit\", \"native_ufunc\": true, \"state\": \"computed\", \"value\": 1.0000000000000002}, {\"kernel\": \"fdtr\", \"native_ufunc\": true, \"state\": \"computed\", \"value\": 0.5}, {\"kernel\": \"fdtri\", \"native_ufunc\": true, \"state\": \"computed\", \"value\": 1.0}, {\"kernel\": \"chdtr\", \"native_ufunc\": true, \"state\": \"computed\", \"value\": 0.6321205588285577}, {\"kernel\": \"chdtrc\", \"native_ufunc\": true, \"state\": \"computed\", \"value\": 0.36787944117144245}], \"version\": \"1.18.1\"}\n",
+      "stdout_captured_bytes": 553,
+      "stdout_total_bytes": 553,
+      "stdout_truncated": false,
+      "termination": null
+    },
+    "site_calls": 0,
+    "source_sha256": "5715059daa76943988b6fb3320308a983399b3767668e234b30323acaff29ece",
+    "wasm_sha256": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652"
+  },
+  "special_probe_js_sha256": "fd854c2d90572ccc6740d9a7950f19cc7051a1f4a694872972c23a4526337dc0"
+}
