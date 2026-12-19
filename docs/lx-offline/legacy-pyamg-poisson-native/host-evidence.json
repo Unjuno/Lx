@@ -1,0 +1,33 @@
+{
+  "elapsed_s": 0.028272,
+  "guest_starts": 0,
+  "independent_stencil_relative_residual": 4.649737302542769e-11,
+  "matrix_entries": 20224,
+  "max_solution_error": 8.933720430093217e-10,
+  "native_stats": {
+    "numpy": "2.3.5",
+    "platform": "linux",
+    "pyamg": "5.3.0",
+    "pyamg_native_extension_modules": [
+      "pyamg.amg_core.air",
+      "pyamg.amg_core.evolution_strength",
+      "pyamg.amg_core.graph",
+      "pyamg.amg_core.krylov",
+      "pyamg.amg_core.linalg",
+      "pyamg.amg_core.relaxation",
+      "pyamg.amg_core.ruge_stuben",
+      "pyamg.amg_core.smoothed_aggregation"
+    ],
+    "python": "3.12.16",
+    "scipy": "1.17.0"
+  },
+  "relative_residual": 4.6497379603874405e-11,
+  "rhs_norm_squared": 264,
+  "rhs_sum": 256,
+  "schema": "lx.legacy-pyamg-native-evidence/v1",
+  "scope": "native host original wheel and original numerical calls; not WASI/L1",
+  "site_calls": 0,
+  "solution_bytes": 77226,
+  "solution_sha256": "f5a32a88103b532adc801095a8af0c70ef6ba25eaa583db427de526285ebc420",
+  "unknowns": 4096
+}

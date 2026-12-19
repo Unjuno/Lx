@@ -89,3 +89,21 @@ basis of an import, diagnostic, alternate API, or mock-storage result.
   closure was reconstructed from the official 3.25.0 wheel and all 76 files
   checked by a local v71 source parser mock, with zero guests. The current
   site's storage and job/result retrieval have not been proven.
+
+## Original HDF5/PyAMG and static input checks
+
+- [Original gzip HDF5 case on separate Pyodide](../legacy-hdf5-pyodide/README.md):
+  genuine h5py 3.13.0 wrote dataset `x` of shape 3×4 with values 0–11 and
+  DEFLATE level 4; a native HDF5 reader independently checked the 4,049-byte
+  exported file. The standalone Emscripten guest had a signed Int32 default
+  and a separate in-memory filesystem. No deployed LX or authenticated
+  retrieval is established.
+- [Original PyAMG 5.3.0 case](../legacy-pyamg-poisson-native/README.md):
+  the original native package solved the 4,096-element grid. The saved
+  solution met the old thresholds under an independent stencil calculation.
+  Native success is not a WASI C++/NumPy/SciPy ABI link or hosted recovery.
+- [Static input contracts](../legacy-static-input-contracts/README.md):
+  four original equations, bounds or input grids are checked against pinned
+  source before a comparison. Nine variants are refused; no candidate or
+  old Python program is executed. Static matching is not proof of execution
+  or semantic equivalence.
