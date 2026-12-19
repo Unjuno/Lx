@@ -1,0 +1,98 @@
+{
+  "scope": "ordinary v71 source fallback vs isolated candidate owner-tool; real local WASI; in-memory object store; no hosted claim",
+  "before_tool_unknown": true,
+  "unchanged_owner_and_build_inputs": [
+    "worker.mjs",
+    "project-bundle.mjs",
+    "runner-diagnostics.mjs",
+    ".openai/hosting.json"
+  ],
+  "invalid_request_id_writes": 0,
+  "external_calls": 0,
+  "fallback": {
+    "fixture": "legacy-triangle.json",
+    "elapsed_ms": 1147.1890290000001,
+    "fuel": 155602220,
+    "artifact_sha256": "db4b592e1e0a1495488bf5cf146636ca281dd9480dc5b020432b4fd98cbe55bd",
+    "bytes": 955,
+    "stops": true,
+    "recovered_same_result": true,
+    "counts": {
+      "guests": 1,
+      "claims": 1,
+      "terminals": 1,
+      "archives": 1,
+      "readWrites": 0,
+      "outputReads": 2,
+      "callbacks": 1
+    },
+    "oracle": {
+      "arrays": 5,
+      "bytes": 955,
+      "field_sum": 6,
+      "points": 3,
+      "scalars": 17,
+      "sha256": "db4b592e1e0a1495488bf5cf146636ca281dd9480dc5b020432b4fd98cbe55bd",
+      "triangles": 1
+    },
+    "artifact_base64": "PD94bWwgdmVyc2lvbj0iMS4wIj8+CjxWVEtGaWxlIHR5cGU9IlVuc3RydWN0dXJlZEdyaWQiIHZlcnNpb249IjAuMSIgYnl0ZV9vcmRlcj0iTGl0dGxlRW5kaWFuIiBjb21wcmVzc29yPSJ2dGtaTGliRGF0YUNvbXByZXNzb3IiPgo8IS0tVGhpcyBmaWxlIHdhcyBjcmVhdGVkIGJ5IG1lc2hpbyB2dW5rbm93bi0tPgo8VW5zdHJ1Y3R1cmVkR3JpZD4KPFBpZWNlIE51bWJlck9mUG9pbnRzPSIzIiBOdW1iZXJPZkNlbGxzPSIxIj4KPFBvaW50cz4KPERhdGFBcnJheSB0eXBlPSJGbG9hdDY0IiBOYW1lPSJQb2ludHMiIE51bWJlck9mQ29tcG9uZW50cz0iMyIgZm9ybWF0PSJiaW5hcnkiPgpBUUFBQUFDQUFBQklBQUFBRWdBQUFBPT1lSnhqWU1BSFB0ampsVWFTQndBOVZnSmYKPC9EYXRhQXJyYXk+CjwvUG9pbnRzPgo8Q2VsbHM+CjxEYXRhQXJyYXkgdHlwZT0iSW50NjQiIE5hbWU9ImNvbm5lY3Rpdml0eSIgZm9ybWF0PSJiaW5hcnkiPgpBUUFBQUFDQUFBQVlBQUFBRUFBQUFBPT1lSnhqWUlBQVJpak5CS1VCQURnQUJBPT0KPC9EYXRhQXJyYXk+CjxEYXRhQXJyYXkgdHlwZT0iSW50NjQiIE5hbWU9Im9mZnNldHMiIGZvcm1hdD0iYmluYXJ5Ij4KQVFBQUFBQ0FBQUFJQUFBQUN3QUFBQT09ZUp4alpvQUFBQUFnQUFRPQo8L0RhdGFBcnJheT4KPERhdGFBcnJheSB0eXBlPSJJbnQzMiIgTmFtZT0idHlwZXMiIGZvcm1hdD0iYmluYXJ5Ij4KQVFBQUFBQ0FBQUFFQUFBQURBQUFBQT09ZUp4alpXQmdBQUFBR0FBRwo8L0RhdGFBcnJheT4KPC9DZWxscz4KPFBvaW50RGF0YT4KPERhdGFBcnJheSB0eXBlPSJGbG9hdDY0IiBOYW1lPSJ0ZW1wZXJhdHVyZSIgZm9ybWF0PSJiaW5hcnkiPgpBUUFBQUFDQUFBQVlBQUFBRkFBQUFBPT1lSnhqWUFDQkQvWU1FT0FBb1RnY0FCZTNBYmc9CjwvRGF0YUFycmF5Pgo8L1BvaW50RGF0YT4KPC9QaWVjZT4KPC9VbnN0cnVjdHVyZWRHcmlkPgo8L1ZUS0ZpbGU+Cg=="
+  },
+  "direct": [
+    {
+      "fixture": "legacy-triangle.json",
+      "elapsed_ms": 837.2084760000002,
+      "fuel": 155478562,
+      "artifact_sha256": "db4b592e1e0a1495488bf5cf146636ca281dd9480dc5b020432b4fd98cbe55bd",
+      "bytes": 955,
+      "stops": true,
+      "recovered_same_result": true,
+      "counts": {
+        "guests": 1,
+        "claims": 1,
+        "terminals": 1,
+        "archives": 1,
+        "readWrites": 0,
+        "outputReads": 2,
+        "callbacks": 1
+      },
+      "oracle": {
+        "arrays": 5,
+        "bytes": 955,
+        "field_sum": 6,
+        "points": 3,
+        "scalars": 17,
+        "sha256": "db4b592e1e0a1495488bf5cf146636ca281dd9480dc5b020432b4fd98cbe55bd",
+        "triangles": 1
+      },
+      "artifact_base64": "PD94bWwgdmVyc2lvbj0iMS4wIj8+CjxWVEtGaWxlIHR5cGU9IlVuc3RydWN0dXJlZEdyaWQiIHZlcnNpb249IjAuMSIgYnl0ZV9vcmRlcj0iTGl0dGxlRW5kaWFuIiBjb21wcmVzc29yPSJ2dGtaTGliRGF0YUNvbXByZXNzb3IiPgo8IS0tVGhpcyBmaWxlIHdhcyBjcmVhdGVkIGJ5IG1lc2hpbyB2dW5rbm93bi0tPgo8VW5zdHJ1Y3R1cmVkR3JpZD4KPFBpZWNlIE51bWJlck9mUG9pbnRzPSIzIiBOdW1iZXJPZkNlbGxzPSIxIj4KPFBvaW50cz4KPERhdGFBcnJheSB0eXBlPSJGbG9hdDY0IiBOYW1lPSJQb2ludHMiIE51bWJlck9mQ29tcG9uZW50cz0iMyIgZm9ybWF0PSJiaW5hcnkiPgpBUUFBQUFDQUFBQklBQUFBRWdBQUFBPT1lSnhqWU1BSFB0ampsVWFTQndBOVZnSmYKPC9EYXRhQXJyYXk+CjwvUG9pbnRzPgo8Q2VsbHM+CjxEYXRhQXJyYXkgdHlwZT0iSW50NjQiIE5hbWU9ImNvbm5lY3Rpdml0eSIgZm9ybWF0PSJiaW5hcnkiPgpBUUFBQUFDQUFBQVlBQUFBRUFBQUFBPT1lSnhqWUlBQVJpak5CS1VCQURnQUJBPT0KPC9EYXRhQXJyYXk+CjxEYXRhQXJyYXkgdHlwZT0iSW50NjQiIE5hbWU9Im9mZnNldHMiIGZvcm1hdD0iYmluYXJ5Ij4KQVFBQUFBQ0FBQUFJQUFBQUN3QUFBQT09ZUp4alpvQUFBQUFnQUFRPQo8L0RhdGFBcnJheT4KPERhdGFBcnJheSB0eXBlPSJJbnQzMiIgTmFtZT0idHlwZXMiIGZvcm1hdD0iYmluYXJ5Ij4KQVFBQUFBQ0FBQUFFQUFBQURBQUFBQT09ZUp4alpXQmdBQUFBR0FBRwo8L0RhdGFBcnJheT4KPC9DZWxscz4KPFBvaW50RGF0YT4KPERhdGFBcnJheSB0eXBlPSJGbG9hdDY0IiBOYW1lPSJ0ZW1wZXJhdHVyZSIgZm9ybWF0PSJiaW5hcnkiPgpBUUFBQUFDQUFBQVlBQUFBRkFBQUFBPT1lSnhqWUFDQkQvWU1FT0FBb1RnY0FCZTNBYmc9CjwvRGF0YUFycmF5Pgo8L1BvaW50RGF0YT4KPC9QaWVjZT4KPC9VbnN0cnVjdHVyZWRHcmlkPgo8L1ZUS0ZpbGU+Cg=="
+    },
+    {
+      "fixture": "two-triangles.json",
+      "elapsed_ms": 821.6719680000001,
+      "fuel": 155492755,
+      "artifact_sha256": "70f9627fa2340a6e9f8fe70d17ec377901a6adb5b822627724a65a6e6d38de8f",
+      "bytes": 983,
+      "stops": true,
+      "recovered_same_result": true,
+      "counts": {
+        "guests": 1,
+        "claims": 1,
+        "terminals": 1,
+        "archives": 1,
+        "readWrites": 0,
+        "outputReads": 2,
+        "callbacks": 1
+      },
+      "oracle": {
+        "arrays": 5,
+        "bytes": 983,
+        "field_sum": 13.5,
+        "points": 4,
+        "scalars": 26,
+        "sha256": "70f9627fa2340a6e9f8fe70d17ec377901a6adb5b822627724a65a6e6d38de8f",
+        "triangles": 2
+      },
+      "artifact_base64": "PD94bWwgdmVyc2lvbj0iMS4wIj8+CjxWVEtGaWxlIHR5cGU9IlVuc3RydWN0dXJlZEdyaWQiIHZlcnNpb249IjAuMSIgYnl0ZV9vcmRlcj0iTGl0dGxlRW5kaWFuIiBjb21wcmVzc29yPSJ2dGtaTGliRGF0YUNvbXByZXNzb3IiPgo8IS0tVGhpcyBmaWxlIHdhcyBjcmVhdGVkIGJ5IG1lc2hpbyB2dW5rbm93bi0tPgo8VW5zdHJ1Y3R1cmVkR3JpZD4KPFBpZWNlIE51bWJlck9mUG9pbnRzPSI0IiBOdW1iZXJPZkNlbGxzPSIyIj4KPFBvaW50cz4KPERhdGFBcnJheSB0eXBlPSJGbG9hdDY0IiBOYW1lPSJQb2ludHMiIE51bWJlck9mQ29tcG9uZW50cz0iMyIgZm9ybWF0PSJiaW5hcnkiPgpBUUFBQUFDQUFBQmdBQUFBRndBQUFBPT1lSnhqWU1BTEhQQkxjNkRMTzZDSy83QUhBQ0x2QWtnPQo8L0RhdGFBcnJheT4KPC9Qb2ludHM+CjxDZWxscz4KPERhdGFBcnJheSB0eXBlPSJJbnQ2NCIgTmFtZT0iY29ubmVjdGl2aXR5IiBmb3JtYXQ9ImJpbmFyeSI+CkFRQUFBQUNBQUFBd0FBQUFGQUFBQUE9PWVKeGpZSUFBUmlqTmhNWm5SaE1IQUFEd0FBbz0KPC9EYXRhQXJyYXk+CjxEYXRhQXJyYXkgdHlwZT0iSW50NjQiIE5hbWU9Im9mZnNldHMiIGZvcm1hdD0iYmluYXJ5Ij4KQVFBQUFBQ0FBQUFRQUFBQURnQUFBQT09ZUp4alpvQUFOaWdOQUFCd0FBbz0KPC9EYXRhQXJyYXk+CjxEYXRhQXJyYXkgdHlwZT0iSW50MzIiIE5hbWU9InR5cGVzIiBmb3JtYXQ9ImJpbmFyeSI+CkFRQUFBQUNBQUFBSUFBQUFEZ0FBQUE9PWVKeGpaV0JnWUFWaUFBQkVBQXM9CjwvRGF0YUFycmF5Pgo8L0NlbGxzPgo8UG9pbnREYXRhPgo8RGF0YUFycmF5IHR5cGU9IkZsb2F0NjQiIE5hbWU9InRlbXBlcmF0dXJlIiBmb3JtYXQ9ImJpbmFyeSI+CkFRQUFBQUNBQUFBZ0FBQUFHUUFBQUE9PWVKeGpZQUFCZ1FOZ2l1R0JQWVNXY1lEUUtnNEFMRThDc0E9PQo8L0RhdGFBcnJheT4KPC9Qb2ludERhdGE+CjwvUGllY2U+CjwvVW5zdHJ1Y3R1cmVkR3JpZD4KPC9WVEtGaWxlPgo="
+    }
+  ]
+}
