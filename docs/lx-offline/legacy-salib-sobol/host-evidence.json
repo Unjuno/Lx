@@ -1,0 +1,30 @@
+{
+  "certificate": {
+    "analytic_S1_and_ST": [
+      "1/5",
+      "4/5"
+    ],
+    "evaluations": 2048,
+    "max_abs_difference": 0.0000224388439989
+  },
+  "elapsed_ms": 862.5070989999131,
+  "evidence": "native-original-wheel",
+  "negative": 5,
+  "output": {
+    "NumPy": "2.3.5",
+    "S1": [
+      0.19997813334395206,
+      0.8000224388439989
+    ],
+    "SALib": "1.5.1",
+    "ST": [
+      0.1999781420127384,
+      0.80000416382445
+    ],
+    "SciPy": "1.17.0",
+    "case": "salib",
+    "evaluations": 2048,
+    "schema": 1
+  },
+  "stdout_sha256": "b874d99ffe0e5cb20c2db79877af94e8711bc89fced86c11b214b0a1a8420073"
+}
