@@ -1,0 +1,67 @@
+{
+  "cache_unchanged": true,
+  "certificate": {
+    "analytic_S1_and_ST": [
+      "1/5",
+      "4/5"
+    ],
+    "evaluations": 2048,
+    "max_abs_difference": 0.0000224388439989
+  },
+  "deadline_s": 22,
+  "elapsed_s": 4.502631,
+  "engine": "wasi-python 0.1.7 / wasmtime 51.0.0",
+  "exit": 0,
+  "fuel": 12903187190,
+  "fuel_cap": 24000000000,
+  "hosted_jobs": 0,
+  "launch_code_sha256": "d6c8260da2a18bfdd61a12ef7fdd9a3820cfa3711e4f3d6438a6c5ec0f560d02",
+  "manifest": {
+    "compatibility_edits": {
+      "SALib/analyze/sobol.py": {
+        "original": "32b5c6b0ce24a887bb1a252e50297bdbc71b3328ca9e3e5a4640320a3d1cf97e",
+        "scoped": "d6b2669cd82318392186920cfe7bfd1791e90619e0697fc66ec2e3bab5445675"
+      },
+      "SALib/util/__init__.py": {
+        "original": "8df881d790b31d4997886b103a4c5597eda066ebf73b12c0b16ca6dee54fb5ae",
+        "scoped": "87f841e1d48f0ba8bed2bd622330fb72a6ce710f916af79ba402cbcfe132164a"
+      },
+      "SALib/util/problem.py": {
+        "original": "a8e94f26c71f91757f66530333689ef5bbb8238e7c29b041a9a5ca7120313ab7",
+        "scoped": "374303508c8509fa46f452a8b049d1566102a1af40db599a1c1e7fb11ef99cb2"
+      }
+    },
+    "directory_bytes": 328022,
+    "directory_dependency_id": "fb738ab3e46e2af89ab6f9e6135f95b88748ce6c1a88ccf4fe1ce5d1e7c16201",
+    "directory_files": 51,
+    "entry_module": "lx_legacy_salib_sobol",
+    "omitted_out_of_scope": {
+      "SALib/sample/directions.py": {
+        "bytes": 1983116,
+        "reason": "different legacy generator; original sample.sobol uses SciPy qmc",
+        "sha256": "25a13525a6169c9c312d195280b4c5521f14f838d93a59890b32d527223ecc90"
+      }
+    },
+    "project_bytes": 1136,
+    "project_id": "156bd14ab23d4fce9e4f1520f325bfa4f6e3dee7745b8287ae87901ac54ff9a6",
+    "source_wheel": "a978b619c5a93eb14dd8c527f12e22d354b02f1f7143aba3cb84c1c7bc1382e5"
+  },
+  "memory_bytes": 201326592,
+  "pins": {
+    "manifest": "61fe074b3295719217753b52809fb4e52e8e0828749dc424aa5b3a6b600bab87",
+    "snapshot": "2ae99cea5ef4583cfe17a63aaba5eb0f3d9e2964ed6ce4fdedc82be123700e84",
+    "stdlib_zip": "fe65b62b1742c8368a1b669bc8d11fd9ad85515efaa8d4456bb88aeaa6416be4"
+  },
+  "prior_zero_guest": "two preflight stops: out-of-scope direction table failed source cap; then a wrong fixture file-count assertion; neither reached guest startup",
+  "scope": "public wasi-python donor only; SALib 1.5.1 serial SciPy/pandas compatibility adaptation, no L1 or retained result",
+  "state": "terminal",
+  "stderr": "",
+  "stdout": "{\"NumPy\":\"2.5.4\",\"S1\":[0.19997813334395206,0.8000224388439989],\"SALib\":\"1.5.1\",\"ST\":[0.1999781420127384,0.80000416382445],\"SciPy\":\"1.18.1\",\"case\":\"salib\",\"evaluations\":2048,\"schema\":1}\n",
+  "stdout_bytes": 185,
+  "stdout_sha256": "f98a59bd0f5f2146efc1dc04ef751282720a928f4235d0e433ac21c16965e840",
+  "trap": null,
+  "truncated": [],
+  "guest_instances": 1,
+  "saved_utc": "2026-12-19T05:57:24.701Z",
+  "limit_scope": "Wasmtime units; no conversion to L1 fuel. 192 MiB is a cap, not a measured peak."
+}

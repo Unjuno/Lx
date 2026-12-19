@@ -1,0 +1,39 @@
+# Shared WASI native build preflight
+
+This is a checklist, not a new runtime profile or permission to run a full
+rebuild. The four [fixed legacy locks](../legacy-coverage-audit/README.md)
+contain 114 unique distributions. Counting their recorded wheel tags gives 67
+`none-any` and 47 Linux x86-64 platform wheels. The first group may still
+import unavailable native dependencies; the second group is not directly
+loadable in WASI. Neither count measures executable workflows.
+
+## Share inputs, not independent full builds
+
+1. Freeze one target and one isolated build owner with versioned upstream
+   source, toolchain and metering inputs. The recorded native path uses WASI
+   SDK 34. Find and verify the **target** CPython 3.15.2 headers/configuration,
+   relocatable Python archives and object manifest, the matching NumPy 2.5.4
+   C headers/native inputs, and the original link recipe before compiling.
+   The [published linker recipe](https://github.com/Unjuno/Lx/blob/4dc75da89dade6f1db636a8d52b55b6fcc14a08a/sites/l1/offline-expansion/continuous/cvxpy-osqp/link_python.py)
+   verifies 312 previously built input objects; the recipe alone does not
+   supply them. A final already-linked WASM or a standalone reactor donor
+   does not replace those inputs or the LX meter.
+2. Make one shared dependency map. Examples: Statsmodels and SALib require
+   the relevant authentic SciPy statistics/QMC closure; python-control
+   requires the Signal/Interpolate closure; PyWavelets and scikit-image
+   need native modules for the original Python paths. Package presence,
+   pure-Python parsing, and a standalone C test are different gates.
+3. Check available disk, memory, build time and input availability before
+   acting. Start with one bounded compile/link check with original sources
+   and matching ABI, then an independently certified fixed-case WASI run
+   under recorded limits. If the exact inputs or the bounded route are
+   missing, keep the blocker instead of starting duplicate cold builds.
+   A formally hosted execution and same-result readback are later, separate
+   checks. Do not install native wheels through the ordinary project path.
+
+For scale only, the [recorded cold public build attempt](https://github.com/Unjuno/Lx/blob/4a272da8da817bc0f0c324aad493726c3340e9d4/docs/lx-offline/scipy-highs-milp/cold-source-terminal.json)
+used two logical CPUs, took 1,040.418 seconds and increased peak disk use by
+2,994,585,600 bytes, then exited 1 before any native HiGHS links or optimization
+guests. The [failure analysis](https://github.com/Unjuno/Lx/blob/4a272da8da817bc0f0c324aad493726c3340e9d4/docs/lx-offline/scipy-highs-milp/COLD-PUBLIC.md#L49-L53)
+documents a configuration blocker. This is neither a successful build time
+nor a peak-memory measurement.
