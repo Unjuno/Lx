@@ -7,6 +7,8 @@ LXは、別のLinux実行サーバーを立てずに、Python/WASIで研究計�
 - **配備・保守を引き継ぐ**：[LXの引き継ぎ](docs/LX-HANDOFF.md)。[v68の公開復元手順](recovery/replica/README.md)は復元用の基準であり、現行Sitesの版とは別です。以下は旧版の履歴です。
 - **メッシュをVTUに変換する**：[meshioのProjectアプリ](sites/l1/examples/mesh-vtu-app/README.md)は、頂点・三角形・温度のJSONから名前付き `mesh-vtu` を生成して読み戻します。既存Project API向けの実装で、旧例と別入力はローカル実WASIで確認済み。専用入口候補は未配備です。
 
+- [有理多項式の厳密積分](sites/l1/examples/sympy-rational-integral/README.md): 係数と区間を既存Projectに渡し、真正SymPyで得た分数を名前付き結果として回収するアプリ（手元WASI検証、本番未実行）。
+
 ## v41の復元（履歴）
 
 リポジトリをクローンし、新しい **本人限定** の Sites プロジェクトを用意します。実行コードそのものはアカウントの認証を実装しないので、公開 Worker として配布せず、Sites 側でアクセスを本人だけに限定してください。R2 の `PROBE_LOG` を新規にバインドします。
