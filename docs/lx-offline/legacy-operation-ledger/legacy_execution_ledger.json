@@ -35,6 +35,51 @@
     ]
   },
   "github_ci_runs": {
+    "pr193_sympy_archive": {
+      "pr": 193,
+      "run_id": 50511235430,
+      "job_id": 155855798366,
+      "attempt": 1,
+      "conclusion": "success",
+      "tested_commit": "326166a23fe7ad3a3bd9e6d07420b764df1548ea",
+      "merged_main_commit": "2e74e1e98e3363b30afa9d9dcef776fcba63ea8c",
+      "shared_git_tree": "4cc7987c79ef29abdc0ed582032ff4cff82609cc",
+      "workflow": {
+        "path": ".github/workflows/lx-archive-readback.yml",
+        "git_blob_sha1": "a1c4063207fb90173520c0a17cfb06e3855d3f87"
+      },
+      "sites_calls": 0
+    },
+    "pr194_base_file_behavior": {
+      "pr": 194,
+      "run_id": 50511650793,
+      "job_id": 155857056223,
+      "attempt": 1,
+      "conclusion": "success",
+      "tested_commit": "93381e3a7f7639276429f133489b1947d1003586",
+      "merged_main_commit": "75afc779b8094aed16acfb1089f9704019b49f6a",
+      "shared_git_tree": "59f5409105e3ab1724eee3c87a53e54fcedbfa9b",
+      "workflow": {
+        "path": ".github/workflows/lx-archive-readback.yml",
+        "git_blob_sha1": "d71d8c00fb76a0f7a05dd561af37727b23886ddb"
+      },
+      "sites_calls": 0
+    },
+    "pr195_meshio_archive": {
+      "pr": 195,
+      "run_id": 50511780256,
+      "job_id": 155857459158,
+      "attempt": 1,
+      "conclusion": "success",
+      "tested_commit": "44703b05c66da8fbc89469acde684a06555fc379",
+      "merged_main_commit": "29b31e85896513c1626dc973d129387ec12559c2",
+      "shared_git_tree": "f2c20945ff686f5a50a49ca3aa0d46e50f042a1b",
+      "workflow": {
+        "path": ".github/workflows/lx-archive-readback.yml",
+        "git_blob_sha1": "7260cdda8fd7f151bead6e8c8d8461205ab13318"
+      },
+      "sites_calls": 0
+    },
     "pr192_archive_readback": {
       "pr": 192,
       "run_id": 50507111362,
@@ -475,6 +520,36 @@
         }
       ],
       "historical_hosted_evidence": [],
+      "github_ci_evidence": [
+        {
+          "kind": "original_artifact_computation_and_ci_disk_readback",
+          "github_run": "pr193_sympy_archive",
+          "job_step": 9,
+          "mode": "public-v59-wasi",
+          "observed_utc": "2026-12-19T16:29:52.8128170Z",
+          "runtime": "reconstructed-public-v59",
+          "archive_scope": "local-disk-support-adapter",
+          "fresh_wasi_executions": 1,
+          "same_attempt_archive_reads": 2,
+          "missing_archive_refused": true,
+          "named_fd_tested": false,
+          "physical_hosted_archive": false,
+          "sites_calls": 0,
+          "fuel_used": 246184509,
+          "input_sha256": "92c4ce33149f5afb5859730e11865b9b8913e1b7fd8ef34cd86bc2e8a5901af3",
+          "fixture_calculation_source_sha256": "4f0ca86c7e03df4d001f1e526c9aa94166f57d5b7fc136f5652c0900b808e035",
+          "artifact_sha256": "59a063c1d715a9243913ef6e4636f4a27f50907928aa3a747ee7033f28147652",
+          "artifact_bytes": 147,
+          "independent_result": [
+            1,
+            3
+          ],
+          "source_git_blobs": {
+            "docs/lx-offline/science-ci/archived_sympy.mjs": "44a816f1b9a2f602c8a4c4860df19c6c40d6ab05",
+            "sites/l1/examples/sympy-rational-integral/legacy-evidence.json": "fa12ac5e9ffd4bf0559a61313741cb18f66784e8"
+          }
+        }
+      ],
       "current_v71_hosted_evidence": null,
       "join_state": "partial_or_offline_link_reviewed"
     },
@@ -581,6 +656,40 @@
       "primary_dependency_list_exhaustive": false,
       "offline_workflow_evidence": [],
       "historical_hosted_evidence": [],
+      "github_ci_evidence": [
+        {
+          "kind": "local_wasi_file_behavior_component",
+          "github_run": "pr194_base_file_behavior",
+          "job_step": 10,
+          "runtime": "reconstructed-public-v59",
+          "observed_utc": "2026-12-19T16:33:37.8621523Z",
+          "storage_scope": "in-process-memory-bucket",
+          "ci_case": "dataset-readonly-selected-range",
+          "local_wasi_executions": 1,
+          "guest_instances_in_batch": 2,
+          "dispatches_in_batch": 2,
+          "stop_observed": true,
+          "exit_code": 0,
+          "source_sha256": "7c4bff4e1ad29139450748cf5c32fa2ec0bb92132f7ec146cf41cecd9fc8f29b",
+          "stdout_sha256": "4808cb46c4724fd595a9f5c8b1cd351c9b542685f3e94384caaea482223e0b6f",
+          "fuel_used": 18850245,
+          "legacy_linux_full_case_proven": false,
+          "lx_retained_result_reads": 0,
+          "physical_hosted_archive": false,
+          "sites_calls": 0,
+          "source_git_blobs": {
+            "docs/lx-offline/legacy-base-files/run_wasi.mjs": "5ce07e29dc9a72f0007dc6960fdf3ad3467b4ba6",
+            "docs/lx-offline/legacy-base-files/suite.mjs": "31363f6eb92306353db0a9e7b42c87b5d063e916"
+          },
+          "observed_component": "selected dataset bytes 42; write refused; stored original unchanged",
+          "unverified_legacy_conditions": [
+            "Linux path and host filesystem isolation",
+            "network namespace",
+            "CUDA environment",
+            "writable temporary file"
+          ]
+        }
+      ],
       "current_v71_hosted_evidence": null,
       "join_state": "track_without_science_credit"
     },
@@ -606,6 +715,38 @@
       "primary_dependency_list_exhaustive": false,
       "offline_workflow_evidence": [],
       "historical_hosted_evidence": [],
+      "github_ci_evidence": [
+        {
+          "kind": "local_wasi_file_behavior_component",
+          "github_run": "pr194_base_file_behavior",
+          "job_step": 10,
+          "runtime": "reconstructed-public-v59",
+          "observed_utc": "2026-12-19T16:33:37.8621523Z",
+          "storage_scope": "in-process-memory-bucket",
+          "ci_case": "input-snapshot-per-run",
+          "local_wasi_executions": 1,
+          "guest_instances_in_batch": 2,
+          "dispatches_in_batch": 2,
+          "stop_observed": true,
+          "exit_code": 0,
+          "source_sha256": "1d88235b7d78c74f224481d23cf40cb4620aa2445cf666f3d32930a675222fa3",
+          "stdout_sha256": "c49ba4e1521cf3f3a3690321e2a51a71f8655740a0c564267d01fa44566efe70",
+          "fuel_used": 32209159,
+          "legacy_linux_full_case_proven": false,
+          "lx_retained_result_reads": 0,
+          "physical_hosted_archive": false,
+          "sites_calls": 0,
+          "source_git_blobs": {
+            "docs/lx-offline/legacy-base-files/run_wasi.mjs": "5ce07e29dc9a72f0007dc6960fdf3ad3467b4ba6",
+            "docs/lx-offline/legacy-base-files/suite.mjs": "31363f6eb92306353db0a9e7b42c87b5d063e916"
+          },
+          "observed_component": "next independent run reads its own workspace input and cannot read the prior dataset mount",
+          "unverified_legacy_conditions": [
+            "Linux temporary-file cleanup or isolation",
+            "full Linux sandbox parity"
+          ]
+        }
+      ],
       "current_v71_hosted_evidence": null,
       "join_state": "track_without_science_credit"
     },
@@ -631,6 +772,27 @@
       "primary_dependency_list_exhaustive": false,
       "offline_workflow_evidence": [],
       "historical_hosted_evidence": [],
+      "github_ci_evidence": [
+        {
+          "kind": "historical_local_failure_capture_rechecked",
+          "github_run": "pr194_base_file_behavior",
+          "job_step": 9,
+          "observed_utc": "2026-12-19T16:33:19.9852593Z",
+          "storage_scope": "saved-capture-with-simulated-retention",
+          "historical_guest_count": 1,
+          "new_wasi_executions": 0,
+          "stopped_exception": "ValueError: fixed expected failure",
+          "stopped_exit_code": 1,
+          "low_budget_exit_code": 124,
+          "read_after_simulated_expiry_in_capture": true,
+          "physical_hosted_archive": false,
+          "sites_calls": 0,
+          "source_git_blobs": {
+            "docs/lx-offline/legacy-expected-failure/wasi-terminal.json": "b652c10b02675147be38192dd882e18beba5e0aa",
+            "docs/lx-offline/legacy-expected-failure/verify_saved.py": "390ad66c3c1600e7f7401a6ae112bbf6b77c411f"
+          }
+        }
+      ],
       "current_v71_hosted_evidence": null,
       "join_state": "track_without_science_credit"
     },
@@ -1025,6 +1187,40 @@
         }
       ],
       "historical_hosted_evidence": [],
+      "github_ci_evidence": [
+        {
+          "kind": "original_artifact_computation_and_ci_disk_readback",
+          "github_run": "pr195_meshio_archive",
+          "job_step": 10,
+          "mode": "public-v59-wasi",
+          "observed_utc": "2026-12-19T16:35:03.6514917Z",
+          "runtime": "reconstructed-public-v59",
+          "archive_scope": "local-disk-support-adapter",
+          "fresh_wasi_executions": 1,
+          "same_attempt_archive_reads": 2,
+          "missing_archive_refused": true,
+          "named_fd_tested": false,
+          "physical_hosted_archive": false,
+          "sites_calls": 0,
+          "fuel_used": 168816990,
+          "meshio_source_commit": "b2ee99842e119901349fdeee06b5bf61e01f450a",
+          "profile_sha256": "642ef78794107a42eaf94ea9f44ebd1000ac608c19988feedd35d695e6a6dcb7",
+          "numpy_version": "2.5.4",
+          "input_sha256": "fc3849ae6d59928e032588019af0397abd49e57f5b2d29ca8b4697cd55bd45f7",
+          "artifact_sha256": "db4b592e1e0a1495488bf5cf146636ca281dd9480dc5b020432b4fd98cbe55bd",
+          "artifact_bytes": 955,
+          "arrays": 5,
+          "values": 17,
+          "vertices": 3,
+          "triangles": 1,
+          "temperature_sum": 6,
+          "source_git_blobs": {
+            "docs/lx-offline/science-ci/archived_meshio.mjs": "e9ca141562d965406c7b2e8b226597f10e2cf16d",
+            "docs/lx-offline/meshio-vtu/build.py": "2cdf99f2d6eb024c08e4a4b8d64c73d80d00277f",
+            "sites/l1/examples/mesh-vtu-app/fixtures/legacy-triangle.json": "8271f4ac4e470fa89b184fdb70526cdc14bacba8"
+          }
+        }
+      ],
       "current_v71_hosted_evidence": null,
       "join_state": "partial_or_offline_link_reviewed"
     },
