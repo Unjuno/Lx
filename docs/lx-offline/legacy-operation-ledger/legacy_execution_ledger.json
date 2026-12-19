@@ -124,6 +124,73 @@
         "git_blob_sha1": "bbfd351a13250076bf48b056d40cd4e2d4a85cfd"
       },
       "sites_calls": 0
+    },
+    "pr200_ase_cubic_emt_archive": {
+      "pr": 200,
+      "run_id": 50515861903,
+      "job_id": 155870072535,
+      "attempt": 1,
+      "conclusion": "success",
+      "tested_commit": "1e823a30fb1088a1a7e79aaba05167b907f8806f",
+      "merged_main_commit": "cb16f18bfdbf38d48b6cb9ae0b88f9e3b4f47051",
+      "shared_git_tree": "210606dd51e54c9224fc8da5972de187c8dc3d7a",
+      "workflow": {
+        "path": ".github/workflows/lx-archive-readback.yml",
+        "git_blob_sha1": "2c799b3a8ad0a46b65d3162b0dd790479b1dd047"
+      },
+      "sites_calls": 0
+    },
+    "pr201_dask_sync_archive": {
+      "pr": 201,
+      "run_id": 50516721565,
+      "job_id": 155872769513,
+      "attempt": 1,
+      "conclusion": "success",
+      "tested_commit": "5f6d7a7ddf00e84fa906b1fb60b00fc299919f2c",
+      "merged_main_commit": "879b207e32b1d931896508d8d1b0c843c5bd1681",
+      "shared_git_tree": "f93ad1ff4551dba0488c739905b8777572e99827",
+      "workflow": {
+        "path": ".github/workflows/lx-archive-readback.yml",
+        "git_blob_sha1": "42d44e9e23858f7246f26f7ec1769e408e085920"
+      },
+      "sites_calls": 0
+    },
+    "pr203_control_continuous_archive": {
+      "pr": 203,
+      "run_id": 50518672726,
+      "job_id": 155878862147,
+      "attempt": 1,
+      "conclusion": "success",
+      "tested_commit": "c0a1d83098675a7af21b8115669888668a9491bf",
+      "merged_main_commit": "6adb73f091f29b6e87ea372a6bd29111249b2a9a",
+      "tested_git_tree": "79095b15f02b48e229bffeb624d9a0d150017135",
+      "merged_git_tree": "33e58efad50d3fde9ac39a000de4e3d8201a968c",
+      "intervening_only_added_paths": [
+        ".github/workflows/lx-pywt-native-object.yml",
+        "docs/lx-offline/legacy-native-api-closure/pywt-ci/README.md",
+        "docs/lx-offline/legacy-native-api-closure/pywt-ci/compile_one.py",
+        "docs/lx-offline/legacy-native-api-closure/pywt-ci/test_compile_one.py"
+      ],
+      "workflow": {
+        "path": ".github/workflows/lx-archive-readback.yml",
+        "git_blob_sha1": "badb5e4cd4411a136171ecab8f8a28878277b7a9"
+      },
+      "sites_calls": 0
+    },
+    "pr204_optuna_old_grid_archive": {
+      "pr": 204,
+      "run_id": 50519451117,
+      "job_id": 155881290062,
+      "attempt": 1,
+      "conclusion": "success",
+      "tested_commit": "2caa7757a50fb2bfe498a78c3962db90c830de8f",
+      "merged_main_commit": "da3515762cf095be83a0888c6abd9db2baa84ba3",
+      "shared_git_tree": "859ab4d3100ae18f967b88e5dce9f22f9dbe7dda",
+      "workflow": {
+        "path": ".github/workflows/lx-archive-readback.yml",
+        "git_blob_sha1": "b231bdaba6170069d81de5765ec72ce3658ab518"
+      },
+      "sites_calls": 0
     }
   },
   "rows": [
@@ -607,6 +674,83 @@
       "primary_dependency_list_exhaustive": false,
       "offline_workflow_evidence": [],
       "historical_hosted_evidence": [],
+      "github_ci_evidence": [
+        {
+          "kind": "original_case_wasi_and_ci_disk_readback",
+          "github_run": "pr204_optuna_old_grid_archive",
+          "mode": "v68-derived-old-optuna-only-local-ci",
+          "primary_distribution": {
+            "optuna": "4.3.0"
+          },
+          "original_inputs": {
+            "grid": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "seed": 4,
+            "trial_count": 4,
+            "objective": "(x-2)^2"
+          },
+          "native_wasm_sha256": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652",
+          "python_zip_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+          "archive_scope": "local-disk-support-adapter",
+          "archive_identity_origin": "local_ci_not_sites",
+          "local_archive_ids": {
+            "job_id": "6a35875f286f2663a207d87a60166613",
+            "attempt_id": "2fd67312196a7b03fe64f0fbff499477"
+          },
+          "fresh_wasi_executions": 1,
+          "same_attempt_archive_reads": 2,
+          "missing_archive_refused": true,
+          "named_fd_tested": false,
+          "physical_hosted_archive": false,
+          "sites_calls": 0,
+          "stdout_sha256": "3d0962904daf14e0f5975e9f1c66c5f281bf2f5d9dfea0e89dacbf804cb2eea4",
+          "fuel_used": 334414884,
+          "ci_readonly_loader": {
+            "baseline_v68_git_blob": "e53acaab2afee0e08755fb7eaad051e072429b76",
+            "derived_loader_sha256": "a7ceadb26ba18bebd9149ec9c74140bab3b23a4d9e4467c242b5f70ee5dfcbc8",
+            "gate_sha256": "d4198f870107d81ce71c36d4052e82030eebc02a37bb2e8f2d7c905b83880f4d",
+            "bootstrap_sha256": "bf9c90b4620b700e7f45f3306506e4d7f7bd39a26818ddbfdb5db83c6d45efad",
+            "readonly_open_passed": true,
+            "write_and_readwrite_opens_denied": true
+          },
+          "input_scope": "unchanged_original_4.3.0_grid_sampler_no_new_candidate",
+          "inputs_sha256": {
+            "project": "ac0287252c7a442b705703523fe3a1915aef315df6453b3fdb444305223a13df",
+            "directory": "1fe169411aa5531818bca771478939b0869bf4d5ebc19a7cda55cdc4c9f18e35",
+            "dependencyA": "83fa7bf6ae60355317f6238b7e01950c556994f973b3e6aa8ca5a7f51e140d64",
+            "dependencyB": "c58f882ff52d02e15fa2d578f59a1679c96543c04dbaa18ba1a42d6a8d83812a"
+          },
+          "prior_local_capture_same_stdout": true,
+          "original_rdb_profile": "same_deferred_unused_sqlite_import_only",
+          "result": {
+            "argmin": 2,
+            "expected_losses": [
+              4,
+              1,
+              1,
+              0
+            ],
+            "minimum": 0,
+            "optuna": "4.3.0",
+            "trial_order": [
+              0,
+              1,
+              3,
+              2
+            ]
+          },
+          "source_git_blobs": {
+            "docs/lx-offline/science-ci/optuna-old-fixed/archived_optuna_old_ci.mjs": "c0a9aeea2da7ef30c2db62bbe8c5415cb51856e7",
+            "docs/lx-offline/science-ci/optuna-old-fixed/prepare_optuna_old_ci.py": "c6915a2aef24e17cc113f4ee9bb324c36813f929",
+            "docs/lx-offline/science-ci/optuna-old-fixed/prepare_optuna_old_loader.py": "3030336bea1b2c3541f123e26cadf1872f8fd412",
+            "docs/lx-offline/legacy-optuna-grid/wasi-terminal.json": "4180155ffd4a8d20c160971136001a6ff3960ec7"
+          }
+        }
+      ],
       "current_v71_hosted_evidence": null,
       "join_state": "crosswalk_review_open"
     },
@@ -978,6 +1122,74 @@
           "observed_terminal_success": true,
           "observed_stop": true,
           "historical_same_attempt": true
+        }
+      ],
+      "github_ci_evidence": [
+        {
+          "kind": "original_case_wasi_and_ci_disk_readback",
+          "github_run": "pr200_ase_cubic_emt_archive",
+          "mode": "public-v59-native-v68-derived-local-ci-loader",
+          "primary_distribution": {
+            "ase": "3.25.0"
+          },
+          "original_inputs": {
+            "lattice_A": 3.6,
+            "symbol": "Cu",
+            "cubic": true
+          },
+          "native_wasm_sha256": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652",
+          "python_zip_sha256": "7e70ecf12328a7f7026fee3695ececf596727f310254aef23573efcae9fb1ea3",
+          "archive_scope": "local-disk-support-adapter",
+          "archive_identity_origin": "local_ci_not_sites",
+          "local_archive_ids": {
+            "job_id": "b926fe77203e52e2f3888876ba76e0d8",
+            "attempt_id": "a0890549898ec5381a5e6270241cc893"
+          },
+          "fresh_wasi_executions": 1,
+          "same_attempt_archive_reads": 2,
+          "missing_archive_refused": true,
+          "named_fd_tested": false,
+          "physical_hosted_archive": false,
+          "sites_calls": 0,
+          "stdout_sha256": "6cf87cfafffe292ba00409ab1681a92b25ccc9cfc333c01870b9b7c016de7bbd",
+          "fuel_used": 567509917,
+          "ci_readonly_loader": {
+            "baseline_v68_git_blob": "e53acaab2afee0e08755fb7eaad051e072429b76",
+            "derived_loader_sha256": "80790cfd05a6bd66d665787b1afb60f4f3a2645f6832e7b0e3b70dea5338ad9b",
+            "gate_sha256": "de2977f08b88a1d5a9edd1545e2ad774ebebd6ec36dfc0265d5cd42669fc0a33",
+            "bootstrap_sha256": "7740133212378ffc2433eb6a2f1c519df77b9b8e71aaf61773cd947a7fa11e80",
+            "readonly_open_passed": true,
+            "write_and_readwrite_opens_denied": true
+          },
+          "stdout_bytes": 117,
+          "project_sha256": "fca40891063f4dac3b9c034a51f3c67fc444b9e6c1c0260783ddf55fbd570503",
+          "directory_sha256": "075c7081831df5d277256baaf96b4238c9b95c5aa845d38b5ca53a908d35b216",
+          "result": {
+            "atoms": 4,
+            "pbc": [
+              true,
+              true,
+              true
+            ],
+            "neighbors_per_atom": 78,
+            "energy_ev": -0.02675507,
+            "volume_a3": 46.656,
+            "mic_a": 2.54558441,
+            "max_force_ev_a": 0,
+            "absolute_difference": {
+              "energy_ev": 4.743155153363876e-09,
+              "max_force_ev_a": 0,
+              "mic_a": 2.271570931355882e-09,
+              "volume_a3": 7.105427357601002e-15
+            }
+          },
+          "source_git_blobs": {
+            "docs/lx-offline/science-ci/ase-directory/archived_ase_ci.mjs": "3d4406a51f166c4b7506690bb8d1a3fd7fcdc1df",
+            "docs/lx-offline/science-ci/ase-directory/ase-cu-closure.json": "ce13c1286606669481a9f22ed74f6260e689016d",
+            "docs/lx-offline/science-ci/ase-directory/wasi_ase_cu_emt.py": "4b57523444138892a2ebd577c36a2f9c91fc84e9",
+            "docs/lx-offline/science-ci/ase-directory/verify_ase_cu.mjs": "49447027a467a50278657cdd73bcbafab50e7b0c",
+            "docs/lx-offline/science-ci/ase-directory/ase_lxdir_gate.mjs": "73abbcd3e0ed7b4501d0e7eeb7445791b545478c"
+          }
         }
       ],
       "current_v71_hosted_evidence": null,
@@ -1382,6 +1594,71 @@
             "docs/lx-offline/legacy-control-step/verify_scoped_saved.py": "216f48851c240fde11dfe0cb8b6876c3eeb88cd9",
             "docs/lx-offline/legacy-control-step/test_verify_scoped_saved.py": "77e97a642a28c9927a56d7669ad5761948b522f7"
           }
+        },
+        {
+          "kind": "original_case_wasi_and_ci_disk_readback",
+          "github_run": "pr203_control_continuous_archive",
+          "mode": "public-v59-ordinary-two-zip-project",
+          "primary_distribution": {
+            "control": "0.10.2"
+          },
+          "original_inputs": {
+            "numerator": [
+              1
+            ],
+            "denominator": [
+              1,
+              1
+            ],
+            "t_span": [
+              0,
+              5
+            ],
+            "points": 101
+          },
+          "native_wasm_sha256": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652",
+          "python_zip_sha256": "7e70ecf12328a7f7026fee3695ececf596727f310254aef23573efcae9fb1ea3",
+          "archive_scope": "local-disk-support-adapter",
+          "archive_identity_origin": "local_ci_not_sites",
+          "local_archive_ids": {
+            "job_id": "b1945b93c1bcecb414a5e24faeed1bc0",
+            "attempt_id": "26fa870a2e4a7fc252fb719f158e67cf"
+          },
+          "fresh_wasi_executions": 1,
+          "same_attempt_archive_reads": 2,
+          "missing_archive_refused": true,
+          "named_fd_tested": false,
+          "physical_hosted_archive": false,
+          "sites_calls": 0,
+          "stdout_sha256": "2b544a047c33e4b0d225092cc3294fd20e14c017fd4cadb791f40156644e5c95",
+          "fuel_used": 467398394,
+          "versions": {
+            "numpy": "2.5.4",
+            "scipy": "1.18.1"
+          },
+          "v59_loader_sha256": "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5",
+          "project_sha256": "769cd57fc08b2e9440802482657263f7bc626a4acb37580bd21395c3146e45ba",
+          "scipy_tf2ss_source_sidecar_sha256": "fd0ce24143f86bac3dc04bfa1a66b4e160e727ede36ff31a6a67cf9c9aa92267",
+          "profiled_calls": {
+            "true_scipy_tf2ss": 1,
+            "true_scipy_expm_3x3": 1,
+            "native_matrix_exponential": 1
+          },
+          "fitpack_dierckx_loaded": false,
+          "negative_gain_wasi_tested": false,
+          "result": {
+            "asymptote": "1",
+            "final_value": "0.9932620530009145",
+            "max_abs_response_error": "3.914301023850155627959342149412721844908979893344337908E-16",
+            "max_abs_time_error": "1E-15",
+            "origin": "Decimal analytical ODE reference",
+            "points": 101
+          },
+          "source_git_blobs": {
+            "docs/lx-offline/science-ci/control-old-step/archived_control_ci.mjs": "6b8ca808ef2c05413d46d63863b93ce82171ed48",
+            "docs/lx-offline/science-ci/control-old-step/prepare_control_ci.py": "32e215a03b41623ea4086a38f86be1e5bde82c6c",
+            "docs/lx-offline/science-ci/control-old-step/guest.py": "b2ffd6ba939ac32cc54c614e8bea19f333e84044"
+          }
         }
       ],
       "current_v71_hosted_evidence": null,
@@ -1585,6 +1862,72 @@
       "primary_dependency_list_exhaustive": false,
       "offline_workflow_evidence": [],
       "historical_hosted_evidence": [],
+      "github_ci_evidence": [
+        {
+          "kind": "original_case_wasi_and_ci_disk_readback",
+          "github_run": "pr201_dask_sync_archive",
+          "mode": "public-v59-native-v68-derived-dask-only-local-ci",
+          "primary_distribution": {
+            "dask": "2025.5.1"
+          },
+          "original_inputs": {
+            "records": 100000,
+            "requested_chunk": 8192,
+            "dtype": "int64",
+            "scheduler": "synchronous"
+          },
+          "native_wasm_sha256": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652",
+          "python_zip_sha256": "7e70ecf12328a7f7026fee3695ececf596727f310254aef23573efcae9fb1ea3",
+          "archive_scope": "local-disk-support-adapter",
+          "archive_identity_origin": "local_ci_not_sites",
+          "local_archive_ids": {
+            "job_id": "a907b88225b524506ba360770bba1dde",
+            "attempt_id": "7b52c4629d29d59c81bcfd083cafd99b"
+          },
+          "fresh_wasi_executions": 1,
+          "same_attempt_archive_reads": 2,
+          "missing_archive_refused": true,
+          "named_fd_tested": false,
+          "physical_hosted_archive": false,
+          "sites_calls": 0,
+          "stdout_sha256": "21ffb31898eccc4c9c2ea8e3dea54303e2e036de357a01b19f9fd59fe762020b",
+          "fuel_used": 567881131,
+          "ci_readonly_loader": {
+            "baseline_v68_git_blob": "e53acaab2afee0e08755fb7eaad051e072429b76",
+            "derived_loader_sha256": "bc3be912c4310c9295972ec198deafeee2cc3d61cc5b1e6a0586d56a7b377938",
+            "gate_sha256": "8efdecc51d71bb5d61f9c4e459104ceb96740ad4f796c1456196c0be79bcf9a5",
+            "bootstrap_sha256": "1998e4a4659a888128ed1d4022f7b219b1089da9a46878002cb69611c4d99fc1",
+            "readonly_open_passed": true,
+            "write_and_readwrite_opens_denied": true
+          },
+          "numpy": {
+            "old_linux": "2.2.6",
+            "wasi": "2.5.4"
+          },
+          "inputs_sha256": {
+            "project": "71d785bbcb83d698a56b9b8e7fb2853d704af8e25df454c57b54a37950688d55",
+            "directory": "65caef52738e6bae38406b6b68e7629d84ba5cb97ffbe8f6d9ed82fa1c42e1a0",
+            "dependencyA": "a642b4cc79b7265014555c963ad11a404378dac32a274db0e1c134c18fff71d0",
+            "dependencyB": "bb419ca856b196202df94e4f6a8f6596150aaf5b012eeec4a8f710de18e60b73"
+          },
+          "ordinary_v59_dependency_route_proven": false,
+          "result": {
+            "case": "dask",
+            "chunks": 13,
+            "dask": "2025.5.1",
+            "numpy": "2.5.4",
+            "platform": "wasi",
+            "records": 100000,
+            "sum": 4999950000
+          },
+          "source_git_blobs": {
+            "docs/lx-offline/science-ci/dask-directory/archived_dask_ci.mjs": "0cd4524f8e1f4000c7f46e48cfdd7a8f8a9daa1c",
+            "docs/lx-offline/science-ci/dask-directory/dask_mount.mjs": "795b78df89d02f746e92c047e61caa39d6bfc4be",
+            "docs/lx-offline/science-ci/dask-directory/verify_dask_fixed.mjs": "da9c7212b4aa0624aedac89423f11ef8a432ba73",
+            "docs/lx-offline/science-ci/dask-directory/prepare_dask_loader.py": "ef6b7d43a29e72ab7c9c2413e62f08e4efcc881e"
+          }
+        }
+      ],
       "current_v71_hosted_evidence": null,
       "join_state": "crosswalk_review_open"
     },

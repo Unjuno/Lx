@@ -60,23 +60,99 @@ def check_file(repo, revision, ref, *, expected_case=None):
                    "wrong original case: " + expected_case)
 
 
+def check_science_ci_anchor(record, repo):
+    demand(record["conclusion"] == "success" and record["sites_calls"] == 0
+           and all(oid(record[k]) for k in ("tested_commit", "merged_main_commit")),
+           "invalid GitHub CI anchor")
+    demand(all(type(record[k]) is int and record[k] > 0
+               for k in ("pr", "run_id", "job_id", "attempt")), "bad workflow identifier")
+    revision_pair = (record["tested_commit"], record["merged_main_commit"])
+    if record["pr"] == 203:
+        # #202 landed during that check, adding a separate compiler-only workflow.
+        additions = [".github/workflows/lx-pywt-native-object.yml",
+                     *("docs/lx-offline/legacy-native-api-closure/pywt-ci/" + name
+                       for name in ("README.md", "compile_one.py", "test_compile_one.py"))]
+        trees = (record["tested_git_tree"], record["merged_git_tree"])
+        demand("shared_git_tree" not in record and all(oid(tree) for tree in trees)
+               and trees[0] != trees[1] and record["intervening_only_added_paths"] == additions,
+               "Control CI tree delta must be only the four #202 additions")
+        if repo is not None:
+            delta = git(repo, "diff-tree", "--no-commit-id", "-r", "--name-status", "--no-renames",
+                        *revision_pair).decode().splitlines()
+            demand(delta == ["A\t" + name for name in additions], "unexpected Control CI tree changes")
+    else:
+        demand(oid(record["shared_git_tree"]), "invalid CI shared tree")
+        trees = (record["shared_git_tree"],) * 2
+    wf = record["workflow"]
+    demand(wf["path"] == ".github/workflows/lx-archive-readback.yml"
+           and oid(wf["git_blob_sha1"]), "wrong workflow pin")
+    if repo is not None:
+        for rev, tree in zip(revision_pair, trees):
+            demand(git(repo, "rev-parse", rev + "^{tree}").decode().strip() == tree,
+                   "CI or merged tree differs from its pin")
+            demand(git(repo, "rev-parse", rev + ":" + wf["path"]).decode().strip()
+                   == wf["git_blob_sha1"], "workflow blob differs")
+
+
+def check_original_science_archive(key, row, entry, pr):
+    batches = {
+        ("science-plus", "ase"): (200, "public-v59-native-v68-derived-local-ci-loader"),
+        ("engineering", "dask"): (201, "public-v59-native-v68-derived-dask-only-local-ci"),
+        ("engineering", "control"): (203, "public-v59-ordinary-two-zip-project"),
+        ("base", "optuna"): (204, "v68-derived-old-optuna-only-local-ci"),
+    }
+    expected_python_zip = ("b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1"
+                           if pr == 204 else "7e70ecf12328a7f7026fee3695ececf596727f310254aef23573efcae9fb1ea3")
+    demand(batches.get(key) == (pr, entry["mode"])
+           and entry["primary_distribution"] == row["selected_legacy_distribution_versions"]
+           and entry["native_wasm_sha256"] == "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652"
+           and entry["python_zip_sha256"] == expected_python_zip
+           and entry["archive_scope"] == "local-disk-support-adapter"
+           and entry["archive_identity_origin"] == "local_ci_not_sites"
+           and entry["fresh_wasi_executions"] == 1 and entry["same_attempt_archive_reads"] == 2
+           and entry["named_fd_tested"] is False and entry["missing_archive_refused"] is True
+           and sha256(entry["stdout_sha256"]), "wrong original science CI execution or archive scope")
+    if pr != 203:
+        gate = entry["ci_readonly_loader"]
+        demand(gate["baseline_v68_git_blob"] == "e53acaab2afee0e08755fb7eaad051e072429b76"
+               and all(sha256(gate[k]) for k in ("derived_loader_sha256", "gate_sha256", "bootstrap_sha256"))
+               and gate["readonly_open_passed"] is True and gate["write_and_readwrite_opens_denied"] is True,
+               "scope must use the case-specific read-only CI loader")
+    result, inputs = entry["result"], entry["original_inputs"]
+    if pr == 200:
+        demand(inputs == {"lattice_A": 3.6, "symbol": "Cu", "cubic": True} and entry["stdout_bytes"] == 117
+               and [result[k] for k in ("atoms", "neighbors_per_atom", "max_force_ev_a")] == [4, 78, 0]
+               and result["pbc"] == [True, True, True] and result["volume_a3"] == 46.656,
+               "wrong original ASE cubic EMT certificate")
+    elif pr == 201:
+        demand(inputs == {"records": 100000, "requested_chunk": 8192, "dtype": "int64", "scheduler": "synchronous"}
+               and entry["numpy"] == {"old_linux": "2.2.6", "wasi": "2.5.4"}
+               and result == {"case": "dask", "chunks": 13, "dask": "2025.5.1", "numpy": "2.5.4",
+                              "platform": "wasi", "records": 100000, "sum": 4999950000}
+               and entry["ordinary_v59_dependency_route_proven"] is False,
+               "wrong original Dask result or NumPy/transport scope")
+    elif pr == 203:
+        demand(inputs == {"numerator": [1], "denominator": [1, 1], "t_span": [0, 5], "points": 101}
+               and result["points"] == 101 and result["final_value"] == "0.9932620530009145"
+               and entry["profiled_calls"] == {"true_scipy_tf2ss": 1, "true_scipy_expm_3x3": 1,
+                                               "native_matrix_exponential": 1}
+               and entry["fitpack_dierckx_loaded"] is False and entry["negative_gain_wasi_tested"] is False
+               and "ci_readonly_loader" not in entry and sha256(entry["scipy_tf2ss_source_sidecar_sha256"]),
+               "wrong original Control response or dependency scope")
+    elif pr == 204:
+        demand(inputs == {"grid": [0, 1, 2, 3], "seed": 4, "trial_count": 4, "objective": "(x-2)^2"}
+               and entry["input_scope"] == "unchanged_original_4.3.0_grid_sampler_no_new_candidate"
+               and entry["original_rdb_profile"] == "same_deferred_unused_sqlite_import_only"
+               and entry["prior_local_capture_same_stdout"] is True
+               and result == {"argmin": 2, "expected_losses": [4, 1, 1, 0], "minimum": 0,
+                              "optuna": "4.3.0", "trial_order": [0, 1, 3, 2]},
+               "wrong fixed Optuna case or archive")
+
+
 def github_ci_case_keys(ledger, repo):
     runs = ledger.get("github_ci_runs", {})
     for record in runs.values():
-        demand(record["conclusion"] == "success" and record["sites_calls"] == 0
-               and all(oid(record[k]) for k in ("tested_commit", "merged_main_commit", "shared_git_tree")),
-               "invalid GitHub CI anchor")
-        demand(all(type(record[k]) is int and record[k] > 0
-                   for k in ("pr", "run_id", "job_id", "attempt")), "bad workflow identifier")
-        wf = record["workflow"]
-        demand(wf["path"] == ".github/workflows/lx-archive-readback.yml"
-               and oid(wf["git_blob_sha1"]), "wrong workflow pin")
-        if repo is not None:
-            for rev in (record["tested_commit"], record["merged_main_commit"]):
-                demand(git(repo, "rev-parse", rev + "^{tree}").decode().strip() == record["shared_git_tree"],
-                       "CI and merged tree differ")
-            demand(git(repo, "rev-parse", record["merged_main_commit"] + ":" + wf["path"]).decode().strip()
-                   == wf["git_blob_sha1"], "workflow blob differs")
+        check_science_ci_anchor(record, repo)
     joined = []
     for row in ledger["rows"]:
         for entry in row.get("github_ci_evidence", []):
@@ -139,6 +215,12 @@ def github_ci_case_keys(ledger, repo):
                            and historical["capture_stdout_sha256"] == entry["stdout_sha256"]
                            and historical["local_synthetic_archive_ids"] != entry["local_synthetic_archive_ids"],
                            "v35 capture cannot stand in for fresh execution")
+            elif kind == "original_case_wasi_and_ci_disk_readback":
+                check_original_science_archive(key, row, entry, runs[entry["github_run"]]["pr"])
+                if runs[entry["github_run"]]["pr"] == 203:
+                    tested = runs[entry["github_run"]]["tested_commit"]
+                    for path, blob in entry["source_git_blobs"].items():
+                        check_file(repo, tested, {"path": path, "git_blob_sha1": blob})
             elif kind == "local_wasi_file_behavior_component":
                 cases = {("base", "namespace-readonly-input"): "dataset-readonly-selected-range",
                          ("base", "scratch-isolated"): "input-snapshot-per-run"}
