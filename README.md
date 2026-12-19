@@ -11,6 +11,8 @@ LXは、別のLinux実行サーバーを立てずに、Python/WASIで研究計�
 
 - [セル別発熱の定常温度分布](sites/l1/examples/poisson-heat-field/README.md): scikit-femによる可変発熱の計算と名前付き回収、無送信分割準備（手元WASIと模擬保存で検証、本番未実行）。
 
+- [有限要素の数値とVTUを同じジョブで回収](sites/l1/examples/portable-fem-pair/README.md): 温度81節点と128面の熱流束。旧の正弦例と可変発熱を、実ローカルWASIと模擬保存で確認。本番未実行。
+
 ## v41の復元（履歴）
 
 リポジトリをクローンし、新しい **本人限定** の Sites プロジェクトを用意します。実行コードそのものはアカウントの認証を実装しないので、公開 Worker として配布せず、Sites 側でアクセスを本人だけに限定してください。R2 の `PROBE_LOG` を新規にバインドします。
