@@ -46,9 +46,8 @@ function identity(mode) {
   return {job_id:tag('job').slice(0,32),expected_attempt_id:tag('attempt').slice(0,32),
     expected_runtime_build:tag('local-build')};
 }
-async function archived(mode,dir) {
+export async function readDiskArchive(dir,args) {
   let diskReads=0, ordinaryCalls=0;
-  const args=identity(mode);
   const api=attachArchivedResult({
     tools: [],
     callTool() { ordinaryCalls++; throw new Error('unexpected non-archive route'); },
@@ -62,6 +61,27 @@ async function archived(mode,dir) {
   assert.equal(diskReads,1);
   assert.equal(ordinaryCalls,0);
   return receipt;
+}
+export async function openPublicV59(material) {
+  assert(material,'fresh WASI requires verified public v59 media');
+  const fixed={};
+  for (const [name,[length,digest]] of Object.entries(mediaPins)) {
+    const b=read(path.join(material,name),length);
+    assert.equal(b.length,length,name);
+    assert.equal(hash(b),digest,name);
+    fixed[name]=b;
+  }
+  const shim=path.join(material,'shim','dist');
+  const inventory=fs.readdirSync(shim).sort().map(name=>[name,hash(read(path.join(shim,name),65_536))]);
+  assert.equal(hash(JSON.stringify(inventory)), '699778ae49064945dae446582301c8b2b619b0dd1051fc2a3442506b70a8fea9');
+  const archiveSpec=read(path.join(here,'../../../recovery/v59/source/fixtures/site-wasi/runtime-archive.json'),200_000);
+  // Match the published immutable Git blob; the media themselves use SHA-256.
+  const blob = Buffer.concat([Buffer.from('blob '+archiveSpec.length+'\0'),archiveSpec]);
+  assert.equal(createHash('sha1').update(blob).digest('hex'),'bf6cc67d6f3e16b344b537d8bb426338384c8d94');
+  const {createWasiRunner}=await import(pathToFileURL(path.join(material,'site-wasi-runtime.mjs')));
+  const wasi=createWasiRunner(new WebAssembly.Module(fixed['python315-metered.wasm']),
+    fixed['python.zip'],fixed['plot-assets.bin'],JSON.parse(archiveSpec).paths);
+  return wasi;
 }
 async function produce(mode, bundle, material) {
   if (mode==='published-wasi-readback') {
@@ -83,27 +103,10 @@ async function produce(mode, bundle, material) {
     assert.equal(h.negative_checks,16);
     return [{stdout:h.stdout,stderr:'',exit_code:0,termination:null,fuel_used:null},1,'native-CPython'];
   }
-  assert(material,'fresh WASI requires verified public v59 media');
-  const fixed={};
-  for (const [name,[length,digest]] of Object.entries(mediaPins)) {
-    const b=read(path.join(material,name),length);
-    assert.equal(b.length,length,name);
-    assert.equal(hash(b),digest,name);
-    fixed[name]=b;
-  }
-  const shim=path.join(material,'shim','dist');
-  const inventory=fs.readdirSync(shim).sort().map(name=>[name,hash(read(path.join(shim,name),65_536))]);
-  assert.equal(hash(JSON.stringify(inventory)), '699778ae49064945dae446582301c8b2b619b0dd1051fc2a3442506b70a8fea9');
-  const archiveSpec=read(path.join(here,'../../../recovery/v59/source/fixtures/site-wasi/runtime-archive.json'),200_000);
-  // Match the published immutable Git blob; the media themselves use SHA-256.
-  const blob = Buffer.concat([Buffer.from('blob '+archiveSpec.length+'\0'),archiveSpec]);
-  assert.equal(createHash('sha1').update(blob).digest('hex'),'bf6cc67d6f3e16b344b537d8bb426338384c8d94');
   const {l1ProjectProgram}=await import('../../../project-bundle.mjs');
   const code=l1ProjectProgram({entry_module:entry,argv:[]});
   assert.equal(hash(code),launch,'unexpected public launcher');
-  const {createWasiRunner}=await import(pathToFileURL(path.join(material,'site-wasi-runtime.mjs')));
-  const wasi=createWasiRunner(new WebAssembly.Module(fixed['python315-metered.wasm']),
-    fixed['python.zip'],fixed['plot-assets.bin'],JSON.parse(archiveSpec).paths);
+  const wasi=await openPublicV59(material);
   return [wasi(code,{fuel,projectFiles:[{name:'project.zip',data:bundle}]}),1,'fresh-public-v59-WASI'];
 }
 async function smoke(mode,dir,material) {
@@ -142,12 +145,14 @@ async function smoke(mode,dir,material) {
     local_execution_count:count,physical_hosted_archive:false,sites_calls:0,negative_missing_archive:true,
     producer_stdout_sha256:result.stdout_sha256});
 }
+if(process.argv[1]&&path.resolve(process.argv[1])===self) {
 const [mode,dir,material,extra]=process.argv.slice(2);
 if(mode==='--read') {
   assert(dir&&material&&!extra);
-  console.log(JSON.stringify(await archived(dir,path.resolve(material))));
+  console.log(JSON.stringify(await readDiskArchive(path.resolve(material),identity(dir))));
 } else {
   assert(dir&&!extra&&(mode==='public-v59-wasi-run'?material:!material),
     'usage: archive_smoke.mjs MODE NEW_DIRECTORY [FIXED_V59_MEDIA]');
   await smoke(mode,path.resolve(dir),material&&path.resolve(material));
+}
 }

@@ -8,6 +8,27 @@ This candidate ledger is separate from the immutable 114-distribution audit. The
 
 Baseline main `30cf6fb154bb734a7587e5e155e3683c0fd720cc`; historical audit `6642c8e79d1040a3f85d75f7da77ebdff7ca397c`. At the pinned main snapshot above, the new SymPy candidate is workspace-only. In the integration batch, see [its saved terminal](../legacy-sympy-interval/wasi-terminal.json); that local WASI and simulated-retention result is not hosted Sites evidence.
 
+## GitHub CI evidence after the fixed snapshot (#192)
+
+[PR #192](https://github.com/Unjuno/Lx/pull/192) merged as
+[`82e9250dacf5a05a0dcf10ee89685a5fa87ef8a7`](https://github.com/Unjuno/Lx/commit/82e9250dacf5a05a0dcf10ee89685a5fa87ef8a7).
+[Actions run 50507111362, job 155843024639](https://github.com/Unjuno/Lx/actions/runs/50507111362/job/155843024639)
+succeeded on `880a07ef66d159fbab9d81fb0e1783aef46c2b9c`. That tested commit and the
+merged commit have the same Git tree, `c3c8d4a8fd57c5f492222cb9e287305b5a7315b2`.
+This is not a claim that CI ran on Sites or on the merge commit itself.
+
+| Original ledger row | New independently checked evidence | Still not proven |
+| --- | --- | --- |
+| `base/numpy-scipy-pandas` | Step 9 rebuilt the public v59 artifacts, ran fixed #178 **once** in a fresh local WASI guest, and independently checked two archive-only reads of the **same saved result on the GitHub runner's disk**. The 384-byte stdout SHA-256 is `028b3221c8bd8f81ee4dde584c0421f720cfde4e3ca3a928ed13ef2319ec93c1`, with solution `[2,3]`, groups `a=3,b=4`, maximum residual `13/5000000000000000`, and `437,077,933` fuel. | Deployed v71 byte/binding identity, Sites execution, and hosted saved-result retrieval. |
+| `engineering/control` | Step 10 rechecked the **saved Linux** Control 0.10.2 original case and negative-gain contrast: 101 response points each (202 total); seven verifier tests passed. | No new Control computation in CI, no Control WASI in this run, no LX result recovery. |
+
+The earlier saved v59 capture was also read independently in step 9 with **zero
+new guests**; its `437,136,935` fuel belongs to that capture, not the fresh run.
+The new `github_ci_evidence` fields join existing case IDs and preserve the 38
+scientific / 3 isolation denominator, the historical evidence and the current
+formal v71 field. A candidate is not added here until its main merge and
+corresponding evidence are confirmed.
+
 ## Evidence added after the pinned crosswalk
 
 The fixed JSON remains a snapshot, not a current hosted coverage counter. The
