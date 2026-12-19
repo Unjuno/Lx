@@ -5,6 +5,9 @@ on:
       - '.github/workflows/lx-archive-readback.yml'
       - 'sites/l1/support/archive-readback/**'
       - 'docs/lx-offline/saved-readback-audit/**'
+      - 'docs/lx-offline/legacy-distribution-overlay/**'
+      - 'docs/lx-offline/legacy-native-api-closure/**'
+      - 'docs/lx-offline/site-runtime-provenance/**'
 permissions:
   contents: read
 jobs:
@@ -22,3 +25,9 @@ jobs:
         run: node --test sites/l1/support/archive-readback/archive-readback.test.mjs
       - name: Test saved transcript audit
         run: python3 -IB docs/lx-offline/saved-readback-audit/test_check_saved_readback.py -v
+      - name: Test runtime provenance fixtures
+        run: node --test docs/lx-offline/site-runtime-provenance/observe_binding.test.mjs
+      - name: Test distribution rules without captured corpus
+        run: python3 -B docs/lx-offline/legacy-distribution-overlay/test_verify.py -v
+      - name: Test native dependency rules without captured sources
+        run: python3 -B -m unittest discover -s docs/lx-offline/legacy-native-api-closure -p test_audit.py -v

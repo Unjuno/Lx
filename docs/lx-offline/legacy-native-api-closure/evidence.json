@@ -1,0 +1,103 @@
+{
+  "cases": {
+    "jax": {
+      "current_v71_case_run_and_readback": "not_established",
+      "legacy_linux": {
+        "exit_code": 0,
+        "result_line": 7,
+        "state": "succeeded",
+        "stop_observed": true
+      },
+      "legacy_native_wheel_transport": "unsupported",
+      "native_requirements": [
+        "jaxlib.cpu_feature_guard",
+        "jaxlib.xla_client",
+        "XLA CPU/JIT"
+      ],
+      "wheels": [
+        {
+          "bytes": 2406371,
+          "distribution": "jax",
+          "filename": "jax-0.5.3-py3-none-any.whl",
+          "sha256": "1483dc237b4f47e41755d69429e8c3c138736716147cd43bb2b99b259d4e3c41",
+          "tag": "py3-none-any",
+          "version": "0.5.3"
+        },
+        {
+          "bytes": 105132789,
+          "distribution": "jaxlib",
+          "filename": "jaxlib-0.5.3-cp312-cp312-manylinux2014_x86_64.whl",
+          "sha256": "5a5e88ab1cd6fdf78d69abe3544e8f09cce200dd339bb85fbe3c2ea67f2a5e68",
+          "tag": "cp312-cp312-manylinux2014_x86_64",
+          "version": "0.5.3"
+        }
+      ]
+    },
+    "torch": {
+      "current_v71_case_run_and_readback": "not_established",
+      "legacy_linux": {
+        "exit_code": 0,
+        "result_line": 8,
+        "state": "succeeded",
+        "stop_observed": true
+      },
+      "legacy_native_wheel_transport": "unsupported",
+      "native_requirements": [
+        "torch._C",
+        "CPU autograd"
+      ],
+      "wheels": [
+        {
+          "bytes": 175833687,
+          "distribution": "torch",
+          "filename": "torch-2.7.1+cpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+          "sha256": "8f8b3cfc53010a4b4a3c7ecb88c212e9decc4f5eeb6af75c3c803937d2d60947",
+          "tag": "cp312-cp312-manylinux_2_28_x86_64",
+          "version": "2.7.1+cpu"
+        }
+      ]
+    },
+    "wavelets": {
+      "current_v71_case_run_and_readback": "not_established",
+      "legacy_linux": {
+        "exit_code": 0,
+        "result_line": 5,
+        "state": "succeeded",
+        "stop_observed": true
+      },
+      "legacy_native_wheel_transport": "unsupported",
+      "native_requirements": [
+        "_cwt",
+        "_dwt",
+        "_pywt",
+        "_swt"
+      ],
+      "wheels": [
+        {
+          "bytes": 4447650,
+          "distribution": "pywavelets",
+          "filename": "pywavelets-1.8.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "649936baee933e80083788e0adc4d8bc2da7cdd8b10464d3b113475be2cc5308",
+          "tag": "cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64",
+          "version": "1.8.0"
+        }
+      ]
+    }
+  },
+  "guests_started": 0,
+  "historical_v71_public_acceptance": "other workloads; not a current native API readback",
+  "schema": "lx.legacy-native-api-evidence/v1",
+  "scope": "static audit of pinned public sources and old receipts only",
+  "site_calls": 0,
+  "source_sha256": {
+    "jaxlib-init.py": "6fc42b0d520d4f116d6c47b94b350eb0aeaf3982de69fb944f212463b24056de",
+    "legacy-cases.py": "38887d3f52ed187cabcb4b04152dd3dbd412d003308f5a6e042cd04f19a0c25c",
+    "legacy-result.jsonl": "ddc669eeed1e261fe3e259b62df2f5bc914ada593a6f875a04fc3ee5cc122b3e",
+    "legacy-wheels.json": "3f2ceecabcbcfa5985943cd305815bf72ae715f4fc536b7d731e236413018839",
+    "project-contract.mjs": "a8f70ac26636eddd2008ed8fb1f304ad511cb78220993a393c6eec1550a4e2cd",
+    "pywt-meson.build": "275bab0a173445d5a1ef26dcd077c2e6085680c00b6a0c5cc9fa33c794406b22",
+    "torch-init.py": "9801e75447c7f585545f989f8a21940b60e0c4cc888effb2f08e739664b4b904",
+    "v71-acceptance.md": "2ad7d42534b962de238019dfcdd39dc302369d79a834db834ce59be89b3e5d32"
+  },
+  "status": "blocked_pending_target_native_evidence"
+}
