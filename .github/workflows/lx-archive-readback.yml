@@ -47,6 +47,7 @@ on:
       - 'recovery/v61/**'
       - 'recovery/v67/import.patch'
       - 'recovery/v68/ops.patch'
+      - 'docs/lx-offline/legacy-optuna-grid/**'
 permissions:
   contents: read
 jobs:
@@ -84,7 +85,7 @@ jobs:
           node "$fixture/archive_smoke.mjs" published-wasi-readback "$scratch/published"
           python3 -SIB "$fixture/verify_archive_smoke.py" published-wasi-readback "$scratch/published"
           python3 -SIB "$fixture/test_archive_smoke.py" "$scratch/published" -v
-          timeout 120s python3 -SIB "$fixture/restore_public_v59.py" "$scratch/v59"
+          timeout 120s python3 -SIB "$fixture/restore_public_v59.py" "$scratch/v59" --retain-old-optuna-compact
           timeout 30s node "$fixture/archive_smoke.mjs" public-v59-wasi-run "$scratch/recomputed" "$scratch/v59"
           python3 -SIB "$fixture/verify_archive_smoke.py" public-v59-wasi-run "$scratch/recomputed"
           timeout 30s node docs/lx-offline/science-ci/archived_sympy.mjs public-v59-wasi "$scratch/sympy" "$scratch/v59"
@@ -143,6 +144,13 @@ jobs:
           python3 -SIB "$dask/prepare_dask_loader.py" "$scratch/dask-loader"
           LX_DASK_CI_PREPARED="$scratch/dask-inputs" node --test "$dask/dask_mount.test.mjs" "$dask/test_verify_dask_fixed.mjs"
           timeout 30s node "$dask/archived_dask_ci.mjs" run "$scratch/dask-inputs" "$scratch/dask-loader" "$scratch/v59" "$scratch/dask-result"
+          # The approved old public Optuna fixture only; the new candidate is not included.
+          old=docs/lx-offline/science-ci/optuna-old-fixed
+          python3 -SIB "$old/test_prepare_optuna_old_ci.py" -v
+          timeout 65s python3 -SIB "$old/prepare_optuna_old_ci.py" "$scratch/optuna-inputs" --ci-download
+          python3 -SIB "$old/prepare_optuna_old_loader.py" "$scratch/optuna-loader"
+          LX_OPTUNA_OLD_PREPARED="$scratch/optuna-inputs" node --test "$old/optuna_old_gate.test.mjs"
+          timeout 30s node "$old/archived_optuna_old_ci.mjs" run "$scratch/optuna-inputs" "$scratch/optuna-loader" "$scratch/v59" "$scratch/optuna-result"
       - name: Verify published v59 Dask admission audit
         run: python3 -IB docs/lx-offline/legacy-dask-sync/check_v59_admission.py
       - name: Validate Control dependency diagnostic parser

@@ -85,7 +85,7 @@ def script(exe, *args):
     subprocess.run([sys.executable,"-IB",str(exe),*map(str,args)],check=True,timeout=40)
 
 
-def restore(out):
+def restore(out, *, retain_old_optuna_compact=False):
     require(shutil.which("zstd") is not None,"zstd must already be available")
     require(not out.exists() and not out.is_symlink(),"output directory must be absent")
     with TemporaryDirectory(prefix="lx-public-v59-") as work:
@@ -112,6 +112,11 @@ def restore(out):
         if sha(data) != V39_SHA and data[:3] == b"\x1f\x8b\x08" and data[9] == 255:
             data = data[:9] + b"\x03" + data[10:]
         pinned(data,16_817_348,V39_SHA,"v39 gzip basis")
+        # The original local Optuna case used this exact compact donor.
+        old_optuna = (pinned(gzip.decompress(data),17_059_767,
+                            "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+                            "original Optuna compact Python ZIP")
+                      if retain_old_optuna_compact else None)
 
         d = meta(REC/"v41-delta.json")
         require(d["base_sha256"] == V39_SHA and 0 < d["delta_bytes"] <= 20_000_000,
@@ -159,11 +164,16 @@ def restore(out):
                         **{"shim/dist/"+n:files[prefix+"shim/dist/"+n] for n in SHIM_NAMES}}.items():
             with (out/name).open("xb") as dst:
                 dst.write(b)
+        if old_optuna is not None:
+            with (out/"old-optuna-python.zip").open("xb") as dst:
+                dst.write(old_optuna)
     print("restored fixed public v59 guest inputs; no worker, credentials or Sites calls")
 
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output",type=Path)
+    parser.add_argument("--retain-old-optuna-compact",action="store_true",
+                        help="also save the compact donor of the original public Optuna fixture")
     args=parser.parse_args()
-    restore(args.output.resolve())
+    restore(args.output.resolve(),retain_old_optuna_compact=args.retain_old_optuna_compact)
