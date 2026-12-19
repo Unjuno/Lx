@@ -9,6 +9,8 @@ LXは、別のLinux実行サーバーを立てずに、Python/WASIで研究計�
 
 - [有理多項式の厳密積分](sites/l1/examples/sympy-rational-integral/README.md): 係数と区間を既存Projectに渡し、真正SymPyで得た分数を名前付き結果として回収するアプリ（手元WASI検証、本番未実行）。
 
+- [セル別発熱の定常温度分布](sites/l1/examples/poisson-heat-field/README.md): scikit-femによる可変発熱の計算と名前付き回収、無送信分割準備（手元WASIと模擬保存で検証、本番未実行）。
+
 ## v41の復元（履歴）
 
 リポジトリをクローンし、新しい **本人限定** の Sites プロジェクトを用意します。実行コードそのものはアカウントの認証を実装しないので、公開 Worker として配布せず、Sites 側でアクセスを本人だけに限定してください。R2 の `PROBE_LOG` を新規にバインドします。

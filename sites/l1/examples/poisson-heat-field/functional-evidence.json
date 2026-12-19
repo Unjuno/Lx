@@ -1,0 +1,93 @@
+{
+  "scope": "Actual local metered WASI; existing Project and P0 source handlers; synthetic inputs; simulated transfer, storage, and clock; no Site execution",
+  "directory": {
+    "bytes": 622740,
+    "sha256": "32f2cb282e8bee724e52d3bb3eac206c9115cb4c4b2e14dbf89ec8febc7ad3a5",
+    "members": 140,
+    "pinned_contiguous_bytes": true
+  },
+  "transfer": {
+    "counts": {
+      "start": 1,
+      "append": 10,
+      "finish": 1,
+      "status": 2
+    },
+    "discarded_one_append_ack": true,
+    "no_append_replayed": true,
+    "recovered_verified_offset_by_status": true
+  },
+  "results": [
+    {
+      "which": "left",
+      "project_sha256": "dd8b7156dede4c7c5c61240e1ea213cb9373ab8219226273af170fa37a6e8c89",
+      "input_sha256": "dcb54569a307d689b31ad7c0ad39d29cad52350363080a97e801d7bae96dabf1",
+      "artifact_sha256": "ac7216894f3a15442231b5e06fb7c7883a1aa12ebd7b83ef9d8ff4bee7dcf1f8",
+      "artifact_bytes": 1241,
+      "artifact_base64": "eyJncmlkX2NlbGxzIjo4LCJpbnB1dF9zaGEyNTYiOiJkY2I1NDU2OWEzMDdkNjg5YjMxYWQ3YzBhZDM5ZDI5Y2FkNTIzNTAzNjMwODBhOTdlODAxZDdiYWU5NmRhYmYxIiwic2NoZW1hIjoibHgucG9pc3Nvbi1oZWF0LXJlc3VsdC92MSIsInNjaWtpdF9mZW0iOiIxMS4wLjAiLCJ0ZW1wZXJhdHVyZSI6W1s3LjAsNy4yNSw3LjUsNy43NSw4LjAsOC4yNSw4LjUsOC43NSw5LjBdLFs2LjYyNSw2Ljg4Njc5NTI5MzU4NjYzMzQsNy4xNDE0OTA0ODAzMTE5MzksNy4zODY0OTQ2MDEyOTAxNDYsNy42MzIwODI3NzI5NTgzNDksNy44NzkxNzg4MzUxMzI0MTUsOC4xMjczMTczODAxMjgyMjIsOC4zNzYwMzM1MTMwNjk1NTMsOC42MjVdLFs2LjI1LDYuNTMwNjkwNjk0MDM0NTk3LDYuNzkyNjcyMDI2MzcwOTc0LDcuMDIyNDA1MTUxODkwMjksNy4yNjI2NTc2NTU0MTA4Mzc1LDcuNTA3MzE1MTg3NDQzMDkxNSw3Ljc1NDA1NzE3MjMxMDkxOCw4LjAwMTgxNjY3MjE0OTk4OSw4LjI1XSxbNS44NzUsNi4xNjIwNDU0NTYxODA3ODEsNi40MTM2MDE3NzkyNDcwODEsNi42NDc3OTYzMjQ0ODkyMDQsNi44ODg4Mjc1MDkzNTE2MTgsNy4xMzMzNjcwODY5MTgxOTMsNy4zNzk3Nzk0NDk1MjIzNjksNy42MjcxNzYwMDMyMTk0OTM1LDcuODc1XSxbNS41LDUuNzY2Mzg5MzUxNDQxNDQ5LDYuMDIwNjQzMzA5OTQ3MzYyLDYuMjY2MzUwODU3NDY3ODI3NSw2LjUxMTQ4ODk3MDU4ODIzNTUsNi43NTc1NDYyMDEzNTU3MDE1LDcuMDA0NTE3NTM1NjQwODczLDcuMjUyMTA3ODkxMjA1NjExLDcuNV0sWzUuMTI1LDUuMzgyODY4NjM5NjM3NjUxNSw1LjYzNjIzMTI1MTYzMzA5MzUsNS44ODU0NzQ4MjQ4NDY1MTEsNi4xMzMyMzEzMTQxNzc3OTMsNi4zODA4MTEyMTIyNzU1MDI1LDYuNjI4NjM2NjAwNDc5ODEsNi44NzY3MzgwMjU5NjIwNzY1LDcuMTI1XSxbNC43NSw1LjAwMzg1Mzk1NTQ3NjA1OTUsNS4yNTU5MzgyMzIxMDA4NDY1LDUuNTA2MDg1ODc2MTA3MzI5LDUuNzU1MTUwMjQ5MDAwOTI4LDYuMDAzODMwNzMzMDg4NzAxLDYuMjUyNDc5NjI4MDQwNzg3LDYuNTAxMjA3NjEyMTYyODgxLDYuNzVdLFs0LjM3NSw0LjYyNjYwODk1MDE2NTc0MSw0Ljg3NzU4MTg0NTE4NjkwNCw1LjEyNzc4MDE5ODQ4MTAyODUsNS4zNzc0NTMwNzI2Mjk4ODUsNS42MjY4ODE4NDMwMzc1ODUsNS44NzYyNDM1NjY0MzE3NTgsNi4xMjU2MTI3OTQ2NDg2Niw2LjM3NV0sWzQuMCw0LjI1LDQuNSw0Ljc1LDUuMCw1LjI1LDUuNSw1Ljc1LDYuMF1dfQo=",
+      "fuel": 448964172,
+      "elapsed_ms": 2540.6563079999996,
+      "same_job_and_attempt_after_mock_24h": true,
+      "stopped": true,
+      "counts": {
+        "submit": 1,
+        "callback": 1,
+        "guest": 1,
+        "claim": 1,
+        "terminal": 1,
+        "archive": 1,
+        "rangeRead": 2,
+        "readWrite": 0
+      },
+      "oracle": {
+        "expected_center": "14169/2176",
+        "grid_cells": 8,
+        "input_sha256": "dcb54569a307d689b31ad7c0ad39d29cad52350363080a97e801d7bae96dabf1",
+        "integrated_source": "3/16",
+        "max_free_residual": 8.881784197001252e-15,
+        "max_node_error": 3.626586664073638e-15,
+        "output_bytes": 1241,
+        "output_sha256": "ac7216894f3a15442231b5e06fb7c7883a1aa12ebd7b83ef9d8ff4bee7dcf1f8",
+        "verified_boundary_nodes": 32,
+        "verified_interior_nodes": 49,
+        "verified_nodes": 81
+      }
+    },
+    {
+      "which": "right",
+      "project_sha256": "dd8b7156dede4c7c5c61240e1ea213cb9373ab8219226273af170fa37a6e8c89",
+      "input_sha256": "f25c48caf27b37b7a26858085197225405ab8e03408fb70951a5654095aadc43",
+      "artifact_sha256": "a8651afbfe7a651bce43d34f56d366ae5304b1ca6bd5727244ccbff433d2a14b",
+      "artifact_bytes": 1231,
+      "artifact_base64": "eyJncmlkX2NlbGxzIjo4LCJpbnB1dF9zaGEyNTYiOiJmMjVjNDhjYWYyN2IzN2I3YTI2ODU4MDg1MTk3MjI1NDA1YWI4ZTAzNDA4ZmI3MDk1MWE1NjU0MDk1YWFkYzQzIiwic2NoZW1hIjoibHgucG9pc3Nvbi1oZWF0LXJlc3VsdC92MSIsInNjaWtpdF9mZW0iOiIxMS4wLjAiLCJ0ZW1wZXJhdHVyZSI6W1s3LjAsNy4yNSw3LjUsNy43NSw4LjAsOC4yNSw4LjUsOC43NSw5LjBdLFs2LjYyNSw2Ljg3NjAzODk4MjAwNjYxMTUsNy4xMjczMTI4MTE5MjAyNzQsNy4zNzkxMTUzMTY3MDk0MDEsNy42MzE4MzE5MjUwMTYyMzMsNy44ODU3ODY5MTMxNDAwOTUsOC4xNDAxNTUwMzUyNDk5ODMsOC4zODc3OTkwNTg3MzkyMjMsOC42MjVdLFs2LjI1LDYuNTAxODQzMTE2MTA2MTczLDYuNzU0MDk2OTQ4OTY1MDgxLDcuMDA3MzE2NTI5OTAxMDk1LDcuMjYyNDI1NDcwMjE1NDM4NSw3LjUyMTE2MDY5MjI5NDE3LDcuNzg3MDM0MTY5MTIwNjE2LDguMDM2MDQxMTk5NzA2OTA2LDguMjVdLFs1Ljg3NSw2LjEyNzIzNjUzMzQ1MzAwMiw2LjM3OTkxNTMzNzkzMjc4NSw2LjYzMzYyODM4MzcxNDQ2NCw2Ljg4OTM5MjczMzY1MDI1NSw3LjE0OTM5NjIxNjcwMDUyNyw3LjQxOTUyOTc0OTIzMTQwOCw3LjY1NjgzMTU3MDk2Nzc4Nyw3Ljg3NV0sWzUuNSw1Ljc1MjE4NzY3OTc3MzA1Myw2LjAwNDY5OTQ4NTU5ODU5Miw2LjI1Nzg4ODkzMzM3MzcyMSw2LjUxMjEyMDg2Mzk3MDU4OSw2Ljc2NzUwMTY5MTYyNjI4MSw3LjAyMjM1NzA0MDEzNjcwMiw3LjI2NTUwNTMzNDkzMjgzMSw3LjVdLFs1LjEyNSw1LjM3NjgxNDcwMDA0MDYxOSw1LjYyODgwNTk5MTMxNDgxMSw1Ljg4MTEwNzAwMDIxMTIzNyw2LjEzMzcwMDA5NzIzMjA5OSw2LjM4NjEzMjY0NTY5NzMwMSw2LjYzNjg5MTM4NDc1NjI5LDYuODgyODMyNzI4NjI2ODMwNSw3LjEyNV0sWzQuNzUsNS4wMDEyNjUxMjkwNzQ2MDUsNS4yNTI2MDI3Nzk0MDg3OTUsNS41MDQwMzI5Nzg5MjQzMTgsNS43NTU0Mzk4NzkwNDkyNjgsNi4wMDY0Mzc0MDkxNzQ1MzMsNi4yNTYyNDMxMjQ1NjQzMjgsNi41MDM5MzQxOTQ4MTgxOTU1LDYuNzVdLFs0LjM3NSw0LjYyNTY0MzAzNjg0OTAxMiw0Ljg3NjMwNzAxODMyMTQ0NCw1LjEyNjk4MjI1NzAyNzk3LDUuMzc3NTg5MDMwODY2MTE5LDUuNjI3OTMzOTg3Mzg3MjM3LDUuODc3NzA5NTA5NTA4Mjk3LDYuMTI2NjYwOTI2MDgxNjIzLDYuMzc1XSxbNC4wLDQuMjUsNC41LDQuNzUsNS4wLDUuMjUsNS41LDUuNzUsNi4wXV19Cg==",
+      "fuel": 449131221,
+      "elapsed_ms": 2199.328689,
+      "same_job_and_attempt_after_mock_24h": true,
+      "stopped": true,
+      "counts": {
+        "submit": 1,
+        "callback": 1,
+        "guest": 1,
+        "claim": 1,
+        "terminal": 1,
+        "archive": 1,
+        "rangeRead": 2,
+        "readWrite": 0
+      },
+      "oracle": {
+        "expected_center": "113363/17408",
+        "grid_cells": 8,
+        "input_sha256": "f25c48caf27b37b7a26858085197225405ab8e03408fb70951a5654095aadc43",
+        "integrated_source": "3/16",
+        "max_free_residual": 7.105427357601002e-15,
+        "max_node_error": 2.8176871427001048e-15,
+        "output_bytes": 1231,
+        "output_sha256": "a8651afbfe7a651bce43d34f56d366ae5304b1ca6bd5727244ccbff433d2a14b",
+        "verified_boundary_nodes": 32,
+        "verified_interior_nodes": 49,
+        "verified_nodes": 81
+      }
+    }
+  ],
+  "external_calls": 0
+}
