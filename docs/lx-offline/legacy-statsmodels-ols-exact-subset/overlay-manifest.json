@@ -1,0 +1,233 @@
+{
+  "files": {
+    "statsmodels/__init__.py": {
+      "bytes": 1115,
+      "module": "statsmodels",
+      "sha256": "6494fbf51576cb799588a232720a08a574c904cd4973758aa6309464d6e8d396"
+    },
+    "statsmodels/_version.py": {
+      "bytes": 513,
+      "module": "statsmodels._version",
+      "sha256": "5a38aed3b8d8b0f3d8361e71984c1f0a34f3871345ac37cbc88bf2507dea8cd9"
+    },
+    "statsmodels/base/__init__.py": {
+      "bytes": 79,
+      "module": "statsmodels.base",
+      "sha256": "088314a96b60ee829638709665cf7de2600483d53af2c54b29af91e661bae4a4"
+    },
+    "statsmodels/base/data.py": {
+      "bytes": 24349,
+      "module": "statsmodels.base.data",
+      "sha256": "0a8cfc56f2c1fbc192a9536a64c836e2fe1f7486ece94bb9457638bba54b5684"
+    },
+    "statsmodels/base/model.py": {
+      "bytes": 112365,
+      "module": "statsmodels.base.model",
+      "sha256": "ba3c69c6a35adc179fc2639bca42554687f4b6d16b3b3b0b1d1c0351104090bd"
+    },
+    "statsmodels/base/optimizer.py": {
+      "bytes": 43527,
+      "module": "statsmodels.base.optimizer",
+      "sha256": "bc67e4091f9b47252f3ac7d9456d3b118dd544732ea24369cddadbf6c4ebcb10"
+    },
+    "statsmodels/base/wrapper.py": {
+      "bytes": 3578,
+      "module": "statsmodels.base.wrapper",
+      "sha256": "0c1b9d67f71a4f78ac4689c8a9d0e8aa70fbad82e5c6f087670b42b6c4506f5a"
+    },
+    "statsmodels/compat/__init__.py": {
+      "bytes": 313,
+      "module": "statsmodels.compat",
+      "sha256": "b8b5f20cd516924db571cad0f8a9cb42594528bdd4db6a94ece67ff0d8199b7b"
+    },
+    "statsmodels/compat/numpy.py": {
+      "bytes": 2370,
+      "module": "statsmodels.compat.numpy",
+      "sha256": "0f6591f5ee50786fe8e09acda6eccdbfd408eabccdd5fd061e70c19d42eb06c0"
+    },
+    "statsmodels/compat/pandas.py": {
+      "bytes": 4213,
+      "module": "statsmodels.compat.pandas",
+      "sha256": "3f93d9dfa3c95a6e3d36f3a020092500f631a8757a9dfbf7ba9684514aa2da4d"
+    },
+    "statsmodels/compat/patsy.py": {
+      "bytes": 378,
+      "module": "statsmodels.compat.patsy",
+      "sha256": "d659ee98fb5d4d6bda6bb759ac0f40e85b58de16e2b914fcfe128588cda519a4"
+    },
+    "statsmodels/compat/python.py": {
+      "bytes": 1375,
+      "module": "statsmodels.compat.python",
+      "sha256": "7bde926e3d15ae1b0cde931a59f4671f364ad57a756b05d383db09828c94d085"
+    },
+    "statsmodels/compat/scipy.py": {
+      "bytes": 4590,
+      "module": "statsmodels.compat.scipy",
+      "sha256": "a27c4a655ae1d2cb5ae4908521fe3467424a5dcf8bd5b02630e3e976a01d0181"
+    },
+    "statsmodels/emplike/__init__.py": {
+      "bytes": 79,
+      "module": "statsmodels.emplike",
+      "sha256": "088314a96b60ee829638709665cf7de2600483d53af2c54b29af91e661bae4a4"
+    },
+    "statsmodels/emplike/descriptive.py": {
+      "bytes": 38939,
+      "module": "statsmodels.emplike.descriptive",
+      "sha256": "d538d5eac1b072b3eea991d87f2005791bf841ba0240cc17221f0de735781328"
+    },
+    "statsmodels/emplike/elregress.py": {
+      "bytes": 3093,
+      "module": "statsmodels.emplike.elregress",
+      "sha256": "c7166fe281ef2e862b992b07ab3b271c1ab13b98c9448a6e087b7d201ad3f9cf"
+    },
+    "statsmodels/formula/__init__.py": {
+      "bytes": 168,
+      "module": "statsmodels.formula",
+      "sha256": "4f9d8eaf6e3b468bddd8f6e69f7a505b7b458730581aadd7b7efeb13e2089bd6"
+    },
+    "statsmodels/formula/formulatools.py": {
+      "bytes": 3803,
+      "module": "statsmodels.formula.formulatools",
+      "sha256": "ae0721e7037ff13bb93d873fd44fe7b0cdd32b09c52fbfab63711ccfa5834830"
+    },
+    "statsmodels/graphics/__init__.py": {
+      "bytes": 79,
+      "module": "statsmodels.graphics",
+      "sha256": "088314a96b60ee829638709665cf7de2600483d53af2c54b29af91e661bae4a4"
+    },
+    "statsmodels/graphics/utils.py": {
+      "bytes": 4032,
+      "module": "statsmodels.graphics.utils",
+      "sha256": "b27794caabcb4a836250f46153c159d90b2771a5c769c90588eaabb9879985bd"
+    },
+    "statsmodels/iolib/__init__.py": {
+      "bytes": 292,
+      "module": "statsmodels.iolib",
+      "sha256": "1ffcbf6fa6fcdd342f12acef424fcd72cfd05cb0a062fcd9fcb8e6122a1be7bf"
+    },
+    "statsmodels/iolib/foreign.py": {
+      "bytes": 4345,
+      "module": "statsmodels.iolib.foreign",
+      "sha256": "6b604eb0280045faf20ac832f1c3e1a3b0ae6b6500246e924e78f3c16aea78aa"
+    },
+    "statsmodels/iolib/openfile.py": {
+      "bytes": 2129,
+      "module": "statsmodels.iolib.openfile",
+      "sha256": "6e283461597202f0c296bfd74c379b939837f0b42a38bff3b04df4e084b4b52b"
+    },
+    "statsmodels/iolib/smpickle.py": {
+      "bytes": 922,
+      "module": "statsmodels.iolib.smpickle",
+      "sha256": "9a0519f9236d7af2a874775c96c62cf5add04abee4aa3b4b9a1f58b25d85425f"
+    },
+    "statsmodels/iolib/summary2.py": {
+      "bytes": 22507,
+      "module": "statsmodels.iolib.summary2",
+      "sha256": "99f502ef97379b5ba463918e01bb0a437102d7c50bd2c529b070e2a455e1ff2f"
+    },
+    "statsmodels/iolib/table.py": {
+      "bytes": 33315,
+      "module": "statsmodels.iolib.table",
+      "sha256": "3db9d7df6c2f78e9cb9b61a11140628b4a4fd0e0ffc8bcf07c83f4bbbfca4ace"
+    },
+    "statsmodels/iolib/tableformatting.py": {
+      "bytes": 3462,
+      "module": "statsmodels.iolib.tableformatting",
+      "sha256": "f0ec4b275ed7784c7de3c536b8d988364171e074a888f329f04aa905fca6bedf"
+    },
+    "statsmodels/regression/__init__.py": {
+      "bytes": 153,
+      "module": "statsmodels.regression",
+      "sha256": "6681319f1c0ee127421affb510146e6125a72a040a7aea64990aa04f9b84a279"
+    },
+    "statsmodels/regression/_prediction.py": {
+      "bytes": 7031,
+      "module": "statsmodels.regression._prediction",
+      "sha256": "416ec4fead51036cc6319f764dd0aa2d7bbf4f300cd892845268ff51e798e114"
+    },
+    "statsmodels/regression/linear_model.py": {
+      "bytes": 118429,
+      "module": "statsmodels.regression.linear_model",
+      "sha256": "9d7994924b8e12928c95eaf51cadbf1681f6f17e8f1903f1cfd43bfc3464e6c0"
+    },
+    "statsmodels/stats/__init__.py": {
+      "bytes": 79,
+      "module": "statsmodels.stats",
+      "sha256": "088314a96b60ee829638709665cf7de2600483d53af2c54b29af91e661bae4a4"
+    },
+    "statsmodels/stats/_knockoff.py": {
+      "bytes": 7379,
+      "module": "statsmodels.stats._knockoff",
+      "sha256": "ee67f8e917a3c959e9070d28cc6624efe9e0b2e996e2a3eafa69a33d64169d42"
+    },
+    "statsmodels/stats/contrast.py": {
+      "bytes": 27711,
+      "module": "statsmodels.stats.contrast",
+      "sha256": "3562ffff49ce9e83127cf9627afacbfd3f1dc9959f529f23da48a17d060b6950"
+    },
+    "statsmodels/stats/multitest.py": {
+      "bytes": 27505,
+      "module": "statsmodels.stats.multitest",
+      "sha256": "11c4f7487cd85c5e0ab27ff3868d6ae4f6b6164416bb7cbc59a3797ec32dc3dd"
+    },
+    "statsmodels/tools/__init__.py": {
+      "bytes": 175,
+      "module": "statsmodels.tools",
+      "sha256": "f2980f23117515fe19bc82d6a596f8e6d5269f087a25d12d0d21c758813c7909"
+    },
+    "statsmodels/tools/_test_runner.py": {
+      "bytes": 916,
+      "module": "statsmodels.tools._test_runner",
+      "sha256": "dd5b18dc380b93f66ba46e0ed927ebccac2846ed39fb8e4d5ece5c40c7d81548"
+    },
+    "statsmodels/tools/data.py": {
+      "bytes": 3510,
+      "module": "statsmodels.tools.data",
+      "sha256": "e0a54c4057572e02a6320daaf01314052572d803303704756ea321d9e0938b9d"
+    },
+    "statsmodels/tools/decorators.py": {
+      "bytes": 4326,
+      "module": "statsmodels.tools.decorators",
+      "sha256": "0f68fce6b8acda18b2d68d8b5cb01f930ed16f09827b2e5b93c7423a61fb50e7"
+    },
+    "statsmodels/tools/numdiff.py": {
+      "bytes": 15208,
+      "module": "statsmodels.tools.numdiff",
+      "sha256": "b234e06cacb19677b10ca83b7892a543876ac3fd1da16cc0c7cb4f8b343375e7"
+    },
+    "statsmodels/tools/sm_exceptions.py": {
+      "bytes": 4309,
+      "module": "statsmodels.tools.sm_exceptions",
+      "sha256": "9e3fbe51c9d5c594ebc8c404140049bf7949957699b3182306b8e70c9225b857"
+    },
+    "statsmodels/tools/tools.py": {
+      "bytes": 15419,
+      "module": "statsmodels.tools.tools",
+      "sha256": "3363f18385389f279ea646705bcb1170e14d843b511489d1cabd907832e4cc46"
+    },
+    "statsmodels/tools/typing.py": {
+      "bytes": 1186,
+      "module": "statsmodels.tools.typing",
+      "sha256": "b2ebb978d4647f6573635381fec26a84231a6cd4f835c4baffb35c79afb76878"
+    },
+    "statsmodels/tools/validation/__init__.py": {
+      "bytes": 330,
+      "module": "statsmodels.tools.validation",
+      "sha256": "0fab6b33b9d0823f5244dfe5d988ec39a86a909a155ce5f54bbca045b108120b"
+    },
+    "statsmodels/tools/validation/validation.py": {
+      "bytes": 14453,
+      "module": "statsmodels.tools.validation.validation",
+      "sha256": "ffac9da51addd05206eb0c4f429f8c2b0597042e582d3c612444d95f517fb344"
+    }
+  },
+  "legacy_wheel_sha256": "c3dd760a6fa80cd5e0371685c697bb9c2c0e6e1f394d975e596a1e6d0bbb9372",
+  "licenses": [
+    {
+      "bytes": 1636,
+      "name": "SOURCE-LICENSE-0.txt",
+      "sha256": "1ca78e1dec9dcebc55f3b96a862317f23e76422c5fc943568d955aad1f6b5fad"
+    }
+  ],
+  "total_pure_source_bytes": 564049
+}

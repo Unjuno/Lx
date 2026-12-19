@@ -1,0 +1,86 @@
+{
+  "scope": "actual bounded WASI donor, actual v71 project/ledger source in a process with isolated mock R2; directory object staged by hash, no hosted calls",
+  "attempt": "dask-r2-a",
+  "request_id": "offline-dask-original-dask-r2-a",
+  "pins": {
+    "project": "71d785bbcb83d698a56b9b8e7fb2853d704af8e25df454c57b54a37950688d55",
+    "directory_dependency": "65caef52738e6bae38406b6b68e7629d84ba5cb97ffbe8f6d9ed82fa1c42e1a0",
+    "small_dependency_a": "a642b4cc79b7265014555c963ad11a404378dac32a274db0e1c134c18fff71d0",
+    "small_dependency_b": "bb419ca856b196202df94e4f6a8f6596150aaf5b012eeec4a8f710de18e60b73",
+    "module": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652",
+    "stdlib": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+    "loader": "2bf406022e920be4e1ff72c6e8ae0edfd14808e1cba5fd07499b344ff575c880",
+    "source": "570943835c17cf577b6be6a818dca82b9f8255cdc027fec1128763004d96d66c"
+  },
+  "start_sha256": "63eced8c81b73027169d903de4bb9169cc161572dee660926313c48578216f99",
+  "project_entry": "lx_original_dask_sync",
+  "state": "succeeded",
+  "exit_code": 0,
+  "job_id": "4836e358569d4f0c852ffff5d2e4bac6",
+  "attempt_id": "5cd48aa036dd48c8a520c9fed0cfa93b",
+  "stop_observed": true,
+  "execution_manifest": {
+    "schema": "l1.execution/v1",
+    "runtime": "site-wasi-python",
+    "runtime_build": "local-development",
+    "request_fingerprint": "76cab88973909dc50c5733b4473129502065b0d052a5d9ce87eb0f97c4af954a",
+    "source_sha256": "248a8d44011e4e949fcb3b8cba2ed21568df52f86875992d717fdceaea488942",
+    "source_bytes": 1882,
+    "file_versions": [],
+    "result_retention": "archived",
+    "project": {
+      "project_id": "71d785bbcb83d698a56b9b8e7fb2853d704af8e25df454c57b54a37950688d55",
+      "entry_module": "lx_original_dask_sync",
+      "argv": []
+    },
+    "dependency_ids": [
+      "a642b4cc79b7265014555c963ad11a404378dac32a274db0e1c134c18fff71d0",
+      "bb419ca856b196202df94e4f6a8f6596150aaf5b012eeec4a8f710de18e60b73"
+    ],
+    "directory_dependency_id": "65caef52738e6bae38406b6b68e7629d84ba5cb97ffbe8f6d9ed82fa1c42e1a0",
+    "python_version": "3.15.2",
+    "abi": "wasi_snapshot_preview1",
+    "limits": {
+      "fuel": 650000000,
+      "guest_linear_memory_bytes": 100663296,
+      "stdout_bytes": 4000,
+      "stderr_bytes": 2000
+    }
+  },
+  "readonly_writes": 0,
+  "real_wasi_guests": 1,
+  "callbacks": 1,
+  "claims": 1,
+  "terminals": 1,
+  "archives": 1,
+  "stdout": "{\"case\": \"dask\", \"chunks\": 13, \"dask\": \"2025.5.1\", \"numpy\": \"2.5.4\", \"platform\": \"wasi\", \"records\": 100000, \"sum\": 4999950000}\n",
+  "stderr": "",
+  "stderr_truncated": false,
+  "stdout_truncated": false,
+  "fuel_used": 554439268,
+  "termination": null,
+  "error": null,
+  "scope_of_plot_assets": "empty placeholders, not used",
+  "guest_wall_ms": 3268.858,
+  "stdout_sha256": "21ffb31898eccc4c9c2ea8e3dea54303e2e036de357a01b19f9fd59fe762020b",
+  "oracle": {
+    "records": 100000,
+    "chunks": 13,
+    "sum": 4999950000,
+    "dask": "2025.5.1",
+    "numpy": "2.5.4",
+    "platform": "wasi"
+  },
+  "receipt": {
+    "site": "L1",
+    "request_id": "offline-dask-original-dask-r2-a",
+    "request_fingerprint": "76cab88973909dc50c5733b4473129502065b0d052a5d9ce87eb0f97c4af954a",
+    "job_id": "4836e358569d4f0c852ffff5d2e4bac6",
+    "submitted_at": 1797659440145,
+    "state": "succeeded",
+    "dispatch": "not_requested",
+    "attempt_id": "5cd48aa036dd48c8a520c9fed0cfa93b",
+    "stop_observed": true
+  },
+  "same_after_simulated_expiry": true
+}

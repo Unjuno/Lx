@@ -1,0 +1,194 @@
+{
+  "build": {
+    "max_memory_bytes": 131072,
+    "standalone_module_imports": 0,
+    "target": "wasm32-wasip1",
+    "toolchain": "Debian clang / lld 19.1.7-3+b1"
+  },
+  "generated_c_sha256": "8d9b0d8cc7904a5b72b5d5f9fae284e71418aacbda9abac5043e2d909ba9651f",
+  "legacy_fixture": {
+    "case": "wavelets at db2 periodization",
+    "commit": "eb36f74e482edd41fbb5911754a28160037a12a3",
+    "path": "recovery/linux-cpu/verify_linux_cpu.py"
+  },
+  "native_reference": {
+    "distribution": "PyWavelets 1.8.0 cp312 Linux manylinux2014 reference only",
+    "numpy_version": "2.3.5",
+    "wheel_sha256": "649936baee933e80083788e0adc4d8bc2da7cdd8b10464d3b113475be2cc5308"
+  },
+  "readback": {
+    "algorithm": "pywavelets-v1.8.0-c-kernels-db2-periodization",
+    "elapsed_ms": 0.5437469999999962,
+    "guest_memory_bytes": 131072,
+    "input_sha256": "c6a28b2041c979b2f50e79c60785df563311e1f4e81e4cd86ad5434862d073f2",
+    "instances": 1,
+    "invalid_width_checks": 12,
+    "module_bytes": 3131,
+    "module_sha256": "f58fa78a7e2b6d0e35112ab6799f20e7ffc96f6d08fae067d24f30890afb4a78",
+    "oracle": {
+      "cases": 3,
+      "coefficient_max_abs_error_vs_upstream": 0,
+      "coefficients_checked": 40,
+      "reconstruction_max_abs_error_vs_input": 5.329070518200751e-15,
+      "reconstruction_max_abs_error_vs_upstream": 0
+    },
+    "read_only_check_ms": 0.3608219999478024,
+    "scope": "genuine selected PyWavelets 1.8.0 C kernels, standalone compiled wasm32 module; no Python bindings, no WASI host calls, not deployed",
+    "utc": "2026-12-19T05:47:34.640Z"
+  },
+  "saved_wasm_output": {
+    "algorithm": "pywavelets-v1.8.0-c-kernels-db2-periodization",
+    "cases": [
+      {
+        "coefficients": [
+          [
+            16.196152422706632,
+            5.80384757729337,
+            13.80384757729337,
+            24.196152422706636
+          ],
+          [
+            -4.928203230275509,
+            7.216449660063518e-16,
+            1.1102230246251565e-15,
+            8.928203230275509
+          ],
+          [
+            -2.070552360820166,
+            1.6653345369377348e-16,
+            3.3306690738754696e-16,
+            2.220446049250313e-16,
+            2.220446049250313e-16,
+            4.440892098500626e-16,
+            8.881784197001252e-16,
+            7.727406610312547
+          ]
+        ],
+        "id": "legacy-ramp",
+        "levels": 2,
+        "reconstruction": [
+          -4.440892098500626e-16,
+          1.0000000000000013,
+          2.0000000000000013,
+          3.000000000000001,
+          4.000000000000001,
+          5.000000000000002,
+          6.000000000000003,
+          7.000000000000002,
+          8,
+          9.000000000000004,
+          10.000000000000005,
+          11.000000000000004,
+          12.000000000000004,
+          13.000000000000002,
+          14,
+          15.000000000000004
+        ]
+      },
+      {
+        "coefficients": [
+          [
+            -0.12940952255126037,
+            0,
+            0,
+            -0.5776972586352871
+          ],
+          [
+            0.03467517706050735,
+            0,
+            0,
+            -2.15599552062015
+          ]
+        ],
+        "id": "signed-edge",
+        "levels": 1,
+        "reconstruction": [
+          0.9999999999999999,
+          -2.0816681711721685e-17,
+          1.0408340855860843e-17,
+          0,
+          0,
+          0,
+          5.551115123125783e-17,
+          -2
+        ]
+      },
+      {
+        "coefficients": [
+          [
+            -0.4910254037844387,
+            2.435014720814414,
+            -5.616084365628786,
+            2.047095048598812
+          ],
+          [
+            -0.4665063509461098,
+            7.221573251473095,
+            1.4749387250539294,
+            -0.9145428688862403
+          ],
+          [
+            -5.243241690468862,
+            -11.900696943310816,
+            -20.64479736265191,
+            -18.02193173456619,
+            3.745907764718474,
+            3.296375245783163,
+            -0.5176380902050415,
+            -1.8024421300268763
+          ]
+        ],
+        "id": "signed-shape",
+        "levels": 2,
+        "reconstruction": [
+          2,
+          -3.000000000000001,
+          5.000000000000002,
+          -6.999999999999998,
+          11.000000000000002,
+          -13.000000000000004,
+          17.000000000000004,
+          -19,
+          -1.7763568394002505e-15,
+          1.2499999999999996,
+          -0.5,
+          4,
+          2.220446049250313e-16,
+          1.1102230246251565e-16,
+          -2.7755575615628914e-17,
+          -1
+        ]
+      }
+    ],
+    "elapsed_ms": 0.5437469999999962,
+    "guest_memory_bytes": 131072,
+    "input_sha256": "c6a28b2041c979b2f50e79c60785df563311e1f4e81e4cd86ad5434862d073f2",
+    "instances": 1,
+    "invalid_width_checks": 12,
+    "module_bytes": 3131,
+    "module_sha256": "f58fa78a7e2b6d0e35112ab6799f20e7ffc96f6d08fae067d24f30890afb4a78",
+    "scope": "genuine selected PyWavelets 1.8.0 C kernels, standalone compiled wasm32 module; no Python bindings, no WASI host calls, not deployed",
+    "utc": "2026-12-19T05:47:34.640Z"
+  },
+  "scope": "standalone wasm32 numeric kernels with zero imports, not a PyWavelets Python package, WASI host job or deployment",
+  "separate_transport_diagnostic": {
+    "cases": 3,
+    "check_ms": 0.5258999999568914,
+    "coefficient_max_abs_error_vs_upstream": 1.4210854715202004e-14,
+    "coefficients_checked": 40,
+    "reconstruction_max_abs_error_vs_input": 1.2434497875801753e-14,
+    "reconstruction_max_abs_error_vs_upstream": 1.5987211554602254e-14,
+    "scope": "read-only recorded mixed-WASI output compared with exact Linux pywt 1.8.0; no new guest",
+    "utc": "2026-12-19T05:42:49.927Z"
+  },
+  "upstream": {
+    "project": "PyWavelets/pywt",
+    "sha256": {
+      "LICENSE": "63fd203c1eab43cc6b6d8435ce3934fe875926f646143178af58adf7f3c9ae97",
+      "convolution.template.c": "ebdf3ab34bab7b06f9187b341c7e1fef7b9d92d6b54650db9f16ffe05c356e10",
+      "wavelets.c": "89318098d7e21352119bfe5127b90de2cecb4b2ebd0514be5e0554fce01957d8",
+      "wavelets_coeffs.template.h": "aa5dcfa5520ca9a76d55dabd846139c3b0220a019332222fa4d3c761cd62d883"
+    },
+    "tag": "v1.8.0"
+  }
+}
