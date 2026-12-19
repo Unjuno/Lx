@@ -6,7 +6,7 @@ import {createHash,randomBytes} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {readDiskArchive} from '../../legacy-numpy-scipy-pandas/archive_smoke.mjs';
-import {admitAseSnapshot,directoryPin,projectPin} from './ase_lxdir_gate.mjs';
+import {admitAseSnapshot,checkAseReadOnlyShim,directoryPin,projectPin} from './ase_lxdir_gate.mjs';
 import {verifyAseCu} from './verify_ase_cu.mjs';
 
 const here=fileURLToPath(new URL('.',import.meta.url));
@@ -15,13 +15,15 @@ const sha=data=>createHash('sha256').update(data).digest('hex');
 const gitBlob=data=>createHash('sha1').update('blob '+data.length+'\0').update(data).digest('hex');
 const fuel=650_000_000;
 const stableLoader='e53acaab2afee0e08755fb7eaad051e072429b76';
-const loaderSha='d60b4e9a4a5fa2a6a3ec7ea478725f8d2b79d8dd47c32ee74e64593802a4d597';
-const bootstrapSha='a2f5930ff34d3419b2f61bdde07c638d3e4f45e18bc6e7feb4c5c30e17764538';
+const loaderSha='80790cfd05a6bd66d665787b1afb60f4f3a2645f6832e7b0e3b70dea5338ad9b';
+const bootstrapSha='7740133212378ffc2433eb6a2f1c519df77b9b8e71aaf61773cd947a7fa11e80';
 const native=[44_926_129,'03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652'];
 const stdlib=[33_388_683,'7e70ecf12328a7f7026fee3695ececf596727f310254aef23573efcae9fb1ea3'];
 const fonts=[9_647_776,'4e7ca73111eb681e91889c923f5d646ea33d91a7356d8c3564e24522eadb8776'];
+const gatePin=[7862,'de2977f08b88a1d5a9edd1545e2ad774ebebd6ec36dfc0265d5cd42669fc0a33'];
+const plotSpecGitBlob='bf6cc67d6f3e16b344b537d8bb426338384c8d94';
 const shimHash='699778ae49064945dae446582301c8b2b619b0dd1051fc2a3442506b70a8fea9';
-const runtimeBuild=sha(JSON.stringify([stableLoader,loaderSha,native,stdlib,fonts,shimHash]));
+const runtimeBuild=sha(JSON.stringify([stableLoader,loaderSha,gatePin,bootstrapSha,native,stdlib,fonts,plotSpecGitBlob,shimHash]));
 
 function read(file,cap) {
  const st=fs.lstatSync(file);
@@ -56,7 +58,7 @@ function mediaInputs(media) {
  const zip=pinned(path.join(media,'python.zip'),stdlib);
  const plots=pinned(path.join(media,'plot-assets.bin'),fonts);
  const source=read(path.join(here,'../../../../recovery/v59/source/fixtures/site-wasi/runtime-archive.json'),200_000);
- assert.equal(gitBlob(source),'bf6cc67d6f3e16b344b537d8bb426338384c8d94','v59 plot index');
+ assert.equal(gitBlob(source),plotSpecGitBlob,'v59 plot index');
  const shim=path.join(media,'shim','dist');
  const names=fs.readdirSync(shim).sort();
  assert.equal(names.length,9);
@@ -69,12 +71,13 @@ function mediaInputs(media) {
 }
 
 async function fresh(prepared,media,output) {
- const code=pinned(path.join(here,'ase_project_bootstrap.py'),[720,bootstrapSha]).toString('utf8');
+ const code=pinned(path.join(here,'ase_project_bootstrap.py'),[905,bootstrapSha]).toString('utf8');
  const directory=pinned(path.join(prepared,'ase.lxd'),directoryPin);
  const project=pinned(path.join(prepared,'project.zip'),projectPin);
  const options={fuel,aseCiDirectoryBytes:directory,projectFiles:[{name:'project.zip',data:project}]};
  const loader=read(path.join(prepared,'ase-ci-runtime.mjs'),12_000);
  assert.equal(sha(loader),loaderSha,'v68-based local CI candidate loader');
+ const gateCode=pinned(path.join(here,'ase_lxdir_gate.mjs'),gatePin);
  admitAseSnapshot(code,options);  // Reject changes before compile/instantiate.
  const m=mediaInputs(media);
  const p=pins(randomBytes(16).toString('hex'),randomBytes(16).toString('hex'));
@@ -83,9 +86,10 @@ async function fresh(prepared,media,output) {
  fs.mkdirSync(path.join(stage,'shim','dist'),{recursive:true,mode:0o700});
  for(const [name,data] of m.components)save(path.join(stage,'shim','dist',name),data);
  save(path.join(stage,'shim','package.json'),m.pkg);
- save(path.join(stage,'ase_lxdir_gate.mjs'),read(path.join(here,'ase_lxdir_gate.mjs'),8_192));
+ save(path.join(stage,'ase_lxdir_gate.mjs'),gateCode);
  const loaderPath=path.join(stage,'ase-ci-runtime.mjs');
  save(loaderPath,loader);
+ checkAseReadOnlyShim(await import(pathToFileURL(path.join(stage,'shim','dist','index.js'))));
  const {createWasiRunner}=await import(pathToFileURL(loaderPath));
  const instantiate=createWasiRunner(new WebAssembly.Module(m.wasm),m.zip,m.plots,m.table);
  // Exactly one invocation; a missing runtime symbol, trap or bad result stops.
@@ -127,6 +131,8 @@ async function fresh(prepared,media,output) {
  const witness={schema:'lx.ci-ase-directory/v1',case:'ase',original_inputs:{lattice_A:3.6,symbol:'Cu',cubic:true},
   mode:'public-v59-native-v68-derived-local-ci-loader',wasm_sha256:native[1],python_zip_sha256:stdlib[1],
   baseline_v68_loader_git_blob:stableLoader,ci_loader_sha256:loaderSha,
+  ci_gate_sha256:gatePin[1],bootstrap_sha256:bootstrapSha,readonly_mount_check_in_guest:true,
+  readonly_open_passed:true,write_and_readwrite_opens_denied:true,
   project_sha256:projectPin[1],directory_sha256:directoryPin[1],job_id:p.job_id,attempt_id:p.expected_attempt_id,
   stdout_sha256:hash,stdout_bytes:Buffer.byteLength(t.stdout),fuel_used:t.fuel_used,
   same_attempt_archive_reads:2,archive_scope:'local-disk-support-adapter',

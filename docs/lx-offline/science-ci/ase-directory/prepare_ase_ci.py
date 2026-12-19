@@ -17,7 +17,7 @@ DIR = (1_008_949, '075c7081831df5d277256baaf96b4238c9b95c5aa845d38b5ca53a908d35b
 PROJECT = (1472, 'fca40891063f4dac3b9c034a51f3c67fc444b9e6c1c0260783ddf55fbd570503')
 CLOSURE = (10056, '473e127a264da427aa32c7c14a2ad9a1618cc4dee65bc8f9bdc569e01b98530e')
 SOURCE = (1338, '3ca64ff6665d329d54140d2b2db966d293dea671915fa1652f2a42fa8cd01419')
-BOOTSTRAP = (720, 'a2f5930ff34d3419b2f61bdde07c638d3e4f45e18bc6e7feb4c5c30e17764538')
+BOOTSTRAP = (905, '7740133212378ffc2433eb6a2f1c519df77b9b8e71aaf61773cd947a7fa11e80')
 SOURCE_NAME = 'wasi_ase_cu_emt.py'
 LOADER_PATH = 'fixtures/site-wasi/site-wasi-runtime.mjs'
 PREFIX = 'ase-3.25.0.dist-info'
@@ -103,14 +103,15 @@ def make_loader():
     # Only this staged CI module gains a new capability; the published v68
     # loader and the v59 media directory are never modified.
     changes = (
-        (b'const allow=', b"import {admitAseSnapshot} from './ase_lxdir_gate.mjs';\nconst allow="),
+        (b'PreopenDirectory, Directory} from', b'PreopenDirectory, Directory, OpenDirectory, wasi as wasiTypes} from'),
+        (b'const allow=', b"import {admitAseSnapshot,bindAseReadOnlyDirectory} from './ase_lxdir_gate.mjs';\nconst allow="),
         (b'dependencyFiles,dependencyBootstrap,artifact}={})=>{',
          b'dependencyFiles,dependencyBootstrap,artifact,aseCiDirectoryBytes}={})=>{'),
         (b'  const out=collect(4000),err=collect(2000);',
          b'  const aseCiTree=aseCiDirectoryBytes===undefined?null:admitAseSnapshot(code,{fuel,workspaceFiles,datasetBytes,projectFiles,dependencyFiles,dependencyBootstrap,artifact,aseCiDirectoryBytes});\n'
          b'  const out=collect(4000),err=collect(2000);'),
         (b"  const env=['PYTHON_COLORS=0'",
-         b"  if(aseCiTree)fds.push(new PreopenDirectory('/lx-deps',entries(aseCiTree)));\n"
+         b"  if(aseCiTree)fds.push(bindAseReadOnlyDirectory(new PreopenDirectory('/lx-deps',entries(aseCiTree)),OpenDirectory,wasiTypes));\n"
          b"  const env=['PYTHON_COLORS=0'"),
     )
     for old, new in changes:

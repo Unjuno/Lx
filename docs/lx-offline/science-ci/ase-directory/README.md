@@ -34,8 +34,12 @@ native replacements and production API changes are not part of this
 test. It retains the v68 WASI rights guard. The scientific executable and
 stdlib are the unchanged public v59 WASM (`03ad477d…`) and Python ZIP
 (`7e70ecf1…`); the 96 MiB module and 650 million fuel cap still apply.
-The sole guest also checks that the mounted ASE file cannot be opened
-for writing and that the real SciPy cKDTree is present.
+The sole guest checks that both write-only and read/write opens fail,
+that ordinary reading succeeds, and that the real SciPy cKDTree is
+present. The mount and its derived descriptors deny mutation before
+delegating; the exact restored shim is checked without launching a
+second guest. The access-mode check uses the pinned WASI preview1 libc,
+not the host or an unmodified public loader.
 
 ## Reproduce in a fresh CI scratch directory
 
@@ -49,7 +53,7 @@ directory from the archive CI rather than restoring it again.
 ```sh
 ase=docs/lx-offline/science-ci/ase-directory
 python3 -SIB "$ase/prepare_ase_ci.py" "$wheel" "$scratch/ase-prepared"
-LX_ASE_CI_PREPARED="$scratch/ase-prepared" node --test "$ase/ase_lxdir_gate.test.mjs" "$ase/test_verify_ase_cu.mjs"
+LX_ASE_CI_PREPARED="$scratch/ase-prepared" node --test "$ase/ase_lxdir_gate.test.mjs" "$ase/ase_readonly_mount.test.mjs" "$ase/test_verify_ase_cu.mjs"
 timeout 30s node "$ase/archived_ase_ci.mjs" run "$scratch/ase-prepared" "$scratch/v59" "$scratch/ase-result"
 ```
 
