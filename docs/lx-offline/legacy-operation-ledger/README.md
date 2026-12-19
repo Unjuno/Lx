@@ -54,6 +54,24 @@ additional legacy cases here. This adds five distinct rows of scoped evidence
 (three infrastructure controls and two scientific cases), not five migrations.
 The 38+3 denominator and the current formal v71 status remain unchanged.
 
+## Additional GitHub CI FEM evidence (#196 and #197)
+
+Both successful PR jobs are pinned to their merged main commits by equal Git
+trees. These are distinct original scientific rows, not variants counted twice.
+
+| Original case | Fresh local result and readback | Not demonstrated |
+| --- | --- | --- |
+| `engineering/poisson-fem` | [#196](https://github.com/Unjuno/Lx/pull/196) / [main `37a315ae`](https://github.com/Unjuno/Lx/commit/37a315aef417ed9a7649b46819decc998d0c7ec1) / [CI job 155860204205](https://github.com/Unjuno/Lx/actions/runs/50512668364/job/155860204205). One genuine public v59 WASI guest and two reads of its saved same-attempt local disk archive. Original three refinements: 81, 289 and 1,089 DOFs; nine points and two convergence ratios independently checked. stdout SHA-256 `44160a5363f9c13e716a9f821a220abb5061dc98218472eee227519fc9991e89`; 468,505,146 fuel. | Hosted archive or Sites execution. The passing rerun of this same fixture in #197 is not another case. |
+| `engineering/portable-fem` | [#197](https://github.com/Unjuno/Lx/pull/197) / [main `69820b5a`](https://github.com/Unjuno/Lx/commit/69820b5a5ed12fe3c8bbfc4d650032682ac7bbca) / [CI job 155860873343](https://github.com/Unjuno/Lx/actions/runs/50512883339/job/155860873343). The original refinement-3, amplitude-2 probe ran once in a fresh public v59 WASI guest: 81 points, 128 triangles, 49 free DOFs. Two reads of its same local disk archive independently checked the FEM metrics and compressed VTU in one stdout record. Decoded VTU SHA-256 `f25a7e687de8a4fde7ba23b811a0516e3b4c2e094a89cedd5530a1e48ace5449`; 474,377,143 fuel. | Not the #189 named metrics/field pair or later heat-flux case. Named output FD, real storage binding and Sites were not exercised. |
+
+For portable FEM, [v35](../skfem-poisson-vtu/receipts/terminal.json) is a
+**separate historical capture** (421,485,481 fuel). Its matching stdout hash
+does not prove a new execution. The optional `published-wasi-readback` mode
+uses deterministic **synthetic local job/attempt IDs** under its own mode label
+and runs no new guest. The CI observation above was instead `public-v59-wasi`;
+its local IDs are also synthetic and correspond to a different archive identity.
+No historical mode was needed to pass #197 and neither mode is a deployed ID.
+
 ## Evidence added after the pinned crosswalk
 
 The fixed JSON remains a snapshot, not a current hosted coverage counter. The
