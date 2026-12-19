@@ -287,7 +287,7 @@ def stage(checkout, work):
              "--module-name", "pywt._extensions._pywt", "-I", np, "-I", pw, "-o", c, source], pw, env)
     execute(flags + ["-O2", "-std=c17", "-DPY_EXTENSION", "-DHAVE_C99_COMPLEX", "-DCYTHON_CCOMPLEX=1",
                       "-DNPY_NO_DEPRECATED_API=NPY_1_22_API_VERSION",
-                      f"-I{b / W}", f"-I{cp / 'Include'}", f"-I{b / NPI}", f"-I{ext / 'c'}",
+                      f"-I{b / W}", f"-I{cp / 'Include'}", f"-I{b / NPI}", f"-I{ext}", f"-I{ext / 'c'}",
                       "-MD", "-MF", dep, "-c", c, "-o", obj], pw, env)
     target, sep, dep_list = dep.read_text().replace("\\\n", " ").partition(":")
     need(sep and Path(target).resolve() == obj, "bad compiler dependency record")
