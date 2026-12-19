@@ -1,0 +1,1389 @@
+{
+  "schema": "lx.legacy-operation-proof-ledger/v1",
+  "purpose": "38 original documented scientific synthetic cases, separate from 114 locked distributions; not universal package support",
+  "legacy_commit": "eb36f74e482edd41fbb5911754a28160037a12a3",
+  "main_at_crosswalk": "30cf6fb154bb734a7587e5e155e3683c0fd720cc",
+  "old_distribution_audit": {
+    "path": "docs/lx-offline/legacy-coverage-audit/ledger.json",
+    "historical_main": "6642c8e79d1040a3f85d75f7da77ebdff7ca397c",
+    "old_audit_lock_blobs": {
+      "recovery/linux-cpu/wheel-lock.json": "827a8b235bffc118c8b850dcd80446a295c50963",
+      "recovery/linux-cpu/science-extra-lock.json": "d3b3b5e9f2bd7c2018124c09375fafc75ecbd6e5",
+      "recovery/linux-cpu/engineering-lock.json": "c16d19d5d37bad8da747846c3cb12d71f746ee8c",
+      "recovery/linux-cpu/analysis-lock.json": "ea4a08b030e90f86ec8e5eb909507f7396f25213"
+    },
+    "verified": {
+      "exact_version_wasi": 16,
+      "unverified": 90,
+      "different_or_substitute": 8
+    },
+    "unique_old_json_receipts": 19,
+    "population": 114
+  },
+  "status_rules": {
+    "current_site_pass": [
+      "Exact scope and runtime/version evidence; list API/version substitutions separately",
+      "Run once through authorized owner-only ordinary Sites job route, no separate Linux backend",
+      "Original task inputs, successful matching terminal, no truncation, independent oracle for results",
+      "Separate authenticated read of same job and attempt returning the identical stored output fingerprints with no new dispatch",
+      "Archive/resilience claims need separate authorized archival evidence; unresolved or missing stop is never permission to retry"
+    ],
+    "historic_not_current": [
+      "v70 proof stays historic, no implication that optional objects are still present",
+      "A scoped API port does not establish all functions in a distribution",
+      "WASI scope and input/API/versions are independent columns and a compatible scientific result with another API cannot replace old API proof silently"
+    ]
+  },
+  "rows": [
+    {
+      "profile": "base",
+      "case": "numpy-scipy-pandas",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_linux_cpu.py",
+        "git_blob_sha1": "a9b74f42da4dac0622629972c12086c723a3c7e3",
+        "line": 12
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification.jsonl",
+        "git_blob_sha1": "c292fbb73aa3d101340d8d055e492355dabeb0f8",
+        "line": 2,
+        "profile_runtime_build": "288271775a95193fd399ac203d6635f90a989f6846cf09bf3c9844e1b38e8af0",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "numpy": "2.2.6",
+        "scipy": "1.15.3",
+        "pandas": "2.2.3"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [
+        {
+          "kind": "same_fixed_inputs_and_public_apis_changed_versions_real_wasi",
+          "main_commit": "30cf6fb154bb734a7587e5e155e3683c0fd720cc",
+          "sources": [
+            {
+              "path": "docs/lx-offline/legacy-numpy-scipy-pandas/local-evidence.json",
+              "git_blob_sha1": "15844ed84d01f79540b398e36c0b6b4fc6435c2c"
+            }
+          ],
+          "notes": "NumPy 2.5.4 / SciPy 1.18.1 / pandas 3.1.0; ordinary project launcher; no hosted run."
+        }
+      ],
+      "historical_hosted_evidence": [],
+      "current_v71_hosted_evidence": null,
+      "join_state": "partial_or_offline_link_reviewed",
+      "isolated_current_source_receipt_evidence": {
+        "source": "685e18134ccd34147fe5642e724baf42fcde4b73",
+        "runtime_label_expected": "08ec5f41e0b16f93dea6e54ca09d8927d490da8d43c7c63b470d25090e5a183e",
+        "scope": "v71 exact source isolated mock bucket and deterministic callback",
+        "zip": "0666e8abfd6e47612e336355d1ae6687899b5bd1c572d9a3f7ab9f1e9b1df4a2",
+        "request_fingerprint": "bfeb5063430310a9d266360a3f82eaf512b85bff491b452ff6401d0b8c44ac72",
+        "submissions": 1,
+        "claims": 1,
+        "terminals": 1,
+        "durables": 1,
+        "readback_after_ordinary_retention": 2,
+        "retention_elapsed_simulated_hours": 72,
+        "readback_write_delta": 0,
+        "no_replay": true,
+        "real_WASI": 0,
+        "external_calls": 0,
+        "missing_archive_terminal": "storage_or_runtime_error",
+        "utc": "2026-12-19T05:40:35.178Z",
+        "not_evidence_for": [
+          "byte identity of deployed worker artifact",
+          "live R2 or Site",
+          "real WASI numerical execution in this no-guest check"
+        ]
+      }
+    },
+    {
+      "profile": "base",
+      "case": "cvxpy-osqp",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_linux_cpu.py",
+        "git_blob_sha1": "a9b74f42da4dac0622629972c12086c723a3c7e3",
+        "line": 13
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification.jsonl",
+        "git_blob_sha1": "c292fbb73aa3d101340d8d055e492355dabeb0f8",
+        "line": 3,
+        "profile_runtime_build": "288271775a95193fd399ac203d6635f90a989f6846cf09bf3c9844e1b38e8af0",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "cvxpy": "1.6.5",
+        "osqp": "1.0.4"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [],
+      "historical_hosted_evidence": [],
+      "current_v71_hosted_evidence": null,
+      "join_state": "crosswalk_review_open"
+    },
+    {
+      "profile": "base",
+      "case": "highs",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_linux_cpu.py",
+        "git_blob_sha1": "a9b74f42da4dac0622629972c12086c723a3c7e3",
+        "line": 14
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification.jsonl",
+        "git_blob_sha1": "c292fbb73aa3d101340d8d055e492355dabeb0f8",
+        "line": 4,
+        "profile_runtime_build": "288271775a95193fd399ac203d6635f90a989f6846cf09bf3c9844e1b38e8af0",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "highspy": "1.10.0",
+        "scipy": "1.15.3"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [],
+      "historical_hosted_evidence": [],
+      "current_v71_hosted_evidence": null,
+      "join_state": "crosswalk_review_open"
+    },
+    {
+      "profile": "base",
+      "case": "wavelets",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_linux_cpu.py",
+        "git_blob_sha1": "a9b74f42da4dac0622629972c12086c723a3c7e3",
+        "line": 15
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification.jsonl",
+        "git_blob_sha1": "c292fbb73aa3d101340d8d055e492355dabeb0f8",
+        "line": 5,
+        "profile_runtime_build": "288271775a95193fd399ac203d6635f90a989f6846cf09bf3c9844e1b38e8af0",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "pywavelets": "1.8.0"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [],
+      "historical_hosted_evidence": [],
+      "current_v71_hosted_evidence": null,
+      "join_state": "crosswalk_review_open"
+    },
+    {
+      "profile": "base",
+      "case": "hdf5",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_linux_cpu.py",
+        "git_blob_sha1": "a9b74f42da4dac0622629972c12086c723a3c7e3",
+        "line": 16
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification.jsonl",
+        "git_blob_sha1": "c292fbb73aa3d101340d8d055e492355dabeb0f8",
+        "line": 6,
+        "profile_runtime_build": "288271775a95193fd399ac203d6635f90a989f6846cf09bf3c9844e1b38e8af0",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "h5py": "3.13.0"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [],
+      "historical_hosted_evidence": [],
+      "current_v71_hosted_evidence": null,
+      "join_state": "crosswalk_review_open"
+    },
+    {
+      "profile": "base",
+      "case": "jax",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_linux_cpu.py",
+        "git_blob_sha1": "a9b74f42da4dac0622629972c12086c723a3c7e3",
+        "line": 17
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification.jsonl",
+        "git_blob_sha1": "c292fbb73aa3d101340d8d055e492355dabeb0f8",
+        "line": 7,
+        "profile_runtime_build": "288271775a95193fd399ac203d6635f90a989f6846cf09bf3c9844e1b38e8af0",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "jax": "0.5.3",
+        "jaxlib": "0.5.3"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [],
+      "historical_hosted_evidence": [],
+      "current_v71_hosted_evidence": null,
+      "join_state": "crosswalk_review_open"
+    },
+    {
+      "profile": "base",
+      "case": "torch",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_linux_cpu.py",
+        "git_blob_sha1": "a9b74f42da4dac0622629972c12086c723a3c7e3",
+        "line": 18
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification.jsonl",
+        "git_blob_sha1": "c292fbb73aa3d101340d8d055e492355dabeb0f8",
+        "line": 8,
+        "profile_runtime_build": "288271775a95193fd399ac203d6635f90a989f6846cf09bf3c9844e1b38e8af0",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "torch": "2.7.1+cpu"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [],
+      "historical_hosted_evidence": [],
+      "current_v71_hosted_evidence": null,
+      "join_state": "crosswalk_review_open"
+    },
+    {
+      "profile": "base",
+      "case": "arrow-polars-duckdb",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_linux_cpu.py",
+        "git_blob_sha1": "a9b74f42da4dac0622629972c12086c723a3c7e3",
+        "line": 19
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification.jsonl",
+        "git_blob_sha1": "c292fbb73aa3d101340d8d055e492355dabeb0f8",
+        "line": 9,
+        "profile_runtime_build": "288271775a95193fd399ac203d6635f90a989f6846cf09bf3c9844e1b38e8af0",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "pyarrow": "20.0.0",
+        "polars": "1.30.0",
+        "duckdb": "1.3.0"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [],
+      "historical_hosted_evidence": [],
+      "current_v71_hosted_evidence": null,
+      "join_state": "crosswalk_review_open"
+    },
+    {
+      "profile": "base",
+      "case": "scikit-image",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_linux_cpu.py",
+        "git_blob_sha1": "a9b74f42da4dac0622629972c12086c723a3c7e3",
+        "line": 20
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification.jsonl",
+        "git_blob_sha1": "c292fbb73aa3d101340d8d055e492355dabeb0f8",
+        "line": 10,
+        "profile_runtime_build": "288271775a95193fd399ac203d6635f90a989f6846cf09bf3c9844e1b38e8af0",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "scikit-image": "0.25.2"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [],
+      "historical_hosted_evidence": [],
+      "current_v71_hosted_evidence": null,
+      "join_state": "crosswalk_review_open"
+    },
+    {
+      "profile": "base",
+      "case": "sklearn",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_linux_cpu.py",
+        "git_blob_sha1": "a9b74f42da4dac0622629972c12086c723a3c7e3",
+        "line": 21
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification.jsonl",
+        "git_blob_sha1": "c292fbb73aa3d101340d8d055e492355dabeb0f8",
+        "line": 11,
+        "profile_runtime_build": "288271775a95193fd399ac203d6635f90a989f6846cf09bf3c9844e1b38e8af0",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "scikit-learn": "1.6.1"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [
+        {
+          "kind": "same_fixed_inputs_and_public_api_target_version_real_wasi",
+          "main_commit": "30cf6fb154bb734a7587e5e155e3683c0fd720cc",
+          "sources": [
+            {
+              "path": "docs/lx-offline/sklearn-161/CLASSICAL.md",
+              "git_blob_sha1": "c7eea518d5ef6fac2d1586ddce09e42040f2dc2a"
+            },
+            {
+              "path": "docs/lx-offline/sklearn-161/kmeans-receipt/terminal.json",
+              "git_blob_sha1": "62034509afd38893687f7623dc2c7b1e0b319893"
+            }
+          ],
+          "notes": "Official scikit-learn 1.6.1 fixed 4-point KMeans, original initial centers, seed 3; scope limited to reviewed Lloyd port."
+        }
+      ],
+      "historical_hosted_evidence": [
+        {
+          "catalog_commit": "ef673b7a5298699e452f434823231b21d6b450c5",
+          "catalog_path": "sites/l1/examples/catalog-v70-38.json",
+          "fixture": "scipy-four-point-kmeans",
+          "relation": "old_input_scipy_not_sklearn_api",
+          "site_version": 70,
+          "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+          "observed_terminal_success": true,
+          "observed_stop": true,
+          "historical_same_attempt": true
+        }
+      ],
+      "current_v71_hosted_evidence": null,
+      "join_state": "partial_or_offline_link_reviewed"
+    },
+    {
+      "profile": "base",
+      "case": "sympy",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_linux_cpu.py",
+        "git_blob_sha1": "a9b74f42da4dac0622629972c12086c723a3c7e3",
+        "line": 22
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification.jsonl",
+        "git_blob_sha1": "c292fbb73aa3d101340d8d055e492355dabeb0f8",
+        "line": 12,
+        "profile_runtime_build": "288271775a95193fd399ac203d6635f90a989f6846cf09bf3c9844e1b38e8af0",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "sympy": "1.14.0"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [
+        {
+          "kind": "same_fixed_inputs_and_public_api_target_version_real_wasi",
+          "location": "isolated_team_workspace_not_merged_on_snapshot",
+          "sha256": "6c20a0514f92ef20c883fcbe799a15df62bb5e04a3c9272c3881952b47df2f92",
+          "verified_read_saved_guest_count": 0,
+          "notes": "Original SymPy 1.14.0 integral x*x over [0,1] = exact 1/3; source v71 mock bucket + metered WASI donor; 1 guest; separate readback after simulated expiry; not live R2 or current deployed runtime."
+        }
+      ],
+      "historical_hosted_evidence": [],
+      "current_v71_hosted_evidence": null,
+      "join_state": "partial_or_offline_link_reviewed"
+    },
+    {
+      "profile": "base",
+      "case": "optuna",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_linux_cpu.py",
+        "git_blob_sha1": "a9b74f42da4dac0622629972c12086c723a3c7e3",
+        "line": 23
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification.jsonl",
+        "git_blob_sha1": "c292fbb73aa3d101340d8d055e492355dabeb0f8",
+        "line": 13,
+        "profile_runtime_build": "288271775a95193fd399ac203d6635f90a989f6846cf09bf3c9844e1b38e8af0",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "optuna": "4.3.0"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [],
+      "historical_hosted_evidence": [],
+      "current_v71_hosted_evidence": null,
+      "join_state": "crosswalk_review_open"
+    },
+    {
+      "profile": "base",
+      "case": "xgboost",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_linux_cpu.py",
+        "git_blob_sha1": "a9b74f42da4dac0622629972c12086c723a3c7e3",
+        "line": 24
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification.jsonl",
+        "git_blob_sha1": "c292fbb73aa3d101340d8d055e492355dabeb0f8",
+        "line": 14,
+        "profile_runtime_build": "288271775a95193fd399ac203d6635f90a989f6846cf09bf3c9844e1b38e8af0",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "xgboost-cpu": "3.0.2"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [],
+      "historical_hosted_evidence": [],
+      "current_v71_hosted_evidence": null,
+      "join_state": "crosswalk_review_open"
+    },
+    {
+      "profile": "base",
+      "case": "lightgbm",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_linux_cpu.py",
+        "git_blob_sha1": "a9b74f42da4dac0622629972c12086c723a3c7e3",
+        "line": 25
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification.jsonl",
+        "git_blob_sha1": "c292fbb73aa3d101340d8d055e492355dabeb0f8",
+        "line": 15,
+        "profile_runtime_build": "288271775a95193fd399ac203d6635f90a989f6846cf09bf3c9844e1b38e8af0",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "lightgbm": "4.6.0"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [],
+      "historical_hosted_evidence": [],
+      "current_v71_hosted_evidence": null,
+      "join_state": "crosswalk_review_open"
+    },
+    {
+      "profile": "base",
+      "case": "namespace-readonly-input",
+      "kind": "historical_non_science_regression",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_linux_cpu.py",
+        "git_blob_sha1": "a9b74f42da4dac0622629972c12086c723a3c7e3",
+        "line": 26
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification.jsonl",
+        "git_blob_sha1": "c292fbb73aa3d101340d8d055e492355dabeb0f8",
+        "line": 16,
+        "profile_runtime_build": "288271775a95193fd399ac203d6635f90a989f6846cf09bf3c9844e1b38e8af0",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {},
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [],
+      "historical_hosted_evidence": [],
+      "current_v71_hosted_evidence": null,
+      "join_state": "track_without_science_credit"
+    },
+    {
+      "profile": "base",
+      "case": "scratch-isolated",
+      "kind": "historical_non_science_regression",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_linux_cpu.py",
+        "git_blob_sha1": "a9b74f42da4dac0622629972c12086c723a3c7e3",
+        "line": 27
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification.jsonl",
+        "git_blob_sha1": "c292fbb73aa3d101340d8d055e492355dabeb0f8",
+        "line": 17,
+        "profile_runtime_build": "288271775a95193fd399ac203d6635f90a989f6846cf09bf3c9844e1b38e8af0",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {},
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [],
+      "historical_hosted_evidence": [],
+      "current_v71_hosted_evidence": null,
+      "join_state": "track_without_science_credit"
+    },
+    {
+      "profile": "base",
+      "case": "expected-failure",
+      "kind": "historical_non_science_regression",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_linux_cpu.py",
+        "git_blob_sha1": "a9b74f42da4dac0622629972c12086c723a3c7e3",
+        "line": 28
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification.jsonl",
+        "git_blob_sha1": "c292fbb73aa3d101340d8d055e492355dabeb0f8",
+        "line": 18,
+        "profile_runtime_build": "288271775a95193fd399ac203d6635f90a989f6846cf09bf3c9844e1b38e8af0",
+        "expected_state": "failed",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {},
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [],
+      "historical_hosted_evidence": [],
+      "current_v71_hosted_evidence": null,
+      "join_state": "track_without_science_credit"
+    },
+    {
+      "profile": "science-plus",
+      "case": "pymc-arviz",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_science_plus.py",
+        "git_blob_sha1": "6bf5176728ef3ac365fd2200b2750fab53f7b91a",
+        "line": 14
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification-science-plus.jsonl",
+        "git_blob_sha1": "530d3c9f0f3a0b0f8fd2e8f59c4e583896f47c0c",
+        "line": 2,
+        "profile_runtime_build": "6bc000a9a111ee267518ebb90f2ecaa1da19998fd6f7313ed8a271e6d8e7bc5e",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "pymc": "5.23.0",
+        "arviz": "0.21.0",
+        "pytensor": "2.31.7"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [],
+      "historical_hosted_evidence": [],
+      "current_v71_hosted_evidence": null,
+      "join_state": "crosswalk_review_open"
+    },
+    {
+      "profile": "science-plus",
+      "case": "numpyro",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_science_plus.py",
+        "git_blob_sha1": "6bf5176728ef3ac365fd2200b2750fab53f7b91a",
+        "line": 15
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification-science-plus.jsonl",
+        "git_blob_sha1": "530d3c9f0f3a0b0f8fd2e8f59c4e583896f47c0c",
+        "line": 3,
+        "profile_runtime_build": "6bc000a9a111ee267518ebb90f2ecaa1da19998fd6f7313ed8a271e6d8e7bc5e",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "numpyro": "0.18.0",
+        "jax": "0.5.3",
+        "jaxlib": "0.5.3"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [],
+      "historical_hosted_evidence": [],
+      "current_v71_hosted_evidence": null,
+      "join_state": "crosswalk_review_open"
+    },
+    {
+      "profile": "science-plus",
+      "case": "qutip",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_science_plus.py",
+        "git_blob_sha1": "6bf5176728ef3ac365fd2200b2750fab53f7b91a",
+        "line": 16
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification-science-plus.jsonl",
+        "git_blob_sha1": "530d3c9f0f3a0b0f8fd2e8f59c4e583896f47c0c",
+        "line": 4,
+        "profile_runtime_build": "6bc000a9a111ee267518ebb90f2ecaa1da19998fd6f7313ed8a271e6d8e7bc5e",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "qutip": "5.2.0",
+        "scipy": "1.15.3"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [
+        {
+          "kind": "same_fixed_inputs_and_public_api_target_version_real_wasi",
+          "main_commit": "30cf6fb154bb734a7587e5e155e3683c0fd720cc",
+          "sources": [
+            {
+              "path": "docs/lx-offline/qutip-public-sesolve/README.md",
+              "git_blob_sha1": "5734f4939f0740a0bdfd1885ab9e5ee5b40315fa"
+            },
+            {
+              "path": "docs/lx-offline/qutip-public-sesolve/receipt-pass.json",
+              "git_blob_sha1": "00771396a22434fa1212e7726124602f2eb4aef2"
+            }
+          ],
+          "notes": "QuTiP 5.2.0 Qobj + two-state public sesolve; changed surrounding dependency build; standalone archive does not certify normal Site readback."
+        }
+      ],
+      "historical_hosted_evidence": [],
+      "current_v71_hosted_evidence": null,
+      "join_state": "partial_or_offline_link_reviewed"
+    },
+    {
+      "profile": "science-plus",
+      "case": "ase",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_science_plus.py",
+        "git_blob_sha1": "6bf5176728ef3ac365fd2200b2750fab53f7b91a",
+        "line": 17
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification-science-plus.jsonl",
+        "git_blob_sha1": "530d3c9f0f3a0b0f8fd2e8f59c4e583896f47c0c",
+        "line": 5,
+        "profile_runtime_build": "6bc000a9a111ee267518ebb90f2ecaa1da19998fd6f7313ed8a271e6d8e7bc5e",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "ase": "3.25.0"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [
+        {
+          "kind": "related_operation_different_input_real_wasi",
+          "main_commit": "30cf6fb154bb734a7587e5e155e3683c0fd720cc",
+          "sources": [
+            {
+              "path": "docs/lx-offline/ase-copper-emt-project/README.md",
+              "git_blob_sha1": "e1f2f16ea35ad9f120984f3ae96ad6ea20bd44f3"
+            },
+            {
+              "path": "docs/lx-offline/ase-copper-emt-project/journal/terminal.json",
+              "git_blob_sha1": "572231f8c00a2f8b2be4912ff14255033f262536"
+            }
+          ],
+          "notes": "Offline primitive Cu cells a=3.55 and 3.72, not legacy cubic a=3.6; exact legacy cubic separately in historical hosted catalog."
+        }
+      ],
+      "historical_hosted_evidence": [
+        {
+          "catalog_commit": "ef673b7a5298699e452f434823231b21d6b450c5",
+          "catalog_path": "sites/l1/examples/catalog-v70-38.json",
+          "fixture": "ase-325-cu-fcc-emt",
+          "relation": "old_same_fixture_primary_api_version_archived_v70_only",
+          "site_version": 70,
+          "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+          "observed_terminal_success": true,
+          "observed_stop": true,
+          "historical_same_attempt": true
+        }
+      ],
+      "current_v71_hosted_evidence": null,
+      "join_state": "partial_or_offline_link_reviewed"
+    },
+    {
+      "profile": "science-plus",
+      "case": "pyscf",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_science_plus.py",
+        "git_blob_sha1": "6bf5176728ef3ac365fd2200b2750fab53f7b91a",
+        "line": 18
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification-science-plus.jsonl",
+        "git_blob_sha1": "530d3c9f0f3a0b0f8fd2e8f59c4e583896f47c0c",
+        "line": 6,
+        "profile_runtime_build": "6bc000a9a111ee267518ebb90f2ecaa1da19998fd6f7313ed8a271e6d8e7bc5e",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "pyscf": "2.8.0"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [],
+      "historical_hosted_evidence": [
+        {
+          "catalog_commit": "ef673b7a5298699e452f434823231b21d6b450c5",
+          "catalog_path": "sites/l1/examples/catalog-v70-38.json",
+          "fixture": "neutral-h2-sto3g-rhf",
+          "relation": "old_geometry_no_pyscf_api",
+          "site_version": 70,
+          "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+          "observed_terminal_success": true,
+          "observed_stop": null,
+          "historical_same_attempt": true
+        }
+      ],
+      "current_v71_hosted_evidence": null,
+      "join_state": "partial_or_offline_link_reviewed"
+    },
+    {
+      "profile": "science-plus",
+      "case": "shapely-pyproj",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_science_plus.py",
+        "git_blob_sha1": "6bf5176728ef3ac365fd2200b2750fab53f7b91a",
+        "line": 19
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification-science-plus.jsonl",
+        "git_blob_sha1": "530d3c9f0f3a0b0f8fd2e8f59c4e583896f47c0c",
+        "line": 7,
+        "profile_runtime_build": "6bc000a9a111ee267518ebb90f2ecaa1da19998fd6f7313ed8a271e6d8e7bc5e",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "shapely": "2.1.1",
+        "pyproj": "3.7.1"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [],
+      "historical_hosted_evidence": [],
+      "current_v71_hosted_evidence": null,
+      "join_state": "crosswalk_review_open"
+    },
+    {
+      "profile": "science-plus",
+      "case": "zarr",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_science_plus.py",
+        "git_blob_sha1": "6bf5176728ef3ac365fd2200b2750fab53f7b91a",
+        "line": 20
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification-science-plus.jsonl",
+        "git_blob_sha1": "530d3c9f0f3a0b0f8fd2e8f59c4e583896f47c0c",
+        "line": 8,
+        "profile_runtime_build": "6bc000a9a111ee267518ebb90f2ecaa1da19998fd6f7313ed8a271e6d8e7bc5e",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "zarr": "3.0.8"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [],
+      "historical_hosted_evidence": [],
+      "current_v71_hosted_evidence": null,
+      "join_state": "crosswalk_review_open"
+    },
+    {
+      "profile": "science-plus",
+      "case": "base-regression",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_science_plus.py",
+        "git_blob_sha1": "6bf5176728ef3ac365fd2200b2750fab53f7b91a",
+        "line": 21
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification-science-plus.jsonl",
+        "git_blob_sha1": "530d3c9f0f3a0b0f8fd2e8f59c4e583896f47c0c",
+        "line": 9,
+        "profile_runtime_build": "6bc000a9a111ee267518ebb90f2ecaa1da19998fd6f7313ed8a271e6d8e7bc5e",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "numpy": "2.2.6",
+        "torch": "2.7.1+cpu",
+        "jax": "0.5.3",
+        "cvxpy": "1.6.5",
+        "pyarrow": "20.0.0",
+        "duckdb": "1.3.0"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [],
+      "historical_hosted_evidence": [],
+      "current_v71_hosted_evidence": null,
+      "join_state": "crosswalk_review_open"
+    },
+    {
+      "profile": "science-plus",
+      "case": "portable-materials",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_science_plus.py",
+        "git_blob_sha1": "6bf5176728ef3ac365fd2200b2750fab53f7b91a",
+        "line": 75
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification-science-plus.jsonl",
+        "git_blob_sha1": "530d3c9f0f3a0b0f8fd2e8f59c4e583896f47c0c",
+        "line": 10,
+        "profile_runtime_build": "6bc000a9a111ee267518ebb90f2ecaa1da19998fd6f7313ed8a271e6d8e7bc5e",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "ase": "3.25.0",
+        "pyscf": "2.8.0"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [],
+      "historical_hosted_evidence": [],
+      "current_v71_hosted_evidence": null,
+      "join_state": "crosswalk_review_open"
+    },
+    {
+      "profile": "engineering",
+      "case": "poisson-fem",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_engineering.py",
+        "git_blob_sha1": "9dcc95172a91a5078c9d941d3acd489f8278524e",
+        "line": 37
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification-engineering.jsonl",
+        "git_blob_sha1": "523222ede9989ac0f61447fb0c0fbe9deea76080",
+        "line": 2,
+        "profile_runtime_build": "9a47052e3a499727df7d357fa0640141783bef7ecd82a08d653f46aacecb7e55",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "scikit-fem": "11.0.0",
+        "scipy": "1.15.3"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [],
+      "historical_hosted_evidence": [
+        {
+          "catalog_commit": "ef673b7a5298699e452f434823231b21d6b450c5",
+          "catalog_path": "sites/l1/examples/catalog-v70-38.json",
+          "fixture": "scikit-fem-11-poisson",
+          "relation": "only_289_dof_subcase_of_old_81_289_1089",
+          "site_version": 70,
+          "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+          "observed_terminal_success": true,
+          "observed_stop": true,
+          "historical_same_attempt": true
+        }
+      ],
+      "current_v71_hosted_evidence": null,
+      "join_state": "partial_or_offline_link_reviewed"
+    },
+    {
+      "profile": "engineering",
+      "case": "meshio",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_engineering.py",
+        "git_blob_sha1": "9dcc95172a91a5078c9d941d3acd489f8278524e",
+        "line": 38
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification-engineering.jsonl",
+        "git_blob_sha1": "523222ede9989ac0f61447fb0c0fbe9deea76080",
+        "line": 3,
+        "profile_runtime_build": "9a47052e3a499727df7d357fa0640141783bef7ecd82a08d653f46aacecb7e55",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "meshio": "5.3.5"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [
+        {
+          "kind": "same_fixed_values_and_public_operations_changed_io_real_wasi",
+          "main_commit": "30cf6fb154bb734a7587e5e155e3683c0fd720cc",
+          "sources": [
+            {
+              "path": "docs/lx-offline/meshio-vtu/README.md",
+              "git_blob_sha1": "368e0ae757e0f8b469c13961e011da574324d479"
+            },
+            {
+              "path": "docs/lx-offline/meshio-vtu/terminal.json",
+              "git_blob_sha1": "dee38fa9b62270ac0d8de424c4cad28ffffb7c29"
+            }
+          ],
+          "notes": "Original 3 vertices, 1 triangle and temperatures; in-memory stream instead of Linux scratch, typed binary integer-width difference; not official result retention."
+        }
+      ],
+      "historical_hosted_evidence": [],
+      "current_v71_hosted_evidence": null,
+      "join_state": "partial_or_offline_link_reviewed"
+    },
+    {
+      "profile": "engineering",
+      "case": "pyamg",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_engineering.py",
+        "git_blob_sha1": "9dcc95172a91a5078c9d941d3acd489f8278524e",
+        "line": 48
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification-engineering.jsonl",
+        "git_blob_sha1": "523222ede9989ac0f61447fb0c0fbe9deea76080",
+        "line": 4,
+        "profile_runtime_build": "9a47052e3a499727df7d357fa0640141783bef7ecd82a08d653f46aacecb7e55",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "pyamg": "5.3.0"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [],
+      "historical_hosted_evidence": [],
+      "current_v71_hosted_evidence": null,
+      "join_state": "crosswalk_review_open"
+    },
+    {
+      "profile": "engineering",
+      "case": "control",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_engineering.py",
+        "git_blob_sha1": "9dcc95172a91a5078c9d941d3acd489f8278524e",
+        "line": 57
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification-engineering.jsonl",
+        "git_blob_sha1": "523222ede9989ac0f61447fb0c0fbe9deea76080",
+        "line": 5,
+        "profile_runtime_build": "9a47052e3a499727df7d357fa0640141783bef7ecd82a08d653f46aacecb7e55",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "control": "0.10.2"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [],
+      "historical_hosted_evidence": [],
+      "current_v71_hosted_evidence": null,
+      "join_state": "crosswalk_review_open"
+    },
+    {
+      "profile": "engineering",
+      "case": "gmpy2",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_engineering.py",
+        "git_blob_sha1": "9dcc95172a91a5078c9d941d3acd489f8278524e",
+        "line": 63
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification-engineering.jsonl",
+        "git_blob_sha1": "523222ede9989ac0f61447fb0c0fbe9deea76080",
+        "line": 6,
+        "profile_runtime_build": "9a47052e3a499727df7d357fa0640141783bef7ecd82a08d653f46aacecb7e55",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "gmpy2": "2.2.1"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [],
+      "historical_hosted_evidence": [],
+      "current_v71_hosted_evidence": null,
+      "join_state": "crosswalk_review_open"
+    },
+    {
+      "profile": "engineering",
+      "case": "python-flint",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_engineering.py",
+        "git_blob_sha1": "9dcc95172a91a5078c9d941d3acd489f8278524e",
+        "line": 70
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification-engineering.jsonl",
+        "git_blob_sha1": "523222ede9989ac0f61447fb0c0fbe9deea76080",
+        "line": 7,
+        "profile_runtime_build": "9a47052e3a499727df7d357fa0640141783bef7ecd82a08d653f46aacecb7e55",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "python-flint": "0.7.1"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [],
+      "historical_hosted_evidence": [],
+      "current_v71_hosted_evidence": null,
+      "join_state": "crosswalk_review_open"
+    },
+    {
+      "profile": "engineering",
+      "case": "netcdf",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_engineering.py",
+        "git_blob_sha1": "9dcc95172a91a5078c9d941d3acd489f8278524e",
+        "line": 77
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification-engineering.jsonl",
+        "git_blob_sha1": "523222ede9989ac0f61447fb0c0fbe9deea76080",
+        "line": 8,
+        "profile_runtime_build": "9a47052e3a499727df7d357fa0640141783bef7ecd82a08d653f46aacecb7e55",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "netcdf4": "1.7.2"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [],
+      "historical_hosted_evidence": [],
+      "current_v71_hosted_evidence": null,
+      "join_state": "crosswalk_review_open"
+    },
+    {
+      "profile": "engineering",
+      "case": "rasterio",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_engineering.py",
+        "git_blob_sha1": "9dcc95172a91a5078c9d941d3acd489f8278524e",
+        "line": 87
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification-engineering.jsonl",
+        "git_blob_sha1": "523222ede9989ac0f61447fb0c0fbe9deea76080",
+        "line": 9,
+        "profile_runtime_build": "9a47052e3a499727df7d357fa0640141783bef7ecd82a08d653f46aacecb7e55",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "rasterio": "1.4.3"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [],
+      "historical_hosted_evidence": [
+        {
+          "catalog_commit": "ef673b7a5298699e452f434823231b21d6b450c5",
+          "catalog_path": "sites/l1/examples/catalog-v70-38.json",
+          "fixture": "official-affine-301-legacy-raster-center",
+          "relation": "affine_coordinate_subcase_no_rasterio_api",
+          "site_version": 70,
+          "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+          "observed_terminal_success": true,
+          "observed_stop": true,
+          "historical_same_attempt": true
+        }
+      ],
+      "current_v71_hosted_evidence": null,
+      "join_state": "partial_or_offline_link_reviewed"
+    },
+    {
+      "profile": "engineering",
+      "case": "statsmodels",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_engineering.py",
+        "git_blob_sha1": "9dcc95172a91a5078c9d941d3acd489f8278524e",
+        "line": 98
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification-engineering.jsonl",
+        "git_blob_sha1": "523222ede9989ac0f61447fb0c0fbe9deea76080",
+        "line": 10,
+        "profile_runtime_build": "9a47052e3a499727df7d357fa0640141783bef7ecd82a08d653f46aacecb7e55",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "statsmodels": "0.14.5"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [],
+      "historical_hosted_evidence": [],
+      "current_v71_hosted_evidence": null,
+      "join_state": "crosswalk_review_open"
+    },
+    {
+      "profile": "engineering",
+      "case": "salib",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_engineering.py",
+        "git_blob_sha1": "9dcc95172a91a5078c9d941d3acd489f8278524e",
+        "line": 104
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification-engineering.jsonl",
+        "git_blob_sha1": "523222ede9989ac0f61447fb0c0fbe9deea76080",
+        "line": 11,
+        "profile_runtime_build": "9a47052e3a499727df7d357fa0640141783bef7ecd82a08d653f46aacecb7e55",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "salib": "1.5.1"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [],
+      "historical_hosted_evidence": [],
+      "current_v71_hosted_evidence": null,
+      "join_state": "crosswalk_review_open"
+    },
+    {
+      "profile": "engineering",
+      "case": "dask",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_engineering.py",
+        "git_blob_sha1": "9dcc95172a91a5078c9d941d3acd489f8278524e",
+        "line": 114
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification-engineering.jsonl",
+        "git_blob_sha1": "523222ede9989ac0f61447fb0c0fbe9deea76080",
+        "line": 12,
+        "profile_runtime_build": "9a47052e3a499727df7d357fa0640141783bef7ecd82a08d653f46aacecb7e55",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "dask": "2025.5.1"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [],
+      "historical_hosted_evidence": [],
+      "current_v71_hosted_evidence": null,
+      "join_state": "crosswalk_review_open"
+    },
+    {
+      "profile": "engineering",
+      "case": "portable-fem",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_engineering.py",
+        "git_blob_sha1": "9dcc95172a91a5078c9d941d3acd489f8278524e",
+        "line": 211
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification-engineering.jsonl",
+        "git_blob_sha1": "523222ede9989ac0f61447fb0c0fbe9deea76080",
+        "line": 13,
+        "profile_runtime_build": "9a47052e3a499727df7d357fa0640141783bef7ecd82a08d653f46aacecb7e55",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "scikit-fem": "11.0.0",
+        "scipy": "1.15.3",
+        "meshio": "5.3.5"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [
+        {
+          "kind": "same_pinned_configuration_and_solver_changed_output_transport_real_wasi",
+          "main_commit": "30cf6fb154bb734a7587e5e155e3683c0fd720cc",
+          "sources": [
+            {
+              "path": "docs/lx-offline/skfem-poisson-vtu/README.md",
+              "git_blob_sha1": "88445c6366153802e2d12742c8cb1713cb6ed3d5"
+            },
+            {
+              "path": "docs/lx-offline/skfem-poisson-vtu/receipts/terminal.json",
+              "git_blob_sha1": "23de43cec2a916a5273ba28e6594e987306fb905"
+            }
+          ],
+          "notes": "Original 81-DOF portable configuration, 128 triangles and compressed VTU; bounded stdout changed from named-file export; no hosted session."
+        }
+      ],
+      "historical_hosted_evidence": [],
+      "current_v71_hosted_evidence": null,
+      "join_state": "partial_or_offline_link_reviewed"
+    },
+    {
+      "profile": "analysis",
+      "case": "shap-tree",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_analysis.py",
+        "git_blob_sha1": "146996dc6182cc8be8ee766ba272413407a0038f",
+        "line": 19
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification-analysis.jsonl",
+        "git_blob_sha1": "eee7e382e426ee77541218069ba017ba272c49b3",
+        "line": 2,
+        "profile_runtime_build": "cfbe46f3e70adeb3ec887d3cc9799aaf62e08e2d34b1eeaeaef00542e3c9bd06",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "shap": "0.47.2",
+        "scikit-learn": "1.6.1"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [],
+      "historical_hosted_evidence": [],
+      "current_v71_hosted_evidence": null,
+      "join_state": "crosswalk_review_open"
+    },
+    {
+      "profile": "analysis",
+      "case": "hdbscan",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_analysis.py",
+        "git_blob_sha1": "146996dc6182cc8be8ee766ba272413407a0038f",
+        "line": 30
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification-analysis.jsonl",
+        "git_blob_sha1": "eee7e382e426ee77541218069ba017ba272c49b3",
+        "line": 3,
+        "profile_runtime_build": "cfbe46f3e70adeb3ec887d3cc9799aaf62e08e2d34b1eeaeaef00542e3c9bd06",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "hdbscan": "0.8.40"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [],
+      "historical_hosted_evidence": [
+        {
+          "catalog_commit": "ef673b7a5298699e452f434823231b21d6b450c5",
+          "catalog_path": "sites/l1/examples/catalog-v70-38.json",
+          "fixture": "bounded-hdbscan-small",
+          "relation": "old_input_alternate_implementation",
+          "site_version": 70,
+          "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+          "observed_terminal_success": true,
+          "observed_stop": null,
+          "historical_same_attempt": true
+        }
+      ],
+      "current_v71_hosted_evidence": null,
+      "join_state": "partial_or_offline_link_reviewed"
+    },
+    {
+      "profile": "analysis",
+      "case": "umap-hdbscan",
+      "kind": "science",
+      "legacy_fixture": {
+        "path": "recovery/linux-cpu/verify_analysis.py",
+        "git_blob_sha1": "146996dc6182cc8be8ee766ba272413407a0038f",
+        "line": 40
+      },
+      "legacy_terminal": {
+        "path": "recovery/linux-cpu/verification-analysis.jsonl",
+        "git_blob_sha1": "eee7e382e426ee77541218069ba017ba272c49b3",
+        "line": 4,
+        "profile_runtime_build": "cfbe46f3e70adeb3ec887d3cc9799aaf62e08e2d34b1eeaeaef00542e3c9bd06",
+        "expected_state": "succeeded",
+        "stop_observed": true,
+        "legacy_reported_pass": true
+      },
+      "selected_legacy_distribution_versions": {
+        "umap-learn": "0.5.7",
+        "hdbscan": "0.8.40",
+        "scikit-learn": "1.6.1"
+      },
+      "primary_dependency_list_exhaustive": false,
+      "offline_workflow_evidence": [
+        {
+          "kind": "same_legacy_dataset_and_conditions_scoped_public_algorithms_real_wasi",
+          "main_commit": "30cf6fb154bb734a7587e5e155e3683c0fd720cc",
+          "sources": [
+            {
+              "path": "docs/lx-offline/umap-057/README.md",
+              "git_blob_sha1": "80fc1498be273c11e8fb2ffae4d85c60986193aa"
+            },
+            {
+              "path": "docs/lx-offline/umap-057/wasi-receipt/terminal.json",
+              "git_blob_sha1": "4d31f9a11b967502c4639179acfc5b40bf2eadc6"
+            }
+          ],
+          "notes": "UMAP 0.5.7 and HDBSCAN 0.8.40 operate on old 96×6 input, thresholds pass, non-bit-equivalent scoped serial path."
+        }
+      ],
+      "historical_hosted_evidence": [
+        {
+          "catalog_commit": "ef673b7a5298699e452f434823231b21d6b450c5",
+          "catalog_path": "sites/l1/examples/catalog-v70-38.json",
+          "fixture": "bounded-umap-hdbscan-pipeline",
+          "relation": "old_input_alternate_implementation",
+          "site_version": 70,
+          "runtime_build": "7ee6bae93b78e5ec4d94c942667564f0a4999235dc835d7adcc55ca6de77be84",
+          "observed_terminal_success": true,
+          "observed_stop": null,
+          "historical_same_attempt": true
+        }
+      ],
+      "current_v71_hosted_evidence": null,
+      "join_state": "partial_or_offline_link_reviewed"
+    }
+  ]
+}

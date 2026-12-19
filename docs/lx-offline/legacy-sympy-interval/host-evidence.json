@@ -1,0 +1,19 @@
+{
+  "elapsed_ms": 566.435,
+  "independent": {
+    "expected": "1/3",
+    "sympy": "1.14.0"
+  },
+  "project_bytes": 621,
+  "project_sha256": "18fd355471ba186572053eab8efae4fc321fa60c0cf75303b0e6f9d4393a55de",
+  "refused": 9,
+  "scope": "native SymPy; no WASI or hosted call",
+  "source_sha256": "3fd4455e291f77a181d0c618621924406274cecb735b47e4c878e55e3306661f",
+  "stdout": "{\"case\":\"sympy\",\"integral\":{\"denominator\":3,\"numerator\":1},\"schema\":1,\"sympy\":\"1.14.0\"}\n",
+  "stdout_sha256": "326c6639cc97e59e340af6183c39e91a55749f6384f8da667ade9a9e9979e9fd",
+  "source_case": {
+    "commit": "eb36f74e482edd41fbb5911754a28160037a12a3",
+    "path": "recovery/linux-cpu/verify_linux_cpu.py",
+    "case": "sympy"
+  }
+}
