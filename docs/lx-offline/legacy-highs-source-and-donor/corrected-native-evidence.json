@@ -1,0 +1,21 @@
+{
+  "certificate": {
+    "counter_cost": -10,
+    "counter_x": 10,
+    "highs_version": "1.10.0",
+    "interface": "independent-highspy-package",
+    "old_cost": 2,
+    "old_x": 2,
+    "second_cost": 3,
+    "second_x": [
+      3,
+      0
+    ]
+  },
+  "elapsed_ms": 410.1299180001661,
+  "negative_rejections": 4,
+  "output": "{\"case\":\"highs-old-and-counter\",\"interface\":\"independent-highspy-package\",\"negative_cost_counter\":{\"bounds\":[0.0,10.0],\"cost\":-1.0,\"objective\":-10.0,\"row_coefficient\":1.0,\"row_lower\":2.0,\"row_upper\":\"+inf\",\"version\":\"1.10.0\",\"x\":10.0},\"original_first\":{\"bounds\":[0.0,10.0],\"cost\":1.0,\"objective\":2.0,\"row_coefficient\":1.0,\"row_lower\":2.0,\"row_upper\":\"+inf\",\"version\":\"1.10.0\",\"x\":2.0},\"original_scipy\":{\"objective\":3.0,\"status\":0,\"success\":true,\"x\":[3.0,0.0]},\"platform\":\"linux\",\"schema\":1,\"scipy\":\"1.17.0\"}\n",
+  "scope": "native exact highspy, current host scipy, no production",
+  "state": "corrected-native-terminal",
+  "stdout_sha256": "4c8c5417a2745113b8c19d3b45dc0c358bd6fc94629f19a66fecc97c2192a10d"
+}

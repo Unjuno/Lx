@@ -57,3 +57,35 @@ basis of an import, diagnostic, alternate API, or mock-storage result.
   infrastructure check observes the original ValueError and terminal stop;
   a lower fuel limit stops before the exception. Neither result counts
   toward the 38 scientific workflows.
+
+## Named output, common native work, and additional crosswalk links
+
+- [Original meshio triangle as a named VTU](../legacy-meshio-named-vtu/README.md):
+  one real local guest used the original 5.3.5 VTU-only source profile and
+  the same old numerical inputs. An independent decoder checked all 17
+  scalars; the 955 bytes were read back from a mock store on the same job
+  before and after a simulated 24 hours. This upgrades local recovery
+  evidence for an existing case, not the number of original cases.
+- [Original HiGHS numeric conditions](../legacy-highs-source-and-donor/README.md):
+  original `highspy` 1.10.0 native and numeric equivalence with a different
+  SciPy-vendored 1.12.0 WASI interface. Model coefficients and upper bound
+  are read back, with an opposite-cost contrast that reaches the upper
+  bound. The earlier altered model is explicitly excluded, and the original
+  `highspy` interface and hosted recovery are not established on LX.
+- [Shared SciPy native build gates](../scipy-shared-native-gates/README.md):
+  a mixed local runtime ran six genuine special-function tests; seven
+  C/C++ inputs were generated but not target-compiled or linked. The 19
+  ndimage source pins are an inventory, not a usable extension.
+- [Tree SHAP offline](../sklearn-161/FOREST.md) uses the scoped genuine
+  scikit-learn 1.6.1 and SHAP 0.47.2 APIs and reproduces the original
+  attribution fixture on 16 of the 24 query rows. The independent checker,
+  not the guest, runs without SHAP. This was an existing distinct local pair.
+- [Standalone HDBSCAN](../sklearn-161/hdbscan-job/terminal.json) already has
+  saved local WASI evidence on the original seed-8 96×2 data: 3 clusters,
+  no noise, ARI 1. Its genuine 0.8.40 precomputed/generic route is not the
+  original default Euclidean Borůvka/KDTree path or the UMAP combination.
+- [ASE Cu fcc EMT fixed fixture](https://github.com/Unjuno/Lx/blob/ef673b7a5298699e452f434823231b21d6b450c5/sites/l1/examples/catalog-v70-38.json)
+  has a historical v70 four-atom acceptance record. The same 1,008,949-byte
+  closure was reconstructed from the official 3.25.0 wheel and all 76 files
+  checked by a local v71 source parser mock, with zero guests. The current
+  site's storage and job/result retrieval have not been proven.

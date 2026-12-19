@@ -1,0 +1,46 @@
+import fs from "node:fs";
+import {gunzipSync} from "node:zlib";
+import {createHash} from "node:crypto";
+import {pathToFileURL} from "node:url";
+import assert from "node:assert/strict";
+const [base,archive]=process.argv.slice(1);
+const h=b=>createHash("sha256").update(b).digest("hex");
+const wasm=fs.readFileSync(base+"/python315-metered.wasm");
+const zip=gunzipSync(fs.readFileSync(archive));
+assert.equal(h(wasm),"03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652");
+assert.equal(h(zip),"b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1");
+const {createWasiRunner}=await import(pathToFileURL(base+"/site-wasi-runtime.mjs"));
+const {archiveSpec}=await import(pathToFileURL(base+"/archive-spec.mjs"));
+const mockAssets=Object.fromEntries(Object.keys(archiveSpec.paths).map(k=>[k,[0,0]]));
+assert.equal(Object.keys(mockAssets).length,204);
+const code=`import json, numpy as np, scipy
+from scipy import special
+cases=[("stdtr",[1.0,1.0]),("stdtrit",[1.0,0.75]),("fdtr",[2.0,2.0,1.0]),("fdtri",[2.0,2.0,0.5]),("chdtr",[2.0,2.0]),("chdtrc",[2.0,2.0])]
+out=[]
+for n,x in cases:
+    f=getattr(special,n,None)
+    if f is None:
+        out.append({"kernel":n,"state":"not_exposed"})
+    else:
+        out.append({"kernel":n,"state":"computed","value":float(f(*x)),"native_ufunc":isinstance(f,np.ufunc)})
+print(json.dumps({"version":scipy.__version__,"observed":out},allow_nan=False,sort_keys=True))
+`;
+const expected=[["stdtr",.75,1e-14],["stdtrit",1,1e-8],["fdtr",.5,1e-14],["fdtri",1,1e-8],["chdtr",-Math.expm1(-1),1e-14],["chdtrc",Math.exp(-1),1e-14]];
+const t=performance.now();
+const run=createWasiRunner(new WebAssembly.Module(wasm),zip,new Uint8Array(),mockAssets);
+const r=run(code,{fuel:650000000});
+const final={source_sha256:h(Buffer.from(code)),wasm_sha256:h(wasm),local_decoded_zip_sha256:h(zip),loader_sha256:h(fs.readFileSync(base+"/site-wasi-runtime.mjs")),fuel_limit:650000000,
+   empty_plot_assets_for_nonplot_diagnostic:true,guest_starts:1,site_calls:0,lx_target_zip_used:false,elapsed_ms:performance.now()-t,result:r};
+if(r.exit_code===0&&!r.stderr&&!r.stdout_truncated){
+ const o=JSON.parse(r.stdout);
+ assert.equal(o.version,"1.18.1");assert.equal(o.observed.length,6);
+ const points=o.observed.map((d,i)=>{
+   const [expectedName,y,tol]=expected[i];
+   assert.equal(d.kernel,expectedName);
+   return {kernel:expectedName,passed:d.state==="computed"&&d.native_ufunc&&Number.isFinite(d.value)&&Math.abs(d.value-y)<tol,
+           error:d.state==="computed"?Math.abs(d.value-y):null};
+ });
+ final.independent_points=points;
+ final.passed=points.filter(z=>z.passed).length;
+}
+console.log(JSON.stringify(final));

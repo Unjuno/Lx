@@ -1,0 +1,91 @@
+{
+  "scope": "meshio 5.3.5 VTU-only profile, old fixed triangle once on local WASI; standard v71 source and mixed public ZIP; mock R2, not hosting/L1 runtime identity",
+  "start_sha256": "1d1bb82c4fd23f4b0a36887c0140b6ee17e6ae645f1b53ced3ceab29b4f6cb6a",
+  "pins": {
+    "project": "1d7fd6ccd0001d17ea8b10b33a8190d2702d70d300a950226c98dc20327a117a",
+    "metered": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652",
+    "stdlib": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+    "loader": "2bf406022e920be4e1ff72c6e8ae0edfd14808e1cba5fd07499b344ff575c880",
+    "worker": "570943835c17cf577b6be6a818dca82b9f8255cdc027fec1128763004d96d66c"
+  },
+  "request_id": "offline-fixed-vtu-triangle-a",
+  "state": "succeeded",
+  "exit_code": 0,
+  "stop_observed": true,
+  "attempt_id": "6bae9aa9f1834a7abe148e84c9461a02",
+  "job_id": "2c1d5263ee2a446eac0f8008b889b907",
+  "execution_manifest": {
+    "schema": "l1.execution/v1",
+    "runtime": "site-wasi-python",
+    "runtime_build": "local-development",
+    "request_fingerprint": "2e93ce418ad30f98bfe3deaa1eba45bbc469a585f5f1841b3108049996a9cba5",
+    "source_sha256": "2ded01bf77fae34f4461a4b7462dd4537b7e9197e4eb3454d624555ac6080725",
+    "source_bytes": 1878,
+    "file_versions": [],
+    "outputs": [
+      {
+        "name": "legacy_triangle_vtu",
+        "mime_type": "application/octet-stream",
+        "max_bytes": 4096
+      }
+    ],
+    "result_retention": "archived",
+    "project": {
+      "project_id": "1d7fd6ccd0001d17ea8b10b33a8190d2702d70d300a950226c98dc20327a117a",
+      "entry_module": "lx_fixed_triangle",
+      "argv": []
+    },
+    "python_version": "3.15.2",
+    "abi": "wasi_snapshot_preview1",
+    "limits": {
+      "fuel": 650000000,
+      "guest_linear_memory_bytes": 100663296,
+      "stdout_bytes": 4000,
+      "stderr_bytes": 2000
+    }
+  },
+  "stdout": "{\"artifact_bytes\":955,\"field_sum\":6.0,\"numpy_version\":\"2.5.4\",\"points\":3,\"sha256\":\"db4b592e1e0a1495488bf5cf146636ca281dd9480dc5b020432b4fd98cbe55bd\",\"triangles\":1}\n",
+  "stderr": "",
+  "fuel": 154926954,
+  "guest_ms": 1145.139,
+  "callbacks": 1,
+  "guests": 1,
+  "claims": 1,
+  "terminals": 1,
+  "archives": 1,
+  "receipt": {
+    "site": "L1",
+    "request_id": "offline-fixed-vtu-triangle-a",
+    "request_fingerprint": "2e93ce418ad30f98bfe3deaa1eba45bbc469a585f5f1841b3108049996a9cba5",
+    "job_id": "2c1d5263ee2a446eac0f8008b889b907",
+    "submitted_at": 1797660431164,
+    "state": "succeeded",
+    "dispatch": "not_requested",
+    "attempt_id": "6bae9aa9f1834a7abe148e84c9461a02",
+    "stop_observed": true
+  },
+  "named_output": {
+    "name": "legacy_triangle_vtu",
+    "dataset_id": "db4b592e1e0a1495488bf5cf146636ca281dd9480dc5b020432b4fd98cbe55bd",
+    "sha256": "db4b592e1e0a1495488bf5cf146636ca281dd9480dc5b020432b4fd98cbe55bd",
+    "bytes": 955,
+    "mime_type": "application/octet-stream"
+  },
+  "same_archived_result_after_24h": true,
+  "saved_fixture_base64": "PD94bWwgdmVyc2lvbj0iMS4wIj8+CjxWVEtGaWxlIHR5cGU9IlVuc3RydWN0dXJlZEdyaWQiIHZlcnNpb249IjAuMSIgYnl0ZV9vcmRlcj0iTGl0dGxlRW5kaWFuIiBjb21wcmVzc29yPSJ2dGtaTGliRGF0YUNvbXByZXNzb3IiPgo8IS0tVGhpcyBmaWxlIHdhcyBjcmVhdGVkIGJ5IG1lc2hpbyB2dW5rbm93bi0tPgo8VW5zdHJ1Y3R1cmVkR3JpZD4KPFBpZWNlIE51bWJlck9mUG9pbnRzPSIzIiBOdW1iZXJPZkNlbGxzPSIxIj4KPFBvaW50cz4KPERhdGFBcnJheSB0eXBlPSJGbG9hdDY0IiBOYW1lPSJQb2ludHMiIE51bWJlck9mQ29tcG9uZW50cz0iMyIgZm9ybWF0PSJiaW5hcnkiPgpBUUFBQUFDQUFBQklBQUFBRWdBQUFBPT1lSnhqWU1BSFB0ampsVWFTQndBOVZnSmYKPC9EYXRhQXJyYXk+CjwvUG9pbnRzPgo8Q2VsbHM+CjxEYXRhQXJyYXkgdHlwZT0iSW50NjQiIE5hbWU9ImNvbm5lY3Rpdml0eSIgZm9ybWF0PSJiaW5hcnkiPgpBUUFBQUFDQUFBQVlBQUFBRUFBQUFBPT1lSnhqWUlBQVJpak5CS1VCQURnQUJBPT0KPC9EYXRhQXJyYXk+CjxEYXRhQXJyYXkgdHlwZT0iSW50NjQiIE5hbWU9Im9mZnNldHMiIGZvcm1hdD0iYmluYXJ5Ij4KQVFBQUFBQ0FBQUFJQUFBQUN3QUFBQT09ZUp4alpvQUFBQUFnQUFRPQo8L0RhdGFBcnJheT4KPERhdGFBcnJheSB0eXBlPSJJbnQzMiIgTmFtZT0idHlwZXMiIGZvcm1hdD0iYmluYXJ5Ij4KQVFBQUFBQ0FBQUFFQUFBQURBQUFBQT09ZUp4alpXQmdBQUFBR0FBRwo8L0RhdGFBcnJheT4KPC9DZWxscz4KPFBvaW50RGF0YT4KPERhdGFBcnJheSB0eXBlPSJGbG9hdDY0IiBOYW1lPSJ0ZW1wZXJhdHVyZSIgZm9ybWF0PSJiaW5hcnkiPgpBUUFBQUFDQUFBQVlBQUFBRkFBQUFBPT1lSnhqWUFDQkQvWU1FT0FBb1RnY0FCZTNBYmc9CjwvRGF0YUFycmF5Pgo8L1BvaW50RGF0YT4KPC9QaWVjZT4KPC9VbnN0cnVjdHVyZWRHcmlkPgo8L1ZUS0ZpbGU+Cg==",
+  "binary_independent": {
+    "arrays": 5,
+    "bytes": 955,
+    "field_sum": 6,
+    "points": 3,
+    "scalars": 17,
+    "sha256": "db4b592e1e0a1495488bf5cf146636ca281dd9480dc5b020432b4fd98cbe55bd",
+    "triangles": 1
+  },
+  "ranges": [
+    955
+  ],
+  "actual_binary_reads": 2,
+  "mock_readback_writes": 0,
+  "external_calls": 0
+}
