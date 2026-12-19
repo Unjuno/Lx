@@ -1,0 +1,24 @@
+name: LX archive and saved readback
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/lx-archive-readback.yml'
+      - 'sites/l1/support/archive-readback/**'
+      - 'docs/lx-offline/saved-readback-audit/**'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - name: Test archive-only routing
+        run: node --test sites/l1/support/archive-readback/archive-readback.test.mjs
+      - name: Test saved transcript audit
+        run: python3 -IB docs/lx-offline/saved-readback-audit/test_check_saved_readback.py -v
