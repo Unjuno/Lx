@@ -121,6 +121,15 @@ jobs:
           TF2SS_SEALED_SOURCE="$scratch/scipy-source" python3 -SIB "$sidecar/test_candidate.py" -v
           python3 -SIB "$sidecar/candidate.py" build "$scratch/scipy-source" "$scratch/scipy-tf2ss.zip"
           timeout 30s node "$sidecar/run.mjs" "$scratch/v59" "$scratch/scipy-tf2ss.zip"
+          step=docs/lx-offline/science-ci/control-old-step
+          control_ref=abeb0e46a3d56c98b4534f73202a5a7ef5a0af87
+          git init --quiet "$scratch/control-source"
+          timeout 45s git -C "$scratch/control-source" fetch --no-tags --depth 1 https://github.com/python-control/python-control.git "$control_ref"
+          test "$(git -C "$scratch/control-source" rev-parse FETCH_HEAD)" = "$control_ref"
+          git -C "$scratch/control-source" -c advice.detachedHead=false checkout --quiet FETCH_HEAD -- LICENSE control
+          python3 -SIB "$step/test_prepare_control_ci.py" -v
+          python3 -SIB "$step/prepare_control_ci.py" "$scratch/control-source" "$scratch/control-project.zip"
+          timeout 30s node "$step/archived_control_ci.mjs" run "$scratch/control-project.zip" "$scratch/scipy-tf2ss.zip" "$scratch/v59" "$scratch/control-step-result"
           # ASE original Cu4: pinned public v59 compute + v68-derived local LXDIR test.
           ase=docs/lx-offline/science-ci/ase-directory
           curl --fail --silent --show-error --proto '=https' --max-time 25 --max-filesize 2951559 -o "$scratch/ase-3.25.0.whl" https://files.pythonhosted.org/packages/07/f5/007d993fcf3b051acb304d5402e0bd103fd20816b47dee9531bdbfb3aa0c/ase-3.25.0-py3-none-any.whl
