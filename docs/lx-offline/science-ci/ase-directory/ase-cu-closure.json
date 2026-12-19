@@ -1,0 +1,288 @@
+{
+  "files": {
+    "ase/__init__.py": {
+      "bytes": 400,
+      "sha256": "a6ff46b42d9e5820ea90a521f3fbfb103b6dea89233d70592ab6bf3a02da4f11"
+    },
+    "ase/atom.py": {
+      "bytes": 6663,
+      "sha256": "16470e36d8c8fc898d15b6e9acccea0cb6315bc5df3400cc0a3048f674515901"
+    },
+    "ase/atoms.py": {
+      "bytes": 73911,
+      "sha256": "b7a971563de496fac7f3c4ca85e764006c926bab88e19128ca541015754c03cc"
+    },
+    "ase/build/__init__.py": {
+      "bytes": 1761,
+      "sha256": "798ebd7de854375801d45f57556ef03fc0ed148e48e563240393ea7195c6abf8"
+    },
+    "ase/build/bulk.py": {
+      "bytes": 13368,
+      "sha256": "27a9fabc1d63fb7bb6a3824ea7dd819e01f908d474e443d1663efcf58e69bb89"
+    },
+    "ase/build/connected.py": {
+      "bytes": 2600,
+      "sha256": "c28c553dc05e88b78c9af824df5615bfdc54e0673f1e942754f3fe8f626151d0"
+    },
+    "ase/build/general_surface.py": {
+      "bytes": 3785,
+      "sha256": "4c62c32b1cc5235242ddead285340f80598accade54459778ea8695c801eaf8b"
+    },
+    "ase/build/molecule.py": {
+      "bytes": 9944,
+      "sha256": "1e531608a1758b0be83fc7e08d4bae41d9ebcb97bf2e275d5ef13dcbd5f2cea3"
+    },
+    "ase/build/niggli.py": {
+      "bytes": 5100,
+      "sha256": "ffc63ae719c34abe07568c5a32edfde61dd9c2a1c0870d3417a56546ed309f72"
+    },
+    "ase/build/ribbon.py": {
+      "bytes": 5825,
+      "sha256": "2263edeffca0fa0b9b49741ed1f00d47507cc5aeb2413c02430da82d367e9ac0"
+    },
+    "ase/build/root.py": {
+      "bytes": 7445,
+      "sha256": "142129cbd3ff0ad64cd8f2b57b5fbb6f3529451d3dc0ea8e61ebaf5f24677fd7"
+    },
+    "ase/build/rotate.py": {
+      "bytes": 3005,
+      "sha256": "c1b4bd66a4644c83bdfe3be009296c89ee2e89bdcddce77dbd8f9b0d52885cd2"
+    },
+    "ase/build/supercells.py": {
+      "bytes": 11069,
+      "sha256": "287812cb571e4ce7f120d25093f4dcf3a7c1ba49b3176ce819b6d6b0bd119857"
+    },
+    "ase/build/surface.py": {
+      "bytes": 19418,
+      "sha256": "b6108c75bafbd23c42980a4355fd22a510400c31759c30d67e1391fc67aff0ec"
+    },
+    "ase/build/tools.py": {
+      "bytes": 19999,
+      "sha256": "afb9cf35233092614dc1b23c01790973ea771652870d01d183a06f693d330701"
+    },
+    "ase/build/tube.py": {
+      "bytes": 4693,
+      "sha256": "917c3d564cb02017d307707854406e9c3487faa3fde85fbef62afcb98856cdaf"
+    },
+    "ase/calculators/__init__.py": {
+      "bytes": 64,
+      "sha256": "2ecec0691c16df0afcb1cdde47b4dc72ebec6d9178cf61a4ec7fc76aaa559005"
+    },
+    "ase/calculators/abc.py": {
+      "bytes": 3518,
+      "sha256": "8d90691277e90f077696d278d4534643a83b979133ef9bdb9750d59ad842b5b8"
+    },
+    "ase/calculators/calculator.py": {
+      "bytes": 38153,
+      "sha256": "cea32f0e95c9aa7ace5461a4ef1d50523534f6147003f71bf2b2908fdcfa97f0"
+    },
+    "ase/calculators/emt.py": {
+      "bytes": 13429,
+      "sha256": "b8384ffed58deb1182134a0e5088260b7118971488c35cdb6b29e51f6e604f9d"
+    },
+    "ase/calculators/names.py": {
+      "bytes": 1327,
+      "sha256": "f55c72517129beaa633b243625e3f9ba55de46c3cbf8a01a79a7d007f5fcf4b3"
+    },
+    "ase/calculators/singlepoint.py": {
+      "bytes": 8841,
+      "sha256": "71f9a82510bf23cd801e88bd7c99928633e64f8e6e360caa8e730ca9431e996a"
+    },
+    "ase/cell.py": {
+      "bytes": 13127,
+      "sha256": "eb47a75997b204002707073e90c9fc9db05efe73768083f78a749b12693f7e70"
+    },
+    "ase/collections/__init__.py": {
+      "bytes": 125,
+      "sha256": "8d0a4329714d72b651af188f33fa6bd13f3fde54d6e1c03a04afa5086369fcb7"
+    },
+    "ase/collections/collection.py": {
+      "bytes": 2467,
+      "sha256": "b31be19d66abe1e53ac563169488c12d84697302ae33ad14922a1ac16c828430"
+    },
+    "ase/config.py": {
+      "bytes": 4447,
+      "sha256": "1925fb30d38d22deecb1a4a6bb9a5d0aa9b01f2007a3a6cebc5fc2f648414a91"
+    },
+    "ase/constraints.py": {
+      "bytes": 90438,
+      "sha256": "15949cf9b2eadd72dd7294c8d0df0dea8f5eb5da7725e64c0d4a3d71fa7ec964"
+    },
+    "ase/data/__init__.py": {
+      "bytes": 21628,
+      "sha256": "4d90ca8ec7ea5b47e90a758a386d12410f079e3a6f7963a21e8072c5bcfa3321"
+    },
+    "ase/data/vdw.py": {
+      "bytes": 3032,
+      "sha256": "5944fa7e7d29c9bce30f3cb00eee0e93b74ed2c85f007539f4275c3b9152a403"
+    },
+    "ase/db/__init__.py": {
+      "bytes": 55,
+      "sha256": "06fbf6ad4178e0e12a32b3de01ed658848fab3d7ee175d4c363257721335741f"
+    },
+    "ase/db/core.py": {
+      "bytes": 23596,
+      "sha256": "65bd88e839527b4a1b4d7d97e6900bd80adecaffd784876612dea7897dfbc9c1"
+    },
+    "ase/db/row.py": {
+      "bytes": 10187,
+      "sha256": "1f23fa0d0dc9915c299903b2e8161b7c1d383998c5df82c7bf49f86f615edfbc"
+    },
+    "ase/dft/__init__.py": {
+      "bytes": 779,
+      "sha256": "35605de05e7ba9399fdc29bc9a1b9d7c87b559f603c8154225b11293bfc3d5df"
+    },
+    "ase/dft/dos.py": {
+      "bytes": 7805,
+      "sha256": "36be14e28828fa4e0ea72e4367fe5b696856b1a89bcf05150913bac4d95138b8"
+    },
+    "ase/dft/kpoints.py": {
+      "bytes": 36526,
+      "sha256": "a301bb9cd385ca232a504dcd86220f7c5d625729270d33f3d43fd61a55c1e6f7"
+    },
+    "ase/filters.py": {
+      "bytes": 32898,
+      "sha256": "f0d53428723144cada8b25a7435adcff08053b5b75646dbcc9200420ef6921fb"
+    },
+    "ase/formula.py": {
+      "bytes": 16781,
+      "sha256": "d92542dfca465ff85e1fdca981d48444a3c433e317a0e335dbe4063e28d7093a"
+    },
+    "ase/geometry/__init__.py": {
+      "bytes": 1095,
+      "sha256": "463238620249ccc1d84fa9d98c0966da9a156f7b42f5600fd66a3bfe97525bb7"
+    },
+    "ase/geometry/cell.py": {
+      "bytes": 5574,
+      "sha256": "e66adb3cc00c2b45e2d76413e9e70592ed1950abba7486324e2797539fb83b9e"
+    },
+    "ase/geometry/distance.py": {
+      "bytes": 1789,
+      "sha256": "9b1b8f3148de54f49772076f1b55103b7b8d78a02e6f8c13bfb05facbded53f1"
+    },
+    "ase/geometry/geometry.py": {
+      "bytes": 16015,
+      "sha256": "69ffc33581f903e8c14d94ec7a5704843011fc60f361ea177440e55dbd104af3"
+    },
+    "ase/geometry/minkowski_reduction.py": {
+      "bytes": 7957,
+      "sha256": "adc1bec24a99c2cd54c713bdad860e81386c1dd752656a3c00c0010de3d26429"
+    },
+    "ase/io/__init__.py": {
+      "bytes": 454,
+      "sha256": "0c81f0334c3fde8ad07a060b01612583df45f6493eae517eff727b032263e390"
+    },
+    "ase/io/bundletrajectory.py": {
+      "bytes": 39217,
+      "sha256": "bc8ea843b9ed2d56e4ee275f1508ad1394b4acc70b3a1acd79ef649ec2ee801e"
+    },
+    "ase/io/formats.py": {
+      "bytes": 33940,
+      "sha256": "52fc7fabd439ab316cf3e7f6a20864257b138b7d5855d16d27c442ff639af4bc"
+    },
+    "ase/io/jsonio.py": {
+      "bytes": 5462,
+      "sha256": "12f0b97972a161afd286ce1b9bf975b32a84189bd3a716cd604b470357fd1f41"
+    },
+    "ase/io/netcdftrajectory.py": {
+      "bytes": 25724,
+      "sha256": "3d2ec539468e2caf0c90f0f78eeac231676ccd784e6df058b989370cd34e8692"
+    },
+    "ase/io/pickletrajectory.py": {
+      "bytes": 15519,
+      "sha256": "1e5d32f727a41935842c7ec080b35ef5e855a4d8721c3416da2dc8e15f6ce0d0"
+    },
+    "ase/io/trajectory.py": {
+      "bytes": 17098,
+      "sha256": "282e48039dfe941924611d2fb6790280d3c416ce9462c9cac01e0455d52854df"
+    },
+    "ase/io/ulm.py": {
+      "bytes": 19990,
+      "sha256": "5426fa9d1dfbdcf6386f15b1c9cdee3b5f7809733f333b79dc6ee7ef45bd9423"
+    },
+    "ase/lattice/__init__.py": {
+      "bytes": 50103,
+      "sha256": "ebc4c8c9b56b0d830db68b3cdfeefa34a33d720e0ba0fa203e12992ebe42ddb4"
+    },
+    "ase/lattice/bravais.py": {
+      "bytes": 19420,
+      "sha256": "d8dfd394a99fef2a7d86b0c53bb1dd52cc0c21fa4468932eddc9f149cd47ae9b"
+    },
+    "ase/lattice/cubic.py": {
+      "bytes": 4471,
+      "sha256": "8996fa789f14f0302942d585c72b1cce9531b5d013c51d4d3587d314d585e42d"
+    },
+    "ase/neighborlist.py": {
+      "bytes": 46114,
+      "sha256": "3e0c0b8d153055fb9ece24f095d8a9d7373caa6b1e61c8e74c19a733b2c71941"
+    },
+    "ase/outputs.py": {
+      "bytes": 5678,
+      "sha256": "8bf3f28f22c0d094f42730ce7584e23879c050bff1beec727f73a21dcde3cc78"
+    },
+    "ase/parallel.py": {
+      "bytes": 10372,
+      "sha256": "f8b2cb351fe1cc3f27dc7b71ea02accfc857feb41dcafac6aaa7bd8e42569961"
+    },
+    "ase/spacegroup/__init__.py": {
+      "bytes": 406,
+      "sha256": "8a778a7d85bff9060810177a24ab79e4deda984c18617fb884794553d66a3797"
+    },
+    "ase/spacegroup/crystal_data.py": {
+      "bytes": 2835,
+      "sha256": "6539cc59036f5b36aaa9711f6a27ae7e338615f50396c1529972a8b6c8b2f58a"
+    },
+    "ase/spacegroup/spacegroup.py": {
+      "bytes": 33922,
+      "sha256": "6ee6b57e6f5b391c48e4ff871c6f16eef9ae5fac29e16ec7129ef6f3cfb83dae"
+    },
+    "ase/spacegroup/symmetrize.py": {
+      "bytes": 9187,
+      "sha256": "c44793645200177763364416167938a6e89e935311cdbf602b6528445d2ad3c9"
+    },
+    "ase/spacegroup/utils.py": {
+      "bytes": 6787,
+      "sha256": "167284a679fb9df9fc4a6468377c111d82a5878f9ebd842cca4587fbe52f4f65"
+    },
+    "ase/spacegroup/xtal.py": {
+      "bytes": 7888,
+      "sha256": "217ae52b1d4c3c3263daf5b365889c460be52eba02705465469dddf390cd1963"
+    },
+    "ase/stress.py": {
+      "bytes": 3264,
+      "sha256": "bfab1407063532c1247dcbce9198a8b7190d396afd04618dd090d44aa68342cb"
+    },
+    "ase/symbols.py": {
+      "bytes": 6262,
+      "sha256": "176bc98c5817e5586fa84a867327a7b1ade5fb4846cf77ab0d610b4a512e3cbf"
+    },
+    "ase/units.py": {
+      "bytes": 9050,
+      "sha256": "53b15a45f77bf2d2839e00ab94a6fb16d162086807504f995cc8a08dd286ff72"
+    },
+    "ase/utils/__init__.py": {
+      "bytes": 21425,
+      "sha256": "e7604978d9de39f89c02cc688bcb73bae751b44cd3b4f311e026ca594f634ba0"
+    },
+    "ase/utils/abc.py": {
+      "bytes": 751,
+      "sha256": "ede585be7e98b27c80435177a1712e319973508a4649f2bd2bb9bfeca87185c6"
+    },
+    "ase/utils/arraywrapper.py": {
+      "bytes": 3282,
+      "sha256": "17c74c94dd910d406e2a98a3726f6b7fc7fc4abd785d103943f391eaf70583c9"
+    },
+    "ase/utils/cext.py": {
+      "bytes": 519,
+      "sha256": "f1316aa119fc9e5db2ef09ee8191e6afd2405514faf894170a06ea30ad387e84"
+    },
+    "ase/utils/parsemath.py": {
+      "bytes": 5446,
+      "sha256": "6be0e2c61e4c715eca85eb67395fcd304ffa1f76c3126ec8c03e0e909f883301"
+    },
+    "ase/utils/plugins.py": {
+      "bytes": 600,
+      "sha256": "3f90ce3c3f0813eb54f33248b5c6db45054c77a878a561deccb3ff561aabbd3d"
+    }
+  }
+}

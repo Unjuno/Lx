@@ -44,6 +44,9 @@ on:
       - 'runner-diagnostics.mjs'
       - 'docs/lx-offline/skfem-poisson-vtu/**'
       - 'docs/lx-offline/legacy-dask-sync/**'
+      - 'recovery/v61/**'
+      - 'recovery/v67/import.patch'
+      - 'recovery/v68/ops.patch'
 permissions:
   contents: read
 jobs:
@@ -118,6 +121,12 @@ jobs:
           TF2SS_SEALED_SOURCE="$scratch/scipy-source" python3 -SIB "$sidecar/test_candidate.py" -v
           python3 -SIB "$sidecar/candidate.py" build "$scratch/scipy-source" "$scratch/scipy-tf2ss.zip"
           timeout 30s node "$sidecar/run.mjs" "$scratch/v59" "$scratch/scipy-tf2ss.zip"
+          # ASE original Cu4: pinned public v59 compute + v68-derived local LXDIR test.
+          ase=docs/lx-offline/science-ci/ase-directory
+          curl --fail --silent --show-error --proto '=https' --max-time 25 --max-filesize 2951559 -o "$scratch/ase-3.25.0.whl" https://files.pythonhosted.org/packages/07/f5/007d993fcf3b051acb304d5402e0bd103fd20816b47dee9531bdbfb3aa0c/ase-3.25.0-py3-none-any.whl
+          python3 -SIB "$ase/prepare_ase_ci.py" "$scratch/ase-3.25.0.whl" "$scratch/ase-prepared"
+          LX_ASE_CI_PREPARED="$scratch/ase-prepared" node --test "$ase/ase_lxdir_gate.test.mjs" "$ase/test_verify_ase_cu.mjs" "$ase/ase_readonly_mount.test.mjs"
+          timeout 30s node "$ase/archived_ase_ci.mjs" run "$scratch/ase-prepared" "$scratch/v59" "$scratch/ase-result"
       - name: Verify published v59 Dask admission audit
         run: python3 -IB docs/lx-offline/legacy-dask-sync/check_v59_admission.py
       - name: Validate Control dependency diagnostic parser
