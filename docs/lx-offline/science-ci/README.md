@@ -42,3 +42,27 @@ must be exactly 6. This is not proof of an LX named output, arbitrary
 VTU inputs, or hosted retention. No Linux scratch file is provided to
 the guest. Use native instead of public-v59-wasi with a pre-installed
 NumPy for a local host check using the same pinned profile.
+
+## Original three-level Poisson convergence
+
+This is the original engineering `poisson-fem` case (source lines 15–34
+and row 37), not #189's separate single-level doubled-load portable-FEM
+and VTU case. The unchanged three-level fixture uses a unit-square
+`2*pi**2 sin(pi*x) sin(pi*y)` load, P1 elements and degree-five quadrature
+on refinements 3, 4, 5 (81, 289, 1089 DOFs). The archive oracle checks nine
+node values and the three errors against the independent spectral solve
+in addition to all the original tolerances.
+
+The CI job uses the verified public v59 guest and the GitHub
+scikit-fem 11.0.0 source commit `f598e787feadcc63f077e41bf95d93a784f6c172`.
+It checks every one of the 136 source/license members against the existing
+Git manifest. The ZIP gets only minimal package identity metadata from
+that commit's verified setup.cfg so the original version check works;
+it is not a rebuilt PyPI wheel and no solver source is edited. The ZIP
+is a direct read-only **test** mount, not a normal Project admission
+test or a named output FD.
+
+The WASI run is one genuine solve of the three refinements, then one
+local archive and two reads in separate processes. The separate
+`saved-wasi-readback` mode verifies the existing 660 bytes without a
+guest. Neither mode claims Sites execution, hosted storage, or retention.

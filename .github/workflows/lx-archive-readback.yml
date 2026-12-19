@@ -13,6 +13,9 @@ on:
       - 'sites/l1/examples/sympy-rational-integral/**'
       - 'sites/l1/examples/mesh-vtu-app/**'
       - 'docs/lx-offline/meshio-vtu/build.py'
+      - 'docs/lx-offline/legacy-poisson-three-level/**'
+      - 'docs/lx-offline/skfem-poisson-vtu/build_source.py'
+      - 'docs/lx-offline/skfem-poisson-vtu/source-manifest.json'
       - 'docs/lx-offline/integration-project/lx_integration_entry.py'
       - 'docs/lx-offline/integration-project/project_tool.py'
       - 'project-bundle.mjs'
@@ -87,6 +90,13 @@ jobs:
           git -C "$scratch/meshio-source" -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
           python3 -SIB docs/lx-offline/meshio-vtu/build.py "$scratch/meshio-source" "$scratch/meshio-vtu.zip"
           timeout 30s node docs/lx-offline/science-ci/archived_meshio.mjs public-v59-wasi "$scratch/meshio" "$scratch/meshio-vtu.zip" "$scratch/v59"
+          skfem_ref=f598e787feadcc63f077e41bf95d93a784f6c172
+          git init --quiet "$scratch/skfem-source"
+          timeout 30s git -C "$scratch/skfem-source" fetch --no-tags --depth 1 https://github.com/kinnala/scikit-fem.git "$skfem_ref"
+          test "$(git -C "$scratch/skfem-source" rev-parse FETCH_HEAD)" = "$skfem_ref"
+          git -C "$scratch/skfem-source" -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          python3 -SIB docs/lx-offline/science-ci/prepare_poisson_profile.py build "$scratch/skfem-source" "$scratch/skfem-profile.zip"
+          timeout 30s node docs/lx-offline/science-ci/archived_poisson.mjs public-v59-wasi "$scratch/poisson" "$scratch/skfem-profile.zip" "$scratch/v59"
           timeout 60s node docs/lx-offline/legacy-base-files/run_wasi.mjs "$scratch/v59"
       - name: Verify saved Control Linux outputs independently
         run: python3 -SIB docs/lx-offline/legacy-control-step/test_verify_scoped_saved.py -v

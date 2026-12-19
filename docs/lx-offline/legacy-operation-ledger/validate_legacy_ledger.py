@@ -82,8 +82,12 @@ def github_ci_case_keys(ledger, repo):
         for entry in row.get("github_ci_evidence", []):
             key = (row["profile"], row["case"])
             demand(entry["github_run"] in runs and entry["sites_calls"] == 0
-                   and entry["physical_hosted_archive"] is False and row["kind"] == "science",
+                   and entry["physical_hosted_archive"] is False,
                    "CI evidence must not claim formal hosting")
+            kind = entry["kind"]
+            infra = kind in {"local_wasi_file_behavior_component", "historical_local_failure_capture_rechecked"}
+            demand(row["kind"] == ("historical_non_science_regression" if infra else "science"),
+                   "infrastructure evidence cannot count as a scientific case")
             rev = runs[entry["github_run"]]["merged_main_commit"]
             for path, blob in entry["source_git_blobs"].items():
                 check_file(repo, rev, {"path": path, "git_blob_sha1": blob})
@@ -94,8 +98,43 @@ def github_ci_case_keys(ledger, repo):
                        and entry["historical_capture_recheck"]["local_wasi_executions"] == 0
                        and all(sha256(entry[k]) for k in ("project_id", "input_sha256", "stdout_sha256")),
                        "wrong local WASI or disk recovery scope")
+            elif kind == "original_artifact_computation_and_ci_disk_readback":
+                artifacts = {("base", "sympy"): (193, 147), ("engineering", "meshio"): (195, 955)}
+                demand(key in artifacts
+                       and (runs[entry["github_run"]]["pr"], entry["artifact_bytes"]) == artifacts[key]
+                       and entry["mode"] == "public-v59-wasi"
+                       and entry["archive_scope"] == "local-disk-support-adapter"
+                       and entry["fresh_wasi_executions"] == 1 and entry["same_attempt_archive_reads"] == 2
+                       and entry["named_fd_tested"] is False and entry["missing_archive_refused"] is True
+                       and sha256(entry["input_sha256"]) and sha256(entry["artifact_sha256"]),
+                       "wrong original artifact execution or disk recovery scope")
+                if key == ("base", "sympy"):
+                    demand(entry["independent_result"] == [1, 3], "wrong independent integral")
+                else:
+                    demand([entry[k] for k in ("arrays", "values", "vertices", "triangles", "temperature_sum")]
+                           == [5, 17, 3, 1, 6] and oid(entry["meshio_source_commit"])
+                           and sha256(entry["profile_sha256"]), "wrong original VTU certificate")
+            elif kind == "local_wasi_file_behavior_component":
+                cases = {("base", "namespace-readonly-input"): "dataset-readonly-selected-range",
+                         ("base", "scratch-isolated"): "input-snapshot-per-run"}
+                demand(key in cases and entry["ci_case"] == cases[key]
+                       and runs[entry["github_run"]]["pr"] == 194
+                       and entry["storage_scope"] == "in-process-memory-bucket"
+                       and entry["local_wasi_executions"] == 1 and entry["guest_instances_in_batch"] == 2
+                       and entry["stop_observed"] is True and entry["exit_code"] == 0
+                       and entry["lx_retained_result_reads"] == 0
+                       and entry["legacy_linux_full_case_proven"] is False
+                       and bool(entry["unverified_legacy_conditions"]),
+                       "wrong bounded file behavior scope")
+            elif kind == "historical_local_failure_capture_rechecked":
+                demand(key == ("base", "expected-failure") and runs[entry["github_run"]]["pr"] == 194
+                       and entry["storage_scope"] == "saved-capture-with-simulated-retention"
+                       and entry["new_wasi_executions"] == 0 and entry["stopped_exit_code"] == 1
+                       and entry["stopped_exception"] == "ValueError: fixed expected failure"
+                       and entry["read_after_simulated_expiry_in_capture"] is True,
+                       "wrong saved expected-failure scope")
             else:
-                demand(entry["kind"] == "saved_native_linux_outputs_rechecked"
+                demand(kind == "saved_native_linux_outputs_rechecked"
                        and key == ("engineering", "control")
                        and entry["ci_new_control_executions"] == entry["ci_new_wasi_executions"]
                        == entry["lx_retained_result_reads"] == 0

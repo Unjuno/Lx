@@ -29,6 +29,31 @@ scientific / 3 isolation denominator, the historical evidence and the current
 formal v71 field. A candidate is not added here until its main merge and
 corresponding evidence are confirmed.
 
+## Additional GitHub CI evidence (#193–#195)
+
+Each successful PR run is tied to its merged main commit by an identical Git
+tree, rather than by assuming the PR and merge commit IDs are the same.
+The ledger records the full tested and merged IDs and the workflow blob pins.
+
+| PR and merged source | Successful run / job |
+| --- | --- |
+| [#193](https://github.com/Unjuno/Lx/pull/193) / [`2e74e1e9`](https://github.com/Unjuno/Lx/commit/2e74e1e98e3363b30afa9d9dcef776fcba63ea8c) | [50511235430 / 155855798366](https://github.com/Unjuno/Lx/actions/runs/50511235430/job/155855798366) |
+| [#194](https://github.com/Unjuno/Lx/pull/194) / [`75afc779`](https://github.com/Unjuno/Lx/commit/75afc779b8094aed16acfb1089f9704019b49f6a) | [50511650793 / 155857056223](https://github.com/Unjuno/Lx/actions/runs/50511650793/job/155857056223) |
+| [#195](https://github.com/Unjuno/Lx/pull/195) / [`29b31e85`](https://github.com/Unjuno/Lx/commit/29b31e85896513c1626dc973d129387ec12559c2) | [50511780256 / 155857459158](https://github.com/Unjuno/Lx/actions/runs/50511780256/job/155857459158) |
+
+| Original ledger row | Reproduced or rechecked in GitHub CI | Not demonstrated by this record |
+| --- | --- | --- |
+| `base/sympy` (#193) | Original #187 calculation in a **fresh public v59 WASI guest once**, exact rational `1/3`, 147 canonical bytes (SHA-256 `59a063c1d715a9243913ef6e4636f4a27f50907928aa3a747ee7033f28147652`). Two archive-only reads of one saved attempt on CI disk; missing archive refused. | Deployed named-output FD, actual Sites or hosted storage. This is the same old integral, not another legacy case. |
+| `base/namespace-readonly-input` (#194) | First of two fresh local v59 guests: selected bytes `42`, denied write, unchanged file and original dataset. | Linux path/host isolation, network namespace, CUDA environment and writable temporary file. |
+| `base/scratch-isolated` (#194) | Second fresh guest has its own workspace snapshot and cannot read the prior dataset's mount. The source handler used simulated object storage. | The old Linux `/tmp` scratch-cleanup test or deployed LX storage. |
+| `base/expected-failure` (#194) | Rechecked previously captured stopped `ValueError: fixed expected failure`, exit 1, and its mock-retention proof. The earlier exit 124 is separately labelled. **Zero fresh guests** for this recheck. | A new compute run, successful science or hosted archive read. |
+| `engineering/meshio` (#195) | Original single triangle in **one fresh public v59 guest**, genuine pinned 5.3.5 VTU source with NumPy 2.5.4. Two reads of the same CI-disk archive, 955 bytes (SHA-256 `db4b592e1e0a1495488bf5cf146636ca281dd9480dc5b020432b4fd98cbe55bd`); five arrays / 17 values, three vertices, one triangle, temperature sum 6 checked independently. | Deployed named-output FD, package-wide support or any hosted retention. |
+
+Follow-up CI jobs also exercised earlier workflows; they do not count as
+additional legacy cases here. This adds five distinct rows of scoped evidence
+(three infrastructure controls and two scientific cases), not five migrations.
+The 38+3 denominator and the current formal v71 status remain unchanged.
+
 ## Evidence added after the pinned crosswalk
 
 The fixed JSON remains a snapshot, not a current hosted coverage counter. The
