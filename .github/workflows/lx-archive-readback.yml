@@ -43,6 +43,7 @@ on:
       - 'multipart-probe.mjs'
       - 'runner-diagnostics.mjs'
       - 'docs/lx-offline/skfem-poisson-vtu/**'
+      - 'docs/lx-offline/legacy-dask-sync/**'
 permissions:
   contents: read
 jobs:
@@ -108,6 +109,17 @@ jobs:
             test "$rc" -eq 2 || exit "$rc"
             echo "Control dependency diagnostic: dependencies blocked; no Control run"
           fi
+          sidecar=docs/lx-offline/science-ci/control-tf2ss-v59
+          scipy_ref=e4e854eaa8f18d807cd3496028e257e36caa93cc
+          git init --quiet "$scratch/scipy-source"
+          timeout 60s git -C "$scratch/scipy-source" fetch --no-tags --depth 1 https://github.com/scipy/scipy.git "$scipy_ref"
+          test "$(git -C "$scratch/scipy-source" rev-parse FETCH_HEAD)" = "$scipy_ref"
+          git -C "$scratch/scipy-source" -c advice.detachedHead=false checkout --quiet FETCH_HEAD -- LICENSE.txt scipy/signal
+          TF2SS_SEALED_SOURCE="$scratch/scipy-source" python3 -SIB "$sidecar/test_candidate.py" -v
+          python3 -SIB "$sidecar/candidate.py" build "$scratch/scipy-source" "$scratch/scipy-tf2ss.zip"
+          timeout 30s node "$sidecar/run.mjs" "$scratch/v59" "$scratch/scipy-tf2ss.zip"
+      - name: Verify published v59 Dask admission audit
+        run: python3 -IB docs/lx-offline/legacy-dask-sync/check_v59_admission.py
       - name: Validate Control dependency diagnostic parser
         run: python3 -SIB docs/lx-offline/science-ci/test_verify_control_scipy_probe.py -v
       - name: Verify saved Control Linux outputs independently

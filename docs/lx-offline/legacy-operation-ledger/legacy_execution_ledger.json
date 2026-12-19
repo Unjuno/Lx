@@ -35,6 +35,36 @@
     ]
   },
   "github_ci_runs": {
+    "pr196_poisson_three_grid_archive": {
+      "pr": 196,
+      "run_id": 50512668364,
+      "job_id": 155860204205,
+      "attempt": 1,
+      "conclusion": "success",
+      "tested_commit": "609dcca2ece9633d2fb21674a27c99ad05a639b2",
+      "merged_main_commit": "37a315aef417ed9a7649b46819decc998d0c7ec1",
+      "shared_git_tree": "e887299c173520890c1a6e6cabdd594a8e69fec3",
+      "workflow": {
+        "path": ".github/workflows/lx-archive-readback.yml",
+        "git_blob_sha1": "45dcf685459f8741bb9c2a3bc6c2254482dbfb80"
+      },
+      "sites_calls": 0
+    },
+    "pr197_portable_fem_archive": {
+      "pr": 197,
+      "run_id": 50512883339,
+      "job_id": 155860873343,
+      "attempt": 1,
+      "conclusion": "success",
+      "tested_commit": "934f8370f673061c4ed08a8e718c6e45c696f4f4",
+      "merged_main_commit": "69820b5a5ed12fe3c8bbfc4d650032682ac7bbca",
+      "shared_git_tree": "eca8c40d9efb8d445c1ad21a578b3b1c1223c333",
+      "workflow": {
+        "path": ".github/workflows/lx-archive-readback.yml",
+        "git_blob_sha1": "6fa34f26265495a0c00df8a5c118fa76b36fc612"
+      },
+      "sites_calls": 0
+    },
     "pr193_sympy_archive": {
       "pr": 193,
       "run_id": 50511235430,
@@ -1144,6 +1174,52 @@
           "historical_same_attempt": true
         }
       ],
+      "github_ci_evidence": [
+        {
+          "kind": "original_fem_computation_and_ci_disk_readback",
+          "github_run": "pr196_poisson_three_grid_archive",
+          "job_step": 10,
+          "mode": "public-v59-wasi",
+          "observed_utc": "2026-12-19T16:43:47.9745926Z",
+          "runtime": "reconstructed-public-v59",
+          "archive_scope": "local-disk-support-adapter",
+          "fresh_wasi_executions": 1,
+          "same_attempt_archive_reads": 2,
+          "archive_identity_origin": "synthetic_mode_specific_local_disk_not_sites",
+          "named_fd_tested": false,
+          "physical_hosted_archive": false,
+          "sites_calls": 0,
+          "scikit_fem_profile_sha256": "bec4701e9d01185f0158741707c4147596eb5565a39a5fdd69553f169fdff553",
+          "stdout_sha256": "44160a5363f9c13e716a9f821a220abb5061dc98218472eee227519fc9991e89",
+          "fuel_used": 468505146,
+          "scikit_fem_source_commit": "f598e787feadcc63f077e41bf95d93a784f6c172",
+          "scikit_fem_version": "11.0.0",
+          "archived_fixture_source_sha256": "ff33843b2ec176035e253c1f72aa1471b4ca6136becd4630d77cf6ad9a8b2055",
+          "dofs": [
+            81,
+            289,
+            1089
+          ],
+          "independent_checked_points": 9,
+          "independent_checked_ratios": 2,
+          "l2_errors": [
+            0.021133671333828423,
+            0.005377490066390053,
+            0.001350439671663724
+          ],
+          "ratios": [
+            3.9300251739963894,
+            3.9820290970607046
+          ],
+          "missing_archive_refused": true,
+          "source_git_blobs": {
+            "docs/lx-offline/science-ci/archived_poisson.mjs": "41e8926bc6f2fd0d33df7e1876167dd638900095",
+            "docs/lx-offline/science-ci/prepare_poisson_profile.py": "17209d1f09cf8d98b25ec4fa08b41a2a3b6e49ad",
+            "docs/lx-offline/legacy-poisson-three-level/lx_legacy_poisson_fem.py": "bd5e07690a970d15d6015c79c34ecb0eeade05e0",
+            "docs/lx-offline/legacy-poisson-three-level/verify_stdout.py": "0b23e8080fb382ed2d57f478405b877e01140074"
+          }
+        }
+      ],
       "current_v71_hosted_evidence": null,
       "join_state": "partial_or_offline_link_reviewed"
     },
@@ -1554,6 +1630,64 @@
         }
       ],
       "historical_hosted_evidence": [],
+      "github_ci_evidence": [
+        {
+          "kind": "original_fem_computation_and_ci_disk_readback",
+          "github_run": "pr197_portable_fem_archive",
+          "job_step": 10,
+          "mode": "public-v59-wasi",
+          "observed_utc": "2026-12-19T16:45:56.5859321Z",
+          "runtime": "reconstructed-public-v59",
+          "archive_scope": "local-disk-support-adapter",
+          "fresh_wasi_executions": 1,
+          "same_attempt_archive_reads": 2,
+          "archive_identity_origin": "synthetic_mode_specific_local_disk_not_sites",
+          "named_fd_tested": false,
+          "physical_hosted_archive": false,
+          "sites_calls": 0,
+          "scikit_fem_profile_sha256": "bec4701e9d01185f0158741707c4147596eb5565a39a5fdd69553f169fdff553",
+          "stdout_sha256": "abe698563f16f5c8dc234c32ea9440ed93dc603aeb0ab2fb09e003f0d47188e8",
+          "fuel_used": 474377143,
+          "scikit_fem_version": "11.0.0",
+          "meshio_source_profile_sha256": "642ef78794107a42eaf94ea9f44ebd1000ac608c19988feedd35d695e6a6dcb7",
+          "vtu_sha256": "f25a7e687de8a4fde7ba23b811a0516e3b4c2e094a89cedd5530a1e48ace5449",
+          "original_config": {
+            "refinement": 3,
+            "amplitude": 2
+          },
+          "points": 81,
+          "triangles": 128,
+          "free_dofs": 49,
+          "uncompressed_vtu_bytes": 2420,
+          "l2_degree5_quadrature": 0.042267342667656846,
+          "max_analytic_load_residual": 4.570379974477845e-08,
+          "max_modal_discrepancy": 1.5010351650524e-07,
+          "payload_scope": "one_stdout_record_with_metrics_and_compressed_vtu_not_named_outputs",
+          "historical_v35_capture": {
+            "source_path": "docs/lx-offline/skfem-poisson-vtu/receipts/terminal.json",
+            "readback_mode": "published-wasi-readback",
+            "fresh_wasi_executions_if_selected": 0,
+            "was_selected_in_this_ci_run": false,
+            "archive_identity_origin": "synthetic_mode_specific_local_disk_not_sites",
+            "original_capture_fuel": 421485481,
+            "capture_stdout_sha256": "abe698563f16f5c8dc234c32ea9440ed93dc603aeb0ab2fb09e003f0d47188e8",
+            "local_synthetic_archive_ids": {
+              "job": "c8a6877306f6e8e0139718536241cbcc",
+              "attempt": "124853dfbd743179ce7e7cd19fa261c7"
+            }
+          },
+          "source_git_blobs": {
+            "docs/lx-offline/science-ci/archived_portable_fem.mjs": "ec3fd035071f7cd6bfba78e0896da3e9113a70cb",
+            "docs/lx-offline/skfem-poisson-vtu/probe.py": "d6d98048ea5af1e3ae491d91b7e81523168401ec",
+            "docs/lx-offline/skfem-poisson-vtu/oracle.py": "d4f58256a90238b40ea310d851d2c2f0a7ba8a3e",
+            "docs/lx-offline/skfem-poisson-vtu/receipts/terminal.json": "23de43cec2a916a5273ba28e6594e987306fb905"
+          },
+          "local_synthetic_archive_ids": {
+            "job": "d6db34097bc2b02c93988b811fc2e870",
+            "attempt": "d40095b92c90a501bda29ec397d54255"
+          }
+        }
+      ],
       "current_v71_hosted_evidence": null,
       "join_state": "partial_or_offline_link_reviewed"
     },

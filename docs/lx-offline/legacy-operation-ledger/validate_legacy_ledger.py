@@ -114,6 +114,31 @@ def github_ci_case_keys(ledger, repo):
                     demand([entry[k] for k in ("arrays", "values", "vertices", "triangles", "temperature_sum")]
                            == [5, 17, 3, 1, 6] and oid(entry["meshio_source_commit"])
                            and sha256(entry["profile_sha256"]), "wrong original VTU certificate")
+            elif kind == "original_fem_computation_and_ci_disk_readback":
+                cases = {("engineering", "poisson-fem"): 196, ("engineering", "portable-fem"): 197}
+                demand(key in cases and runs[entry["github_run"]]["pr"] == cases[key]
+                       and entry["mode"] == "public-v59-wasi" and entry["runtime"] == "reconstructed-public-v59"
+                       and entry["fresh_wasi_executions"] == 1 and entry["same_attempt_archive_reads"] == 2
+                       and entry["archive_scope"] == "local-disk-support-adapter" and entry["named_fd_tested"] is False
+                       and entry["archive_identity_origin"] == "synthetic_mode_specific_local_disk_not_sites"
+                       and sha256(entry["scikit_fem_profile_sha256"]) and sha256(entry["stdout_sha256"]),
+                       "wrong fresh FEM execution or local archive scope")
+                if key == ("engineering", "poisson-fem"):
+                    demand(entry["dofs"] == [81, 289, 1089] and entry["independent_checked_points"] == 9
+                           and entry["independent_checked_ratios"] == 2, "wrong three-grid Poisson oracle")
+                else:
+                    historical = entry["historical_v35_capture"]
+                    demand(entry["original_config"] == {"refinement": 3, "amplitude": 2}
+                           and [entry[k] for k in ("points", "triangles", "free_dofs")] == [81, 128, 49]
+                           and sha256(entry["vtu_sha256"])
+                           and entry["payload_scope"] == "one_stdout_record_with_metrics_and_compressed_vtu_not_named_outputs",
+                           "wrong portable FEM oracle or output scope")
+                    demand(historical["readback_mode"] == "published-wasi-readback"
+                           and historical["fresh_wasi_executions_if_selected"] == 0
+                           and historical["was_selected_in_this_ci_run"] is False
+                           and historical["capture_stdout_sha256"] == entry["stdout_sha256"]
+                           and historical["local_synthetic_archive_ids"] != entry["local_synthetic_archive_ids"],
+                           "v35 capture cannot stand in for fresh execution")
             elif kind == "local_wasi_file_behavior_component":
                 cases = {("base", "namespace-readonly-input"): "dataset-readonly-selected-range",
                          ("base", "scratch-isolated"): "input-snapshot-per-run"}
