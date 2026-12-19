@@ -1,0 +1,143 @@
+{
+  "scope": "isolated actual metered WASI on verified bundled donor; in-process researchCall, simulated R2 and +24h clock, no hosted call",
+  "archives": 1,
+  "attempt_id": "c3a648f6ba464bdb9b94021d1b50fa0b",
+  "callback_count": 1,
+  "claim_count": 1,
+  "execution_manifest": {
+    "schema": "l1.execution/v1",
+    "runtime": "site-wasi-python",
+    "runtime_build": "local-development",
+    "request_fingerprint": "20c2159e3e5c2e5463ec1331b1bf0b855c7aaa03cbc64aaa51c4d31c32ba0554",
+    "source_sha256": "b9a250d92b421757430ae41db6f2ec99b628ba65a9e46f68333aacc65679a073",
+    "source_bytes": 1882,
+    "file_versions": [],
+    "result_retention": "archived",
+    "project": {
+      "project_id": "ac0287252c7a442b705703523fe3a1915aef315df6453b3fdb444305223a13df",
+      "entry_module": "lx_legacy_optuna_grid",
+      "argv": []
+    },
+    "dependency_ids": [
+      "83fa7bf6ae60355317f6238b7e01950c556994f973b3e6aa8ca5a7f51e140d64",
+      "c58f882ff52d02e15fa2d578f59a1679c96543c04dbaa18ba1a42d6a8d83812a"
+    ],
+    "directory_dependency_id": "1fe169411aa5531818bca771478939b0869bf4d5ebc19a7cda55cdc4c9f18e35",
+    "python_version": "3.15.2",
+    "abi": "wasi_snapshot_preview1",
+    "limits": {
+      "fuel": 650000000,
+      "guest_linear_memory_bytes": 100663296,
+      "stdout_bytes": 4000,
+      "stderr_bytes": 2000
+    }
+  },
+  "fuel_used": 335900879,
+  "guest_ms": 1969.041,
+  "independent": {
+    "argmin": 2,
+    "expected_losses": [
+      4,
+      1,
+      1,
+      0
+    ],
+    "minimum": 0,
+    "optuna": "4.3.0",
+    "trial_order": [
+      0,
+      1,
+      3,
+      2
+    ]
+  },
+  "instances": 1,
+  "job_id": "9912d0fc6ccd431b8d112af2e94f9cee",
+  "output": "{\"best_params\":{\"x\":2},\"best_value\":0.0,\"case\":\"optuna\",\"trials\":[{\"state\":\"COMPLETE\",\"v\":4.0,\"x\":0},{\"state\":\"COMPLETE\",\"v\":1.0,\"x\":1},{\"state\":\"COMPLETE\",\"v\":1.0,\"x\":3},{\"state\":\"COMPLETE\",\"v\":0.0,\"x\":2}],\"version\":\"4.3.0\"}\n",
+  "project_bytes": 685,
+  "pins": {
+    "project": "ac0287252c7a442b705703523fe3a1915aef315df6453b3fdb444305223a13df",
+    "wasm": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652",
+    "zip": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+    "loader": "2bf406022e920be4e1ff72c6e8ae0edfd14808e1cba5fd07499b344ff575c880"
+  },
+  "directory": {
+    "hash": "1fe169411aa5531818bca771478939b0869bf4d5ebc19a7cda55cdc4c9f18e35",
+    "bytes": 1345891,
+    "files": 222
+  },
+  "dependencies": [
+    "83fa7bf6ae60355317f6238b7e01950c556994f973b3e6aa8ca5a7f51e140d64",
+    "c58f882ff52d02e15fa2d578f59a1679c96543c04dbaa18ba1a42d6a8d83812a"
+  ],
+  "plot_assets": "204 zero-byte placeholders; no plotting",
+  "receipt": {
+    "site": "L1",
+    "request_id": "offline-optuna-sqlite-deferred-20261219-once",
+    "request_fingerprint": "20c2159e3e5c2e5463ec1331b1bf0b855c7aaa03cbc64aaa51c4d31c32ba0554",
+    "job_id": "9912d0fc6ccd431b8d112af2e94f9cee",
+    "submitted_at": 1797659246830,
+    "state": "succeeded",
+    "dispatch": "not_requested",
+    "attempt_id": "c3a648f6ba464bdb9b94021d1b50fa0b",
+    "stop_observed": true
+  },
+  "readonly_after_simulated_expiry_same": true,
+  "real_site_r2_zip": "not tested",
+  "transport": "directory mock-R2 seed; dependency and project regular put; live transfer not tested",
+  "bundle": {
+    "wheel_files": 222,
+    "omitted_out_of_scope": [
+      [
+        "optuna",
+        "optuna/storages/_rdb/alembic/script.py.mako"
+      ],
+      [
+        "optuna",
+        "optuna-4.3.0.dist-info/RECORD"
+      ],
+      [
+        "colorlog",
+        "colorlog-6.12.0.dist-info/RECORD"
+      ],
+      [
+        "tqdm",
+        "tqdm/completion.sh"
+      ],
+      [
+        "tqdm",
+        "tqdm/tqdm.1"
+      ],
+      [
+        "tqdm",
+        "tqdm-4.70.1.dist-info/RECORD"
+      ],
+      [
+        "packaging",
+        "packaging-26.4.dist-info/RECORD"
+      ],
+      [
+        "typing-extensions",
+        "typing_extensions-4.16.0.dist-info/RECORD"
+      ]
+    ],
+    "compatibility_edits": [
+      {
+        "change": "defer unused native SQLite import; leave GridSampler, Study and InMemoryStorage unchanged",
+        "original": "64d32c148e81ca1872589f237491c42c8713b496ae98bc7c8ad9845e37032b27",
+        "path": "optuna/storages/_rdb/storage.py",
+        "scoped": "36eae5b61ba3729095366a670e1336e46269892e99cfa13c0a7fc1f48b9f35b7"
+      }
+    ]
+  },
+  "source_commit": "685e18134ccd34147fe5642e724baf42fcde4b73",
+  "stdout_sha256": "3d0962904daf14e0f5975e9f1c66c5f281bf2f5d9dfea0e89dacbf804cb2eea4",
+  "terminal_writes": 1,
+  "utc": "2026-12-19T05:47:28.854Z",
+  "writes": 9,
+  "reproduction": {
+    "scope": "the recorded single successful scoped guest used the same immutable assets and source-level handler; reproducible wrapper adds verified artifact arguments and a write-once local journal",
+    "research_runner_sha256": "570943835c17cf577b6be6a818dca82b9f8255cdc027fec1128763004d96d66c",
+    "shim_inventory_sha256": "699778ae49064945dae446582301c8b2b619b0dd1051fc2a3442506b70a8fea9"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "site": "L1",
+  "job_id": "d8b53a697e804101a31281c6a896f2c7",
+  "state": "failed",
+  "submitted_at": 1797659160529,
+  "attempt_id": "f63f54b550de4c38bac73928fea88e38",
+  "start_committed_at": 1797659160532,
+  "stop_observed": true,
+  "execution_manifest": {
+    "schema": "l1.execution/v1",
+    "runtime": "site-wasi-python",
+    "runtime_build": "local-development",
+    "request_fingerprint": "9debc641134d8a2eb3b737ae6530928a97934a4c6ec457e1f3c70d09aa767201",
+    "source_sha256": "b9a250d92b421757430ae41db6f2ec99b628ba65a9e46f68333aacc65679a073",
+    "source_bytes": 1882,
+    "file_versions": [],
+    "result_retention": "archived",
+    "project": {
+      "project_id": "2a097d6e683fd1578de3a04058bcc6a931c7992f7a3e63fc48ad164206f2b849",
+      "entry_module": "lx_legacy_optuna_grid",
+      "argv": []
+    },
+    "dependency_ids": [
+      "83fa7bf6ae60355317f6238b7e01950c556994f973b3e6aa8ca5a7f51e140d64",
+      "c58f882ff52d02e15fa2d578f59a1679c96543c04dbaa18ba1a42d6a8d83812a"
+    ],
+    "directory_dependency_id": "c23f2dcdcf243935b24561e0e583fcd4ee3412d3d4cbc315e0fbc34911906110",
+    "python_version": "3.15.2",
+    "abi": "wasi_snapshot_preview1",
+    "limits": {
+      "fuel": 650000000,
+      "guest_linear_memory_bytes": 100663296,
+      "stdout_bytes": 4000,
+      "stderr_bytes": 2000
+    }
+  },
+  "started_at": 1797659160532,
+  "finished_at": 1797659162058,
+  "error": "Traceback (most recent call last):\n  File \"<string>\", line 33, in <module>\n    runpy.run_path(\"/work/experiment.py\", run_name=\"__main__\")\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 292, in run_path\n  File \"<frozen runpy>\", line 97, in _run_module_code\n  File \"<frozen runpy>\", line 87, in _run_code\n  File \"/work/experiment.py\", line 37, in <module>\n    runpy.run_module(name, run_name=\"__main__\", alter_sys=True)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 229, in run_module\n  File \"<frozen runpy>\", line 97, in _run_module_code\n  File \"<frozen runpy>\", line 87, in _run_code\n  File \"/work/project.zip/lx_legacy_optuna_grid.py\", line 2, in <module>\n    import optuna\n  File \"/lx-deps/optuna/__init__.py\", line 5, in <module>\n    from optuna import pruners\n  File \"/lx-deps/optuna/pruners/__init__.py\", line 4, in <module>\n    from optuna.pruners._hyperband import HyperbandPruner\n  File \"/lx-deps/optuna/pruners/_hyperband.py\", line 10, in <module>\n    from optuna.pruners._successive_halving import SuccessiveHalvingPruner\n  File \"/lx-deps/optuna/pruners/_successive_halving.py\", line 7, in <module>\n    from optuna.study._study_direction import StudyDirection\n  File \"/lx-deps/optuna/study/__init__.py\", line 4, in <module>\n    from optuna.study.study import copy_study\n  File \"/lx-deps/optuna/study/study.py\", line 24, in <module>\n    from optuna import storages\n  File \"/lx-deps/optuna/storages/__init__.",
+  "diagnostic": {
+    "category": "program_error",
+    "action": "Read the traceback and correct the program or inputs before retrying.",
+    "retry_unchanged": false,
+    "alternate_environment": null,
+    "automatically_replayed": false
+  },
+  "language": "site-wasi-python",
+  "result": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 33, in <module>\n    runpy.run_path(\"/work/experiment.py\", run_name=\"__main__\")\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 292, in run_path\n  File \"<frozen runpy>\", line 97, in _run_module_code\n  File \"<frozen runpy>\", line 87, in _run_code\n  File \"/work/experiment.py\", line 37, in <module>\n    runpy.run_module(name, run_name=\"__main__\", alter_sys=True)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 229, in run_module\n  File \"<frozen runpy>\", line 97, in _run_module_code\n  File \"<frozen runpy>\", line 87, in _run_code\n  File \"/work/project.zip/lx_legacy_optuna_grid.py\", line 2, in <module>\n    import optuna\n  File \"/lx-deps/optuna/__init__.py\", line 5, in <module>\n    from optuna import pruners\n  File \"/lx-deps/optuna/pruners/__init__.py\", line 4, in <module>\n    from optuna.pruners._hyperband import HyperbandPruner\n  File \"/lx-deps/optuna/pruners/_hyperband.py\", line 10, in <module>\n    from optuna.pruners._successive_halving import SuccessiveHalvingPruner\n  File \"/lx-deps/optuna/pruners/_successive_halving.py\", line 7, in <module>\n    from optuna.study._study_direction import StudyDirection\n  File \"/lx-deps/optuna/study/__init__.py\", line 4, in <module>\n    from optuna.study.study import copy_study\n  File \"/lx-deps/optuna/study/study.py\", line 24, in <module>\n    from optuna import storages\n  File \"/lx-deps/optuna/storages/__init__.",
+    "termination": null,
+    "stdout_truncated": false,
+    "stderr_truncated": true,
+    "stdout_captured_bytes": 0,
+    "stderr_captured_bytes": 2000,
+    "stdout_total_bytes": 0,
+    "stderr_total_bytes": 2748,
+    "fuel_used": 221675917,
+    "language": "site-wasi-python",
+    "runtime": "site_worker",
+    "python_version": "3.15.2"
+  }
+}
