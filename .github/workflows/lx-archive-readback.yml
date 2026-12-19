@@ -11,6 +11,8 @@ on:
       - 'docs/lx-offline/legacy-numpy-scipy-pandas/**'
       - 'docs/lx-offline/science-ci/**'
       - 'sites/l1/examples/sympy-rational-integral/**'
+      - 'sites/l1/examples/mesh-vtu-app/**'
+      - 'docs/lx-offline/meshio-vtu/build.py'
       - 'docs/lx-offline/integration-project/lx_integration_entry.py'
       - 'docs/lx-offline/integration-project/project_tool.py'
       - 'project-bundle.mjs'
@@ -78,6 +80,13 @@ jobs:
           timeout 30s node "$fixture/archive_smoke.mjs" public-v59-wasi-run "$scratch/recomputed" "$scratch/v59"
           python3 -SIB "$fixture/verify_archive_smoke.py" public-v59-wasi-run "$scratch/recomputed"
           timeout 30s node docs/lx-offline/science-ci/archived_sympy.mjs public-v59-wasi "$scratch/sympy" "$scratch/v59"
+          meshio_ref=b2ee99842e119901349fdeee06b5bf61e01f450a
+          git init --quiet "$scratch/meshio-source"
+          timeout 30s git -C "$scratch/meshio-source" fetch --no-tags --depth 1 https://github.com/nschloe/meshio.git "$meshio_ref"
+          test "$(git -C "$scratch/meshio-source" rev-parse FETCH_HEAD)" = "$meshio_ref"
+          git -C "$scratch/meshio-source" -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          python3 -SIB docs/lx-offline/meshio-vtu/build.py "$scratch/meshio-source" "$scratch/meshio-vtu.zip"
+          timeout 30s node docs/lx-offline/science-ci/archived_meshio.mjs public-v59-wasi "$scratch/meshio" "$scratch/meshio-vtu.zip" "$scratch/v59"
           timeout 60s node docs/lx-offline/legacy-base-files/run_wasi.mjs "$scratch/v59"
       - name: Verify saved Control Linux outputs independently
         run: python3 -SIB docs/lx-offline/legacy-control-step/test_verify_scoped_saved.py -v
