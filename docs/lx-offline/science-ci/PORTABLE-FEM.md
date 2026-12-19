@@ -8,7 +8,8 @@ source profiles and the public v59 WASI material from the same CI job.
 
 The original compressed VTU and scalar quantities are saved in a local
 disk archive. The independent spectral/VTU oracle checks both fields
-after two separate reads of the original local attempt. The reconstructed
+after two separate reads of the same local archive record. In saved mode,
+its IDs are synthetic, not the original v35 storage IDs. The reconstructed
 VTU and scalar summary are not the #189 named-output pair, and flux is
 not part of this original fixture. No named file descriptor, hosted Site,
 or actual retention policy is exercised.

@@ -100,6 +100,16 @@ jobs:
           timeout 30s node docs/lx-offline/science-ci/archived_poisson.mjs public-v59-wasi "$scratch/poisson" "$scratch/skfem-profile.zip" "$scratch/v59"
           timeout 30s node docs/lx-offline/science-ci/archived_portable_fem.mjs public-v59-wasi "$scratch/portable-fem" "$scratch/meshio-vtu.zip" "$scratch/skfem-profile.zip" "$scratch/v59"
           timeout 60s node docs/lx-offline/legacy-base-files/run_wasi.mjs "$scratch/v59"
+          # A verified absence (status 2) is a diagnostic, not a Control pass.
+          if timeout 30s node docs/lx-offline/science-ci/control_v59_probe.mjs "$scratch/v59"; then
+            echo "Control dependency diagnostic: dependencies verified; no Control run"
+          else
+            rc=$?
+            test "$rc" -eq 2 || exit "$rc"
+            echo "Control dependency diagnostic: dependencies blocked; no Control run"
+          fi
+      - name: Validate Control dependency diagnostic parser
+        run: python3 -SIB docs/lx-offline/science-ci/test_verify_control_scipy_probe.py -v
       - name: Verify saved Control Linux outputs independently
         run: python3 -SIB docs/lx-offline/legacy-control-step/test_verify_scoped_saved.py -v
       - name: Verify scientific migration ledger structure
