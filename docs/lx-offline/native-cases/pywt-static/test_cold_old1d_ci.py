@@ -1,5 +1,6 @@
 import hashlib
 import io
+import json
 import os
 from pathlib import Path
 import tempfile
@@ -54,6 +55,32 @@ class CapTests(unittest.TestCase):
         self.assertEqual(ci.SIZES[ci.UV_NAME], 18_220_893)
         self.assertEqual(len(ci.SIZES) + len(ci.UNKNOWN_SIZE), 21)
         self.assertEqual(ci.TRANSFER - sum(ci.SIZES.values()), 22_862_096)
+
+    def test_full_fetch_inventory_against_the_checked_in_public_lock(self):
+        # The production code and this test both read the checkout's actual
+        # historical lock. Do not create a test lock from SIZES or public_inputs.
+        published = json.loads((ci.HIGH / "public-downloads.json").read_bytes())["archives"]
+        names = set(published) | {
+            "wasiverse-upstream-commit.tgz",
+            "pywavelets-1.8.0.tar.gz",
+            "uv-0.13.15-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        }
+        with patch.object(ci, "build_opener", side_effect=AssertionError("inventory must not open the network")):
+            inventory = ci.public_inputs()
+        self.assertEqual(len(published), 18)
+        self.assertEqual(len(inventory), 21)
+        self.assertEqual(set(inventory), names)
+        self.assertEqual({name: inventory[name] for name in published}, published)
+        self.assertEqual(ci.SIZES.keys() | ci.UNKNOWN_SIZE, names)
+        self.assertEqual(ci.UNKNOWN_SIZE, {"qhull-8.0.2.tar.gz", "wasiverse-upstream-commit.tgz"})
+        self.assertEqual(ci.TRANSFER - sum(ci.SIZES.values()), 22_862_096)
+
+        # Independent specific regression: official PyPI wheel metadata and
+        # the observed #202 job 155878530148 give this particular size and hash.
+        ninja = "ninja-1.13.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+        self.assertEqual(published[ninja]["sha256"],
+                         "65a24341b5ac09fcadcc37082660be40a94174e51a937fabf6e2cae26225fa2c")
+        self.assertEqual(ci.SIZES[ninja], 183_365)
 
     def test_one_attempt(self):
         valid = {"GITHUB_ACTIONS": "true", "GITHUB_REPOSITORY": "Unjuno/Lx",
