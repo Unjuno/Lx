@@ -1,0 +1,68 @@
+import hashlib
+import io
+import os
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import cold_old1d_ci as ci
+
+
+class CapTests(unittest.TestCase):
+    def test_archive_reader_is_failclosed_without_crossing_allowance(self):
+        body = io.BytesIO(b"abc!" * 4)
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "data"
+            with self.assertRaisesRegex(ValueError, "archive budget"):
+                ci.copy_pinned(body, out, "0" * 64, 7, None)
+            self.assertEqual(body.tell(), 7)
+            self.assertFalse(out.exists())
+
+    def test_size_and_sha_and_exclusive_destination(self):
+        data = b"a fixed archive"
+        digest = hashlib.sha256(data).hexdigest()
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "data"
+            self.assertEqual(ci.copy_pinned(io.BytesIO(data), out, digest, 100, len(data)), len(data))
+            self.assertEqual(out.read_bytes(), data)
+            with self.assertRaises(FileExistsError):
+                ci.copy_pinned(io.BytesIO(b"replacement"), out, digest, 100, None)
+            self.assertEqual(out.read_bytes(), data)
+
+    def test_unapproved_host_and_refusal_on_wrong_baseline(self):
+        for url in ["http://github.com/", "https://github.com@invalid.example/", "https://github.com:123/a"]:
+            self.assertFalse(ci.allowed(url))
+        self.assertTrue(ci.allowed("https://codeload.github.com/a/b/legacy.tar.gz/123"))
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "highs-metered.wasm"
+            out.write_bytes(b"not the original byte-pinned runtime")
+            with self.assertRaisesRegex(ValueError, "baseline runtime"):
+                ci.verify_reference(Path(d))
+
+    def test_deadline_reuses_unused_time_but_preserves_the_reserve(self):
+        with patch("time.monotonic", return_value=100.0):
+            self.assertEqual(ci.budget(2400.0, ci.BASELINE_RESERVE + ci.PYWT_RESERVE), 1520)
+            with self.assertRaisesRegex(ValueError, "reserve"):
+                ci.budget(880.0, ci.BASELINE_RESERVE + ci.PYWT_RESERVE)
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaisesRegex(ValueError, "before launch"):
+                ci.phase("gate", ["/cannot-be-launched"], Path(d), {}, 0, 0)
+
+    def test_pinned_uv_is_inside_the_same_budget(self):
+        self.assertTrue(ci.allowed(ci.UV_PIN["url"]))
+        self.assertEqual(ci.SIZES[ci.UV_NAME], 18_220_893)
+        self.assertEqual(len(ci.SIZES) + len(ci.UNKNOWN_SIZE), 21)
+        self.assertEqual(ci.TRANSFER - sum(ci.SIZES.values()), 22_862_096)
+
+    def test_one_attempt(self):
+        valid = {"GITHUB_ACTIONS": "true", "GITHUB_REPOSITORY": "Unjuno/Lx",
+                 "GITHUB_EVENT_NAME": "pull_request", "GITHUB_RUN_ATTEMPT": "1",
+                 "RUNNER_ENVIRONMENT": "github-hosted"}
+        self.assertTrue(ci.approved_environment(valid))
+        for name in valid:
+            self.assertFalse(ci.approved_environment({**valid, name: "wrong"}))
+
+
+if __name__ == "__main__":
+    unittest.main()
