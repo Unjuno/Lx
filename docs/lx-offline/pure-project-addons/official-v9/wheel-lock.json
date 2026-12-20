@@ -1,0 +1,306 @@
+{
+  "expected_base": "7512f52ef211b3ac7c3760ee72ce684449a7c1b1",
+  "profiles": {
+    "dotenv-experiment-overlay": {
+      "compression_level": 9,
+      "embed_guest": true,
+      "entries": 11,
+      "inputs": {
+        "input.json": [
+          225,
+          "9706d1ae9609af7f9947c19f2c4f98e51c2da784bd0373a730b0b0641e6476dd"
+        ]
+      },
+      "numeric_oracle_input": [
+        546,
+        "1f542eee86aaf80db3d1abab34b7570441a219d757544c385a34ebde1eea77fd"
+      ],
+      "project": [
+        12962,
+        "64c4e9c2e1b0054f663321f996d373c0ed0257482ebb4d30ada0da1fca15701f"
+      ],
+      "source": {
+        "guest.py": [
+          2748,
+          "5e49598b7b5f37d327090be3fbef83a59c4dddeea024e97404ea6073427a979a"
+        ],
+        "verify.py": [
+          3252,
+          "7eb4651e2a3bd191d7e4667ea11d391c4be642fb6107ff8114e6e297cb809992"
+        ]
+      },
+      "wheel": "python-dotenv"
+    },
+    "multimethod-science-dispatch-v2": {
+      "compression_level": 6,
+      "embed_guest": false,
+      "entries": 5,
+      "inputs": {},
+      "numeric_oracle_input": [
+        308,
+        "c9c548f6ea2e8a95ffe308b1d7f581ca21021c0ad3373df4a6d7f7b213b3af93"
+      ],
+      "project": [
+        9988,
+        "01ba6f96541e0bd19afcc3e165bd75658dc8eea5849963ec448496fe238bc214"
+      ],
+      "source": {
+        "guest.py": [
+          1454,
+          "a7ed769325b14b2e45636a7da0d1082b61218394c752502ad39bcacc479737f1"
+        ],
+        "verify.py": [
+          1124,
+          "684c6825f8994d931f8a9debe70b6f1e1a02fc069f27af7a82f2fa61b9522864"
+        ]
+      },
+      "wheel": "multimethod"
+    },
+    "svgelements-document-affine": {
+      "compression_level": 6,
+      "embed_guest": false,
+      "entries": 5,
+      "inputs": {},
+      "numeric_oracle_input": [
+        459,
+        "47ed45a30f12faad9f597106adbc692120b0d3f15047e92a19143a2201ba4e93"
+      ],
+      "project": [
+        77938,
+        "b06eff7741d031f21ee8f01f9bd0e4bae3def2a28b296d9a055370ee4a56cbf6"
+      ],
+      "source": {
+        "guest.py": [
+          1351,
+          "2fa64d107152135368e8c127f8eb72b026f15b9fd8074b484c3005d4cf1285cd"
+        ],
+        "verify.py": [
+          1779,
+          "4bb104e14c75851ba8440c7a5abbc13e9d136fb87cb0a6aa58d79242f5372995"
+        ]
+      },
+      "wheel": "svgelements"
+    },
+    "webcolors-css3-palette": {
+      "compression_level": 9,
+      "embed_guest": true,
+      "entries": 9,
+      "inputs": {
+        "input.json": [
+          119,
+          "dd01997f676caf0ecc7c024a0b7a450a017281fa057ba73c2dafdbe4440cbd2f"
+        ]
+      },
+      "numeric_oracle_input": [
+        533,
+        "593dcbf6cee0a237c310d7d6bfdbc5ad4b2789c09d23b7c6728caf8d8b4ff146"
+      ],
+      "project": [
+        14150,
+        "f609ed42a24b0ea900a09b09a521fc848af054421ee4d2a4c743e6f1a3bb513f"
+      ],
+      "source": {
+        "guest.py": [
+          3005,
+          "80ea1bb4b17d3611703801c87689be9f83619991bac07f943ef06a0e4fdf3a90"
+        ],
+        "verify.py": [
+          3939,
+          "8651dbc552d81f9effe264bd909070129e17ceb9ff66e5360edf9e2797be8d6e"
+        ]
+      },
+      "wheel": "webcolors"
+    }
+  },
+  "protected_BC_packer_sha256": "c7852f7b8ca0a9473ae1f3ba0cb9e96b06c6726b848213a87cc31bf6fe57667d",
+  "runner_sha256": "91f7cc9f2362a3a88016233741f1d47050b909903febcc4b8c68351f5e6e1043",
+  "schema": "lx.v9.official-four-lock/v1",
+  "sources": {
+    "multimethod": {
+      "bytes": 10646,
+      "dist_info": "multimethod-1.12.dist-info",
+      "distribution": "multimethod",
+      "file": "multimethod-1.12-py3-none-any.whl",
+      "members": {
+        "multimethod-1.12.dist-info/LICENSE.txt": {
+          "bytes": 576,
+          "dest": "multimethod-1.12.dist-info/LICENSE.txt",
+          "sha256": "50477e9b01163e9f1754d3318cc38059278cc6586316c4e627de3076691c8bea"
+        },
+        "multimethod-1.12.dist-info/METADATA": {
+          "bytes": 9589,
+          "dest": "multimethod-1.12.dist-info/METADATA",
+          "sha256": "85e1a6d54b033e8907b99675c09062f5c39d7cfa29c7c39e6a56620bcb3fa71b"
+        },
+        "multimethod-1.12.dist-info/WHEEL": {
+          "bytes": 91,
+          "dest": "multimethod-1.12.dist-info/WHEEL",
+          "sha256": "cb8997f92397e1f6089289ec0060393743b2fbcfe0238157c391cd235c6abd68"
+        },
+        "multimethod/__init__.py": {
+          "bytes": 19518,
+          "dest": "multimethod/__init__.py",
+          "sha256": "32700ac704b1999097a30e7b6544ff63295eb496a5906b0454eea8f4409d8114"
+        },
+        "multimethod/py.typed": {
+          "bytes": 0,
+          "dest": "multimethod/py.typed",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "packages": [
+        "multimethod"
+      ],
+      "sha256": "fd0c473c43558908d97cc06e4d68e8f69202f167db46f7b4e4058893e7dbdf60",
+      "url": "https://files.pythonhosted.org/packages/af/98/cff14d53a2f2f67d7fe8a4e235a383ee71aba6a1da12aeea24b325d0c72a/multimethod-1.12-py3-none-any.whl",
+      "version": "1.12"
+    },
+    "python-dotenv": {
+      "bytes": 22101,
+      "dist_info": "python_dotenv-1.2.2.dist-info",
+      "distribution": "python-dotenv",
+      "file": "python_dotenv-1.2.2-py3-none-any.whl",
+      "members": {
+        "dotenv/__init__.py": {
+          "bytes": 1230,
+          "dest": "dotenv/__init__.py",
+          "sha256": "6e163e88aeb0c0765a996208e9e482b820165d435d9f64d016610eb97494ed23"
+        },
+        "dotenv/__main__.py": {
+          "bytes": 129,
+          "dest": "dotenv/__main__.py",
+          "sha256": "3744612c6ee71c8aad9491f0c1ea48a3ecdb24f371f6c7b0082446639dbc87fe"
+        },
+        "dotenv/cli.py": {
+          "bytes": 6542,
+          "dest": "dotenv/cli.py",
+          "sha256": "b6252acd38f541f16aae7dd21b469c67b9dc908ff44faa087fbe8f960f211c73"
+        },
+        "dotenv/ipython.py": {
+          "bytes": 1326,
+          "dest": "dotenv/ipython.py",
+          "sha256": "74740177d3dc7425298466faed7c32dc6914a8c49d7fd5d4522358c53677b585"
+        },
+        "dotenv/main.py": {
+          "bytes": 14683,
+          "dest": "dotenv/main.py",
+          "sha256": "a7d99ec5bbbc135b22b7cb81c0f292ce32a460eac8244e7502c4cb892e45778a"
+        },
+        "dotenv/parser.py": {
+          "bytes": 5179,
+          "dest": "dotenv/parser.py",
+          "sha256": "25226977de2d1a1be7ccebf83cbdc3ade5352ede6feab4caee9a7c1ba4677cbe"
+        },
+        "dotenv/variables.py": {
+          "bytes": 2348,
+          "dest": "dotenv/variables.py",
+          "sha256": "083d2a5cebefa41deae51a4140c0fda97eaf1d7ed2c96f92ba2c063054a5b74f"
+        },
+        "dotenv/version.py": {
+          "bytes": 22,
+          "dest": "dotenv/version.py",
+          "sha256": "bae7f854db53340f777cc86802eafd61a7f368a2459dccd8f87d524824ae4554"
+        },
+        "python_dotenv-1.2.2.dist-info/licenses/LICENSE": {
+          "bytes": 1556,
+          "dest": "python_dotenv-1.2.2.dist-info/LICENSE.txt",
+          "sha256": "80619b7049f08c81683ad0e01f08f257a840652dd71ee83146d36658c7d2c2b9"
+        }
+      },
+      "packages": [
+        "dotenv"
+      ],
+      "sha256": "1d8214789a24de455a8b8bd8ae6fe3c6b69a5e3d64aa8a8e5d68e694bbcb285a",
+      "url": "https://files.pythonhosted.org/packages/0b/d7/1959b9648791274998a9c3526f6d0ec8fd2233e4d4acce81bbae76b44b2a/python_dotenv-1.2.2-py3-none-any.whl",
+      "version": "1.2.2"
+    },
+    "svgelements": {
+      "bytes": 137856,
+      "dist_info": "svgelements-1.9.6.dist-info",
+      "distribution": "svgelements",
+      "file": "svgelements-1.9.6-py2.py3-none-any.whl",
+      "members": {
+        "svgelements-1.9.6.dist-info/LICENSE": {
+          "bytes": 1086,
+          "dest": "svgelements-1.9.6.dist-info/LICENSE",
+          "sha256": "897fa8febce28d8ba54db004219fde6e0ab95fdb92b54afe3c48277c1b2beebd"
+        },
+        "svgelements-1.9.6.dist-info/METADATA": {
+          "bytes": 44859,
+          "dest": "svgelements-1.9.6.dist-info/METADATA",
+          "sha256": "466fba3588cbd27e4fba4b351b88421d64dbb2ae5c0dde93ebeecebc4e5c663d"
+        },
+        "svgelements-1.9.6.dist-info/WHEEL": {
+          "bytes": 110,
+          "dest": "svgelements-1.9.6.dist-info/WHEEL",
+          "sha256": "6dbd8eb7db1c7251ca30e2c310763a076b227163a0ba08c529a26c4fbbf0310a"
+        },
+        "svgelements/__init__.py": {
+          "bytes": 52,
+          "dest": "svgelements/__init__.py",
+          "sha256": "cf0c98651c7bff08ec91e82b04baec291d54ff7d04e030eb73af6d615f040dd0"
+        },
+        "svgelements/svgelements.py": {
+          "bytes": 342609,
+          "dest": "svgelements/svgelements.py",
+          "sha256": "4edfb37ec0ee00cc884c6d7f1fa8084393d3819c2136fa1c78fb0a0fb71f9576"
+        }
+      },
+      "packages": [
+        "svgelements"
+      ],
+      "sha256": "8a5cf2cc066d98e713d5b875b1d6e5eeb9b92e855e835ebd7caab2713ae1dcad",
+      "url": "https://files.pythonhosted.org/packages/48/2c/6c9bb53db56c8a12a736d2158a8b842a5993b96daabc29d90a098e840280/svgelements-1.9.6-py2.py3-none-any.whl",
+      "version": "1.9.6"
+    },
+    "webcolors": {
+      "bytes": 15027,
+      "dist_info": "webcolors-24.8.0.dist-info",
+      "distribution": "webcolors",
+      "file": "webcolors-24.8.0-py3-none-any.whl",
+      "members": {
+        "webcolors-24.8.0.dist-info/LICENSE": {
+          "bytes": 1531,
+          "dest": "webcolors-24.8.0.dist-info/LICENSE.txt",
+          "sha256": "224bb9063d1204f687477a680fab945debff8cf717c629510c1d7083d9a7969a"
+        },
+        "webcolors/__init__.py": {
+          "bytes": 1628,
+          "dest": "webcolors/__init__.py",
+          "sha256": "1c0f8d761a9d75ffd20b20ff00ba531648b63ba0ecef32e3c50e61b9a74a8753"
+        },
+        "webcolors/_conversion.py": {
+          "bytes": 13361,
+          "dest": "webcolors/_conversion.py",
+          "sha256": "0c4bd9402f534a182cb47f040e3fd2a3706d3b960e98367125fe93869bf4c233"
+        },
+        "webcolors/_definitions.py": {
+          "bytes": 10257,
+          "dest": "webcolors/_definitions.py",
+          "sha256": "f9412f3e4400399e148680e0a34fd99dcf5b3201053b5edaa07ccc52bda8b1fc"
+        },
+        "webcolors/_html5.py": {
+          "bytes": 9734,
+          "dest": "webcolors/_html5.py",
+          "sha256": "5add122756184ba7598793bf604d25c2e469daef0e3a4354c335e76d4bc6f1ce"
+        },
+        "webcolors/_normalization.py": {
+          "bytes": 4016,
+          "dest": "webcolors/_normalization.py",
+          "sha256": "5fecd93499670c22de2c155421395e1c82a32fa17de0019193b25e970188d987"
+        },
+        "webcolors/_types.py": {
+          "bytes": 1858,
+          "dest": "webcolors/_types.py",
+          "sha256": "6c8bda9bcd297c1bd8016a69cd188f1ba6b74eb09684002061087e5cc8d58f4c"
+        }
+      },
+      "packages": [
+        "webcolors"
+      ],
+      "sha256": "fc4c3b59358ada164552084a8ebee637c221e4059267d0f8325b3b560f6c7f0a",
+      "url": "https://files.pythonhosted.org/packages/f0/33/12020ba99beaff91682b28dc0bbf0345bbc3244a4afbae7644e4fa348f23/webcolors-24.8.0-py3-none-any.whl",
+      "version": "24.8.0"
+    }
+  }
+}
