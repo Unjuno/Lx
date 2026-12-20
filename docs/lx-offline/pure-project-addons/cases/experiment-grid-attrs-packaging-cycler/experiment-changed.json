@@ -1,0 +1,1 @@
+{"schema":"lx.experiment-grid/v1","requirement":"scipy>=1.15.3,!=1.17.0,<1.19","candidates":["1.15.3","1.17.0","1.18.1","1.19.0"],"alpha":[1,4,5],"beta":[0,1]}
