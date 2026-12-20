@@ -14,6 +14,7 @@ from pathlib import Path
 import re
 import shlex
 import shutil
+import stat
 import subprocess
 import sys
 
@@ -21,6 +22,8 @@ sys.dont_write_bytecode = True
 CAP = 32 * 1024 * 1024
 EXPECTED_WASM = "7109a7980aa3450683b28132254628c9957e6d28a7665448d95e8204692a07b6"
 EXPECTED_ZIP = "94cc47c737de59e47c282ef0dfd2e9670de01b0641a39cb283cf980c63b8b0ff"
+NATIVE_NONDEBUG_TSV = "7583cfa7bf23a8955c8ef0fc8c4d506e5d192bcafd03ecbbb265174b4960d611"
+NATIVE_DIAGNOSTIC_CAP = 64 * 1024
 NATIVE_MANIFEST = "1347bbc74a5126f8dcb77404f79d48eafb490129ef89d3df19c0ef673141a74a"
 THIN_MANIFEST = "a9012b2957c953b3ed4fae0427a4862c9616bf13830ad979263e1371e866f60f"
 SDK_MANIFEST = "f77f7d2d4e7368ef063da14de49644383b8c062adcaf86934d84340337060e1c"
@@ -122,16 +125,74 @@ def registry(source):
     return s
 
 
+def _native_diagnostic_rows(data):
+    require(len(data) <= NATIVE_DIAGNOSTIC_CAP and (not data or data.endswith(b"\n")),
+            "invalid native diagnostic size or terminator")
+    rows = {}
+    for line in data.decode("utf-8").split("\n")[:-1]:
+        path, identity = line.split("\t")
+        require(path.isprintable() and "\\" not in path and
+                not any(part in ("", ".", "..") for part in path.split("/")) and path not in rows,
+                "invalid native diagnostic path")
+        require(re.fullmatch(r"(?:wasm-nondebug|archive-nondebug|empty):[0-9a-f]{64}", identity),
+                "invalid native diagnostic identity")
+        rows[path] = identity
+    return rows
+
+
+def _native_diagnostic(actual, public_reference, source_count):
+    fd = os.open(public_reference, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
+    try:
+        require(stat.S_ISREG(os.fstat(fd).st_mode), "invalid native diagnostic reference file")
+        with open(fd, "rb", closefd=False) as stream:
+            reference = stream.read(NATIVE_DIAGNOSTIC_CAP + 1)
+    finally:
+        os.close(fd)
+    require(sha256(reference).hexdigest() == NATIVE_NONDEBUG_TSV,
+            "invalid native diagnostic reference pin")
+    # The number of generated rows must still be the number of source inputs.
+    require(len(actual) <= NATIVE_DIAGNOSTIC_CAP and actual.count(b"\n") == source_count,
+            "invalid native diagnostic record boundaries")
+    expected, observed = _native_diagnostic_rows(reference), _native_diagnostic_rows(actual)
+    # Output paths come only from the pinned public reference, never the observation.
+    return {
+        "changed_observed": [[p, observed[p].split(":", 1)[1]] for p in expected
+                             if p in observed and observed[p] != expected[p]],
+        "missing_expected": [[p, expected[p].split(":", 1)[1]] for p in expected if p not in observed],
+        "unknown_count": len(observed.keys() - expected.keys()),
+    }
+
+
+def verify_cold_native_inputs(actual, public_reference, source_count):
+    matches = sha256(actual).hexdigest() == NATIVE_NONDEBUG_TSV
+    if not matches:
+        # Best-effort diagnostics must not alter the gate or expose a raw error.
+        try:
+            fallback = 'native-input-diagnostic {"state":"unavailable"}'
+            try:
+                message = "native-input-diagnostic " + json.dumps(
+                    _native_diagnostic(actual, public_reference, source_count),
+                    separators=(",", ":"), ensure_ascii=True)
+                if len(message) + 1 > NATIVE_DIAGNOSTIC_CAP:
+                    message = fallback
+            except (OSError, ValueError):
+                message = fallback
+            print(message, flush=True)
+        except Exception:
+            pass
+    require(matches, "source-built executable/native relocations differ from verified inputs")
+
+
 def check_archive_inputs(args, root, upstream, cp, sdk, bin_, policy, cold=False):
     b = upstream / "build"
     if cold:
         normalizer = module("normalize_native", pin(Path(__file__).with_name("normalize_native.py"),
                             "b70eb3e1c37e0c84842a15b45d8d3329c0505ec891c4c34ee79f84d5abdc29f1"))
         cmd = normalizer.read_plan(args, upstream)
+        files = normalizer.native_inputs(cmd, upstream)
         actual = "".join(f"{f.relative_to(upstream).as_posix()}\t{normalizer.native_hash(f, bin_ / 'llvm-ar', upstream)}\n"
-                         for f in normalizer.native_inputs(cmd, upstream))
-        require(sha256(actual.encode()).hexdigest() == "7583cfa7bf23a8955c8ef0fc8c4d506e5d192bcafd03ecbbb265174b4960d611",
-                "source-built executable/native relocations differ from verified inputs")
+                         for f in files)
+        verify_cold_native_inputs(actual.encode(), Path(__file__).with_name("native_inputs_nondebug.tsv"), len(files))
     else:
         prior_cmd = shlex.split(args.read_text().splitlines()[-1])
         old_root = Path(prior_cmd[0]).parents[4]
