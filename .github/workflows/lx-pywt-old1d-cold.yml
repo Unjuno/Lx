@@ -1,0 +1,48 @@
+name: LX legacy PyWavelets 1D cold WASI (opt-in)
+on:
+  pull_request:
+    types: [labeled]
+    paths:
+      - 'docs/lx-offline/native-cases/pywt-static/**'
+      - '.github/workflows/lx-pywt-old1d-cold.yml'
+permissions:
+  contents: read
+concurrency:
+  group: lx-pywt-old1d-cold
+  cancel-in-progress: false
+jobs:
+  exact-old1d:
+    if: github.event.pull_request.number == 206 && github.event.label.name == 'lx-pywt-old1d-cold-ci' && github.event.pull_request.head.repo.full_name == github.repository && github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Refuse a late runner before ordinary checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          now=$(date +%s)
+          # 21:00 JST absolute end; leave 2 minutes for independent acceptance.
+          test "$((now + 2400 + 120))" -le 1797768000 || { echo "One-time PyWavelets cutoff passed"; exit 1; }
+          printf "LX_PYWT_DEADLINE_EPOCH=%s\n" "$((now + 2385))" >> "$GITHUB_ENV"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/lx-pywt-old1d-cold.yml
+            /docs/lx-offline/native-cases/pywt-static/
+            /docs/lx-offline/legacy-native-api-closure/pywt-ci/
+            /docs/lx-offline/legacy-numpy-scipy-pandas/archive_smoke.mjs
+            /docs/lx-offline/qutip-compact/inputs.json
+            /docs/lx-offline/scipy-highs-milp/
+            /docs/lx-offline/scipy-ode-bdf/recover_v38.py
+            /recovery/manifest.json
+            /recovery/parts/
+            /recovery/v43/source/fixtures/site-wasi/site-wasi-runtime.mjs
+            /sites/l1/support/archive-readback/archive-readback.mjs
+      - name: Check transfer, ABI-planning, and the independent saved-result oracle
+        run: python3 -B -m unittest discover -s docs/lx-offline/native-cases/pywt-static
+      - name: Verify the original reference first; link, execute and re-read legacy 1D once
+        run: |
+          python3 -IB docs/lx-offline/native-cases/pywt-static/cold_old1d_ci.py \
+            "$RUNNER_TEMP/lx-pywt-old1d"
