@@ -1,0 +1,396 @@
+diff --git a/docs/lx-offline/native-cases/pywt-static/cold_old1d_ci.py b/docs/lx-offline/native-cases/pywt-static/cold_old1d_ci.py
+--- a/docs/lx-offline/native-cases/pywt-static/cold_old1d_ci.py
++++ b/docs/lx-offline/native-cases/pywt-static/cold_old1d_ci.py
+@@ -416,7 +416,7 @@
+          "8 GiB build memory guard was not applied")
+ 
+ 
+-def offline(root, initial, node, env, deadline):
++def offline(root, initial, node, env, deadline, *, recover_pair=False):
+     cache = root / "downloads"
+     common = root / COMMON_PRODUCT
+     verify_common_product(common)
+@@ -455,6 +455,10 @@
+     phase("pywt-static-link", [py, "-IB", HERE / "link_old1d.py", bench, baseline,
+                               cache / "pywavelets-1.8.0.tar.gz", product, "--preflight-common", common],
+           root, env, budget(deadline, GUEST_RESERVE), initial)
++    if recover_pair:
++        phase("save-pinned-runtime-pair", [py, "-IB", HERE / "recover_runtime_pair.py", root],
++              root, env, min(GUEST_RESERVE, budget(deadline)), initial)
++        return
+     phase("old-1d-wasi-then-archive-reads", [node, "--wasm-max-mem-pages=1536", HERE / "run_archived_old1d.mjs",
+           "run", product, bench / "public-ode", root / "proof"], root, env,
+           min(GUEST_RESERVE, budget(deadline)), initial)
+@@ -502,6 +506,7 @@
+     p.add_argument("--initial-free", type=int)
+     p.add_argument("--node")
+     p.add_argument("--deadline", type=float)
++    p.add_argument("--recover-pair", action="store_true", help="after the exact static link, seal only its pinned pair")
+     args = p.parse_args()
+     root = args.work.resolve()
+     need(" " not in str(root), "work path must be space-free")
+@@ -519,7 +524,7 @@
+         return
+     if args.offline:
+         locked_scope(args.offline)
+-        offline(root, args.initial_free, args.node, dict(os.environ), args.deadline)
++        offline(root, args.initial_free, args.node, dict(os.environ), args.deadline, recover_pair=args.recover_pair)
+         return
+     need(approved_environment(os.environ) and platform.machine() == "x86_64", "not the selected public CI attempt")
+     pr = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())
+@@ -537,7 +542,10 @@
+         need(shutil.which(exe) is not None, f"missing preinstalled host tool: {exe}")
+     node = installed_node()
+     python, lib = installed_python()
+-    root.mkdir()
++    if args.recover_pair:
++        root.mkdir(mode=0o700)
++    else:
++        root.mkdir()
+     for name in ("downloads", "home", "tmp", "bin"):
+         (root / name).mkdir()
+     ns = os.readlink("/proc/self/ns/net")
+@@ -559,7 +567,8 @@
+           min(60, budget(deadline, BASELINE_RESERVE + PYWT_RESERVE)), initial)
+     trial_ingress(root, env, deadline, initial, lambda cap: [*ci_scope(cap), "--common-scope", ns])
+     phase("offline-build-and-proof", [*ci_scope(), "--offline", ns, "--node", node, "--initial-free", initial,
+-                                     "--deadline", deadline], root, env, budget(deadline), initial)
++                                     "--deadline", deadline, *(["--recover-pair"] if args.recover_pair else [])],
++          root, env, budget(deadline), initial)
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/docs/lx-offline/native-cases/pywt-static/recover_runtime_pair.py b/docs/lx-offline/native-cases/pywt-static/recover_runtime_pair.py
+new file mode 100644
+--- /dev/null
++++ b/docs/lx-offline/native-cases/pywt-static/recover_runtime_pair.py
+@@ -0,0 +1,148 @@
++"""Seal the two byte-pinned #206 runtime products after the unchanged static link."""
++import argparse
++from contextlib import contextmanager
++import ctypes
++import errno
++from hashlib import sha256
++import json
++import os
++from pathlib import Path
++import secrets
++import stat
++
++DESTINATION = "recovered-pair"
++REF_MAIN = "98cffe2a60b07cf39cd17a24a11cbf88d947025e"
++REF_TREE = "aa7abba3aa147aecf88bed8045685cdc97ac988f"
++CAP = 32 * 1024 * 1024
++PINS = {
++    "pywt-metered.wasm": "d2b2648ab1f39810c8449485601982dc5426ed9e657f31ec87cc6ccf200f1c87",
++    "pywt-stdlib.zip": "3bfc7dac242a8d96a9692f635e3bc1286164b7ce55900d61d1cd8da3c709bb83",
++}
++MAGIC = {"pywt-metered.wasm": b"\0asm\x01\0\0\0", "pywt-stdlib.zip": b"PK\x03\x04"}
++DIR_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC
++FILE_FLAGS = os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC | os.O_NONBLOCK
++
++
++@contextmanager
++def directory(path):
++    path = Path(path)
++    if not path.is_absolute() or ".." in path.parts:
++        raise ValueError("use the absolute private work directory")
++    fd = os.open(path.anchor, DIR_FLAGS)
++    try:
++        for segment in path.parts[1:]:
++            nxt = os.open(segment, DIR_FLAGS, dir_fd=fd)
++            os.close(fd)
++            fd = nxt
++        st = os.fstat(fd)
++        if st.st_uid != os.geteuid() or stat.S_IMODE(st.st_mode) & 0o077:
++            raise ValueError("recovery requires a private work directory")
++        yield fd
++    finally:
++        os.close(fd)
++
++
++def identity(st):
++    return st.st_dev, st.st_ino, st.st_size, st.st_ctime_ns, st.st_mtime_ns
++
++
++def copy_product(source_fd, stage_fd, name, expected, cap):
++    with os.fdopen(os.open(name, FILE_FLAGS, dir_fd=source_fd), "rb") as source:
++        before = os.fstat(source.fileno())
++        if not stat.S_ISREG(before.st_mode):
++            raise ValueError(f"{name}: not a regular file")
++        if not 0 < before.st_size < cap:
++            raise ValueError(f"{name}: outside the strict byte bound")
++        read, checksum = 0, sha256()
++        dest = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC,
++                       0o600, dir_fd=stage_fd)
++        with os.fdopen(dest, "wb") as stream:
++            os.fchmod(stream.fileno(), 0o600)
++            while read < before.st_size:
++                raw = source.read(min(1024**2, before.st_size - read))
++                if not raw:
++                    raise ValueError(f"{name}: file ended early")
++                if read == 0 and not raw.startswith(MAGIC[name]):
++                    raise ValueError(f"{name}: wrong container magic")
++                stream.write(raw)
++                checksum.update(raw)
++                read += len(raw)
++            current = os.stat(name, dir_fd=source_fd, follow_symlinks=False)
++            if (source.read(1) or identity(os.fstat(source.fileno())) != identity(before)
++                    or identity(current) != identity(before)):
++                raise ValueError(f"{name}: changed during copy")
++            observed = checksum.hexdigest()
++            if observed != expected:
++                raise ValueError(f"{name}: SHA-256 differs from #206")
++            stream.flush()
++            os.fsync(stream.fileno())
++    return {"name": name, "bytes": read, "sha256": observed}
++
++
++def atomic_noreplace():
++    # Same-directory atomic publication including the no-clobber guarantee,
++    # even if another process creates an empty destination during validation.
++    try:
++        rename = ctypes.CDLL(None, use_errno=True).renameat2
++    except AttributeError as exc:
++        raise ValueError("renameat2(RENAME_NOREPLACE) unavailable") from exc
++    rename.argtypes = (ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint)
++    rename.restype = ctypes.c_int
++    return rename
++
++
++def save(root, *, pins=PINS, cap=CAP):
++    # Test-only injection is not part of the executable CLI.
++    if set(pins) != set(PINS) or not 0 < cap <= CAP:
++        raise ValueError("invalid pair policy")
++    rename = atomic_noreplace()
++    with directory(root) as parent:
++        try:
++            os.stat(DESTINATION, dir_fd=parent, follow_symlinks=False)
++        except FileNotFoundError:
++            pass
++        else:
++            raise FileExistsError(errno.EEXIST, "recovered pair destination already exists", DESTINATION)
++        source_fd = os.open("pywt", DIR_FLAGS, dir_fd=parent)
++        stage_name = ".recover-pair-" + secrets.token_hex(8)
++        try:
++            os.mkdir(stage_name, 0o700, dir_fd=parent)
++            published = False
++            try:
++                stage_fd = os.open(stage_name, DIR_FLAGS, dir_fd=parent)
++                try:
++                    os.fchmod(stage_fd, 0o700)
++                    rows = [copy_product(source_fd, stage_fd, name, pins[name], cap) for name in PINS]
++                    os.fsync(stage_fd)
++                    if rename(parent, os.fsencode(stage_name), parent, os.fsencode(DESTINATION), 1):
++                        err = ctypes.get_errno()
++                        raise OSError(err, os.strerror(err), DESTINATION)
++                    published = True
++                    os.fsync(parent)
++                finally:
++                    if not published:
++                        for name in PINS:
++                            try:
++                                os.unlink(name, dir_fd=stage_fd)
++                            except FileNotFoundError:
++                                pass
++                    os.close(stage_fd)
++            finally:
++                if not published:
++                    os.rmdir(stage_name, dir_fd=parent)
++        finally:
++            os.close(source_fd)
++    return {"schema": "lx.pywt.recovered-pair/v1", "reference_main": REF_MAIN,
++            "reference_tree": REF_TREE, "physical_output": DESTINATION, "files": rows,
++            "guest_instances": 0, "formal_sites_readback": False, "deployment_approved": False}
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("work", type=Path)
++    args = parser.parse_args()
++    print(json.dumps(save(args.work), sort_keys=True), flush=True)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/docs/lx-offline/native-cases/pywt-static/test_recover_pair.py b/docs/lx-offline/native-cases/pywt-static/test_recover_pair.py
+new file mode 100644
+--- /dev/null
++++ b/docs/lx-offline/native-cases/pywt-static/test_recover_pair.py
+@@ -0,0 +1,176 @@
++"""Focused, no-network tests for the fixed v8 two-file recovery exit."""
++import ast
++from hashlib import sha256
++import importlib.util
++import io
++import os
++from pathlib import Path
++import stat
++import sys
++import tempfile
++import types
++import unittest
++from unittest.mock import patch
++from zipfile import ZipFile
++
++HERE = Path(__file__).resolve().parent
++PRODUCT = HERE / "recover_runtime_pair.py"
++DRIVER = HERE / "cold_old1d_ci.py"
++NAMES = ("pywt-metered.wasm", "pywt-stdlib.zip")
++WASM = b"\0asm\x01\0\0\0"
++def zip_fixture():
++    raw = io.BytesIO()
++    with ZipFile(raw, "w") as z:
++        z.writestr("test.txt", b"not PyWavelets data")
++    return raw.getvalue()
++PAYLOADS = {NAMES[0]: WASM, NAMES[1]: zip_fixture()}
++TEST_PINS = {k: sha256(v).hexdigest() for k, v in PAYLOADS.items()}
++
++
++class PairExitTest(unittest.TestCase):
++    def setUp(self):
++        self.assertTrue(PRODUCT.is_file(), "no runtime-pair writer exists yet")
++        spec = importlib.util.spec_from_file_location("recover_runtime_pair", PRODUCT)
++        self.pair = importlib.util.module_from_spec(spec)
++        spec.loader.exec_module(self.pair)
++        temp = tempfile.TemporaryDirectory()
++        self.addCleanup(temp.cleanup)
++        self.root = Path(temp.name)
++        self.product = self.root / "pywt"
++        self.product.mkdir()
++        for n, raw in PAYLOADS.items():
++            (self.product / n).write_bytes(raw)
++        (self.product / "link.log").write_bytes(b"must not be retained")
++
++    def no_result(self):
++        self.assertFalse(os.path.lexists(self.root / "recovered-pair"))
++        self.assertEqual(list(self.root.glob(".recover-pair-*")), [])
++
++    def test_exports_just_two_exact_regular_bytes_and_capacity(self):
++        receipt = self.pair.save(self.root, pins=TEST_PINS)
++        folder = self.root / "recovered-pair"
++        self.assertEqual(set(p.name for p in folder.iterdir()), set(NAMES))
++        self.assertEqual(stat.S_IMODE(folder.stat().st_mode), 0o700)
++        for n, content in PAYLOADS.items():
++            self.assertEqual((folder / n).read_bytes(), content)
++            self.assertEqual(stat.S_IMODE((folder / n).stat().st_mode), 0o600)
++        self.assertEqual(receipt["files"], [
++            {"name":n,"bytes":len(PAYLOADS[n]),"sha256":TEST_PINS[n]} for n in NAMES])
++        self.assertIs(receipt["formal_sites_readback"],False)
++        self.assertEqual(receipt["guest_instances"],0)
++
++    def test_default_frozen_pins_reject_nonproduction_bytes(self):
++        with self.assertRaisesRegex(ValueError,"SHA-256"):
++            self.pair.save(self.root)
++        self.no_result()
++
++    def test_second_file_mismatch_never_exposes_first(self):
++        target=self.product / NAMES[1]
++        target.write_bytes(PAYLOADS[NAMES[1]][:-1]+b"X")
++        with self.assertRaisesRegex(ValueError,"SHA-256"):
++            self.pair.save(self.root,pins=TEST_PINS)
++        self.no_result()
++
++    def test_missing_second_file_never_exposes_first(self):
++        (self.product / NAMES[1]).unlink()
++        with self.assertRaises(FileNotFoundError):
++            self.pair.save(self.root,pins=TEST_PINS)
++        self.no_result()
++
++    def test_rejects_symlink_even_if_link_target_bytes_match(self):
++        f=self.product/NAMES[1]
++        p=self.root/"otherwise-exact.zip"
++        p.write_bytes(f.read_bytes())
++        f.unlink()
++        f.symlink_to(p)
++        with self.assertRaises(OSError):
++            self.pair.save(self.root,pins=TEST_PINS)
++        self.no_result()
++
++    def test_rejects_nonregular_and_strict_size_limit(self):
++        f=self.product/NAMES[0]
++        f.unlink()
++        os.mkfifo(f)
++        with self.assertRaisesRegex(ValueError,"regular"):
++            self.pair.save(self.root,pins=TEST_PINS)
++        self.no_result()
++        f.unlink()
++        f.write_bytes(WASM)
++        with self.assertRaisesRegex(ValueError,"byte bound"):
++            self.pair.save(self.root,pins=TEST_PINS,cap=len(WASM))
++        self.no_result()
++
++    def test_concurrent_preexisting_empty_destination_never_replaced(self):
++        real_copy=self.pair.copy_product
++        folder=self.root/"recovered-pair"
++        inode=[]
++        def complete_with_race(*args):
++            r=real_copy(*args)
++            if args[2]==NAMES[1]:
++                folder.mkdir()
++                inode.append(folder.stat().st_ino)
++            return r
++        with patch.object(self.pair,"copy_product",side_effect=complete_with_race):
++            with self.assertRaises(FileExistsError):
++                self.pair.save(self.root,pins=TEST_PINS)
++        self.assertEqual([folder.stat().st_ino],inode)
++        self.assertEqual(list(folder.iterdir()),[])
++        self.assertEqual(list(self.root.glob(".recover-pair-*")),[])
++
++    def test_input_root_must_be_private(self):
++        self.root.chmod(0o755)
++        with self.assertRaisesRegex(ValueError,"private"):
++            self.pair.save(self.root,pins=TEST_PINS)
++        self.no_result()
++
++
++class DispatchTest(unittest.TestCase):
++    def drive(self, *, recovery=None, failure=None):
++        src=ast.parse(DRIVER.read_bytes())
++        f=next(n for n in src.body if isinstance(n,ast.FunctionDef) and n.name=="offline")
++        self.assertIn("recover_pair",[n.arg for n in f.args.kwonlyargs],"no dedicated recovery branch")
++        work=tempfile.TemporaryDirectory()
++        self.addCleanup(work.cleanup)
++        root=Path(work.name)
++        (root/"baseline").mkdir()
++        for filename in ["unmetered.wat","metered.wat"]:
++            (root/"baseline"/filename).touch()
++        called=[]
++        def phase(title,args,*rest):
++            called.append((title,args,rest[-2]))
++            if title==failure: raise ValueError("original gate failed")
++        def verify(baseline): called.append(("verified_reference",[baseline],0))
++        ns=dict(COMMON_PRODUCT="common",UV_NAME="uv",HERE=HERE,HIGH=HERE,ROOT=HERE,
++                upstream_source=types.SimpleNamespace(ODE_RECOVERY_VIEW="ode",NAME="upstream"),
++                os=types.SimpleNamespace(sched_getaffinity=lambda n:{0,1}),
++                sys=sys,GIB=1,BASELINE_RESERVE=360,PYWT_RESERVE=420,GUEST_RESERVE=30,
++                COLD_OBSERVED_WINDOW=1475,budget=lambda *a:2000,space=lambda *a:200,
++                need=lambda *a:None,prepare_uv=lambda *a:None,phase=phase,
++                verify_common_product=lambda *a:None,verify_reference=verify)
++        exec(compile(ast.Module(body=[f],type_ignores=[]),str(DRIVER),"exec"),ns)
++        args=dict(recover_pair=recovery) if recovery is not None else {}
++        kwargs={}
++        if failure:
++            with self.assertRaisesRegex(ValueError,"original gate failed"):
++                ns["offline"](root,100,"node",{},9999,**args)
++        else:
++            ns["offline"](root,100,"node",{},9999,**args)
++        return called
++
++    def test_recovery_uses_same_build_then_saves_instead_of_starting_guest(self):
++        old,new=self.drive(),self.drive(recovery=True)
++        self.assertEqual([i[0] for i in old[:-1]],[i[0] for i in new[:-1]])
++        self.assertEqual([i[0] for i in old],["early-baseline-python-zip","cold-workbench",
++            "exact-fortranobject-identity","exact-reference-link","verified_reference",
++            "pywt-static-link","old-1d-wasi-then-archive-reads"])
++        self.assertEqual(new[-1][0],"save-pinned-runtime-pair")
++        self.assertEqual(new[-1][1][2].name,"recover_runtime_pair.py")
++        self.assertEqual(new[-1][2],30)
++
++    def test_original_gate_failure_no_save_or_guest(self):
++        result=self.drive(recovery=True,failure="exact-reference-link")
++        self.assertEqual(result[-1][0],"exact-reference-link")
++
++
++if __name__=="__main__":
++    unittest.main(verbosity=2)

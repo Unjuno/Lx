@@ -1,0 +1,151 @@
+{
+  "schema": "lx.v8.pywt-recovery-checkout/v1",
+  "repository": "Unjuno/Lx",
+  "commit": "98cffe2a60b07cf39cd17a24a11cbf88d947025e",
+  "tree": "aa7abba3aa147aecf88bed8045685cdc97ac988f",
+  "base": "10e3626baec04f29a647710f78f2dac89e6c1bdd",
+  "historical_ci_commit": "447261c5abfc9b6259accd38cedfbcb6f4f73b6e",
+  "historical_ci_run": 50612236425,
+  "old_ci_tree_checked": true,
+  "old_ci_tree": "aa7abba3aa147aecf88bed8045685cdc97ac988f",
+  "fixed_files": [
+    {
+      "path": ".github/workflows/lx-pywt-old1d-cold.yml",
+      "action": "added",
+      "mode": "100644",
+      "blob": "f10787a95f6a135dd322c2081846969c9c3e4570",
+      "bytes": 2221
+    },
+    {
+      "path": "docs/lx-offline/native-cases/pywt-static/README.md",
+      "action": "added",
+      "mode": "100644",
+      "blob": "811996b53969837c75c26936d8daefdc5b13511c",
+      "bytes": 10164
+    },
+    {
+      "path": "docs/lx-offline/native-cases/pywt-static/closure_plan.py",
+      "action": "added",
+      "mode": "100644",
+      "blob": "0bad286556bb28e742b4f23300a608927ea91afb",
+      "bytes": 3191
+    },
+    {
+      "path": "docs/lx-offline/native-cases/pywt-static/cold_old1d_ci.py",
+      "action": "added",
+      "mode": "100644",
+      "blob": "33335eeea899cde804556d532c8803a79e65d14f",
+      "bytes": 27559
+    },
+    {
+      "path": "docs/lx-offline/native-cases/pywt-static/guest_wavelet_cases.py",
+      "action": "added",
+      "mode": "100644",
+      "blob": "eeb1ce3205373f1d90be63bef655d98848aa25f6",
+      "bytes": 1865
+    },
+    {
+      "path": "docs/lx-offline/native-cases/pywt-static/historical_recover_v38.py",
+      "action": "added",
+      "mode": "100644",
+      "blob": "0c8da5c41856c116497853f309e0e9c073230e0b",
+      "bytes": 6166
+    },
+    {
+      "path": "docs/lx-offline/native-cases/pywt-static/link_old1d.py",
+      "action": "added",
+      "mode": "100644",
+      "blob": "227d5e1d73c582723605a8cd8c04a51f71afb985",
+      "bytes": 13930
+    },
+    {
+      "path": "docs/lx-offline/native-cases/pywt-static/preflight_common.py",
+      "action": "added",
+      "mode": "100644",
+      "blob": "a9dce1e8c8ab8bfe599e5579e8c5688f4a03c7b7",
+      "bytes": 18288
+    },
+    {
+      "path": "docs/lx-offline/native-cases/pywt-static/repair_fortranobject_identity.py",
+      "action": "added",
+      "mode": "100644",
+      "blob": "7adc3e26d35a5f58f2be3a2b711da4b89b4144e0",
+      "bytes": 7789
+    },
+    {
+      "path": "docs/lx-offline/native-cases/pywt-static/run_archived_old1d.mjs",
+      "action": "added",
+      "mode": "100644",
+      "blob": "94616bd90058efbd78d0970942fef4271220bc03",
+      "bytes": 8793
+    },
+    {
+      "path": "docs/lx-offline/native-cases/pywt-static/test_closure.py",
+      "action": "added",
+      "mode": "100644",
+      "blob": "fdf8afce01cefca59b594921ab5ed66a56c79cc0",
+      "bytes": 1965
+    },
+    {
+      "path": "docs/lx-offline/native-cases/pywt-static/test_cold_old1d_ci.py",
+      "action": "added",
+      "mode": "100644",
+      "blob": "6b3528236709261361823723b0b7ff44b81eb8a0",
+      "bytes": 6034
+    },
+    {
+      "path": "docs/lx-offline/native-cases/pywt-static/test_common_ingress.py",
+      "action": "added",
+      "mode": "100644",
+      "blob": "6ea996078577a4cff1205112ecafb7a88c80f8e6",
+      "bytes": 8065
+    },
+    {
+      "path": "docs/lx-offline/native-cases/pywt-static/test_preflight_common.py",
+      "action": "added",
+      "mode": "100644",
+      "blob": "622352c67459bf3f6e4e2a6880bb397631150256",
+      "bytes": 5816
+    },
+    {
+      "path": "docs/lx-offline/native-cases/pywt-static/test_upstream_source.py",
+      "action": "added",
+      "mode": "100644",
+      "blob": "212a25bfefa10adf4453f9021de583438e9f9db5",
+      "bytes": 7695
+    },
+    {
+      "path": "docs/lx-offline/native-cases/pywt-static/test_verify_legacy_db2_stdout.py",
+      "action": "added",
+      "mode": "100644",
+      "blob": "e1016be1ed7ca18785c816578c855c3a4eefc546",
+      "bytes": 5277
+    },
+    {
+      "path": "docs/lx-offline/native-cases/pywt-static/upstream_source.py",
+      "action": "added",
+      "mode": "100644",
+      "blob": "142e81529a6ee5d25b404dde399d0c27e2d27278",
+      "bytes": 11250
+    },
+    {
+      "path": "docs/lx-offline/native-cases/pywt-static/verify_legacy_db2_stdout.py",
+      "action": "added",
+      "mode": "100644",
+      "blob": "87403438f13c58f2f1f30d556ba7fda3aa64fedc",
+      "bytes": 4502
+    },
+    {
+      "path": "docs/lx-offline/scipy-highs-milp/rebuild_cold.py",
+      "action": "modified",
+      "mode": "100644",
+      "blob": "e254efc8e388568042f12978319d003d15e3d2f7",
+      "bytes": 23119
+    }
+  ],
+  "recorded_materials_bytes": 567956521,
+  "recorded_asset_count": 21,
+  "prior_free_ceiling_bytes": 576716800,
+  "prior_elapsed_s": 1419,
+  "inputs_scope": "old Git tree and shared CI evidence only; no authority to launch"
+}

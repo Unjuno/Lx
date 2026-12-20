@@ -1,0 +1,90 @@
+name: "LX #206 certified runtime pair recovery"
+on:
+  push:
+    branches: [lx-v8-recover-pywt-20261220]
+    paths:
+      - '.github/workflows/lx-v8-pywt-recovery.yml'
+      - '.github/lx-v8-pywt/**'
+permissions:
+  contents: read
+concurrency:
+  group: lx-v8-recover-pywt-20261220
+  cancel-in-progress: false
+jobs:
+  exact-recover-pair:
+    if: github.repository == 'Unjuno/Lx' && github.run_attempt == '1' && github.event.before == '98cffe2a60b07cf39cd17a24a11cbf88d947025e' && !github.event.created && !github.event.forced && !github.event.deleted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Keep the absolute window and independent readback reserve
+        shell: bash
+        run: |
+          set -euo pipefail
+          now=$(date +%s)
+          test "$now" -ge 1797775223
+          test "$((now + 2400 + 120))" -le 1797782400
+          printf 'LX_PYWT_DEADLINE_EPOCH=%s\nLX_V8_JOB_STOP_EPOCH=%s\n' "$((now + 2385))" "$((now + 2400))" >> "$GITHUB_ENV"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 3
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/lx-v8-pywt-recovery.yml
+            /.github/workflows/lx-pywt-old1d-cold.yml
+            /.github/lx-v8-pywt/
+            /docs/lx-offline/native-cases/pywt-static/
+            /docs/lx-offline/legacy-native-api-closure/pywt-ci/
+            /docs/lx-offline/legacy-numpy-scipy-pandas/archive_smoke.mjs
+            /docs/lx-offline/qutip-compact/inputs.json
+            /docs/lx-offline/scipy-highs-milp/
+            /docs/lx-offline/scipy-ode-bdf/recover_v38.py
+            /recovery/manifest.json
+            /recovery/parts/
+            /recovery/v43/source/fixtures/site-wasi/site-wasi-runtime.mjs
+            /sites/l1/support/archive-readback/archive-readback.mjs
+      - name: Verify the certified checkout and exact additive recovery patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -IB .github/lx-v8-pywt/prepare.py prepare "$GITHUB_WORKSPACE"
+          python3 -B -m unittest discover -s docs/lx-offline/native-cases/pywt-static
+      - name: Build once and require both certified raw identities before either upload
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          log="$RUNNER_TEMP/lx-v8-local-build.log"
+          case_dir=docs/lx-offline/native-cases/pywt-static
+          if ! python3 -IB "$case_dir/cold_old1d_ci.py" "$RUNNER_TEMP/lx-pywt-old1d" --recover-pair >"$log" 2>&1; then
+            grep -E '^phase=[-a-z]+ (wall_limit_s=[0-9]+ free_bytes=[0-9]+|passed elapsed_s=[0-9.]+)$' "$log" | tail -2 || true
+            echo "::error::Exact rebuild or raw recovery did not pass; nothing was selected for upload."
+            exit 1
+          fi
+          python3 -IB "$RUNNER_TEMP/lx-v8-controls/prepare.py" verify-pair "$RUNNER_TEMP/lx-pywt-old1d/recovered-pair"
+          test "$(($(date +%s) + 300))" -le "$LX_V8_JOB_STOP_EPOCH"
+      - name: Retain the single exact WASM in the public repository
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        timeout-minutes: 2
+        with:
+          name: lx206-pywt-metered-wasm
+          path: ${{ runner.temp }}/lx-pywt-old1d/recovered-pair/pywt-metered.wasm
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 6
+          overwrite: false
+      - name: Require time remaining for the second artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(($(date +%s) + 120))" -le "$LX_V8_JOB_STOP_EPOCH"
+      - name: Retain the single exact Python ZIP in the public repository
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        timeout-minutes: 2
+        with:
+          name: lx206-pywt-stdlib-zip
+          path: ${{ runner.temp }}/lx-pywt-old1d/recovered-pair/pywt-stdlib.zip
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 6
+          overwrite: false
