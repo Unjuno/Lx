@@ -103,8 +103,9 @@ credentials, Sites, or publication.
    Before spending on the cold build, check the exact historical ZIP.
    Rebuild the 312 original native link inputs plus the 3 reference additions;
    require the historical metered WASM and ZIP bytes. Any mismatch stops
-   before PyWavelets. In particular, don't substitute a host's zlib output
-   or silently normalize a changed source archive.
+   before PyWavelets. Do not substitute a different host zlib output or a
+   different source tree. The acquisition below checks the renamed repo's
+   transport without changing the historical raw-SHA entry point.
 3. On the same workbench, compile the 4 official 1.8.0 Cython units and 5
    official C providers, add fully qualified inittab registrations, link
    once, and validate the reference imports, exports, memory and metering.
@@ -119,3 +120,30 @@ The CI disk archive and the diagnostic log are not a formal LX Sites
 deployment or a persistent hosted archive; the actual typed link, WASI and
 retrieval require a successful opt-in CI run. The previous single-object
 `#202` receipt is not this proof. No 2D test is part of this workflow.
+
+### Renamed upstream repository: one transport replacement
+
+The published cold recipe's original tar pin and its CLI remain unchanged.
+For this opt-in only, obtain the [same fixed upstream commit](https://github.com/ClayGendron/wasiverse/commit/7fbabcec286837441dfa7a4ea160ee4bba7777b8)
+from the canonical `ClayGendron/wasiverse` archive endpoint (one request chain,
+no fallback). The new tar occupies the single old source-tar budget slot.
+The Qhull tar still needs its historical SHA; their aggregate allowance
+remains 22,862,096 bytes. The ordinary sparse project checkout is separate.
+
+Before the other archives, admit only the exact commit/root and recompute
+the root Git tree `b3dfc6c778332600195d89d37017637e8c920551` from the archive's
+4,569 leaf paths, Git modes and actual blob bytes, including both tracked
+symlink texts. All 727 source directories and the 47,538,412 regular-file
+bytes are covered. No extra paths, links to follow, or untracked empty
+directories can enter the workbench. The receipt records the new tar's
+actual bytes and SHA-256 as an envelope identity, not as the old tar SHA.
+
+The offline cold consumer repeats that proof against the same received
+tar and receipt, rechecks all 18 existing dependency pins, and supplies the
+verified regular files/modes to the pinned original compiler function via
+a local staging envelope (symlinks are verified only, never materialized).
+Its staging SHA is reported separately. No build can count as accepted
+unless both historical reference outputs are byte-identical before the
+single PyWavelets guest. All these gates retain the existing maximum
+budget and one authorized attempt; this approval ends Dec 20 2026 at
+18:00 JST even if the CI time cap would allow a later end.
