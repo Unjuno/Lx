@@ -2,6 +2,7 @@
 import argparse
 import ast
 from copy import copy
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -15,6 +16,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from cold_old1d_ci import HIGH, ROOT, digest, need, verify_reference
 from closure_plan import MODULES, PROVIDERS, audit
+from preflight_common import abi_view, admit_object, consume_common, dep_roots, target_flags
 
 
 QUTIP_LOCK = "4ffd23648ae7b6dd583e9b250347494dd4d3a714f93a68fe3993ea95063cc318"
@@ -78,7 +80,12 @@ def overlay(base, source, dest):
     return len(items)
 
 
-def build(bench, baseline, source_tar, out):
+def checked_common_member(member, expected_digest, expected_size):
+    need(len(member) == expected_size and sha256(member).hexdigest() == expected_digest,
+         "archive c-common bytes differ from the single admitted object")
+
+
+def build(bench, baseline, source_tar, out, preflight_common):
     # Check the entire local derived pair again before creating the new build directory.
     verify_reference(baseline)
     need(digest(source_tar) == SOURCE_PIN, "unexpected PyWavelets sdist")
@@ -116,7 +123,12 @@ def build(bench, baseline, source_tar, out):
     pw = out / tools.PYWT
     ext = pw / "pywt/_extensions"
     env = {**os.environ, "PYTHONPATH": str(pylib), "SOURCE_DATE_EPOCH": "1767225600"}
-    target = [cc, "--target=wasm32-wasip1", f"--sysroot={sdk / 'share/wasi-sysroot'}"]
+    target, compiler_args = target_flags(b, ext)
+    common, verified_receipt = consume_common(preflight_common, digest(source_tar), abi_view(b), dep_roots(b, ext))
+    common_sha, common_bytes = verified_receipt["object_sha256"], verified_receipt["object_bytes"]
+    print(json.dumps({"state": "consumed_same_c_common_object", "object_sha256": common_sha,
+                      "object_bytes": common_bytes, "c_common_recompiled": False},
+                     sort_keys=True), flush=True)
     ref.run(*target, "-fsyntax-only", "-x", "c", "-", cwd=pw,
             input=b"#include <complex.h>\ncomplex float z;\n", strict=True)
     for old, new, subst in ((ext / "config.pxi.in", ext / "config.pxi", {"@have_c99_complex_cy@": "1"}),
@@ -130,9 +142,6 @@ def build(bench, baseline, source_tar, out):
         new.write_text(data)
     ref.run(host, "-IB", pw / "util/version_utils.py", "--source-root", pw, cwd=pw, strict=True)
 
-    compiler_args = ["-O2", "-DPY_EXTENSION", "-DHAVE_C99_COMPLEX", "-DCYTHON_CCOMPLEX=1",
-                     "-DNPY_NO_DEPRECATED_API=NPY_1_22_API_VERSION",
-                     f"-I{cp}", f"-I{b / tools.CP / 'Include'}", f"-I{numpy_headers}", f"-I{ext}", f"-I{ext / 'c'}"]
     objects = []
     for name in MODULES:
         src, c = ext / (name + ".pyx"), out / (name + ".c")
@@ -151,25 +160,29 @@ def build(bench, baseline, source_tar, out):
         objects.append(obj)
     providers = []
     for name in PROVIDERS:
+        if name == "common":
+            providers.append(common)  # Same physical early object: no additional common.c compiler invocation.
+            continue
         obj = out / ("c-" + name + ".o")
         ref.run(*target, "-std=gnu17", *compiler_args, "-c", ext / "c" / (name + ".c"), "-o", obj, cwd=pw)
         providers.append(obj)
 
     records = {}
     for obj in objects + providers:
-        need({"linking", "reloc.CODE"} <= tools.custom_sections(obj.read_bytes()),
-             f"not a relocatable WASI object: {obj.name}")
-        nm = ref.run(sdk / "bin/llvm-nm", "--extern-only", "--defined-only", "--format=posix", obj, cwd=out).decode()
-        records[obj.name] = nm
-        print(f"{obj.name} {obj.stat().st_size} bytes SHA-256 {digest(obj)}", flush=True)
+        records[obj.name], evidence = admit_object(obj, sdk / "bin/llvm-nm", ref.run)
+        print(f"{obj.name} {evidence['object_bytes']} bytes SHA-256 {evidence['object_sha256']}", flush=True)
     config = (cp / "Modules/config.c").read_text()
     original_registry = (baseline / "inittab.c").read_text()
     need(digest(baseline / "inittab.c") == ref.NATIVE_REGISTRY, "changed reference registry")
     audit(records, config + original_registry)
     lib = out / "libpywt-wt.a"
-    ref.run(sdk / "bin/llvm-ar", "rcD", lib, *providers, cwd=out)
-    need(ref.run(sdk / "bin/llvm-ar", "t", lib, cwd=out).decode().splitlines() == [p.name for p in providers],
+    ar = sdk / "bin/llvm-ar"
+    ref.run(ar, "rcD", lib, *providers, cwd=out)
+    need(ref.run(ar, "t", lib, cwd=out).decode().splitlines() == [p.name for p in providers],
          "wrong provider archive order or membership")
+    checked_common_member(ref.run(ar, "p", lib, "c-common.o", cwd=out), common_sha, common_bytes)
+    print(json.dumps({"state": "common_archive_member_verified", "sha256": common_sha,
+                      "bytes": common_bytes}, sort_keys=True), flush=True)
 
     reg, reg_obj = out / "inittab.c", out / "inittab.o"
     reg.write_text(registration(original_registry, config))
@@ -197,6 +210,8 @@ def build(bench, baseline, source_tar, out):
     print(json.dumps(summary, sort_keys=True), flush=True)
     ref.run(*cmd, cwd=cp, log=out / "link.log", strict=True)
     linked = mapfile.read_text()
+    need("libpywt-wt.a(c-common.o)" in linked, "link map did not retain the verified c-common archive member")
+    summary.update(c_common_archive_member_sha256=common_sha, c_common_link_map_verified=True)
     need(all(re.search(r"\bPyInit_" + n + r"\b", linked) for n in MODULES + ref.PYINITS), "link map missing provider")
     ref.run(wabt / "wasm-strip", raw, "-o", stripped, cwd=out)
     optimizer = ref.pin(bench / "binaryen-native-133/wasm-opt",
@@ -227,5 +242,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for n in ("workbench", "baseline", "archive", "output"):
         p.add_argument(n, type=Path)
+    p.add_argument("--preflight-common", type=Path, required=True)
     a = p.parse_args()
-    build(*(x.resolve() for x in (a.workbench, a.baseline, a.archive, a.output)))
+    build(*(x.resolve() for x in (a.workbench, a.baseline, a.archive, a.output, a.preflight_common)))

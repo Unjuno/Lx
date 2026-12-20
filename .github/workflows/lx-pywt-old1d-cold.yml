@@ -21,8 +21,8 @@ jobs:
         run: |
           set -euo pipefail
           now=$(date +%s)
-          # 19:00 JST absolute end; leave 2 minutes for independent acceptance.
-          test "$((now + 2400 + 120))" -le 1797760800 || { echo "One-time PyWavelets cutoff passed"; exit 1; }
+          # 21:00 JST absolute end; leave 2 minutes for independent acceptance.
+          test "$((now + 2400 + 120))" -le 1797768000 || { echo "One-time PyWavelets cutoff passed"; exit 1; }
           printf "LX_PYWT_DEADLINE_EPOCH=%s\n" "$((now + 2385))" >> "$GITHUB_ENV"
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:

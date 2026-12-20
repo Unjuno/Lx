@@ -32,7 +32,10 @@ LABEL = "lx-pywt-old1d-cold-ci"
 BASELINE_RESERVE = 360
 PYWT_RESERVE = 420
 GUEST_RESERVE = 30
-APPROVAL_END = 1797760800  # 2026-12-20 19:00 JST, PR #206 v4 only.
+APPROVAL_END = 1797768000  # 2026-12-20 21:00 JST, PR #206 v5 only.
+COMMON_CUTOFF = 100
+COLD_OBSERVED_WINDOW = 1475  # Previous slower cold: 1473.828s. Not a runtime guarantee.
+COMMON_PRODUCT = "common-before-cold"
 HISTORICAL_RECOVERY = HERE / "historical_recover_v38.py"
 RECOVERY_MANIFEST = Path("recovery/manifest.json")
 V43_LOADER = Path("recovery/v43/source/fixtures/site-wasi/site-wasi-runtime.mjs")
@@ -157,15 +160,33 @@ def public_inputs():
     return inputs
 
 
-def fetch(cache):
-    inputs = public_inputs()
+def new_transfer_ledger():
+    return {}
 
+
+def common_asset_names():
+    sys.path.insert(0, str(ROOT / "docs/lx-offline/legacy-native-api-closure/pywt-ci"))
+    from compile_one import subset
+    return frozenset(subset()) | {upstream_source.NAME}
+
+
+def fetch(cache, selected=None, completed=None):
+    inputs = public_inputs()
+    selected = set(inputs if selected is None else selected)
+    completed = new_transfer_ledger() if completed is None else completed
+    need(selected and selected <= inputs.keys() and not selected & completed.keys()
+         and completed.keys() <= inputs.keys() and upstream_source.NAME in selected | completed.keys()
+         and all(type(v) is int and 0 < v < TRANSFER and
+                 (n in UNKNOWN_SIZE or v == SIZES[n]) for n, v in completed.items()),
+         "invalid or repeated public asset selection")
     # Reject a nonmatching Git tree before downloading any of the remaining assets.
     # The new transport replaces the old upstream tar in exactly one input slot.
     standard = build_opener(ProxyHandler({}), Redirect())
     canonical = build_opener(ProxyHandler({}), CommitArchiveRedirect())
-    remaining, waiting = TRANSFER, sum(SIZES.values())
-    for name in sorted(inputs, key=lambda n: (n != upstream_source.NAME, n not in UNKNOWN_SIZE, n)):
+    remaining = TRANSFER - sum(completed.values())
+    waiting = sum(size for name, size in SIZES.items() if name not in completed)
+    need(remaining > waiting, "no remaining transfer allowance")
+    for name in sorted(selected, key=lambda n: (n != upstream_source.NAME, n not in UNKNOWN_SIZE, n)):
         pin = inputs[name]
         is_source = name == upstream_source.NAME
         opener, valid = ((canonical, upstream_source.endpoint) if is_source else (standard, allowed))
@@ -195,7 +216,68 @@ def fetch(cache):
             print(json.dumps(receipt, sort_keys=True), flush=True)
         else:
             print(f"public input {name} {count} bytes SHA-256 {pin['sha256']}", flush=True)
-    print(f"fixed build archives 21/21, {TRANSFER-remaining}/{TRANSFER} body bytes; no retries", flush=True)
+        completed[name] = count
+    print(f"fixed build archives {len(completed)}/{len(inputs)}, "
+          f"{TRANSFER-remaining}/{TRANSFER} body bytes; no retries", flush=True)
+
+
+def fetch_guarded(cache, selected, ledger, deadline, network_left):
+    limit = min(network_left, budget(deadline, BASELINE_RESERVE + PYWT_RESERVE))
+    need(limit > 0, "cumulative transfer time exhausted")
+
+    def alarm(_sig, _frame):
+        raise TimeoutError("public archive acquisition exceeded its time limit")
+
+    prior = signal.signal(signal.SIGALRM, alarm)
+    started = time.monotonic()
+    signal.setitimer(signal.ITIMER_REAL, limit)
+    try:
+        fetch(cache, selected, ledger)
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, prior)
+    return network_left - (time.monotonic() - started)
+
+
+def verify_common_product(product):
+    object_file, record_file = (product / n for n in ("c-common.o", "common-receipt.json"))
+    need(product.is_dir() and not product.is_symlink() and object_file.is_file()
+         and not object_file.is_symlink() and record_file.is_file() and not record_file.is_symlink(),
+         "missing preflight object or receipt")
+    size = object_file.stat().st_size
+    max_common_bytes = 128 * 1024  # Same as the dedicated fixed-object validator.
+    need(0 < size <= max_common_bytes and 0 < record_file.stat().st_size <= max_common_bytes,
+         "unbounded preflight output")
+    with record_file.open("rb") as f:
+        receipt = json.loads(f.read(max_common_bytes + 1))
+    with object_file.open("rb") as f:
+        data = f.read(size + 1)
+    need(isinstance(receipt, dict) and receipt.get("schema") == "lx.pywt.common-object/v1"
+         and receipt.get("state") == "one_pinned_c_common_object" and receipt.get("linking") is True
+         and type(receipt.get("object_bytes")) is int and receipt["object_bytes"] == len(data) == size
+         and receipt.get("object_sha256") == sha256(data).hexdigest(), "changed c-common preflight output")
+    from preflight_common import require_receipt
+    need(require_receipt(product) == receipt, "changed c-common receipt during verification")
+    return receipt
+
+
+def trial_ingress(root, env, deadline, initial, scoped_common):
+    inputs = set(public_inputs())
+    first = common_asset_names()
+    need(upstream_source.NAME in first and len(first) == 9 and len(inputs - first) == 12
+         and first < inputs, "unexpected common/remaining public asset partition")
+    ledger = new_transfer_ledger()
+    cache = root / "downloads"
+    network_left = fetch_guarded(cache, first, ledger, deadline, 160)
+    seconds = min(COMMON_CUTOFF, budget(deadline, BASELINE_RESERVE + PYWT_RESERVE))
+    phase("preflight-c-common", scoped_common(seconds), root, env, seconds, initial)
+    verify_common_product(root / COMMON_PRODUCT)
+    # Refuse to begin the heavier remaining work if even the observed cold time
+    # plus the existing reference/link/read reserve cannot fit.
+    remaining_ingress_window = budget(deadline, BASELINE_RESERVE + PYWT_RESERVE + COLD_OBSERVED_WINDOW)
+    need(remaining_ingress_window >= 12, "not enough time for the remaining fixed material and cold work")
+    fetch_guarded(cache, inputs - first, ledger, deadline, min(network_left, remaining_ingress_window))
+    need(ledger.keys() == inputs, "fixed public asset acquisition not complete")
 
 
 def prepare_uv(wheel, dest):
@@ -336,6 +418,8 @@ def locked_scope(parent_netns):
 
 def offline(root, initial, node, env, deadline):
     cache = root / "downloads"
+    common = root / COMMON_PRODUCT
+    verify_common_product(common)
     prepare_uv(cache / UV_NAME, root / "bin/uv")
     py = sys.executable
     verified_view = root / upstream_source.ODE_RECOVERY_VIEW
@@ -348,6 +432,8 @@ def offline(root, initial, node, env, deadline):
     cpus = sorted(os.sched_getaffinity(0))[:2]
     need(len(cpus) == 2, "two logical CPUs required for the cold guard")
     scope_before = space(root)
+    need(budget(deadline, BASELINE_RESERVE + PYWT_RESERVE) >= COLD_OBSERVED_WINDOW,
+         "not enough time for the observed cold workbench window")
     phase("cold-workbench", ["taskset", "-c", ",".join(map(str, cpus)), py, "-IB", HERE / "upstream_source.py",
           cache / upstream_source.NAME, cache, ROOT, bench, "--public-recovery-view", verified_view],
           root, env, budget(deadline, BASELINE_RESERVE + PYWT_RESERVE), max(initial, scope_before + 3 * GIB))
@@ -367,7 +453,8 @@ def offline(root, initial, node, env, deadline):
         (baseline / name).unlink()
     product = root / "pywt"
     phase("pywt-static-link", [py, "-IB", HERE / "link_old1d.py", bench, baseline,
-                              cache / "pywavelets-1.8.0.tar.gz", product], root, env, budget(deadline, GUEST_RESERVE), initial)
+                              cache / "pywavelets-1.8.0.tar.gz", product, "--preflight-common", common],
+          root, env, budget(deadline, GUEST_RESERVE), initial)
     phase("old-1d-wasi-then-archive-reads", [node, "--wasm-max-mem-pages=1536", HERE / "run_archived_old1d.mjs",
           "run", product, bench / "public-ode", root / "proof"], root, env,
           min(GUEST_RESERVE, budget(deadline)), initial)
@@ -411,6 +498,7 @@ def main():
     p.add_argument("work", type=Path)
     p.add_argument("--offline", metavar="PARENT_NETNS")
     p.add_argument("--check-scope", metavar="PARENT_NETNS")
+    p.add_argument("--common-scope", metavar="PARENT_NETNS")
     p.add_argument("--initial-free", type=int)
     p.add_argument("--node")
     p.add_argument("--deadline", type=float)
@@ -421,6 +509,14 @@ def main():
         locked_scope(args.check_scope)
         verify_public_ode_before_fetch(root)
         return
+    if args.common_scope:
+        locked_scope(args.common_scope)
+        cpus = sorted(os.sched_getaffinity(0))[:2]
+        need(len(cpus) == 2, "two logical CPUs required for common preflight")
+        subprocess.run(["taskset", "-c", ",".join(map(str, cpus)), sys.executable, "-IB",
+                        HERE / "preflight_common.py", root / "downloads", root / COMMON_PRODUCT],
+                       check=True)
+        return
     if args.offline:
         locked_scope(args.offline)
         offline(root, args.initial_free, args.node, dict(os.environ), args.deadline)
@@ -428,7 +524,7 @@ def main():
     need(approved_environment(os.environ) and platform.machine() == "x86_64", "not the selected public CI attempt")
     pr = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())
     need(pr["action"] == "labeled" and pr["label"]["name"] == LABEL and
-         pr["pull_request"]["head"]["repo"]["full_name"] == "Unjuno/Lx",
+         pr["pull_request"]["number"] == 206 and pr["pull_request"]["head"]["repo"]["full_name"] == "Unjuno/Lx",
          "not the same-repo explicit PyWavelets label")
     need(root.is_relative_to(Path(os.environ["RUNNER_TEMP"]).resolve()), "use an isolated runner temporary directory")
     wall_now = time.time()
@@ -450,22 +546,19 @@ def main():
            "LANG": "C", "LC_ALL": "C", "TZ": "UTC", "TERM": "dumb",
            "PYTHONHASHSEED": "0", "PYTHONDONTWRITEBYTECODE": "1", "UV_OFFLINE": "1",
            "PIP_NO_INDEX": "1", "GIT_TERMINAL_PROMPT": "0"}
-    ci_scope = ["sudo", "-n", "systemd-run", "--scope", "--quiet", "-p", "MemoryMax=8589934592",
-                "-p", "MemorySwapMax=0", "-p", f"RuntimeMaxSec={budget(deadline)}", "unshare", "--net", "--",
+    def ci_scope(limit=None):
+        cap = budget(deadline)
+        if limit is not None:
+            cap = min(cap, limit)
+        return ["sudo", "-n", "systemd-run", "--scope", "--quiet", "-p", "MemoryMax=8589934592",
+                "-p", "MemorySwapMax=0", "-p", f"RuntimeMaxSec={cap}", "unshare", "--net", "--",
                 "runuser", "-u", pwd.getpwuid(os.getuid()).pw_name, "--preserve-environment", "--", "/usr/bin/env", "-i",
                 *(f"{k}={v}" for k, v in env.items()), python, "-IB", __file__, root]
     # Verify isolation, input identities, and exact ODE compression before ingress.
-    phase("sandbox-and-public-ode-preflight", [*ci_scope, "--check-scope", ns], root, env,
+    phase("sandbox-and-public-ode-preflight", [*ci_scope(), "--check-scope", ns], root, env,
           min(60, budget(deadline, BASELINE_RESERVE + PYWT_RESERVE)), initial)
-    def alarm(_sig, _frame):
-        raise TimeoutError("public archive acquisition exceeded its time limit")
-    signal.signal(signal.SIGALRM, alarm)
-    signal.alarm(min(160, budget(deadline, BASELINE_RESERVE + PYWT_RESERVE)))
-    try:
-        fetch(root / "downloads")
-    finally:
-        signal.alarm(0)
-    phase("offline-build-and-proof", [*ci_scope, "--offline", ns, "--node", node, "--initial-free", initial,
+    trial_ingress(root, env, deadline, initial, lambda cap: [*ci_scope(cap), "--common-scope", ns])
+    phase("offline-build-and-proof", [*ci_scope(), "--offline", ns, "--node", node, "--initial-free", initial,
                                      "--deadline", deadline], root, env, budget(deadline), initial)
 
 
