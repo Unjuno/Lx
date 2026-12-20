@@ -1,0 +1,87 @@
+name: LX four reproducible official-wheel projects
+on:
+  push:
+    branches: [lx-v9-four-official-20261221]
+    paths:
+      - '.github/workflows/lx-v9-four-official.yml'
+      - 'docs/lx-offline/pure-project-addons/official-v9/**'
+permissions:
+  contents: read
+concurrency:
+  group: lx-v9-four-official-20261221
+  cancel-in-progress: false
+jobs:
+  test-addons:
+    if: github.repository == 'Unjuno/Lx' && github.run_attempt == '1' && github.event.before == '7512f52ef211b3ac7c3760ee72ce684449a7c1b1' && !github.event.created && !github.event.forced && !github.event.deleted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Refuse a late runner before checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          now=$(date +%s)
+          test "$now" -ge 1797783271
+          test "$((now + 2400 + 120))" -le 1797822000
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 3
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/lx-v9-four-official.yml
+            /docs/lx-offline/pure-project-addons/
+            /docs/lx-offline/native-cases/pywt-static/historical_recover_v38.py
+            /docs/lx-offline/legacy-numpy-scipy-pandas/archive_smoke.mjs
+            /sites/l1/support/archive-readback/archive-readback.mjs
+            /recovery/manifest.json
+            /recovery/parts/v38.tar.gz.part-*
+            /recovery/v43/source/fixtures/site-wasi/site-wasi-runtime.mjs
+      - name: Recreate only the four pinned official wheels and v43 materials
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^^)" = 7512f52ef211b3ac7c3760ee72ce684449a7c1b1
+          test "$(git rev-parse 'HEAD^^^{tree}')" = aaa3d9ef5ad0c29427a2bbf24791cebab22dfbe9
+          test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/lx-v9-four-official.yml
+          git diff --name-status HEAD^^ HEAD^ | awk -F '\t' '$1 != "A" || $2 !~ /^docs\/lx-offline\/pure-project-addons\/official-v9\// {e=1} END{exit(e||NR!=14)}'
+          printf "Tested release-only tree %s at %s\n" "$(git rev-parse 'HEAD^1^{tree}')" "$(git rev-parse HEAD^)"
+          p=docs/lx-offline/pure-project-addons
+          printf '%s  %s\n' 24b41bd4c2c6a1295e109661ce453a14e600e663f4b755bc7dd992694d965446 docs/lx-offline/native-cases/pywt-static/historical_recover_v38.py | sha256sum -c
+          printf '%s  %s\n' 91f7cc9f2362a3a88016233741f1d47050b909903febcc4b8c68351f5e6e1043 "$p/run_pure_case.mjs" | sha256sum -c
+          printf '%s  %s\n' 90337bb44a4510030b1d1970bb47938c864926baad29490a7560c67a22beca25 "$p/official-v9/pack_four.py" | sha256sum -c
+          py="$RUNNER_TOOL_CACHE/Python/3.12.16/x64"
+          test -x "$py/bin/python3.12"
+          mapfile -t nodes < <(find "$RUNNER_TOOL_CACHE/node" -maxdepth 4 -path '*/24.*/x64/bin/node' -type f | sort -Vr)
+          node="${nodes[0]:-}"
+          test -x "$node"
+          export LD_LIBRARY_PATH="$py/lib"
+          printf '%s\n' "$py/bin" "$(dirname "$node")" >> "$GITHUB_PATH"
+          printf 'LD_LIBRARY_PATH=%s\n' "$LD_LIBRARY_PATH" >> "$GITHUB_ENV"
+          tarbytes=$(find recovery/parts -type f -name 'v38.tar.gz.part-*' -printf '%s\n' | awk '{s+=$1} END{print s+0}')
+          test "$tarbytes" = 35615669
+          test "$((tarbytes + 185630))" -le "$((550*1024*1024))"
+          printf 'Fixed recovery parts in shallow checkout=%s bytes, approved official wheel bodies=185630 bytes\n' "$tarbytes"
+          "$py/bin/python3.12" -IB docs/lx-offline/native-cases/pywt-static/historical_recover_v38.py \
+            "$GITHUB_WORKSPACE" "$RUNNER_TEMP/lx-v9-pure-v43"
+          timeout -k 2s 90s "$py/bin/python3.12" -SIB "$p/official-v9/pack_four.py" \
+            "$RUNNER_TEMP/lx-v9-cases" --ci-official-wheels
+      - name: Execute each admitted exact profile once and verify the same saved result twice
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          p=docs/lx-offline/pure-project-addons
+          for profile in dotenv-experiment-overlay multimethod-science-dispatch-v2 svgelements-document-affine webcolors-css3-palette; do
+            test "$(date +%s)" -lt 1797822000
+            case_dir="$RUNNER_TEMP/lx-v9-cases/$profile"
+            proof="$RUNNER_TEMP/lx-v9-proof-$profile"
+            if ! timeout -k 2s 35s node --wasm-max-mem-pages=1536 "$p/run_pure_case.mjs" run "$GITHUB_WORKSPACE" \
+              "$RUNNER_TEMP/lx-v9-pure-v43" "$case_dir" "$proof" >"$RUNNER_TEMP/lx-v9-$profile.log" 2>&1; then
+              printf '::error::Approved profile %s failed execution or saved-result checks.\n' "$profile"
+              exit 1
+            fi
+            python3 -SIB "$p/official-v9/print_four.py" "$proof" "$profile"
+          done
