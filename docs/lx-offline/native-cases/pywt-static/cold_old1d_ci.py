@@ -51,7 +51,7 @@ SIZES = {
     "numpy-2.5.4.tar.gz": 20866315,
     "numpy-2.5.4-cp315-cp315-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": 16718648,
     "cython-3.3.0-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": 3454285,
-    "ninja-1.13.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": 183365,
+    "ninja-1.13.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": 183365,
     "pkgconf-3.0.7.post0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": 79309,
     "binaryen-version_133-x86_64-linux.tar.gz": 111200018,
     "meson-1.12.1-py3-none-any.whl": 1108668,
@@ -134,7 +134,7 @@ def copy_committed(source, output, allowance):
     return copy_validated(source, output, allowance, None, check)
 
 
-def fetch(cache):
+def public_inputs():
     lock_path = HIGH / "public-downloads.json"
     need(digest(lock_path) == "301ec5e88e402f7408ce62789b74fdaa1d98a7da06102616e9cb8dd39d48a34e",
          "changed source lock")
@@ -145,8 +145,17 @@ def fetch(cache):
     pywt = "pywavelets-1.8.0.tar.gz"
     inputs = {**lock["archives"], upstream_source.NAME: {"url": upstream_source.URL},
               pywt: subset()[pywt], UV_NAME: UV_PIN}
-    need(len(lock["archives"]) == 18 and inputs.keys() == SIZES.keys() | UNKNOWN_SIZE
-         and sum(SIZES.values()) == 553854704, "changed public input accounting")
+    accounted = SIZES.keys() | UNKNOWN_SIZE
+    unaccounted = sorted(inputs.keys() - accounted)
+    unmatched = sorted(accounted - inputs.keys())
+    need(len(lock["archives"]) == 18 and not unaccounted and not unmatched
+         and sum(SIZES.values()) == 553854704,
+         f"changed public input accounting: unaccounted={unaccounted}; unmatched={unmatched}")
+    return inputs
+
+
+def fetch(cache):
+    inputs = public_inputs()
 
     # Reject a nonmatching Git tree before downloading any of the remaining assets.
     # The new transport replaces the old upstream tar in exactly one input slot.
