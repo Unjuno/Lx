@@ -1,0 +1,606 @@
+{
+  "profiles": {
+    "experiment-grid-attrs-packaging-cycler": {
+      "embed_guest": false,
+      "inputs": {
+        "experiment-changed.json": [
+          160,
+          "bf7248c5350922e8c895eff8901cb24d47c22f92b3b8ec71f91afb86e6bea3ca"
+        ],
+        "experiment-default.json": [
+          143,
+          "5dd96885163479b724e988a583b98bbc868cb97a4ce9d08e7420d08284688f24"
+        ],
+        "lx_experiment_grid.py": [
+          2690,
+          "5fd651d7e35680a20133959fb4741911cdd0ba1284bef6893c01b9130167e899"
+        ]
+      },
+      "source": {
+        "guest.py": [
+          1206,
+          "78b945de8fadd18ef2690b75693478923936225cfe5f48033e66c05e935e47ab"
+        ],
+        "verify.py": [
+          1740,
+          "cf563ea37c789a05472466e386a754f1145541d423e5705d1e7adf30c86d08f9"
+        ]
+      },
+      "wheels": [
+        "attrs",
+        "cycler",
+        "packaging"
+      ]
+    },
+    "more-itertools-windowing-alternate": {
+      "embed_guest": true,
+      "inputs": {
+        "input.json": [
+          51,
+          "87f12a8b184bb06ee5d3bc16421936781f271fed04870813503d1f237a48dd02"
+        ]
+      },
+      "source": {
+        "guest.py": [
+          2656,
+          "0b313cff24e0997b319126340dff6946ef86f40aee445956cd8435c4bff4771d"
+        ],
+        "verify.py": [
+          3712,
+          "ac28276fa41eb40085e2657fd3f7c780696605c3f640ed919694282953966f45"
+        ]
+      },
+      "wheels": [
+        "more-itertools"
+      ]
+    },
+    "more-itertools-windowing-example": {
+      "embed_guest": true,
+      "inputs": {
+        "input.json": [
+          51,
+          "dfe1c32f599588f54f7ee276e032768ce6dd760bbcde0b183b3279607b8bf7c7"
+        ]
+      },
+      "source": {
+        "guest.py": [
+          2656,
+          "0b313cff24e0997b319126340dff6946ef86f40aee445956cd8435c4bff4771d"
+        ],
+        "verify.py": [
+          3712,
+          "a74740c25a8557663ddd1d405836e3a827fa81afd70d0fd399a5f34e85a5684b"
+        ]
+      },
+      "wheels": [
+        "more-itertools"
+      ]
+    },
+    "svgpathtools": {
+      "embed_guest": false,
+      "inputs": {},
+      "source": {
+        "guest.py": [
+          706,
+          "36c9a81232985c3c0b6545721b2b994736082939a04d9b0ccb64d39320b8706c"
+        ],
+        "verify.py": [
+          1066,
+          "19a8fd1eb2918bbb2c73d84b2076e49b8f80223f3e2c1de9e4d1bd32fb1b1a05"
+        ]
+      },
+      "wheels": [
+        "svgpathtools"
+      ]
+    }
+  },
+  "schema": "lx.public-pure-port-lock.v1",
+  "wheels": {
+    "attrs": {
+      "bytes": 67548,
+      "dist_info": "attrs-26.1.0.dist-info",
+      "distribution": "attrs",
+      "file": "attrs-26.1.0-py3-none-any.whl",
+      "members": {
+        "attr/__init__.py": {
+          "bytes": 2057,
+          "dest": "attr/__init__.py",
+          "sha256": "7ce608bedd5e192a90adee2e092dec256299d26c00b82f140faa9b6b9392f7f5"
+        },
+        "attr/__init__.pyi": {
+          "bytes": 11325,
+          "dest": "attr/__init__.pyi",
+          "sha256": "a55188980515a2fab6fd3625febfc72189c697239aa02b84871a3e12fb279d27"
+        },
+        "attr/_cmp.py": {
+          "bytes": 4117,
+          "dest": "attr/_cmp.py",
+          "sha256": "dcd9f54e3c659546225ff9c9a159c4917a0393484cd4360a8f90c4ec665ee22d"
+        },
+        "attr/_cmp.pyi": {
+          "bytes": 368,
+          "dest": "attr/_cmp.pyi",
+          "sha256": "53efd153f5193b23d4110cd713a44c61041c8e4651636e704c7f7db0dd2cecc3"
+        },
+        "attr/_compat.py": {
+          "bytes": 2829,
+          "dest": "attr/_compat.py",
+          "sha256": "c7483b88450e9c15490bbdb3c850a06f578aab2c52fbb7f62c69cdc99febf79b"
+        },
+        "attr/_config.py": {
+          "bytes": 843,
+          "dest": "attr/_config.py",
+          "sha256": "746ab7c51e9f819105e9406dfcbd13f9e507201e22e37911987d0fdbcb09570f"
+        },
+        "attr/_funcs.py": {
+          "bytes": 16479,
+          "dest": "attr/_funcs.py",
+          "sha256": "231e481134dfcf9174d45fb5d8c17f0921689889f687c6faec4555cf6802b411"
+        },
+        "attr/_make.py": {
+          "bytes": 106129,
+          "dest": "attr/_make.py",
+          "sha256": "1fb387d9e592e429c1ccb5233451355b299f3eb985d6bf1fbf644f76df4cb980"
+        },
+        "attr/_next_gen.py": {
+          "bytes": 26274,
+          "dest": "attr/_next_gen.py",
+          "sha256": "050b42525cf08368161d3617050beb118067cc152b0ef3b9eeed0fcba5023e17"
+        },
+        "attr/_typing_compat.pyi": {
+          "bytes": 469,
+          "dest": "attr/_typing_compat.pyi",
+          "sha256": "5c33f9e13527f992a10fad9339079b9b3af0172a268540a8191a5c95be9a9510"
+        },
+        "attr/_version_info.py": {
+          "bytes": 2222,
+          "dest": "attr/_version_info.py",
+          "sha256": "c3847e1580b734afe43241945899583f87150251fd1d1682fae9b77dc8d89073"
+        },
+        "attr/_version_info.pyi": {
+          "bytes": 209,
+          "dest": "attr/_version_info.pyi",
+          "sha256": "c7f3372f75ae07baff50b5c05a3c7de7db9d290e072c1f25fa1b1cd450c636f9"
+        },
+        "attr/converters.py": {
+          "bytes": 3861,
+          "dest": "attr/converters.py",
+          "sha256": "1a50de3b33de4c581e0412db8fd1b9ec4cf994093af2e85200b45827f7b17bce"
+        },
+        "attr/converters.pyi": {
+          "bytes": 643,
+          "dest": "attr/converters.pyi",
+          "sha256": "a2b5366df7fe56341ada4303caf9cc415ef7a094f6591c90bb0e19475ca6d5b1"
+        },
+        "attr/exceptions.py": {
+          "bytes": 1990,
+          "dest": "attr/exceptions.py",
+          "sha256": "6f8bcc6e7a10dd5a7059986aad88bfb2c5d508af28d9ce074124b4f5c49433da"
+        },
+        "attr/exceptions.pyi": {
+          "bytes": 539,
+          "dest": "attr/exceptions.pyi",
+          "sha256": "cd9abc6c2527280cbd983b41130e366613e1014207a1329e7434089c90fcf373"
+        },
+        "attr/filters.py": {
+          "bytes": 1795,
+          "dest": "attr/filters.py",
+          "sha256": "64188a58ba774742df099b2aed7d75a67f565fc36c952db05cce23b272ce19cf"
+        },
+        "attr/filters.pyi": {
+          "bytes": 208,
+          "dest": "attr/filters.pyi",
+          "sha256": "dc9e411be753c65b41935ffe46e351507aefdaabb5bfcbf868334043bfe689f0"
+        },
+        "attr/py.typed": {
+          "bytes": 0,
+          "dest": "attr/py.typed",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "attr/setters.py": {
+          "bytes": 1617,
+          "dest": "attr/setters.py",
+          "sha256": "e7e75c4fadc640adf938d1334a07d70a46c1ee93e4691faabf5e669b83d54b34"
+        },
+        "attr/setters.pyi": {
+          "bytes": 584,
+          "dest": "attr/setters.pyi",
+          "sha256": "367564685535041e0907c13826e5f2af34d482fb4ca63f29df005d258eee8b1e"
+        },
+        "attr/validators.py": {
+          "bytes": 21553,
+          "dest": "attr/validators.py",
+          "sha256": "9b7411cd94c036be1fd82e1e55d528160d753605d66a4f166ade2a4131a1bdcb"
+        },
+        "attr/validators.pyi": {
+          "bytes": 4087,
+          "dest": "attr/validators.pyi",
+          "sha256": "80cd59987681724c98588d848aba51373aa6dc1d7d730e48aba0782a7a3d6023"
+        },
+        "attrs-26.1.0.dist-info/METADATA": {
+          "bytes": 8754,
+          "dest": "attrs-26.1.0.dist-info/METADATA",
+          "sha256": "4cd40e690f23bf37cbcad34efd6758e062df1df07c86833f7e3ce95bf1fa38cc"
+        },
+        "attrs-26.1.0.dist-info/WHEEL": {
+          "bytes": 87,
+          "dest": "attrs-26.1.0.dist-info/WHEEL",
+          "sha256": "41c708c5adba6e097513ab8ccb9f1d7865a2fb469e22491a9e01dcc64da459fc"
+        },
+        "attrs-26.1.0.dist-info/licenses/LICENSE": {
+          "bytes": 1109,
+          "dest": "attrs-26.1.0.dist-info/licenses/LICENSE",
+          "sha256": "882115c95dfc2af1eeb6714f8ec6d5cbcabf667caff8729f42420da63f714e9f"
+        },
+        "attrs/__init__.py": {
+          "bytes": 1183,
+          "dest": "attrs/__init__.py",
+          "sha256": "47168064dc1888487e7dcbc72d936943f0d62a78bbdccfe3c443c47ed8aad597"
+        },
+        "attrs/__init__.pyi": {
+          "bytes": 9416,
+          "dest": "attrs/__init__.pyi",
+          "sha256": "da057bf60f54c49a69192338f2101927a87f3076fbd1d66824bdf564d25e6582"
+        },
+        "attrs/converters.py": {
+          "bytes": 76,
+          "dest": "attrs/converters.py",
+          "sha256": "f244258eb5707d24d1bbc20dc0493c488d1e1abce659fb6c4fbaccd04ab2a213"
+        },
+        "attrs/exceptions.py": {
+          "bytes": 76,
+          "dest": "attrs/exceptions.py",
+          "sha256": "0020829a0d7dfaf0c56833d8f6f165d7df523d709030dfdb10db380c02e3ce6b"
+        },
+        "attrs/filters.py": {
+          "bytes": 73,
+          "dest": "attrs/filters.py",
+          "sha256": "54e50c66e83db8453a754b80d1d1758c89d42b43cbddf2e03f45414b977e0831"
+        },
+        "attrs/py.typed": {
+          "bytes": 0,
+          "dest": "attrs/py.typed",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "attrs/setters.py": {
+          "bytes": 73,
+          "dest": "attrs/setters.py",
+          "sha256": "78bd5889d6105774f687dfd2608652651d4501c1c66f54ee093cb41342efd925"
+        },
+        "attrs/validators.py": {
+          "bytes": 76,
+          "dest": "attrs/validators.py",
+          "sha256": "c5ccbac03e53b5391d086d5fe1759ba1c3d23b47da06393921f5497cfe92523d"
+        }
+      },
+      "packages": [
+        "attr",
+        "attrs"
+      ],
+      "sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309",
+      "url": "https://files.pythonhosted.org/packages/64/b4/17d4b0b2a2dc85a6df63d1157e028ed19f90d4cd97c36717afef2bc2f395/attrs-26.1.0-py3-none-any.whl",
+      "version": "26.1.0"
+    },
+    "cycler": {
+      "bytes": 8321,
+      "dist_info": "cycler-0.12.1.dist-info",
+      "distribution": "cycler",
+      "file": "cycler-0.12.1-py3-none-any.whl",
+      "members": {
+        "cycler-0.12.1.dist-info/LICENSE": {
+          "bytes": 1497,
+          "dest": "cycler-0.12.1.dist-info/LICENSE",
+          "sha256": "f1218143d766da3fea66f13396b7f15df46a83303f29bf96ba6e98eb4d42f408"
+        },
+        "cycler-0.12.1.dist-info/METADATA": {
+          "bytes": 3779,
+          "dest": "cycler-0.12.1.dist-info/METADATA",
+          "sha256": "23289e19b76f1e01394227696e6af2b6cd1ce79e89731209bf9195148b18ed36"
+        },
+        "cycler-0.12.1.dist-info/WHEEL": {
+          "bytes": 92,
+          "dest": "cycler-0.12.1.dist-info/WHEEL",
+          "sha256": "c903798389a0e00c9b4639208bef72cb889010589b1909a5cfbf0f8a4e4eafe0"
+        },
+        "cycler-0.12.1.dist-info/top_level.txt": {
+          "bytes": 7,
+          "dest": "cycler-0.12.1.dist-info/top_level.txt",
+          "sha256": "0fc05554374001e94b6f614e133ee50e973af802f6d7294a3eb321b46eb2cf21"
+        },
+        "cycler/__init__.py": {
+          "bytes": 16709,
+          "dest": "cycler/__init__.py",
+          "sha256": "d4975182fe59cf1a3e5b57afec1fcb5aabb2b163fa2d91fa08793f08eb486971"
+        },
+        "cycler/py.typed": {
+          "bytes": 0,
+          "dest": "cycler/py.typed",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "packages": [
+        "cycler"
+      ],
+      "sha256": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30",
+      "url": "https://files.pythonhosted.org/packages/e7/05/c19819d5e3d95294a6f5947fb9b9629efb316b96de511b418c53d245aae6/cycler-0.12.1-py3-none-any.whl",
+      "version": "0.12.1"
+    },
+    "more-itertools": {
+      "bytes": 74405,
+      "dist_info": "more_itertools-11.2.1.dist-info",
+      "distribution": "more-itertools",
+      "file": "more_itertools-11.2.1-py3-none-any.whl",
+      "members": {
+        "more_itertools-11.2.1.dist-info/licenses/LICENSE": {
+          "bytes": 1053,
+          "dest": "more_itertools-11.2.1.dist-info/LICENSE.txt",
+          "sha256": "09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46"
+        },
+        "more_itertools/__init__.py": {
+          "bytes": 149,
+          "dest": "more_itertools/__init__.py",
+          "sha256": "e7988a22d707340f59eb4cc01a4a534994fdcfb8420c01f768b42fd5e9caeccc"
+        },
+        "more_itertools/more.py": {
+          "bytes": 175454,
+          "dest": "more_itertools/more.py",
+          "sha256": "1bdc5f323ea18906436a42268b942d5b4d15ac8b3ff17c1211a59fb192fa068e"
+        },
+        "more_itertools/recipes.py": {
+          "bytes": 46417,
+          "dest": "more_itertools/recipes.py",
+          "sha256": "468ab191bbb5fd62e8603d741e6983acdfa9d697d0ff9252b0c56ffdd24ca9bc"
+        }
+      },
+      "packages": [
+        "more_itertools"
+      ],
+      "sha256": "35a7377edd1dd6608dcb2cdf534ded55ea32d49448875ad042cd3f879fb1ded0",
+      "url": "https://files.pythonhosted.org/packages/5d/57/3c4b1c6f2e0cc29ba023802458ea3d2a996f87085559e4a5f2192d549532/more_itertools-11.2.1-py3-none-any.whl",
+      "version": "11.2.1"
+    },
+    "packaging": {
+      "bytes": 140049,
+      "dist_info": "packaging-26.4.dist-info",
+      "distribution": "packaging",
+      "file": "packaging-26.4-py3-none-any.whl",
+      "members": {
+        "packaging-26.4.dist-info/METADATA": {
+          "bytes": 3520,
+          "dest": "packaging-26.4.dist-info/METADATA",
+          "sha256": "f2fe7a3440ed0e67f703ec9cf0275c9f9b27be0eae3844258606caa7b0c56d62"
+        },
+        "packaging-26.4.dist-info/WHEEL": {
+          "bytes": 81,
+          "dest": "packaging-26.4.dist-info/WHEEL",
+          "sha256": "acb244f0e2cf0596f3eedab1b35c83fb003e0036b511ce4fb9853e63f3cd5832"
+        },
+        "packaging-26.4.dist-info/licenses/LICENSE": {
+          "bytes": 197,
+          "dest": "packaging-26.4.dist-info/licenses/LICENSE",
+          "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+        },
+        "packaging-26.4.dist-info/licenses/LICENSE.APACHE": {
+          "bytes": 10174,
+          "dest": "packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+        },
+        "packaging-26.4.dist-info/licenses/LICENSE.BSD": {
+          "bytes": 1344,
+          "dest": "packaging-26.4.dist-info/licenses/LICENSE.BSD",
+          "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+        },
+        "packaging/__init__.py": {
+          "bytes": 494,
+          "dest": "packaging/__init__.py",
+          "sha256": "bc96e831f89f2d4dad2c2b71cb6ac4cd174bdd94f8e65ec84e4e988c30c1f6ee"
+        },
+        "packaging/_elffile.py": {
+          "bytes": 3277,
+          "dest": "packaging/_elffile.py",
+          "sha256": "01fad840bc2d83297b1f2cb3be54c1314aa76b13c3b3a60b4b738e8a7de5d0e7"
+        },
+        "packaging/_manylinux.py": {
+          "bytes": 10058,
+          "dest": "packaging/_manylinux.py",
+          "sha256": "f82a68151c0f950ef235e04045f4a476a0909fb32385fb75f570930f69110486"
+        },
+        "packaging/_musllinux.py": {
+          "bytes": 2840,
+          "dest": "packaging/_musllinux.py",
+          "sha256": "e4bf2603703b17e280f7fae10a5017586d362d015cef2d632b99d64b8337b3f3"
+        },
+        "packaging/_parser.py": {
+          "bytes": 16126,
+          "dest": "packaging/_parser.py",
+          "sha256": "8f86bec4c6d5926f6f073387fab3f17b0786428f129eac2b1d12f92646a06e5b"
+        },
+        "packaging/_ranges.py": {
+          "bytes": 27449,
+          "dest": "packaging/_ranges.py",
+          "sha256": "a59fd878d3513944b60b666f51104dfd9876a07efbc0b7f8005de487561d7f6c"
+        },
+        "packaging/_structures.py": {
+          "bytes": 2204,
+          "dest": "packaging/_structures.py",
+          "sha256": "d667e8762ff00f28fe14e54690532041bdd98bd35fb12489adcd5b17957e3d4f"
+        },
+        "packaging/_tokenizer.py": {
+          "bytes": 7329,
+          "dest": "packaging/_tokenizer.py",
+          "sha256": "e5a9d4b3cada2e8ac4a7eebe35315cca6ae5d6e51775fde47ae104e1c198a0c0"
+        },
+        "packaging/dependency_groups.py": {
+          "bytes": 11302,
+          "dest": "packaging/dependency_groups.py",
+          "sha256": "2e93125f81e523ed510ce054d64cfa2c41f676d82b5e3f57d259cd26bf97ca9b"
+        },
+        "packaging/direct_url.py": {
+          "bytes": 10741,
+          "dest": "packaging/direct_url.py",
+          "sha256": "b1b0ad1a257afda1fad1fc6e7d965cd43ac1b5e4aded46134ba0f294e01b38ac"
+        },
+        "packaging/errors.py": {
+          "bytes": 2699,
+          "dest": "packaging/errors.py",
+          "sha256": "7ed0edac73bb994d36983b3ff7d4a8fecc7f0122a629ba86bbe1f9cb399546c6"
+        },
+        "packaging/licenses/__init__.py": {
+          "bytes": 8414,
+          "dest": "packaging/licenses/__init__.py",
+          "sha256": "e0184dcd384af0043325511a6871eabf6d49ce92d74fa90da678e28456373cb0"
+        },
+        "packaging/licenses/_spdx.py": {
+          "bytes": 51121,
+          "dest": "packaging/licenses/_spdx.py",
+          "sha256": "3535b48e8ea739daed1fed42f5a1814f5e6537516f749fb04846c75766a32c68"
+        },
+        "packaging/markers.py": {
+          "bytes": 28646,
+          "dest": "packaging/markers.py",
+          "sha256": "920c8f5e43283d12b43541e1dd70b4ddc4f5a1b3931b1709bac4857fc2bfb001"
+        },
+        "packaging/metadata.py": {
+          "bytes": 42222,
+          "dest": "packaging/metadata.py",
+          "sha256": "4b6f9d57e9a0cdd3072feea3b2335e5998ecf03d73d0692088f6dceb9ac8e15d"
+        },
+        "packaging/py.typed": {
+          "bytes": 0,
+          "dest": "packaging/py.typed",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "packaging/pylock.py": {
+          "bytes": 32344,
+          "dest": "packaging/pylock.py",
+          "sha256": "5973120664ee86063b0f6108f0388c701097e10e3a8f4d4e9511fb60b0905e9b"
+        },
+        "packaging/ranges.py": {
+          "bytes": 97768,
+          "dest": "packaging/ranges.py",
+          "sha256": "9877e225c8fb5a5f0abd28a2d9c49145ec4afe0d3fb86e47c4b9abb57ea6e76e"
+        },
+        "packaging/requirements.py": {
+          "bytes": 11951,
+          "dest": "packaging/requirements.py",
+          "sha256": "b1e2bf677652017106042dab243ce3ce4d88dbad3e9ceebb9abb20245ed49c01"
+        },
+        "packaging/specifiers.py": {
+          "bytes": 57854,
+          "dest": "packaging/specifiers.py",
+          "sha256": "b47ebf492252df10f90527bb77561c97cedc0a087415a5bccd02c0347a206a2d"
+        },
+        "packaging/tags.py": {
+          "bytes": 39089,
+          "dest": "packaging/tags.py",
+          "sha256": "fd10aeb10311d9cdaddd40c1041ed9ad13cdf022142e5fe0f2993b92dddf2fed"
+        },
+        "packaging/utils.py": {
+          "bytes": 12264,
+          "dest": "packaging/utils.py",
+          "sha256": "8773e7b9e7a9edb162dfc197336f7eb5ccd683acf985e6cab8025c01c4adce9c"
+        },
+        "packaging/version.py": {
+          "bytes": 39799,
+          "dest": "packaging/version.py",
+          "sha256": "d3cd6d9d4b20aa3e85e6a768a3fdc4c799862055d3e16ad3c544e9495e54f859"
+        }
+      },
+      "packages": [
+        "packaging"
+      ],
+      "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+      "url": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
+      "version": "26.4"
+    },
+    "svgpathtools": {
+      "bytes": 70703,
+      "dist_info": "svgpathtools-1.8.0.dist-info",
+      "distribution": "svgpathtools",
+      "file": "svgpathtools-1.8.0-py2.py3-none-any.whl",
+      "members": {
+        "svgpathtools-1.8.0.dist-info/LICENSE.txt": {
+          "bytes": 1083,
+          "dest": "svgpathtools-1.8.0.dist-info/LICENSE.txt",
+          "sha256": "e61b5f4e69dcb874e07ee26762113879ec326a7c98c75c9aa2c8ea5453b4e495"
+        },
+        "svgpathtools-1.8.0.dist-info/METADATA": {
+          "bytes": 22653,
+          "dest": "svgpathtools-1.8.0.dist-info/METADATA",
+          "sha256": "83199d67b5d8c2293c6a7a64b52b74372c481e27f505831c3521306a1e902e38"
+        },
+        "svgpathtools-1.8.0.dist-info/WHEEL": {
+          "bytes": 109,
+          "dest": "svgpathtools-1.8.0.dist-info/WHEEL",
+          "sha256": "6b9a20c48eb5bc61811d86c0030212097b1f53b9b12abefa813a4212648d388f"
+        },
+        "svgpathtools/__init__.py": {
+          "bytes": 1132,
+          "dest": "svgpathtools/__init__.py",
+          "sha256": "a4725d9f4a198c970ea23ca7b800ff992ae18d453fe5637a09b7a830dd06ecb0"
+        },
+        "svgpathtools/bezier.py": {
+          "bytes": 14423,
+          "dest": "svgpathtools/bezier.py",
+          "sha256": "13f3203cb00d2df1d06b33f28cee0e500f46c06e138949f215db6482491fc139"
+        },
+        "svgpathtools/constants.py": {
+          "bytes": 92,
+          "dest": "svgpathtools/constants.py",
+          "sha256": "6742d6086176b44d5cdfa9e814885329080ea6f8cd4925d6e5f403017d19a02f"
+        },
+        "svgpathtools/document.py": {
+          "bytes": 19993,
+          "dest": "svgpathtools/document.py",
+          "sha256": "6cd0d02a07bdf71c6127ccb73a1ae661d98795512ffe7222c62a7e8b854631bb"
+        },
+        "svgpathtools/misctools.py": {
+          "bytes": 2026,
+          "dest": "svgpathtools/misctools.py",
+          "sha256": "b8b0873b0622b3f61cea747734416700da038c54c60e1e32db0a4d92d28e4924"
+        },
+        "svgpathtools/parser.py": {
+          "bytes": 6862,
+          "dest": "svgpathtools/parser.py",
+          "sha256": "95eb7e11e26621b9467c9cea5469d2cb07a14a28fc1fd4bcc461b6a9f965eb9a"
+        },
+        "svgpathtools/path.py": {
+          "bytes": 137984,
+          "dest": "svgpathtools/path.py",
+          "sha256": "4d16d56ef921ff7f05d0ad993c212bc4f99eb4a5317283a9e824557451d96e68"
+        },
+        "svgpathtools/paths2svg.py": {
+          "bytes": 18991,
+          "dest": "svgpathtools/paths2svg.py",
+          "sha256": "37350de79573f4c12f2c0e0b44959631b3ea5436c6d063e210aeb71d94d215c7"
+        },
+        "svgpathtools/polytools.py": {
+          "bytes": 2473,
+          "dest": "svgpathtools/polytools.py",
+          "sha256": "81603eb9b36db9680e4844c509ec788a176600960ad45ebe37b761c57a4e6356"
+        },
+        "svgpathtools/smoothing.py": {
+          "bytes": 7642,
+          "dest": "svgpathtools/smoothing.py",
+          "sha256": "9a0c492bd6ca6b52459b05b215167604056e361da07c31cfbd3b2ff519379488"
+        },
+        "svgpathtools/svg_io_sax.py": {
+          "bytes": 8061,
+          "dest": "svgpathtools/svg_io_sax.py",
+          "sha256": "746a7bd880b9fe2d23146c2b14559393cf68699137bf327f31d8f99a26a85927"
+        },
+        "svgpathtools/svg_to_paths.py": {
+          "bytes": 12827,
+          "dest": "svgpathtools/svg_to_paths.py",
+          "sha256": "7588239cb99f7db32aeb13f74557f15e1849864f83ebaf0b46198da76c4bb79f"
+        }
+      },
+      "packages": [
+        "svgpathtools"
+      ],
+      "sha256": "783f6d32b37e1d6090fb31d56e6925909682b24ed50c361119a732d1a2c646f2",
+      "url": "https://files.pythonhosted.org/packages/1e/a3/bc588e2dd19274f715e95a89f5998098d8fb9301349e2545a84b1042df5e/svgpathtools-1.8.0-py2.py3-none-any.whl",
+      "version": "1.8.0"
+    }
+  }
+}
