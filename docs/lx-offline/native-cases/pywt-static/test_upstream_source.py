@@ -144,7 +144,8 @@ class FullTreeTests(unittest.TestCase):
         self.assertNotEqual(first["archive_sha256"], second["archive_sha256"])
         with patch.object(source, "official", return_value=(second, leaves)):
             with self.assertRaisesRegex(ValueError, "same gated archive envelope"):
-                source.stage(submitted, self.base, self.base / "unavailable", self.base / "workbench")
+                source.stage(submitted, self.base, self.base / "unavailable", self.base / "workbench",
+                             public_recovery_view=self.base / source.ODE_RECOVERY_VIEW)
         self.assertFalse((self.base / "workbench").exists())
 
     def test_symlink_is_hashed_as_literal_text_not_dereferenced(self):

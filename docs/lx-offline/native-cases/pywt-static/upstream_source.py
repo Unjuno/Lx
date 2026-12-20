@@ -32,6 +32,9 @@ MAX_COMPRESSED = 22_862_096  # shared allowance; Qhull consumes part of it too.
 ARCHIVE_CAP = 80 * (1 << 20)
 LOCK_SHA = "301ec5e88e402f7408ce62789b74fdaa1d98a7da06102616e9cb8dd39d48a34e"
 STAGE_GIT_BLOB = "4afbf6e5392e70fd09861f6ed56edf8e4ab7964c"
+RECOVER_REL = Path("docs/lx-offline/scipy-ode-bdf/recover_v38.py")
+HISTORICAL_RECOVER_SHA = "24b41bd4c2c6a1295e109661ce453a14e600e663f4b755bc7dd992694d965446"
+ODE_RECOVERY_VIEW = "checked-public-ode"
 
 
 def require(ok, message):
@@ -174,12 +177,16 @@ def repack_verified(output, leaves, commit):
                     archive.addfile(info, io.BytesIO(data))
 
 
-def stage(archive, cache, lx, output):
+def stage(archive, cache, lx, output, *, public_recovery_view):
     # Run this second, consumer-side gate offline, before unpacking or calling any
     # compiler. Keep the historical raw-SHA CLI in stage_cold_native.py unchanged.
     result, leaves = official(archive)
     require(result == json.loads((cache / RECEIPT).read_bytes()),
             "cold consumer did not receive the same gated archive envelope")
+    require(public_recovery_view == output.parent / ODE_RECOVERY_VIEW
+            and not public_recovery_view.is_symlink()
+            and sha(public_recovery_view / RECOVER_REL) == HISTORICAL_RECOVER_SHA,
+            "cold consumer lacks the exact preflight ODE view")
     high = lx / "docs/lx-offline/scipy-highs-milp"
     lock_source = high / "public-downloads.json"
     require(sha(lock_source) == LOCK_SHA, "changed historical public download lock")
@@ -200,12 +207,14 @@ def stage(archive, cache, lx, output):
                       "tracked_links_not_materialized": len(LINKS)}, sort_keys=True), flush=True)
     # Only this transport is new. Dependencies, compile flags, and the subsequent
     # bit-for-bit reference admission in cold_old1d_ci.py remain unchanged.
-    original.compile_workbench(portable, cache, lx, output, lock["archives"])
+    original.compile_workbench(portable, cache, public_recovery_view, output, lock["archives"])
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("archive", "downloads", "public_lx", "workbench"):
         p.add_argument(name, type=Path)
+    p.add_argument("--public-recovery-view", type=Path, required=True)
     a = p.parse_args()
-    stage(*(x.resolve() for x in (a.archive, a.downloads, a.public_lx, a.workbench)))
+    stage(*(x.resolve() for x in (a.archive, a.downloads, a.public_lx, a.workbench)),
+          public_recovery_view=a.public_recovery_view.resolve())

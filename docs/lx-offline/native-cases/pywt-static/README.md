@@ -100,7 +100,12 @@ credentials, Sites, or publication.
    slots, with the remaining time after reserving reference-link and guest phases.
 2. Use the exact corrected [cold source recipe](../../scipy-highs-milp/COLD-PUBLIC.md).
    Use the runner's existing CPython 3.12.16 and read its actual zlib version.
-   Before spending on the cold build, check the exact historical ZIP.
+   The [exact historical v38 helper](https://github.com/Unjuno/Lx/blob/2ba790b0ee7a5d9890b75092e748915b4606f599/docs/lx-offline/scipy-ode-bdf/recover_v38.py)
+   and 52 tracked recovery files are verified into one isolated view. Run
+   that helper in the selected runner to check the historical raw ODE ZIP
+   and its gzip envelope **before any fixed build-archive download**. Early
+   overlay verification and the unchanged cold recipe use this same view;
+   the shared recovery script and all reference output pins are unchanged.
    Rebuild the 312 original native link inputs plus the 3 reference additions;
    require the historical metered WASM and ZIP bytes. Any mismatch stops
    before PyWavelets. Do not substitute a different host zlib output or a

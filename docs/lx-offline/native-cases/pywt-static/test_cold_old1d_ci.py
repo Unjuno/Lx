@@ -82,6 +82,30 @@ class CapTests(unittest.TestCase):
                          "65a24341b5ac09fcadcc37082660be40a94174e51a937fabf6e2cae26225fa2c")
         self.assertEqual(ci.SIZES[ninja], 183_365)
 
+    def test_exact_historical_recovery_is_present(self):
+        source = ci.HERE / "historical_recover_v38.py"
+        self.assertTrue(source.is_file(), "the exact #8 recovery source is not vendored")
+        self.assertEqual(source.stat().st_size, 6166)
+        self.assertEqual(ci.digest(source),
+                         "24b41bd4c2c6a1295e109661ce453a14e600e663f4b755bc7dd992694d965446")
+
+    def test_checked_recovery_copy_input_refuses_changed_or_linked_file(self):
+        self.assertTrue(hasattr(ci, "checked_recovery_bytes"), "pre-fetch recovery input guard is missing")
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            p = root / "part-fixed"
+            data = b"real bytes"
+            expected = hashlib.sha256(data).hexdigest()
+            p.write_bytes(data)
+            self.assertEqual(ci.checked_recovery_bytes(p, root, len(data), expected), data)
+            p.write_bytes(b"bad! bytes")
+            with self.assertRaisesRegex(ValueError, "public recovery input"):
+                ci.checked_recovery_bytes(p, root, len(data), expected)
+            link = root / "link"
+            link.symlink_to(p)
+            with self.assertRaisesRegex(ValueError, "public recovery input"):
+                ci.checked_recovery_bytes(link, root, len(data), expected)
+
     def test_one_attempt(self):
         valid = {"GITHUB_ACTIONS": "true", "GITHUB_REPOSITORY": "Unjuno/Lx",
                  "GITHUB_EVENT_NAME": "pull_request", "GITHUB_RUN_ATTEMPT": "1",

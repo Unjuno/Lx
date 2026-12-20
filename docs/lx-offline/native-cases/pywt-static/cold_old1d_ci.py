@@ -33,6 +33,9 @@ BASELINE_RESERVE = 360
 PYWT_RESERVE = 420
 GUEST_RESERVE = 30
 APPROVAL_END = 1797757200  # 2026-12-20 18:00 JST; no new authorization implied.
+HISTORICAL_RECOVERY = HERE / "historical_recover_v38.py"
+RECOVERY_MANIFEST = Path("recovery/manifest.json")
+V43_LOADER = Path("recovery/v43/source/fixtures/site-wasi/site-wasi-runtime.mjs")
 UV_NAME = "uv-0.13.15-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
 UV_PIN = {
     "url": "https://files.pythonhosted.org/packages/3c/02/"
@@ -272,6 +275,56 @@ def verify_reference(out):
              f"baseline runtime differs or absent: {name}")
 
 
+def checked_recovery_bytes(path, source_root, size, expected):
+    need(path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(source_root.resolve()),
+         f"missing or unsafe public recovery input: {path.name}")
+    with path.open("rb") as stream:
+        content = stream.read(size + 1)
+    need(len(content) == size and sha256(content).hexdigest() == expected,
+         f"changed public recovery input: {path.name}")
+    return content
+
+
+def make_public_ode_view(checkout, helper, view):
+    """Copy only the tracked v38 material and the exact old recovery script."""
+    original = checked_recovery_bytes(helper, helper.parent, 6_166, upstream_source.HISTORICAL_RECOVER_SHA)
+    manifest = checked_recovery_bytes(checkout / RECOVERY_MANIFEST, checkout, 8_064,
+        "4bed74173e37a69c2c0d631003db36817266df99b0187157421dda1a793098b0")
+    loader = checked_recovery_bytes(checkout / V43_LOADER, checkout, 6_570,
+        "4874b0956864e75c0b8c5cca3060853c8fdbfd1cb28d1f0a085403d06bb9c5f5")
+    spec = json.loads(manifest)
+    parts = spec["parts"]
+    need((spec["schema"], spec["site_release"], len(parts)) == (1, "v38", 50),
+         "wrong public ODE recovery manifest")
+    view.mkdir(mode=0o700)
+    def save(rel, content):
+        dst = view / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        with dst.open("xb") as stream:
+            stream.write(content)
+    save(upstream_source.RECOVER_REL, original)
+    save(RECOVERY_MANIFEST, manifest)
+    save(V43_LOADER, loader)
+    for i, pin in enumerate(parts):
+        name = f"v38.tar.gz.part-{i:03}"
+        size = pin["bytes"]
+        need(pin["name"] == name and type(size) is int and 0 < size <= 720000,
+             "wrong ordered public recovery part")
+        relative = Path("recovery/parts") / name
+        save(relative, checked_recovery_bytes(checkout / relative, checkout, size, pin["sha256"]))
+
+
+def verify_public_ode_before_fetch(work, *, checkout=ROOT, helper=HISTORICAL_RECOVERY):
+    view = work / upstream_source.ODE_RECOVERY_VIEW
+    make_public_ode_view(checkout, helper, view)
+    # Runs the original publication's exact ODE reconstruction and gzip pin,
+    # in this runner's chosen Python/zlib, before the fixed build downloads.
+    # No fresh-output argument: recovery runs in memory and emits only hashes.
+    subprocess.run([sys.executable, "-IB", str(view / upstream_source.RECOVER_REL), str(view)],
+                   check=True, timeout=35)
+    print("public ODE preflight passed: exact script, 52 tracked files, raw ODE ZIP and gzip", flush=True)
+
+
 def locked_scope(parent_netns):
     need(os.readlink("/proc/self/ns/net") != parent_netns, "network isolation was not applied")
     group = (line[3:] for line in Path("/proc/self/cgroup").read_text().splitlines() if line.startswith("0::"))
@@ -285,9 +338,10 @@ def offline(root, initial, node, env, deadline):
     cache = root / "downloads"
     prepare_uv(cache / UV_NAME, root / "bin/uv")
     py = sys.executable
+    verified_view = root / upstream_source.ODE_RECOVERY_VIEW
     # Reject host compression or incomplete public checkout before committing to
     # the expensive cold stage, not after relinking. No relaxed ZIP admission.
-    phase("early-baseline-python-zip", [py, "-IB", HIGH / "prepare_public_python.py", "--public-checkout", ROOT,
+    phase("early-baseline-python-zip", [py, "-IB", HIGH / "prepare_public_python.py", "--public-checkout", verified_view,
           "--scipy-source-tar", cache / "scipy-1.18.1.tar.gz"], root, env,
           min(90, budget(deadline, BASELINE_RESERVE + PYWT_RESERVE)), initial)
     bench, baseline = root / "workbench", root / "baseline"
@@ -295,7 +349,7 @@ def offline(root, initial, node, env, deadline):
     need(len(cpus) == 2, "two logical CPUs required for the cold guard")
     scope_before = space(root)
     phase("cold-workbench", ["taskset", "-c", ",".join(map(str, cpus)), py, "-IB", HERE / "upstream_source.py",
-          cache / upstream_source.NAME, cache, ROOT, bench],
+          cache / upstream_source.NAME, cache, ROOT, bench, "--public-recovery-view", verified_view],
           root, env, budget(deadline, BASELINE_RESERVE + PYWT_RESERVE), max(initial, scope_before + 3 * GIB))
     need(scope_before - space(root) <= 5 * GIB, "cold workbench grew beyond 5 GiB")
     # rebuild_cold.py runs the 315-path audit before its link; reuse it instead
@@ -361,6 +415,7 @@ def main():
     need(" " not in str(root), "work path must be space-free")
     if args.check_scope:
         locked_scope(args.check_scope)
+        verify_public_ode_before_fetch(root)
         return
     if args.offline:
         locked_scope(args.offline)
@@ -395,8 +450,9 @@ def main():
                 "-p", "MemorySwapMax=0", "-p", f"RuntimeMaxSec={budget(deadline)}", "unshare", "--net", "--",
                 "runuser", "-u", pwd.getpwuid(os.getuid()).pw_name, "--preserve-environment", "--", "/usr/bin/env", "-i",
                 *(f"{k}={v}" for k, v in env.items()), python, "-IB", __file__, root]
-    # Verify isolation and limits before any large ingress. No privileged build step.
-    phase("sandbox-preflight", [*ci_scope, "--check-scope", ns], root, env, 20, initial)
+    # Verify isolation, input identities, and exact ODE compression before ingress.
+    phase("sandbox-and-public-ode-preflight", [*ci_scope, "--check-scope", ns], root, env,
+          min(60, budget(deadline, BASELINE_RESERVE + PYWT_RESERVE)), initial)
     def alarm(_sig, _frame):
         raise TimeoutError("public archive acquisition exceeded its time limit")
     signal.signal(signal.SIGALRM, alarm)
