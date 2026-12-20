@@ -1,0 +1,80 @@
+name: LX additional pure library projects
+on:
+  push:
+    branches: [lx-v8-pure-ports-20261220]
+    paths:
+      - '.github/workflows/lx-v8-pure-project-addons.yml'
+      - 'docs/lx-offline/pure-project-addons/**'
+permissions:
+  contents: read
+concurrency:
+  group: lx-v8-pure-ports-20261220
+  cancel-in-progress: false
+jobs:
+  test-addons:
+    if: github.repository == 'Unjuno/Lx' && github.run_attempt == '1' && github.event.before == '98cffe2a60b07cf39cd17a24a11cbf88d947025e' && !github.event.created && !github.event.forced && !github.event.deleted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Refuse a late runner before checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          now=$(date +%s)
+          test "$now" -ge 1797775223
+          test "$((now + 2400 + 120))" -le 1797782400
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 3
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/lx-v8-pure-project-addons.yml
+            /docs/lx-offline/pure-project-addons/
+            /docs/lx-offline/native-cases/pywt-static/historical_recover_v38.py
+            /docs/lx-offline/legacy-numpy-scipy-pandas/archive_smoke.mjs
+            /sites/l1/support/archive-readback/archive-readback.mjs
+            /recovery/manifest.json
+            /recovery/parts/v38.tar.gz.part-*
+            /recovery/v43/source/fixtures/site-wasi/site-wasi-runtime.mjs
+      - name: Prepare all official-source read-only profiles before any guest
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(git rev-parse HEAD^^)" = 98cffe2a60b07cf39cd17a24a11cbf88d947025e
+          test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/lx-v8-pure-project-addons.yml
+          printf "Tested release-only tree %s at %s\n" "$(git rev-parse HEAD~1^{tree})" "$(git rev-parse HEAD^)"
+          printf '%s  %s\n' 24b41bd4c2c6a1295e109661ce453a14e600e663f4b755bc7dd992694d965446 docs/lx-offline/native-cases/pywt-static/historical_recover_v38.py | sha256sum -c
+          py="$RUNNER_TOOL_CACHE/Python/3.12.16/x64"
+          test -x "$py/bin/python3.12"
+          mapfile -t nodes < <(find "$RUNNER_TOOL_CACHE/node" -maxdepth 4 -path '*/24.*/x64/bin/node' -type f | sort -Vr)
+          node="${nodes[0]:-}"
+          test -x "$node"
+          export LD_LIBRARY_PATH="$py/lib"
+          printf '%s\n' "$py/bin" "$(dirname "$node")" >> "$GITHUB_PATH"
+          printf 'LD_LIBRARY_PATH=%s\n' "$LD_LIBRARY_PATH" >> "$GITHUB_ENV"
+          "$py/bin/python3.12" -IB docs/lx-offline/native-cases/pywt-static/historical_recover_v38.py \
+            "$GITHUB_WORKSPACE" "$RUNNER_TEMP/lx-pure-v43"
+          timeout -k 2s 90s "$py/bin/python3.12" -SIB docs/lx-offline/pure-project-addons/pack_public.py \
+            "$RUNNER_TEMP/lx-pure-cases" --ci-official-wheels
+      - name: Run each admitted real library once and read its saved result in two processes
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          for case_dir in "$RUNNER_TEMP/lx-pure-cases/"*; do
+            profile="${case_dir##*/}"
+            case "$profile" in
+              experiment-grid-attrs-packaging-cycler|more-itertools-windowing-example|more-itertools-windowing-alternate|svgpathtools) ;;
+              *) exit 1 ;;
+            esac
+            proof="$RUNNER_TEMP/lx-pure-proof-$profile"
+            if ! timeout -k 2s 35s node --wasm-max-mem-pages=1536 \
+              docs/lx-offline/pure-project-addons/run_pure_case.mjs run "$GITHUB_WORKSPACE" \
+              "$RUNNER_TEMP/lx-pure-v43" "$case_dir" "$proof" >"$RUNNER_TEMP/lx-pure-$profile.log" 2>&1; then
+              printf '::error::Approved profile %s did not pass execution and saved-result checks.\n' "$profile"
+              exit 1
+            fi
+            python3 -SIB docs/lx-offline/pure-project-addons/print_public_result.py "$proof" "$profile"
+          done
