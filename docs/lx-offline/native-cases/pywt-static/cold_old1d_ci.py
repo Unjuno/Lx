@@ -32,7 +32,7 @@ LABEL = "lx-pywt-old1d-cold-ci"
 BASELINE_RESERVE = 360
 PYWT_RESERVE = 420
 GUEST_RESERVE = 30
-APPROVAL_END = 1797757200  # 2026-12-20 18:00 JST; no new authorization implied.
+APPROVAL_END = 1797760800  # 2026-12-20 19:00 JST, PR #206 v4 only.
 HISTORICAL_RECOVERY = HERE / "historical_recover_v38.py"
 RECOVERY_MANIFEST = Path("recovery/manifest.json")
 V43_LOADER = Path("recovery/v43/source/fixtures/site-wasi/site-wasi-runtime.mjs")
@@ -352,6 +352,10 @@ def offline(root, initial, node, env, deadline):
           cache / upstream_source.NAME, cache, ROOT, bench, "--public-recovery-view", verified_view],
           root, env, budget(deadline, BASELINE_RESERVE + PYWT_RESERVE), max(initial, scope_before + 3 * GIB))
     need(scope_before - space(root) <= 5 * GIB, "cold workbench grew beyond 5 GiB")
+    # Correct only the known thin-member identity before the unchanged 315-path gate.
+    phase("exact-fortranobject-identity", [py, "-IB", HERE / "repair_fortranobject_identity.py",
+          bench, HIGH / "normalize_native.py"], root, env,
+          min(30, budget(deadline, BASELINE_RESERVE + PYWT_RESERVE)), initial)
     # rebuild_cold.py runs the 315-path audit before its link; reuse it instead
     # of running the expensive audit/recovery twice.
     phase("exact-reference-link", [py, "-IB", HIGH / "rebuild_cold.py", bench, "--cold-pins", "--rebuild", baseline],
