@@ -18,6 +18,9 @@ from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_ope
 from zipfile import ZipFile
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import upstream_source
+
 ROOT = HERE.parents[3]
 HIGH = ROOT / "docs/lx-offline/scipy-highs-milp"
 MIB = 1 << 20
@@ -29,6 +32,7 @@ LABEL = "lx-pywt-old1d-cold-ci"
 BASELINE_RESERVE = 360
 PYWT_RESERVE = 420
 GUEST_RESERVE = 30
+APPROVAL_END = 1797757200  # 2026-12-20 18:00 JST; no new authorization implied.
 UV_NAME = "uv-0.13.15-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
 UV_PIN = {
     "url": "https://files.pythonhosted.org/packages/3c/02/"
@@ -61,7 +65,7 @@ SIZES = {
     "pywavelets-1.8.0.tar.gz": 3935274,
     UV_NAME: 18220893,
 }
-UNKNOWN_SIZE = {"qhull-8.0.2.tar.gz", "wasi-python-upstream.tgz"}
+UNKNOWN_SIZE = {"qhull-8.0.2.tar.gz", upstream_source.NAME}
 
 
 def need(ok, message):
@@ -86,7 +90,16 @@ class Redirect(HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def copy_pinned(source, output, expected, allowance, size):
+class CommitArchiveRedirect(Redirect):
+    max_repeats = 1
+    max_redirections = 1
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        need(upstream_source.endpoint(newurl), "unexpected commit archive redirect")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def copy_validated(source, output, allowance, size, validate):
     with output.open("xb") as stream:
         try:
             sha = sha256()
@@ -100,11 +113,25 @@ def copy_pinned(source, output, expected, allowance, size):
                 sha.update(chunk)
                 count += len(chunk)
             need(count > 0 and (size is None or count == size), f"archive size differs: {output.name}")
-            need(sha.hexdigest() == expected, f"archive SHA-256 differs: {output.name}")
-            return count
+            stream.flush()
+            return count, validate(output, sha.hexdigest())
         except BaseException:
             output.unlink()
             raise
+
+
+def copy_pinned(source, output, expected, allowance, size):
+    def check(_path, actual):
+        need(actual == expected, f"archive SHA-256 differs: {output.name}")
+    return copy_validated(source, output, allowance, size, check)[0]
+
+
+def copy_committed(source, output, allowance):
+    def check(path, actual):
+        receipt, _ = upstream_source.official(path)
+        need(receipt["archive_sha256"] == actual, "upstream archive changed during verification")
+        return receipt
+    return copy_validated(source, output, allowance, None, check)
 
 
 def fetch(cache):
@@ -112,38 +139,50 @@ def fetch(cache):
     need(digest(lock_path) == "301ec5e88e402f7408ce62789b74fdaa1d98a7da06102616e9cb8dd39d48a34e",
          "changed source lock")
     lock = json.loads(lock_path.read_bytes())
-    need(lock["upstream_commit"] == "7fbabcec286837441dfa7a4ea160ee4bba7777b8", "changed upstream commit")
+    need(lock["upstream_commit"] == upstream_source.COMMIT, "changed upstream commit")
     sys.path.insert(0, str(ROOT / "docs/lx-offline/legacy-native-api-closure/pywt-ci"))
     from compile_one import subset
     pywt = "pywavelets-1.8.0.tar.gz"
-    inputs = {**lock["archives"], "wasi-python-upstream.tgz": lock["upstream_archive"],
+    inputs = {**lock["archives"], upstream_source.NAME: {"url": upstream_source.URL},
               pywt: subset()[pywt], UV_NAME: UV_PIN}
     need(len(lock["archives"]) == 18 and inputs.keys() == SIZES.keys() | UNKNOWN_SIZE
          and sum(SIZES.values()) == 553854704, "changed public input accounting")
 
-    # Find out first whether the two originally size-unknown archives have the original bytes.
-    # Reserve every remaining known byte before opening each response.
-    opener = build_opener(ProxyHandler({}), Redirect())
+    # Reject a nonmatching Git tree before downloading any of the remaining assets.
+    # The new transport replaces the old upstream tar in exactly one input slot.
+    standard = build_opener(ProxyHandler({}), Redirect())
+    canonical = build_opener(ProxyHandler({}), CommitArchiveRedirect())
     remaining, waiting = TRANSFER, sum(SIZES.values())
-    for name in sorted(inputs, key=lambda n: (n not in UNKNOWN_SIZE, n)):
+    for name in sorted(inputs, key=lambda n: (n != upstream_source.NAME, n not in UNKNOWN_SIZE, n)):
         pin = inputs[name]
+        is_source = name == upstream_source.NAME
+        opener, valid = ((canonical, upstream_source.endpoint) if is_source else (standard, allowed))
         known = SIZES.get(name)
         waiting -= known or 0
         allowance = remaining - waiting
-        need(allowance > (known or 0) and allowed(pin["url"]) and
-             re.fullmatch("[0-9a-f]{64}", pin["sha256"]), f"invalid transfer pin or budget for {name}")
+        need(allowance > (known or 0) and valid(pin["url"]) and
+             (is_source or re.fullmatch("[0-9a-f]{64}", pin["sha256"])),
+             f"invalid transfer pin or budget for {name}")
         req = Request(pin["url"], headers={"User-Agent": "LX-PyWavelets-Cold-CI", "Accept-Encoding": "identity"})
         with opener.open(req, timeout=45) as r:
-            need(r.status == 200 and allowed(r.geturl()), f"invalid archive response: {name}")
+            need(r.status == 200 and valid(r.geturl()), f"invalid archive response: {name}")
             n = r.headers.get("Content-Length")
             if n is not None:
                 need(n.isascii() and n.isdigit() and 0 < int(n) < allowance
                      and (known is None or int(n) == known), f"invalid archive length: {name}")
-            count = copy_pinned(r, cache / name, pin["sha256"], allowance, known)
+            if is_source:
+                count, receipt = copy_committed(r, cache / name, allowance)
+            else:
+                count = copy_pinned(r, cache / name, pin["sha256"], allowance, known)
             if n is not None:
                 need(count == int(n), f"archive length mismatch: {name}")
         remaining -= count
-        print(f"public input {name} {count} bytes SHA-256 {pin['sha256']}", flush=True)
+        if is_source:
+            with (cache / upstream_source.RECEIPT).open("x") as ingress:
+                json.dump(receipt, ingress, sort_keys=True)
+            print(json.dumps(receipt, sort_keys=True), flush=True)
+        else:
+            print(f"public input {name} {count} bytes SHA-256 {pin['sha256']}", flush=True)
     print(f"fixed build archives 21/21, {TRANSFER-remaining}/{TRANSFER} body bytes; no retries", flush=True)
 
 
@@ -246,9 +285,8 @@ def offline(root, initial, node, env, deadline):
     cpus = sorted(os.sched_getaffinity(0))[:2]
     need(len(cpus) == 2, "two logical CPUs required for the cold guard")
     scope_before = space(root)
-    phase("cold-workbench", ["taskset", "-c", ",".join(map(str, cpus)), py, "-IB", HIGH / "stage_cold_native.py",
-          "--upstream-tar", cache / "wasi-python-upstream.tgz", "--downloads", cache,
-          "--public-lx", ROOT, "--compile-workbench", bench],
+    phase("cold-workbench", ["taskset", "-c", ",".join(map(str, cpus)), py, "-IB", HERE / "upstream_source.py",
+          cache / upstream_source.NAME, cache, ROOT, bench],
           root, env, budget(deadline, BASELINE_RESERVE + PYWT_RESERVE), max(initial, scope_before + 3 * GIB))
     need(scope_before - space(root) <= 5 * GIB, "cold workbench grew beyond 5 GiB")
     # rebuild_cold.py runs the 315-path audit before its link; reuse it instead
@@ -325,7 +363,9 @@ def main():
          pr["pull_request"]["head"]["repo"]["full_name"] == "Unjuno/Lx",
          "not the same-repo explicit PyWavelets label")
     need(root.is_relative_to(Path(os.environ["RUNNER_TEMP"]).resolve()), "use an isolated runner temporary directory")
-    deadline = time.monotonic() + min(2380, int(os.environ["LX_PYWT_DEADLINE_EPOCH"]) - time.time())
+    wall_now = time.time()
+    deadline = time.monotonic() + min(2380, min(APPROVAL_END,
+        int(os.environ["LX_PYWT_DEADLINE_EPOCH"])) - wall_now)
     budget(deadline, BASELINE_RESERVE + PYWT_RESERVE)
     initial = space(root.parent)
     need(initial >= 9 * GIB and memavailable() >= 9 * GIB, "require 9 GiB available disk and RAM up front")
