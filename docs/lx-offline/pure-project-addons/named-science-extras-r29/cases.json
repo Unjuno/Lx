@@ -1,0 +1,509 @@
+{
+  "cases": {
+    "msgpack-energy": {
+      "entry": {
+        "argv": [],
+        "bytes": 3310,
+        "filename": "lx_msgpack_energy.py",
+        "module": "lx_msgpack_energy",
+        "sha256": "3202a321e428c46db82250dd1e5b61f9856e79db8ea8ba39290aeab46726a88e"
+      },
+      "input": {
+        "bytes": 59,
+        "filename": "input-measurements.bin",
+        "name": "measurements",
+        "sha256": "31d3b55dcc5c0f932208f30bdb0cc987fd9539738cebb8b875f6288dbef868d3"
+      },
+      "output": {
+        "bytes": 81,
+        "max_bytes": 1024,
+        "name": "energy-summary",
+        "sha256": "12c608bfa1b847e92c8d6845a78f08ee59e6845311b67ddab779a75f401724ee"
+      },
+      "project": {
+        "bytes": 16553,
+        "members": 7,
+        "sha256": "8eef08312775be044f87bcd1e0418423c575fc8a9cf31cda717e0e388d9c4aaa"
+      },
+      "upstream": {
+        "repository": "https://github.com/msgpack/msgpack-python",
+        "selected": [
+          {
+            "archive_path": "MSG_PACK_COPYING.txt",
+            "bytes": 614,
+            "git_blob": "f067af3aae15a5b494f0eeb15a7064c176e30fd5",
+            "material_path": "msgpack-v1.2.4/COPYING",
+            "sha256": "492dedba85da5872f78e6091bcd1fea474d660d35acb4dee964b8aab3f007427",
+            "upstream_path": "COPYING"
+          },
+          {
+            "archive_path": "msgpack/__init__.py",
+            "bytes": 1109,
+            "git_blob": "1bbdbbaff60073435a6f61060677d789b7b2c6f2",
+            "material_path": "msgpack-v1.2.4/msgpack/__init__.py",
+            "sha256": "f9b156b52ef0e411c42e717246cc1fcc3f9166d6b946217c64fe0abd2523a038",
+            "upstream_path": "msgpack/__init__.py"
+          },
+          {
+            "archive_path": "msgpack/exceptions.py",
+            "bytes": 1081,
+            "git_blob": "d6d2615cfdd0b914d064cdf7eecd45761e4bcaf6",
+            "material_path": "msgpack-v1.2.4/msgpack/exceptions.py",
+            "sha256": "7424d67a2f1da64accb100dc8d093be004e5f47b08047d326edf3338f36a3187",
+            "upstream_path": "msgpack/exceptions.py"
+          },
+          {
+            "archive_path": "msgpack/ext.py",
+            "bytes": 6428,
+            "git_blob": "abaaad900fb9585031080d556c6b6998112b7447",
+            "material_path": "msgpack-v1.2.4/msgpack/ext.py",
+            "sha256": "eade5f893bb1d3e65335b4c9bd580fca77bf498600aaeefd17087eb2bc201e9e",
+            "upstream_path": "msgpack/ext.py"
+          },
+          {
+            "archive_path": "msgpack/fallback.py",
+            "bytes": 33710,
+            "git_blob": "9151a6bdb2b99b70638f370a06c3707f72bb6902",
+            "material_path": "msgpack-v1.2.4/msgpack/fallback.py",
+            "sha256": "e861056d09e61f2dcecd8afb2aa1d81a8f0ca1a8ffb597efc6471f7a6a4652f4",
+            "upstream_path": "msgpack/fallback.py"
+          }
+        ],
+        "standard_apache_2_0_text": {
+          "archive_path": "APACHE_LICENSE.txt",
+          "bytes": 11358,
+          "material_path": "licenses/Apache-2.0",
+          "origin": "pre-existing full system-distributed Apache-2.0 copy pinned by raw SHA-256; separate from upstream COPYING",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        "tag": "v1.2.4",
+        "wheel_body_verified": false
+      },
+      "verified_locally": {
+        "metered_wasi_runs": 1,
+        "non_author_numeric_check": true,
+        "normal_stop": true,
+        "same_physical_named_result_reads": 2,
+        "separate_reader_processes": true
+      }
+    },
+    "tensor-chain": {
+      "entry": {
+        "argv": [],
+        "bytes": 3483,
+        "filename": "lx_tensor_chain.py",
+        "module": "lx_tensor_chain",
+        "sha256": "0cf650d53784269bcc060149275c12e21f9cd668d0c2d752c0f49a2ce09821fd"
+      },
+      "input": {
+        "bytes": 192,
+        "filename": "input-tensor-chain.bin",
+        "name": "tensor-chain",
+        "sha256": "09b0a353b1c61be0bc6b6b9183ae752ef2585353217cf4707b3f011178df5ed1"
+      },
+      "output": {
+        "bytes": 336,
+        "max_bytes": 1024,
+        "name": "contracted-tensor",
+        "sha256": "6c7e8589356ee761dd41ee6051031f77254d18698107817714644be8b805c3df"
+      },
+      "project": {
+        "bytes": 1547,
+        "members": 1,
+        "sha256": "85bd2faec74030460cf1389d2838859e88fb45baef9cdd81f97d6695e5234c69"
+      },
+      "upstream": {
+        "compact": {
+          "bytes": 17059767,
+          "sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1"
+        },
+        "compact_leaves": [
+          {
+            "bytes": 87,
+            "git_blob": "cdd68a497cdfa8d3f2b837225beacef711b85047",
+            "name": "opt_einsum-3.4.0.dist-info/WHEEL",
+            "origin": "the existing compact wheel-information member was not verified against a wheel body",
+            "sha256": "d7215d7625cc9af60aed0613aad44db57eba589d0ccfc3d8122114a0e514c516",
+            "tag_identical": false
+          },
+          {
+            "bytes": 1080,
+            "git_blob": "e3d77df3e14b5a4316cfa8acbfef044812c41768",
+            "name": "opt_einsum-3.4.0.dist-info/licenses/LICENSE",
+            "sha256": "7b26691a7c8ee48af425a53cbaeaabc9aa3a84ea2e93fe47a1ecc550c1de76db",
+            "tag_identical": true,
+            "tag_path": "LICENSE"
+          },
+          {
+            "bytes": 834,
+            "git_blob": "820bfb1d6d341540515f93551a028287482bddd0",
+            "name": "opt_einsum/__init__.py",
+            "sha256": "2cf20f5a8f5882526953bb28124f167bf00f76cbd95f8a790df0f35e66c2ddff",
+            "tag_identical": true,
+            "tag_path": "opt_einsum/__init__.py"
+          },
+          {
+            "bytes": 411,
+            "git_blob": "95d91a25346e8b0e970514912bf0876d217cf7e5",
+            "name": "opt_einsum/_version.py",
+            "origin": "existing generated version leaf; raw bytes differ from tracked tag version.py",
+            "sha256": "6161aa418bde8e39729a68f38388e77320600c2efad239519b2a27fd177edae4",
+            "tag_identical": false
+          },
+          {
+            "bytes": 614,
+            "git_blob": "487f685de3edaea97bd16361fa1242f390cc8578",
+            "name": "opt_einsum/backends/__init__.py",
+            "sha256": "6c402c204448e00813c042b1c3319014369b36722a8aa1a92647a71a6e26490c",
+            "tag_identical": true,
+            "tag_path": "opt_einsum/backends/__init__.py"
+          },
+          {
+            "bytes": 950,
+            "git_blob": "34e47639d265636a24d67c2a0ac1b0f442bcc029",
+            "name": "opt_einsum/backends/cupy.py",
+            "sha256": "85af65d646712fce333ad00082fe22748e7042ff5ad473a59da74c55ccbce798",
+            "tag_identical": true,
+            "tag_path": "opt_einsum/backends/cupy.py"
+          },
+          {
+            "bytes": 4887,
+            "git_blob": "dd716424f6768038a46513fa364e8ba9e58241b6",
+            "name": "opt_einsum/backends/dispatch.py",
+            "sha256": "311ffca734f48bd1ddc0a9fe7a4948938dec78b5106e7bd633da2d178253bada",
+            "tag_identical": true,
+            "tag_path": "opt_einsum/backends/dispatch.py"
+          },
+          {
+            "bytes": 1085,
+            "git_blob": "45aa4b28d4cf31328eb21afc8f78cf478ca79769",
+            "name": "opt_einsum/backends/jax.py",
+            "sha256": "e1816e706e77b51f90af36ca3bf378ef29f629cd713e9ffd8cb8d9214fe54547",
+            "tag_identical": true,
+            "tag_path": "opt_einsum/backends/jax.py"
+          },
+          {
+            "bytes": 2016,
+            "git_blob": "8954a1800e78cdb809b546677613a5c4c98ffb7c",
+            "name": "opt_einsum/backends/object_arrays.py",
+            "sha256": "5bdd60e877f00c01c5006f2722c2ec8c9032ef952e067a3d00c7926fcc1817ed",
+            "tag_identical": true,
+            "tag_path": "opt_einsum/backends/object_arrays.py"
+          },
+          {
+            "bytes": 3891,
+            "git_blob": "a6544f8d16b77e5ac5bcebaa132bd44909338df9",
+            "name": "opt_einsum/backends/tensorflow.py",
+            "sha256": "3a06cba631b20f178551c623254a1515bf1b4b28a10e33ccd24515eae1278890",
+            "tag_identical": true,
+            "tag_path": "opt_einsum/backends/tensorflow.py"
+          },
+          {
+            "bytes": 1698,
+            "git_blob": "5b54aab0740785fe868f13ee355f20b78a5179ea",
+            "name": "opt_einsum/backends/theano.py",
+            "sha256": "7c125a2f614e9f1f7f07b8ece28d205f2de0e9dcce76bfdf4fd92a5e44820893",
+            "tag_identical": true,
+            "tag_path": "opt_einsum/backends/theano.py"
+          },
+          {
+            "bytes": 3583,
+            "git_blob": "f7f01f265ad6b3961ff0707e831ddceeaf6af4bb",
+            "name": "opt_einsum/backends/torch.py",
+            "sha256": "defd74df75bc5f28c8e0e22a08cbc9299b123f5c4a1d1fbcfbf44945755402f2",
+            "tag_identical": true,
+            "tag_path": "opt_einsum/backends/torch.py"
+          },
+          {
+            "bytes": 3500,
+            "git_blob": "7d119b5197da90dc42ff7fd609c54132db8c5e93",
+            "name": "opt_einsum/blas.py",
+            "sha256": "b27de47af75380deb1614c4ba3440142a5d9e3bb5460042030478726dd0637f7",
+            "tag_identical": true,
+            "tag_path": "opt_einsum/blas.py"
+          },
+          {
+            "bytes": 40341,
+            "git_blob": "153d060d25f24fa748741205803e3d3f29d4bfc2",
+            "name": "opt_einsum/contract.py",
+            "sha256": "a42ad5ed83e0903ee9458d0a8973986c6bb2c12098f9c60ccb28f9ec7af9f0f2",
+            "tag_identical": true,
+            "tag_path": "opt_einsum/contract.py"
+          },
+          {
+            "bytes": 4270,
+            "git_blob": "3d8b41e95443a2db7592f458e70d0f8b605cea45",
+            "name": "opt_einsum/helpers.py",
+            "sha256": "6353c7c4112ee3d0444ad9729b7bbc6a4f31537c9cc0156ee0250567baa2c000",
+            "tag_identical": true,
+            "tag_path": "opt_einsum/helpers.py"
+          },
+          {
+            "bytes": 13269,
+            "git_blob": "316a421cf5b509a283152e9537b022f670fe67a9",
+            "name": "opt_einsum/parser.py",
+            "sha256": "3e850917962d6254be0b9dc21fbe1ec1727aa656bb2968a79d2aa33a7050b585",
+            "tag_identical": true,
+            "tag_path": "opt_einsum/parser.py"
+          },
+          {
+            "bytes": 14356,
+            "git_blob": "137682296a23642d67292d8140431c7ded608470",
+            "name": "opt_einsum/path_random.py",
+            "sha256": "daf904da8b215171e55ba82dabc6dc9df95f55f1d56b105262f900f704c3bd42",
+            "tag_identical": true,
+            "tag_path": "opt_einsum/path_random.py"
+          },
+          {
+            "bytes": 51711,
+            "git_blob": "5c38c45d734ade28a4b52bc75693d2dd023855ff",
+            "name": "opt_einsum/paths.py",
+            "sha256": "c6abee06b5d7ed7c1edb60fb2f53a6854b7c5949a087864576f4913f05cccccc",
+            "tag_identical": true,
+            "tag_path": "opt_einsum/paths.py"
+          },
+          {
+            "bytes": 6914,
+            "git_blob": "c9ee583262e43e76d2f66559ad3cce29532d04fe",
+            "name": "opt_einsum/sharing.py",
+            "sha256": "3ef5a1379f5796fb4a6d023ace260ae6585ad874c8bcfcf2a735319318b9907c",
+            "tag_identical": true,
+            "tag_path": "opt_einsum/sharing.py"
+          },
+          {
+            "bytes": 6352,
+            "git_blob": "2f18b3a867d771c43b9ff7d7b2edf45fe93237f2",
+            "name": "opt_einsum/testing.py",
+            "sha256": "31825c475aab132a889174527486a5a6ee41e77712011e7d51edbe24c9ec7c98",
+            "tag_identical": true,
+            "tag_path": "opt_einsum/testing.py"
+          },
+          {
+            "bytes": 937,
+            "git_blob": "a807621f7263520a26d6b7634e94b254e51803b1",
+            "name": "opt_einsum/typing.py",
+            "sha256": "06c73e98209e829811491b8c011b781777cf96109186f820e5119a20d62e551d",
+            "tag_identical": true,
+            "tag_path": "opt_einsum/typing.py"
+          }
+        ],
+        "core_metadata": {
+          "bytes": 6345,
+          "git_blob": "9abd08e29444230e00a1bfa74011e230d66bf1b9",
+          "name": "opt_einsum-3.4.0.dist-info/METADATA",
+          "origin": "directly matches official PyPI wheel core-metadata pin; independent of carrier bytes",
+          "sha256": "9f6791140c5e1be4f1b189365e6312d711a1eaaeb399b5dd6741f7a4bd99d03b"
+        },
+        "direct_official_matches": 20,
+        "numpy_backend": {
+          "scope": "already bundled; genuine int64 ndarray in this local run; no claim of independently verified original native binary origin",
+          "version": "2.5.4"
+        },
+        "official_commit": "c15aec2c7dbbcaf5b9790b980f699bf295baa7d9",
+        "official_package_metadata": "https://pypi.org/pypi/opt-einsum/3.4.0/json",
+        "official_tag": "v3.4.0",
+        "official_tree": "ba81e4c178ccd8e9d0784f523c88e38ded0b939a",
+        "original_wheel_body_verified": false,
+        "package": "opt_einsum",
+        "repository": "https://github.com/dgasmith/opt_einsum",
+        "tag_matches": 19,
+        "version": "3.4.0"
+      },
+      "verified_locally": {
+        "metered_wasi_runs": 1,
+        "non_author_numeric_check": true,
+        "normal_stop": true,
+        "same_physical_named_result_reads": 2,
+        "separate_reader_processes": true
+      }
+    },
+    "uncertainties-covariance": {
+      "entry": {
+        "argv": [],
+        "bytes": 2652,
+        "filename": "lx_covariance_calibration.py",
+        "module": "lx_covariance_calibration",
+        "sha256": "76211bd30c44b6ce668a7bece4737e27d98b69e730dd8eebf00cdae0764af606"
+      },
+      "input": {
+        "bytes": 127,
+        "filename": "calibration.json",
+        "name": "calibration",
+        "sha256": "4fc1b23e5c11e965c353911abc6bdf9ba0928c9c446c8dfec41d33ba1408e472"
+      },
+      "output": {
+        "bytes": 406,
+        "max_bytes": 1024,
+        "name": "covariance-summary",
+        "sha256": "744dc0a20a733d19ea44a437084f621b4071d38a7b91d2aafd20d7801b556646"
+      },
+      "project": {
+        "bytes": 1296,
+        "members": 1,
+        "sha256": "7c552241d934e0b8b728fbf89edf2fcf5a1d137e1b33c160f32f240484dd8d62"
+      },
+      "upstream": {
+        "compact": {
+          "bytes": 17059767,
+          "sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1"
+        },
+        "compact_leaves": [
+          {
+            "bytes": 9264,
+            "git_blob": "7b4fc17be6eb80ab46fe5ba3e2ea71d83128f84a",
+            "name": "uncertainties/__init__.py",
+            "sha256": "b3f6c6f4af7abf194d9c653c0989c4be742fd9e2a7bb044da29d3f43eb736dd5",
+            "tag_identical": true,
+            "tag_path": "uncertainties/__init__.py"
+          },
+          {
+            "bytes": 38092,
+            "git_blob": "f82db34304a7ec118d09963cf0c4ad5d19f8af67",
+            "name": "uncertainties/core.py",
+            "sha256": "5eae211bc850fb3718991fcff0c1907aaf33c1f749b0bf86355b813fc9ee7f86",
+            "tag_identical": true,
+            "tag_path": "uncertainties/core.py"
+          },
+          {
+            "bytes": 42692,
+            "git_blob": "b3e55e64f0a382413a4a37725bf8f52d2058d965",
+            "name": "uncertainties/formatting.py",
+            "sha256": "20164bf19ab9dbbf659efe731a0e84d5468c20a4f7e46cfc475247a5b0cc20d9",
+            "tag_identical": true,
+            "tag_path": "uncertainties/formatting.py"
+          },
+          {
+            "bytes": 30759,
+            "git_blob": "53e64c8519fb4a7a944377e29fed5d3644fc8c90",
+            "name": "uncertainties/ops.py",
+            "sha256": "8ff9c7b8e7b35be0eb743c2a15b5b7340a2b04d2446ed84345c119e0cd401cb6",
+            "tag_identical": true,
+            "tag_path": "uncertainties/ops.py"
+          },
+          {
+            "bytes": 7605,
+            "git_blob": "bf176692287831813df11f3376378aa9aac157e7",
+            "name": "uncertainties/parsing.py",
+            "sha256": "31381a704155d7a5de077c98e3c394bc5f1fc593aa4a28bfdfb992b90696b595",
+            "tag_identical": true,
+            "tag_path": "uncertainties/parsing.py"
+          },
+          {
+            "bytes": 1266,
+            "git_blob": "92d81367f1cd1313ef22e5a5d30aacdbf6d3b68e",
+            "name": "uncertainties/umath.py",
+            "sha256": "7c268baf6247cd58fcb67e7957183d8d8de1df40556b4cf68ae79ee4ce2956ea",
+            "tag_identical": true,
+            "tag_path": "uncertainties/umath.py"
+          },
+          {
+            "bytes": 15387,
+            "git_blob": "f07a0b60f851976b0029e719177471997aff7a4f",
+            "name": "uncertainties/umath_core.py",
+            "sha256": "013b192a4926859b555d804c1b2a85405a87282885739c3a1810afca08be2bc0",
+            "tag_identical": true,
+            "tag_path": "uncertainties/umath_core.py"
+          },
+          {
+            "bytes": 511,
+            "git_blob": "26208fab080f2229cc94ece486d71f4fe0cf7247",
+            "name": "uncertainties/version.py",
+            "sha256": "3fd9fceb2a83423e2ec43aaf7082869495ac03d619ec6d414ae11736a54009e2",
+            "tag_identical": false,
+            "tag_path": null
+          },
+          {
+            "bytes": 2862,
+            "git_blob": "1d1073b434c3772b7fec76cfc31f0efd245adc06",
+            "name": "uncertainties/unumpy/__init__.py",
+            "sha256": "ee939fab6e743710fb06695b742bbc6fac1d6f7ab203df1afacfcfb1c896919f",
+            "tag_identical": true,
+            "tag_path": "uncertainties/unumpy/__init__.py"
+          },
+          {
+            "bytes": 27291,
+            "git_blob": "ddfbf5efa9224dc10ceefa2ff74778069f1a22d9",
+            "name": "uncertainties/unumpy/core.py",
+            "sha256": "05f766089ebcb5f76d3c97c55581406131bb9c48cd9724eb90c37a44d071d253",
+            "tag_identical": true,
+            "tag_path": "uncertainties/unumpy/core.py"
+          },
+          {
+            "bytes": 333,
+            "git_blob": "407621b3cdec2b0dcc257822d46ce30e14de1328",
+            "name": "uncertainties/unumpy/ulinalg.py",
+            "sha256": "7002e44eb543617e7bd54c303a2077e8e51d729fa2fae275c0c292332abf1e8d",
+            "tag_identical": true,
+            "tag_path": "uncertainties/unumpy/ulinalg.py"
+          },
+          {
+            "bytes": 1464,
+            "git_blob": "a5ed3c135bb01c19f3ed3699b69ec903f01200df",
+            "name": "uncertainties-3.2.3.dist-info/licenses/LICENSE.txt",
+            "sha256": "607252657d1d0a066e035c00902555a211dc8d34b785b1f4774e926034b747c9",
+            "tag_identical": true,
+            "tag_path": "LICENSE.txt"
+          }
+        ],
+        "core_metadata": {
+          "bytes": 6956,
+          "name": "uncertainties-3.2.3.dist-info/METADATA",
+          "sha256": "f1e4b47d49c5c12967a500f30074732a9ad6e24538adde330376bafadad9066d"
+        },
+        "generated_version": {
+          "compact_material": true,
+          "module": "uncertainties/version.py",
+          "pyproject_source": "https://github.com/lmfit/uncertainties/blob/814e068d534a0fc4700c08984a7a0f7d67da688f/pyproject.toml#L1-L6",
+          "source_tag_body": false,
+          "standalone_rebuild_claim": false
+        },
+        "official_commit": "814e068d534a0fc4700c08984a7a0f7d67da688f",
+        "official_tag": "3.2.3",
+        "official_tree": "ceadfc6eda911d9622ffabd392ef11416c8a9e6c",
+        "official_wheel_metadata": {
+          "bytes": 60118,
+          "core_metadata_sha256": "f1e4b47d49c5c12967a500f30074732a9ad6e24538adde330376bafadad9066d",
+          "filename": "uncertainties-3.2.3-py3-none-any.whl",
+          "sha256": "313353900d8f88b283c9bad81e7d2b2d3d4bcc330cbace35403faaed7e78890a",
+          "url": "https://pypi.org/pypi/uncertainties/3.2.3/json",
+          "wheel_body_verified": false
+        },
+        "package": "uncertainties",
+        "repository": "https://github.com/lmfit/uncertainties",
+        "schema": "lx.calibration-covariance.source-lock/v1",
+        "version": "3.2.3"
+      },
+      "verified_locally": {
+        "metered_wasi_runs": 1,
+        "non_author_numeric_check": true,
+        "normal_stop": true,
+        "same_physical_named_result_reads": 2,
+        "separate_reader_processes": true
+      }
+    }
+  },
+  "runtime": {
+    "ci_runs": 0,
+    "compact": {
+      "bytes": 17059767,
+      "sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1"
+    },
+    "official_sites_observed": false,
+    "physical_r2_observed": false,
+    "public_input_pin_only": "https://github.com/Unjuno/Lx/blob/da3515762cf095be83a0888c6abd9db2baa84ba3/docs/lx-offline/legacy-optuna-grid/wasi-terminal.json",
+    "scope": "retained metered v71 core and compact Python archive in the guarded local host, not formal Site",
+    "shared_loader_or_storage_claimed": false,
+    "wasm": {
+      "bytes": 44926129,
+      "sha256": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652"
+    }
+  },
+  "schema": "lx.offline.source-first.named-science-extras/v1",
+  "zip": {
+    "compression": "deflate",
+    "level": 9,
+    "mode": "100644",
+    "order": "ascending portable paths",
+    "timestamp": "1980-01-01 00:00:00"
+  }
+}
