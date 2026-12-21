@@ -1,0 +1,1 @@
+{"schema":"lx.flow.fixed-network/v1","nodes":[["s",-7],["a",0],["b",0],["t",7]],"edges":[["s","a",4,1],["s","b",5,4],["a","b",2,0],["a","t",2,3],["b","t",6,1]],"variant":{"edge":["a","b"],"capacity":0}}

@@ -1,0 +1,1 @@
+{"schema":"lx.sensor.rolling-mad/v1","unit":"deci-celsius","spacing_seconds":60,"window":5,"multiplier":3,"scale_floor":1,"values":[200,200,201,199,200,203,211,200,198,201,190,200,201]}
