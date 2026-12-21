@@ -35,6 +35,22 @@
     ]
   },
   "github_ci_runs": {
+    "pr206_pywavelets_1d_archive": {
+      "pr": 206,
+      "run_id": 50612236425,
+      "job_id": 156170976880,
+      "attempt": 1,
+      "conclusion": "success",
+      "run_head_sha": "fd704976c83dc8a91b0d4876f27570a6469738c6",
+      "tested_commit": "447261c5abfc9b6259accd38cedfbcb6f4f73b6e",
+      "merged_main_commit": "98cffe2a60b07cf39cd17a24a11cbf88d947025e",
+      "shared_git_tree": "aa7abba3aa147aecf88bed8045685cdc97ac988f",
+      "workflow": {
+        "path": ".github/workflows/lx-pywt-old1d-cold.yml",
+        "git_blob_sha1": "f10787a95f6a135dd322c2081846969c9c3e4570"
+      },
+      "sites_calls": 0
+    },
     "pr196_poisson_three_grid_archive": {
       "pr": 196,
       "run_id": 50512668364,
@@ -390,7 +406,56 @@
       "offline_workflow_evidence": [],
       "historical_hosted_evidence": [],
       "current_v71_hosted_evidence": null,
-      "join_state": "crosswalk_review_open"
+      "join_state": "crosswalk_review_open",
+      "github_ci_evidence": [
+        {
+          "kind": "original_pywavelets_1d_wasi_and_ci_disk_readback",
+          "github_run": "pr206_pywavelets_1d_archive",
+          "mode": "pinned-pywavelets-1d-cold-local-ci",
+          "primary_distribution": {
+            "pywavelets": "1.8.0"
+          },
+          "wasi_numpy": "2.5.4",
+          "original_inputs": {
+            "ramp_count": 16,
+            "dtype": "float",
+            "wavelet": "db2",
+            "mode": "periodization"
+          },
+          "native_wasm_sha256": "d2b2648ab1f39810c8449485601982dc5426ed9e657f31ec87cc6ccf200f1c87",
+          "python_zip_sha256": "3bfc7dac242a8d96a9692f635e3bc1286164b7ce55900d61d1cd8da3c709bb83",
+          "local_runtime_build": "3e8e783880f4472454f8d127e5cca75d99546a2d3192588019cf6f2642e915fc",
+          "archive_scope": "local-disk-support-adapter",
+          "archive_identity_origin": "local_ci_not_sites",
+          "local_archive_ids": {
+            "job_id": "69d411635b6ce5bf645db262781e319e",
+            "attempt_id": "020b1c92adff234e821addfa3cdf3349"
+          },
+          "fresh_wasi_executions": 1,
+          "same_attempt_archive_reads": 2,
+          "missing_archive_refused": true,
+          "readback_rejection_probes": 3,
+          "named_fd_tested": false,
+          "physical_hosted_archive": false,
+          "sites_calls": 0,
+          "stdout_bytes": 880,
+          "stdout_sha256": "bd5c0d44d6e2c57427300e4e78a044629afaec230013efdeac6d0aef3cdae1ed",
+          "fuel_used": 189120508,
+          "independent_result": {
+            "checked_coefficients": 16,
+            "checked_reconstruction_samples": 16,
+            "absolute_tolerance": "1E-10",
+            "relative_tolerance": 0,
+            "max_coefficient_abs_error": "4.11941766097548238289917158423856885811583257906E-15",
+            "max_reconstruction_abs_error": "5E-15"
+          },
+          "source_git_blobs": {
+            "docs/lx-offline/native-cases/pywt-static/guest_wavelet_cases.py": "eeb1ce3205373f1d90be63bef655d98848aa25f6",
+            "docs/lx-offline/native-cases/pywt-static/run_archived_old1d.mjs": "94616bd90058efbd78d0970942fef4271220bc03",
+            "docs/lx-offline/native-cases/pywt-static/verify_legacy_db2_stdout.py": "87403438f13c58f2f1f30d556ba7fda3aa64fedc"
+          }
+        }
+      ]
     },
     {
       "profile": "base",

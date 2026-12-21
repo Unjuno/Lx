@@ -2,10 +2,23 @@
 import argparse
 from collections import Counter
 from pathlib import Path
+import hashlib
 import json
 import os
 import re
 import subprocess
+
+
+PYWT206_RUN = "pr206_pywavelets_1d_archive"
+PYWT206_KIND = "original_pywavelets_1d_wasi_and_ci_disk_readback"
+# These two canonical JSON pins lock the one public CI receipt, not other PRs.
+PYWT206_RUN_PIN = "3045263e20544f3e61a0917c66afb9d83440a123a0ef3b61677455263e438a67"
+PYWT206_EVIDENCE_PIN = "76d21f6f214d4888aa1e46e851543119d48682f63cf4989b3e8ed38338fea21f"
+
+
+def evidence_pin(record):
+    encoded = json.dumps(record, sort_keys=True, separators=(",", ":")).encode("ascii")
+    return hashlib.sha256(encoded).hexdigest()
 
 
 def demand(condition, detail):
@@ -84,9 +97,15 @@ def check_science_ci_anchor(record, repo):
         demand(oid(record["shared_git_tree"]), "invalid CI shared tree")
         trees = (record["shared_git_tree"],) * 2
     wf = record["workflow"]
-    demand(wf["path"] == ".github/workflows/lx-archive-readback.yml"
-           and oid(wf["git_blob_sha1"]), "wrong workflow pin")
+    workflow_path = ".github/workflows/lx-archive-readback.yml"
+    if record["pr"] == 206:
+        demand(evidence_pin(record) == PYWT206_RUN_PIN, "wrong #206 CI anchor")
+        workflow_path = ".github/workflows/lx-pywt-old1d-cold.yml"
+    demand(wf["path"] == workflow_path and oid(wf["git_blob_sha1"]), "wrong workflow pin")
     if repo is not None:
+        if record["pr"] == 206:
+            demand(git(repo, "rev-parse", record["run_head_sha"] + "^{tree}").decode().strip()
+                   == trees[0], "wrong #206 PR head tree")
         for rev, tree in zip(revision_pair, trees):
             demand(git(repo, "rev-parse", rev + "^{tree}").decode().strip() == tree,
                    "CI or merged tree differs from its pin")
@@ -151,8 +170,10 @@ def check_original_science_archive(key, row, entry, pr):
 
 def github_ci_case_keys(ledger, repo):
     runs = ledger.get("github_ci_runs", {})
-    for record in runs.values():
+    for run_name, record in runs.items():
+        demand((record["pr"] == 206) == (run_name == PYWT206_RUN), "wrong #206 run key")
         check_science_ci_anchor(record, repo)
+    pywt206_joined = False
     joined = []
     for row in ledger["rows"]:
         for entry in row.get("github_ci_evidence", []):
@@ -161,6 +182,8 @@ def github_ci_case_keys(ledger, repo):
                    and entry["physical_hosted_archive"] is False,
                    "CI evidence must not claim formal hosting")
             kind = entry["kind"]
+            demand((kind == PYWT206_KIND) == (entry["github_run"] == PYWT206_RUN),
+                   "wrong #206 evidence kind")
             infra = kind in {"local_wasi_file_behavior_component", "historical_local_failure_capture_rechecked"}
             demand(row["kind"] == ("historical_non_science_regression" if infra else "science"),
                    "infrastructure evidence cannot count as a scientific case")
@@ -221,6 +244,11 @@ def github_ci_case_keys(ledger, repo):
                     tested = runs[entry["github_run"]]["tested_commit"]
                     for path, blob in entry["source_git_blobs"].items():
                         check_file(repo, tested, {"path": path, "git_blob_sha1": blob})
+            elif kind == PYWT206_KIND:
+                demand(key == ("base", "wavelets") and not pywt206_joined
+                       and evidence_pin(entry) == PYWT206_EVIDENCE_PIN,
+                       "wrong #206 original wavelets result or duplicate join")
+                pywt206_joined = True
             elif kind == "local_wasi_file_behavior_component":
                 cases = {("base", "namespace-readonly-input"): "dataset-readonly-selected-range",
                          ("base", "scratch-isolated"): "input-snapshot-per-run"}
@@ -248,6 +276,7 @@ def github_ci_case_keys(ledger, repo):
                        and entry["total_response_points"] == sum(entry["saved_cases_points"].values()),
                        "wrong saved Linux verification scope")
             joined.append(key)
+    demand(pywt206_joined == (PYWT206_RUN in runs), "missing #206 wavelets join")
     return len(set(joined))
 
 
