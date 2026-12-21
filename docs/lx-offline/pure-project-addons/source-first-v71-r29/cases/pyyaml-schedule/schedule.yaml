@@ -1,0 +1,14 @@
+schema: lx.yaml.schedule/v1
+plans:
+  standard:
+    - duration_min: 15
+      watts: 12
+    - duration_min: 20
+      watts: 28
+  expanded:
+    - duration_min: 10
+      watts: 12
+    - duration_min: 24
+      watts: 35
+    - duration_min: 6
+      watts: 5

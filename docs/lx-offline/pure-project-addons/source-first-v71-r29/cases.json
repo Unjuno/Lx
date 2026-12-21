@@ -1,0 +1,1545 @@
+{
+  "cases": {
+    "calendar-dst": {
+      "admission": {
+        "input": {
+          "direct_rpc_bytes": 357,
+          "mode": "stock_dataset_put"
+        },
+        "project": {
+          "direct_rpc_bytes": 127269,
+          "mode": "stock_verified_p0_two_part",
+          "parts": [
+            {
+              "bytes": 65536,
+              "offset_bytes": 0,
+              "rpc_bytes": 87708,
+              "sha256": "133d7f3c02c6472d56124c7a187a454b234e65d19514e9a993f9547ef82dfd3f"
+            },
+            {
+              "bytes": 29739,
+              "offset_bytes": 65536,
+              "rpc_bytes": 39980,
+              "sha256": "288cbb806c6dfcf74c7eecb7e231fc22154f5acac0bdf3a46d1a519b18975623"
+            }
+          ]
+        }
+      },
+      "bundles": {
+        "project": {
+          "compression_level": 9,
+          "members": [
+            {
+              "path": "calendar-data/New_York.tzif.txt",
+              "pin": {
+                "bytes": 1744,
+                "sha256": "d7f2206b3a45989fc9ad63d558922532fa7352280d5f87176bf1db79cb1d1fa9"
+              },
+              "source": {
+                "git_blob": "2b6c2eea14df07392729ae9f5712a44ec4f02bae",
+                "kind": "official_tag_file",
+                "material_root": "tzdata",
+                "path": "src/tzdata/zoneinfo/America/New_York",
+                "pin": {
+                  "bytes": 1744,
+                  "sha256": "d7f2206b3a45989fc9ad63d558922532fa7352280d5f87176bf1db79cb1d1fa9"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "calendar-data/UTC.tzif.txt",
+              "pin": {
+                "bytes": 111,
+                "sha256": "fddce1e648a1732ac29afd9a16151b2973cdf082e7ec0c690f7e42be6b598b93"
+              },
+              "source": {
+                "git_blob": "00841a62213e6cccf7f0b7353e5e8ae214185486",
+                "kind": "official_tag_file",
+                "material_root": "tzdata",
+                "path": "src/tzdata/zoneinfo/Etc/UTC",
+                "pin": {
+                  "bytes": 111,
+                  "sha256": "fddce1e648a1732ac29afd9a16151b2973cdf082e7ec0c690f7e42be6b598b93"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "dateutil/__init__.py",
+              "pin": {
+                "bytes": 626,
+                "sha256": "af5d19a7246f1040172dc2e4b546423b7f1bec07753bd8e2878a5dc760003d0f"
+              },
+              "source": {
+                "git_blob": "b619e4b7de0636ffcecd648e76cfb8b33d5d0ed4",
+                "kind": "official_tag_file",
+                "material_root": "python-dateutil",
+                "path": "src/dateutil/__init__.py",
+                "pin": {
+                  "bytes": 626,
+                  "sha256": "af5d19a7246f1040172dc2e4b546423b7f1bec07753bd8e2878a5dc760003d0f"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "dateutil/_common.py",
+              "pin": {
+                "bytes": 859,
+                "sha256": "35239cd3809e4e4038c43b1f323da012ebe90b66d75761163988eb6160344c04"
+              },
+              "source": {
+                "git_blob": "a741d36017526b85815b4ab3f795c3a047dba705",
+                "kind": "official_tag_file",
+                "material_root": "python-dateutil",
+                "path": "src/dateutil/_common.py",
+                "pin": {
+                  "bytes": 859,
+                  "sha256": "35239cd3809e4e4038c43b1f323da012ebe90b66d75761163988eb6160344c04"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "dateutil/_tzdata_impl.py",
+              "pin": {
+                "bytes": 2654,
+                "sha256": "88666ea0c0bf00bfe982c703f56639e45945313612596e37ef9c5b37a177fecd"
+              },
+              "source": {
+                "git_blob": "bb774f882e0b0ceac972ed3fd295adbf359fec9f",
+                "kind": "official_tag_file",
+                "material_root": "python-dateutil",
+                "path": "src/dateutil/_tzdata_impl.py",
+                "pin": {
+                  "bytes": 2654,
+                  "sha256": "88666ea0c0bf00bfe982c703f56639e45945313612596e37ef9c5b37a177fecd"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "dateutil/_version.py",
+              "pin": {
+                "bytes": 97,
+                "sha256": "c36719e06a046175b77a1c8db7b9adeb21edf91814fbc5621d66596eed54649c"
+              },
+              "source": {
+                "commit": "a78cbd81d5d03b5f126eb36edb92bca78972c804",
+                "kind": "generated_tag_version",
+                "path": "dateutil/_version.py",
+                "pin": {
+                  "bytes": 97,
+                  "sha256": "c36719e06a046175b77a1c8db7b9adeb21edf91814fbc5621d66596eed54649c"
+                },
+                "tag": "4.0.0",
+                "transform": null,
+                "upstream_contract": "https://github.com/dateutil/dateutil/blob/a78cbd81d5d03b5f126eb36edb92bca78972c804/pyproject.toml#L127-L133"
+              }
+            },
+            {
+              "path": "dateutil/easter.py",
+              "pin": {
+                "bytes": 2654,
+                "sha256": "45493f50cebe09265c9e9e5fc62c73b8ab44f009a644880ccbbc8a22de4d9ccb"
+              },
+              "source": {
+                "git_blob": "416c5140fb68e80d6bfc1367becde4b7a471b9c7",
+                "kind": "official_tag_file",
+                "material_root": "python-dateutil",
+                "path": "src/dateutil/easter.py",
+                "pin": {
+                  "bytes": 2654,
+                  "sha256": "45493f50cebe09265c9e9e5fc62c73b8ab44f009a644880ccbbc8a22de4d9ccb"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "dateutil/parser/__init__.py",
+              "pin": {
+                "bytes": 1678,
+                "sha256": "5c3f6603c07615da8708fda10af539ca3d39e5e349ec417550e486a2dfc1dc92"
+              },
+              "source": {
+                "git_blob": "32fa9e17b96536097fa63555233dc7e2d460119b",
+                "kind": "official_tag_file",
+                "material_root": "python-dateutil",
+                "path": "src/dateutil/parser/__init__.py",
+                "pin": {
+                  "bytes": 1678,
+                  "sha256": "5c3f6603c07615da8708fda10af539ca3d39e5e349ec417550e486a2dfc1dc92"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "dateutil/parser/_parser.py",
+              "pin": {
+                "bytes": 58470,
+                "sha256": "38903d7ed00c73abb58e7fd83228539b2885f54de4dbf3ee0ba49e62782b68bb"
+              },
+              "source": {
+                "git_blob": "f3bb505c335bf04b0190b06e3d944d79bc777710",
+                "kind": "official_tag_file",
+                "material_root": "python-dateutil",
+                "path": "src/dateutil/parser/_parser.py",
+                "pin": {
+                  "bytes": 58470,
+                  "sha256": "38903d7ed00c73abb58e7fd83228539b2885f54de4dbf3ee0ba49e62782b68bb"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "dateutil/parser/isoparser.py",
+              "pin": {
+                "bytes": 13777,
+                "sha256": "88959a16440e0e97a57bbd1256ce942bc167d7e80d1397cb55200bdf0fb96dfd"
+              },
+              "source": {
+                "git_blob": "3f3d597b8bd9287d3aab6e8e526ea732717e338e",
+                "kind": "official_tag_file",
+                "material_root": "python-dateutil",
+                "path": "src/dateutil/parser/isoparser.py",
+                "pin": {
+                  "bytes": 13777,
+                  "sha256": "88959a16440e0e97a57bbd1256ce942bc167d7e80d1397cb55200bdf0fb96dfd"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "dateutil/relativedelta.py",
+              "pin": {
+                "bytes": 24962,
+                "sha256": "73dc3c523083fb4a1b8300fb428a6196b4948caaaa0800789230c7fa360bf992"
+              },
+              "source": {
+                "git_blob": "210e92a2bafe4c15d51a51f863fc9535ff4c4d81",
+                "kind": "official_tag_file",
+                "material_root": "python-dateutil",
+                "path": "src/dateutil/relativedelta.py",
+                "pin": {
+                  "bytes": 24962,
+                  "sha256": "73dc3c523083fb4a1b8300fb428a6196b4948caaaa0800789230c7fa360bf992"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "dateutil/rrule.py",
+              "pin": {
+                "bytes": 67080,
+                "sha256": "15f608745f7f037d6cc6420b8ed195550556d2b7118f52a3abdda8d31b0d9466"
+              },
+              "source": {
+                "git_blob": "bea764fac58a891ce65a8c497c1a94d80ebd6108",
+                "kind": "official_tag_file",
+                "material_root": "python-dateutil",
+                "path": "src/dateutil/rrule.py",
+                "pin": {
+                  "bytes": 67080,
+                  "sha256": "15f608745f7f037d6cc6420b8ed195550556d2b7118f52a3abdda8d31b0d9466"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "dateutil/tz/__init__.py",
+              "pin": {
+                "bytes": 876,
+                "sha256": "55df2a81aaa25bc17aab0083f2fc634563c8e7eb5c9cf68fb6ec68eb75e4c71e"
+              },
+              "source": {
+                "git_blob": "d0ae6979f5910f654e66f73c1ff9f74fdb7352e4",
+                "kind": "official_tag_file",
+                "material_root": "python-dateutil",
+                "path": "src/dateutil/tz/__init__.py",
+                "pin": {
+                  "bytes": 876,
+                  "sha256": "55df2a81aaa25bc17aab0083f2fc634563c8e7eb5c9cf68fb6ec68eb75e4c71e"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "dateutil/tz/_common.py",
+              "pin": {
+                "bytes": 9239,
+                "sha256": "4615724dd5ba491a2b97795191458127566c69d45758f8b2fecdcd97566c16c2"
+              },
+              "source": {
+                "git_blob": "44a505d7ecfe9ab94f83ad05166ce4ba8d6b0b7f",
+                "kind": "official_tag_file",
+                "material_root": "python-dateutil",
+                "path": "src/dateutil/tz/_common.py",
+                "pin": {
+                  "bytes": 9239,
+                  "sha256": "4615724dd5ba491a2b97795191458127566c69d45758f8b2fecdcd97566c16c2"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "dateutil/tz/_factories.py",
+              "pin": {
+                "bytes": 2518,
+                "sha256": "173866ce4e5166afa5946ae0960872ee52d36107ac0c86b52b17790f4c81c592"
+              },
+              "source": {
+                "git_blob": "3ad3181c5c3f0ea67acbb640ce343cd4f4bed035",
+                "kind": "official_tag_file",
+                "material_root": "python-dateutil",
+                "path": "src/dateutil/tz/_factories.py",
+                "pin": {
+                  "bytes": 2518,
+                  "sha256": "173866ce4e5166afa5946ae0960872ee52d36107ac0c86b52b17790f4c81c592"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "dateutil/tz/_tzfile.py",
+              "pin": {
+                "bytes": 46092,
+                "sha256": "110e22545b66375a8c15365f7a388cefd69a1d3a89322926d3fd52adfe52ba7c"
+              },
+              "source": {
+                "git_blob": "87138a730e88890183bd99ee6190b39f50087225",
+                "kind": "official_tag_file",
+                "material_root": "python-dateutil",
+                "path": "src/dateutil/tz/_tzfile.py",
+                "pin": {
+                  "bytes": 46092,
+                  "sha256": "110e22545b66375a8c15365f7a388cefd69a1d3a89322926d3fd52adfe52ba7c"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "dateutil/tz/_tzpath.py",
+              "pin": {
+                "bytes": 312,
+                "sha256": "97521789b308c2e7cef5157742fa2e4118227e5cc3ad1cfa9435c349745ef6d7"
+              },
+              "source": {
+                "git_blob": "76a5aacd99ccb16711a31780ae347963582915ad",
+                "kind": "official_tag_file",
+                "material_root": "python-dateutil",
+                "path": "src/dateutil/tz/_tzpath.py",
+                "pin": {
+                  "bytes": 312,
+                  "sha256": "97521789b308c2e7cef5157742fa2e4118227e5cc3ad1cfa9435c349745ef6d7"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "dateutil/tz/tz.py",
+              "pin": {
+                "bytes": 48204,
+                "sha256": "6f508587b218f1abeedc50610f305732e431e679838b0976523402fa315cac3c"
+              },
+              "source": {
+                "git_blob": "b1bcebea8562999944ee1ac4647255360efa22b2",
+                "kind": "official_tag_file",
+                "material_root": "python-dateutil",
+                "path": "src/dateutil/tz/tz.py",
+                "pin": {
+                  "bytes": 48204,
+                  "sha256": "6f508587b218f1abeedc50610f305732e431e679838b0976523402fa315cac3c"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "dateutil/tz/win.py",
+              "pin": {
+                "bytes": 13034,
+                "sha256": "09e6c8dffd85604bede056de3020eef974426fa44210222d9db42d0c7d6c5618"
+              },
+              "source": {
+                "git_blob": "32d1c9903f2f34383ccd412ae0bfc57173d431e0",
+                "kind": "official_tag_file",
+                "material_root": "python-dateutil",
+                "path": "src/dateutil/tz/win.py",
+                "pin": {
+                  "bytes": 13034,
+                  "sha256": "09e6c8dffd85604bede056de3020eef974426fa44210222d9db42d0c7d6c5618"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "dateutil/tzwin.py",
+              "pin": {
+                "bytes": 59,
+                "sha256": "ec0af8bdd4029e733498a4773148db20ab19ac155f1e0770b0965cfe619845ec"
+              },
+              "source": {
+                "git_blob": "cebc673e40fc376653ebf037e96f0a6d0b33e906",
+                "kind": "official_tag_file",
+                "material_root": "python-dateutil",
+                "path": "src/dateutil/tzwin.py",
+                "pin": {
+                  "bytes": 59,
+                  "sha256": "ec0af8bdd4029e733498a4773148db20ab19ac155f1e0770b0965cfe619845ec"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "dateutil/utils.py",
+              "pin": {
+                "bytes": 1901,
+                "sha256": "f7925586148df2f443c7b44c4723655a3e9832f18eeebeb35a96d29e56e23849"
+              },
+              "source": {
+                "git_blob": "52bcd7d32720e45f567073146cb36e2bdb762cd8",
+                "kind": "official_tag_file",
+                "material_root": "python-dateutil",
+                "path": "src/dateutil/utils.py",
+                "pin": {
+                  "bytes": 1901,
+                  "sha256": "f7925586148df2f443c7b44c4723655a3e9832f18eeebeb35a96d29e56e23849"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "dateutil/zoneinfo/__init__.py",
+              "pin": {
+                "bytes": 7705,
+                "sha256": "e05f81d73cca6eca441d1217c24f97205c07ebeafbebd6d7ccf3c1697aaf62a1"
+              },
+              "source": {
+                "git_blob": "99298211d9c202680a4f88f075246b2c6d15d8ca",
+                "kind": "official_tag_file",
+                "material_root": "python-dateutil",
+                "path": "src/dateutil/zoneinfo/__init__.py",
+                "pin": {
+                  "bytes": 7705,
+                  "sha256": "e05f81d73cca6eca441d1217c24f97205c07ebeafbebd6d7ccf3c1697aaf62a1"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "dateutil/zoneinfo/rebuild.py",
+              "pin": {
+                "bytes": 1625,
+                "sha256": "88203a09f88d2f2fc0ff3811d3195bf3c5d39deaf7f2777c0a92e60edaba602c"
+              },
+              "source": {
+                "git_blob": "433de58f50c34c6cb26be56677f976b95a600ea2",
+                "kind": "official_tag_file",
+                "material_root": "python-dateutil",
+                "path": "src/dateutil/zoneinfo/rebuild.py",
+                "pin": {
+                  "bytes": 1625,
+                  "sha256": "88203a09f88d2f2fc0ff3811d3195bf3c5d39deaf7f2777c0a92e60edaba602c"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "lx_calendar_pair.py",
+              "pin": {
+                "bytes": 3392,
+                "sha256": "8774d11ada64148be37eb412cdaec9dce652df513c9f1c097ce8fdc259365122"
+              },
+              "source": {
+                "kind": "authored_entry",
+                "path": "lx_calendar_pair.py",
+                "pin": {
+                  "bytes": 3392,
+                  "sha256": "8774d11ada64148be37eb412cdaec9dce652df513c9f1c097ce8fdc259365122"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "python_dateutil-4.0.0.dist-info/licenses/AUTHORS.md",
+              "pin": {
+                "bytes": 7031,
+                "sha256": "56004c45a95e9ee5582ea60f9a7ee42179c8594c7b9c245bbfb4a3445b4af640"
+              },
+              "source": {
+                "git_blob": "0d49dc2bfdc0284aa4edc91d7edf3fbabeaabd86",
+                "kind": "official_tag_file",
+                "material_root": "python-dateutil",
+                "path": "AUTHORS.md",
+                "pin": {
+                  "bytes": 7031,
+                  "sha256": "56004c45a95e9ee5582ea60f9a7ee42179c8594c7b9c245bbfb4a3445b4af640"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "python_dateutil-4.0.0.dist-info/licenses/LICENSE.txt",
+              "pin": {
+                "bytes": 2889,
+                "sha256": "ba00f51a0d92823b5a1cde27d8b5b9d2321e67ed8da9bc163eff96d5e17e577e"
+              },
+              "source": {
+                "git_blob": "1e65815cf0b3132689485874a93034ede7206bf4",
+                "kind": "official_tag_file",
+                "material_root": "python-dateutil",
+                "path": "LICENSE",
+                "pin": {
+                  "bytes": 2889,
+                  "sha256": "ba00f51a0d92823b5a1cde27d8b5b9d2321e67ed8da9bc163eff96d5e17e577e"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "tzdata-2026.6.dist-info/licenses/LICENSE.txt",
+              "pin": {
+                "bytes": 625,
+                "sha256": "df58f69ea88683035d720b5375bcef0cf5aeaa98a1d098d572e0992c378deb46"
+              },
+              "source": {
+                "git_blob": "a62e827c2862dda1a509f3998a42dbe48ddd0251",
+                "kind": "official_tag_file",
+                "material_root": "tzdata",
+                "path": "LICENSE",
+                "pin": {
+                  "bytes": 625,
+                  "sha256": "df58f69ea88683035d720b5375bcef0cf5aeaa98a1d098d572e0992c378deb46"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "tzdata-2026.6.dist-info/licenses/LICENSE_APACHE.txt",
+              "pin": {
+                "bytes": 11357,
+                "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+              },
+              "source": {
+                "git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+                "kind": "official_tag_file",
+                "material_root": "tzdata",
+                "path": "licenses/LICENSE_APACHE",
+                "pin": {
+                  "bytes": 11357,
+                  "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "tzdata/__init__.py",
+              "pin": {
+                "bytes": 252,
+                "sha256": "e26ee08da102753a49ea0d781a03117da2e4f16439002f300c4d4f7f822c47b8"
+              },
+              "source": {
+                "git_blob": "ad8ca71da41f0baef471740c0ff371006625641b",
+                "kind": "official_tag_file",
+                "material_root": "tzdata",
+                "path": "src/tzdata/__init__.py",
+                "pin": {
+                  "bytes": 252,
+                  "sha256": "e26ee08da102753a49ea0d781a03117da2e4f16439002f300c4d4f7f822c47b8"
+                },
+                "transform": null
+              }
+            }
+          ],
+          "pin": {
+            "bytes": 95275,
+            "sha256": "937ac392aa84ee1a9f0192ab497d5141c22750fc436b521fe147971b835ff5fe"
+          }
+        }
+      },
+      "entry": "lx_calendar_pair",
+      "evidence_scope": "one new true local WASI with two separate-process saved result reads and non-author confirmation",
+      "input": {
+        "fixture": "calendar.json",
+        "name": "calendar",
+        "pin": {
+          "bytes": 92,
+          "sha256": "1806400eda9f3284f3c0e5e46ac4a61f85548485dcbc86a2d0d3e25910391e94"
+        }
+      },
+      "metadata_members_omitted": [
+        "python_dateutil-4.0.0.dist-info/METADATA",
+        "python_dateutil-4.0.0.dist-info/WHEEL",
+        "tzdata-2026.6.dist-info/METADATA",
+        "tzdata-2026.6.dist-info/WHEEL"
+      ],
+      "output": {
+        "max_bytes": 1024,
+        "name": "calendar-summary",
+        "pin": {
+          "bytes": 579,
+          "sha256": "5bd3a481b5317bbf987ff7f2ce3bdbb30eab69846751c8ab74fbc715e1993cde"
+        }
+      }
+    },
+    "pycparser-outline": {
+      "admission": {
+        "input": {
+          "direct_rpc_bytes": 633,
+          "mode": "stock_dataset_put"
+        },
+        "project": {
+          "direct_rpc_bytes": 64985,
+          "mode": "stock_dataset_put"
+        }
+      },
+      "bundles": {
+        "project": {
+          "compression_level": 6,
+          "members": [
+            {
+              "path": "lx_c_named_outline.py",
+              "pin": {
+                "bytes": 3782,
+                "sha256": "c15c51392ea1e6bd5710170660ecac483cbdb24bec5e6a01964d015014d314b3"
+              },
+              "source": {
+                "kind": "authored_entry",
+                "path": "lx_c_named_outline.py",
+                "pin": {
+                  "bytes": 3782,
+                  "sha256": "c15c51392ea1e6bd5710170660ecac483cbdb24bec5e6a01964d015014d314b3"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "pycparser-3.0-license.txt",
+              "pin": {
+                "bytes": 1543,
+                "sha256": "0c846399369ea76ddd7b5c44fe6d16497415fcf015f5cbb508c24bf98b81c5b1"
+              },
+              "source": {
+                "git_blob": "bee14a47d2d83f2d4e3aca6d5a41e587ebf3c516",
+                "kind": "official_tag_file",
+                "material_root": "pycparser",
+                "path": "LICENSE",
+                "pin": {
+                  "bytes": 1543,
+                  "sha256": "0c846399369ea76ddd7b5c44fe6d16497415fcf015f5cbb508c24bf98b81c5b1"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "pycparser-3.0.dist-info/METADATA",
+              "pin": {
+                "bytes": 8229,
+                "sha256": "f547a60b0ab54cc2f242213d1f87960ad80df7dd5dfeb98d17a444d48bfb6b93"
+              },
+              "source": {
+                "kind": "published_core_metadata",
+                "material_root": "pycparser-core",
+                "path": "METADATA",
+                "pin": {
+                  "bytes": 8229,
+                  "sha256": "f547a60b0ab54cc2f242213d1f87960ad80df7dd5dfeb98d17a444d48bfb6b93"
+                },
+                "source_authority": "official PEP 658 core-metadata SHA published for pycparser 3.0",
+                "transform": null
+              }
+            },
+            {
+              "path": "pycparser/__init__.py",
+              "pin": {
+                "bytes": 2829,
+                "sha256": "a6156247202e52682a13890d99a0aaa66e56544048bf351215aa41bf85d7df1a"
+              },
+              "source": {
+                "git_blob": "0606c03e205a154bb751de57fe8e03e277491fb0",
+                "kind": "official_tag_file",
+                "material_root": "pycparser",
+                "path": "pycparser/__init__.py",
+                "pin": {
+                  "bytes": 2829,
+                  "sha256": "a6156247202e52682a13890d99a0aaa66e56544048bf351215aa41bf85d7df1a"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "pycparser/_ast_gen.py",
+              "pin": {
+                "bytes": 11292,
+                "sha256": "1311f9626e2993b7503c422442bf512629b97deced7414304813efa6f13ee413"
+              },
+              "source": {
+                "git_blob": "6df0b6a9b37e4cfc70a49c20c42b8a5e1828827c",
+                "kind": "official_tag_file",
+                "material_root": "pycparser",
+                "path": "pycparser/_ast_gen.py",
+                "pin": {
+                  "bytes": 11292,
+                  "sha256": "1311f9626e2993b7503c422442bf512629b97deced7414304813efa6f13ee413"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "pycparser/_c_ast.cfg",
+              "pin": {
+                "bytes": 4255,
+                "sha256": "95de5ecc4f72cc82452150147f0edecc94a5322e275ca342cdf9aa8cec904cda"
+              },
+              "source": {
+                "git_blob": "0626533e8adf517da897ec047c8deb6ad41c38c9",
+                "kind": "official_tag_file",
+                "material_root": "pycparser",
+                "path": "pycparser/_c_ast.cfg",
+                "pin": {
+                  "bytes": 4255,
+                  "sha256": "95de5ecc4f72cc82452150147f0edecc94a5322e275ca342cdf9aa8cec904cda"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "pycparser/ast_transforms.py",
+              "pin": {
+                "bytes": 5899,
+                "sha256": "5f032c6ab73968375d35680888a9b8fa33963116226fdeb2350528d3fbb6f160"
+              },
+              "source": {
+                "git_blob": "1051737f65d106e23acf8685b57dfd12c811b934",
+                "kind": "official_tag_file",
+                "material_root": "pycparser",
+                "path": "pycparser/ast_transforms.py",
+                "pin": {
+                  "bytes": 5899,
+                  "sha256": "5f032c6ab73968375d35680888a9b8fa33963116226fdeb2350528d3fbb6f160"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "pycparser/c_ast.py",
+              "pin": {
+                "bytes": 32954,
+                "sha256": "bb091c6561df5c3408c3a583bc22f5ee258cffed11f94443a843263e35cb3807"
+              },
+              "source": {
+                "git_blob": "b6f42af8a183ee61b9ff8f2d85c60cd3eb18afc4",
+                "kind": "official_tag_file",
+                "material_root": "pycparser",
+                "path": "pycparser/c_ast.py",
+                "pin": {
+                  "bytes": 32954,
+                  "sha256": "bb091c6561df5c3408c3a583bc22f5ee258cffed11f94443a843263e35cb3807"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "pycparser/c_generator.py",
+              "pin": {
+                "bytes": 20661,
+                "sha256": "4552893e0bafd82be8bc71d27d092a8a672452bf70194f4fa1fc421a3db9d500"
+              },
+              "source": {
+                "git_blob": "424e00e06bec67f6285e51947a3896a81592ae49",
+                "kind": "official_tag_file",
+                "material_root": "pycparser",
+                "path": "pycparser/c_generator.py",
+                "pin": {
+                  "bytes": 20661,
+                  "sha256": "4552893e0bafd82be8bc71d27d092a8a672452bf70194f4fa1fc421a3db9d500"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "pycparser/c_lexer.py",
+              "pin": {
+                "bytes": 25155,
+                "sha256": "075568a9b6213d690e2495827a6e0e638ce3d08c6b3e4b4165915ed98f3b9148"
+              },
+              "source": {
+                "git_blob": "ef59d695448751017f34fb033196a0217f48e5f0",
+                "kind": "official_tag_file",
+                "material_root": "pycparser",
+                "path": "pycparser/c_lexer.py",
+                "pin": {
+                  "bytes": 25155,
+                  "sha256": "075568a9b6213d690e2495827a6e0e638ce3d08c6b3e4b4165915ed98f3b9148"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "pycparser/c_parser.py",
+              "pin": {
+                "bytes": 89798,
+                "sha256": "dc504a18b8e3942deff1a7f00ff727311ebb226a18232ef76b858a411ea15fb8"
+              },
+              "source": {
+                "git_blob": "f980672cf5eeccea5dc2e60b264d17dd1fbcd058",
+                "kind": "official_tag_file",
+                "material_root": "pycparser",
+                "path": "pycparser/c_parser.py",
+                "pin": {
+                  "bytes": 89798,
+                  "sha256": "dc504a18b8e3942deff1a7f00ff727311ebb226a18232ef76b858a411ea15fb8"
+                },
+                "transform": null
+              }
+            }
+          ],
+          "pin": {
+            "bytes": 48564,
+            "sha256": "f1e992971b572988c42179e13ed767385249add240e86a3b8f7ba3e09621c764"
+          }
+        }
+      },
+      "entry": "lx_c_named_outline",
+      "evidence_scope": "one new true local WASI with two separate-process saved result reads and non-author confirmation",
+      "input": {
+        "fixture": "sample.c",
+        "name": "c-source",
+        "pin": {
+          "bytes": 299,
+          "sha256": "61dc0be42a6b0798f225c1d30234189a5669e465f761282721d1cf7602fe6568"
+        }
+      },
+      "metadata_members_omitted": [
+        "pycparser-3.0.dist-info/WHEEL"
+      ],
+      "output": {
+        "max_bytes": 4096,
+        "name": "ast-outline",
+        "pin": {
+          "bytes": 429,
+          "sha256": "62303d1856a10970e4bc231286b28c637fbc0b620620cc4baa11300ac5150f09"
+        }
+      }
+    },
+    "pyyaml-schedule": {
+      "admission": {
+        "input": {
+          "direct_rpc_bytes": 569,
+          "mode": "stock_dataset_put"
+        },
+        "project": {
+          "direct_rpc_bytes": 57545,
+          "mode": "stock_dataset_put"
+        }
+      },
+      "bundles": {
+        "project": {
+          "compression_level": 9,
+          "members": [
+            {
+              "path": "PY_YAML_LICENSE.txt",
+              "pin": {
+                "bytes": 1101,
+                "sha256": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4"
+              },
+              "source": {
+                "git_blob": "2f1b8e15e5627d92f0521605c9870bc8e5505cb4",
+                "kind": "official_tag_file",
+                "material_root": "pyyaml",
+                "path": "LICENSE",
+                "pin": {
+                  "bytes": 1101,
+                  "sha256": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "lx_yaml_schedule.py",
+              "pin": {
+                "bytes": 3549,
+                "sha256": "159069df170a4268fdbaa33765365ec776902e57d302b884955d02027f32d3d4"
+              },
+              "source": {
+                "kind": "authored_entry",
+                "path": "lx_yaml_schedule.py",
+                "pin": {
+                  "bytes": 3549,
+                  "sha256": "159069df170a4268fdbaa33765365ec776902e57d302b884955d02027f32d3d4"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "yaml/__init__.py",
+              "pin": {
+                "bytes": 12311,
+                "sha256": "b19dfcc333d6a75dfd73073901164507252f271b41d3b5f7d85510033a0547a7"
+              },
+              "source": {
+                "git_blob": "d58f0891737def7f38e5d86dde2dbf9be0c13dce",
+                "kind": "official_tag_file",
+                "material_root": "pyyaml",
+                "path": "lib/yaml/__init__.py",
+                "pin": {
+                  "bytes": 12311,
+                  "sha256": "b19dfcc333d6a75dfd73073901164507252f271b41d3b5f7d85510033a0547a7"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "yaml/composer.py",
+              "pin": {
+                "bytes": 4883,
+                "sha256": "fcaa37d16afa783594794a5ab94193dcb720f503c19ce3d59539c8311189f453"
+              },
+              "source": {
+                "git_blob": "6d15cb40e3b4198819c91c6f8d8b32807fcf53b2",
+                "kind": "official_tag_file",
+                "material_root": "pyyaml",
+                "path": "lib/yaml/composer.py",
+                "pin": {
+                  "bytes": 4883,
+                  "sha256": "fcaa37d16afa783594794a5ab94193dcb720f503c19ce3d59539c8311189f453"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "yaml/constructor.py",
+              "pin": {
+                "bytes": 28639,
+                "sha256": "90d8247da78b524c10618fd0e857f54f3d97570fe91b5c5513d024ef3faf88b0"
+              },
+              "source": {
+                "git_blob": "619acd3070a4845c653fcf22a626e05158035bc2",
+                "kind": "official_tag_file",
+                "material_root": "pyyaml",
+                "path": "lib/yaml/constructor.py",
+                "pin": {
+                  "bytes": 28639,
+                  "sha256": "90d8247da78b524c10618fd0e857f54f3d97570fe91b5c5513d024ef3faf88b0"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "yaml/cyaml.py",
+              "pin": {
+                "bytes": 3851,
+                "sha256": "e99ac01bd7c062f7557b614aff0d21997a06ed962ca185306a91bc0a20bbd87d"
+              },
+              "source": {
+                "git_blob": "0c21345879b298bb8668201bebe7d289586b17f9",
+                "kind": "official_tag_file",
+                "material_root": "pyyaml",
+                "path": "lib/yaml/cyaml.py",
+                "pin": {
+                  "bytes": 3851,
+                  "sha256": "e99ac01bd7c062f7557b614aff0d21997a06ed962ca185306a91bc0a20bbd87d"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "yaml/dumper.py",
+              "pin": {
+                "bytes": 2837,
+                "sha256": "3cb72d66563064ba7b5e679477046ebf89d8399d940670c8532f3e94a7cb17ea"
+              },
+              "source": {
+                "git_blob": "6aadba551f3836b02f4752277f4b3027073defad",
+                "kind": "official_tag_file",
+                "material_root": "pyyaml",
+                "path": "lib/yaml/dumper.py",
+                "pin": {
+                  "bytes": 2837,
+                  "sha256": "3cb72d66563064ba7b5e679477046ebf89d8399d940670c8532f3e94a7cb17ea"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "yaml/emitter.py",
+              "pin": {
+                "bytes": 43006,
+                "sha256": "8e086d694ede170837d5b1b407b45979aff6f40762f422a65eafd08e04290a44"
+              },
+              "source": {
+                "git_blob": "a664d011162af69184df2f8e59ab7feec818f7c7",
+                "kind": "official_tag_file",
+                "material_root": "pyyaml",
+                "path": "lib/yaml/emitter.py",
+                "pin": {
+                  "bytes": 43006,
+                  "sha256": "8e086d694ede170837d5b1b407b45979aff6f40762f422a65eafd08e04290a44"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "yaml/error.py",
+              "pin": {
+                "bytes": 2533,
+                "sha256": "021f73fada072546c4f63f8cf18a7181244ce4280b09cc15cc980b2d1176171a"
+              },
+              "source": {
+                "git_blob": "b796b4dc519512c4825ff539a2e6aa20f4d370d0",
+                "kind": "official_tag_file",
+                "material_root": "pyyaml",
+                "path": "lib/yaml/error.py",
+                "pin": {
+                  "bytes": 2533,
+                  "sha256": "021f73fada072546c4f63f8cf18a7181244ce4280b09cc15cc980b2d1176171a"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "yaml/events.py",
+              "pin": {
+                "bytes": 2445,
+                "sha256": "e74fd392c810884e2ea7e94aa3f57e9c1cbeb402319083d0c58e6a0e1282787c"
+              },
+              "source": {
+                "git_blob": "f79ad389cb6c9517e391dcd25534866bc9ccd36a",
+                "kind": "official_tag_file",
+                "material_root": "pyyaml",
+                "path": "lib/yaml/events.py",
+                "pin": {
+                  "bytes": 2445,
+                  "sha256": "e74fd392c810884e2ea7e94aa3f57e9c1cbeb402319083d0c58e6a0e1282787c"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "yaml/loader.py",
+              "pin": {
+                "bytes": 2061,
+                "sha256": "5156becc8aa6905482218abf3e04869b835226db4763645fff3438fdbd5f1cdd"
+              },
+              "source": {
+                "git_blob": "e90c11224c38e559cdf0cb205f0692ebd4fb8681",
+                "kind": "official_tag_file",
+                "material_root": "pyyaml",
+                "path": "lib/yaml/loader.py",
+                "pin": {
+                  "bytes": 2061,
+                  "sha256": "5156becc8aa6905482218abf3e04869b835226db4763645fff3438fdbd5f1cdd"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "yaml/nodes.py",
+              "pin": {
+                "bytes": 1440,
+                "sha256": "80f28d8fca4a09d87677882bde021820d9cf39a3b11a12405226211919cf13ce"
+              },
+              "source": {
+                "git_blob": "c4f070c41e1fb1bc01af27d69329e92dded38908",
+                "kind": "official_tag_file",
+                "material_root": "pyyaml",
+                "path": "lib/yaml/nodes.py",
+                "pin": {
+                  "bytes": 1440,
+                  "sha256": "80f28d8fca4a09d87677882bde021820d9cf39a3b11a12405226211919cf13ce"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "yaml/parser.py",
+              "pin": {
+                "bytes": 25495,
+                "sha256": "8a55a9e6fbe0a07146cef3990c8b45a068c3e83e369e1959ad9ca30306b4a09a"
+              },
+              "source": {
+                "git_blob": "13a5995d292045d0f865a99abf692bd35dc87814",
+                "kind": "official_tag_file",
+                "material_root": "pyyaml",
+                "path": "lib/yaml/parser.py",
+                "pin": {
+                  "bytes": 25495,
+                  "sha256": "8a55a9e6fbe0a07146cef3990c8b45a068c3e83e369e1959ad9ca30306b4a09a"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "yaml/reader.py",
+              "pin": {
+                "bytes": 6794,
+                "sha256": "d1d9b38ab3a20c6e17a38d519ee412ecaf6b918df18c78956ac7c330d4ea08dc"
+              },
+              "source": {
+                "git_blob": "774b0219b5932a0ee1c27e637371de5ba8d9cb16",
+                "kind": "official_tag_file",
+                "material_root": "pyyaml",
+                "path": "lib/yaml/reader.py",
+                "pin": {
+                  "bytes": 6794,
+                  "sha256": "d1d9b38ab3a20c6e17a38d519ee412ecaf6b918df18c78956ac7c330d4ea08dc"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "yaml/representer.py",
+              "pin": {
+                "bytes": 14190,
+                "sha256": "22e58ff9c016f6c1ca1274b4802a926bcf78935060e1c813c5a0f021c6d143e6"
+              },
+              "source": {
+                "git_blob": "808ca06dfbd60c9a23eb079151b74a82ef688749",
+                "kind": "official_tag_file",
+                "material_root": "pyyaml",
+                "path": "lib/yaml/representer.py",
+                "pin": {
+                  "bytes": 14190,
+                  "sha256": "22e58ff9c016f6c1ca1274b4802a926bcf78935060e1c813c5a0f021c6d143e6"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "yaml/resolver.py",
+              "pin": {
+                "bytes": 9004,
+                "sha256": "f4bf9561f9b89961f1503d558385fbae30d12bfed565de9bf76c33abb63620a6"
+              },
+              "source": {
+                "git_blob": "3522bdaaf6358110b608f4e6503b9d314c82d887",
+                "kind": "official_tag_file",
+                "material_root": "pyyaml",
+                "path": "lib/yaml/resolver.py",
+                "pin": {
+                  "bytes": 9004,
+                  "sha256": "f4bf9561f9b89961f1503d558385fbae30d12bfed565de9bf76c33abb63620a6"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "yaml/scanner.py",
+              "pin": {
+                "bytes": 51279,
+                "sha256": "60433788b652690c17710460da5d91e0c753d3318fd85f5e1e42862a71f25906"
+              },
+              "source": {
+                "git_blob": "de925b07f1eaec33c9c305a8a69f9eb7ac5983c5",
+                "kind": "official_tag_file",
+                "material_root": "pyyaml",
+                "path": "lib/yaml/scanner.py",
+                "pin": {
+                  "bytes": 51279,
+                  "sha256": "60433788b652690c17710460da5d91e0c753d3318fd85f5e1e42862a71f25906"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "yaml/serializer.py",
+              "pin": {
+                "bytes": 4165,
+                "sha256": "0a1b85826854d35863e31808f0668abfabdf33606e8f06bd8bb7761401e3edc0"
+              },
+              "source": {
+                "git_blob": "fe911e67ae7a739abb491fbbc6834b9c37bbda4b",
+                "kind": "official_tag_file",
+                "material_root": "pyyaml",
+                "path": "lib/yaml/serializer.py",
+                "pin": {
+                  "bytes": 4165,
+                  "sha256": "0a1b85826854d35863e31808f0668abfabdf33606e8f06bd8bb7761401e3edc0"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "yaml/tokens.py",
+              "pin": {
+                "bytes": 2573,
+                "sha256": "953408cd2570f0c83dc2fe39f7e4e388e41eeb05738aa69196a5f6ffcf6ba79e"
+              },
+              "source": {
+                "git_blob": "4d0b48a394ac8c019b401516a12f688df361cf90",
+                "kind": "official_tag_file",
+                "material_root": "pyyaml",
+                "path": "lib/yaml/tokens.py",
+                "pin": {
+                  "bytes": 2573,
+                  "sha256": "953408cd2570f0c83dc2fe39f7e4e388e41eeb05738aa69196a5f6ffcf6ba79e"
+                },
+                "transform": null
+              }
+            }
+          ],
+          "pin": {
+            "bytes": 42983,
+            "sha256": "330b25bae95073176076ee4cfd63b0b21b6430186c384364b00e33b59ffb8925"
+          }
+        }
+      },
+      "entry": "lx_yaml_schedule",
+      "evidence_scope": "unchanged proven prior local, not rerun",
+      "input": {
+        "fixture": "schedule.yaml",
+        "name": "schedule",
+        "pin": {
+          "bytes": 252,
+          "sha256": "ddcc50e0ca34b4b02a0264cc0830f44d9d1d7e817670cb0b1f2207b4eb5d6a34"
+        }
+      },
+      "metadata_members_omitted": [],
+      "output": {
+        "max_bytes": 1024,
+        "name": "schedule-summary",
+        "pin": {
+          "bytes": 272,
+          "sha256": "9452edd9d2fafdf77bc29d5278aca77597ad2a9151ad73ffc33d957c640ed692"
+        }
+      }
+    },
+    "xlrd-calibration": {
+      "admission": {
+        "dependency": {
+          "direct_rpc_bytes": 117941,
+          "mode": "stock_verified_p0_two_part",
+          "parts": [
+            {
+              "bytes": 65536,
+              "offset_bytes": 0,
+              "rpc_bytes": 87708,
+              "sha256": "bdb68e49190fe7ff870e2c232b0453f73b0794e2cf5c07e3528746723d956e4e"
+            },
+            {
+              "bytes": 22743,
+              "offset_bytes": 65536,
+              "rpc_bytes": 30652,
+              "sha256": "c4f227cda56e65d6139393faed2b5a01cb35d64b092b4a3cc65326f1f370a162"
+            }
+          ]
+        },
+        "input": {
+          "direct_rpc_bytes": 357,
+          "mode": "stock_dataset_put"
+        },
+        "project": {
+          "direct_rpc_bytes": 3061,
+          "mode": "stock_dataset_put"
+        }
+      },
+      "bundles": {
+        "dependency": {
+          "compression_level": 9,
+          "members": [
+            {
+              "path": "xlrd-2.0.1.dist-info/LICENSE.txt",
+              "pin": {
+                "bytes": 3771,
+                "sha256": "b5a5dbce60265e305a815a6cb83ed07f24519d8ba644f2a307994488bced8815"
+              },
+              "source": {
+                "git_blob": "54acf3ca4c65279200a20b70ba96ceceef0c4ace",
+                "kind": "official_tag_file",
+                "material_root": "xlrd",
+                "path": "LICENSE",
+                "pin": {
+                  "bytes": 3771,
+                  "sha256": "b5a5dbce60265e305a815a6cb83ed07f24519d8ba644f2a307994488bced8815"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "xlrd/__init__.py",
+              "pin": {
+                "bytes": 7320,
+                "sha256": "926b88133f1cbad6ad1a38d6dc499a0294c481c1e672c628d027161ffb61d8fd"
+              },
+              "source": {
+                "git_blob": "84d5f269016866bef2be052992bbea9bbeaab143",
+                "kind": "official_tag_file",
+                "material_root": "xlrd",
+                "path": "xlrd/__init__.py",
+                "pin": {
+                  "bytes": 7320,
+                  "sha256": "926b88133f1cbad6ad1a38d6dc499a0294c481c1e672c628d027161ffb61d8fd"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "xlrd/biffh.py",
+              "pin": {
+                "bytes": 16651,
+                "sha256": "1a3b41a08f4f34811d6d99864ef7c343c1ee85988b25dda87dda36aa6ba7ce60"
+              },
+              "source": {
+                "git_blob": "07ac629113006008d047dfeb83da4d9e29c2e418",
+                "kind": "official_tag_file",
+                "material_root": "xlrd",
+                "path": "xlrd/biffh.py",
+                "pin": {
+                  "bytes": 16651,
+                  "sha256": "1a3b41a08f4f34811d6d99864ef7c343c1ee85988b25dda87dda36aa6ba7ce60"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "xlrd/book.py",
+              "pin": {
+                "bytes": 57546,
+                "sha256": "6e514cb6b1ef704cabf0d1c3e9944a1982f190b7d12cfd6c5d27306b96b7a1ce"
+              },
+              "source": {
+                "git_blob": "6876a3e82ed545bf56e14e2e331e78d73279ec1f",
+                "kind": "official_tag_file",
+                "material_root": "xlrd",
+                "path": "xlrd/book.py",
+                "pin": {
+                  "bytes": 57527,
+                  "sha256": "d4b1f1c9631be74641230525642e14b4815e9b9cbca3c337cc00dc74f085ffce"
+                },
+                "transform": "xlrd_2_0_1_mmap_import_in_filename_branch"
+              }
+            },
+            {
+              "path": "xlrd/compdoc.py",
+              "pin": {
+                "bytes": 21091,
+                "sha256": "df191fb896cb44644c74f899541b160201a4b70ec99dafb0de9fe5713093e984"
+              },
+              "source": {
+                "git_blob": "412a89e7066669ca7b80c3ed8115623fd0fb2271",
+                "kind": "official_tag_file",
+                "material_root": "xlrd",
+                "path": "xlrd/compdoc.py",
+                "pin": {
+                  "bytes": 21091,
+                  "sha256": "df191fb896cb44644c74f899541b160201a4b70ec99dafb0de9fe5713093e984"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "xlrd/formatting.py",
+              "pin": {
+                "bytes": 45573,
+                "sha256": "e8c87a18e33b1594e3d1c2781474a5d02568fbc227603bf6288653332704c3a4"
+              },
+              "source": {
+                "git_blob": "ca637b8193a9864c165249acb78ac2561c050d90",
+                "kind": "official_tag_file",
+                "material_root": "xlrd",
+                "path": "xlrd/formatting.py",
+                "pin": {
+                  "bytes": 45573,
+                  "sha256": "e8c87a18e33b1594e3d1c2781474a5d02568fbc227603bf6288653332704c3a4"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "xlrd/formula.py",
+              "pin": {
+                "bytes": 94455,
+                "sha256": "56c9338d270d6cf2aa0f139aff03a6199daeff9c5a73796a1600ccd1d4c6277d"
+              },
+              "source": {
+                "git_blob": "e26639b97b4e7b46430ca85bab03a8a47bf82ba5",
+                "kind": "official_tag_file",
+                "material_root": "xlrd",
+                "path": "xlrd/formula.py",
+                "pin": {
+                  "bytes": 94455,
+                  "sha256": "56c9338d270d6cf2aa0f139aff03a6199daeff9c5a73796a1600ccd1d4c6277d"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "xlrd/info.py",
+              "pin": {
+                "bytes": 36,
+                "sha256": "67404b69fc8178430a47a40bfbcd31d1d8d93ed2b474c4186e49c646364fd4e5"
+              },
+              "source": {
+                "git_blob": "f26b6bb23a59dde2107b55902ea6601f4d1fd681",
+                "kind": "official_tag_file",
+                "material_root": "xlrd",
+                "path": "xlrd/info.py",
+                "pin": {
+                  "bytes": 36,
+                  "sha256": "67404b69fc8178430a47a40bfbcd31d1d8d93ed2b474c4186e49c646364fd4e5"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "xlrd/sheet.py",
+              "pin": {
+                "bytes": 106806,
+                "sha256": "9a1c04a84b5e508418f632b90b25fceecb6e9363265d444e35ff3a91940c858d"
+              },
+              "source": {
+                "git_blob": "a831398069d087f5f27f4655b42624c71bd22946",
+                "kind": "official_tag_file",
+                "material_root": "xlrd",
+                "path": "xlrd/sheet.py",
+                "pin": {
+                  "bytes": 106806,
+                  "sha256": "9a1c04a84b5e508418f632b90b25fceecb6e9363265d444e35ff3a91940c858d"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "xlrd/timemachine.py",
+              "pin": {
+                "bytes": 1757,
+                "sha256": "ec2b54ec563a9905bb1d23f91633352bda487cd7b1542b7f3c95c6d8cdc51007"
+              },
+              "source": {
+                "git_blob": "a519299e151077f558fcc7e8385581fb4f8c3251",
+                "kind": "official_tag_file",
+                "material_root": "xlrd",
+                "path": "xlrd/timemachine.py",
+                "pin": {
+                  "bytes": 1757,
+                  "sha256": "ec2b54ec563a9905bb1d23f91633352bda487cd7b1542b7f3c95c6d8cdc51007"
+                },
+                "transform": null
+              }
+            },
+            {
+              "path": "xlrd/xldate.py",
+              "pin": {
+                "bytes": 7934,
+                "sha256": "4beb9468b5fc91ab86cb64a45ff33e4be141aaa43a1fd11f4c0569bf914c5f42"
+              },
+              "source": {
+                "git_blob": "d84c650865b1efba235d9f34ea99084a34e1f82b",
+                "kind": "official_tag_file",
+                "material_root": "xlrd",
+                "path": "xlrd/xldate.py",
+                "pin": {
+                  "bytes": 7934,
+                  "sha256": "4beb9468b5fc91ab86cb64a45ff33e4be141aaa43a1fd11f4c0569bf914c5f42"
+                },
+                "transform": null
+              }
+            }
+          ],
+          "pin": {
+            "bytes": 88279,
+            "sha256": "2a06f3f23d38382ae8dd3992e4f9732d15cc242c7a063f958e15706cf7d85b5c"
+          }
+        },
+        "project": {
+          "compression_level": 9,
+          "members": [
+            {
+              "path": "lx_xlrd_sheet.py",
+              "pin": {
+                "bytes": 5564,
+                "sha256": "4f3c2f4d54e27e6b6615f175683ed3a0bd4b3adcb3293fe3b3e2f43bedabc980"
+              },
+              "source": {
+                "kind": "authored_entry",
+                "path": "lx_xlrd_sheet.py",
+                "pin": {
+                  "bytes": 5564,
+                  "sha256": "4f3c2f4d54e27e6b6615f175683ed3a0bd4b3adcb3293fe3b3e2f43bedabc980"
+                },
+                "transform": null
+              }
+            }
+          ],
+          "pin": {
+            "bytes": 2119,
+            "sha256": "63eeb20f805bf4e8940ecb089dbaeb5b67a9e230255fca6c0ed8d719085926cd"
+          }
+        }
+      },
+      "entry": "lx_xlrd_sheet",
+      "evidence_scope": "one new true local WASI with two separate-process saved result reads and non-author confirmation",
+      "input": {
+        "fixture": "sample.xls",
+        "name": "sheet",
+        "pin": {
+          "bytes": 91,
+          "sha256": "c5fc8f7a2a0561657458632756a5b2eda3fee94c681092da2b2edc493fb60f87"
+        }
+      },
+      "metadata_members_omitted": [
+        "xlrd-2.0.1.dist-info/METADATA",
+        "xlrd-2.0.1.dist-info/WHEEL",
+        "xlrd-2.0.1.dist-info/top_level.txt"
+      ],
+      "output": {
+        "max_bytes": 16384,
+        "name": "sheet-json",
+        "pin": {
+          "bytes": 266,
+          "sha256": "5a151ad7c65ab54e26076fdfc5fef7bad73922a5a13964826eb5ffea054229e1"
+        }
+      }
+    }
+  },
+  "runtime_scope": {
+    "compared_production": false,
+    "fresh_runtime_tests": 0,
+    "local_only_python_archive": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+    "public_local_input_pin_reference": {
+      "field_mapping": {
+        "local_only_python_archive": "pins.zip",
+        "wasm": "pins.wasm"
+      },
+      "git_blob": "4180155ffd4a8d20c160971136001a6ff3960ec7",
+      "scope": "This published record corroborates only the SHA-256 values of the two local input byte streams. It does not establish identical loaders, runs, storage, or production.",
+      "url": "https://github.com/Unjuno/Lx/blob/da3515762cf095be83a0888c6abd9db2baa84ba3/docs/lx-offline/legacy-optuna-grid/wasi-terminal.json"
+    },
+    "wasm": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652"
+  },
+  "schema": "lx.source_first.named_projects/v1",
+  "source_boundary": "Tag source and one exact separately published core metadata file, not official wheel proof. Only exact preauthorized material files are read from the offline materials directory.",
+  "source_roots": {
+    "pycparser": {
+      "official_repository": "https://github.com/eliben/pycparser",
+      "tag": "release_v3.00",
+      "tree": "77de509f0268f44ee587b5a4d9f0d680e269fcae"
+    },
+    "pycparser-core": {
+      "kind": "published_core_metadata",
+      "notice": "Required version METADATA pin, not the wheel body",
+      "official_metadata": "https://pypi.org/pypi/pycparser/3.0/json"
+    },
+    "python-dateutil": {
+      "commit": "a78cbd81d5d03b5f126eb36edb92bca78972c804",
+      "official_repository": "https://github.com/dateutil/dateutil",
+      "tag": "4.0.0",
+      "tree": "da9176cc76597098f4b2927996f52d3b8cf0b9aa"
+    },
+    "pyyaml": {
+      "official_repository": "https://github.com/yaml/pyyaml",
+      "tag": "6.0.3"
+    },
+    "tzdata": {
+      "commit": "0d4342c29e1f64211181cf8ad2276cfa59c094ce",
+      "official_repository": "https://github.com/python/tzdata",
+      "tag": "2026.6",
+      "tree": "a04fd378c6d0360d1b6c20baf9891dbd51b19244"
+    },
+    "xlrd": {
+      "official_repository": "https://github.com/python-excel/xlrd",
+      "tag": "2.0.1",
+      "tree": "b8d573e11ec149da695d695c81a156232b89a949"
+    }
+  }
+}
