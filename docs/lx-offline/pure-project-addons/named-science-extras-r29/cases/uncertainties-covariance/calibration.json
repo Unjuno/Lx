@@ -1,0 +1,1 @@
+{"schema":"lx.uncertainties.shared-sensor/v1","unit":"mV","denominator":8,"raw":{"a":[80,2],"b":[64,4]},"shared_offset":[4,2]}
