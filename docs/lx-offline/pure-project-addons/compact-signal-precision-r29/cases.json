@@ -1,0 +1,548 @@
+{
+  "cases": {
+    "dilog-points": {
+      "entry": {
+        "argv": [],
+        "bytes": 3426,
+        "module": "lx_dilog_points",
+        "sha256": "fa7bb6721e14f5387d48aaac66996806b51e8d7bb5d29edc6ecd5f67ea533f62"
+      },
+      "existing_runtime_package": {
+        "bytecode_recompiled_or_signed": false,
+        "license_match": "existing 1537-byte upstream license independently compared",
+        "matching_corresponding_held_sources": 51,
+        "matching_pep552_source_fields": 51,
+        "official_commit": "b5c04506ef0cd4a1f1213f8389ee21c9c3551582",
+        "official_tree": "4c1ef8d252e0712a8799306a5c12bf772d7582c7",
+        "package": "mpmath",
+        "pep552_source_hash_flags": 1,
+        "repository": "https://github.com/mpmath/mpmath",
+        "runtime_members_count": 51,
+        "tag": "1.3.0",
+        "version": "1.3.0",
+        "wheel_body_verified": false
+      },
+      "input": {
+        "bytes": 87,
+        "filename": "input-dilog-points.bin",
+        "name": "dilog-points",
+        "sha256": "ba6201fdc1ba38cd1cbc87d6a2af6f9910be5a632bf8118f9499073e3efbc1be"
+      },
+      "local_verification": {
+        "formal_sites_observed": false,
+        "independent_reader_processes": true,
+        "metered_runs": 1,
+        "non_author_science": true,
+        "same_saved_named_result_reads": 2
+      },
+      "output": {
+        "bytes": 450,
+        "max_bytes": 1024,
+        "name": "dilog-summary",
+        "sha256": "7fcc8bdae8127845fc6d41db59432af65e75b15feb7e088c574ad9f85c794475"
+      },
+      "project": {
+        "bytes": 1546,
+        "members": 1,
+        "sha256": "d8adfec48861b4cacc88399d25feca652327f978741adaf9baffadce26ab9a58"
+      },
+      "runtime_members": [
+        {
+          "bytes": 18848,
+          "path": "mpmath/__init__.pyc",
+          "pep552_source_hash_field_hex": "8f93f82bc72ba115",
+          "sha256": "3efe04da19f65f9a09c7756a164f3cf402e5f2915679e0313814b199e621a808"
+        },
+        {
+          "bytes": 340,
+          "path": "mpmath/calculus/__init__.pyc",
+          "pep552_source_hash_field_hex": "11c78715622537db",
+          "sha256": "df45fc7720027cc7e4fd0a28523204e9cabced9904525da8a55fc26fb7136c69"
+        },
+        {
+          "bytes": 11763,
+          "path": "mpmath/calculus/approximation.pyc",
+          "pep552_source_hash_field_hex": "7f698ac168373588",
+          "sha256": "2645ad1ed53400ef1c444c2257cd07bc5498607b827d49bf56980bd5fb9546a4"
+        },
+        {
+          "bytes": 594,
+          "path": "mpmath/calculus/calculus.pyc",
+          "pep552_source_hash_field_hex": "884f0f374bc417a4",
+          "sha256": "2bf347918b1ecd8515f361bdde09c8ffb3e19886660b36abc88ed9b1fae35ec4"
+        },
+        {
+          "bytes": 25790,
+          "path": "mpmath/calculus/differentiation.pyc",
+          "pep552_source_hash_field_hex": "2da371b922c375e1",
+          "sha256": "95cb6dc5e98d3cefc82a3b2b7c83625a6e404ce0a9fa0a30ed78156c85d994cf"
+        },
+        {
+          "bytes": 84465,
+          "path": "mpmath/calculus/extrapolation.pyc",
+          "pep552_source_hash_field_hex": "9c9c7526e06cd472",
+          "sha256": "36c677a7bc9f891fae73fd1b697b603a920caf0ebacf172950bedbe612631745"
+        },
+        {
+          "bytes": 40578,
+          "path": "mpmath/calculus/inverselaplace.pyc",
+          "pep552_source_hash_field_hex": "0b74f10ec0beb73b",
+          "sha256": "3d98dd602c6d1224c9dea0fa218a5442bee4ea838488efb42fc4fb49b631b4c4"
+        },
+        {
+          "bytes": 11817,
+          "path": "mpmath/calculus/odes.pyc",
+          "pep552_source_hash_field_hex": "a747060866f58779",
+          "sha256": "7dccce3e150b5b4bd559cf4e7b4152dbfa61cd8360d8b36b5ef4d99ab6c132eb"
+        },
+        {
+          "bytes": 40511,
+          "path": "mpmath/calculus/optimization.pyc",
+          "pep552_source_hash_field_hex": "5a572d8e13985d7f",
+          "sha256": "9e6f29e8f894714168bdf17260e3831dd0ee4ce0f84c2097548d20909621440f"
+        },
+        {
+          "bytes": 9257,
+          "path": "mpmath/calculus/polynomials.pyc",
+          "pep552_source_hash_field_hex": "8fd9284e5c60ce61",
+          "sha256": "9a1739483f45b0204ac75f8c9e886a0acec6ec90dd2552757171122a507f2661"
+        },
+        {
+          "bytes": 45801,
+          "path": "mpmath/calculus/quadrature.pyc",
+          "pep552_source_hash_field_hex": "50c1f1e114eea04c",
+          "sha256": "351976f6f05ab8e106a269dbade8cfb8e8a724ca1c59a5e944b2a47d85feed5a"
+        },
+        {
+          "bytes": 22106,
+          "path": "mpmath/ctx_base.pyc",
+          "pep552_source_hash_field_hex": "dd27e84c93f2ccb4",
+          "sha256": "bb26a165431cd779aa1bb47ef075f1a283a2cb16ed4aa20d6fcec7331d850478"
+        },
+        {
+          "bytes": 12457,
+          "path": "mpmath/ctx_fp.pyc",
+          "pep552_source_hash_field_hex": "203e27d490f92ff5",
+          "sha256": "962506ffa03dc077dd37311f1c5a859d6067639f29899de2338c61a41db54b2e"
+        },
+        {
+          "bytes": 37914,
+          "path": "mpmath/ctx_iv.pyc",
+          "pep552_source_hash_field_hex": "4bcbff356c05186d",
+          "sha256": "bc7a6c8c5dbb923394bd6a07486cdd3575f3c112ba3af383ec0e459cfda1a9ae"
+        },
+        {
+          "bytes": 66103,
+          "path": "mpmath/ctx_mp.pyc",
+          "pep552_source_hash_field_hex": "73a92efafa93b290",
+          "sha256": "2d3c71bd86d9feca13e28798c0e437e8e6af60b60d4d19243951b6441eff0f32"
+        },
+        {
+          "bytes": 57016,
+          "path": "mpmath/ctx_mp_python.pyc",
+          "pep552_source_hash_field_hex": "b1ac15b150f6cdfc",
+          "sha256": "16ec834fe2207477fad6ecfe8305035c458e4080a83c774134a09283acdd9de2"
+        },
+        {
+          "bytes": 284906,
+          "path": "mpmath/function_docs.pyc",
+          "pep552_source_hash_field_hex": "d8415ae3c9937d53",
+          "sha256": "8b0555d009fa57a87d74da51ce385183c7da54df9772fa735ff8bada3da5bab5"
+        },
+        {
+          "bytes": 583,
+          "path": "mpmath/functions/__init__.pyc",
+          "pep552_source_hash_field_hex": "7038e3f505caa366",
+          "sha256": "74b585e6bda270063a34476b84f3394b324f6bbbdd763cc547a8e5295aee07d9"
+        },
+        {
+          "bytes": 63538,
+          "path": "mpmath/functions/bessel.pyc",
+          "pep552_source_hash_field_hex": "5081a4f61430635e",
+          "sha256": "a85e642fcbdcf54ac465d3d781dfa86aada409ccf5cd8195a53a9a76468ad09f"
+        },
+        {
+          "bytes": 56360,
+          "path": "mpmath/functions/elliptic.pyc",
+          "pep552_source_hash_field_hex": "c415473427d0d653",
+          "sha256": "0fd4c351f9f370300be4d429d57c7fa0848d94e731530290370a54e8ac63ee81"
+        },
+        {
+          "bytes": 23351,
+          "path": "mpmath/functions/expintegrals.pyc",
+          "pep552_source_hash_field_hex": "b8d99a42bbd4eb50",
+          "sha256": "29bffe048e50766c4b1be9d4ac0976a264436f9a7b1953d147d1205b701e093f"
+        },
+        {
+          "bytes": 10538,
+          "path": "mpmath/functions/factorials.pyc",
+          "pep552_source_hash_field_hex": "7429b84f411c5f2a",
+          "sha256": "00228845f592d530c9978c579bcaa02fd49868153a68dc7f573786ed5e40bd21"
+        },
+        {
+          "bytes": 32789,
+          "path": "mpmath/functions/functions.pyc",
+          "pep552_source_hash_field_hex": "5b71a1fd197cbf9d",
+          "sha256": "04403db7a7455fee8b412d99f7b25eda10657a3be484f8d10c3672d96acf69f3"
+        },
+        {
+          "bytes": 74322,
+          "path": "mpmath/functions/hypergeometric.pyc",
+          "pep552_source_hash_field_hex": "efe519ddcc3100c8",
+          "sha256": "b24a7cfd465110bae0dee8a7c8a7f0d59b3d040323537c6501887a5e0086bdf0"
+        },
+        {
+          "bytes": 25701,
+          "path": "mpmath/functions/orthogonal.pyc",
+          "pep552_source_hash_field_hex": "fa8171099d53f196",
+          "sha256": "aca4f46bef3c85740a143f81aa53b73cce6c6988ec3dd74cd1d8acc66b79b6f0"
+        },
+        {
+          "bytes": 9601,
+          "path": "mpmath/functions/qfunctions.pyc",
+          "pep552_source_hash_field_hex": "35cdb87ddbd0feec",
+          "sha256": "29a9a311b9e9c87d51d66fa98f086eba78384936b949d2602f0a143470b9a77c"
+        },
+        {
+          "bytes": 80820,
+          "path": "mpmath/functions/rszeta.pyc",
+          "pep552_source_hash_field_hex": "86635a2d710fd9c3",
+          "sha256": "d0815c6ae94b794e97cc81960295e1c2c689a28257aaf5f1c18228a91e5e1551"
+        },
+        {
+          "bytes": 1760,
+          "path": "mpmath/functions/signals.pyc",
+          "pep552_source_hash_field_hex": "d0c17a11b3b65884",
+          "sha256": "25e6d81aefbb8fc37cf0df6a2403befdc80aeb5356e9ccafef023a7dbecda495"
+        },
+        {
+          "bytes": 61081,
+          "path": "mpmath/functions/theta.pyc",
+          "pep552_source_hash_field_hex": "e81b741ab28a0148",
+          "sha256": "1189269b245e1823cff10d06740008de97266273a0bf223391578f375569b389"
+        },
+        {
+          "bytes": 64625,
+          "path": "mpmath/functions/zeta.pyc",
+          "pep552_source_hash_field_hex": "e22c294c75017e2e",
+          "sha256": "9648ea30ce40698a41469e887ff644b9268029b1601c84a82d027cc6df6a11e5"
+        },
+        {
+          "bytes": 43687,
+          "path": "mpmath/functions/zetazeros.pyc",
+          "pep552_source_hash_field_hex": "98f9d3610232994e",
+          "sha256": "ffc391408046e1d3515bdead1aee295988a374ad7c869fc6a89ff1ab968e6993"
+        },
+        {
+          "bytes": 38700,
+          "path": "mpmath/identification.pyc",
+          "pep552_source_hash_field_hex": "84e625bf5ba9d3f1",
+          "sha256": "22e68f71c4269abc8f7c98800815c93798dda6023b4b171e0c3afb8c7cb1ec75"
+        },
+        {
+          "bytes": 7483,
+          "path": "mpmath/libmp/__init__.pyc",
+          "pep552_source_hash_field_hex": "fb26a574c42f44f3",
+          "sha256": "4f9e769d285d2d3d1f6f322603e1055f2ff19251bca4b79b151a79cb0ac20f4c"
+        },
+        {
+          "bytes": 2710,
+          "path": "mpmath/libmp/backend.pyc",
+          "pep552_source_hash_field_hex": "6859c3dadbfb2cf1",
+          "sha256": "8bd25185c480cdea8f7bb9168cbc6d6c750772fcf8451d5052882df3014568cd"
+        },
+        {
+          "bytes": 83063,
+          "path": "mpmath/libmp/gammazeta.pyc",
+          "pep552_source_hash_field_hex": "1471c663c633aa29",
+          "sha256": "9caf7f489fbb275e624604c08361a7aa862d01f712ba330b50462545748d347d"
+        },
+        {
+          "bytes": 52117,
+          "path": "mpmath/libmp/libelefun.pyc",
+          "pep552_source_hash_field_hex": "ceb73a52d0728947",
+          "sha256": "89ff37904d9eec0dd86467f009d3160d12e1ef68a31717122e331b34327a9682"
+        },
+        {
+          "bytes": 46510,
+          "path": "mpmath/libmp/libhyper.pyc",
+          "pep552_source_hash_field_hex": "b5d0a55fb7eb2035",
+          "sha256": "d129acc83a8fe4646aa42b276362c87ebf0f1232a070c1966d897ca27ac0a5ec"
+        },
+        {
+          "bytes": 21660,
+          "path": "mpmath/libmp/libintmath.pyc",
+          "pep552_source_hash_field_hex": "10c80b726745fad3",
+          "sha256": "a30771ab67c3a172497fcc7752fedabe8bab41f1a36abf00242ba65a3aaae466"
+        },
+        {
+          "bytes": 37284,
+          "path": "mpmath/libmp/libmpc.pyc",
+          "pep552_source_hash_field_hex": "5febb113649f5039",
+          "sha256": "fb9d42dfb7dd9a243ec20287dbaa68234436350e7d2ebcdc502b439e3f106a62"
+        },
+        {
+          "bytes": 50222,
+          "path": "mpmath/libmp/libmpf.pyc",
+          "pep552_source_hash_field_hex": "6caaa242e33aa47e",
+          "sha256": "398158b4e7957ff32bdee5d24476cbaab84dd2657e58f20e132ee85994a9a169"
+        },
+        {
+          "bytes": 37584,
+          "path": "mpmath/libmp/libmpi.pyc",
+          "pep552_source_hash_field_hex": "1b10167ab92f9ad8",
+          "sha256": "f3adcaeb521b71142891966c92ec1c239c342eac47285156867d7e4f7c6dad41"
+        },
+        {
+          "bytes": 28839,
+          "path": "mpmath/math2.pyc",
+          "pep552_source_hash_field_hex": "4ac77a98fd4284ae",
+          "sha256": "80481a0c8dd2521f0a80655c05f5784e308f7b8a747b4439ce9a574f204913fa"
+        },
+        {
+          "bytes": 228,
+          "path": "mpmath/matrices/__init__.pyc",
+          "pep552_source_hash_field_hex": "7148bd50f9f242c1",
+          "sha256": "c90124234c7709f31a145d5a75d4920ade3d9fb0ee934ee9d600bae479594811"
+        },
+        {
+          "bytes": 20577,
+          "path": "mpmath/matrices/calculus.pyc",
+          "pep552_source_hash_field_hex": "29a247e1c43f35aa",
+          "sha256": "0033fc09a81adb2c56ea9cc62974c8b3b8dbcdb736f6bd71dc9f15bb4768fd05"
+        },
+        {
+          "bytes": 29598,
+          "path": "mpmath/matrices/eigen.pyc",
+          "pep552_source_hash_field_hex": "791aad6cb3b20d97",
+          "sha256": "11f89dc5885df72d013a74a480e66716e75fdacbbb599dbd17ce25f8322526ae"
+        },
+        {
+          "bytes": 68399,
+          "path": "mpmath/matrices/eigen_symmetric.pyc",
+          "pep552_source_hash_field_hex": "0268180e7debea44",
+          "sha256": "b7ff668b2002b64a4037b47ca38ebb293f3481f6a1050c01d4a5b8dfb2d5232d"
+        },
+        {
+          "bytes": 36706,
+          "path": "mpmath/matrices/linalg.pyc",
+          "pep552_source_hash_field_hex": "b49bffb27d925ef0",
+          "sha256": "998f00733321b37c774adc479d7c2e8c3edbc99018ff9e7e10a9c140ff05ef6a"
+        },
+        {
+          "bytes": 42241,
+          "path": "mpmath/matrices/matrices.pyc",
+          "pep552_source_hash_field_hex": "6c0c9721000960cd",
+          "sha256": "fcd12d4abe3bfcd5354aedac05f54ebe1301eea6afc57e25579b3c78185c5887"
+        },
+        {
+          "bytes": 10098,
+          "path": "mpmath/rational.pyc",
+          "pep552_source_hash_field_hex": "bced393b27f21286",
+          "sha256": "c3a254bc64d3b2f977ed29d579181ff4c07f903efa6d38f22aa0e8408824351b"
+        },
+        {
+          "bytes": 4285,
+          "path": "mpmath/usertools.pyc",
+          "pep552_source_hash_field_hex": "8e63486a744b5e94",
+          "sha256": "5c733affeffb8106bebcbd38b3255950ea8f2c45d2d650f433fadaa578c77d8b"
+        },
+        {
+          "bytes": 15165,
+          "path": "mpmath/visualization.pyc",
+          "pep552_source_hash_field_hex": "85df7ec3940a0e9e",
+          "sha256": "b5d6f55df2436f329049de06061f031ca9fb9b3597f8840bcaa936cf8292a3b6"
+        }
+      ]
+    },
+    "min-cost-flow": {
+      "entry": {
+        "argv": [],
+        "bytes": 2792,
+        "module": "lx_min_cost_flow",
+        "sha256": "52a0eab6349789c8d9ec194388d9f12d547eb347bc07c0e54811508b9bb323d5"
+      },
+      "existing_runtime_package": {
+        "commit": "49ca2290b80c1389eb4d8d8e49dcba73f8fec016",
+        "official_repository": "https://github.com/networkx/networkx",
+        "original_wheel_body_verified": false,
+        "other_compact_members_unchecked": 289,
+        "package": "NetworkX",
+        "pypi_release_metadata": "https://pypi.org/pypi/networkx/3.7/json",
+        "selected_source_license_core_metadata_matches": 6,
+        "tag": "networkx-3.7",
+        "tree": "e2a50384e7ac0de19e22d8a889ff8e2af91efbb1",
+        "version": "3.7"
+      },
+      "input": {
+        "bytes": 203,
+        "filename": "flow-network.json",
+        "name": "flow-network",
+        "sha256": "fd6584d7ec1e358e2e6075f5b50eb83779890ee363f78c94248d7f9dd5889e91"
+      },
+      "local_verification": {
+        "formal_sites_observed": false,
+        "independent_reader_processes": true,
+        "metered_runs": 1,
+        "non_author_science": true,
+        "same_saved_named_result_reads": 2
+      },
+      "output": {
+        "bytes": 326,
+        "max_bytes": 1024,
+        "name": "flow-summary",
+        "sha256": "5005e63b2bbc10143912a328468bb6fab48df9438caf387254084f8b9365a97c"
+      },
+      "project": {
+        "bytes": 1353,
+        "members": 1,
+        "sha256": "b6bcac42ed5fab001320b2e8eb85f18540811e2a939fdf28845d702a50c1071b"
+      },
+      "runtime_members": [
+        {
+          "bytes": 6719,
+          "git_blob_of_held_bytes": "b7bd8a7b2ce51b8345871c8ad4da767ce61c1190",
+          "origin": "official PyPI core metadata",
+          "path": "networkx-3.7.dist-info/METADATA",
+          "sha256": "ffcf42a343af6ffc54ff9cc4c09cf9638cd73b131370f395abd11b630186c90c"
+        },
+        {
+          "bytes": 1763,
+          "git_blob_of_held_bytes": "02547fc890c22287c5cacfc4ec6bfc384e6ce785",
+          "origin": "official Git tagged source or license",
+          "path": "networkx-3.7.dist-info/licenses/LICENSE.txt",
+          "sha256": "6025f323ea29dc2f0ee0abd9523bf910186f55b0e148e6ebf646c55566278e2e"
+        },
+        {
+          "bytes": 1623,
+          "git_blob_of_held_bytes": "645bb6cecfa06a33905f758efa29f2c7c04d99df",
+          "origin": "official Git tagged source or license",
+          "path": "networkx/__init__.py",
+          "sha256": "1bc359b4d01d991c0e61956ea6aff993988b9bcba5063289fd20b09ff036f74a"
+        },
+        {
+          "bytes": 12853,
+          "git_blob_of_held_bytes": "2f9390d7a1c1e454ed7c2f8793d591b338115107",
+          "origin": "official Git tagged source or license",
+          "path": "networkx/algorithms/flow/mincost.py",
+          "sha256": "1b33182274b841c35ed322261ab5572746d177bb794d248c6bd8d279e9c8a0e9"
+        },
+        {
+          "bytes": 25098,
+          "git_blob_of_held_bytes": "5baa9766c39c3ac2e02e396879461668cc62bfc7",
+          "origin": "official Git tagged source or license",
+          "path": "networkx/algorithms/flow/networksimplex.py",
+          "sha256": "e85d49353d6930432df82dbb1f73ec759605fb9dd2ac932b1da6a443ca43ecd8"
+        },
+        {
+          "bytes": 48733,
+          "git_blob_of_held_bytes": "62724acfa99ce1b25d5e95c6462fe85a61fe139d",
+          "origin": "official Git tagged source or license",
+          "path": "networkx/classes/digraph.py",
+          "sha256": "212a06e63ba05bfbf2ce48f038acd4cf1057ed26ce49342b3e586427892e58a2"
+        }
+      ]
+    },
+    "rolling-mad": {
+      "entry": {
+        "argv": [],
+        "bytes": 2762,
+        "module": "lx_rolling_mad",
+        "sha256": "f7c5620d72f35dd0c6c85e8815d53c57de50d029fd9a1a8965da8905d4e25f09"
+      },
+      "existing_runtime_package": {
+        "official_commit": "a1f52d6713dd2c2713a881d4f4d86ed68ff71cab",
+        "official_matches_held_compact_leaves": 6,
+        "official_pypi_metadata": "https://pypi.org/pypi/sortedcontainers/2.4.0/json",
+        "official_tree": "24d0639df35da329de176d53e3438e2877458b76",
+        "package": "SortedContainers",
+        "repository": "https://github.com/grantjenks/python-sortedcontainers",
+        "runtime_members_count": 8,
+        "tag": "v2.4.0",
+        "unchecked_carrier_members": [
+          "WHEEL",
+          "top_level.txt"
+        ],
+        "version": "2.4.0",
+        "wheel_body_verified": false
+      },
+      "input": {
+        "bytes": 186,
+        "filename": "temperature-series.json",
+        "name": "temperature-series",
+        "sha256": "bd7aa0e0e5c1dfcf2e622d9ccc8ee0446edbe588b3fd3c830d0d50dd21e64685"
+      },
+      "local_verification": {
+        "formal_sites_observed": false,
+        "independent_reader_processes": true,
+        "metered_runs": 1,
+        "non_author_science": true,
+        "same_saved_named_result_reads": 2
+      },
+      "output": {
+        "bytes": 512,
+        "max_bytes": 1024,
+        "name": "mad-summary",
+        "sha256": "19c581efba7bce4dcccdc9dd3be9d6fbcc5b8581b07df9de19e74e5955f7bd22"
+      },
+      "project": {
+        "bytes": 1387,
+        "members": 1,
+        "sha256": "fb0d5b56fcf391f08ca4e3f2b3b98479d96fd76b375d8d6c13f8c2e27476db34"
+      },
+      "runtime_members": [
+        {
+          "bytes": 557,
+          "path": "sortedcontainers-2.4.0.dist-info/LICENSE",
+          "sha256": "1db7cae7fce6452e2e608e401a0f953e0133e4c2d75db69fb8ae851d2086f5b6"
+        },
+        {
+          "bytes": 10666,
+          "path": "sortedcontainers-2.4.0.dist-info/METADATA",
+          "sha256": "eedf115109e215001e904da0882851beae50b03c0b0161a8b9e74b7cfd679473"
+        },
+        {
+          "bytes": 110,
+          "path": "sortedcontainers-2.4.0.dist-info/WHEEL",
+          "sha256": "9064fbe0b5b245466b2f85602e1ebf835d8879597ff6ef5956169dae05d95046"
+        },
+        {
+          "bytes": 17,
+          "path": "sortedcontainers-2.4.0.dist-info/top_level.txt",
+          "sha256": "015b34abea9ffb5d20b35b645617c02dd79b268e2e3ee555057ed84fdd6b8905"
+        },
+        {
+          "bytes": 2131,
+          "path": "sortedcontainers/__init__.py",
+          "sha256": "5ff5f92ee463bdeefb2b0b8942b0d44aed13f39e7d61ca28c106c09e3b8ced31"
+        },
+        {
+          "bytes": 22712,
+          "path": "sortedcontainers/sorteddict.py",
+          "sha256": "cdae4b9c43593063c89ff25912bd12d2d0d77c4b3126c7c49da9e1ea52e54d93"
+        },
+        {
+          "bytes": 76331,
+          "path": "sortedcontainers/sortedlist.py",
+          "sha256": "af003574cf1c7b4f5e6f60cc8cb39f1e88a4842c7f45f9399ee13f352b1faf72"
+        },
+        {
+          "bytes": 19825,
+          "path": "sortedcontainers/sortedset.py",
+          "sha256": "e51236094246326d62837f9d85b3abcc397c68fa8378f92824f428ab444e4bb3"
+        }
+      ]
+    }
+  },
+  "compact": {
+    "bytes": 17059767,
+    "sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1"
+  },
+  "formal_runtime_equivalence_claimed": false,
+  "public_runtime_input_pins_only": "https://github.com/Unjuno/Lx/blob/da3515762cf095be83a0888c6abd9db2baa84ba3/docs/lx-offline/legacy-optuna-grid/wasi-terminal.json",
+  "schema": "lx.offline.compact.signal-precision/v1",
+  "wasm": {
+    "bytes": 44926129,
+    "sha256": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652"
+  }
+}
