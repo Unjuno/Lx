@@ -1,0 +1,1 @@
+{"cases":[{"groups":{"a":3,"b":4},"id":"numpy-scipy-pandas","solution":[2.000000000000001,2.9999999999999996]}],"input_sha256":"c3cb58b3f8db4cdd00280a6448ed94600283f376c11e4dbccc024e7654b120ed","kernels":{"groupby":"pandas.DataFrame.groupby.sum","solve":"scipy.linalg.solve"},"numpy":"2.5.4","outcome":"passed","pandas":"3.1.0","schema":1,"scipy":"1.18.1"}

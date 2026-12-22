@@ -1,0 +1,1 @@
+{"case": "dask", "chunks": 13, "dask": "2025.5.1", "numpy": "2.5.4", "platform": "wasi", "records": 100000, "sum": 4999950000}
