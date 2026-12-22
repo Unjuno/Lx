@@ -1,0 +1,200 @@
+/* Source-only stock Project selector. No fetch, loader, Worker startup or provider write.
+ * Frozen disabled. The pure binding helpers are not authorization or dispatch.
+ * The existing trusted owner boundary must pass authorization separately, never in inputs.
+ */
+const deepFreeze=value=>{
+ if(value!==null&&typeof value==="object"){
+  for(const v of Object.values(value))deepFreeze(v);
+  Object.freeze(value);
+ }
+ return value;
+};
+export const IMAGE26_PROJECT_CONTRACT=deepFreeze({
+ "id": "skimage0252-scipy1181-original-region-areas-private",
+ "scope": "private-no-plot-project",
+ "project": "__LX_PRIVATE_PROJECT_TUPLE__",
+ "entry": "lx_legacy_skimage_region_areas",
+ "mask": "__LX_PRIVATE_MASK_TUPLE__",
+ "lxdir": "__LX_PRIVATE_DIRECTORY_TUPLE__",
+ "wasm": [
+  39833596,
+  "8c1beefe3357e99f772d1c850819e5d598b564366eeb5c7bd855c5a792dc60c0"
+ ],
+ "zip": [
+  20331676,
+  "24cfd9c4ad7d9f043419b35e31447c2548f0ec416cb91a38121d52ae00291edd"
+ ],
+ "gzip": [
+  5529331,
+  "a0c581d5f10ad0fa25d442fae30bfcbafdd74a6d57393eea645244a958356bdd"
+ ],
+ "detached_contract": "__LX_PRIVATE_DERIVATION_TUPLE__",
+ "name": "region-areas",
+ "max_bytes": 1024,
+ "fuel": 650000000
+});
+export const IMAGE26_MATERIAL_ID="__LX_PRIVATE_MATERIAL_ID__";
+const C=IMAGE26_PROJECT_CONTRACT;
+const MARKER="local_image26_project";
+export const IMAGE26_PROVIDER_SWITCH=Object.freeze({owner_enabled:false,submit_enabled:false,dispatch_enabled:false});
+const keys=(x,n)=>(x!==null&&typeof x==="object"&&!Array.isArray(x)&&
+ (Object.getPrototypeOf(x)===Object.prototype||Object.getPrototypeOf(x)===null)&&
+ Object.keys(x).sort().join(",")===n.slice().sort().join(","));
+const one=x=>Array.isArray(x)&&x.length===1;
+const zero=x=>Array.isArray(x)&&x.length===0;
+const hex64=x=>typeof x==="string"&&/^[0-9a-f]{64}$/.test(x);
+const hex32=x=>typeof x==="string"&&/^[0-9a-f]{32}$/.test(x);
+const requestId=x=>typeof x==="string"&&/^[A-Za-z0-9_-]{1,80}$/.test(x);
+const need=(ok,why)=>{if(!ok)throw Error(why);};
+const copy=x=>JSON.parse(JSON.stringify(x));
+const typedString=x=>typeof x==="string"&&x.length>0&&!x.includes("\u0000");
+const encoder=new TextEncoder();
+async function sha(raw){
+ const a=await globalThis.crypto.subtle.digest("SHA-256",encoder.encode(raw));
+ return Array.from(new Uint8Array(a),b=>b.toString(16).padStart(2,"0")).join("");
+}
+const targetOptIn=a=>a?.inputs?.profile===C.id;
+const ownMarker=j=>j!==null&&typeof j==="object"&&Object.hasOwn(j,MARKER);
+const tagged=j=>ownMarker(j)||j?.execution_manifest?.runtime_profile?.id===C.id;
+function payloadOrNull(raw){
+ if(typeof raw!=="string"||raw.length>100*1024)return null;
+ try{return JSON.parse(raw);}catch{return null;}
+}
+function dirtyTarget(known,record,payload){
+ return tagged(known)||tagged(record)||targetOptIn(payload);
+}
+function exactProject(p){
+ return keys(p,["project_id","entry_module","argv"])&&p.project_id===C.project[1]&&
+  p.entry_module===C.entry&&zero(p.argv);
+}
+function directInput(x){
+ return keys(x,["name","dataset_id","offset","length","sha256"])&&x.name==="image"&&
+  x.dataset_id===C.mask[1]&&x.sha256===C.mask[1]&&x.offset===0&&x.length===C.mask[0];
+}
+function manifestInput(x){
+ return keys(x,["name","dataset_id","offset_bytes","length_bytes","sha256"])&&x.name==="image"&&
+  x.dataset_id===C.mask[1]&&x.sha256===C.mask[1]&&x.offset_bytes===0&&x.length_bytes===C.mask[0];
+}
+function namedDescriptor(x,manifest){
+ return keys(x,manifest?["name","max_bytes","mime_type"]:["name","max_bytes"])&&
+  x.name===C.name&&x.max_bytes===C.max_bytes&&(!manifest||x.mime_type==="application/octet-stream");
+}
+function exactOpt(i){
+ return keys(i,["profile","fuel","retain_result","directory_dependency_id","datasets","outputs"])&&
+  i.profile===C.id&&i.fuel===C.fuel&&i.retain_result===true&&i.directory_dependency_id===C.lxdir[1]&&
+  one(i.datasets)&&directInput(i.datasets[0])&&one(i.outputs)&&namedDescriptor(i.outputs[0],false);
+}
+const runtimeProfile=deepFreeze({
+ id:C.id,material_identity_sha256:IMAGE26_MATERIAL_ID,scope:C.scope,
+ wasm_sha256:C.wasm[1],stdlib_sha256:C.zip[1],
+});
+function exactRuntimeProfile(x){
+ return keys(x,Object.keys(runtimeProfile))&&Object.entries(runtimeProfile).every(([k,v])=>x[k]===v);
+}
+
+/* The installed DISABLED hooks take no owner credential from a request.
+ * Older profiles or untagged calls return null for literal stock fall-through.
+ */
+export function image26ProjectSubmissionDecision(method,args,verifiedOwnerFromStockBoundary){
+ if(!targetOptIn(args))return null;
+ if(method!=="runner_project_run")return {refusal:{code:"invalid_input"}};
+ if(verifiedOwnerFromStockBoundary!==true||!IMAGE26_PROVIDER_SWITCH.owner_enabled||
+    !IMAGE26_PROVIDER_SWITCH.submit_enabled){
+  return {refusal:{code:"image26_project_profile_unavailable"}};
+ }
+ try{
+  return {plan:inspectExactImage26ProjectRequest(method,args)};
+ }catch{
+  return {refusal:{code:"invalid_input"}};
+ }
+}
+export function image26ClaimIntended(record,known){
+ return dirtyTarget(known,record,payloadOrNull(record?.payload));
+}
+export async function image26StockClaimDecision(record,known){
+ if(!image26ClaimIntended(record,known))return null;
+ let exact=false;
+ try{exact=Boolean(await validateExactImage26Claim(record,known));}catch{}
+ // A matching claim is still held: no true provider-loader handoff exists.
+ // No enabled source path in this candidate claims, dispatches or resumes.
+ return {code:"pinned_runtime_unavailable",slot_held:true,safe_to_retry:false,
+  automatically_replayed:false,candidate_lineage_verified:exact,dispatch_enabled:false};
+}
+
+/* Pure future seam. Call in the existing owner-scoped branch only, after a
+ * separately authorized build enables the profile. This does not mint owner
+ * authority, execute anything or attach an externally supplied profile stamp.
+ * Strip the tag only from stock validation inputs, never from accepted payload.
+ */
+export function inspectExactImage26ProjectRequest(method,args){
+ if(!targetOptIn(args))return null;
+ need(method==="runner_project_run","exact stock Project method required");
+ need(keys(args,["request_id","project_id","entry_module","argv","inputs"])&&requestId(args.request_id),
+  "exact request shape only");
+ need(exactProject({project_id:args.project_id,entry_module:args.entry_module,argv:args.argv})&&
+  exactOpt(args.inputs),"exact immutable Project, mask, LXDIR, named output and limits");
+ const {profile:spent,...stock}=copy(args.inputs);
+ const project=copy({project_id:args.project_id,entry_module:args.entry_module,argv:args.argv});
+ return deepFreeze({request_id:args.request_id,project,inputs_for_stock_validation:stock,
+  inputs_for_accepted_payload:copy(args.inputs),project_profile:copy(runtimeProfile)});
+}
+
+function checkNormalizedProgram(p){
+ need(keys(p,["code","inputs","language","project"])&&p.language==="site-wasi-python"&&
+  typedString(p.code)&&encoder.encode(p.code).byteLength<=16*1024&&exactProject(p.project)&&exactOpt(p.inputs),
+  "stock normalized original Project required; no inline or general Project fallback");
+}
+function checkManifest(m,fingerprint,sourceHash,sourceBytes){
+ need(m?.schema==="l1.execution/v1"&&m.runtime==="site-wasi-python"&&
+  m.request_fingerprint===fingerprint&&m.source_sha256===sourceHash&&m.source_bytes===sourceBytes&&
+  m.result_retention==="archived"&&exactRuntimeProfile(m.runtime_profile)&&exactProject(m.project)&&
+  m.directory_dependency_id===C.lxdir[1]&&one(m.datasets)&&manifestInput(m.datasets[0])&&
+  one(m.outputs)&&namedDescriptor(m.outputs[0],true)&&
+  m.runtime_build&&hex64(m.runtime_build)&&
+  m.abi==="wasi_snapshot_preview1"&&m.limits?.fuel===C.fuel&&m.limits?.guest_linear_memory_bytes===100663296&&
+  m.dataset===undefined&&m.dependency_ids===undefined&&m.artifact===undefined,
+  "exact unchanged manifest Project/directory/mask/output and runtime lineage");
+}
+function exactAcceptanceMark(m,fingerprint){
+ return keys(m,["material_identity_sha256","contract_sha256","request_fingerprint"])&&
+  m.material_identity_sha256===IMAGE26_MATERIAL_ID&&m.contract_sha256===C.detached_contract[1]&&
+  m.request_fingerprint===fingerprint;
+}
+
+/* A future accepted job must keep the normalizer output, not have launch code
+ * reconstructed here. Stock JSON payload hash must be computed before storage.
+ * This is a pure consistency check; disabled hooks never call this to submit.
+ */
+export async function checkExactImage26StockBinding(requestPlan,rawStockPayload,manifest){
+ need(requestPlan&&requestId(requestPlan.request_id)&&exactProject(requestPlan.project)&&
+  exactOpt(requestPlan.inputs_for_accepted_payload)&&
+  exactRuntimeProfile(requestPlan.project_profile),"matching controlled Project plan");
+ need(typeof rawStockPayload==="string"&&encoder.encode(rawStockPayload).byteLength<=100*1024,
+  "bounded original serialized stock payload");
+ const p=payloadOrNull(rawStockPayload);
+ checkNormalizedProgram(p);
+ const fp=await sha(rawStockPayload),source=await sha(p.code);
+ checkManifest(manifest,fp,source,encoder.encode(p.code).byteLength);
+ return deepFreeze({runtime_profile:copy(runtimeProfile),[MARKER]:{
+  material_identity_sha256:IMAGE26_MATERIAL_ID,contract_sha256:C.detached_contract[1],request_fingerprint:fp},
+  request_fingerprint:fp,source_sha256:source});
+}
+
+/* Future dispatch boundary: a claimed projected case needs the original
+ * accepted receipts and exact stock Project payload, not a request tag alone.
+ * It never starts a guest or repairs a ledger. Old and unrelated jobs bypass.
+ */
+export async function validateExactImage26Claim(record,known){
+ const p=payloadOrNull(record?.payload);
+ if(!dirtyTarget(known,record,p))return null;
+ need(record&&known&&hex32(record.id)&&record.id===known.id&&
+  requestId(record.request_id)&&record.request_id===known.request_id&&
+  record.fingerprint===known.fingerprint&&hex64(record.fingerprint)&&record.language==="site-wasi-python"&&
+  (record.state==="queued"||record.state==="running"),"exact live stored claim/receipt");
+ checkNormalizedProgram(p);
+ const fp=await sha(record.payload),source=await sha(p.code);
+ need(fp===record.fingerprint&&exactAcceptanceMark(record[MARKER],fp)&&
+  exactAcceptanceMark(known[MARKER],fp),"same immutable registered request and claim");
+ checkManifest(record.execution_manifest,fp,source,encoder.encode(p.code).byteLength);
+ return copy(runtimeProfile);
+}
