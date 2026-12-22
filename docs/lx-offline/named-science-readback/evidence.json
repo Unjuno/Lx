@@ -1,0 +1,414 @@
+{
+  "schema": "lx.offline.named_science_readback/v1",
+  "scope": "local real WASI execution and real local disk storage through the held stock handler",
+  "counts_as_new_legacy_case": false,
+  "observed_wrapper_scope": "The recorded runs used earlier bounded local wrappers. The standalone versions here were checked statically and not rerun.",
+  "production": {
+    "existing_site_deployment_verified": false,
+    "hosted_mcp_execution_verified": false,
+    "r2_objects_verified": false,
+    "elapsed_time_retention_verified": false
+  },
+  "simulated_clock": {
+    "archived_result_read_path_selected": true,
+    "physical_storage_and_named_bytes_simulated": false,
+    "actual_retention_duration_seconds": null
+  },
+  "runtime": {
+    "held_source_commit": "685e18134ccd34147fe5642e724baf42fcde4b73",
+    "local_adapter": {
+      "relative_path": "../named-poisson-readback/local_named_disk.mjs",
+      "bytes": 7289,
+      "sha256": "4f20d23108a794a8ac61a632b0064d0335eb6904e942aabca075397cf58d2026"
+    },
+    "abi": "wasi_snapshot_preview1",
+    "wasm": {
+      "name": "python315-metered.wasm",
+      "bytes": 44926129,
+      "sha256": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652"
+    },
+    "compact_python_zip": {
+      "name": "python315.zip",
+      "bytes": 17059767,
+      "sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1"
+    },
+    "wasi_runner": {
+      "name": "site-wasi-runtime.mjs",
+      "sha256": "2bf406022e920be4e1ff72c6e8ae0edfd14808e1cba5fd07499b344ff575c880"
+    },
+    "shim_dist": {
+      "version": "0.4.2",
+      "files": 9,
+      "bytes": 70086,
+      "leaf_manifest_sha256": "699778ae49064945dae446582301c8b2b619b0dd1051fc2a3442506b70a8fea9"
+    },
+    "plots_enabled": false,
+    "distinct_full_python_zip_for_legacy178": {
+      "name": "python315.zip",
+      "bytes": 33388683,
+      "sha256": "7e70ecf12328a7f7026fee3695ececf596727f310254aef23573efcae9fb1ea3"
+    }
+  },
+  "cases": [
+    {
+      "legacy_case": "numpy-scipy-pandas",
+      "earlier_pr": 178,
+      "original_linux_source": "https://github.com/Unjuno/Lx/blob/eb36f74e482edd41fbb5911754a28160037a12a3/recovery/linux-cpu/verify_linux_cpu.py#L13",
+      "original_wasi_reference": {
+        "source_url": "https://github.com/Unjuno/Lx/blob/30cf6fb154bb734a7587e5e155e3683c0fd720cc/docs/lx-offline/legacy-numpy-scipy-pandas/workload.py",
+        "original_source_git_blob": "0198e3d426515bd448041950a96fd4592b20884a",
+        "original_source_bytes": 2939,
+        "original_source_sha256": "5ca3858f395e18606c15646c76ab934367d74d48f09bcc774c3667ecf87f508e",
+        "verifier_url": "https://github.com/Unjuno/Lx/blob/30cf6fb154bb734a7587e5e155e3683c0fd720cc/docs/lx-offline/legacy-numpy-scipy-pandas/verify_workload.py",
+        "verifier_git_blob": "f317b0790e0735a7334b116b5ea31f08bed588be"
+      },
+      "comparison": "Original SciPy dense solve and pandas groupby sum on unchanged input, with a named descriptor added to the original workload.",
+      "unchanged_input": {
+        "file": "legacy178/example.json",
+        "bytes": 124,
+        "sha256": "c3cb58b3f8db4cdd00280a6448ed94600283f376c11e4dbccc024e7654b120ed",
+        "original_url": "https://github.com/Unjuno/Lx/blob/30cf6fb154bb734a7587e5e155e3683c0fd720cc/docs/lx-offline/legacy-numpy-scipy-pandas/example.json",
+        "original_git_blob": "503a90fba301f26f1dd096156d3421f1047e9077"
+      },
+      "named_guest_source": {
+        "file": "legacy178/workload.py",
+        "bytes": 3735,
+        "sha256": "ba43d74a9cca6bb5ad6ad3f863ee47be0e6a79ce9e4c33589da21c5ec5f87d4e",
+        "original_prefix_bytes": 2939
+      },
+      "reconstruction": {
+        "public_base": "https://github.com/Unjuno/Lx/tree/204dcafb39a413ae13aa0d2b6cf49f784a50b462/recovery",
+        "verified_public_manifest_count": 14,
+        "data_part_count": 68,
+        "manifest_plus_part_bytes": 46327567,
+        "required_existing_base_gzip": {
+          "relative_path": "fixtures/site-wasi/research-integrated.zip.gz",
+          "bytes": 16817348,
+          "sha256": "f6242f10e55055bb12d99aaf4e162f89f6b88509e98f0d1680ef64f1f97c0720"
+        },
+        "restore_tool": {
+          "file": "legacy178/restore_zip.py",
+          "bytes": 13930,
+          "sha256": "81cf4cd2b7e16e2911b59e3a4cba96376d99753e463528c9fa69542f3c53a312",
+          "network": false,
+          "result_bytes": 33388683,
+          "result_sha256": "7e70ecf12328a7f7026fee3695ececf596727f310254aef23573efcae9fb1ea3"
+        },
+        "archive_inventory": {
+          "canonical_pandas_pyc_files": 297,
+          "canonical_groupby_prefix_files": 9,
+          "verified_import_leaves": [
+            {
+              "path": "pandas/__init__.pyc",
+              "bytes": 8722,
+              "sha256": "cb64e18efd63a299fe8295236761ad35f8afe22bdfff8f7aab4aa547b7417b44",
+              "zip_crc32": "5fd38bef",
+              "format": "cpython315-pyc",
+              "magic": "520e0d0a",
+              "flags": 1
+            },
+            {
+              "path": "pandas/core/groupby/__init__.pyc",
+              "bytes": 425,
+              "sha256": "85efa0d0ea5d04b9d80d10fa4b99cdcfd066af7aee76ab4afbb185e1e366bd1e",
+              "zip_crc32": "101a02b9",
+              "format": "cpython315-pyc",
+              "magic": "520e0d0a",
+              "flags": 1
+            },
+            {
+              "path": "pandas/core/groupby/generic.pyc",
+              "bytes": 148386,
+              "sha256": "fe70cf0444f9d1eb8d3043d17b5405603bc7ad0959a9dde04de0493450c15e41",
+              "zip_crc32": "84a1a2fe",
+              "format": "cpython315-pyc",
+              "magic": "520e0d0a",
+              "flags": 1
+            },
+            {
+              "path": "pandas/core/groupby/groupby.pyc",
+              "bytes": 194563,
+              "sha256": "0a22282c6c96b2524d4e2736c651267662241e5433d4d70c29057ec13091f5f4",
+              "zip_crc32": "d4ec2c5d",
+              "format": "cpython315-pyc",
+              "magic": "520e0d0a",
+              "flags": 1
+            }
+          ]
+        }
+      },
+      "actual_run_versions": {
+        "python": "3.15.2",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1",
+        "pandas": "3.1.0"
+      },
+      "execution": {
+        "real_guest_runs": 1,
+        "guest_stopped_normally": true,
+        "local_objects": 4,
+        "producer_audit_passed": true,
+        "local_reader_processes": 2,
+        "named_read_requests": 2
+      },
+      "named_outputs": [
+        {
+          "name": "legacy-178-result",
+          "file": "legacy178/result.json",
+          "bytes": 357,
+          "sha256": "4a1026cb7742f26cf02f323592a9f9ee6c1503e550185e169060ec22801c9d2e",
+          "max_bytes": 1024,
+          "matched_local_reads": 2
+        }
+      ],
+      "independent_checks": {
+        "expected_solution": [
+          2,
+          3
+        ],
+        "maximum_absolute_solution_error_approx": 1e-15,
+        "maximum_absolute_residual_approx": 2.6e-15,
+        "absolute_tolerance_for_both": 1e-12,
+        "relative_tolerance": 0,
+        "exact_integer_group_sums": {
+          "a": 3,
+          "b": 4
+        }
+      }
+    },
+    {
+      "legacy_case": "optuna-grid",
+      "earlier_pr": 204,
+      "original_linux_source": "https://github.com/Unjuno/Lx/blob/eb36f74e482edd41fbb5911754a28160037a12a3/recovery/linux-cpu/verify_linux_cpu.py#L23",
+      "comparison": "Compute the same fixed one-dimensional GridSampler case; return the result on a named descriptor instead of stdout.",
+      "original_input": {
+        "points": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "seed": 4,
+        "trial_count": 4
+      },
+      "dependency_wheel_lock": {
+        "name": "legacy-optuna-grid/upstream-lock.json",
+        "bytes": 1828,
+        "sha256": "9856250eb9305f024e04e83b692d2feeebed2f38bc972aa37060c5e851cbba76",
+        "wheel_count": 5,
+        "wheel_bytes": 664625
+      },
+      "packed_inputs": [
+        {
+          "name": "project.zip",
+          "bytes": 786,
+          "sha256": "2bdcd8938af768cecd8b897a7ce1dfa2fef0ecfcf2bd97705dbb02979b049fd9"
+        },
+        {
+          "name": "optuna-directory.lxd",
+          "bytes": 1345891,
+          "sha256": "1fe169411aa5531818bca771478939b0869bf4d5ebc19a7cda55cdc4c9f18e35",
+          "leaves": 222
+        },
+        {
+          "name": "optuna-dependency-a.zip",
+          "bytes": 85885,
+          "sha256": "83fa7bf6ae60355317f6238b7e01950c556994f973b3e6aa8ca5a7f51e140d64"
+        },
+        {
+          "name": "optuna-dependency-b.zip",
+          "bytes": 182420,
+          "sha256": "c58f882ff52d02e15fa2d578f59a1679c96543c04dbaa18ba1a42d6a8d83812a"
+        }
+      ],
+      "execution": {
+        "real_guest_runs": 1,
+        "guest_stopped_normally": true,
+        "local_objects": 5,
+        "producer_audit_passed": true,
+        "local_reader_processes": 2,
+        "named_read_requests": 2
+      },
+      "named_outputs": [
+        {
+          "name": "grid-metrics",
+          "file": "optuna/grid-metrics.json",
+          "bytes": 226,
+          "sha256": "3d0962904daf14e0f5975e9f1c66c5f281bf2f5d9dfea0e89dacbf804cb2eea4",
+          "max_bytes": 1024,
+          "matched_local_reads": 2
+        }
+      ],
+      "independent_checks": {
+        "trial_order": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "objectives": [
+          4,
+          1,
+          1,
+          0
+        ],
+        "states": [
+          "COMPLETE",
+          "COMPLETE",
+          "COMPLETE",
+          "COMPLETE"
+        ],
+        "unique_best_x": 2,
+        "best_objective": 0
+      },
+      "excluded": [
+        "SQLite or other database storage",
+        "general Optuna package coverage"
+      ]
+    },
+    {
+      "legacy_case": "portable-fem",
+      "earlier_pr": 197,
+      "original_linux_source": "https://github.com/Unjuno/Lx/blob/eb36f74e482edd41fbb5911754a28160037a12a3/recovery/linux-cpu/verify_engineering.py#L170-L210",
+      "comparison": "Original P1 finite-element case with both original output names on the local disk. Science and recovery only; producer audit did not pass.",
+      "packed_inputs": [
+        {
+          "name": "project.zip",
+          "bytes": 2159,
+          "sha256": "2175d81c09b1e9601d96f9be3b2cfcbd95f8fb7e1cd4e03b9f38342b1721e9be"
+        },
+        {
+          "name": "directory.lxd",
+          "bytes": 622740,
+          "sha256": "32f2cb282e8bee724e52d3bb3eac206c9115cb4c4b2e14dbf89ec8febc7ad3a5",
+          "leaves": 140
+        },
+        {
+          "name": "VTU-only meshio dependency ZIP",
+          "bytes": 71156,
+          "sha256": "642ef78794107a42eaf94ea9f44ebd1000ac608c19988feedd35d695e6a6dcb7"
+        },
+        {
+          "name": "config",
+          "bytes": 32,
+          "sha256": "1f5ed032257be4740c5956d74e6593407db676f132b167079607ce0a4df85cfe"
+        }
+      ],
+      "source_wheels": [
+        {
+          "name": "scikit_fem-11.0.0-py3-none-any.whl",
+          "bytes": 165109,
+          "sha256": "cc9f2f2ab0f608f228a72f1eb53e0efb93c900991aad0ca355d9355b5034fe5f"
+        },
+        {
+          "name": "meshio-5.3.5-py3-none-any.whl",
+          "bytes": 166162,
+          "sha256": "0736c6e34ecc768f62f2cde5d8233a3529512a9399b25c68ea2ca0d5900cdc10"
+        }
+      ],
+      "execution": {
+        "real_guest_runs": 1,
+        "guest_stopped_normally": true,
+        "local_objects": 8,
+        "producer_audit_passed": false,
+        "producer_exit_code": 1,
+        "original_producer_certificate_present": false,
+        "original_audit_event_trace_verified": false,
+        "local_reader_processes": 2,
+        "named_read_requests": 4
+      },
+      "named_outputs": [
+        {
+          "name": "metrics",
+          "file": "portable-fem/metrics.json",
+          "bytes": 59,
+          "sha256": "2a432a042b44bf0d97c7f084b955221a444eeb0131c9317408f3ede5efda09ba",
+          "max_bytes": 4096,
+          "matched_local_reads": 2
+        },
+        {
+          "name": "mesh",
+          "file": "portable-fem/mesh.vtu",
+          "bytes": 2420,
+          "sha256": "f25a7e687de8a4fde7ba23b811a0516e3b4c2e094a89cedd5530a1e48ace5449",
+          "max_bytes": 262144,
+          "matched_local_reads": 2
+        }
+      ],
+      "independent_checks": {
+        "degrees_of_freedom": 81,
+        "triangles": 128,
+        "zero_boundary_nodes": 32,
+        "all_field_values_checked": 81,
+        "all_triangles_checked": 128,
+        "l2_error": 0.042267342667656846,
+        "l2_difference_from_linux": 6.25e-17,
+        "maximum_nodal_discrepancy_approx": 1.5011e-7
+      },
+      "reproduced_wrapper_status": "The future wrapper checks the exact missing configuration-index key including its .json extension. No subsequent producer run or certificate is asserted."
+    },
+    {
+      "legacy_case": "dask",
+      "earlier_pr": 201,
+      "original_linux_source": "https://github.com/Unjuno/Lx/blob/eb36f74e482edd41fbb5911754a28160037a12a3/recovery/linux-cpu/verify_engineering.py",
+      "comparison": "Original synchronous integer-array sum (same array size, chunking, API and exact answer) with a new named local output.",
+      "original_input": {
+        "records": 100000,
+        "chunk_size": 8192,
+        "data_type": "int64",
+        "scheduler_in_fixed_source": "synchronous"
+      },
+      "packed_inputs": [
+        {
+          "name": "project.zip",
+          "bytes": 925,
+          "sha256": "b27ce342607c462e5d00f471dde345e92d3f4d9f123a80fb500a6c9d4b0f957f"
+        },
+        {
+          "name": "dask-directory.lxd",
+          "bytes": 1953254,
+          "sha256": "65caef52738e6bae38406b6b68e7629d84ba5cb97ffbe8f6d9ed82fa1c42e1a0",
+          "leaves": 145
+        },
+        {
+          "name": "dask-dependency-a.zip",
+          "bytes": 256838,
+          "sha256": "a642b4cc79b7265014555c963ad11a404378dac32a274db0e1c134c18fff71d0"
+        },
+        {
+          "name": "dask-dependency-b.zip",
+          "bytes": 256168,
+          "sha256": "bb419ca856b196202df94e4f6a8f6596150aaf5b012eeec4a8f710de18e60b73"
+        }
+      ],
+      "execution": {
+        "real_guest_runs": 1,
+        "guest_stopped_normally": true,
+        "local_objects": 5,
+        "producer_audit_passed": true,
+        "local_reader_processes": 2,
+        "named_read_requests": 2
+      },
+      "named_outputs": [
+        {
+          "name": "dask-metrics",
+          "file": "dask/dask-metrics.json",
+          "bytes": 127,
+          "sha256": "21ffb31898eccc4c9c2ea8e3dea54303e2e036de357a01b19f9fd59fe762020b",
+          "max_bytes": 1024,
+          "matched_local_reads": 2
+        }
+      ],
+      "independent_checks": {
+        "records": 100000,
+        "chunks": 13,
+        "expected_sum": 4999950000,
+        "integer_error": 0
+      },
+      "excluded": [
+        "threaded or distributed scheduling",
+        "scheduler identifier in the stored result"
+      ]
+    }
+  ]
+}
