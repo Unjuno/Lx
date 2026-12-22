@@ -1,0 +1,95 @@
+{
+  "schema": "lx.local.named_poisson_evidence/v1",
+  "case": "poisson-fem",
+  "input": {
+    "upstream_legacy_git_commit": "eb36f74e482edd41fbb5911754a28160037a12a3",
+    "path": "recovery/linux-cpu/verify_engineering.py",
+    "lines": [
+      15,
+      34
+    ],
+    "public_fixed_source_git_blob": "bd5e07690a970d15d6015c79c34ecb0eeade05e0",
+    "grid_dofs": [
+      81,
+      289,
+      1089
+    ],
+    "p1_quadrature_order": 5,
+    "external_inputs": 0,
+    "output_sink_change_only": true
+  },
+  "dependency": {
+    "scikit_fem": "11.0.0",
+    "wheel_bytes": 165109,
+    "wheel_sha256": "cc9f2f2ab0f608f228a72f1eb53e0efb93c900991aad0ca355d9355b5034fe5f",
+    "wheel_source": "https://pypi.org/project/scikit-fem/11.0.0/",
+    "wheel_license": "BSD-3-Clause",
+    "directory_format": "LXDIR001",
+    "directory_files": 140,
+    "directory_bytes": 622740,
+    "directory_sha256": "32f2cb282e8bee724e52d3bb3eac206c9115cb4c4b2e14dbf89ec8febc7ad3a5",
+    "directory_storage_scope": "local immutable input; not transported to a Site"
+  },
+  "runtime": {
+    "scope": "local v71-compatible source runner; not the active Site",
+    "abi": "wasi_snapshot_preview1",
+    "python": "3.15.2",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "physical_wasi_executions": 1,
+    "normal_stop": true,
+    "fuel_used": 456726955,
+    "fuel_budget": 650000000,
+    "stderr_or_stdout_truncated": false,
+    "metered_wasm_sha256": "03ad477d68e5f332614cd18dd4441df701066f8087022bb28724051ffbf6a652",
+    "compact_python_zip_sha256": "b5f35e71fbd6c8284a66f80d9abf3e5a5d36a4e1ac8f550e2d36652411c395e1",
+    "named_project_bytes": 2079,
+    "named_project_sha256": "ec6f3875f042512ad38f865b0b618401fad82a983aeae24a6b70291535316aee"
+  },
+  "retention": {
+    "host_filesystem_record_count": 5,
+    "separate_local_reader_processes": 2,
+    "same_job_and_attempt": true,
+    "same_entire_saved_result": true,
+    "archive_reader_clock_advanced_synthetically": true,
+    "reruns_or_writes_during_readback": 0,
+    "actual_elapsed_retention_verified": false,
+    "hosted_storage_verified": false
+  },
+  "named_result": {
+    "name": "poisson-metrics",
+    "limit_bytes": 1800,
+    "file": "poisson-metrics.json",
+    "bytes": 660,
+    "sha256": "44160a5363f9c13e716a9f821a220abb5061dc98218472eee227519fc9991e89",
+    "equal_to_prior_stdout_payload": true
+  },
+  "independent_check": {
+    "reference": "exact-load tensor sine reference, plus original Linux record",
+    "grid_dofs": [
+      81,
+      289,
+      1089
+    ],
+    "l2_error": [
+      0.021133671333828423,
+      0.005377490066390053,
+      0.001350439671663724
+    ],
+    "error_reduction_ratios": [
+      3.9300251739963894,
+      3.9820290970607046
+    ],
+    "reference_nodal_points": 9,
+    "max_abs_l2_error_delta_vs_linux": 2.264e-16,
+    "max_abs_l2_error_delta_vs_independent_reference": 8.979e-7,
+    "max_abs_nodal_delta_vs_independent_reference": 7.506e-8,
+    "largest_relative_residual": 3.293e-14
+  },
+  "limitations": {
+    "deployment": false,
+    "site_r2": false,
+    "new_legacy_case_count": 0,
+    "portable_helper_cli_review_only": true
+  }
+}
