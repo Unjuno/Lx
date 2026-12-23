@@ -112,10 +112,14 @@ Later scoped receipts:
   A native reader checked all cells and an independent read on the mock R2
   path recovered the saved bytes. This is not the old `netCDF4.Dataset` API
   or a hosted job.
-- [SALib 1.5.1 serial Sobol](../legacy-salib-sobol/README.md): the separate
-  public WASI donor reproduced the old four indices over 2,048 evaluations
-  with three documented compatibility edits. The evidence does not establish
-  the deployed LX SciPy/QMC closure, hosted execution or stored-result recovery.
+- [`engineering/salib`](../legacy-salib-sobol/README.md): the existing
+  [separate public WASI evidence](../legacy-salib-sobol/public-wasi-evidence.json)
+  covers the original two uniform variables, seed 8, 512 base samples, and
+  no second-order terms. All four first- and total-order indices over 2,048
+  evaluations met the legacy `0.04` absolute criterion (maximum error
+  `2.243885e-5` from analytical ratios). SALib 1.5.1 retains the numerical
+  path with three documented compatibility edits. This is a README note,
+  not a machine-ledger join, deployed LX QMC, or stored-result recovery.
 
 Use the [shared native build preflight](NATIVE-PREFLIGHT.md) before a cold
 build. Do not change the pinned origin counts or hosted-evidence labels on the
@@ -161,10 +165,13 @@ basis of an import, diagnostic, alternate API, or mock-storage result.
   a mixed local runtime ran six genuine special-function tests; seven
   C/C++ inputs were generated but not target-compiled or linked. The 19
   ndimage source pins are an inventory, not a usable extension.
-- [Tree SHAP offline](../sklearn-161/FOREST.md) uses the scoped genuine
-  scikit-learn 1.6.1 and SHAP 0.47.2 APIs and reproduces the original
-  attribution fixture on 16 of the 24 query rows. The independent checker,
-  not the guest, runs without SHAP. This was an existing distinct local pair.
+- [`analysis/shap-tree`](../sklearn-161/FOREST.md): the existing local WASI
+  result uses genuine scikit-learn 1.6.1 and SHAP 0.47.2. Its
+  [saved terminal](../sklearn-161/forest-api/terminal.json) covers all 16
+  legacy explanation rows, with 48 finite contributions, maximum additivity
+  error `7.11e-15` (legacy limit `1e-8`), and top feature `0`. The eight
+  extra held-out rows were predictions only. This links prior local science;
+  no new run, CI result, named readback, or hosted v71 claim is added.
 - [Standalone HDBSCAN](../sklearn-161/hdbscan-job/terminal.json) already has
   saved local WASI evidence on the original seed-8 96×2 data: 3 clusters,
   no noise, ARI 1. Its genuine 0.8.40 precomputed/generic route is not the

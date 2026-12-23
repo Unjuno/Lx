@@ -2122,10 +2122,46 @@
         "scikit-learn": "1.6.1"
       },
       "primary_dependency_list_exhaustive": false,
-      "offline_workflow_evidence": [],
+      "offline_workflow_evidence": [
+        {
+          "kind": "same_fixed_inputs_and_public_api_target_version_real_wasi",
+          "main_commit": "30cf6fb154bb734a7587e5e155e3683c0fd720cc",
+          "sources": [
+            {
+              "path": "docs/lx-offline/sklearn-161/FOREST.md",
+              "git_blob_sha1": "68d39a2f73a13645d2f3623eaa6431c5e1449e4f"
+            },
+            {
+              "path": "docs/lx-offline/sklearn-161/forest-job.json",
+              "git_blob_sha1": "d8644f023000857d46d1d39c3ba825341f4ebe3f"
+            },
+            {
+              "path": "docs/lx-offline/sklearn-161/forest-project-check.json",
+              "git_blob_sha1": "8b855b5f9f4caa5f7e8778b7adc7e7427c06d30a"
+            },
+            {
+              "path": "docs/lx-offline/sklearn-161/forest-api/started.json",
+              "git_blob_sha1": "48787bf5f6c4cff27989e85728e633dc5dcbaba1"
+            },
+            {
+              "path": "docs/lx-offline/sklearn-161/forest-api/terminal.json",
+              "git_blob_sha1": "2d99ef2188de64d7df4f056e9b43b1b52ffca9ff"
+            },
+            {
+              "path": "docs/lx-offline/sklearn-161/verify_tree_api.py",
+              "git_blob_sha1": "b16b330812dfc6e4f6f8f05328528033012ceac9"
+            },
+            {
+              "path": "docs/lx-offline/sklearn-161/verify_forest_explain.py",
+              "git_blob_sha1": "50eee16e152213c7f0ca22b5c860a072e1bdb222"
+            }
+          ],
+          "notes": "Existing local WASI run of scikit-learn 1.6.1 RandomForestRegressor and SHAP 0.47.2 TreeExplainer with native shap._cext. Checks all 16 original explanation rows, 48 finite contributions, max additivity error 7.11e-15 (limit 1e-8), and top feature 0. Eight extra held-out predictions are not original explanation rows. No new execution, CI, hosted v71 or named-result readback."
+        }
+      ],
       "historical_hosted_evidence": [],
       "current_v71_hosted_evidence": null,
-      "join_state": "crosswalk_review_open"
+      "join_state": "partial_or_offline_link_reviewed"
     },
     {
       "profile": "analysis",
