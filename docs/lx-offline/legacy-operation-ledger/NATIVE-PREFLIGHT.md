@@ -37,3 +37,22 @@ used two logical CPUs, took 1,040.418 seconds and increased peak disk use by
 guests. The [failure analysis](https://github.com/Unjuno/Lx/blob/4a272da8da817bc0f0c324aad493726c3340e9d4/docs/lx-offline/scipy-highs-milp/COLD-PUBLIC.md#L49-L53)
 documents a configuration blocker. This is neither a successful build time
 nor a peak-memory measurement.
+
+## SciPy 1.15.3 special modules: local compile-only checkpoint
+
+A separate local WASI SDK 34 build targeted WASIp1 using CPython 3.13.18
+and NumPy 2.4.6 headers. The [upstream Special build recipe](https://github.com/scipy/scipy/blob/e29dcb65a2040f04819b426a04b60d44a8f69c04/scipy/special/meson.build#L53-L64)
+identified the original source roles. The generated `_ufuncs.c` (C17)
+and `_ufuncs_cxx.cpp` (C++17), plus six original C++ support files,
+compiled to relocatable WebAssembly objects. Independent object checks
+found both module initializers and verified scoped typed references.
+
+The combined link was held before invocation. Both generated objects
+contain a strong hidden `wrap_PyUFunc_getfperr` with the same function type
+but different object-local NumPy C API pointer storage. The `sf_error.cc`
+companion contains a direct call relocation to this symbol. A matching
+name and type do not establish the correct owner for one linked image;
+that ownership and the remaining link inputs still need verification.
+
+This checkpoint did not produce a combined linked module, demonstrate a
+SciPy import or numerical result, or add a verified hosted Sites result.
