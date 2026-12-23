@@ -199,3 +199,25 @@ basis of an import, diagnostic, alternate API, or mock-storage result.
   source before a comparison. Nine variants are refused; no candidate or
   old Python program is executed. Static matching is not proof of execution
   or semantic equivalence.
+
+## Observed hosted stock results for two original cases (2026-12-23 UTC)
+
+The existing owner-only LX stock route completed one genuine job for each
+case below. Two independent reads of each job's **same archived binary
+artifact** returned identical, complete contents; neither read
+started another execution. The checks applied to the original cases, not
+to a changed fixture or a new count of legacy cases. Elapsed is the server's
+recorded start-to-terminal interval, excluding queue time and result reads.
+
+| Original case and source | Independently checked result | Reported runtime and execution elapsed | Saved artifact |
+| --- | --- | --- | --- |
+| `base/sympy` ([L22](https://github.com/Unjuno/Lx/blob/eb36f74e482edd41fbb5911754a28160037a12a3/recovery/linux-cpu/verify_linux_cpu.py#L22)) | The exact integral of `x*x` over `[0,1]` is the reduced rational `1/3`. | CPython 3.15.2, SymPy 1.14.0; 8.642 s. | 122 bytes, two identical archived readbacks. |
+| `engineering/poisson-fem` ([L15–L37](https://github.com/Unjuno/Lx/blob/eb36f74e482edd41fbb5911754a28160037a12a3/recovery/linux-cpu/verify_engineering.py#L15-L37)) | Refinements 3/4/5 give 81/289/1,089 DOFs and 961 free rows on the finest mesh. The L2 errors are approximately `0.02113367`, `0.005377490` and `0.001350440`; ratios `3.930` and `3.982`, maximum free-row relative residual `3.293e-14`. The original limits passed. | CPython 3.15.2, NumPy 2.5.4, SciPy 1.18.1, scikit-fem 11.0.0; 8.314 s. | 429 bytes, two identical archived readbacks. |
+
+These are hosted stock observations for these two cases, separate from the
+earlier local WASI and CI-disk records. Poisson used SciPy 1.18.1, not the
+legacy SciPy 1.15.3 build. This text does not establish package-wide coverage,
+long-term retention, or admission to the fixed JSON snapshot. This summary
+omits private record identifiers and the validator's runtime/output digest
+pair. The JSON `current_v71_hosted_evidence` fields and the original 38+3
+case census are unchanged.
