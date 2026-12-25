@@ -5,7 +5,8 @@
   "stage": "compile-only",
   "entrypoints": [
     "verify.py",
-    "render_profile.py"
+    "render_profile.py",
+    "verify_cts_layout.py"
   ],
   "publicInputs": [
     {
@@ -154,7 +155,33 @@
     "registryEntries": 147,
     "ctsIndirectTrampolines": 27,
     "expectedRuntimeFiles": 72,
-    "notices": 4
+    "notices": 4,
+    "ctsTypeLayout": {
+      "ffi_type": {
+        "size": 12,
+        "align": 4,
+        "memberOffsets": [
+          0,
+          4,
+          6,
+          8
+        ]
+      },
+      "ffi_cif": {
+        "size": 28,
+        "align": 4,
+        "memberOffsets": [
+          0,
+          4,
+          8,
+          12,
+          16,
+          20,
+          21
+        ],
+        "argumentKindLength": 5
+      }
+    }
   },
   "limitations": [
     "No target-link or original-science PASS claim; current H5 base scientific runtime remains separately bound to exact solver and provider archive set.",
@@ -190,6 +217,7 @@
     "selectedDataVerifier": "SELECTED_DATA_GO means only 76 named data leaf SHA-256/Git checks, no import, link, scientific run or Site activation.",
     "actualPureSourcePrerequisiteRenderRoles": 11,
     "actualPureSourcePrerequisiteRenderOperations": 43,
-    "pureSourcePrerequisiteRender": "All eleven selected source/template roles were independently checked and the exact public pure render implementation reproduced their measured SHA-256 and Git blobs. This is not a complete source tree stage, a new configure, a native build or a scientific runtime."
+    "pureSourcePrerequisiteRender": "All eleven selected source/template roles were independently checked and the exact public pure render implementation reproduced their measured SHA-256 and Git blobs. This is not a complete source tree stage, a new configure, a native build or a scientific runtime.",
+    "ctsLayoutComparison": "The exact historical retained consumer DWARF and target Clang syntax-only record layout on the same private CTS header agreed in independent private technical checks. The read-only comparator verifies supplied exact header and dump layout only; it does not establish compiler provenance, new-object DWARF, linking or runtime behavior."
   }
 }

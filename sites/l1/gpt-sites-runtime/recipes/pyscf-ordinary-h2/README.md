@@ -65,6 +65,36 @@ The pure render function actually reproduced all eleven measured role byte seque
 
 See [source change record](PROFILE-CHANGES.md), [PySCF LICENSE](upstream-notices/PySCF-2.8.0/LICENSE), [PySCF NOTICE](upstream-notices/PySCF-2.8.0/NOTICE), and [libcint LICENSE](upstream-notices/libcint-6.1.1/LICENSE). These are exact fixed upstream public license/notice texts. Actual redistribution of modified source files and binaries still requires applicable prominent modification notices and all other dependency notices. No full upstream source, reconstructed source outputs or compiled artifacts are included here.
 
+## Compare the two CTS record layouts
+
+The optional read-only `verify_cts_layout.py` entrypoint checks the exact
+owner-supplied CTS header (2,677 bytes, SHA-256
+`d17e0c6145e699887ad303eee443413480c36ebf4a9541856884746c6387d144`) and a
+supplied Clang AST record-layout dump. It verifies both struct sizes,
+alignment, ordered member names, types and offsets, including the five-byte
+`argument_kind` array. No header bytes or captured dump are distributed here.
+
+Use the same WASI SDK 34 / clang-23 target profile as the compile-only recipe.
+For example, with your own local values for `SDK` and `CTS_HEADER`:
+
+```sh
+"$SDK/bin/clang" --target=wasm32-wasip1 \
+  --sysroot="$SDK/share/wasi-sysroot" --no-default-config \
+  -std=c17 -O2 -fvisibility=hidden -fno-openmp \
+  -I"$(dirname "$CTS_HEADER")" -fsyntax-only \
+  -Xclang -fdump-record-layouts-complete -x c "$CTS_HEADER" > cts-layout.txt
+python3 -IB verify_cts_layout.py --header "$CTS_HEADER" --layout-dump cts-layout.txt
+```
+
+The compiler command is syntax-only and emits no target object. The comparator
+does not launch Clang, execute guest code, or write its inputs. A GO means that
+the exact header pin and the two supplied layouts match the scoped expected
+WASIp1 definitions; the dump digest is returned, but its provenance is not
+authenticated by the comparator. The actual historical retained consumer
+DWARF and a new syntax-only target compiler diagnostic on the exact same
+header agreed in independently checked private evidence. This does not prove
+new-object DWARF (not emitted), actual replacement, link, import or behavior.
+
 ## Acceptance boundary
 
 Historical private runs independently verified compile-only native evidence for these candidate roles. The public validator and its deterministic synthetic tests are not scientific execution. A source or machine ABI GO is not a link, package import, runtime or original L18/L75 science PASS. Full fixed-base solver/archive closure, target linking, import-only checks, original scientific guest execution, notices/distribution review and live Site approval remain separate gates. Do not mark the formal ledger passed from this recipe or synthetic tests.
