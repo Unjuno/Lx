@@ -892,3 +892,39 @@ typed metadata only, no copied source or raw objects. Deterministic
 local fixtures and existing archive CI are separate from the prior
 actual compile; link, runtime import, SQL result, guest and Site remain
 unverified.
+
+### Arrow Python reader and benchmark candidates (20.0.0)
+
+The new source-pinned `python-reader-benchmark` group extends the existing
+115-role finite provider roster to 117 genuine stock candidate roles
+(33,257,201 bytes across the prior actual compile-only objects). Two
+previously compiled WASIp1 CXX17 Python-profile objects measured 881 bytes
+(benchmark) and 34,154 bytes (IPC), with 811 and 857 dependency entries
+respectively; both had zero warning and error lines. Their exact actual
+strong definitions, wires and physical CODE frames were independently
+decoded and independently read back from saved private version zero.
+
+Three distinct prior measured callable identities matched the new owners:
+Benchmark_PandasObjectIsNull, PyRecordBatchReader::Make and
+CastingRecordBatchReader::Make, each with one prior CODE function-index
+relocation. This records prior machine evidence, not execution of the
+referred-to opcode or final archive selection. The cumulative public recipe
+records 237 measured strong identities (231 with prior CODE function-index
+evidence, six other-only); the earlier 14 observed Acero definitions are
+separate and are not added again. The eight earlier independently measured
+weak Python definitions and their strong-only target HOLD remain unchanged.
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run arrow arrow_recipe.py -- plan-providers --group python-reader-benchmark
+```
+
+The metadata-only plan and explicit compile-providers action use the
+existing Python provider profile and locked inputs. As documented in the
+recipe README, the offline Linux x86-64 compiler host is distinct from
+the wasm32-wasip1 target. The target CPython/NumPy headers and other
+dependencies must be supplied from the named input roots; partial SDK
+provenance is not a complete toolchain reproducibility claim. No copied
+third-party source, raw object, private path, full link, COMDAT survival,
+Python import, original calculation, guest or Site is supplied. Local
+deterministic fixture results and existing archive CI remain separate
+from prior actual target evidence.

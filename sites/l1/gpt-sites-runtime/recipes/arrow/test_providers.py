@@ -16,12 +16,12 @@ class ProviderPlanTests(unittest.TestCase):
     def setUp(self):
         self.p = ar.load_provider_lock()
     def test_exact_roster(self):
-        self.assertEqual(len(self.p["roles"]), 115)
-        self.assertEqual(len(self.p["measuredExpectedOwner"]), 234)
-        self.assertEqual([g["count"] for g in self.p["groups"]], [6, 11, 9, 13, 10, 3, 1, 8, 6, 4, 10, 3, 3, 8, 1, 1, 5, 6, 2, 3, 2])
+        self.assertEqual(len(self.p["roles"]), 117)
+        self.assertEqual(len(self.p["measuredExpectedOwner"]), 237)
+        self.assertEqual([g["count"] for g in self.p["groups"]], [6, 11, 9, 13, 10, 3, 1, 8, 6, 4, 10, 3, 3, 8, 1, 1, 5, 6, 2, 3, 2, 2])
     def test_prior_wires(self):
         self.assertEqual(sum(any(v[:2] == [0, 0] for v in r.get("priorReferenceKinds", []))
-                             or r.get("priorReferenceClass") == [0, 0] for r in self.p["measuredExpectedOwner"]), 228)
+                             or r.get("priorReferenceClass") == [0, 0] for r in self.p["measuredExpectedOwner"]), 231)
         self.assertFalse(self.p["evidence"]["fullLink"])
         self.assertFalse(self.p["evidence"]["guest"])
     def test_group_select(self):
@@ -108,6 +108,43 @@ class ProviderPlanTests(unittest.TestCase):
         self.assertEqual(set(plan["flagsByProfile"]), {"dataset"})
         self.assertFalse(plan["priorStrongOnlyTargetHOLD"])
         self.assertFalse(plan["native"]); self.assertFalse(plan["link"]); self.assertFalse(plan["guest"])
+    def test_python_reader_benchmark_group(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(ar.main(["plan-providers", "--group", "python-reader-benchmark"]), 0)
+        plan = json.loads(out.getvalue())
+        self.assertEqual([r["path"] for r in plan["roles"]], [
+            "python/pyarrow/src/arrow/python/benchmark.cc",
+            "python/pyarrow/src/arrow/python/ipc.cc"])
+        self.assertEqual(set(plan["flagsByProfile"]), {"python"})
+        self.assertEqual(plan["flags"], ar.PYTHON_PROVIDER_FLAGS)
+        self.assertIn("-DARROW_PYTHON_EXPORTING", plan["flags"])
+        owners = plan["priorMeasuredOwners"]
+        expected = {
+            "_ZN5arrow2py24CastingRecordBatchReader4MakeENSt3__210shared_ptrINS_17RecordBatchReaderEEENS3_INS_6SchemaEEE": ("ipc.cc", [[127,127,127],[]]),
+            "_ZN5arrow2py19PyRecordBatchReader4MakeENSt3__210shared_ptrINS_6SchemaEEEP7_object": ("ipc.cc", [[127,127,127],[]]),
+            "_ZN5arrow2py9benchmark28Benchmark_PandasObjectIsNullEP7_object": ("benchmark.cc", [[127],[]]),
+        }
+        self.assertEqual(len(owners), 3)
+        self.assertEqual({r["symbol"]: (Path(r["source"]).name, r["wire"]) for r in owners}, expected)
+        self.assertTrue(all(r["priorReferenceKinds"] == [[0,0,1]] and
+                            r["priorRoleSymbolOccurrences"] == 1 for r in owners))
+        self.assertEqual(plan["priorMeasuredWeakCandidates"], [])
+        self.assertFalse(plan["priorStrongOnlyTargetHOLD"])
+        self.assertFalse(plan["native"]); self.assertFalse(plan["link"]); self.assertFalse(plan["guest"]); self.assertFalse(plan["site"])
+
+    def test_reader_benchmark_keeps_earlier_weak_hold(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(ar.main(["plan-providers", "--group", "python-reader-benchmark",
+                                      "--group", "python-helper-residual"]), 0)
+        plan = json.loads(out.getvalue())
+        self.assertEqual(len(plan["roles"]), 5)
+        self.assertEqual(len(plan["priorMeasuredOwners"]), 46)
+        self.assertEqual(len(plan["priorMeasuredWeakCandidates"]), 8)
+        self.assertTrue(plan["priorStrongOnlyTargetHOLD"])
+        self.assertTrue(all(r["actualFlags"] == 5 for r in plan["priorMeasuredWeakCandidates"]))
+        self.assertFalse(plan["link"]); self.assertFalse(plan["guest"])
     def test_explicit_compile_selection(self):
         with self.assertRaises(ValueError):
             ar.selected_provider_roles(self.p, [], [], require_explicit=True)
