@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""DuckDB 1.3.0 five representative WASIp1 candidate roles: plan, overlay, compile.
+"""DuckDB 1.3.0 finite WASIp1 candidate groups: representative five and Python binding four.
 No download, source import, link, guest, runtime distribution or Site activation.
 """
 import argparse, ctypes, hashlib, json, os, resource, shlex, signal, stat, subprocess, time
 from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
-LOCK_PIN=[57940,"39b38cf9f3f8619e8dc75975676bd7a6353520ccbe253fb860a5d0856ac1753f"]
+LOCK_PIN=[62097,"3a89951e0e32b903b22f6c07bc867a9f34767fec0cad278485bf02c6806352b8"]
 D=os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW
 F=os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK
 W=os.O_RDWR|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW
@@ -34,6 +34,8 @@ def read_named(p,expected=None,cap=96*1024*1024):
 def load_lock():
     b,_=read_named(HERE/"target-candidate.lock.json",LOCK_PIN,100000)
     L=json.loads(b);need(L["schema"]=="lx.duckdb130.wasip1-compile-candidate/v1" and L["target"]=="wasm32-wasip1","exact target lock")
+    paths=[x["path"] for x in L["bindingRoles"]];need(len(paths)==len(set(paths))==4 and set(paths).isdisjoint(x["path"] for x in L["roles"]),"distinct binding roles")
+    need(len(L["bindingOwnerCandidates"])==8 and all(x["source"] in paths for x in L["bindingOwnerCandidates"]),"binding owner candidate scope")
     notice,_=read_named(HERE/L["license"]["name"],L["license"]["pin"],4096)
     need(git(notice)==L["license"]["git"],"original MIT notice mismatch")
     return L
@@ -43,7 +45,8 @@ def stage_receipt(stage,L):
     rows={safe(x["path"]):[x["bytes"],x["sha256"]] for x in r["files"]}
     need(len(rows)==len(r["files"])==L["sourceStageFiles"] and sum(x[0] for x in rows.values())==L["sourceStageBytes"],"exact stage roster")
     roles=r["roles"];need(roles["includeDirectories"]==L["includeDirs"] and len(roles["listedNativeSources"])==354 and len(roles["pythonBindingSources"])==37,"exact published stock roster")
-    for row in L["roles"]:need(rows[row["path"]]==row["pin"] and row["path"] in roles["listedNativeSources"]+roles["pythonBindingSources"],"exact selected role")
+    source_git={x["path"]:x["gitBlob"] for x in r["files"]}
+    for row in L["roles"]+L["bindingRoles"]:need(rows[row["path"]]==row["pin"] and source_git[row["path"]]==row["git"] and row["path"] in roles["listedNativeSources"]+roles["pythonBindingSources"],"exact selected role")
     return rows
 def corrected_scheduler(stock,spec):
     need(pin(stock)==spec["oldPin"] and git(stock)==spec["oldGit"],"exact stock scheduler source")
@@ -93,6 +96,8 @@ def overlay(stage,out,L):
 def plan(L):
     return {"GO":True,"stage":"compile-plan-only","target":L["target"],"roles":[x["path"] for x in L["roles"]],"flags":L["flags"],
             "includeDirectories":L["includeDirs"],"schedulerVariant":L["scheduler"]["span"],"sdkScope":L["sdk"]["scope"],"native":False,"link":False,"guest":False}
+def plan_bindings(L):
+    return {"GO":True,"stage":"binding-compile-plan-only","target":L["target"],"roles":[x["path"] for x in L["bindingRoles"]],"sourcePins":L["bindingRoles"],"flags":L["flags"],"includeDirectories":L["includeDirs"],"priorMeasuredReferences":L["bindingOwnerCandidates"],"sdkScope":L["sdk"]["scope"],"native":False,"link":False,"guest":False,"site":False}
 def tool_policy():
     for k,v in ((resource.RLIMIT_AS,4294967296),(resource.RLIMIT_CPU,180),(resource.RLIMIT_FSIZE,134217728),(resource.RLIMIT_CORE,0)):
         lo,hi=resource.getrlimit(k);n=min([v]+[x for x in (lo,hi) if x!=resource.RLIM_INFINITY]);resource.setrlimit(k,(n,n))
@@ -128,11 +133,14 @@ def run_child(argv,fd,label,cwd,env,wall):
             for f in logs:os.fsync(f);os.close(f)
         finally:signal.pthread_sigmask(signal.SIG_SETMASK,mask)
     return {"child":p.returncode,"timed":timed}
-def compile_roles(stage,sdk,cp,pybind,out,L):
+def compile_roles(stage,sdk,cp,pybind,out,L,bindings=False):
     need(os.uname().machine=="x86_64" and os.uname().sysname=="Linux","candidate compiler host Linux x86_64")
-    rows=stage_receipt(stage,L);inputs={}
+    rows=stage_receipt(stage,L);inputs={};selected=L["bindingRoles"] if bindings else L["roles"]
+    selected_git={r["path"]:r["git"] for r in selected}
     for n,p in rows.items():
-        _,w=read_named(stage/n,p);inputs[str(stage/n)]=("duckdb-source",n,w,p)
+        b,w=read_named(stage/n,p)
+        if n in selected_git:need(git(b)==selected_git[n],"exact selected stock source Git")
+        inputs[str(stage/n)]=("duckdb-source",n,w,p)
     for n,p in L["cpython"]["files"]:
         _,w=read_named(cp/safe(n),p,2000000);inputs[str(cp/n)]=("CPython-target-header",n,w,p)
     for n,p,g in L["pybind11"]["files"]:
@@ -145,15 +153,17 @@ def compile_roles(stage,sdk,cp,pybind,out,L):
     for s in previous:signal.signal(s,sig)
     try:
         for n in ("work","tmp"):os.mkdir(n,0o700,dir_fd=fd)
-        variant=out/"overlay";overlay(stage,variant,L)
-        for n,p in ((L["umbrella"]["path"],L["umbrella"]["pin"]),(L["scheduler"]["path"],L["scheduler"]["newPin"])):
-            _,w=read_named(variant/n,p,100000);inputs[str(variant/n)]=("scheduler-variant",n,w,p)
+        variant=out/"overlay"
+        if not bindings:
+            overlay(stage,variant,L)
+            for n,p in ((L["umbrella"]["path"],L["umbrella"]["pin"]),(L["scheduler"]["path"],L["scheduler"]["newPin"])):
+                _,w=read_named(variant/n,p,100000);inputs[str(variant/n)]=("scheduler-variant",n,w,p)
         env={"PATH":"/usr/bin:/bin","LANG":"C","LC_ALL":"C","TZ":"UTC","HOME":str(out),"TMPDIR":str(out/"tmp")}
         ver=run_child([str(sdk/"bin/clang++"),"--version"],fd,"compiler-version",str(out/"work"),env,10)
         vb,_=read_named(out/"compiler-version.stdout",cap=65536)
         need(ver["child"]==0 and not ver["timed"] and b"clang version" in vb and b"23.1.0-wasi-sdk" in vb,"actual compiler candidate version mismatch")
-        for role in L["roles"]:
-            n=role["path"];source=(variant if n==L["umbrella"]["path"] else stage)/n;label=n.replace("/","__")+".obj";target=out/label;dep=out/(label+".d")
+        for role in selected:
+            n=role["path"];source=(variant if not bindings and n==L["umbrella"]["path"] else stage)/n;label=n.replace("/","__")+".obj";target=out/label;dep=out/(label+".d")
             arg=[str(sdk/"bin/clang++"),"--target=wasm32-wasip1","--sysroot="+str(sdk/"share/wasi-sysroot"),*L["flags"],*["-I"+str(stage/p) for p in L["includeDirs"]],"-I"+str(cp),"-I"+str(pybind/"include"),"-o",str(target),"-c",str(source),"-MD","-MF",str(dep),"-MT",str(target)]
             item={"role":n,"GO":False}
             try:
@@ -176,25 +186,26 @@ def compile_roles(stage,sdk,cp,pybind,out,L):
                     item.update({"GO":True,"object":pin(ob),"dependencyCount":len(dr),"dependencies":dr})
             except (OSError,ValueError,subprocess.SubprocessError) as exc:item["error"]=type(exc).__name__
             reports.append(item)
-        result={"GO":len(reports)==5 and all(r["GO"] for r in reports),"stage":"candidate-compile-only","roles":reports,"sdkScope":L["sdk"]["scope"],"link":False,"guest":False,"site":False}
+        result={"GO":len(reports)==len(selected) and all(r["GO"] for r in reports),"stage":"binding-candidate-compile-only" if bindings else "candidate-compile-only","roles":reports,"sdkScope":L["sdk"]["scope"],"link":False,"guest":False,"site":False}
         put(fd,"receipt.json",json.dumps(result,sort_keys=True,separators=(",",":")).encode()+b"\n")
         return result
     finally:
         for s,h in previous.items():signal.signal(s,h)
         os.umask(oldmask);os.close(fd)
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("action",choices=["plan","overlay","compile"]);p.add_argument("--stage");p.add_argument("--output");p.add_argument("--sdk");p.add_argument("--cp-headers");p.add_argument("--pybind");a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("action",choices=["plan","overlay","compile","plan-bindings","compile-bindings"]);p.add_argument("--stage");p.add_argument("--output");p.add_argument("--sdk");p.add_argument("--cp-headers");p.add_argument("--pybind");a=p.parse_args()
     os.umask(0o077)
     try:
         L=load_lock()
         if a.action=="plan":r=plan(L)
+        elif a.action=="plan-bindings":r=plan_bindings(L)
         else:
             need(a.stage and a.output,"explicit local stage and fresh output required");stage=Path(a.stage).resolve(strict=True);out=Path(a.output).absolute()
             if a.action=="overlay":r=overlay(stage,out,L)
             else:
                 need(a.sdk and a.cp_headers and a.pybind,"explicit local SDK and header roots required")
-                r=compile_roles(stage,Path(a.sdk).resolve(strict=True),Path(a.cp_headers).resolve(strict=True),Path(a.pybind).resolve(strict=True),out,L)
-        print(json.dumps({k:v for k,v in r.items() if k!="roles" or a.action=="plan"},sort_keys=True,separators=(",",":")))
+                r=compile_roles(stage,Path(a.sdk).resolve(strict=True),Path(a.cp_headers).resolve(strict=True),Path(a.pybind).resolve(strict=True),out,L,bindings=(a.action=="compile-bindings"))
+        print(json.dumps({k:v for k,v in r.items() if k!="roles" or a.action in ("plan","plan-bindings")},sort_keys=True,separators=(",",":")))
         return 0 if r["GO"] else 2
     except (OSError,ValueError,KeyError,InterruptedError,subprocess.SubprocessError) as e:
         print(json.dumps({"GO":False,"stage":a.action,"error":type(e).__name__,"link":False,"guest":False}));return 2

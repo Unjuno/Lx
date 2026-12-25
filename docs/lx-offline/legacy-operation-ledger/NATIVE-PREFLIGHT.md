@@ -341,3 +341,27 @@ target. The recipe records compile-only outputs, not a second machine-symbol
 verification or cold full build. No source/binary archive distribution,
 package import, original L19 run or hosted Site activation is claimed.
 Deterministic local tests remain separate from existing archive-readback CI.
+
+### DuckDB Python binding provider candidates (1.3.0)
+
+The four additional stock binding translation units are distinct from the five
+representative candidates. Prior genuine compile-only evidence covers 4 objects
+(2,903,130 bytes) and eight unique strong typed owner matches for measured direct
+callable references. The result Fetchall definition is a separate source-route
+candidate, not a prior direct reference. The original five-role scheduler result
+and its corrective guard evidence remain separate.
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run duckdb target_candidate.py -- plan-bindings
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run duckdb target_candidate.py -- \
+  compile-bindings --stage /absolute/source-stage --sdk /absolute/wasi-sdk \
+  --cp-headers /absolute/python3.13-header-dir --pybind /absolute/pybind11-root \
+  --output /absolute/new-private-binding-output
+```
+
+The explicit binding group uses the same exact source-stage and candidate header
+pins, flags and child-local offline policy, without the scheduler overlay. The
+SDK provenance outside fixed anchors remains incomplete. The CLI does not itself
+independently decode new machine symbols or prove link closure, Python import,
+SQL execution, the original L19 result or Site activation. Deterministic recipe
+tests and prior native evidence remain distinct from existing archive-readback CI.
