@@ -386,3 +386,33 @@ pin and checks the supplied dump layout, returning its digest, not compiler
 provenance. Actual private evidence and deterministic fixture tests are separate.
 No private header/dump bytes, new-object DWARF, actual replacement, link, import,
 original science, full distribution or hosted Site activation is claimed.
+
+### Polars exact candidate cache and staticlib unit graph (1.30.0)
+
+The offline target-preflight recipe now exposes separate read-only cache and
+unit-graph verification. The 275 exact candidate registry archives were actually
+acquired and independently checked: 26,091,419 compressed bytes, 151,023,616
+expanded bytes and 13,644 logical members. The private diagnostic lock has 440
+package records versus 544 in the unchanged published lock, with no new
+identities. Neither the private lock nor cache is published.
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run polars verify-target-preflight.py -- \
+  cache --cache-dir /absolute/exact-candidate-crates
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run polars verify-target-preflight.py -- \
+  unit-graph --graph /absolute/captured-unit-graph.json --alternate-lock /absolute/candidate/Cargo.lock \
+  --workspace /absolute/polars-workspace --cargo-home /absolute/cargo-home
+```
+
+A genuine fixed-nightly offline staticlib unit-graph diagnostic (not a build)
+produced 248 reachable units and 582 edges: 166 target/82 host units,
+207 planned build/41 planned custom-build units, and 134 registry/5 fixed Git/19
+local active package identities. The portable semantic verifier matched the
+actual independently captured graph and candidate lock; the published lock
+check is a distinct optional input. The previously measured cache input proof
+is distinct from the new synthetic tests. No build script or source compilation
+occurred. The measured release profile still declares panic unwind while target
+metadata indicates panic abort; reconcile and recheck before an actual build.
+Static provider closure, PyInit, registry, strict link, original L19 execution
+and Site activation remain separate HOLD gates. No raw cache, private graph,
+lock or path is included in the recipe.
