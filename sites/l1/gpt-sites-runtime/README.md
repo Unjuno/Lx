@@ -8,16 +8,19 @@ For current WASIp1 migration candidates, see the [portable recipes and local ver
 
 ## Fixed-profile source-only components
 
-The `server-addons/server/wasi/fixed-profile/` directory provides two independently authored portable ESM components for fixed-profile host callers. These are reviewed source dependencies, not a new registered Site, a new visitor API, or a substitute for the exact private runtime material below.
+The `server-addons/server/wasi/fixed-profile/` directory provides three independently authored portable ESM components for fixed-profile host callers. These are reviewed source dependencies, not a new registered Site, a new visitor API, or a substitute for the exact private runtime material below.
 
 - `rights-grant.mjs`: validates bounded unsigned 64-bit requested, parent and permitted masks. Strict mode is the default; an explicit attenuation mode preserves an already-audited caller's intersection-only behavior. It grants no path, descriptor, or network rights by itself. Separate private L15 and L211 host source derivatives use this helper at their existing permission calculation call sites and have generated policy/parity evidence; no original guest was executed by those derivatives. Package-relative private source layouts resolve all 11 fixed direct worker import targets (five L15, six L211) in an independent unlinked static-parser observation; author and independent current generated profile tests passed with read permission limited to the fresh source layout (16 L15, 25 L211 each). This does not establish full transitive runtime closure, build readiness or deployment.
 - `retained-receipt.mjs`: validates the bounded successful raw result response, decoded duplicate keys, exact expected request/context when supplied, profile-provided terminal/metric/outcome policy, receipt and payload digests, and artifact bounds/bytes/digests. The retained receipt digest is the existing JavaScript parsed-value serialization in insertion order, not a hash of arbitrary raw HTTP bytes or exact decimal lexical representation. A self-hash-only initial lookup and an already-parsed compatibility object are not evidence of a trusted same expected receipt. Immediate post-finish verification is not an independently authenticated subsequent session. Actual private L70/L77 client/page source derivatives invoke this helper on the raw GET result path; the prior fixed begin/finish routes are unchanged. Mocked route/client tests are not a live result, visitor identity proof, or scientific acceptance.
+
+- `virtual-console-filestat64.mjs`: a pure WASIp1 virtual character-device metadata encoder. A valid successful provider result produces a fresh zero-initialized 64-byte little-endian filestat record, with the file type at byte 16, 64-bit size fixed to zero, and separate timestamp offsets 40, 48 and 56. A supported nonzero errno is forwarded without a record; malformed input returns invalid-argument errno without partial bytes. It grants no rights and performs no host descriptor, guest-memory, filesystem or network operation. Existing caller-side protected descriptor identity, destination bounds and post-call memory/object checks remain mandatory. The independently authored helper is used unchanged at the protected-console metadata call sites in separately held L211 and L63 fixed-profile host source derivatives, with generated independent host-policy verification. This public source addition does not include or activate those private callers or establish a new Site/guest result.
 
 From the repository root, run these source-only local tests:
 
 ```sh
 node --test --test-isolation=none sites/l1/gpt-sites-runtime/tests/fixed-profile-rights-grant.test.mjs
 node --test --test-isolation=none sites/l1/gpt-sites-runtime/tests/fixed-profile-retained-receipt.test.mjs
+node --test --test-isolation=none sites/l1/gpt-sites-runtime/tests/fixed-profile-virtual-console-filestat64.test.mjs
 python3 -I -B sites/l1/gpt-sites-runtime/tests/test_source_overlay.py
 python3 -I -B docs/lx-offline/legacy-operation-ledger/validate_stage_checklist.py
 python3 -I -B docs/lx-offline/legacy-operation-ledger/test_stage_checklist_v4.py

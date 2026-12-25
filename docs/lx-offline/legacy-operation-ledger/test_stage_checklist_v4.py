@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Actual V4 document smoke and synthetic mutation tests, no guest/network."""
+"""Actual V5 document smoke and synthetic mutation tests, no guest/network."""
 import copy
 import importlib.util
 import json
@@ -56,7 +56,21 @@ cases=[
  ("private marker",lambda d:row(d).__setitem__("next","/workspace/secret"),"private marker"),
  ("control removed",lambda d:d["controls"].pop(),"control roster"),
  ("release not verified",lambda d:d["current_site_release"].__setitem__("state","unknown"),"case deployed without release evidence"),
- ("provider ID marker",lambda d:row(d).__setitem__("next","appgprj_synthetic_only"),"private marker")
+ ("provider ID marker",lambda d:row(d).__setitem__("next","appgprj_synthetic_only"),"private marker"),
+    ("local classifier forged",lambda d:row(d,"base/wavelets")["local_evidence"].__setitem__("classification","original_numerical_science_pass"),"local classification"),
+    ("assertion numeric result fabricated",lambda d:row(d,"base/wavelets")["local_evidence"].__setitem__("numeric_evidence_scope","same_attempt_independent_numeric"),"local numerical evidence"),
+    ("semantic wrapper identity fabricated",lambda d:row(d,"engineering/gmpy2")["local_evidence"].__setitem__("historical_submitted_wrapper_identity",True),"local wrapper identity"),
+    ("preflight null upgraded to measured start",lambda d:row(d,"engineering/portable-fem")["local_evidence"]["attempts"][0].__setitem__("receipt_start_observed",True),"local fixed preflight exclusion"),
+    ("preflight branch proof removed",lambda d:row(d,"engineering/portable-fem")["local_evidence"]["attempts"][0].__setitem__("independent_fixed_branch_excludes_start",False),"local fixed preflight exclusion"),
+    ("observer counted as guest",lambda d:row(d,"engineering/portable-fem")["local_evidence"]["attempts"][-1].__setitem__("receipt_start_observed",True),"local observer was not a guest"),
+    ("prior metadata relabelled new evidence",lambda d:row(d,"engineering/statsmodels")["local_evidence"].__setitem__("origin","same_attempt_independent"),"local evidence origin"),
+    ("missing local attempt history",lambda d:row(d,"base/wavelets")["local_evidence"].__setitem__("attempts",[]),"local attempt history"),
+    ("missing local evidence case",lambda d:row(d,"engineering/gmpy2").pop("local_evidence"),"local evidence roster"),
+    ("unscoped extra local evidence case",lambda d:row(d,"engineering/control").__setitem__("local_evidence",copy.deepcopy(row(d,"base/wavelets")["local_evidence"])),"local evidence roster"),
+    ("wrong snapshot parent",lambda d:d.__setitem__("snapshot_parent_commit","0"*40),"snapshot parent"),
+    ("archived reviewer invented",lambda d:row(d,"base/cvxpy-osqp")["local_evidence"].__setitem__("origin","same_attempt_independent"),"local evidence origin"),
+    ("protocol history removed",lambda d:row(d,"engineering/portable-fem")["local_evidence"]["attempts"].pop(0),"local exact stage history"),
+
 ]
 passed=[reject(*case) for case in cases]
 def reject_human(name,changed,expected):
@@ -72,6 +86,8 @@ passed.append(reject_human("human actual cell contradiction",human.replace(line,
 passed.append(reject_human("human fixture line contradiction",human.replace(line,line.replace("| 70 |","| 71 |",1),1),"human table cell contradicts machine"))
 passed.append(reject_human("human current summary contradiction",human.replace("Current v73 admitted formal PASS: **0/38**","Current v73 admitted formal PASS: **1/38**",1),"human current summary"))
 passed.append(reject_human("human historical summary contradiction",human.replace("Historical owner-reported formal PASS: **4/38 (10.53%)**","Historical owner-reported formal PASS: **5/38 (13.16%)**",1),"human historical summary"))
+local_line=next(l for l in human.splitlines() if l.startswith("- Local evidence `base/wavelets`"))
+passed.append(reject_human("human local evidence contradiction",human.replace(local_line,local_line.replace("Original assertion PASS","Original numerical science PASS",1),1),"human local evidence contradiction"))
 # Genuine synthetic future success is counted only after separate same-ID evidence;
 # this is not evidence of any actual Site result.
 x=copy.deepcopy(doc);cc=c(x);cc["actual_original"].update(state="reported_verified_scoped",started=True,science_pass=True);cc["independent_same_id"].update(state="reported_verified_scoped",same_id_verified=True)

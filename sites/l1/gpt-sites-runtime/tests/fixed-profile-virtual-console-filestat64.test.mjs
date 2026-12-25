@@ -1,0 +1,27 @@
+// Generated-only tests for the portable helper; no profile or guest execution.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {virtualConsoleFilestat64} from '../server-addons/server/wasi/fixed-profile/virtual-console-filestat64.mjs';
+const ck=(b,m='assert')=>assert.ok(b,m);
+const base=()=>({ret:0,filestat:{dev:0n,ino:0n,filetype:2,nlink:0n,size:0n,atim:0n,mtim:0n,ctim:0n}});
+const copy=(o,k,v)=>({...o,filestat:{...o.filestat,[k]:v}});
+const go=o=>{const r=virtualConsoleFilestat64(o);ck(r.errno===0&&r.bytes instanceof Uint8Array&&r.bytes.length===64);return r.bytes};
+const bad=(o,e=28)=>{const r=virtualConsoleFilestat64(o);ck(r.errno===e&&r.bytes===null)};
+const eq=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
+const manual=o=>{const s=o.filestat,b=new Uint8Array(64);for(const [p,k] of [[0,'dev'],[8,'ino'],[24,'nlink'],[32,'size'],[40,'atim'],[48,'mtim'],[56,'ctim']])for(let j=0;j<8;j++)b[p+j]=Number((s[k]>>BigInt(8*j))&255n);b[16]=2;return b};
+test('zero virtual struct exact 64 with padding',()=>{const o=base(),b=go(o);ck(eq(b,manual(o))&&b.every((v,i)=>v===(i===16?2:0)))});
+test('nonzero full little endian all u64 fields',()=>{const o=base();Object.assign(o.filestat,{dev:0x1122334455667788n,ino:0x8877665544332211n,nlink:0x0102030405060708n,atim:0x1020304050607080n,mtim:0x90a0b0c0d0e0f000n,ctim:0x0123456789abcdefn});const b=go(o);ck(eq(b,manual(o))&&b[56]===0xef&&b[63]===1&&b[40]===0x80&&b[48]===0)});
+test('maximum u64 all virtual fields except fixed size',()=>{const o=base();for(const k of ['dev','ino','nlink','atim','mtim','ctim'])o.filestat[k]=0xffffffffffffffffn;ck(eq(go(o),manual(o)))});
+test('valid nonzero errno forwarded no struct',()=>{for(let e=1;e<=76;e++)bad({ret:e},e)});
+test('malformed whole result guard',()=>{for(const x of [null,undefined,42,false,'x',Symbol('x')])bad(x)});
+test('malformed errno guard',()=>{for(const x of [undefined,null,'0',-1,77,1.5,NaN,Infinity,0n])bad({ret:x,filestat:base().filestat})});
+test('missing stat guard',()=>{for(const x of [null,undefined,{},42])bad({ret:0,filestat:x})});
+test('nonvirtual filetype rejected',()=>{for(const x of [0,1,3,4,5,6,7,'2',2n])bad(copy(base(),'filetype',x))});
+test('size fixed to zero bigint',()=>{for(const x of [1n,-1n,0,undefined,2n**64n])bad(copy(base(),'size',x))});
+test('negative or overflowing integer fields rejected',()=>{for(const k of ['dev','ino','nlink','atim','mtim','ctim'])for(const x of [-1n,2n**64n])bad(copy(base(),k,x))});
+test('non-bigint field values rejected',()=>{for(const k of ['dev','ino','nlink','atim','mtim','ctim'])for(const x of [0,undefined,null,'0',true])bad(copy(base(),k,x))});
+test('separate calls produce nonaliased bytes',()=>{const o=base(),a=go(o),b=go(o);a[63]=255;ck(b[63]===0&&a.buffer!==b.buffer)});
+test('no input mutation or required mutation',()=>{const o=base();Object.freeze(o.filestat);Object.freeze(o);ck(eq(go(o),manual(o))&&o.filestat.ctim===0n)});
+test('failure cannot expose partial bytes',()=>{const o=copy(base(),'ctim',-1n);bad(o);ck(o.filestat.ctim===-1n)});
+test('throw not converted into successful errno',()=>{const marker=new Error('synthetic marker');let caught;try{virtualConsoleFilestat64({get ret(){throw marker}})}catch(e){caught=e}ck(caught===marker)});
+test('no actual transport or old scientific payload',()=>{const r=virtualConsoleFilestat64(base());ck(Object.keys(r).join(',')==='errno,bytes'&&r.bytes.length===64)});

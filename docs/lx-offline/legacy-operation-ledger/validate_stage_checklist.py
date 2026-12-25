@@ -45,9 +45,58 @@ def state_gate(gate, states, additional=()):
     require(gate["state"] in states and type(gate["scope"]) is str and bool(gate["scope"].strip()), "gate state/scope")
 def tristate(x):
     return x is None or type(x) is bool
+LOCAL_CASES = {"base/cvxpy-osqp":"prior_archived_original_pass","base/wavelets":"original_assertion_pass","engineering/gmpy2":"semantic_new_wrapper_pass","engineering/statsmodels":"prior_reported_original_pass","engineering/portable-fem":"original_numerical_science_pass"}
+LOCAL_STAGE_RESULTS = {"base/cvxpy-osqp":[["prior_reported_local_guest","numerical_pass"]],"base/wavelets":[["local_guest","science_hold"],["local_guest","assertion_pass"]],"engineering/gmpy2":[["local_guest","semantic_pass"]],"engineering/statsmodels":[["prior_reported_local_guest","numerical_pass"]],"engineering/portable-fem":[["preflight_protocol","not_run"],["local_guest","candidate_only"],["same_result_observer","science_hold"],["same_result_observer","numerical_pass"]]}
+LOCAL_CLASS = {
+    "original_assertion_pass": ("same_attempt_independent", "assertion_pass", "assertion_marker_only", "Original assertion PASS"),
+    "semantic_new_wrapper_pass": ("same_attempt_independent", "semantic_pass", "same_attempt_independent_numeric", "New-wrapper semantic PASS"),
+    "original_numerical_science_pass": ("same_attempt_independent", "numerical_pass", "same_attempt_independent_numeric", "Original numerical science PASS"),
+    "prior_reported_original_pass": ("prior_owner_index_reported_independent", "numerical_pass", "prior_owner_index_reports_independent_numeric", "Prior independently reported original PASS"),
+    "prior_archived_original_pass": ("prior_archive_selected_projection_independent", "numerical_pass", "archived_receipt_fields_independently_projected", "Prior archived original PASS"),
+}
+LOCAL_ORIGIN_LABEL = {
+    "same_attempt_independent": "same-attempt independent local evidence",
+    "prior_owner_index_reported_independent": "pre-existing owner index reports independent local evidence; no new execution",
+    "prior_archive_selected_projection_independent": "prior archived receipt and current independent selected projection; historical reviewer unknown; no new execution",
+}
+LOCAL_ATTEMPT_STAGES = {"local_guest", "preflight_protocol", "same_result_observer", "prior_reported_local_guest"}
+def local_line(ident, e):
+    return "- Local evidence `" + ident + "`: **" + LOCAL_CLASS[e["classification"]][3] + "** (" + LOCAL_ORIGIN_LABEL[e["origin"]] + "); " + e["scope"]
+def check_local_evidence(ident, e):
+    require(type(e) is dict and set(e) == {"classification","origin","historical_submitted_wrapper_identity","numeric_evidence_scope","scope","attempts"}, "local evidence shape")
+    require(e["classification"] == LOCAL_CASES[ident] and e["classification"] in LOCAL_CLASS, "local classification")
+    origin, result, numeric, _ = LOCAL_CLASS[e["classification"]]
+    require(e["origin"] == origin, "local evidence origin")
+    require(type(e["numeric_evidence_scope"]) is str and e["numeric_evidence_scope"] == numeric, "local numerical evidence")
+    require(e["historical_submitted_wrapper_identity"] is (False if e["classification"]=="semantic_new_wrapper_pass" else None), "local wrapper identity")
+    require(type(e["scope"]) is str and bool(e["scope"].strip()), "local evidence scope")
+    attempts=e["attempts"]
+    require(type(attempts) is list and 1<=len(attempts)<=16, "local attempt history")
+    for a in attempts:
+        require(type(a) is dict and set(a)=={"stage","receipt_start_observed","independent_fixed_branch_excludes_start","result","scope"}, "local attempt shape")
+        stage=a["stage"];start=a["receipt_start_observed"];excluded=a["independent_fixed_branch_excludes_start"]
+        require(stage in LOCAL_ATTEMPT_STAGES and tristate(start) and type(excluded) is bool and type(a["scope"]) is str and bool(a["scope"].strip()), "local attempt types")
+        if stage=="preflight_protocol":
+            require(start is None and excluded is True and a["result"]=="not_run", "local fixed preflight exclusion")
+        elif stage=="same_result_observer":
+            require(start is None and excluded is False and a["result"] in {"science_hold","numerical_pass"}, "local observer was not a guest")
+        elif stage=="prior_reported_local_guest":
+            require(start is True and excluded is False and a["result"]=="numerical_pass", "local prior guest evidence")
+        else:
+            require(start is True and excluded is False and a["result"] in {"science_hold","candidate_only","assertion_pass","semantic_pass","numerical_pass"}, "local actual guest evidence")
+    stages=[a["stage"] for a in attempts]
+    if origin in {"prior_owner_index_reported_independent","prior_archive_selected_projection_independent"}:
+        require(stages==["prior_reported_local_guest"], "local prior evidence is not a new guest")
+    else:
+        require("local_guest" in stages and "prior_reported_local_guest" not in stages, "local actual evidence")
+    require([[a["stage"],a["result"]] for a in attempts]==LOCAL_STAGE_RESULTS[ident], "local exact stage history")
+    require(attempts[-1]["result"]==result, "local final disposition")
+    return local_line(ident,e)
 def validate(ledger, previous, doc, human):
     require(previous.get("schema") == "lx.original38.stage-checklist/v1", "previous schema")
     require(doc.get("schema") == "lx.original38.stage-checklist/v2", "current schema")
+    require(type(doc.get("snapshot_version")) is int and doc["snapshot_version"]==5, "snapshot version")
+    require(doc.get("snapshot_parent_commit")=="72f4f8fda7991a7f028e0b173e8fbc035b62dcb2", "snapshot parent")
     require(doc["active_site_version"] == 73 and type(doc["active_site_version"]) is int, "active version")
     require(doc["states"] == previous["states"], "state vocabulary changed")
     states = set(doc["states"])
@@ -69,6 +118,8 @@ def validate(ledger, previous, doc, human):
     human_rows=[[c.strip() for c in line.strip().strip("|").split("|")] for line in human.splitlines() if line.startswith("| `")]
     require(len(human_rows)==38 and all(len(c)==11 for c in human_rows),"human table shape")
     require([c[0] for c in human_rows]==["`"+r["id"]+"`" for r in rows], "human roster")
+    require({r["id"] for r in rows if "local_evidence" in r}==set(LOCAL_CASES), "local evidence roster")
+    local_lines=[check_local_evidence(r["id"],r["local_evidence"]) for r in rows if "local_evidence" in r]
     historical=set();admitted=[];deployed=[];blocked=[]
     for r,cells in zip(rows,human_rows):
         ident=r["id"];src=old[ident];pr=prior[ident]
@@ -131,6 +182,8 @@ def validate(ledger, previous, doc, human):
     current=[line for line in lines if line.startswith("- Current v73 admitted formal PASS: ")]
     require(len(historic)==1 and historic[0].startswith("- Historical owner-reported formal PASS: **4/38 (10.53%)**;"),"human historical summary")
     require(len(current)==1 and current[0].startswith("- Current v73 admitted formal PASS: **"+str(len(admitted))+"/38**."),"human current summary")
+    require("# LX original 38-case stage checklist (v5)" in lines, "human snapshot heading")
+    require([line for line in lines if line.startswith("- Local evidence `")]==local_lines, "human local evidence contradiction")
     encoded=json.dumps(doc,ensure_ascii=False)
     require(not any(x in encoded or x in human for x in FORBIDDEN),"private marker")
     return {"science":38,"controls":3,"historical_reported":4,"v72_admitted":0,"active_version":73,"v73_admitted":len(admitted),"deployed_cases":len(deployed),"blocked_cases":len(blocked),"admitted_ids":admitted,"scope":"document consistency only; not independent provider/guest evidence"}
