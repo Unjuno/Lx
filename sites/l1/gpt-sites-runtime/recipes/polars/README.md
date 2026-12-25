@@ -175,3 +175,56 @@ scripts, strict final executable link, Python static registry, original
 L19 calculation and live Site remain **HOLD**. The existing stock target
 preflight verifier is unchanged and does not accept the path-patched
 graph as the stock graph.
+
+
+### Verify the measured LZ4-patched graph
+
+A separate pure verifier accepts the captured path-patched Cargo
+`--unit-graph` JSON and the exact prior stock and patched private
+diagnostic locks. The stock target-preflight verifier and its original
+graph/lock contract remain unchanged.
+
+```sh
+python3 verify-lz4-patched-graph.py \
+  --graph /private/captured-patched-unit-graph.json \
+  --stock-lock /private/stock-diagnostic/Cargo.lock \
+  --patched-lock /private/patched-diagnostic/Cargo.lock \
+  --workspace /private/polars-workspace \
+  --cargo-home /private/cargo-home \
+  --derivative /private/lz4-wasip1-profile/crate
+```
+
+Pass the actual absolute paths appearing in the captured graph; the
+optional `--published-lock` separately authenticates the unmodified
+published lock if supplied. The verifier authenticates both exact
+440-package diagnostic lock byte pins and verifies that only the identity
+and registry checksum of `lz4-sys` changed to the local source. It checks
+the exact three derivative roles (target library, host build-script
+build, and target run-custom-build). It then substitutes only those
+three package origin and target source-role fields **in memory for
+comparison** with the unchanged stock semantic verifier. No supplied
+graph, lock, source or output file is modified.
+
+The normalized comparison semantic pin is 246,952 bytes, SHA-256
+`be51f35539daaee3c42c073d3a0b58abf96f339e5769b2de6e78408696b41cf7`.
+The actual patched graph has 248 reachable units and 582 edges, 133
+active registry packages, five fixed Git packages, 19 workspace
+packages, one derivative package, and 142 inactive candidate registry
+archives. This is a unit-graph planning measurement; it is not a complete
+native provider or link closure.
+
+The 16 local synthetic tests and CLI help check passed. A separate
+neutral-path fixture reconstructed only from the independently measured
+path-free patched projection also matched the exact stock comparison
+semantic pin; this fixture is not a replay of actual raw Cargo output.
+A separate genuine portable CLI invocation read the exact existing captured
+relocated graph (258,431 bytes) and the two exact held diagnostic lock
+copies, and returned GO with the full measured stock comparison semantic
+pin and patched package counts. Independent current receipt readback
+confirmed the exact canonical CLI output and both private lock metadata
+rows without rereading either lock or the graph. It did not read the
+optional published-lock
+input; the earlier unchanged-published-lock proof remains separate.
+The verifier never
+runs Cargo, Rustc, staged source, build scripts, a final link or Wasm
+guest; no private graph, lock or executable is included.
