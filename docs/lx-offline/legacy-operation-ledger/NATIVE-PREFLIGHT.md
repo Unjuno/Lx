@@ -416,3 +416,31 @@ metadata indicates panic abort; reconcile and recheck before an actual build.
 Static provider closure, PyInit, registry, strict link, original L19 execution
 and Site activation remain separate HOLD gates. No raw cache, private graph,
 lock or path is included in the recipe.
+
+### Arrow internal cast and residual provider candidates (20.0.0)
+
+The stock provider recipe adds nine distinct source roles (one internal cast and
+eight compute/array helpers) to its prior 52, retaining all prior source and owner
+rows. The resulting 61 genuine previously compiled relocatable objects total
+26,583,999 bytes. Independent prior typed evidence covers 92 unique expected
+strong owner references: 90 CODE function-index relocation references and two
+address-only references; function-index relocations are not an opcode-level
+reachability or transitive closure claim.
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run arrow arrow_recipe.py -- \
+  plan-providers --group cast-internal --group compute-residual
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run arrow arrow_recipe.py -- \
+  compile-providers --group cast-internal --group compute-residual \
+  --source /absolute/verified-arrow-source --profile /absolute/verified-profile \
+  --arrow-config /absolute/arrow-config --sdk /absolute/wasi-sdk \
+  --arrow-archive /absolute/apache-arrow-20.0.0.tar.gz --out /absolute/new-private-output
+```
+
+The new plan selects nine roles and 28 expected owner rows, including exact
+stock fixed-width array and chunked-array helper sources. This is an explicit
+finite compile-only candidate under the same input pins and bounded offline
+compiler policy. SDK full provenance remains incomplete. Local deterministic
+tests and prior independently measured actual objects are separate from the
+existing archive-readback CI. No full native closure, link, package import,
+original L19 calculation or Site activation is claimed.

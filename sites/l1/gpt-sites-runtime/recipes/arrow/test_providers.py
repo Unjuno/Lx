@@ -16,16 +16,22 @@ class ProviderPlanTests(unittest.TestCase):
     def setUp(self):
         self.p = ar.load_provider_lock()
     def test_exact_roster(self):
-        self.assertEqual(len(self.p["roles"]), 52)
-        self.assertEqual(len(self.p["measuredExpectedOwner"]), 64)
-        self.assertEqual([g["count"] for g in self.p["groups"]], [6, 11, 9, 13, 10, 3])
+        self.assertEqual(len(self.p["roles"]), 61)
+        self.assertEqual(len(self.p["measuredExpectedOwner"]), 92)
+        self.assertEqual([g["count"] for g in self.p["groups"]], [6, 11, 9, 13, 10, 3, 1, 8])
     def test_prior_wires(self):
         self.assertEqual(sum(any(v[:2] == [0, 0] for v in r["priorReferenceKinds"])
-                             for r in self.p["measuredExpectedOwner"]), 62)
+                             for r in self.p["measuredExpectedOwner"]), 90)
         self.assertFalse(self.p["evidence"]["fullLink"])
         self.assertFalse(self.p["evidence"]["guest"])
     def test_group_select(self):
         self.assertEqual(len(ar.selected_provider_roles(self.p, ["cast-core", "selection"], [])), 13)
+    def test_residual_groups(self):
+        roles = ar.selected_provider_roles(self.p, ["cast-internal", "compute-residual"], [])
+        self.assertEqual(len(roles), 9)
+        paths = {r["path"] for r in roles}
+        self.assertIn("cpp/src/arrow/util/fixed_width_internal.cc", paths)
+        self.assertEqual(sum(r["source"] in paths for r in self.p["measuredExpectedOwner"]), 28)
     def test_explicit_compile_selection(self):
         with self.assertRaises(ValueError):
             ar.selected_provider_roles(self.p, [], [], require_explicit=True)
