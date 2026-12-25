@@ -4,7 +4,8 @@
   "target": "wasm32-wasip1",
   "stage": "compile-only",
   "entrypoints": [
-    "reproduce.py"
+    "reproduce.py",
+    "abi_candidates.py"
   ],
   "publicInputs": [
     {
@@ -31,10 +32,11 @@
     "Verified upstream source archives supplied locally",
     "Locally built trusted stock f2c 20240504 executable and its genuine header",
     "Local C preprocessor and extracted WASI SDK 34.0 x86_64 Linux toolchain",
-    "Existing F2PY setup/module and numerical provider operands are separate prerequisites for any future link; not included by this recipe"
+    "Existing F2PY setup/module and numerical provider operands are separate prerequisites for any future link; not included by this recipe",
+    "Locally supplied exact LP64 archive for seven selected numerical provider members (for optional ABI candidate stage only; no archive shipped)"
   ],
   "evidence": {
-    "scope": "Source verification, reversible 48-stage patch recipe for 45 distinct source roles, exact source generation of 136 roles, and independent five representative target compile-only objects. No full solver target archive, link, guest, or Sites activation.",
+    "scope": "Source verification, reversible 48-stage source recipe for 45 distinct roles, exact 136-role generation, earlier five representative targets and seven separate ABI candidate targets. The optional stage proves 17 exact selected numeric caller/provider wire joins and three direct APROD callback type relocations, not complete solver closure, link, guest, or Sites activation.",
     "actualSourcegenRoles": 136,
     "actualTargetRepresentativeObjects": 5,
     "targetMachinePublicArgs": [
@@ -45,6 +47,9 @@
       27
     ],
     "scopedCommonReferences": 6,
-    "distribution": "No upstream source or compiled binary is included; licenses and notices for any future binary distribution are separate gates."
+    "distribution": "No upstream source or compiled binary is included; licenses and notices for any future binary distribution are separate gates.",
+    "actualAbiCandidateObjects": 7,
+    "actualNumericWireMatches": 17,
+    "actualDirectCallbackTypeRelocations": 3
   }
 }

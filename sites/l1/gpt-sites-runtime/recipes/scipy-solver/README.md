@@ -95,3 +95,20 @@ SciPy source distribution's `LICENSE.txt`, `LICENSES_bundled.txt`,
 package's `Notice`. The three bundled/solver notice files are individually
 pinned in `sources.json`. This is not a determination that all notices for a
 future linked module or public binary distribution are complete.
+
+## Optional measured ABI candidate stage
+
+The prior five target objects revealed 17 callable U/D mismatches against seven genuine LP64 numerical providers. The new five candidate sources make only exact, reversible call/prototype changes: preserve the numeric arguments; omit only unsupported hidden character-length arguments; use the real provider's void subroutine result or single-precision `slamch_` result. In addition, two genuine direct PROPACK callers (real `sgetu0` and complex `zlanbpro`) use the actual eight-argument void callback signature without changing any argument expression, including transpose/conjugate transpose. Their COMMON declarations use the same separate family namespaces. All seven new objects were compiled independently and their 17 exact numeric wires and three actual callback `call_indirect` type relocations verified. This does **not** close all other numerical provider imports of the two direct callers or all duplicate/global/data/provider roles.
+
+The new entrypoint `abi_candidates.py` uses the existing generated output tree from the successful sourcegen stage, the same pinned toolchain/header, and a locally supplied matching LP64 archive. It verifies only the seven exact selected member bytes and genuine machine definitions at their recorded offsets, not whole-archive equivalence. No provider archive is shipped or downloaded. It builds separate candidate objects in a fresh output directory, and requires exact measured source/object hashes, callable types and relocation counts.
+
+```sh
+python3 abi_candidates.py check-manifest
+python3 abi_candidates.py verify-providers "$LP64_ARCHIVE"
+python3 abi_candidates.py compile "$GENERATED_ROOT" \
+  --sdk "$WASI_SDK_ROOT" --sdk-archive "$WASI_SDK_ARCHIVE" \
+  --f2c-header "$F2C_HEADER" --lp64-archive "$LP64_ARCHIVE" \
+  --out "$ABI_CANDIDATE_OUTPUT"
+```
+
+No archive assembly, final link, guest execution, numerical SVD oracle, or GPT Sites activation occurs. The earlier candidate artifacts remain separate. This recipe includes no generated upstream C body or binary; the notice and future binary distribution gate above remains applicable.
