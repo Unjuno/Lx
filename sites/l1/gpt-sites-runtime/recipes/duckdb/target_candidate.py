@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""DuckDB 1.3.0 finite WASIp1 candidate groups: representative five and Python binding four.
+"""DuckDB 1.3.0 finite WASIp1 candidate groups: representative five, Python binding four, and five residual Python binding roles.
 No download, source import, link, guest, runtime distribution or Site activation.
 """
 import argparse, ctypes, hashlib, json, os, resource, shlex, signal, stat, subprocess, time
 from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
-LOCK_PIN=[62097,"3a89951e0e32b903b22f6c07bc867a9f34767fec0cad278485bf02c6806352b8"]
+LOCK_PIN=[69796,"9b9f67b6b12046a70e286e3262604e1b9801081ef4f34c717223b34d1be7cbc7"]
 D=os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW
 F=os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK
 W=os.O_RDWR|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW
@@ -33,9 +33,13 @@ def read_named(p,expected=None,cap=96*1024*1024):
     finally:os.close(fd)
 def load_lock():
     b,_=read_named(HERE/"target-candidate.lock.json",LOCK_PIN,100000)
-    L=json.loads(b);need(L["schema"]=="lx.duckdb130.wasip1-compile-candidate/v1" and L["target"]=="wasm32-wasip1","exact target lock")
+    L=json.loads(b);need(L["schema"]=="lx.duckdb130.wasip1-compile-candidate/v2" and L["target"]=="wasm32-wasip1","exact target lock")
     paths=[x["path"] for x in L["bindingRoles"]];need(len(paths)==len(set(paths))==4 and set(paths).isdisjoint(x["path"] for x in L["roles"]),"distinct binding roles")
     need(len(L["bindingOwnerCandidates"])==8 and all(x["source"] in paths for x in L["bindingOwnerCandidates"]),"binding owner candidate scope")
+    residual=[x["path"] for x in L["bindingResidualRoles"]]
+    need(len(residual)==len(set(residual))==5 and set(residual).isdisjoint(paths+[x["path"] for x in L["roles"]]),"distinct binding residual roles")
+    prior=L["bindingResidualOwnerCandidates"]
+    need(len(prior)==17 and len({x["symbol"] for x in prior})==14 and len({(x["caller"],x["symbol"]) for x in prior})==17 and all(x["source"] in residual and type(x["priorCodeFunctionIndexRelocations"]) is int and x["priorCodeFunctionIndexRelocations"]>0 and len(x["wire"])==2 for x in prior),"binding residual owner scope")
     notice,_=read_named(HERE/L["license"]["name"],L["license"]["pin"],4096)
     need(git(notice)==L["license"]["git"],"original MIT notice mismatch")
     return L
@@ -46,7 +50,7 @@ def stage_receipt(stage,L):
     need(len(rows)==len(r["files"])==L["sourceStageFiles"] and sum(x[0] for x in rows.values())==L["sourceStageBytes"],"exact stage roster")
     roles=r["roles"];need(roles["includeDirectories"]==L["includeDirs"] and len(roles["listedNativeSources"])==354 and len(roles["pythonBindingSources"])==37,"exact published stock roster")
     source_git={x["path"]:x["gitBlob"] for x in r["files"]}
-    for row in L["roles"]+L["bindingRoles"]:need(rows[row["path"]]==row["pin"] and source_git[row["path"]]==row["git"] and row["path"] in roles["listedNativeSources"]+roles["pythonBindingSources"],"exact selected role")
+    for row in L["roles"]+L["bindingRoles"]+L["bindingResidualRoles"]:need(rows[row["path"]]==row["pin"] and source_git[row["path"]]==row["git"] and row["path"] in roles["listedNativeSources"]+roles["pythonBindingSources"],"exact selected role")
     return rows
 def corrected_scheduler(stock,spec):
     need(pin(stock)==spec["oldPin"] and git(stock)==spec["oldGit"],"exact stock scheduler source")
@@ -133,9 +137,13 @@ def run_child(argv,fd,label,cwd,env,wall):
             for f in logs:os.fsync(f);os.close(f)
         finally:signal.pthread_sigmask(signal.SIG_SETMASK,mask)
     return {"child":p.returncode,"timed":timed}
-def compile_roles(stage,sdk,cp,pybind,out,L,bindings=False):
+def plan_binding_residuals(L):
+    return {"GO":True,"stage":"binding-residual-plan-only","target":L["target"],"roles":[x["path"] for x in L["bindingResidualRoles"]],"sourcePins":L["bindingResidualRoles"],"flags":L["flags"],"includeDirectories":L["includeDirs"],"priorMeasuredCodeFunctionIndexReferences":L["bindingResidualOwnerCandidates"],"sdkScope":L["sdk"]["scope"],"native":False,"link":False,"guest":False,"site":False}
+def compile_roles(stage,sdk,cp,pybind,out,L,bindings=False,residuals=False):
+    need(not (bindings and residuals),"select one binding candidate group")
     need(os.uname().machine=="x86_64" and os.uname().sysname=="Linux","candidate compiler host Linux x86_64")
-    rows=stage_receipt(stage,L);inputs={};selected=L["bindingRoles"] if bindings else L["roles"]
+    rows=stage_receipt(stage,L);inputs={};selected=L["bindingResidualRoles"] if residuals else L["bindingRoles"] if bindings else L["roles"]
+    binding_group=bindings or residuals
     selected_git={r["path"]:r["git"] for r in selected}
     for n,p in rows.items():
         b,w=read_named(stage/n,p)
@@ -154,7 +162,7 @@ def compile_roles(stage,sdk,cp,pybind,out,L,bindings=False):
     try:
         for n in ("work","tmp"):os.mkdir(n,0o700,dir_fd=fd)
         variant=out/"overlay"
-        if not bindings:
+        if not binding_group:
             overlay(stage,variant,L)
             for n,p in ((L["umbrella"]["path"],L["umbrella"]["pin"]),(L["scheduler"]["path"],L["scheduler"]["newPin"])):
                 _,w=read_named(variant/n,p,100000);inputs[str(variant/n)]=("scheduler-variant",n,w,p)
@@ -163,7 +171,7 @@ def compile_roles(stage,sdk,cp,pybind,out,L,bindings=False):
         vb,_=read_named(out/"compiler-version.stdout",cap=65536)
         need(ver["child"]==0 and not ver["timed"] and b"clang version" in vb and b"23.1.0-wasi-sdk" in vb,"actual compiler candidate version mismatch")
         for role in selected:
-            n=role["path"];source=(variant if not bindings and n==L["umbrella"]["path"] else stage)/n;label=n.replace("/","__")+".obj";target=out/label;dep=out/(label+".d")
+            n=role["path"];source=(variant if not binding_group and n==L["umbrella"]["path"] else stage)/n;label=n.replace("/","__")+".obj";target=out/label;dep=out/(label+".d")
             arg=[str(sdk/"bin/clang++"),"--target=wasm32-wasip1","--sysroot="+str(sdk/"share/wasi-sysroot"),*L["flags"],*["-I"+str(stage/p) for p in L["includeDirs"]],"-I"+str(cp),"-I"+str(pybind/"include"),"-o",str(target),"-c",str(source),"-MD","-MF",str(dep),"-MT",str(target)]
             item={"role":n,"GO":False}
             try:
@@ -186,26 +194,27 @@ def compile_roles(stage,sdk,cp,pybind,out,L,bindings=False):
                     item.update({"GO":True,"object":pin(ob),"dependencyCount":len(dr),"dependencies":dr})
             except (OSError,ValueError,subprocess.SubprocessError) as exc:item["error"]=type(exc).__name__
             reports.append(item)
-        result={"GO":len(reports)==len(selected) and all(r["GO"] for r in reports),"stage":"binding-candidate-compile-only" if bindings else "candidate-compile-only","roles":reports,"sdkScope":L["sdk"]["scope"],"link":False,"guest":False,"site":False}
+        result={"GO":len(reports)==len(selected) and all(r["GO"] for r in reports),"stage":"binding-residual-candidate-compile-only" if residuals else "binding-candidate-compile-only" if bindings else "candidate-compile-only","roles":reports,"sdkScope":L["sdk"]["scope"],"link":False,"guest":False,"site":False}
         put(fd,"receipt.json",json.dumps(result,sort_keys=True,separators=(",",":")).encode()+b"\n")
         return result
     finally:
         for s,h in previous.items():signal.signal(s,h)
         os.umask(oldmask);os.close(fd)
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("action",choices=["plan","overlay","compile","plan-bindings","compile-bindings"]);p.add_argument("--stage");p.add_argument("--output");p.add_argument("--sdk");p.add_argument("--cp-headers");p.add_argument("--pybind");a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("action",choices=["plan","overlay","compile","plan-bindings","compile-bindings","plan-binding-residuals","compile-binding-residuals"]);p.add_argument("--stage");p.add_argument("--output");p.add_argument("--sdk");p.add_argument("--cp-headers");p.add_argument("--pybind");a=p.parse_args()
     os.umask(0o077)
     try:
         L=load_lock()
         if a.action=="plan":r=plan(L)
         elif a.action=="plan-bindings":r=plan_bindings(L)
+        elif a.action=="plan-binding-residuals":r=plan_binding_residuals(L)
         else:
             need(a.stage and a.output,"explicit local stage and fresh output required");stage=Path(a.stage).resolve(strict=True);out=Path(a.output).absolute()
             if a.action=="overlay":r=overlay(stage,out,L)
             else:
                 need(a.sdk and a.cp_headers and a.pybind,"explicit local SDK and header roots required")
-                r=compile_roles(stage,Path(a.sdk).resolve(strict=True),Path(a.cp_headers).resolve(strict=True),Path(a.pybind).resolve(strict=True),out,L,bindings=(a.action=="compile-bindings"))
-        print(json.dumps({k:v for k,v in r.items() if k!="roles" or a.action in ("plan","plan-bindings")},sort_keys=True,separators=(",",":")))
+                r=compile_roles(stage,Path(a.sdk).resolve(strict=True),Path(a.cp_headers).resolve(strict=True),Path(a.pybind).resolve(strict=True),out,L,bindings=(a.action=="compile-bindings"),residuals=(a.action=="compile-binding-residuals"))
+        print(json.dumps({k:v for k,v in r.items() if k!="roles" or a.action in ("plan","plan-bindings","plan-binding-residuals")},sort_keys=True,separators=(",",":")))
         return 0 if r["GO"] else 2
     except (OSError,ValueError,KeyError,InterruptedError,subprocess.SubprocessError) as e:
         print(json.dumps({"GO":False,"stage":a.action,"error":type(e).__name__,"link":False,"guest":False}));return 2

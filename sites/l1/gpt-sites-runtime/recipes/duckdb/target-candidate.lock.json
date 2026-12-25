@@ -1,5 +1,5 @@
 {
-  "schema": "lx.duckdb130.wasip1-compile-candidate/v1",
+  "schema": "lx.duckdb130.wasip1-compile-candidate/v2",
   "target": "wasm32-wasip1",
   "sourceStageReceipt": [
     951723,
@@ -2518,6 +2518,307 @@
       ],
       "flags": 4
     },
+    "link": false,
+    "guest": false,
+    "site": false
+  },
+  "bindingResidualRoles": [
+    {
+      "path": "src/common/exceptions.cpp",
+      "pin": [
+        13741,
+        "3e8c984abe77875bda9c5ff0c7c0e42ad1429c64ca33459fe20f1e31a4eff35c"
+      ],
+      "git": "05ee73d788cc1cbf42bcbe8f2ad77f05c4baf510"
+    },
+    {
+      "path": "src/pyconnection/type_creation.cpp",
+      "pin": [
+        4018,
+        "eb64a81cb8caa5f283abe88b3514809c356d87c5baef9436bcb744e559cc0abf"
+      ],
+      "git": "f1839feefadf69c8570c4e8eea35cff1fee4288d"
+    },
+    {
+      "path": "src/python_import_cache.cpp",
+      "pin": [
+        2562,
+        "0f51e28f0a62e04ae7d227fe363c5e48809d5cd008b90c9a2c42394446fdf43e"
+      ],
+      "git": "222524a077c534488c4d6bf4e33554528cdc30d8"
+    },
+    {
+      "path": "src/python_replacement_scan.cpp",
+      "pin": [
+        13121,
+        "d859d7d584e77afd89004a427b1747c42e58089a756b03f546c7350a5212ca6e"
+      ],
+      "git": "843545e8e19565d4fed30cb8225d810bf1b70442"
+    },
+    {
+      "path": "src/numpy/numpy_result_conversion.cpp",
+      "pin": [
+        1394,
+        "e8ae167e8c403e4919be137e0ebe8421cb60bed22530e6b967645dca775bc474"
+      ],
+      "git": "f511baed5ed4c61ce4ac72f675c737abb2f3ebc1"
+    }
+  ],
+  "bindingResidualOwnerCandidates": [
+    {
+      "caller": "duckdb_python.cpp",
+      "symbol": "_ZN6duckdb18RegisterExceptionsERKN8pybind117module_E",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "src/common/exceptions.cpp"
+    },
+    {
+      "caller": "duckdb_python.cpp",
+      "symbol": "_ZN6duckdb18DuckDBPyConnection4TypeERKNSt3__212basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 3,
+      "source": "src/pyconnection/type_creation.cpp"
+    },
+    {
+      "caller": "duckdb_python.cpp",
+      "symbol": "_ZN6duckdb18DuckDBPyConnection9ArrayTypeERKNS_10shared_ptrINS_12DuckDBPyTypeELb1EEEy",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          126
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "src/pyconnection/type_creation.cpp"
+    },
+    {
+      "caller": "duckdb_python.cpp",
+      "symbol": "_ZN6duckdb18DuckDBPyConnection8ListTypeERKNS_10shared_ptrINS_12DuckDBPyTypeELb1EEE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "src/pyconnection/type_creation.cpp"
+    },
+    {
+      "caller": "duckdb_python.cpp",
+      "symbol": "_ZN6duckdb18DuckDBPyConnection9UnionTypeERKN8pybind116objectE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "src/pyconnection/type_creation.cpp"
+    },
+    {
+      "caller": "duckdb_python.cpp",
+      "symbol": "_ZN6duckdb18DuckDBPyConnection10StringTypeERKNSt3__212basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "src/pyconnection/type_creation.cpp"
+    },
+    {
+      "caller": "duckdb_python.cpp",
+      "symbol": "_ZN6duckdb18DuckDBPyConnection8EnumTypeERKNSt3__212basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEERKNS_10shared_ptrINS_12DuckDBPyTypeELb1EEERKN8pybind114listE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "src/pyconnection/type_creation.cpp"
+    },
+    {
+      "caller": "duckdb_python.cpp",
+      "symbol": "_ZN6duckdb18DuckDBPyConnection11DecimalTypeEii",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "src/pyconnection/type_creation.cpp"
+    },
+    {
+      "caller": "duckdb_python.cpp",
+      "symbol": "_ZN6duckdb18DuckDBPyConnection10StructTypeERKN8pybind116objectE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "src/pyconnection/type_creation.cpp"
+    },
+    {
+      "caller": "duckdb_python.cpp",
+      "symbol": "_ZN6duckdb18DuckDBPyConnection7MapTypeERKNS_10shared_ptrINS_12DuckDBPyTypeELb1EEES5_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "src/pyconnection/type_creation.cpp"
+    },
+    {
+      "caller": "src/arrow/arrow_array_stream.cpp",
+      "symbol": "_ZN6duckdb21PythonImportCacheItemclEb",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 9,
+      "source": "src/python_import_cache.cpp"
+    },
+    {
+      "caller": "src/pyconnection.cpp",
+      "symbol": "_ZN6duckdb21PythonImportCacheItemclEb",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 12,
+      "source": "src/python_import_cache.cpp"
+    },
+    {
+      "caller": "src/pyconnection.cpp",
+      "symbol": "_ZN6duckdb21PythonReplacementScan17ReplacementObjectERKN8pybind116objectERKNSt3__212basic_stringIcNS5_11char_traitsIcEENS5_9allocatorIcEEEERNS_13ClientContextEb",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 3,
+      "source": "src/python_replacement_scan.cpp"
+    },
+    {
+      "caller": "src/pyconnection.cpp",
+      "symbol": "_ZN6duckdb17PythonImportCacheD1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "src/python_import_cache.cpp"
+    },
+    {
+      "caller": "src/pyrelation.cpp",
+      "symbol": "_ZN6duckdb21PythonImportCacheItemclEb",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "src/python_import_cache.cpp"
+    },
+    {
+      "caller": "src/pyresult.cpp",
+      "symbol": "_ZN6duckdb21NumpyResultConversion6AppendERNS_9DataChunkE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "src/numpy/numpy_result_conversion.cpp"
+    },
+    {
+      "caller": "src/pyresult.cpp",
+      "symbol": "_ZN6duckdb21PythonImportCacheItemclEb",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 15,
+      "source": "src/python_import_cache.cpp"
+    }
+  ],
+  "bindingResidualEvidence": {
+    "scope": "Five additional genuine stock binding roles previously produced actual Wasm relocatable objects (1,020,771 bytes). Independent actual strong definitions and exact function wires matched 17 prior CODE function-index role-symbol occurrences (14 distinct names). This is not prior opcode-level proof or a complete link.",
+    "compileOnly": true,
+    "objectBytes": 1020771,
+    "actualStrongCallableRoleMatches": 17,
+    "actualStrongCallableNames": 14,
     "link": false,
     "guest": false,
     "site": false

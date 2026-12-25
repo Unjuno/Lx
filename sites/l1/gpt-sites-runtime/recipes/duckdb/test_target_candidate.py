@@ -20,6 +20,15 @@ class CandidateTests(unittest.TestCase):
         self.assertFalse(set(x["path"] for x in l["roles"])&set(x["path"] for x in l["bindingRoles"]))
         self.assertTrue(all(len(x["git"])==40 and len(x["pin"][1])==64 for x in l["bindingRoles"]))
         self.assertEqual(len(c.plan(l)["roles"]),5)
+    def test_binding_residual_plan(self):
+        l=c.load_lock();r=c.plan_binding_residuals(l)
+        self.assertEqual(r["roles"],["src/common/exceptions.cpp","src/pyconnection/type_creation.cpp","src/python_import_cache.cpp","src/python_replacement_scan.cpp","src/numpy/numpy_result_conversion.cpp"])
+        self.assertEqual(len(r["priorMeasuredCodeFunctionIndexReferences"]),17)
+        self.assertEqual(len({x["symbol"] for x in r["priorMeasuredCodeFunctionIndexReferences"]}),14)
+        self.assertEqual(len(r["includeDirectories"]),47)
+        self.assertFalse(r["native"]);self.assertFalse(r["link"]);self.assertFalse(r["guest"])
+        self.assertNotIn("schedulerVariant",r)
+        self.assertFalse(set(r["roles"])&set(c.plan_bindings(l)["roles"]))
     def test_reversible_synthetic_guard(self):
         old=b"#elif defined(_GNU_SOURCE)";new=old+b" && !(defined(__wasi__) && defined(DUCKDB_NO_THREADS))"
         stock=b"x\n"+old+b"\ny\n";expected=b"x\n"+new+b"\ny\n"

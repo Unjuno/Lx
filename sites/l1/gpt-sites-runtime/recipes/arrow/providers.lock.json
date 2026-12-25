@@ -1,5 +1,5 @@
 {
-  "schema": "lx.arrow2000.wasi-provider-candidates/v1",
+  "schema": "lx.arrow2000.wasi-provider-candidates/v2",
   "target": "wasm32-wasip1",
   "upstream": {
     "archive": "apache-arrow-20.0.0.tar.gz",
@@ -29,48 +29,136 @@
       "-O2",
       "-std=c++17",
       "-fPIC"
-    ]
+    ],
+    "flagsByRole": {
+      "core": [
+        "-DARROW_EXPORTING",
+        "-DARROW_WITH_TIMING_TESTS",
+        "--no-default-config",
+        "-fexceptions",
+        "-fwasm-exceptions",
+        "-mllvm",
+        "-wasm-use-legacy-eh=false",
+        "-mllvm",
+        "-wasm-enable-sjlj",
+        "-Qunused-arguments",
+        "-fcolor-diagnostics",
+        "-Wall",
+        "-Wno-unknown-warning-option",
+        "-Wno-pass-failed",
+        "-O3",
+        "-DNDEBUG",
+        "-O2",
+        "-std=c++17",
+        "-fPIC"
+      ],
+      "acero": [
+        "-DARROW_ACERO_EXPORTING",
+        "-DARROW_WITH_TIMING_TESTS",
+        "--no-default-config",
+        "-fexceptions",
+        "-fwasm-exceptions",
+        "-mllvm",
+        "-wasm-use-legacy-eh=false",
+        "-mllvm",
+        "-wasm-enable-sjlj",
+        "-Qunused-arguments",
+        "-fcolor-diagnostics",
+        "-Wall",
+        "-Wno-unknown-warning-option",
+        "-Wno-pass-failed",
+        "-O3",
+        "-DNDEBUG",
+        "-O2",
+        "-std=c++17",
+        "-fPIC"
+      ]
+    }
   },
   "groups": [
     {
       "id": "registry-baseline",
       "count": 6,
-      "measuredExpectedOwners": 7
+      "measuredExpectedOwners": 7,
+      "profile": "core"
     },
     {
       "id": "registry-vector",
       "count": 11,
-      "measuredExpectedOwners": 12
+      "measuredExpectedOwners": 12,
+      "profile": "core"
     },
     {
       "id": "registry-aggregate",
       "count": 9,
-      "measuredExpectedOwners": 9
+      "measuredExpectedOwners": 9,
+      "profile": "core"
     },
     {
       "id": "registry-scalar",
       "count": 13,
-      "measuredExpectedOwners": 13
+      "measuredExpectedOwners": 13,
+      "profile": "core"
     },
     {
       "id": "cast-core",
       "count": 10,
-      "measuredExpectedOwners": 16
+      "measuredExpectedOwners": 16,
+      "profile": "core"
     },
     {
       "id": "selection",
       "count": 3,
-      "measuredExpectedOwners": 7
+      "measuredExpectedOwners": 7,
+      "profile": "core"
     },
     {
       "id": "cast-internal",
       "count": 1,
-      "measuredExpectedOwners": 4
+      "measuredExpectedOwners": 4,
+      "profile": "core"
     },
     {
       "id": "compute-residual",
       "count": 8,
-      "measuredExpectedOwners": 24
+      "measuredExpectedOwners": 24,
+      "profile": "core"
+    },
+    {
+      "id": "row-helpers",
+      "count": 6,
+      "measuredExpectedOwners": 20,
+      "profile": "core"
+    },
+    {
+      "id": "acero-root-factories",
+      "count": 4,
+      "measuredExpectedOwners": 0,
+      "profile": "acero"
+    },
+    {
+      "id": "acero-additional-factories",
+      "count": 10,
+      "measuredExpectedOwners": 0,
+      "profile": "acero"
+    },
+    {
+      "id": "acero-support",
+      "count": 3,
+      "measuredExpectedOwners": 0,
+      "profile": "acero"
+    },
+    {
+      "id": "compute-runtime",
+      "count": 3,
+      "measuredExpectedOwners": 0,
+      "profile": "core"
+    },
+    {
+      "id": "acero-residual",
+      "count": 8,
+      "measuredExpectedOwners": 22,
+      "profile": "acero"
     }
   ],
   "roles": [
@@ -79,427 +167,760 @@
       "path": "cpp/src/arrow/compute/cast.cc",
       "bytes": 10194,
       "sha256": "31a1766057e5b4adc572aa6daa13f9733b38167d0b411156f020ea1750702628",
-      "gitBlob": "232638b7fc73830d0d2e3f1312e53af55250ac24"
+      "gitBlob": "232638b7fc73830d0d2e3f1312e53af55250ac24",
+      "profile": "core"
     },
     {
       "group": "registry-baseline",
       "path": "cpp/src/arrow/compute/kernels/vector_hash.cc",
       "bytes": 29303,
       "sha256": "a979566e4a3d0f0e3942996831cb1ad09e1392ec3f3a07cf098bd87447fc8ef3",
-      "gitBlob": "5067298858132170c23a36bc8d115cd2cda2cba9"
+      "gitBlob": "5067298858132170c23a36bc8d115cd2cda2cba9",
+      "profile": "core"
     },
     {
       "group": "registry-baseline",
       "path": "cpp/src/arrow/compute/kernels/vector_selection.cc",
       "bytes": 12468,
       "sha256": "10b638acc63558ecf395403a7d22e7f7e0cb3edfe3daa321db02ed15684857aa",
-      "gitBlob": "b265673e23c8651bd9ee7061a726e6786f5a09c3"
+      "gitBlob": "b265673e23c8651bd9ee7061a726e6786f5a09c3",
+      "profile": "core"
     },
     {
       "group": "registry-baseline",
       "path": "cpp/src/arrow/compute/api_scalar.cc",
       "bytes": 43412,
       "sha256": "eafa0620d242a456f97b39070a4b20b77cc32f21de58ad83f84f8fe89d1ad7f3",
-      "gitBlob": "e36a7acabdb8f30ef610f0796f9917cf080298c6"
+      "gitBlob": "e36a7acabdb8f30ef610f0796f9917cf080298c6",
+      "profile": "core"
     },
     {
       "group": "registry-baseline",
       "path": "cpp/src/arrow/compute/api_vector.cc",
       "bytes": 20914,
       "sha256": "ef45fdd60f4e2ea19d6265b81e8bcfe4d6d3abc5a18cda3abfb7b503a807a927",
-      "gitBlob": "012e403e705276ccc990d4f0a007c2fe941b5ae3"
+      "gitBlob": "012e403e705276ccc990d4f0a007c2fe941b5ae3",
+      "profile": "core"
     },
     {
       "group": "registry-baseline",
       "path": "cpp/src/arrow/compute/api_aggregate.cc",
       "bytes": 12501,
       "sha256": "b12612b446bf00276dbeb57002bae9e22792bc47354eeadde307dec15ac02b95",
-      "gitBlob": "4cd78a296a12c498be9617750a72a4a9002d3812"
+      "gitBlob": "4cd78a296a12c498be9617750a72a4a9002d3812",
+      "profile": "core"
     },
     {
       "group": "registry-vector",
       "path": "cpp/src/arrow/compute/kernels/vector_array_sort.cc",
       "bytes": 28020,
       "sha256": "9dc8dabeed9f1358bfe3b7a5338765f515dea88ddedf0fd43ae38eeae9c61546",
-      "gitBlob": "b9cfd38a02a21cd1d4138b909743b4ed90ade9a9"
+      "gitBlob": "b9cfd38a02a21cd1d4138b909743b4ed90ade9a9",
+      "profile": "core"
     },
     {
       "group": "registry-vector",
       "path": "cpp/src/arrow/compute/kernels/vector_cumulative_ops.cc",
       "bytes": 13990,
       "sha256": "b8bd78c30fabb20ccf722346b8a0424c1d3a9a1a1a46cd48fc5ec7677732e577",
-      "gitBlob": "86d2679486726ba44ed81387d0a7145302d5309a"
+      "gitBlob": "86d2679486726ba44ed81387d0a7145302d5309a",
+      "profile": "core"
     },
     {
       "group": "registry-vector",
       "path": "cpp/src/arrow/compute/kernels/vector_nested.cc",
       "bytes": 11013,
       "sha256": "cf70a4f169d257877c85f6d5bfdc6ac0f883875115ed43ba51931c613a8ce692",
-      "gitBlob": "955f9b8cbd14c50712612c3cd9680daf1c2e162e"
+      "gitBlob": "955f9b8cbd14c50712612c3cd9680daf1c2e162e",
+      "profile": "core"
     },
     {
       "group": "registry-vector",
       "path": "cpp/src/arrow/compute/kernels/vector_rank.cc",
       "bytes": 16186,
       "sha256": "2e9bef4e896baed003e2b90ab72d8f184125496e2f5ca549c310523b3be40ad4",
-      "gitBlob": "d1323c20302238591b33bc6ff6bbba84af7793a4"
+      "gitBlob": "d1323c20302238591b33bc6ff6bbba84af7793a4",
+      "profile": "core"
     },
     {
       "group": "registry-vector",
       "path": "cpp/src/arrow/compute/kernels/vector_replace.cc",
       "bytes": 39411,
       "sha256": "748b20c39c5646aea32d4be4601cc7498d184be66c1e702c928e5f6ac611a52a",
-      "gitBlob": "35448b95956d64f1e48686418be4dacae40bb7a3"
+      "gitBlob": "35448b95956d64f1e48686418be4dacae40bb7a3",
+      "profile": "core"
     },
     {
       "group": "registry-vector",
       "path": "cpp/src/arrow/compute/kernels/vector_select_k.cc",
       "bytes": 23033,
       "sha256": "15b7f1d53f4cacc97bcf3b80653269a0c750075f17f04f8e039af6520e2f4dda",
-      "gitBlob": "4ef7d80b994ffee645dfa291246344ba21721702"
+      "gitBlob": "4ef7d80b994ffee645dfa291246344ba21721702",
+      "profile": "core"
     },
     {
       "group": "registry-vector",
       "path": "cpp/src/arrow/compute/kernels/vector_sort.cc",
       "bytes": 48374,
       "sha256": "60cb6d81fe349b1a0329f3759302cfae6389acca9239ff6e642ead1f51fcb454",
-      "gitBlob": "f9ae69730f2a6ccd3b3e590b0a91ae341ddde96f"
+      "gitBlob": "f9ae69730f2a6ccd3b3e590b0a91ae341ddde96f",
+      "profile": "core"
     },
     {
       "group": "registry-vector",
       "path": "cpp/src/arrow/compute/kernels/vector_run_end_encode.cc",
       "bytes": 24472,
       "sha256": "d29bc48cdfc8946994bcba2fffad4cd1021e4f3f5c3b631accecdcd40371bd9d",
-      "gitBlob": "811ed23e1134bfb401756135bd5696db77ac8211"
+      "gitBlob": "811ed23e1134bfb401756135bd5696db77ac8211",
+      "profile": "core"
     },
     {
       "group": "registry-vector",
       "path": "cpp/src/arrow/compute/kernels/vector_pairwise.cc",
       "bytes": 8206,
       "sha256": "55b93f389146b7b64d973d2ebdb8f55ad6bd1e652bd837de26eb9257ae9574b5",
-      "gitBlob": "ccce0abc339de719421092d1342cf0a08d47d95d"
+      "gitBlob": "ccce0abc339de719421092d1342cf0a08d47d95d",
+      "profile": "core"
     },
     {
       "group": "registry-vector",
       "path": "cpp/src/arrow/compute/kernels/vector_statistics.cc",
       "bytes": 8401,
       "sha256": "428a62fb48acd56aa5be6bbbc2836fd639d6573c6660ee99ec5621e5852d01a8",
-      "gitBlob": "0f4e5df2dc7ac116d4c4b00e273d27319395ab37"
+      "gitBlob": "0f4e5df2dc7ac116d4c4b00e273d27319395ab37",
+      "profile": "core"
     },
     {
       "group": "registry-vector",
       "path": "cpp/src/arrow/compute/kernels/vector_swizzle.cc",
       "bytes": 16262,
       "sha256": "51c860cf633fafb6e431faa9e6f0c4a9a1fe62bd4706a1071c065cd82357b53d",
-      "gitBlob": "43eeb37c94a8a4707d93dbd3acc51d549c3c8a70"
+      "gitBlob": "43eeb37c94a8a4707d93dbd3acc51d549c3c8a70",
+      "profile": "core"
     },
     {
       "group": "registry-aggregate",
       "path": "cpp/src/arrow/compute/kernels/aggregate_basic.cc",
       "bytes": 46078,
       "sha256": "66b502f44e8fcf71efbc83c3ab570177466b91f3f3c669c067f63add1ed0fd0c",
-      "gitBlob": "68b1ac7c03ca8f888a230788f4ac0c4bfe218dda"
+      "gitBlob": "68b1ac7c03ca8f888a230788f4ac0c4bfe218dda",
+      "profile": "core"
     },
     {
       "group": "registry-aggregate",
       "path": "cpp/src/arrow/compute/kernels/aggregate_mode.cc",
       "bytes": 18053,
       "sha256": "5c507088356d949f1bd330cc4032fa95d1258e4b3dc8dd9596f2b901cdaa62be",
-      "gitBlob": "e9723cef7b02a2a0b7281fca85a90065262e0418"
+      "gitBlob": "e9723cef7b02a2a0b7281fca85a90065262e0418",
+      "profile": "core"
     },
     {
       "group": "registry-aggregate",
       "path": "cpp/src/arrow/compute/kernels/aggregate_pivot.cc",
       "bytes": 7977,
       "sha256": "dddf8b17a7438ca8b0e00dfbe5f906ce802bcefa73bf76e8a9dfc7103500ae7a",
-      "gitBlob": "f3571621e4fd15391bca231595893a12b778612c"
+      "gitBlob": "f3571621e4fd15391bca231595893a12b778612c",
+      "profile": "core"
     },
     {
       "group": "registry-aggregate",
       "path": "cpp/src/arrow/compute/kernels/aggregate_quantile.cc",
       "bytes": 21636,
       "sha256": "637f410b219b81693b6a91f1165e681871ec0aabbc51f54cf5c4b436fd0ca49d",
-      "gitBlob": "5e6007a0c1ef3de2c0d5c088ab8c432385232c54"
+      "gitBlob": "5e6007a0c1ef3de2c0d5c088ab8c432385232c54",
+      "profile": "core"
     },
     {
       "group": "registry-aggregate",
       "path": "cpp/src/arrow/compute/kernels/aggregate_tdigest.cc",
       "bytes": 9283,
       "sha256": "bd4f9a69c26acd509566eb74817d2194e47b30f5964c42ad7e23de0b369f1352",
-      "gitBlob": "83d01091b3c8ded7c8f36d89d8a7f994710603de"
+      "gitBlob": "83d01091b3c8ded7c8f36d89d8a7f994710603de",
+      "profile": "core"
     },
     {
       "group": "registry-aggregate",
       "path": "cpp/src/arrow/compute/kernels/aggregate_var_std.cc",
       "bytes": 14547,
       "sha256": "cd941b41a8352133d6c79e1db196fb6163dfe1a61347d2817aedfae3d4af7088",
-      "gitBlob": "021ca712c51486f65e4e421cff3914f9abacf970"
+      "gitBlob": "021ca712c51486f65e4e421cff3914f9abacf970",
+      "profile": "core"
     },
     {
       "group": "registry-aggregate",
       "path": "cpp/src/arrow/compute/kernels/hash_aggregate.cc",
       "bytes": 95585,
       "sha256": "1e4f53b53879250dab361eeccd2cf114c09cdf5eea48f952a03e2b07daa9403c",
-      "gitBlob": "18a5590b2e307b48bf3d5ff9be58c98820fe7412"
+      "gitBlob": "18a5590b2e307b48bf3d5ff9be58c98820fe7412",
+      "profile": "core"
     },
     {
       "group": "registry-aggregate",
       "path": "cpp/src/arrow/compute/kernels/hash_aggregate_numeric.cc",
       "bytes": 48927,
       "sha256": "bfddab76baf2100e5fd3b457a5372be4c6048e1a8df03b0352d12586ee3cc31c",
-      "gitBlob": "4a318942af624f4d05031effbfee253af13203aa"
+      "gitBlob": "4a318942af624f4d05031effbfee253af13203aa",
+      "profile": "core"
     },
     {
       "group": "registry-aggregate",
       "path": "cpp/src/arrow/compute/kernels/hash_aggregate_pivot.cc",
       "bytes": 20603,
       "sha256": "b1bd8573e886768be30ead50f7875aff870c2b7aa8f3ca17d351129fcdcc48d0",
-      "gitBlob": "3833d4ddb7852645662f035dc2d901afdfa5846c"
+      "gitBlob": "3833d4ddb7852645662f035dc2d901afdfa5846c",
+      "profile": "core"
     },
     {
       "group": "registry-scalar",
       "path": "cpp/src/arrow/compute/kernels/scalar_arithmetic.cc",
       "bytes": 75866,
       "sha256": "7695704ebeaa160390bed9b1a27dab95fa9a1f7d692f3c46fdd33e195a19f370",
-      "gitBlob": "c13dae573a3d9c5ccd9e792c859361aba71876d4"
+      "gitBlob": "c13dae573a3d9c5ccd9e792c859361aba71876d4",
+      "profile": "core"
     },
     {
       "group": "registry-scalar",
       "path": "cpp/src/arrow/compute/kernels/scalar_boolean.cc",
       "bytes": 19942,
       "sha256": "ced88d4c335dd89bdaf667d97ea839cdecf7c86f160bd20d08ac48867021056c",
-      "gitBlob": "a55ff71da101eb435494ef204f3a3b96f4f5556b"
+      "gitBlob": "a55ff71da101eb435494ef204f3a3b96f4f5556b",
+      "profile": "core"
     },
     {
       "group": "registry-scalar",
       "path": "cpp/src/arrow/compute/kernels/scalar_compare.cc",
       "bytes": 36332,
       "sha256": "9df003795773adc31017ff56fc438e0ecfd52426dc0fcda088d9a8efe57c8356",
-      "gitBlob": "9b2fd987d81d8e627d6e76ef63da8719b9a79f99"
+      "gitBlob": "9b2fd987d81d8e627d6e76ef63da8719b9a79f99",
+      "profile": "core"
     },
     {
       "group": "registry-scalar",
       "path": "cpp/src/arrow/compute/kernels/scalar_if_else.cc",
       "bytes": 120779,
       "sha256": "e94293c41069d2bb68bd880b79613e0db47b8f7d51578726303ff74b4691c437",
-      "gitBlob": "6368ef525ff9c1c9f5967507ebbc6b624ae030d7"
+      "gitBlob": "6368ef525ff9c1c9f5967507ebbc6b624ae030d7",
+      "profile": "core"
     },
     {
       "group": "registry-scalar",
       "path": "cpp/src/arrow/compute/kernels/scalar_nested.cc",
       "bytes": 40808,
       "sha256": "e0c0e63191f44bd22061ec720fd737b422b3517d5376f1b264355947bc4ab4be",
-      "gitBlob": "71e367153d9c75b839e30b4eea5a45da34b883ae"
+      "gitBlob": "71e367153d9c75b839e30b4eea5a45da34b883ae",
+      "profile": "core"
     },
     {
       "group": "registry-scalar",
       "path": "cpp/src/arrow/compute/kernels/scalar_random.cc",
       "bytes": 3630,
       "sha256": "d128f341b1b05c321b3316a3ce25df2b2d5564a63fad9715a8abeb69863b98ec",
-      "gitBlob": "517cf068673c516195bdfcb93105d02188fd8517"
+      "gitBlob": "517cf068673c516195bdfcb93105d02188fd8517",
+      "profile": "core"
     },
     {
       "group": "registry-scalar",
       "path": "cpp/src/arrow/compute/kernels/scalar_round.cc",
       "bytes": 52197,
       "sha256": "6ab7a1fa3c2ac03e19fe35afcf264d5ba461e8602bb978e5019884cb756e73f1",
-      "gitBlob": "98ebc8422cdd5a2f283d399433788bed25ecc306"
+      "gitBlob": "98ebc8422cdd5a2f283d399433788bed25ecc306",
+      "profile": "core"
     },
     {
       "group": "registry-scalar",
       "path": "cpp/src/arrow/compute/kernels/scalar_set_lookup.cc",
       "bytes": 25166,
       "sha256": "86abffb00049dd341aaa92af51b3e86a2727bb08a346b2b82e39423ba38b757d",
-      "gitBlob": "e2d5583e36e6b9ef5317c6bc61e9170aa36a7029"
+      "gitBlob": "e2d5583e36e6b9ef5317c6bc61e9170aa36a7029",
+      "profile": "core"
     },
     {
       "group": "registry-scalar",
       "path": "cpp/src/arrow/compute/kernels/scalar_string_ascii.cc",
       "bytes": 143700,
       "sha256": "2ac66727a9af532248df1f2a15c49b7c14235277470fde604149d8a2a568224f",
-      "gitBlob": "6f02432d3d4efbe35584a610c9ee6d8535be4f9a"
+      "gitBlob": "6f02432d3d4efbe35584a610c9ee6d8535be4f9a",
+      "profile": "core"
     },
     {
       "group": "registry-scalar",
       "path": "cpp/src/arrow/compute/kernels/scalar_string_utf8.cc",
       "bytes": 56484,
       "sha256": "d713a1426eb71479eb9322e1774ec28911011664810e993a40e50f56664b94df",
-      "gitBlob": "cf248b7c9f87904249a45f9e730b1dae3ea4f008"
+      "gitBlob": "cf248b7c9f87904249a45f9e730b1dae3ea4f008",
+      "profile": "core"
     },
     {
       "group": "registry-scalar",
       "path": "cpp/src/arrow/compute/kernels/scalar_temporal_binary.cc",
       "bytes": 23300,
       "sha256": "4154aa6de834b51d9c8f116d500e41b93cdcb1ec22839bf6b9ae7f4fb51e286a",
-      "gitBlob": "350463ddbee5aa3acf0b3f4f04f033e27a7ac02e"
+      "gitBlob": "350463ddbee5aa3acf0b3f4f04f033e27a7ac02e",
+      "profile": "core"
     },
     {
       "group": "registry-scalar",
       "path": "cpp/src/arrow/compute/kernels/scalar_temporal_unary.cc",
       "bytes": 84692,
       "sha256": "1888a293baa00d78f8e6cf55f8efd06f04e917b5e6f180dbed3868f79088f938",
-      "gitBlob": "35b1deb3cda582d7186990559f639dab28f91a15"
+      "gitBlob": "35b1deb3cda582d7186990559f639dab28f91a15",
+      "profile": "core"
     },
     {
       "group": "registry-scalar",
       "path": "cpp/src/arrow/compute/kernels/scalar_validity.cc",
       "bytes": 11341,
       "sha256": "1416c1b89ebce039525090613d3f281686c75c87e9dde02a17b90b6b41c40f02",
-      "gitBlob": "8505fc4c6e0af5d96a71fe0ba7e1fe26528316b1"
+      "gitBlob": "8505fc4c6e0af5d96a71fe0ba7e1fe26528316b1",
+      "profile": "core"
     },
     {
       "group": "cast-core",
       "path": "cpp/src/arrow/compute/function.cc",
       "bytes": 17443,
       "sha256": "cefb8497e6c326319e1240c47020a51bb5dd7db600c1887abd376d513801c5c1",
-      "gitBlob": "0478a3d1e801ac2a1adb3325a52e537224353174"
+      "gitBlob": "0478a3d1e801ac2a1adb3325a52e537224353174",
+      "profile": "core"
     },
     {
       "group": "cast-core",
       "path": "cpp/src/arrow/compute/function_internal.cc",
       "bytes": 5690,
       "sha256": "7c5a13e6595f4ea5b2c1acd993271f1563cff4521c36e8b5127a7020f5d3a78a",
-      "gitBlob": "8d85254209d7d4cd7d9ca1bb99c8ca743809d10d"
+      "gitBlob": "8d85254209d7d4cd7d9ca1bb99c8ca743809d10d",
+      "profile": "core"
     },
     {
       "group": "cast-core",
       "path": "cpp/src/arrow/compute/kernel.cc",
       "bytes": 16373,
       "sha256": "68aaf81d1315b9f5a81ad98d8858ba2b87b48c2b5b59861bb3771e1b2246d0d3",
-      "gitBlob": "5e7461cc52d0eb5b0c5a2a447ff5d4625dce4aaa"
+      "gitBlob": "5e7461cc52d0eb5b0c5a2a447ff5d4625dce4aaa",
+      "profile": "core"
     },
     {
       "group": "cast-core",
       "path": "cpp/src/arrow/compute/kernels/scalar_cast_boolean.cc",
       "bytes": 2754,
       "sha256": "d8f97eda2f2135c0ccec677444f4fd5393e5094c6717d737d65e0e2b9cfa41a7",
-      "gitBlob": "260981e1c368a13e4fce9612e1632efce7e311c4"
+      "gitBlob": "260981e1c368a13e4fce9612e1632efce7e311c4",
+      "profile": "core"
     },
     {
       "group": "cast-core",
       "path": "cpp/src/arrow/compute/kernels/scalar_cast_dictionary.cc",
       "bytes": 4664,
       "sha256": "8ee3e4efc38fb20492c23447695df65f27ab2e8577ad38ae9e0d573c16dafafd",
-      "gitBlob": "ae88ef1cb7534b478712b8889ac817f710182be7"
+      "gitBlob": "ae88ef1cb7534b478712b8889ac817f710182be7",
+      "profile": "core"
     },
     {
       "group": "cast-core",
       "path": "cpp/src/arrow/compute/kernels/scalar_cast_extension.cc",
       "bytes": 2967,
       "sha256": "b7eaa1cb23fcd668a18a9d48b9c23caf8518df5a8225a6bbc3b9a53730bea140",
-      "gitBlob": "2a54d28c6fb64353135c474103cc6e1d8feb5629"
+      "gitBlob": "2a54d28c6fb64353135c474103cc6e1d8feb5629",
+      "profile": "core"
     },
     {
       "group": "cast-core",
       "path": "cpp/src/arrow/compute/kernels/scalar_cast_nested.cc",
       "bytes": 23128,
       "sha256": "fddc74ecfce9e348041b907fbe3449a21256c95e162a2d41c6f95721ce16e11d",
-      "gitBlob": "74c098ac15fb6ace9a47c718497667a2b37068ef"
+      "gitBlob": "74c098ac15fb6ace9a47c718497667a2b37068ef",
+      "profile": "core"
     },
     {
       "group": "cast-core",
       "path": "cpp/src/arrow/compute/kernels/scalar_cast_numeric.cc",
       "bytes": 44001,
       "sha256": "75c5b77e1bf6a6b2d009baba6b9e9bb32ed7ec107667fd936d1b61174fae18eb",
-      "gitBlob": "b000efd1e028bb098628dc74ac417d6e6f300f22"
+      "gitBlob": "b000efd1e028bb098628dc74ac417d6e6f300f22",
+      "profile": "core"
     },
     {
       "group": "cast-core",
       "path": "cpp/src/arrow/compute/kernels/scalar_cast_string.cc",
       "bytes": 33212,
       "sha256": "cf5fab0ca6fc2acb2ef954350b085dc0c321203b290833cc94f772d37b4f7e1b",
-      "gitBlob": "cab075ec08ddff08bd1c6438432a21d1e07028d1"
+      "gitBlob": "cab075ec08ddff08bd1c6438432a21d1e07028d1",
+      "profile": "core"
     },
     {
       "group": "cast-core",
       "path": "cpp/src/arrow/compute/kernels/scalar_cast_temporal.cc",
       "bytes": 26004,
       "sha256": "1f37889f0218bb6681da200e156b271574410ef281b7847a0d1b87eeee8df095",
-      "gitBlob": "a293000d56640b03784b742aa77fe33285c56916"
+      "gitBlob": "a293000d56640b03784b742aa77fe33285c56916",
+      "profile": "core"
     },
     {
       "group": "selection",
       "path": "cpp/src/arrow/compute/kernels/vector_selection_filter_internal.cc",
       "bytes": 47973,
       "sha256": "39fe1da2780de8339f03276d41d7945da937098aa6bdfc6e324f2c1e372baae4",
-      "gitBlob": "bf67a474f31e251530ee0d752d90ad50e74abeaa"
+      "gitBlob": "bf67a474f31e251530ee0d752d90ad50e74abeaa",
+      "profile": "core"
     },
     {
       "group": "selection",
       "path": "cpp/src/arrow/compute/kernels/vector_selection_internal.cc",
       "bytes": 40230,
       "sha256": "0188d14aca9e1372ac5862d770b2b0a4b7e06bab2421329c0f1a6350f406649a",
-      "gitBlob": "7189d42850e79756ae4507a72da024e1129b5659"
+      "gitBlob": "7189d42850e79756ae4507a72da024e1129b5659",
+      "profile": "core"
     },
     {
       "group": "selection",
       "path": "cpp/src/arrow/compute/kernels/vector_selection_take_internal.cc",
       "bytes": 32828,
       "sha256": "930fc3c1aa2e677b2206434c30c58ecd81a3e18467334666e3d6a2f0dd9f3aaa",
-      "gitBlob": "c45cc552a2cc5e91e02e1c59bb3c5a1311626d99"
+      "gitBlob": "c45cc552a2cc5e91e02e1c59bb3c5a1311626d99",
+      "profile": "core"
     },
     {
       "group": "cast-internal",
       "path": "cpp/src/arrow/compute/kernels/scalar_cast_internal.cc",
       "bytes": 11949,
       "sha256": "70b25cd1eea28bf91486ca9954e3c91ec62b4f45b24d31feba3049559dbd3636",
-      "gitBlob": "5c43d87edcab9a08e42a93d95a7cc343a84e599c"
+      "gitBlob": "5c43d87edcab9a08e42a93d95a7cc343a84e599c",
+      "profile": "core"
     },
     {
       "group": "compute-residual",
       "path": "cpp/src/arrow/compute/ordering.cc",
       "bytes": 2559,
       "sha256": "6a56cc8f720f2d83289b498ad7a4957cbd4141e12c4fe7d60ae80a9f62897027",
-      "gitBlob": "25ad6a5ca5f822b4c31d83fe82e0bfb488370fef"
+      "gitBlob": "25ad6a5ca5f822b4c31d83fe82e0bfb488370fef",
+      "profile": "core"
     },
     {
       "group": "compute-residual",
       "path": "cpp/src/arrow/compute/kernels/codegen_internal.cc",
       "bytes": 17004,
       "sha256": "d7fa848465ef9f917fdb5e361fc77ae4d9be0fe647a8adc5da62a338ec9efb89",
-      "gitBlob": "0fd9cae7a8d71a826b4c4207accd7c8704d5786c"
+      "gitBlob": "0fd9cae7a8d71a826b4c4207accd7c8704d5786c",
+      "profile": "core"
     },
     {
       "group": "compute-residual",
       "path": "cpp/src/arrow/compute/kernels/util_internal.cc",
       "bytes": 2043,
       "sha256": "43adb9afcf5a0e19cce4fbd79b1a5783c023b2d2a29ea96890033408337ce8fd",
-      "gitBlob": "50d31362f126ade8db16e12b1bb0a8569db932bc"
+      "gitBlob": "50d31362f126ade8db16e12b1bb0a8569db932bc",
+      "profile": "core"
     },
     {
       "group": "compute-residual",
       "path": "cpp/src/arrow/compute/kernels/pivot_internal.cc",
       "bytes": 6540,
       "sha256": "91eb765cef88dbba0e9dbe6a411c8d86d9bdaf6f7d02a6159fe229674798f39d",
-      "gitBlob": "ee104919d5736970e335fd1b4c3b2c8280c27cf8"
+      "gitBlob": "ee104919d5736970e335fd1b4c3b2c8280c27cf8",
+      "profile": "core"
     },
     {
       "group": "compute-residual",
       "path": "cpp/src/arrow/compute/row/grouper.cc",
       "bytes": 39458,
       "sha256": "c313d907754776cbf4133f29d0669f982ae8d87fb046ba01345e93cc4f214533",
-      "gitBlob": "e6de001e855d003e6993d79c58262e835e5948c9"
+      "gitBlob": "e6de001e855d003e6993d79c58262e835e5948c9",
+      "profile": "core"
     },
     {
       "group": "compute-residual",
       "path": "cpp/src/arrow/compute/key_hash_internal.cc",
       "bytes": 34975,
       "sha256": "51fb481c7df3aaa5e9a4d77a4de2842c98c8b3051eb40a20ac55457a0c5c1fa5",
-      "gitBlob": "a0002efb3faf3551e76dfd3c4033350e9cc5292e"
+      "gitBlob": "a0002efb3faf3551e76dfd3c4033350e9cc5292e",
+      "profile": "core"
     },
     {
       "group": "compute-residual",
       "path": "cpp/src/arrow/compute/kernels/chunked_internal.cc",
       "bytes": 5042,
       "sha256": "b1ca13cf696f40f2f552e5a0404372fdacb3d71be8dbb591b6e6a3862518b23d",
-      "gitBlob": "e72b8e1f5bfb7c5e16eedfc8744950e12fa0dc2e"
+      "gitBlob": "e72b8e1f5bfb7c5e16eedfc8744950e12fa0dc2e",
+      "profile": "core"
     },
     {
       "group": "compute-residual",
       "path": "cpp/src/arrow/util/fixed_width_internal.cc",
       "bytes": 9037,
       "sha256": "1278a4d98fee97b20b90d46b0ca71e8103fd34b361df34c1fc016329e877c45e",
-      "gitBlob": "3f12fafb54f0fcec6f7fa60c48b483f3f601907b"
+      "gitBlob": "3f12fafb54f0fcec6f7fa60c48b483f3f601907b",
+      "profile": "core"
+    },
+    {
+      "group": "row-helpers",
+      "path": "cpp/src/arrow/compute/key_map_internal.cc",
+      "bytes": 35562,
+      "sha256": "ee2ee58dae2cb3a6604efd161f033626bc88a73434be0bf6a3631b1ccd816777",
+      "gitBlob": "e44177d6a6f91c2992e1d2f7ce0bb72065257cc9",
+      "profile": "core"
+    },
+    {
+      "group": "row-helpers",
+      "path": "cpp/src/arrow/compute/light_array_internal.cc",
+      "bytes": 31039,
+      "sha256": "ddc9a9c63d7d7452b5d8e21d7ce9f71edb293238a91c4469bd0ec01d50eb6481",
+      "gitBlob": "322f4bd7fdb1683ce2e90254dd81e779407d3280",
+      "profile": "core"
+    },
+    {
+      "group": "row-helpers",
+      "path": "cpp/src/arrow/compute/row/encode_internal.cc",
+      "bytes": 37532,
+      "sha256": "ba545d74f6ac56f8b2f5e994d3f7f385f5f6a4480c2fb24c52c95d68b77a6c43",
+      "gitBlob": "0d57cb83bfd09479ea9e39c1426881e5c0c4d27d",
+      "profile": "core"
+    },
+    {
+      "group": "row-helpers",
+      "path": "cpp/src/arrow/compute/row/compare_internal.cc",
+      "bytes": 22046,
+      "sha256": "00da32733bb745d9e48186c3fbf75c1fd088529cd3bf06285009ae3e2af1bfdc",
+      "gitBlob": "bfae3ed301cc28981d4ea47f87cc75f282e3db4f",
+      "profile": "core"
+    },
+    {
+      "group": "row-helpers",
+      "path": "cpp/src/arrow/compute/row/row_encoder_internal.cc",
+      "bytes": 12994,
+      "sha256": "37c8e4d06f5ba6cd4b445fba902131c7043bba2968732121eca8b02a536006b1",
+      "gitBlob": "0965e4e8f957188cb7334235d39e4daf3b021351",
+      "profile": "core"
+    },
+    {
+      "group": "row-helpers",
+      "path": "cpp/src/arrow/compute/row/row_internal.cc",
+      "bytes": 15327,
+      "sha256": "927068eb8fc977161011fb7140938f097c671dd2cf3b5816fbb3b6c45f7131a1",
+      "gitBlob": "492cc71ac49f3acc1ad7c6bb968961a3c285c09c",
+      "profile": "core"
+    },
+    {
+      "group": "acero-root-factories",
+      "path": "cpp/src/arrow/acero/source_node.cc",
+      "bytes": 22858,
+      "sha256": "ca56d98c7cfeffbe04d01418f9a96185fe40139b8337b8393354da2465319199",
+      "gitBlob": "2d3e2a1da1735d33d460bd3b3e183c47014a9839",
+      "profile": "acero"
+    },
+    {
+      "group": "acero-root-factories",
+      "path": "cpp/src/arrow/acero/filter_node.cc",
+      "bytes": 4485,
+      "sha256": "c117590f802aedba0b3264b77d057dcd08d0e1f3e2676b6cdeb06ac557a3f57a",
+      "gitBlob": "e5435487a007a99a86af0517404cc7be9fbd8056",
+      "profile": "acero"
+    },
+    {
+      "group": "acero-root-factories",
+      "path": "cpp/src/arrow/acero/project_node.cc",
+      "bytes": 4700,
+      "sha256": "5114788a6a101281313b5b34bf29ad6f9b278c23116cfea4d004e451512785b0",
+      "gitBlob": "c810fc071fe496790d621c13ac7f3161bbb619cf",
+      "profile": "acero"
+    },
+    {
+      "group": "acero-root-factories",
+      "path": "cpp/src/arrow/acero/sink_node.cc",
+      "bytes": 21457,
+      "sha256": "fada13f0d32965404ead13d1f450b0c01b3c51073ad3872fdc1c782b13945ddc",
+      "gitBlob": "66f447aa87f113043bb4bce27843debc931b04d1",
+      "profile": "acero"
+    },
+    {
+      "group": "acero-additional-factories",
+      "path": "cpp/src/arrow/acero/fetch_node.cc",
+      "bytes": 7473,
+      "sha256": "9af32502fae1c36163de69ee4a202acdc75dea401714c0b50a8abbb7f1337c5c",
+      "gitBlob": "f64d1e35f9e533fc7991348a2763a776fe5fe320",
+      "profile": "acero"
+    },
+    {
+      "group": "acero-additional-factories",
+      "path": "cpp/src/arrow/acero/order_by_node.cc",
+      "bytes": 5611,
+      "sha256": "e781d16163f8a1b7f28f1319c206a2fc37d96a4f7bc8547cbe03f08b61d53236",
+      "gitBlob": "1811fa9f4c73ccb643071697f671d91948fcb426",
+      "profile": "acero"
+    },
+    {
+      "group": "acero-additional-factories",
+      "path": "cpp/src/arrow/acero/pivot_longer_node.cc",
+      "bytes": 10945,
+      "sha256": "a9df2fd3e06699879ae16d30fe7fa4e9691a1a2ed06b00480d6817b1ceb53a58",
+      "gitBlob": "ea5ca44baa10bdd29d5b43a82c868f86042e4fa1",
+      "profile": "acero"
+    },
+    {
+      "group": "acero-additional-factories",
+      "path": "cpp/src/arrow/acero/union_node.cc",
+      "bytes": 4320,
+      "sha256": "7cf81d94c41d49e691139cc63be97c18376e2d9e332c0926120c8f9404a46b1c",
+      "gitBlob": "dc3ee102d4b07aac23a74c00b6d5f3c51132cfbc",
+      "profile": "acero"
+    },
+    {
+      "group": "acero-additional-factories",
+      "path": "cpp/src/arrow/acero/aggregate_internal.cc",
+      "bytes": 10020,
+      "sha256": "04a7cd0ab70becf63d6da5d2d1f3e9f2fb4d85073c08ad607267c2444f2b52d4",
+      "gitBlob": "26e4888a596adc851fdcfd36888ab339d41f7419",
+      "profile": "acero"
+    },
+    {
+      "group": "acero-additional-factories",
+      "path": "cpp/src/arrow/acero/scalar_aggregate_node.cc",
+      "bytes": 13302,
+      "sha256": "d7bd21e37c88e00c095674edb22864ae04d9fdab2cbc447a25957105c3a715b8",
+      "gitBlob": "b34f7511cc12bf76d7965357f4e692476ec988ef",
+      "profile": "acero"
+    },
+    {
+      "group": "acero-additional-factories",
+      "path": "cpp/src/arrow/acero/groupby_aggregate_node.cc",
+      "bytes": 17801,
+      "sha256": "ef1423d195b913264d053a695dd289d96306f9bcef087eb8c0b7a9865609d6cc",
+      "gitBlob": "2beef360b45d44470a0e0df328e947763d843f2e",
+      "profile": "acero"
+    },
+    {
+      "group": "acero-additional-factories",
+      "path": "cpp/src/arrow/acero/hash_join_node.cc",
+      "bytes": 52347,
+      "sha256": "4ede77b0bfaf75bab347a4930707a15550d1c5def85806038ab05a6156c2d0a7",
+      "gitBlob": "f6959818c5c2f03a41907d5ac66d55b9f4859668",
+      "profile": "acero"
+    },
+    {
+      "group": "acero-additional-factories",
+      "path": "cpp/src/arrow/acero/asof_join_node.cc",
+      "bytes": 60930,
+      "sha256": "a7029f9322d6bad7c54401be556711625fbddca27087175304a58f469ec80bd6",
+      "gitBlob": "bfba3b5e6170392da15f6bd9ee26926de93271d9",
+      "profile": "acero"
+    },
+    {
+      "group": "acero-additional-factories",
+      "path": "cpp/src/arrow/acero/sorted_merge_node.cc",
+      "bytes": 21859,
+      "sha256": "c459f3315bddbf496360b1e21172aa06315e4f5f565829c7f13d2989037d0699",
+      "gitBlob": "125eb6e3ed0f94205813cbee491a51bd8f4ac126",
+      "profile": "acero"
+    },
+    {
+      "group": "acero-support",
+      "path": "cpp/src/arrow/acero/map_node.cc",
+      "bytes": 3004,
+      "sha256": "a11740f769800f59a196a8c69110d9721887dcaa860423241c1f40932e3fad4a",
+      "gitBlob": "d2dffea72f37c539301f0ac1cae2d8082eb39d41",
+      "profile": "acero"
+    },
+    {
+      "group": "acero-support",
+      "path": "cpp/src/arrow/acero/query_context.cc",
+      "bytes": 3597,
+      "sha256": "b3891d16cf748e0ca9cec68129055f4a66eb0802a369c1ef9774beef0e61d6be",
+      "gitBlob": "18beb19ab7f8b76c4b085c7e974273f3e92d9896",
+      "profile": "acero"
+    },
+    {
+      "group": "acero-support",
+      "path": "cpp/src/arrow/acero/order_by_impl.cc",
+      "bytes": 3659,
+      "sha256": "0eb95a8a87b7095e8a70b0e07b953853b40efa7dbe2021f5c4d753433c7cdd66",
+      "gitBlob": "1165799fc661046454aacf95b4643ced2aa710b1",
+      "profile": "acero"
+    },
+    {
+      "group": "compute-runtime",
+      "path": "cpp/src/arrow/compute/expression.cc",
+      "bytes": 59277,
+      "sha256": "dc9c3b5ac8259d78f48b42c7ccf717b22926198535b5e01bf0b9aba58bfdea9f",
+      "gitBlob": "e065416208ed2fccf0c027507aef5463acda0fc7",
+      "profile": "core"
+    },
+    {
+      "group": "compute-runtime",
+      "path": "cpp/src/arrow/compute/exec.cc",
+      "bytes": 48578,
+      "sha256": "70443565689d74e3520d0c8124e3b34b8ea5e3b3e848c52d2ec67c956adcf8c3",
+      "gitBlob": "05c4936482b0bc855ea99777941db46439cc29c4",
+      "profile": "core"
+    },
+    {
+      "group": "compute-runtime",
+      "path": "cpp/src/arrow/compute/registry.cc",
+      "bytes": 12274,
+      "sha256": "9475662f8fb241231a59bb032275abc4b75184f201710b6334ba6e0a910e3edf",
+      "gitBlob": "b4f1c0f2f97c12e79e3f2b85c6e42a221ef0657a",
+      "profile": "core"
+    },
+    {
+      "group": "acero-residual",
+      "path": "cpp/src/arrow/acero/accumulation_queue.cc",
+      "bytes": 5568,
+      "sha256": "606ca998339f20c192a4180ec1ce049d4878ee30efc2a97f4fc0b81b8e88e1ce",
+      "gitBlob": "0d17dc2dbda630c40f22e137a822e95f27fcecd4",
+      "profile": "acero"
+    },
+    {
+      "group": "acero-residual",
+      "path": "cpp/src/arrow/acero/bloom_filter.cc",
+      "bytes": 15910,
+      "sha256": "b2ac220f909dcc853c114e8221b0f7a5228f1100c4060748c7bf4497132292b7",
+      "gitBlob": "47263387e5caedc414b1be0b9ccb96ca1ae04b10",
+      "profile": "acero"
+    },
+    {
+      "group": "acero-residual",
+      "path": "cpp/src/arrow/acero/hash_join.cc",
+      "bytes": 30988,
+      "sha256": "2b252c38ac0972c8b3797355948f940ddd5ec8413f4903282250e5ac95ffaa36",
+      "gitBlob": "1637f3bd351419cbc7a6516e0ffe2de906511d21",
+      "profile": "acero"
+    },
+    {
+      "group": "acero-residual",
+      "path": "cpp/src/arrow/acero/hash_join_dict.cc",
+      "bytes": 25386,
+      "sha256": "d60393b43543a249a180584df28f90ade9280ae31fce4e8eba3486cf30d15d08",
+      "gitBlob": "8db9dddb2c3a0a3a5ec987886170372a1088dd6f",
+      "profile": "acero"
+    },
+    {
+      "group": "acero-residual",
+      "path": "cpp/src/arrow/acero/swiss_join.cc",
+      "bytes": 121910,
+      "sha256": "d4213c93f8c02e53fe1a998da11d244b5e9e5e1229de7044e558df87eb4ba909",
+      "gitBlob": "831a0a08e55565ec0d19cca1db2d3d2b5251044a",
+      "profile": "acero"
+    },
+    {
+      "group": "acero-residual",
+      "path": "cpp/src/arrow/acero/task_util.cc",
+      "bytes": 14916,
+      "sha256": "87d9f630bec3ce3175b492f44f4943128a95fb64ebb27ecef79183c70a54ca32",
+      "gitBlob": "082ec99946e9fa45a3d9c0310df7fd8c0fdd0cba",
+      "profile": "acero"
+    },
+    {
+      "group": "acero-residual",
+      "path": "cpp/src/arrow/acero/time_series_util.cc",
+      "bytes": 2340,
+      "sha256": "02048800ebff92a97f2cea2466ba99edebc4da9ae214149463ac23628ba81014",
+      "gitBlob": "71133fef473067e58a902ded1806ee7b67d86f61",
+      "profile": "acero"
+    },
+    {
+      "group": "acero-residual",
+      "path": "cpp/src/arrow/acero/util.cc",
+      "bytes": 4968,
+      "sha256": "c32dfdc7ce5ac7ee5b9897453033305f898f73958a341d744c5ac6f71676e04b",
+      "gitBlob": "17d82e15ae3bb530c74acc8462e0871b868e7286",
+      "profile": "acero"
     }
   ],
   "measuredExpectedOwner": [
@@ -2241,12 +2662,1046 @@
         ]
       ],
       "source": "cpp/src/arrow/util/fixed_width_internal.cc"
+    },
+    {
+      "group": "row-helpers",
+      "symbol": "_ZN5arrow7compute12RowTableImplC1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/row/row_internal.cc"
+    },
+    {
+      "group": "row-helpers",
+      "symbol": "_ZN5arrow7compute15RowTableEncoder4InitERKNSt3__26vectorINS0_17KeyColumnMetadataENS2_9allocatorIS4_EEEEii",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/row/encode_internal.cc"
+    },
+    {
+      "group": "row-helpers",
+      "symbol": "_ZN5arrow7compute12RowTableImpl4InitEPNS_10MemoryPoolERKNS0_16RowTableMetadataE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/row/row_internal.cc"
+    },
+    {
+      "group": "row-helpers",
+      "symbol": "_ZN5arrow7compute10SwissTable4initExPNS_10MemoryPoolEib",
+      "wire": [
+        [
+          127,
+          127,
+          126,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/key_map_internal.cc"
+    },
+    {
+      "group": "row-helpers",
+      "symbol": "_ZN5arrow7compute10SwissTable7cleanupEv",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/key_map_internal.cc"
+    },
+    {
+      "group": "row-helpers",
+      "symbol": "_ZN5arrow7compute12RowTableImpl5CleanEv",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          3
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/row/row_internal.cc"
+    },
+    {
+      "group": "row-helpers",
+      "symbol": "_ZN5arrow7compute15RowTableEncoder26DecodeVaryingLengthBuffersExxxRKNS0_12RowTableImplEPNSt3__26vectorINS0_14KeyColumnArrayENS5_9allocatorIS7_EEEExPNS_4util15TempVectorStackE",
+      "wire": [
+        [
+          127,
+          126,
+          126,
+          126,
+          127,
+          127,
+          126,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/row/encode_internal.cc"
+    },
+    {
+      "group": "row-helpers",
+      "symbol": "_ZN5arrow7compute14KeyColumnArrayC1ERKNS0_17KeyColumnMetadataExPhS5_S5_ii",
+      "wire": [
+        [
+          127,
+          127,
+          126,
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          3
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/light_array_internal.cc"
+    },
+    {
+      "group": "row-helpers",
+      "symbol": "_ZN5arrow7compute15RowTableEncoder24DecodeFixedLengthBuffersExxxRKNS0_12RowTableImplEPNSt3__26vectorINS0_14KeyColumnArrayENS5_9allocatorIS7_EEEExPNS_4util15TempVectorStackE",
+      "wire": [
+        [
+          127,
+          126,
+          126,
+          126,
+          127,
+          127,
+          126,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/row/encode_internal.cc"
+    },
+    {
+      "group": "row-helpers",
+      "symbol": "_ZN5arrow7compute14KeyColumnArrayC1ERKNS0_17KeyColumnMetadataExPKhS6_S6_ii",
+      "wire": [
+        [
+          127,
+          127,
+          126,
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/light_array_internal.cc"
+    },
+    {
+      "group": "row-helpers",
+      "symbol": "_ZNK5arrow7compute14KeyColumnArray5SliceExx",
+      "wire": [
+        [
+          127,
+          127,
+          126,
+          126
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/light_array_internal.cc"
+    },
+    {
+      "group": "row-helpers",
+      "symbol": "_ZN5arrow7compute15RowTableEncoder21PrepareEncodeSelectedExxRKNSt3__26vectorINS0_14KeyColumnArrayENS2_9allocatorIS4_EEEE",
+      "wire": [
+        [
+          127,
+          126,
+          126,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/row/encode_internal.cc"
+    },
+    {
+      "group": "row-helpers",
+      "symbol": "_ZNK5arrow7compute10SwissTable12early_filterEiPKjPhS4_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/key_map_internal.cc"
+    },
+    {
+      "group": "row-helpers",
+      "symbol": "_ZNK5arrow7compute10SwissTable4findEiPKjPhPKhPjPNS_4util15TempVectorStackERKNSt3__28functionIFviPKtS3_S7_PtPvEEESG_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/key_map_internal.cc"
+    },
+    {
+      "group": "row-helpers",
+      "symbol": "_ZN5arrow7compute10SwissTable12map_new_keysEjPtPKjPjPNS_4util15TempVectorStackERKNSt3__28functionIFviPKtS4_S5_S2_PvEEERKNSA_IFNS_6StatusEiSC_SD_EEESD_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/key_map_internal.cc"
+    },
+    {
+      "group": "row-helpers",
+      "symbol": "_ZN5arrow7compute10KeyCompare20CompareColumnsToRowsEjPKtPKjPNS0_12LightContextEPjPtRKNSt3__26vectorINS0_14KeyColumnArrayENSA_9allocatorISC_EEEERKNS0_12RowTableImplEbPh",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/row/compare_internal.cc"
+    },
+    {
+      "group": "row-helpers",
+      "symbol": "_ZN5arrow7compute15RowTableEncoder14EncodeSelectedEPNS0_12RowTableImplEjPKt",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/row/encode_internal.cc"
+    },
+    {
+      "group": "row-helpers",
+      "symbol": "_ZN5arrow7compute12RowTableImpl19AppendSelectionFromERKS1_jPKt",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/row/row_internal.cc"
+    },
+    {
+      "group": "row-helpers",
+      "symbol": "_ZN5arrow7compute8internal10KeyEncoder11DecodeNullsEPNS_10MemoryPoolEiPPhPNSt3__210shared_ptrINS_6BufferEEEPi",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/row/row_encoder_internal.cc"
+    },
+    {
+      "group": "row-helpers",
+      "symbol": "_ZN5arrow7compute25ColumnArraysFromExecBatchERKNS0_9ExecBatchExxPNSt3__26vectorINS0_14KeyColumnArrayENS4_9allocatorIS6_EEEE",
+      "wire": [
+        [
+          127,
+          127,
+          126,
+          126,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/light_array_internal.cc"
+    },
+    {
+      "group": "acero-residual",
+      "symbol": "_ZN5arrow5acero22ValidateExecNodeInputsEPNS0_8ExecPlanERKNSt3__26vectorIPNS0_8ExecNodeENS3_9allocatorIS6_EEEEiPKc",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceClass": [
+        0,
+        0
+      ],
+      "priorRoleSymbolOccurrences": 12,
+      "source": "cpp/src/arrow/acero/util.cc"
+    },
+    {
+      "group": "acero-residual",
+      "symbol": "_ZNK5arrow5acero10TracedNode18NoteStartProducingENSt3__212basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceClass": [
+        0,
+        0
+      ],
+      "priorRoleSymbolOccurrences": 10,
+      "source": "cpp/src/arrow/acero/util.cc"
+    },
+    {
+      "group": "acero-residual",
+      "symbol": "_ZNK5arrow5acero10TracedNode18TraceInputReceivedERKNS_7compute9ExecBatchE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceClass": [
+        0,
+        0
+      ],
+      "priorRoleSymbolOccurrences": 8,
+      "source": "cpp/src/arrow/acero/util.cc"
+    },
+    {
+      "group": "acero-residual",
+      "symbol": "_ZNK5arrow5acero10TracedNode11TraceFinishEv",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceClass": [
+        0,
+        0
+      ],
+      "priorRoleSymbolOccurrences": 3,
+      "source": "cpp/src/arrow/acero/util.cc"
+    },
+    {
+      "group": "acero-residual",
+      "symbol": "_ZN5arrow5acero4util21SerialSequencingQueue4MakeEPNS2_9ProcessorE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceClass": [
+        0,
+        0
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "cpp/src/arrow/acero/accumulation_queue.cc"
+    },
+    {
+      "group": "acero-residual",
+      "symbol": "_ZN5arrow5acero7GetTimeEPKNS_11RecordBatchENS_4Type4typeEiy",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          126
+        ],
+        [
+          126
+        ]
+      ],
+      "priorReferenceClass": [
+        0,
+        0
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "cpp/src/arrow/acero/time_series_util.cc"
+    },
+    {
+      "group": "acero-residual",
+      "symbol": "_ZN5arrow5acero4util15SequencingQueue4MakeEPNS2_9ProcessorE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceClass": [
+        0,
+        0
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/acero/accumulation_queue.cc"
+    },
+    {
+      "group": "acero-residual",
+      "symbol": "_ZNK5arrow5acero10TracedNode17NoteInputReceivedERKNS_7compute9ExecBatchE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceClass": [
+        0,
+        0
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/acero/util.cc"
+    },
+    {
+      "group": "acero-residual",
+      "symbol": "_ZN5arrow5acero16HashJoinDictUtil17KeyDataTypesValidERKNSt3__210shared_ptrINS_8DataTypeEEES7_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceClass": [
+        0,
+        0
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/acero/hash_join_dict.cc"
+    },
+    {
+      "group": "acero-residual",
+      "symbol": "_ZN5arrow5acero18BloomFilterBuilder4MakeENS0_24BloomFilterBuildStrategyE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceClass": [
+        0,
+        0
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/acero/bloom_filter.cc"
+    },
+    {
+      "group": "acero-residual",
+      "symbol": "_ZN5arrow5acero4util17AccumulationQueueaSEOS2_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceClass": [
+        0,
+        0
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/acero/accumulation_queue.cc"
+    },
+    {
+      "group": "acero-residual",
+      "symbol": "_ZN5arrow5acero4util17AccumulationQueueC1EOS2_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceClass": [
+        0,
+        0
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/acero/accumulation_queue.cc"
+    },
+    {
+      "group": "acero-residual",
+      "symbol": "_ZN5arrow5acero4util17AccumulationQueueixEm",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceClass": [
+        0,
+        0
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/acero/accumulation_queue.cc"
+    },
+    {
+      "group": "acero-residual",
+      "symbol": "_ZN5arrow5acero12HashJoinImpl9MakeSwissEv",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceClass": [
+        0,
+        0
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/acero/swiss_join.cc"
+    },
+    {
+      "group": "acero-residual",
+      "symbol": "_ZN5arrow5acero12HashJoinImpl9MakeBasicEv",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceClass": [
+        0,
+        0
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/acero/hash_join.cc"
+    },
+    {
+      "group": "acero-residual",
+      "symbol": "_ZN5arrow5acero4util17AccumulationQueue11InsertBatchENS_7compute9ExecBatchE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceClass": [
+        0,
+        0
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/acero/accumulation_queue.cc"
+    },
+    {
+      "group": "acero-residual",
+      "symbol": "_ZNK5arrow5acero18BlockedBloomFilter4FindExxPKjPhb",
+      "wire": [
+        [
+          127,
+          126,
+          126,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceClass": [
+        0,
+        0
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/acero/bloom_filter.cc"
+    },
+    {
+      "group": "acero-residual",
+      "symbol": "_ZN5arrow5acero4util17AccumulationQueue11ConcatenateEOS2_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceClass": [
+        0,
+        0
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/acero/accumulation_queue.cc"
+    },
+    {
+      "group": "acero-residual",
+      "symbol": "_ZN5arrow5acero4util17AccumulationQueue5ClearEv",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceClass": [
+        0,
+        0
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/acero/accumulation_queue.cc"
+    },
+    {
+      "group": "acero-residual",
+      "symbol": "_ZN5arrow5acero13TaskScheduler4MakeEv",
+      "wire": [
+        [],
+        [
+          127
+        ]
+      ],
+      "priorReferenceClass": [
+        0,
+        0
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/acero/task_util.cc"
+    },
+    {
+      "group": "acero-residual",
+      "symbol": "_ZN5arrow5acero13ThreadIndexerclEv",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceClass": [
+        0,
+        0
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/acero/util.cc"
+    },
+    {
+      "group": "acero-residual",
+      "symbol": "_ZN5arrow5acero13ThreadIndexer8CapacityEv",
+      "wire": [
+        [],
+        [
+          127
+        ]
+      ],
+      "priorReferenceClass": [
+        0,
+        0
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/acero/util.cc"
     }
   ],
   "evidence": {
-    "scope": "All 61 genuine stock C++ source roles compiled successfully in earlier independently checked target attempts (26,583,999 object bytes). All 92 measured candidate U-to-D joins matched exact function types and actual ordinary code. 90 have CODE function-index relocation evidence and 2 are address-only; these are not complete provider closure or opcode-level reachability. Object bytes are not guaranteed reproducible across build paths, SDK/header provenance is partial, no link, guest or Site.",
+    "scope": "All 95 genuine stock C++ source roles independently compiled in prior target attempts (29,939,991 object bytes). There are 134 exact independently measured expected owner identities with actual strong code definitions and matching Wasm function wires: 132 CODE function-index reference class and two address-only. The 22 Acero residual prior count fields denote role-symbol occurrences, not relocation counts or opcode-level proof. Fourteen separately observed Acero strong definitions are retained without adding them to the 134 count. Per-role core and Acero export profiles were measured separately with the same remaining flags. SDK full provenance and complete linker closure are unverified; no link, guest or Site.",
     "fullLink": false,
     "guest": false,
     "site": false
-  }
+  },
+  "priorObservedStrongDefinitions": [
+    {
+      "source": "cpp/src/arrow/acero/source_node.cc",
+      "symbol": "_ZN5arrow5acero8internal18RegisterSourceNodeEPNS0_19ExecFactoryRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "flags": 4,
+      "scope": "previous actual strong ordinary CODE definition"
+    },
+    {
+      "source": "cpp/src/arrow/acero/filter_node.cc",
+      "symbol": "_ZN5arrow5acero8internal18RegisterFilterNodeEPNS0_19ExecFactoryRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "flags": 4,
+      "scope": "previous actual strong ordinary CODE definition"
+    },
+    {
+      "source": "cpp/src/arrow/acero/project_node.cc",
+      "symbol": "_ZN5arrow5acero8internal19RegisterProjectNodeEPNS0_19ExecFactoryRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "flags": 4,
+      "scope": "previous actual strong ordinary CODE definition"
+    },
+    {
+      "source": "cpp/src/arrow/acero/sink_node.cc",
+      "symbol": "_ZN5arrow5acero8internal16RegisterSinkNodeEPNS0_19ExecFactoryRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "flags": 4,
+      "scope": "previous actual strong ordinary CODE definition"
+    },
+    {
+      "source": "cpp/src/arrow/acero/fetch_node.cc",
+      "symbol": "_ZN5arrow5acero8internal17RegisterFetchNodeEPNS0_19ExecFactoryRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "flags": 4,
+      "scope": "previous actual strong ordinary CODE definition"
+    },
+    {
+      "source": "cpp/src/arrow/acero/order_by_node.cc",
+      "symbol": "_ZN5arrow5acero8internal19RegisterOrderByNodeEPNS0_19ExecFactoryRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "flags": 4,
+      "scope": "previous actual strong ordinary CODE definition"
+    },
+    {
+      "source": "cpp/src/arrow/acero/pivot_longer_node.cc",
+      "symbol": "_ZN5arrow5acero8internal23RegisterPivotLongerNodeEPNS0_19ExecFactoryRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "flags": 4,
+      "scope": "previous actual strong ordinary CODE definition"
+    },
+    {
+      "source": "cpp/src/arrow/acero/union_node.cc",
+      "symbol": "_ZN5arrow5acero8internal17RegisterUnionNodeEPNS0_19ExecFactoryRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "flags": 4,
+      "scope": "previous actual strong ordinary CODE definition"
+    },
+    {
+      "source": "cpp/src/arrow/acero/aggregate_internal.cc",
+      "symbol": "_ZN5arrow5acero8internal21RegisterAggregateNodeEPNS0_19ExecFactoryRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "flags": 4,
+      "scope": "previous actual strong ordinary CODE definition"
+    },
+    {
+      "source": "cpp/src/arrow/acero/hash_join_node.cc",
+      "symbol": "_ZN5arrow5acero8internal20RegisterHashJoinNodeEPNS0_19ExecFactoryRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "flags": 4,
+      "scope": "previous actual strong ordinary CODE definition"
+    },
+    {
+      "source": "cpp/src/arrow/acero/asof_join_node.cc",
+      "symbol": "_ZN5arrow5acero8internal20RegisterAsofJoinNodeEPNS0_19ExecFactoryRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "flags": 4,
+      "scope": "previous actual strong ordinary CODE definition"
+    },
+    {
+      "source": "cpp/src/arrow/acero/sorted_merge_node.cc",
+      "symbol": "_ZN5arrow5acero8internal23RegisterSortedMergeNodeEPNS0_19ExecFactoryRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "flags": 4,
+      "scope": "previous actual strong ordinary CODE definition"
+    },
+    {
+      "source": "cpp/src/arrow/acero/scalar_aggregate_node.cc",
+      "symbol": "_ZN5arrow5acero9aggregate19ScalarAggregateNode21MakeAggregateNodeArgsERKNSt3__210shared_ptrINS_6SchemaEEERKNS3_6vectorINS_8FieldRefENS3_9allocatorISA_EEEESF_RKNS9_INS_7compute9AggregateENSB_ISH_EEEEPNSG_11ExecContextEmb",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "flags": 4,
+      "scope": "previous actual measured internal callable exact typed definition"
+    },
+    {
+      "source": "cpp/src/arrow/acero/groupby_aggregate_node.cc",
+      "symbol": "_ZN5arrow5acero9aggregate11GroupByNode21MakeAggregateNodeArgsERKNSt3__210shared_ptrINS_6SchemaEEERKNS3_6vectorINS_8FieldRefENS3_9allocatorISA_EEEESF_RKNS9_INS_7compute9AggregateENSB_ISH_EEEEPNSG_11ExecContextEb",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "flags": 4,
+      "scope": "previous actual measured internal callable exact typed definition"
+    }
+  ]
 }
