@@ -262,3 +262,24 @@ Use the recipe's explicit archive and SDK operands for its compile-only
 candidate procedure; no second cold compilation, source/binary distribution,
 full link, original science or hosted Site activation is claimed. The new
 local deterministic tests are separate from existing archive-readback CI.
+
+### Polars canonical Python runtime-source data
+
+The [Polars recipe](../../../sites/l1/gpt-sites-runtime/recipes/polars/README.md)
+now stages the canonical root Python package from the fixed published sdist.
+The actual portable CLI and independent output inspection matched all 185
+Python/data leaves (3,492,434 bytes) and the two separate provenance files
+(16,017 bytes), with SHA-256 and Git blob identities. All 16 previously known
+cross-alias pin comparisons matched. The duplicate archive alias is checked
+for logical path/size/mode only; its bodies are not assumed equal or reread.
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run polars stage-inputs.py -- \
+  runtime-data --archive /path/to/polars-1.30.0.tar.gz --output /private/fresh-polars-python-data
+```
+
+This is source-data staging, not an installed wheel, package import, native
+extension build, Cargo resolution, allocator closure, final link, original
+calculation or hosted Site activation. Require the successful stage receipt;
+upstream material distribution remains a separate license/provenance gate.
+The new local deterministic tests are separate from archive-readback CI.

@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 import hashlib
+import gzip
 import importlib.util
 import io
 import json
@@ -14,6 +15,9 @@ from pathlib import Path
 import stat
 import sys
 import tarfile
+import tomllib
+from email import policy
+from email.parser import BytesParser
 
 _SPEC = importlib.util.spec_from_file_location("lx_polars_source", Path(__file__).with_name("verify-source.py"))
 VERIFY = importlib.util.module_from_spec(_SPEC)
@@ -130,6 +134,129 @@ def stage_workspace(data: bytes, manifest: dict, output: Path):
             "omitted_archive_files": contract["omitted_regular_files"],
             "members": [[p, len(b), sha256(b), VERIFY.git_blob_sha1(b)] for p, b in sorted(workspace.items())],
             "source_execution": False, "cargo_resolution": False,
+            "native_build": False, "guest": False,
+        })
+    finally:
+        os.close(root)
+        os.close(parent)
+
+
+def stage_runtime_data(data: bytes, manifest: dict, output: Path):
+    """Stage the genuine published Python package leaves, not a wheel or extension."""
+    VERIFY.validate_source_manifest(manifest)
+    archive = manifest["archive"]
+    contract = manifest["runtime_data_stage"]
+    require(contract["schema"] == "lx.polars.python-source-data.v1", "runtime data contract schema")
+    module = contract["module_name"]
+    require(safe_relative(module) and "/" not in module and module == manifest["package"]["name"], "module identity")
+    canonical = contract["package_root"]
+    require(canonical == module + "/", "canonical package root")
+    alias = contract["alternate_sdist_alias"]
+    require(alias.endswith("/") and safe_relative(alias[:-1]) and alias != canonical
+            and not alias.startswith(canonical) and alias.endswith("/" + canonical), "alternate archive alias")
+    rows = contract["members"]
+    require(all(isinstance(row, list) and len(row) == 3 for row in rows), "runtime member row shape")
+    require(all(safe_relative(p) and p.startswith(canonical)
+                and (p.endswith(".py") or p == canonical + "py.typed")
+                and isinstance(n, int) and 0 <= n <= archive["expanded_size_bytes"] and mode == 0o644
+                for p, n, mode in rows), "runtime member path/type/mode")
+    expected = {p: (n, mode) for p, n, mode in rows}
+    require(len(expected) == len(rows) == contract["regular_files"], "runtime member count")
+    require(sum(n for n, _ in expected.values()) == contract["regular_file_bytes"], "runtime member total bytes")
+    require(canonical + "__init__.py" in expected and canonical + "py.typed" in expected, "runtime package controls")
+    provenance = {p: (n, mode) for p, n, mode in contract["provenance"]}
+    require(len(contract["provenance"]) == 2 and set(provenance) == {"LICENSE", "PKG-INFO"}
+            and all(isinstance(n, int) and 0 < n <= archive["expanded_size_bytes"] and mode == 0o644 for n, mode in provenance.values()), "provenance roles")
+    control_paths = {contract["pyproject"], contract["cargo_manifest"]}
+    require(contract["pyproject"] == "pyproject.toml" and len(control_paths) == 2
+            and safe_relative(contract["cargo_manifest"]) and contract["cargo_manifest"].endswith("/Cargo.toml"), "packaging controls")
+    pinned = {r["path"]: r for r in manifest["selected_sources"]}
+    require(control_paths <= set(pinned), "packaging controls not pinned")
+    check_pin(data, archive["size_bytes"], archive["sha256"], "published sdist")
+    require(hashlib.sha512(data).hexdigest() == archive["sha512"], "published sdist SHA-512 mismatch")
+    require(hashlib.blake2b(data, digest_size=32).hexdigest() == archive["blake2b_256"], "published sdist BLAKE2b-256 mismatch")
+    with gzip.GzipFile(fileobj=io.BytesIO(data), mode="rb") as compressed:
+        expanded = compressed.read(archive["expanded_size_bytes"] + 1)
+    check_pin(expanded, archive["expanded_size_bytes"], archive["expanded_sha256"], "expanded TAR")
+    prefix = manifest["package"]["archive_root"] + "/"
+    seen, aliases, bodies = set(), {}, {}
+    file_bytes = 0
+    with tarfile.open(fileobj=io.BytesIO(expanded), mode="r:") as tar:
+        for member in tar:
+            name = member.name
+            require(safe_relative(name) and name.startswith(prefix) and name not in seen, "unsafe or duplicate TAR member")
+            require(member.isfile() and not member.linkname and 0 <= member.size <= archive["expanded_size_bytes"], "non-regular or oversized TAR member")
+            rel = name[len(prefix):]
+            seen.add(name)
+            file_bytes += member.size
+            require(len(seen) <= archive["regular_files"] and file_bytes <= archive["regular_file_bytes"], "TAR inventory bound")
+            mode = stat.S_IMODE(member.mode)
+            if rel.startswith(alias):
+                aliases[canonical + rel[len(alias):]] = (member.size, mode)
+                continue  # Do not read duplicate alias bodies.
+            if rel.startswith(canonical):
+                require(rel in expected and (member.size, mode) == expected[rel], "canonical runtime member extent or mode")
+            if rel in provenance:
+                require((member.size, mode) == provenance[rel], "provenance member extent or mode")
+            if rel not in expected and rel not in provenance and rel not in control_paths:
+                continue
+            if rel in pinned:
+                require(member.size == pinned[rel]["size_bytes"], "known member size")
+                if "normalized_mode" in pinned[rel]:
+                    require(mode == pinned[rel]["normalized_mode"], "known member mode")
+            stream = tar.extractfile(member)
+            require(stream is not None, "missing selected TAR body")
+            with stream:
+                body = stream.read(member.size + 1)
+            require(len(body) == member.size, "selected TAR extent")
+            if rel in pinned:
+                check_pin(body, pinned[rel]["size_bytes"], pinned[rel]["sha256"], rel)
+                require(VERIFY.git_blob_sha1(body) == pinned[rel]["git_blob_sha1"], "known selected Git blob mismatch")
+            bodies[rel] = body
+    require(len(seen) == archive["regular_files"] and file_bytes == archive["regular_file_bytes"], "complete TAR inventory mismatch")
+    require(set(bodies) == set(expected) | control_paths | set(provenance), "runtime selected member set mismatch")
+    require(aliases == expected and len(aliases) == contract["omitted_alias_regular_files"], "alternate alias logical roster mismatch")
+    require(prefix + "rust/Cargo.toml" not in seen and prefix + "src/" + module + "/__init__.py" not in seen, "unexpected Maturin src-layout marker")
+    pyproject = tomllib.loads(bodies[contract["pyproject"]].decode("utf-8"))
+    cargo = tomllib.loads(bodies[contract["cargo_manifest"]].decode("utf-8"))
+    tools = pyproject.get("tool", {}).get("maturin", {})
+    require(pyproject.get("project", {}).get("name") == module and pyproject.get("build-system", {}).get("build-backend") == "maturin",
+            "published packaging project identity")
+    require(tools.get("manifest-path") == contract["cargo_manifest"]
+            and all(key not in tools for key in ("python-source", "module-name", "python-packages")), "unsupported Maturin package path override")
+    lib = cargo.get("lib", {})
+    require(lib.get("name") == module and "cdylib" in lib.get("crate-type", []), "published native module identity")
+    info = BytesParser(policy=policy.default).parsebytes(bodies["PKG-INFO"], headersonly=True)
+    require(info.get("Name") == module and info.get("Version") == manifest["package"]["version"], "published PKG-INFO identity")
+    alias_comparisons = []
+    for path in sorted(expected):
+        old = pinned.get(alias + path[len(canonical):])
+        if old is not None:
+            body = bodies[path]
+            alias_comparisons.append([path, old["path"], len(body) == old["size_bytes"]
+                                      and sha256(body) == old["sha256"]
+                                      and VERIFY.git_blob_sha1(body) == old["git_blob_sha1"]])
+    parent, root, name, parent_path = fresh_root(output)
+    try:
+        for path in sorted(expected):
+            put(root, "site-packages/" + path, bodies[path])
+        for path in sorted(provenance):
+            put(root, "provenance/" + path, bodies[path])
+        def row(path, prefix):
+            body = bodies[path]
+            return [prefix + path, len(body), sha256(body), VERIFY.git_blob_sha1(body)]
+        return close_receipt(parent, root, name, parent_path, {
+            "schema": "lx.polars.python-runtime-source-stage.v1", "stage_verified": True,
+            "source_archive_sha256": archive["sha256"], "expanded_tar_sha256": archive["expanded_sha256"],
+            "canonical_package_root": canonical, "module_name": module,
+            "runtime_source_files": len(expected), "runtime_source_bytes": contract["regular_file_bytes"],
+            "members": [row(p, "site-packages/") for p in sorted(expected)],
+            "provenance": [row(p, "provenance/") for p in sorted(provenance)],
+            "packaging_controls": [row(p, "") for p in sorted(control_paths)],
+            "omitted_duplicate_alias_files": len(aliases), "alternate_alias_raw_bodies_read": 0,
+            "known_alias_comparisons": alias_comparisons, "selected_source_bodies": len(bodies),
+            "source_execution": False, "native_extension_present": False,
+            "wheel_install": False, "generated_dist_info": False, "cargo_resolution": False,
             "native_build": False, "guest": False,
         })
     finally:
@@ -261,6 +388,9 @@ def main(argv=None):
     workspace = subs.add_parser("workspace")
     workspace.add_argument("--archive", type=Path, required=True)
     workspace.add_argument("--output", type=Path, required=True)
+    runtime_data = subs.add_parser("runtime-data")
+    runtime_data.add_argument("--archive", type=Path, required=True)
+    runtime_data.add_argument("--output", type=Path, required=True)
     rust = subs.add_parser("toolchain")
     rust.add_argument("--archive-dir", type=Path, required=True)
     rust.add_argument("--output", type=Path, required=True)
@@ -270,6 +400,14 @@ def main(argv=None):
         manifest = json.loads(MANIFEST.read_text())
         if args.stage == "workspace":
             receipt = stage_workspace(read_exact(args.archive, manifest["archive"]["size_bytes"]), manifest, args.output)
+        elif args.stage == "runtime-data":
+            size = manifest["archive"]["size_bytes"]
+            if str(args.archive) == "-":
+                data = sys.stdin.buffer.read(size + 1)
+                require(len(data) == size, "stdin archive size")
+            else:
+                data = read_exact(args.archive, size)
+            receipt = stage_runtime_data(data, manifest, args.output)
         else:
             receipt = stage_toolchain(args.archive_dir, manifest, json.loads(PAYLOAD.read_text()), args.output)
         print(json.dumps({k: v for k, v in receipt.items() if k not in ("members", "payload_roles")}, sort_keys=True))
