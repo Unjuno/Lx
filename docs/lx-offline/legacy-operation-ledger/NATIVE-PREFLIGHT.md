@@ -497,3 +497,28 @@ constructing the scheduler overlay. SDK full provenance is incomplete. Prior
 actual object evidence and new deterministic tests remain separate from existing
 CI. No full provider closure, final link, import, SQL execution, original L19
 result, distribution or Site activation is claimed.
+
+### DuckDB secondary Python binding provider candidates (1.3.0)
+
+Six more stock binding roles (importer, type, dataframe, pandas scan, Python
+dependency and NumPy array wrapper) produced genuine prior Wasm relocatable
+objects (1,071,321 bytes). Independent machine analysis matched all 14 prior
+CODE function-index role-symbol references to unique strong definitions with
+exact Wasm type and actual CODE frame. This does not establish the prior opcode
+or a complete transitive link. Earlier representative, binding and residual
+groups remain separate actions.
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run duckdb target_candidate.py -- plan-binding-secondary
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run duckdb target_candidate.py -- \
+  compile-binding-secondary --stage /absolute/source-stage --sdk /absolute/wasi-sdk \
+  --cp-headers /absolute/python3.13-header-dir --pybind /absolute/pybind11-root \
+  --output /absolute/new-private-binding-secondary-output
+```
+
+The additional group uses the same exact source-stage receipt, candidate
+header inputs and bounded offline C++11 WASIp1 target profile without the
+scheduler overlay. SDK provenance remains partial. Genuine prior measurements,
+new deterministic local tests and existing CI are distinct. No complete link,
+package import, SQL execution, original L19 result, distribution or hosted Site
+activation is claimed.
