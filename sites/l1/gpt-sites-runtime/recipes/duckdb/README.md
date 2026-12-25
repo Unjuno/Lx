@@ -41,3 +41,16 @@ python3 -IB target_candidate.py compile-bindings --stage /absolute/source-stage 
 ```
 
 The binding group compiles only these four stock roles and does not construct or apply the scheduler overlay. It uses the same exact source-stage receipt, measured header pins, SDK anchors, candidate C++11 flags and bounded offline child policy as the representative five. It verifies both SHA-256 and Git source identities and records actual dependency pins. SDK headers outside the anchors remain observed, not fully provenance-pinned. New outputs are not independently machine-decoded by this CLI and their identity is not promised identical across build paths. The existing `plan`/`compile` representative five remains unchanged in role scope.
+
+## Residual binding candidates
+
+Five additional stock Python binding source roles previously produced 1,020,771 bytes of actual independently checked Wasm relocatable objects. The current typed evidence joins 17 prior CODE function-index role-symbol references (14 distinct names) to exact unique strong definitions and actual CODE frames. This is not prior opcode proof or transitive linker closure. The five roles are exceptions, connection type creation, Python import cache, replacement scan, and NumPy result conversion; the earlier representative five and binding four plans are unchanged.
+
+```sh
+python3 -IB target_candidate.py plan-binding-residuals
+python3 -IB target_candidate.py compile-binding-residuals --stage ./duckdb-source-stage \\
+  --sdk ./wasi-sdk --cp-headers ./cpython-target/include/python3.13 \\
+  --pybind ./pybind11 --output ./new-private-residual-output
+```
+
+This uses the same fixed stage receipt, exact 47 include directories, candidate SDK and header roots, bounded offline compile-only profile, and output evidence; SDK provenance remains partial. No source code, raw compiled object, complete link, package import, original L19 calculation or Site is supplied by this recipe.

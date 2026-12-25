@@ -504,8 +504,11 @@ def add_compile_args(p):
     p.add_argument("--arrow-archive", required=True)
 
 # The separate manifest records measured stock provider role candidates, not a full link.
-PROVIDER_LOCK_PIN = [55506,"c8b63dea5552680b2bcd55a507d7c9dfc89904c2767c792dabf5204336299a45"]
+PROVIDER_LOCK_PIN = [91787,"53a1c6a95e640f711b972d28e7a8c9f1c940d7be24caf5d20532c37f6ed9bad9"]
 PROVIDER_FLAGS = ["-DARROW_EXPORTING","-DARROW_WITH_TIMING_TESTS","--no-default-config","-fexceptions","-fwasm-exceptions","-mllvm","-wasm-use-legacy-eh=false","-mllvm","-wasm-enable-sjlj","-Qunused-arguments","-fcolor-diagnostics","-Wall","-Wno-unknown-warning-option","-Wno-pass-failed","-O3","-DNDEBUG","-O2","-std=c++17","-fPIC"]
+
+ACERO_PROVIDER_FLAGS = ["-DARROW_ACERO_EXPORTING", *PROVIDER_FLAGS[1:]]
+PROVIDER_PROFILES = {"core": PROVIDER_FLAGS, "acero": ACERO_PROVIDER_FLAGS}
 
 def load_provider_lock(path=None):
     path = Path(path) if path else HERE / "providers.lock.json"
@@ -524,37 +527,50 @@ def load_provider_lock(path=None):
     finally:
         os.close(fd)
     p = json.loads(raw)
-    checked(p["schema"] == "lx.arrow2000.wasi-provider-candidates/v1" and
+    checked(p["schema"] == "lx.arrow2000.wasi-provider-candidates/v2" and
             p["target"] == "wasm32-wasip1" and p["profile"]["host"] == "linux-x86_64" and
-            p["profile"]["flags"] == PROVIDER_FLAGS, "provider profile mismatch")
+            p["profile"]["flags"] == PROVIDER_FLAGS and
+            p["profile"]["flagsByRole"] == PROVIDER_PROFILES, "provider profile mismatch")
     archive = next(x for x in LOCK["archives"] if x["id"] == "arrow-source")
     checked([p["upstream"]["bytes"], p["upstream"]["sha256"]] ==
             [archive["size"], archive["sha256"]], "provider upstream pin mismatch")
     groups = {g["id"]: g for g in p["groups"]}
     roles = {r["path"]: r for r in p["roles"]}
-    checked(len(groups) == 8 and len(roles) == len(p["roles"]) == 61,
+    checked(len(groups) == 14 and len(roles) == len(p["roles"]) == 95,
             "provider roster size or duplicate")
     for n, r in roles.items():
         relative_name(n)
-        checked(re.fullmatch(r"cpp/src/arrow/(?:compute/[a-zA-Z0-9_/]+|util/fixed_width_internal)[.]cc", n) is not None
-                and r["group"] in groups and 0 < r["bytes"] <= 1024 * 1024
+        checked(re.fullmatch(r"cpp/src/arrow/(?:compute/[a-zA-Z0-9_/]+|acero/[a-zA-Z0-9_/]+|util/fixed_width_internal)[.]cc", n) is not None
+                and r["group"] in groups and r["profile"] in PROVIDER_PROFILES
+                and r["profile"] == groups[r["group"]]["profile"]
+                and (r["profile"] == "acero") == n.startswith("cpp/src/arrow/acero/")
+                and 0 < r["bytes"] <= 1024 * 1024
                 and re.fullmatch("[0-9a-f]{64}", r["sha256"])
                 and re.fullmatch("[0-9a-f]{40}", r["gitBlob"]),
                 "invalid provider source role: " + n)
     owners = p["measuredExpectedOwner"]
-    checked(len(owners) == len({r["symbol"] for r in owners}) == 92, "provider owner roster")
+    checked(len(owners) == len({r["symbol"] for r in owners}) == 134, "provider owner roster")
     for r in owners:
         checked(r["source"] in roles and r["group"] == roles[r["source"]]["group"]
                 and r["symbol"].startswith("_ZN") and len(r["wire"]) == 2
                 and all(isinstance(v, int) for w in r["wire"] for v in w)
-                and r["priorReferenceKinds"] and all(len(v) == 3 and v[2] > 0
-                for v in r["priorReferenceKinds"]), "invalid measured provider wire")
+                and ((r.get("priorReferenceKinds") and all(len(v) == 3 and v[2] > 0
+                for v in r["priorReferenceKinds"])) or (r.get("priorReferenceClass") == [0, 0]
+                and type(r.get("priorRoleSymbolOccurrences")) is int and r["priorRoleSymbolOccurrences"] > 0)),
+                "invalid measured provider wire or reference evidence")
     for k, g in groups.items():
         checked(sum(r["group"] == k for r in roles.values()) == g["count"] and
                 sum(r["group"] == k for r in owners) == g["measuredExpectedOwners"],
                 "provider group mismatch")
-    checked(sum(any(v[0] == 0 and v[1] == 0 for v in r["priorReferenceKinds"])
-                for r in owners) == 90, "prior reference classification mismatch")
+    checked(sum(any(v[0] == 0 and v[1] == 0 for v in r.get("priorReferenceKinds", []))
+                or r.get("priorReferenceClass") == [0, 0] for r in owners) == 132,
+                "prior reference classification mismatch")
+    observed = p["priorObservedStrongDefinitions"]
+    checked(len(observed) == len({r["symbol"] for r in observed}) == 14, "observed strong roster")
+    for r in observed:
+        checked(r["source"] in roles and r["symbol"].startswith("_ZN")
+                and len(r["wire"]) == 2 and all(isinstance(v, int) for w in r["wire"] for v in w)
+                and type(r["flags"]) is int and not r["flags"] & 19, "invalid observed strong definition")
     return p
 
 def selected_provider_roles(p, groups, roles, require_explicit=False):
@@ -575,11 +591,12 @@ def selected_provider_roles(p, groups, roles, require_explicit=False):
     checked(selected, "empty provider role selection")
     return selected
 
-def provider_argv(roots, src, obj, dep):
+def provider_argv(roots, src, obj, dep, profile="core"):
     sdk = roots["sdk"]
     srcroot = roots["source"]
-    flags = PROVIDER_FLAGS
-    checked(flags[:3] == ["-DARROW_EXPORTING", "-DARROW_WITH_TIMING_TESTS",
+    checked(profile in PROVIDER_PROFILES, "unknown provider profile")
+    flags = PROVIDER_PROFILES[profile]
+    checked(flags[:3] == [{"core": "-DARROW_EXPORTING", "acero": "-DARROW_ACERO_EXPORTING"}[profile], "-DARROW_WITH_TIMING_TESTS",
                          "--no-default-config"], "provider flag order changed")
     return [str(sdk / "bin/clang++"),
             "-I" + str(roots["profile"] / "integrated/cpp/src"),
@@ -594,7 +611,9 @@ def provider_plan(args):
     paths = {r["path"] for r in roles}
     owners = [r for r in p["measuredExpectedOwner"] if r["source"] in paths]
     print(json.dumps({"stage": "source-only-plan", "target": p["target"],
-                      "roles": roles, "flags": p["profile"]["flags"],
+                      "roles": roles, "flags": PROVIDER_PROFILES[roles[0]["profile"]] if len({r["profile"] for r in roles}) == 1 else None,
+                      "flagsByProfile": {k: PROVIDER_PROFILES[k] for k in sorted({r["profile"] for r in roles})},
+                      "priorObservedStrongDefinitions": [r for r in p["priorObservedStrongDefinitions"] if r["source"] in paths],
                       "priorMeasuredOwners": owners, "native": False,
                       "link": False, "guest": False, "site": False}))
     return 0
@@ -636,8 +655,8 @@ def compile_providers(args):
         src = verify_file(roots["source"], name, source_pins[name])
         leaf = name.removeprefix("cpp/src/").replace("/", "__")
         obj, dep = out / (leaf + ".obj"), out / (leaf + ".obj.d")
-        argv = provider_argv(roots, src, obj, dep)
-        row = {"source": name, "group": r["group"], "GO": False}
+        argv = provider_argv(roots, src, obj, dep, r["profile"])
+        row = {"source": name, "group": r["group"], "profile": r["profile"], "GO": False}
         try:
             row["child"] = run_child(argv, out, out / (obj.name + ".stdout"),
                                      out / (obj.name + ".stderr"), 200)

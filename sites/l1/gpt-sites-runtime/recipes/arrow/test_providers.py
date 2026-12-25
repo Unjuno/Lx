@@ -16,12 +16,12 @@ class ProviderPlanTests(unittest.TestCase):
     def setUp(self):
         self.p = ar.load_provider_lock()
     def test_exact_roster(self):
-        self.assertEqual(len(self.p["roles"]), 61)
-        self.assertEqual(len(self.p["measuredExpectedOwner"]), 92)
-        self.assertEqual([g["count"] for g in self.p["groups"]], [6, 11, 9, 13, 10, 3, 1, 8])
+        self.assertEqual(len(self.p["roles"]), 95)
+        self.assertEqual(len(self.p["measuredExpectedOwner"]), 134)
+        self.assertEqual([g["count"] for g in self.p["groups"]], [6, 11, 9, 13, 10, 3, 1, 8, 6, 4, 10, 3, 3, 8])
     def test_prior_wires(self):
-        self.assertEqual(sum(any(v[:2] == [0, 0] for v in r["priorReferenceKinds"])
-                             for r in self.p["measuredExpectedOwner"]), 90)
+        self.assertEqual(sum(any(v[:2] == [0, 0] for v in r.get("priorReferenceKinds", []))
+                             or r.get("priorReferenceClass") == [0, 0] for r in self.p["measuredExpectedOwner"]), 132)
         self.assertFalse(self.p["evidence"]["fullLink"])
         self.assertFalse(self.p["evidence"]["guest"])
     def test_group_select(self):
@@ -32,6 +32,32 @@ class ProviderPlanTests(unittest.TestCase):
         paths = {r["path"] for r in roles}
         self.assertIn("cpp/src/arrow/util/fixed_width_internal.cc", paths)
         self.assertEqual(sum(r["source"] in paths for r in self.p["measuredExpectedOwner"]), 28)
+    def test_acero_and_core_profiles(self):
+        roles = ar.selected_provider_roles(self.p, ["row-helpers", "acero-residual"], [])
+        self.assertEqual(len(roles), 14)
+        self.assertEqual({r["profile"] for r in roles}, {"core", "acero"})
+        roots = {"sdk": Path("/sdk"), "source": Path("/source"),
+                 "profile": Path("/profile"), "arrow_config": Path("/config")}
+        src, obj, dep = Path("/source/cpp/src/arrow/acero/util.cc"), Path("/out/x.obj"), Path("/out/x.d")
+        argv = ar.provider_argv(roots, src, obj, dep, "acero")
+        self.assertIn("-DARROW_ACERO_EXPORTING", argv)
+        self.assertNotIn("-DARROW_EXPORTING", argv)
+        self.assertEqual(argv, [v if v != "-DARROW_EXPORTING" else "-DARROW_ACERO_EXPORTING"
+                               for v in ar.provider_argv(roots, src, obj, dep)])
+        with self.assertRaises(ValueError):
+            ar.provider_argv(roots, src, obj, dep, "unknown")
+    def test_mixed_plan_and_observed(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(ar.main(["plan-providers", "--group", "row-helpers",
+                                      "--group", "acero-residual", "--group", "acero-root-factories"]), 0)
+        plan = json.loads(out.getvalue())
+        self.assertEqual(len(plan["roles"]), 18)
+        self.assertEqual(len(plan["priorMeasuredOwners"]), 42)
+        self.assertEqual(len(plan["priorObservedStrongDefinitions"]), 4)
+        self.assertIsNone(plan["flags"])
+        self.assertEqual(set(plan["flagsByProfile"]), {"core", "acero"})
+        self.assertFalse(plan["link"])
     def test_explicit_compile_selection(self):
         with self.assertRaises(ValueError):
             ar.selected_provider_roles(self.p, [], [], require_explicit=True)

@@ -444,3 +444,56 @@ compiler policy. SDK full provenance remains incomplete. Local deterministic
 tests and prior independently measured actual objects are separate from the
 existing archive-readback CI. No full native closure, link, package import,
 original L19 calculation or Site activation is claimed.
+
+### Arrow row helpers and Acero provider candidates (20.0.0)
+
+The provider recipe extends the retained 61 stock roles with six row helpers,
+25 Acero roles and three compute-runtime support roles. Its 95 previously
+compiled genuine relocatable objects total 29,939,991 bytes. Independently
+measured prior owner identities total 134 (132 CODE function-index class and two
+address-only), including 22 Acero residual identities recorded as prior
+role-symbol occurrence counts, not relocation or opcode counts. A separate
+14-definition strong Acero roster is not counted again. Core and Acero roles
+use their respective measured export flags; neither a generic Linux target nor
+full transitive provider closure is implied.
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run arrow arrow_recipe.py -- \
+  plan-providers --group row-helpers --group acero-residual
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run arrow arrow_recipe.py -- \
+  compile-providers --group row-helpers --group acero-residual \
+  --source /absolute/verified-arrow-source --profile /absolute/verified-profile \
+  --arrow-config /absolute/arrow-config --sdk /absolute/wasi-sdk \
+  --arrow-archive /absolute/apache-arrow-20.0.0.tar.gz --out /absolute/new-private-output
+```
+
+The mixed-profile plan selects 14 roles and 42 measured prior owner rows. The
+explicit compile-only action uses per-role flags and the same exact source and
+profile inputs, bounded offline children and partially pinned SDK provenance.
+Deterministic tests are separate from the genuine prior objects and existing
+CI. No new target machine-symbol re-verification, complete link, package import,
+original L19 result or hosted Site activation is claimed.
+
+### DuckDB residual Python binding provider candidates (1.3.0)
+
+The additional five stock binding roles produced genuine prior Wasm relocatable
+objects (1,020,771 bytes). Independent machine analysis matched 17 measured
+prior role-symbol occurrences, covering 14 distinct callable names, to unique
+strong definitions with exact Wasm type and CODE frame. The prior references
+are CODE function-index relocations, not asserted opcode-level direct calls.
+The representative five and prior binding four remain separate actions.
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run duckdb target_candidate.py -- plan-binding-residuals
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run duckdb target_candidate.py -- \
+  compile-binding-residuals --stage /absolute/source-stage --sdk /absolute/wasi-sdk \
+  --cp-headers /absolute/python3.13-header-dir --pybind /absolute/pybind11-root \
+  --output /absolute/new-private-binding-residual-output
+```
+
+The new finite stock group uses the same fixed candidate C++11 WASIp1 profile,
+exact selected source/header inputs, and bounded offline child policy, without
+constructing the scheduler overlay. SDK full provenance is incomplete. Prior
+actual object evidence and new deterministic tests remain separate from existing
+CI. No full provider closure, final link, import, SQL execution, original L19
+result, distribution or Site activation is claimed.
