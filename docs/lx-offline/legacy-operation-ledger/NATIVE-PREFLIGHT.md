@@ -173,3 +173,32 @@ ordinary-H2 data candidate. This checks neither unselected file identity nor
 package import, complete installation, strict link, original L18/L75 science,
 or full redistribution notices. The new deterministic tests run locally,
 separately from the existing archive-readback CI.
+
+### Optional complete SciPy solver family candidate stage
+
+The [solver recipe](../../../sites/l1/gpt-sites-runtime/recipes/scipy-solver/README.md)
+now extends the representative ABI check to the fixed 136-role ARPACK and
+PROPACK source roster. Verify the exact generated source tree before any
+separate compile-only operation. From the checkout root:
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run scipy-solver family_candidates.py -- check-manifest
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run scipy-solver family_candidates.py -- \
+  verify-source-plan /path/to/exact-generated-source --family all
+```
+
+The portable pure source transformations actually matched all 136 measured
+candidate byte sequences. Independent native candidate evidence includes 135
+new compiler objects and one retained exact earlier candidate, 24 public
+callable definitions, 380 internal callable joins, 130 selected numerical
+joins, and 12 actual APROD indirect-call type relocations. The first-family
+candidate graph still has 512 unjoined callable occurrences across 120
+names; subsequent finite provider ABI checks have revealed mismatches;
+source corrections remain separate. Do not link or use
+these candidates as a numerical runtime on this evidence alone.
+
+The compile-only procedure needs operator-supplied genuine local SDK, header
+and selected LP64 member bytes; no source or binary archive is redistributed.
+No second full cold compile, historical archive equivalence, complete DATA
+resolution, fixed original scientific guest, or hosted Site result is claimed.
+The new deterministic tests remain local, separate from archive-readback CI.
