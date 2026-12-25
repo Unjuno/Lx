@@ -1,0 +1,50 @@
+{
+  "schema": "lx.portable-recipe/v1",
+  "id": "scipy-solver",
+  "target": "wasm32-wasip1",
+  "stage": "compile-only",
+  "entrypoints": [
+    "reproduce.py"
+  ],
+  "publicInputs": [
+    {
+      "role": "SciPy 1.15.3 official source distribution",
+      "url": "https://pypi.org/project/scipy/1.15.3/#files",
+      "sha256": "eae3cf522bc7df64b42cad3925c876e1b0b6c35c1337c93e12c0f366f55b0eaf",
+      "sizeBytes": 59419214
+    },
+    {
+      "role": "f2c 20240504 source archive (observed SHA-256; upstream stronger published pin was not independently available)",
+      "version": "20240504",
+      "sha256": "12a129a1a8d9a1446f29c0a126b29e8d6a3537266921ad1851bda9933b08221b",
+      "sizeBytes": 332920,
+      "publishedMd5": "c646980473d4dc516821e019ae428329"
+    },
+    {
+      "role": "WASI SDK 34.0 Linux x86_64 official release",
+      "url": "https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-34/wasi-sdk-34.0-x86_64-linux.tar.gz",
+      "sha256": "b761e3a0721dbae9c09a0059e5fdb2bf917d1b4a8a7b430fb3b5aafb0984b2c4",
+      "sizeBytes": 192383077
+    }
+  ],
+  "privatePrerequisites": [
+    "Verified upstream source archives supplied locally",
+    "Locally built trusted stock f2c 20240504 executable and its genuine header",
+    "Local C preprocessor and extracted WASI SDK 34.0 x86_64 Linux toolchain",
+    "Existing F2PY setup/module and numerical provider operands are separate prerequisites for any future link; not included by this recipe"
+  ],
+  "evidence": {
+    "scope": "Source verification, reversible 48-stage patch recipe for 45 distinct source roles, exact source generation of 136 roles, and independent five representative target compile-only objects. No full solver target archive, link, guest, or Sites activation.",
+    "actualSourcegenRoles": 136,
+    "actualTargetRepresentativeObjects": 5,
+    "targetMachinePublicArgs": [
+      18,
+      25,
+      25,
+      27,
+      27
+    ],
+    "scopedCommonReferences": 6,
+    "distribution": "No upstream source or compiled binary is included; licenses and notices for any future binary distribution are separate gates."
+  }
+}

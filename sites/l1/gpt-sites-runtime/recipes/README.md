@@ -1,0 +1,36 @@
+# LX portable WASIp1 recipes
+
+These are build-host tools for the existing LX GPT Sites runtime, not a new Linux service or a new Site. This tree does **not** activate a profile, alter `material-contract.json`, publish private runtime inputs, or certify any fixed original guest calculation.
+
+Each package directory contains a `recipe.json` (`lx.portable-recipe/v1`), its executable, package-specific source/material pins, instructions, and deterministic unit tests. The common dispatcher validates the named relative Python entrypoint, declared public pin format, WASIp1 target and the stated evidence boundary. Each package's own verifier validates the supplied actual bytes against its declared pins. It does not supply private materials, download anything implicitly, or run a guest. Package scripts must fail closed on missing or mismatched inputs.
+
+From the repository root:
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py list
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py check all
+python3 -IB -m unittest discover -s sites/l1/gpt-sites-runtime/recipes -p test_run_recipe.py -v
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py test all
+```
+
+For an explicit package operation, first read its README, then invoke a named entrypoint with exactly the supplied arguments:
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run <recipe-id> <entrypoint.py> -- <package-arguments>
+```
+
+An operation requiring a source download, target toolchain, or private ABI input must be explicitly selected by the operator. A successful source-preflight or compile-only operation does not imply strict link, native runtime equivalence, original result, or deployment. The supplied public input pins and the package-specific output receipt remain distinct.
+
+## Existing runtime boundary
+
+The same-Site v71 composition in the parent directory requires its independently authorized complete baseline and exact supplied physical materials. These recipes do not replace that contract or its separate owner/ACL/rollback/cutover checks. Existing repository CI workflows are unchanged; the new package test commands are local deterministic checks, not claims that existing GitHub Actions ran them. Any future integration into a workflow is a separate change.
+
+The common recovery input checker is a separate offline material gate. It verifies the exact supplied shared native operand identities against its role contract and leaves historical archive identity, strict link, original science, Site readiness and distribution gates false:
+
+```sh
+node --test sites/l1/gpt-sites-runtime/tests/check-native-recovery-inputs.test.mjs
+node sites/l1/gpt-sites-runtime/scripts/check-native-recovery-inputs.mjs \
+  --input-root <owner-local-directory> --manifest inputs.json
+```
+
+The supplied manifest uses `lx.native-recovery-inputs/v1` with `roles` entries `{id,file}`, where each file path is relative to the caller-supplied input root. The public role contract is `sites/l1/gpt-sites-runtime/recovery/common-runtime-contract.json`. No runtime routing is enabled by recipe metadata.

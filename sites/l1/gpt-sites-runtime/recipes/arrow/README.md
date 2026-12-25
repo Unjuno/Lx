@@ -1,0 +1,33 @@
+# Arrow 20.0.0 / PyArrow for WASIp1
+
+This is an offline, input-pinned **source and compile-only recipe** for the existing GPT Sites runtime target `wasm32-wasip1`. The fixed L19 calculation creates an Arrow table, writes and reads Parquet, passes the same table to Polars and DuckDB, and checks the grouped sums `[3, 4]`. The recipe is not a substitute for that calculation.
+
+Previously measured evidence: six genuine Cython-generated C++ extension objects and five genuine `arrow_python` helper objects compiled successfully; seven measured directly called helper symbols matched definitions by exact Wasm function type. The actual helper target uses `ARROW_PYTHON_EXPORTING` (fixed Python CMakeLists.txt), and only `pyarrow.cc` adds the upstream Clang cast-qual warning suppression. The C++ compiler uses the previously measured WASIp1 exception profile, C++17 and release flags. Those are compile-only results, not a full package link, complete provider closure, import, original guest execution or formal Site update.
+
+## Inputs
+
+`inputs.lock.json` contains exact SHA-256 byte pins from the verified material. The Arrow release, Snappy, Thrift and Cython pure wheel pins identify the observed archive bytes. Obtain them separately from the upstream releases, then verify; this recipe performs no downloads. The exact historical trimmed Boost material is identified separately and is not the full official Boost release. No private artifact, private paths, credentials, raw object, source archive or runtime is committed here.
+
+Remaining externally prepared inputs are named, not hidden: the selected WASIp1 source profile overlay, three exact generated Arrow CMake configuration headers, the two Snappy generated headers, zlib headers, CPython 3.13.18 and NumPy 2.4.6 target headers, NumPy Cython site context and the extracted SDK34 toolchain. The lock verifies the listed role bytes. For actual compile dependencies under the official Arrow source root, the script additionally matches every selected dependency byte pin against the exact authenticated Arrow archive. The SDK check covers two target archives and the reported Clang 23.1.0-wasi-sdk version; active SDK headers outside those pins are measured in the receipt, **not** independently bound to a complete SDK release archive. A successful compile is therefore not full exact-material reproduction. The exact profile overlay and configuration generation are not recreated by this recipe yet. A clean checkout alone therefore does not establish a complete reproducible Arrow build. Do not use a substitute header or fabricate a platform capability.
+
+## Run (local/offline)
+
+```sh
+python3 arrow_recipe.py verify-archive arrow-source /path/to/apache-arrow-20.0.0.tar.gz
+python3 arrow_recipe.py stage-source --archive /path/to/apache-arrow-20.0.0.tar.gz --out ./arrow-source
+python3 arrow_recipe.py sourcegen --source ./arrow-source --profile ./profile \
+  --numpy-site ./numpy-site --cython-wheel /path/to/Cython-3.0.12-py2.py3-none-any.whl --out ./sourcegen
+python3 arrow_recipe.py preflight --source ./arrow-source --profile ./profile \
+  --arrow-config ./arrow-config --snappy-config ./snappy-config --zlib-include ./zlib-include \
+  --cpython-include ./cpython-include --numpy-include ./numpy-include --sdk ./wasi-sdk \
+  --generated ./sourcegen/generated --api ./sourcegen/api --arrow-archive /path/to/apache-arrow-20.0.0.tar.gz
+python3 arrow_recipe.py compile --source ./arrow-source --profile ./profile \
+  --arrow-config ./arrow-config --snappy-config ./snappy-config --zlib-include ./zlib-include \
+  --cpython-include ./cpython-include --numpy-include ./numpy-include --sdk ./wasi-sdk \
+  --generated ./sourcegen/generated --api ./sourcegen/api --arrow-archive /path/to/apache-arrow-20.0.0.tar.gz --out ./native \
+  --role helper:pyarrow
+```
+
+Omit the repeatable `--role` option to compile only the eleven locked roles (six generated extensions and five helpers), never the full library. Fresh output directories are required. Tool execution is deliberately limited to Linux x86_64 with bounded address space, CPU, file size and child time, and socket/network syscall denial; any unavailable child policy fails closed. Exact generated source pins and actual dependency count are checked. Target compiler output receipts include actual dependency role paths relative to explicitly provided roots and byte pins. Both real failures and observer failures must remain evidence. Local compiler diagnostics may contain local paths; do not publish them. No archive/link/import/guest actions are implemented.
+
+The tests (`python3 -m unittest discover -s . -p 'test_*.py'`) use only temporary fixtures to verify source pin, path handling, source staging, dependency-root, official archive dependency and manifest rules. A separate local host-only fixture verifies bounded resource settings and that creating a socket is denied. They are **not** native or guest evidence. No new CI workflow has been added; existing workflow path filters do not certify this recipe. License/distribution gate and deployment remain separate.

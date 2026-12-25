@@ -1,0 +1,645 @@
+{
+  "schema": "lx.polars.source-provenance.v1",
+  "package": {
+    "name": "polars",
+    "version": "1.30.0",
+    "source_url": "https://files.pythonhosted.org/packages/82/b6/8dbdf626c0705a57f052708c9fc0860ffc2aa97955930d5faaf6a66fcfd3/polars-1.30.0.tar.gz",
+    "pypi_release": "https://pypi.org/project/polars/1.30.0/",
+    "release_commit": "ee0903b7d8cf4ddfa2a2f342d9ab44dea6e67399",
+    "release_tree": "c70cef5bd37fe47ad566aef861039e9c75ecbb56",
+    "archive_root": "polars-1.30.0"
+  },
+  "archive": {
+    "size_bytes": 4668318,
+    "sha256": "dfe94ae84a5efd9ba74e616e3e125b24ca155494a931890a8f17480737c4db45",
+    "sha512": "105c803fecae986edc6633796a32f1207d0edb27348dac3a682e33bb69a7db935cf0fe012cefdb041db758a249afb19895361fdb197afeabc226e96d411f7e1f",
+    "blake2b_256": "82b68dbdf626c0705a57f052708c9fc0860ffc2aa97955930d5faaf6a66fcfd3",
+    "expanded_size_bytes": 26756096,
+    "expanded_sha256": "90eba320bd4b77cb90021c3de4323239b6c7369867b85b16eccd90870052c0eb",
+    "regular_files": 2880,
+    "regular_file_bytes": 24524942
+  },
+  "selected_sources": [
+    {
+      "path": "Cargo.lock",
+      "size_bytes": 139508,
+      "sha256": "d2ab08651d34c33ff2f4c2b7b8dde5a5d6e2af82e516067e55e5ac6392360126",
+      "git_blob_sha1": "cd156e0339e4326eb36cacf0e053403bab5160e6",
+      "upstream_git_status": "matches_release_tree_or_identical_published_alias"
+    },
+    {
+      "path": "Cargo.toml",
+      "size_bytes": 6220,
+      "sha256": "cb488af16960b03939b82c5cb541c5e899860b0d39498f659ac62daf6e632b15",
+      "git_blob_sha1": "5b319b203d9c498ed8b02512c9d9610f443e8291",
+      "upstream_git_status": "not_compared"
+    },
+    {
+      "path": "crates/polars-arrow/Cargo.toml",
+      "size_bytes": 3707,
+      "sha256": "4f9005d6028a732a9c7880a1d0cce76e5a8fd0eb90e897d367fb2f13218f4324",
+      "git_blob_sha1": "e00b56ea4e9fe1f153160a11f867265984ce8921",
+      "upstream_git_status": "not_compared",
+      "normalized_mode": 420
+    },
+    {
+      "path": "crates/polars-compute/Cargo.toml",
+      "size_bytes": 1469,
+      "sha256": "5bab45aaa71783d5bf6231e8c100291b3e50c77dffd5a16b4345ec18299c0f80",
+      "git_blob_sha1": "df8ddffe6005f6451407f2b508c9c1f216005c27",
+      "upstream_git_status": "not_compared",
+      "normalized_mode": 420
+    },
+    {
+      "path": "crates/polars-core/Cargo.toml",
+      "size_bytes": 4714,
+      "sha256": "5d7b37bc415588b8086663cfe0a8d87af6d0fdec91c7aeeca15a7e1cefc0b61d",
+      "git_blob_sha1": "38977315fb23a831b0e932b1723c89bebe830b42",
+      "upstream_git_status": "not_compared",
+      "normalized_mode": 420
+    },
+    {
+      "path": "crates/polars-core/src/lib.rs",
+      "size_bytes": 2770,
+      "sha256": "0f13cbf1b3a9fdc9ebfea8f17e463d1618167ab7f8d15915e3a3c4f9fdd57ce2",
+      "git_blob_sha1": "3c434a5ee6ed0b39009771fd2d18816197e9712f",
+      "upstream_git_status": "matches_release_tree_or_identical_published_alias"
+    },
+    {
+      "path": "crates/polars-expr/Cargo.toml",
+      "size_bytes": 2738,
+      "sha256": "063f35517d384949e35f854748e74635923de7be005d914112557df3bf709def",
+      "git_blob_sha1": "db094f09d10e606f4d5e4fa6e322f5d29b4f566b",
+      "upstream_git_status": "not_compared",
+      "normalized_mode": 420
+    },
+    {
+      "path": "crates/polars-lazy/Cargo.toml",
+      "size_bytes": 11816,
+      "sha256": "becbf924023668ed2d2381cd2f7a642c6f71f6e2d15d3b2126ba50f28c455288",
+      "git_blob_sha1": "af48689ef0160c6395089356838e5d45058aaf0c",
+      "upstream_git_status": "not_compared",
+      "normalized_mode": 420
+    },
+    {
+      "path": "crates/polars-lazy/src/frame/mod.rs",
+      "size_bytes": 91763,
+      "sha256": "9d72d77d66da88b45845f8d10895e24f35d7bacfcd07a096627ea6df0b05e142",
+      "git_blob_sha1": "6c994aaa97bbd03db4a0103c0cf22d628dbd4bba",
+      "upstream_git_status": "not_compared",
+      "normalized_mode": 420
+    },
+    {
+      "path": "crates/polars-mem-engine/Cargo.toml",
+      "size_bytes": 2282,
+      "sha256": "3fdb163d192eb20fb32d6a66c170af1e2284b157411810a17cba64e7ebe1c15a",
+      "git_blob_sha1": "cb85470612841121893fac0272d447a260e188ed",
+      "upstream_git_status": "not_compared",
+      "normalized_mode": 420
+    },
+    {
+      "path": "crates/polars-mem-engine/src/executors/group_by_partitioned.rs",
+      "size_bytes": 13292,
+      "sha256": "e1d27bd6bf6fc3d36308cb919f674da94ad86959fe32a0c89a1b768710fea20c",
+      "git_blob_sha1": "8dbde323d291fc4c56d4693ca7d924dd57dec991",
+      "upstream_git_status": "not_compared",
+      "normalized_mode": 420
+    },
+    {
+      "path": "crates/polars-mem-engine/src/executors/group_by.rs",
+      "size_bytes": 4153,
+      "sha256": "2a71c59d7a7adc493e28006a3520e4de74297a8b06ccc2b43250549b640ec3db",
+      "git_blob_sha1": "fec04ea5f3b94bca6c5b81b45b54f00ecdb55f06",
+      "upstream_git_status": "not_compared",
+      "normalized_mode": 420
+    },
+    {
+      "path": "crates/polars-mem-engine/src/executors/sort.rs",
+      "size_bytes": 2549,
+      "sha256": "a924afbc647b064037c9ce43e00ae9e666cd0caf43285b5e277a82dcc51b8cd3",
+      "git_blob_sha1": "ec1e0aad276cf811897afe3c526497df47ebc852",
+      "upstream_git_status": "not_compared",
+      "normalized_mode": 420
+    },
+    {
+      "path": "crates/polars-mem-engine/src/planner/lp.rs",
+      "size_bytes": 37106,
+      "sha256": "1618471ce5a4700fc2fe40bfcf3bc29e12d34fbcfd8c211c8e78a19b654ceddc",
+      "git_blob_sha1": "223104179d0911339061cbc6f91ce2fbb95eaa1f",
+      "upstream_git_status": "not_compared",
+      "normalized_mode": 420
+    },
+    {
+      "path": "crates/polars-ops/Cargo.toml",
+      "size_bytes": 4835,
+      "sha256": "6ac43d19d6e4aa10e725b481d93cc98ccf34273f02245fa0d6e554b99524a127",
+      "git_blob_sha1": "5135a5b98dcaa60e85c7801b74bb8f6c36551e12",
+      "upstream_git_status": "not_compared",
+      "normalized_mode": 420
+    },
+    {
+      "path": "crates/polars-plan/Cargo.toml",
+      "size_bytes": 8512,
+      "sha256": "02d43864c6fe2f17106ba4d35b86c6cd858aa62b7404545b82609df6cacf33c2",
+      "git_blob_sha1": "7bb4ad643b46b165acb4973087651e7ef977f3f0",
+      "upstream_git_status": "not_compared",
+      "normalized_mode": 420
+    },
+    {
+      "path": "crates/polars-python/Cargo.toml",
+      "size_bytes": 6516,
+      "sha256": "b62991150811bf395d59f0064f8b96f8fa3fdc95302f25700270ea7340b66920",
+      "git_blob_sha1": "a045ab5d39e6cd820e6b5a79bcb4fed731372268",
+      "upstream_git_status": "differs_from_release_tree",
+      "release_tree_git_blob_sha1": "16aa32888d790d4a21224d055b2bcc3d95b4a6cc",
+      "normalized_mode": 420
+    },
+    {
+      "path": "crates/polars-python/src/dataframe/construction.rs",
+      "size_bytes": 9767,
+      "sha256": "aaebec6c5c0a6a5817c104c6c208fcf753ca6ba1d770035d33e24750593c4815",
+      "git_blob_sha1": "62455bb9a2d064b6c3eadbe3200fc0538f998336",
+      "upstream_git_status": "matches_release_tree",
+      "release_tree_git_blob_sha1": "62455bb9a2d064b6c3eadbe3200fc0538f998336",
+      "normalized_mode": 420
+    },
+    {
+      "path": "crates/polars-python/src/dataframe/general.rs",
+      "size_bytes": 21404,
+      "sha256": "61f1a4d189e771270b1338a2c05c681c64c892130367f6c38d82cd057c41d422",
+      "git_blob_sha1": "66f8033db3c224444b5c406a064039dd34da9d5b",
+      "upstream_git_status": "matches_release_tree",
+      "release_tree_git_blob_sha1": "66f8033db3c224444b5c406a064039dd34da9d5b",
+      "normalized_mode": 420
+    },
+    {
+      "path": "crates/polars-python/src/expr/general.rs",
+      "size_bytes": 27390,
+      "sha256": "0994b603221143e3b7f9f51782df82cb8c2bca1d73e39ccd1a2f43d71fd6e12b",
+      "git_blob_sha1": "509ea0d06ef0039b0e54b8b3dfbc612c1133e2fd",
+      "upstream_git_status": "matches_release_tree",
+      "release_tree_git_blob_sha1": "509ea0d06ef0039b0e54b8b3dfbc612c1133e2fd",
+      "normalized_mode": 420
+    },
+    {
+      "path": "crates/polars-python/src/functions/lazy.rs",
+      "size_bytes": 15063,
+      "sha256": "fdc1e84b470448979cb530f2f1046d3d29d6bea6083bc7bf8cbe3b793adc6e30",
+      "git_blob_sha1": "d8ab30b5b76e588d826cd6220791b0ac214579c0",
+      "upstream_git_status": "matches_release_tree",
+      "release_tree_git_blob_sha1": "d8ab30b5b76e588d826cd6220791b0ac214579c0",
+      "normalized_mode": 420
+    },
+    {
+      "path": "crates/polars-python/src/interop/arrow/to_rust.rs",
+      "size_bytes": 8216,
+      "sha256": "a903027bbdfc24157da00cc499ec7aab1433077365fb3f2b0ae1c95c4dcd4a96",
+      "git_blob_sha1": "112ffb534784b53b6af554958234ea020fe28166",
+      "upstream_git_status": "matches_release_tree",
+      "release_tree_git_blob_sha1": "112ffb534784b53b6af554958234ea020fe28166",
+      "normalized_mode": 420
+    },
+    {
+      "path": "crates/polars-python/src/lazyframe/general.rs",
+      "size_bytes": 58493,
+      "sha256": "66d29f6095b4cf9eacf32be635b5e813e01b71c75d1152720227840bba82a9e6",
+      "git_blob_sha1": "b5fafa65afa8d4ef0f2ed2e7576ea5d134bcd2f3",
+      "upstream_git_status": "matches_release_tree",
+      "release_tree_git_blob_sha1": "b5fafa65afa8d4ef0f2ed2e7576ea5d134bcd2f3",
+      "normalized_mode": 420
+    },
+    {
+      "path": "crates/polars-python/src/lazygroupby.rs",
+      "size_bytes": 2576,
+      "sha256": "a200c87f9eca0ada88b86ce8576261ebbcc61662b9bbf0813863807b0e16e4c7",
+      "git_blob_sha1": "bbff7dfc14267ec92e22177a94f46dc3f945c6d4",
+      "upstream_git_status": "matches_release_tree",
+      "release_tree_git_blob_sha1": "bbff7dfc14267ec92e22177a94f46dc3f945c6d4",
+      "normalized_mode": 420
+    },
+    {
+      "path": "crates/polars-python/src/on_startup.rs",
+      "size_bytes": 6240,
+      "sha256": "d6979946ee5f9b3e44de61fba25cd03e8535bbf8cf9d629cc9d0499d74b7b5bb",
+      "git_blob_sha1": "01c42dbebdb30fb4bbf82caa9e5084475f4cff8e",
+      "upstream_git_status": "matches_release_tree",
+      "release_tree_git_blob_sha1": "01c42dbebdb30fb4bbf82caa9e5084475f4cff8e",
+      "normalized_mode": 420
+    },
+    {
+      "path": "crates/polars-python/src/py_modules.rs",
+      "size_bytes": 1011,
+      "sha256": "0ab737b5bef1f97150a65683e46181a2b1b35a31ab22dac9e70b865723920dec",
+      "git_blob_sha1": "ef79c08a75934df0d38cd617edce4895f2592073",
+      "upstream_git_status": "matches_release_tree",
+      "release_tree_git_blob_sha1": "ef79c08a75934df0d38cd617edce4895f2592073",
+      "normalized_mode": 420
+    },
+    {
+      "path": "crates/polars-python/src/series/export.rs",
+      "size_bytes": 7525,
+      "sha256": "8fd8e6e631bdfac877fc6e2668f1173b649808f88c06bddf1a5832865a7bcfb6",
+      "git_blob_sha1": "3ff2a45f233df7b87e61a26867756f3888d5268f",
+      "upstream_git_status": "matches_release_tree",
+      "release_tree_git_blob_sha1": "3ff2a45f233df7b87e61a26867756f3888d5268f",
+      "normalized_mode": 420
+    },
+    {
+      "path": "crates/polars-python/src/series/general.rs",
+      "size_bytes": 20052,
+      "sha256": "248f63e8321eaa3550a9725808d66a6c5853ef7a85af1573fe5f100a91770004",
+      "git_blob_sha1": "43b8ec09a904eb77de8c839b291410217323af41",
+      "upstream_git_status": "matches_release_tree",
+      "release_tree_git_blob_sha1": "43b8ec09a904eb77de8c839b291410217323af41",
+      "normalized_mode": 420
+    },
+    {
+      "path": "crates/polars-stream/Cargo.toml",
+      "size_bytes": 2855,
+      "sha256": "dc8bb7469d1bff51bd8dd79c491ea3f07294bc7bb112ea65832deac27e4d0880",
+      "git_blob_sha1": "01e23adb123425a6f47e01d1958b9c1213b8543f",
+      "upstream_git_status": "not_compared",
+      "normalized_mode": 420
+    },
+    {
+      "path": "crates/polars-utils/Cargo.toml",
+      "size_bytes": 1668,
+      "sha256": "32f7057156eb400947e28f6561ec18d19ea2fd145429ecaf98b68dc443989d6e",
+      "git_blob_sha1": "97e924cf884646131920fb781851f0ac10b77d6c",
+      "upstream_git_status": "not_compared",
+      "normalized_mode": 420
+    },
+    {
+      "path": "crates/polars-utils/src/wasm.rs",
+      "size_bytes": 980,
+      "sha256": "618d72036569616e1215ba927e2f58d19dca6e1b872a766a7ad756f8343896d5",
+      "git_blob_sha1": "9325d11a8bc51e219bf548830356471a69c02dae",
+      "upstream_git_status": "matches_release_tree_or_identical_published_alias"
+    },
+    {
+      "path": "crates/polars/Cargo.toml",
+      "size_bytes": 14016,
+      "sha256": "3a39097c94a1368cdd3679a745d52fb6a82c24efdae195e4053ca0a98add6a02",
+      "git_blob_sha1": "07a35ddf279712d487daac6861216ea8df16327f",
+      "upstream_git_status": "not_compared",
+      "normalized_mode": 420
+    },
+    {
+      "path": "polars/convert/general.py",
+      "size_bytes": 37567,
+      "sha256": "8638134492d052d6373f45fbaff1462b4c0dc94b7b91b75ec255299eccd8ce32",
+      "git_blob_sha1": "f335ae5bab92faa0987c3b1faa1876bd254b2099",
+      "upstream_git_status": "matches_release_tree_or_identical_published_alias"
+    },
+    {
+      "path": "py-polars/build.rs",
+      "size_bytes": 203,
+      "sha256": "d6f3e1391601528ee10a7af4ab6c636705a404d19fc4f3eddb002452785f1c7d",
+      "git_blob_sha1": "5024e53b68896a9683fac4becb60699dedfd7b78",
+      "upstream_git_status": "matches_release_tree",
+      "release_tree_git_blob_sha1": "5024e53b68896a9683fac4becb60699dedfd7b78",
+      "normalized_mode": 420
+    },
+    {
+      "path": "py-polars/Cargo.toml",
+      "size_bytes": 3951,
+      "sha256": "e35a976da432337c0c5be86da5515a85ef2e420d4385bf50036f920f837379de",
+      "git_blob_sha1": "90a2c851b1588b53d5b1bef1ab0933991f41d3dd",
+      "upstream_git_status": "not_compared"
+    },
+    {
+      "path": "py-polars/polars/__init__.py",
+      "size_bytes": 9558,
+      "sha256": "25353e6b9216b7d31bdd04dcc2ed5a37b66c6ae340cfc88d7df2537d8f199e32",
+      "git_blob_sha1": "4bc9da4035fe8ed63948cbb0286ed85093d56d07",
+      "upstream_git_status": "matches_release_tree",
+      "release_tree_git_blob_sha1": "4bc9da4035fe8ed63948cbb0286ed85093d56d07",
+      "normalized_mode": 420
+    },
+    {
+      "path": "py-polars/polars/_cpu_check.py",
+      "size_bytes": 10056,
+      "sha256": "5694b5afdb6e504976e3734a9bdc7c87651df7486298c44e84853e2f35ee7899",
+      "git_blob_sha1": "487b5f02590e0e9532da4cd1b5555077137310cd",
+      "upstream_git_status": "matches_release_tree",
+      "release_tree_git_blob_sha1": "487b5f02590e0e9532da4cd1b5555077137310cd",
+      "normalized_mode": 420
+    },
+    {
+      "path": "py-polars/polars/_utils/construction/dataframe.py",
+      "size_bytes": 46529,
+      "sha256": "467a859e0ed47c5b5da6f371eabf7deae7fde31d127200ce918f42209e2d9583",
+      "git_blob_sha1": "e8ae757ca3220aa459aa56097594bb0e32c5705d",
+      "upstream_git_status": "matches_release_tree",
+      "release_tree_git_blob_sha1": "e8ae757ca3220aa459aa56097594bb0e32c5705d",
+      "normalized_mode": 420
+    },
+    {
+      "path": "py-polars/polars/_utils/getitem.py",
+      "size_bytes": 15174,
+      "sha256": "779375c8452fd407622a8e4852810fbfe49e6f61f2c0f27532555443a7eceb2c",
+      "git_blob_sha1": "a6ecc51fed97cd5c7d2e2bcc1c648ae1a8825e03",
+      "upstream_git_status": "not_compared",
+      "normalized_mode": 420
+    },
+    {
+      "path": "py-polars/polars/_utils/parse/__init__.py",
+      "size_bytes": 299,
+      "sha256": "30d5cdb1f98daaf6218cb1a7912c2c738417895096d81d09d720ea52512b4983",
+      "git_blob_sha1": "2d4af64f8d821375673b3f33b7732afed01ddbab",
+      "upstream_git_status": "not_compared",
+      "normalized_mode": 420
+    },
+    {
+      "path": "py-polars/polars/_utils/parse/expr.py",
+      "size_bytes": 5322,
+      "sha256": "c384d206da9bc198f294c921b110f9d0affc6164b0e67a655e9cb811f6ebb1cf",
+      "git_blob_sha1": "2213f20a1b6f83d2e89ca20c7ff66f7a5d41ca51",
+      "upstream_git_status": "not_compared",
+      "normalized_mode": 420
+    },
+    {
+      "path": "py-polars/polars/_utils/wrap.py",
+      "size_bytes": 579,
+      "sha256": "c6280ed08fda98f9538631dd1a279beb049e63fdcc9b072040a4ef7748b22daf",
+      "git_blob_sha1": "7ab4a19320244c7ea47d1dc7294e1c74a59af855",
+      "upstream_git_status": "matches_release_tree",
+      "release_tree_git_blob_sha1": "7ab4a19320244c7ea47d1dc7294e1c74a59af855",
+      "normalized_mode": 420
+    },
+    {
+      "path": "py-polars/polars/convert/general.py",
+      "size_bytes": 37567,
+      "sha256": "8638134492d052d6373f45fbaff1462b4c0dc94b7b91b75ec255299eccd8ce32",
+      "git_blob_sha1": "f335ae5bab92faa0987c3b1faa1876bd254b2099",
+      "upstream_git_status": "matches_release_tree_or_identical_published_alias"
+    },
+    {
+      "path": "py-polars/polars/dataframe/frame.py",
+      "size_bytes": 463691,
+      "sha256": "9ec764e450f2a37dce1c629da1b19f7aacc5a15d1c8208f9d156d15bf769b204",
+      "git_blob_sha1": "bfdc9ea92b2bf7cb83f4cd0428df69e199a46b17",
+      "upstream_git_status": "matches_release_tree",
+      "release_tree_git_blob_sha1": "bfdc9ea92b2bf7cb83f4cd0428df69e199a46b17",
+      "normalized_mode": 420
+    },
+    {
+      "path": "py-polars/polars/dataframe/group_by.py",
+      "size_bytes": 38785,
+      "sha256": "af393532c096335d75082de3b5cffecfcc3f7310a9e16db91c5c30aaa00e992c",
+      "git_blob_sha1": "bb794c9ce0f01bc825b4a1eb23915dcc1ea83af9",
+      "upstream_git_status": "matches_release_tree",
+      "release_tree_git_blob_sha1": "bb794c9ce0f01bc825b4a1eb23915dcc1ea83af9",
+      "normalized_mode": 420
+    },
+    {
+      "path": "py-polars/polars/dependencies.py",
+      "size_bytes": 11302,
+      "sha256": "6316aa74be4accc254c2053f8cf2d548f874637f4a8936b50857b341c93da642",
+      "git_blob_sha1": "ec27a27f5178f046d3b00d1e8866d9a7a5d6b0b2",
+      "upstream_git_status": "matches_release_tree",
+      "release_tree_git_blob_sha1": "ec27a27f5178f046d3b00d1e8866d9a7a5d6b0b2",
+      "normalized_mode": 420
+    },
+    {
+      "path": "py-polars/polars/expr/expr.py",
+      "size_bytes": 411705,
+      "sha256": "5aa11e965680010d0f0788e6adecf186890c0d4acea37372bd8f347fee771783",
+      "git_blob_sha1": "b4dfd49e16980efc9656f4a961d88d2484043e54",
+      "upstream_git_status": "matches_release_tree",
+      "release_tree_git_blob_sha1": "b4dfd49e16980efc9656f4a961d88d2484043e54",
+      "normalized_mode": 420
+    },
+    {
+      "path": "py-polars/polars/functions/col.py",
+      "size_bytes": 12289,
+      "sha256": "e58dc16c1a95fdd0c93f169a7129a831e7978d12719717076d37067ded392847",
+      "git_blob_sha1": "5316e6f32f676dbdaed14a59f609e4b53b79b3f3",
+      "upstream_git_status": "matches_release_tree",
+      "release_tree_git_blob_sha1": "5316e6f32f676dbdaed14a59f609e4b53b79b3f3",
+      "normalized_mode": 420
+    },
+    {
+      "path": "py-polars/polars/lazyframe/frame.py",
+      "size_bytes": 315584,
+      "sha256": "baf31089e358175ae08ebdd2d12497474b538ca8b2eebe6fcf6722b72f38f2b5",
+      "git_blob_sha1": "c599f3eb5b88555629f3766ba368d8349882b53d",
+      "upstream_git_status": "matches_release_tree",
+      "release_tree_git_blob_sha1": "c599f3eb5b88555629f3766ba368d8349882b53d",
+      "normalized_mode": 420
+    },
+    {
+      "path": "py-polars/polars/lazyframe/group_by.py",
+      "size_bytes": 25705,
+      "sha256": "eb48d574d4276735ff576b1e35131152260175ebd08a1ab989ae87be7c650e04",
+      "git_blob_sha1": "989b07eaeda8b41fd9fde0377b34ae511c2e26d5",
+      "upstream_git_status": "matches_release_tree",
+      "release_tree_git_blob_sha1": "989b07eaeda8b41fd9fde0377b34ae511c2e26d5",
+      "normalized_mode": 420
+    },
+    {
+      "path": "py-polars/polars/series/series.py",
+      "size_bytes": 230593,
+      "sha256": "51911c43caa66457f436021eff2a217cc22d427887333132bcb92de14cbffd90",
+      "git_blob_sha1": "911bcedd48746c8f906b78a412f3b05587b558b6",
+      "upstream_git_status": "matches_release_tree",
+      "release_tree_git_blob_sha1": "911bcedd48746c8f906b78a412f3b05587b558b6",
+      "normalized_mode": 420
+    },
+    {
+      "path": "py-polars/rust-toolchain.toml",
+      "size_bytes": 43,
+      "sha256": "eb624fcc9973a59b1cbf6448497536591aa5c2e7448a2106aeeaa198a5a924bf",
+      "git_blob_sha1": "93879cb36a57ad3ff1615de501149475df93fc7f",
+      "upstream_git_status": "matches_release_tree_or_identical_published_alias"
+    },
+    {
+      "path": "py-polars/src/allocator.rs",
+      "size_bytes": 2219,
+      "sha256": "41d5c8870bd704d8d90527bf4c20aca626b8f7d7929748b378acec9400991705",
+      "git_blob_sha1": "ce7160a8b5059e280f1f8977ea2cd33206b49324",
+      "upstream_git_status": "matches_release_tree",
+      "release_tree_git_blob_sha1": "ce7160a8b5059e280f1f8977ea2cd33206b49324",
+      "normalized_mode": 420
+    },
+    {
+      "path": "py-polars/src/lib.rs",
+      "size_bytes": 14773,
+      "sha256": "78fd24583722f0035e3f619d173bce8075460b61fa26fecaad7b9acb3e690f3b",
+      "git_blob_sha1": "4db17e0f46b71b2f50bcd95f0e7758f874d75eb3",
+      "upstream_git_status": "matches_release_tree_or_identical_published_alias"
+    },
+    {
+      "path": "pyproject.toml",
+      "size_bytes": 8856,
+      "sha256": "8dbda4137df6a3b6d0b6537199048a75d78830ee33b64d6a4a0e1fe7ff7f6d5d",
+      "git_blob_sha1": "86f410fe78ace6a6da9ddbae079233b92f5aba56",
+      "upstream_git_status": "not_compared"
+    },
+    {
+      "path": "rust-toolchain.toml",
+      "size_bytes": 43,
+      "sha256": "eb624fcc9973a59b1cbf6448497536591aa5c2e7448a2106aeeaa198a5a924bf",
+      "git_blob_sha1": "93879cb36a57ad3ff1615de501149475df93fc7f",
+      "upstream_git_status": "matches_release_tree_or_identical_published_alias"
+    }
+  ],
+  "release_tree_difference": {
+    "path": "crates/polars-python/Cargo.toml",
+    "published_sdist_size_bytes": 6516,
+    "release_tree_size_bytes": 6495,
+    "release_tree_git_blob_sha1": "16aa32888d790d4a21224d055b2bcc3d95b4a6cc",
+    "note": "Published sdist bytes, not a replacement with the release-tree blob; no upstream difference cause inferred."
+  },
+  "target": {
+    "triple": "wasm32-wasip1",
+    "cpython": "3.13.18",
+    "status": "source_only_runtime_not_verified",
+    "root_features_default": [
+      "all",
+      "nightly"
+    ],
+    "polars_python_features_default": [
+      "all"
+    ],
+    "base_polars_dependency_feature_count": 66,
+    "pyo3": {
+      "commit": "4106d8ffb993bf3da30aa79197f6fe454f46357f",
+      "version": "0.24.2",
+      "configuration": "exact fork target config/static registration remains unverified"
+    },
+    "rayon_core": {
+      "version": "1.12.1",
+      "upstream_docs": "https://docs.rs/rayon-core/1.12.1/rayon_core/",
+      "constraint": "Implicit global pool can fall back for unsupported threads; join sequential, nonblocking spawn execution not guaranteed; no runtime proof."
+    },
+    "rust_target_docs": "https://doc.rust-lang.org/stable/rustc/platform-support/wasm32-wasip1.html",
+    "source_route": [
+      "LazyFrame.collect uses in-memory engine for the fixture's Auto non-file, non-partition sink.",
+      "Actual mem-engine group_by calls POOL.install and rayon::join; partitioned route uses POOL.current_num_threads and POOL.join.",
+      "Stock target feature set and transitive provider/link closure are unverified."
+    ]
+  },
+  "rust_toolchain": {
+    "date": "2025-04-19",
+    "manifest_url": "https://static.rust-lang.org/dist/2025-04-19/channel-rust-nightly.toml",
+    "manifest_size_bytes": 901480,
+    "manifest_sha256": "d157a059425eddfa8b928fa0593d3b70f2d9b37cb4a0dd4d400edb2837831b42",
+    "required_compressed_bytes": 142247908,
+    "components": [
+      {
+        "package": "rustc",
+        "target": "x86_64-unknown-linux-gnu",
+        "version": "1.88.0-nightly (191df20fc 2025-04-18)",
+        "package_url": "https://static.rust-lang.org/dist/2025-04-19/rustc-nightly-x86_64-unknown-linux-gnu.tar.xz",
+        "archive_sha256": "d77acf4137a6e9b8c55614fdbc600aed22fe958db8102a7b00d75904e32e173b",
+        "compressed_size_bytes": 79548480,
+        "required": true
+      },
+      {
+        "package": "cargo",
+        "target": "x86_64-unknown-linux-gnu",
+        "version": "0.89.0-nightly (d811228b1 2025-04-15)",
+        "package_url": "https://static.rust-lang.org/dist/2025-04-19/cargo-nightly-x86_64-unknown-linux-gnu.tar.xz",
+        "archive_sha256": "1e2d3b4fd1d4049359845b4aa042e49608e1039ebaee72c058d6bc36d41022f3",
+        "compressed_size_bytes": 9972632,
+        "required": true
+      },
+      {
+        "package": "rust-std",
+        "target": "x86_64-unknown-linux-gnu",
+        "version": "1.88.0-nightly (191df20fc 2025-04-18)",
+        "package_url": "https://static.rust-lang.org/dist/2025-04-19/rust-std-nightly-x86_64-unknown-linux-gnu.tar.xz",
+        "archive_sha256": "229a21661e1d0e02e87f73a32d18fb8743d515d5d20945df02c203d9e3a49ce8",
+        "compressed_size_bytes": 30838144,
+        "required": true
+      },
+      {
+        "package": "rust-std",
+        "target": "wasm32-wasip1",
+        "version": "1.88.0-nightly (191df20fc 2025-04-18)",
+        "package_url": "https://static.rust-lang.org/dist/2025-04-19/rust-std-nightly-wasm32-wasip1.tar.xz",
+        "archive_sha256": "537f949c97f35a0528cebf3cbcea1a5537fb65a30ca566a538026f6adcd86b94",
+        "compressed_size_bytes": 21888652,
+        "required": true
+      },
+      {
+        "package": "rust-src",
+        "target": "*",
+        "version": "1.88.0-nightly (191df20fc 2025-04-18)",
+        "package_url": "https://static.rust-lang.org/dist/2025-04-19/rust-src-nightly.tar.xz",
+        "archive_sha256": "17538f5890ee95dde3688c6b86c581f87f8817b1d62d91b33c5837f483ea99fe",
+        "compressed_size_bytes": 3154376,
+        "required": false
+      }
+    ],
+    "status": "official_distribution_metadata_only_archives_not_downloaded_or_installed"
+  },
+  "locked_dependencies": [
+    {
+      "name": "arboard",
+      "version": "3.5.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "sha256": "c1df21f715862ede32a0c525ce2ca4d52626bb0007f8c18b87a384503ac33e70"
+    },
+    {
+      "name": "libc",
+      "version": "0.2.172",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "sha256": "d750af042f7ef4f724306de029d18836c26c1765a54a6a3f094cbd23a7267ffa"
+    },
+    {
+      "name": "libmimalloc-sys",
+      "version": "0.1.42",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "sha256": "ec9d6fac27761dabcd4ee73571cdb06b7022dc99089acbe5435691edffaac0f4"
+    },
+    {
+      "name": "mimalloc",
+      "version": "0.1.46",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "sha256": "995942f432bbb4822a7e9c3faa87a695185b0d09273ba85f097b54f4e458f2af"
+    },
+    {
+      "name": "numpy",
+      "version": "0.24.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "sha256": "a7cfbf3f0feededcaa4d289fe3079b03659e85c5b5a177f4ba6fb01ab4fb3e39"
+    },
+    {
+      "name": "pyo3",
+      "version": "0.24.2",
+      "source": "git+https://github.com/pola-rs/pyo3?branch=build_config_0.24.2#4106d8ffb993bf3da30aa79197f6fe454f46357f"
+    },
+    {
+      "name": "pyo3-build-config",
+      "version": "0.24.2",
+      "source": "git+https://github.com/pola-rs/pyo3?branch=build_config_0.24.2#4106d8ffb993bf3da30aa79197f6fe454f46357f"
+    },
+    {
+      "name": "pyo3-ffi",
+      "version": "0.24.2",
+      "source": "git+https://github.com/pola-rs/pyo3?branch=build_config_0.24.2#4106d8ffb993bf3da30aa79197f6fe454f46357f"
+    },
+    {
+      "name": "rayon",
+      "version": "1.10.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "sha256": "b418a60154510ca1a002a752ca9714984e21e4241e804d32555251faf8b78ffa"
+    },
+    {
+      "name": "rayon-core",
+      "version": "1.12.1",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "sha256": "1465873a3dfdaa8ae7cb14b4383657caab0b3e8a0aa9ae8e04b044854c8dfce2"
+    }
+  ],
+  "scope": {
+    "source_provenance_verified": true,
+    "native_build_verified": false,
+    "strict_link_verified": false,
+    "guest_original_verified": false,
+    "distribution_license_gate": "separate",
+    "site_deployment": "not_part_of_this_recipe"
+  }
+}
