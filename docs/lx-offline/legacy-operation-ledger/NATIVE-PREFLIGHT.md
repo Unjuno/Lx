@@ -239,3 +239,26 @@ link or original science run; the DuckDB stage is not a Python extension
 build. No distribution of reconstructed source, binary or Site activation
 is authorized by these recipes. The new deterministic local tests remain
 separate from the existing archive-readback CI workflow.
+
+### SciPy measured provider corrections
+
+The [SciPy solver recipe](../../../sites/l1/gpt-sites-runtime/recipes/scipy-solver/README.md)
+now includes a measured changed-only provider correction stage. The exact
+public pure algorithm matched all 41 ARPACK and 30 PROPACK corrected source
+roles. Together with the 65 unchanged earlier candidates, the measured
+136-role native candidate joins 380 internal callable and 642 external
+callable role/symbol occurrences (130 distinct externally used names) with
+zero direct wire mismatch or unjoined name. This finite direct boundary does
+not establish transitive provider or DATA closure, strict final link, or a
+scientific runtime result. The prior mismatch evidence is retained.
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run scipy-solver provider_corrections.py -- check-manifest
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run scipy-solver provider_corrections.py -- \
+  verify-source-plan /path/to/verified-generated-sources --family all
+```
+
+Use the recipe's explicit archive and SDK operands for its compile-only
+candidate procedure; no second cold compilation, source/binary distribution,
+full link, original science or hosted Site activation is claimed. The new
+local deterministic tests are separate from existing archive-readback CI.
