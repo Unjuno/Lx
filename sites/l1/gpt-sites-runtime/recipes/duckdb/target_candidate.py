@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+"""DuckDB 1.3.0 five representative WASIp1 candidate roles: plan, overlay, compile.
+No download, source import, link, guest, runtime distribution or Site activation.
+"""
+import argparse, ctypes, hashlib, json, os, resource, shlex, signal, stat, subprocess, time
+from pathlib import Path
+
+HERE=Path(__file__).resolve().parent
+LOCK_PIN=[57940,"39b38cf9f3f8619e8dc75975676bd7a6353520ccbe253fb860a5d0856ac1753f"]
+D=os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW
+F=os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK
+W=os.O_RDWR|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW
+def need(ok,msg):
+    if not ok:raise ValueError(msg)
+def pin(b):return [len(b),hashlib.sha256(b).hexdigest()]
+def git(b):return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
+def stamp(s):return (s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid,s.st_nlink,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
+def safe(n):
+    need(isinstance(n,str) and n and not n.startswith("/") and "\\" not in n and "\0" not in n and all(x not in ("",".","..") for x in n.split("/")),"unsafe role path")
+    return n
+def read_named(p,expected=None,cap=96*1024*1024):
+    p=Path(p).absolute();need(p.resolve(strict=True)==p,"canonical named input required")
+    fd=os.open(p,F)
+    try:
+        s=os.fstat(fd);need(stat.S_ISREG(s.st_mode) and s.st_nlink==1 and 0<=s.st_size<=cap and stamp(s)==stamp(p.lstat()),"bounded regular input required")
+        buf=bytearray()
+        while len(buf)<s.st_size:
+            b=os.read(fd,min(1048576,s.st_size-len(buf)));need(b,"short input");buf.extend(b)
+        need(os.read(fd,1)==b"" and stamp(s)==stamp(os.fstat(fd))==stamp(p.lstat()),"input changed")
+        b=bytes(buf)
+        if expected is not None:need(pin(b)==expected,"exact input hash mismatch")
+        return b,stamp(s)
+    finally:os.close(fd)
+def load_lock():
+    b,_=read_named(HERE/"target-candidate.lock.json",LOCK_PIN,100000)
+    L=json.loads(b);need(L["schema"]=="lx.duckdb130.wasip1-compile-candidate/v1" and L["target"]=="wasm32-wasip1","exact target lock")
+    notice,_=read_named(HERE/L["license"]["name"],L["license"]["pin"],4096)
+    need(git(notice)==L["license"]["git"],"original MIT notice mismatch")
+    return L
+def stage_receipt(stage,L):
+    b,_=read_named(stage/"stage-receipt.json",L["sourceStageReceipt"],2*1024*1024)
+    r=json.loads(b);need(r["GO"] and r["stage"]=="source-only" and not any(r[k] for k in ("native","link","guest","site")),"exact source-only stage")
+    rows={safe(x["path"]):[x["bytes"],x["sha256"]] for x in r["files"]}
+    need(len(rows)==len(r["files"])==L["sourceStageFiles"] and sum(x[0] for x in rows.values())==L["sourceStageBytes"],"exact stage roster")
+    roles=r["roles"];need(roles["includeDirectories"]==L["includeDirs"] and len(roles["listedNativeSources"])==354 and len(roles["pythonBindingSources"])==37,"exact published stock roster")
+    for row in L["roles"]:need(rows[row["path"]]==row["pin"] and row["path"] in roles["listedNativeSources"]+roles["pythonBindingSources"],"exact selected role")
+    return rows
+def corrected_scheduler(stock,spec):
+    need(pin(stock)==spec["oldPin"] and git(stock)==spec["oldGit"],"exact stock scheduler source")
+    span=spec["span"];lo=span["offset"];old=span["old"].encode();new=span["new"].encode()
+    need(pin(old)==span["oldPin"] and pin(new)==span["newPin"] and stock.count(old)==1 and stock[lo:lo+len(old)]==old,"exact single stock guard")
+    result=stock[:lo]+new+stock[lo+len(old):]
+    need(pin(result)==spec["newPin"] and git(result)==spec["newGit"] and result[:lo]+old+result[lo+len(new):]==stock,"exact reversible scheduler guard")
+    return result
+def new_root(p):
+    p=Path(p).absolute();need(p.parent.resolve(strict=True)==p.parent and not os.path.lexists(p),"fresh canonical output required")
+    pd=os.open(p.parent,D)
+    try:
+        s=os.fstat(pd);need(stamp(s)[:5]==stamp(p.parent.lstat())[:5],"output parent identity")
+        os.mkdir(p.name,0o700,dir_fd=pd);fd=os.open(p.name,D,dir_fd=pd)
+        need(stamp(os.fstat(fd))==stamp(p.lstat()),"output root identity")
+        return fd
+    finally:os.close(pd)
+def put(fd,name,b):
+    parts=safe(name).split("/");d=os.dup(fd)
+    try:
+        for n in parts[:-1]:
+            try:os.mkdir(n,0o700,dir_fd=d)
+            except FileExistsError:pass
+            q=os.open(n,D,dir_fd=d);os.close(d);d=q
+        f=os.open(parts[-1],W,0o600,dir_fd=d)
+        try:
+            v=memoryview(b)
+            while v:
+                n=os.write(f,v);need(n>0,"write");v=v[n:]
+            os.fsync(f);s=os.fstat(f)
+            need(os.pread(f,len(b)+1,0)==b and stamp(s)==stamp(os.stat(parts[-1],dir_fd=d,follow_symlinks=False)),"exact output")
+        finally:os.close(f)
+        return pin(b)
+    finally:os.close(d)
+def overlay(stage,out,L):
+    rows=stage_receipt(stage,L);u=L["umbrella"];s=L["scheduler"]
+    ub,_=read_named(stage/u["path"],u["pin"],10000)
+    need(git(ub)==u["git"] and ub.count(b'#include "src/parallel/task_scheduler.cpp"')==1,"exact stock umbrella")
+    stock,_=read_named(stage/s["path"],s["oldPin"],100000)
+    b=corrected_scheduler(stock,s)
+    fd=new_root(out)
+    try:
+        result={"GO":True,"stage":"source-only","umbrella":put(fd,u["path"],ub),"scheduler":put(fd,s["path"],b),"native":False,"guest":False,"link":False}
+        put(fd,"receipt.json",json.dumps(result,sort_keys=True,separators=(",",":")).encode()+b"\n")
+        return result
+    finally:os.close(fd)
+def plan(L):
+    return {"GO":True,"stage":"compile-plan-only","target":L["target"],"roles":[x["path"] for x in L["roles"]],"flags":L["flags"],
+            "includeDirectories":L["includeDirs"],"schedulerVariant":L["scheduler"]["span"],"sdkScope":L["sdk"]["scope"],"native":False,"link":False,"guest":False}
+def tool_policy():
+    for k,v in ((resource.RLIMIT_AS,4294967296),(resource.RLIMIT_CPU,180),(resource.RLIMIT_FSIZE,134217728),(resource.RLIMIT_CORE,0)):
+        lo,hi=resource.getrlimit(k);n=min([v]+[x for x in (lo,hi) if x!=resource.RLIM_INFINITY]);resource.setrlimit(k,(n,n))
+    need(os.uname().machine=="x86_64" and os.uname().sysname=="Linux","offline compiler host Linux x86_64 required")
+    class Filter(ctypes.Structure):_fields_=[("code",ctypes.c_ushort),("jt",ctypes.c_ubyte),("jf",ctypes.c_ubyte),("k",ctypes.c_uint32)]
+    class Prog(ctypes.Structure):_fields_=[("len",ctypes.c_ushort),("filter",ctypes.POINTER(Filter))]
+    b=[Filter(0x20,0,0,4),Filter(0x15,1,0,0xc000003e),Filter(0x06,0,0,0x80000000),Filter(0x20,0,0,0),Filter(0x35,0,1,0x40000000),Filter(0x06,0,0,0x50001)]
+    for n in (41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,288,299,307,425):b.extend([Filter(0x15,0,1,n),Filter(0x06,0,0,0x50001)])
+    b.append(Filter(0x06,0,0,0x7fff0000));arr=(Filter*len(b))(*b);p=Prog(len(b),arr);libc=ctypes.CDLL(None,use_errno=True)
+    need(libc.prctl(38,1,0,0,0)==0 and libc.prctl(22,2,ctypes.byref(p),0,0)==0 and libc.prctl(21,0,0,0,0)==2,"compiler child network-denial failed")
+def run_child(argv,fd,label,cwd,env,wall):
+    blocked={signal.SIGINT,signal.SIGTERM};mask=signal.pthread_sigmask(signal.SIG_BLOCK,blocked);p=None;owned=False;cleaned=False;restored=False
+    logs=[]
+    def prep():signal.pthread_sigmask(signal.SIG_SETMASK,set());tool_policy()
+    try:
+        for suffix in (".stdout",".stderr"):logs.append(os.open(label+suffix,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600,dir_fd=fd))
+        p=subprocess.Popen(argv,cwd=cwd,env=env,stdin=subprocess.DEVNULL,stdout=logs[0],stderr=logs[1],start_new_session=True,preexec_fn=prep,close_fds=True)
+        owned=os.getpgid(p.pid)==p.pid and os.getsid(p.pid)==p.pid;need(owned,"owned compiler process group")
+        restored=True;signal.pthread_sigmask(signal.SIG_SETMASK,mask);deadline=time.monotonic()+wall
+        while os.waitid(os.P_PID,p.pid,os.WEXITED|os.WNOHANG|os.WNOWAIT) is None:
+            if time.monotonic()>=deadline:break
+            time.sleep(.05)
+        timed=os.waitid(os.P_PID,p.pid,os.WEXITED|os.WNOHANG|os.WNOWAIT) is None
+    finally:
+        signal.pthread_sigmask(signal.SIG_BLOCK,blocked)
+        try:
+            if p is not None and not cleaned:
+                need(owned and os.getpgid(p.pid)==p.pid and os.getsid(p.pid)==p.pid,"owned group before cleanup")
+                cleaned=True
+                try:os.killpg(p.pid,signal.SIGKILL)
+                except ProcessLookupError:pass
+                p.wait(timeout=10)
+            for f in logs:os.fsync(f);os.close(f)
+        finally:signal.pthread_sigmask(signal.SIG_SETMASK,mask)
+    return {"child":p.returncode,"timed":timed}
+def compile_roles(stage,sdk,cp,pybind,out,L):
+    need(os.uname().machine=="x86_64" and os.uname().sysname=="Linux","candidate compiler host Linux x86_64")
+    rows=stage_receipt(stage,L);inputs={}
+    for n,p in rows.items():
+        _,w=read_named(stage/n,p);inputs[str(stage/n)]=("duckdb-source",n,w,p)
+    for n,p in L["cpython"]["files"]:
+        _,w=read_named(cp/safe(n),p,2000000);inputs[str(cp/n)]=("CPython-target-header",n,w,p)
+    for n,p,g in L["pybind11"]["files"]:
+        b,w=read_named(pybind/safe(n),p,2000000);need(git(b)==g,"exact pybind candidate header");inputs[str(pybind/n)]=("pybind11-candidate-header",n,w,p)
+    for n,p in L["sdk"]["anchors"]:read_named(sdk/safe(n),p,10000000)
+    clang=(sdk/"bin/clang++").resolve(strict=True);need(clang.is_relative_to(sdk) and clang.is_file(),"explicit SDK clang++ required")
+    fd=new_root(out);reports=[];oldmask=os.umask(0o077)
+    previous={s:signal.getsignal(s) for s in (signal.SIGTERM,signal.SIGINT)}
+    def sig(n,f):raise InterruptedError("outer signal")
+    for s in previous:signal.signal(s,sig)
+    try:
+        for n in ("work","tmp"):os.mkdir(n,0o700,dir_fd=fd)
+        variant=out/"overlay";overlay(stage,variant,L)
+        for n,p in ((L["umbrella"]["path"],L["umbrella"]["pin"]),(L["scheduler"]["path"],L["scheduler"]["newPin"])):
+            _,w=read_named(variant/n,p,100000);inputs[str(variant/n)]=("scheduler-variant",n,w,p)
+        env={"PATH":"/usr/bin:/bin","LANG":"C","LC_ALL":"C","TZ":"UTC","HOME":str(out),"TMPDIR":str(out/"tmp")}
+        ver=run_child([str(sdk/"bin/clang++"),"--version"],fd,"compiler-version",str(out/"work"),env,10)
+        vb,_=read_named(out/"compiler-version.stdout",cap=65536)
+        need(ver["child"]==0 and not ver["timed"] and b"clang version" in vb and b"23.1.0-wasi-sdk" in vb,"actual compiler candidate version mismatch")
+        for role in L["roles"]:
+            n=role["path"];source=(variant if n==L["umbrella"]["path"] else stage)/n;label=n.replace("/","__")+".obj";target=out/label;dep=out/(label+".d")
+            arg=[str(sdk/"bin/clang++"),"--target=wasm32-wasip1","--sysroot="+str(sdk/"share/wasi-sysroot"),*L["flags"],*["-I"+str(stage/p) for p in L["includeDirs"]],"-I"+str(cp),"-I"+str(pybind/"include"),"-o",str(target),"-c",str(source),"-MD","-MF",str(dep),"-MT",str(target)]
+            item={"role":n,"GO":False}
+            try:
+                item.update(run_child(arg,fd,label,str(out/"work"),env,200))
+                if item["child"]==0 and not item["timed"]:
+                    ob,_=read_named(target,cap=128*1024*1024);need(ob[:8]==b"\0asm\1\0\0\0","actual relocatable Wasm output framing")
+                    db,_=read_named(dep,cap=8*1024*1024)
+                    before,sep,rest=db.decode().replace("\\\n"," ").partition(":");need(sep and Path(before.strip()).resolve()==target,"actual dependency target")
+                    paths=[str((out/"work"/p).resolve(strict=True)) for p in shlex.split(rest)];need(str(source) in paths and len(paths)==len(set(paths)),"exact current unique dependencies")
+                    dr=[]
+                    for p in paths:
+                        if p in inputs:
+                            kind,rel,w,pin0=inputs[p];need(stamp(os.lstat(p))==w,"input changed since verification")
+                        else:
+                            path=Path(p);need(path.is_relative_to(sdk/"share/wasi-sysroot/include") or path.is_relative_to(sdk/"lib/clang/23/include"),"foreign dependency")
+                            raw,w=read_named(path,cap=16*1024*1024);kind="SDK-observed-not-pre-pinned";rel=str(path.relative_to(sdk));pin0=pin(raw)
+                        dr.append([kind,rel,pin0])
+                    if source.is_relative_to(variant):
+                        need(str(variant/L["scheduler"]["path"]) in paths and str(stage/L["scheduler"]["path"]) not in paths,"actual scheduler variant selected")
+                    item.update({"GO":True,"object":pin(ob),"dependencyCount":len(dr),"dependencies":dr})
+            except (OSError,ValueError,subprocess.SubprocessError) as exc:item["error"]=type(exc).__name__
+            reports.append(item)
+        result={"GO":len(reports)==5 and all(r["GO"] for r in reports),"stage":"candidate-compile-only","roles":reports,"sdkScope":L["sdk"]["scope"],"link":False,"guest":False,"site":False}
+        put(fd,"receipt.json",json.dumps(result,sort_keys=True,separators=(",",":")).encode()+b"\n")
+        return result
+    finally:
+        for s,h in previous.items():signal.signal(s,h)
+        os.umask(oldmask);os.close(fd)
+def main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("action",choices=["plan","overlay","compile"]);p.add_argument("--stage");p.add_argument("--output");p.add_argument("--sdk");p.add_argument("--cp-headers");p.add_argument("--pybind");a=p.parse_args()
+    os.umask(0o077)
+    try:
+        L=load_lock()
+        if a.action=="plan":r=plan(L)
+        else:
+            need(a.stage and a.output,"explicit local stage and fresh output required");stage=Path(a.stage).resolve(strict=True);out=Path(a.output).absolute()
+            if a.action=="overlay":r=overlay(stage,out,L)
+            else:
+                need(a.sdk and a.cp_headers and a.pybind,"explicit local SDK and header roots required")
+                r=compile_roles(stage,Path(a.sdk).resolve(strict=True),Path(a.cp_headers).resolve(strict=True),Path(a.pybind).resolve(strict=True),out,L)
+        print(json.dumps({k:v for k,v in r.items() if k!="roles" or a.action=="plan"},sort_keys=True,separators=(",",":")))
+        return 0 if r["GO"] else 2
+    except (OSError,ValueError,KeyError,InterruptedError,subprocess.SubprocessError) as e:
+        print(json.dumps({"GO":False,"stage":a.action,"error":type(e).__name__,"link":False,"guest":False}));return 2
+if __name__=="__main__":raise SystemExit(main())
