@@ -16,12 +16,12 @@ class ProviderPlanTests(unittest.TestCase):
     def setUp(self):
         self.p = ar.load_provider_lock()
     def test_exact_roster(self):
-        self.assertEqual(len(self.p["roles"]), 117)
-        self.assertEqual(len(self.p["measuredExpectedOwner"]), 237)
-        self.assertEqual([g["count"] for g in self.p["groups"]], [6, 11, 9, 13, 10, 3, 1, 8, 6, 4, 10, 3, 3, 8, 1, 1, 5, 6, 2, 3, 2, 2])
+        self.assertEqual(len(self.p["roles"]), 126)
+        self.assertEqual(len(self.p["measuredExpectedOwner"]), 379)
+        self.assertEqual([g["count"] for g in self.p["groups"]], [6, 11, 9, 13, 10, 3, 1, 8, 6, 4, 10, 3, 3, 8, 1, 1, 5, 6, 2, 3, 2, 2, 4, 2, 3])
     def test_prior_wires(self):
         self.assertEqual(sum(any(v[:2] == [0, 0] for v in r.get("priorReferenceKinds", []))
-                             or r.get("priorReferenceClass") == [0, 0] for r in self.p["measuredExpectedOwner"]), 231)
+                             or r.get("priorReferenceClass") == [0, 0] for r in self.p["measuredExpectedOwner"]), 373)
         self.assertFalse(self.p["evidence"]["fullLink"])
         self.assertFalse(self.p["evidence"]["guest"])
     def test_group_select(self):
@@ -145,6 +145,65 @@ class ProviderPlanTests(unittest.TestCase):
         self.assertTrue(plan["priorStrongOnlyTargetHOLD"])
         self.assertTrue(all(r["actualFlags"] == 5 for r in plan["priorMeasuredWeakCandidates"]))
         self.assertFalse(plan["link"]); self.assertFalse(plan["guest"])
+    def test_bit_decimal_groups(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(ar.main(["plan-providers", "--group", "bit-utilities", "--group", "decimal-utilities"]), 0)
+        plan = json.loads(out.getvalue())
+        self.assertEqual([Path(r["path"]).name for r in plan["roles"]], [
+            "bit_block_counter.cc", "bitmap_ops.cc", "bit_util.cc", "bit_run_reader.cc",
+            "basic_decimal.cc", "decimal.cc"])
+        self.assertEqual(plan["flags"], ar.PROVIDER_FLAGS)
+        self.assertEqual(set(plan["flagsByProfile"]), {"core"})
+        owners = plan["priorMeasuredOwners"]
+        self.assertEqual(len(owners), 113)
+        for group, names, rows, refs in [("bit-utilities",16,145,4879), ("decimal-utilities",97,263,3233)]:
+            selected = [r for r in owners if r["group"] == group]
+            self.assertEqual(len(selected), names)
+            self.assertEqual(sum(r["priorRoleSymbolOccurrences"] for r in selected), rows)
+            self.assertEqual(sum(v[2] for r in selected for v in r["priorReferenceKinds"] if v[:2] == [0,0]), refs)
+            self.assertTrue(all(r["actualFlags"] == 0 and r["physicalCodeIndex"] >= 0 for r in selected))
+        self.assertEqual(plan["priorMeasuredWeakCandidates"], [])
+        self.assertFalse(plan["priorStrongOnlyTargetHOLD"])
+        self.assertFalse(plan["native"]); self.assertFalse(plan["link"]); self.assertFalse(plan["guest"]); self.assertFalse(plan["site"])
+
+    def test_bit_decimal_keeps_earlier_weak_hold(self):
+        roles = ar.selected_provider_roles(self.p, ["bit-utilities", "decimal-utilities", "python-helper-residual"], [])
+        self.assertEqual(len(roles), 9)
+        self.assertTrue(ar.provider_strong_target_hold(self.p, roles))
+        self.assertEqual(len(self.p["measuredWeakCandidates"]), 8)
+        self.assertEqual(len(self.p["priorObservedStrongDefinitions"]), 14)
+
+    def test_datum_builder_buffer_group(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(ar.main(["plan-providers", "--group", "datum-builder-buffer"]), 0)
+        plan = json.loads(out.getvalue())
+        self.assertEqual([r["path"] for r in plan["roles"]], [
+            "cpp/src/arrow/array/builder_base.cc", "cpp/src/arrow/datum.cc", "cpp/src/arrow/buffer.cc"])
+        self.assertEqual(plan["flags"], ar.PROVIDER_FLAGS)
+        owners = plan["priorMeasuredOwners"]
+        self.assertEqual(len(owners), 29)
+        self.assertEqual(sum(r["priorRoleSymbolOccurrences"] for r in owners), 258)
+        self.assertEqual(sum(v[2] for r in owners for v in r["priorReferenceKinds"] if v[:2] == [0,0]), 1580)
+        self.assertTrue(all(r["actualFlags"] == 0 and r["physicalCodeIndex"] >= 0 for r in owners))
+        self.assertFalse(plan["priorStrongOnlyTargetHOLD"])
+        self.assertTrue(plan["priorScopedMissingOwnerHOLD"])
+        self.assertFalse(plan["native"]); self.assertFalse(plan["link"]); self.assertFalse(plan["guest"]); self.assertFalse(plan["site"])
+
+    def test_free_builder_holds_are_separate(self):
+        roles = ar.selected_provider_roles(self.p, ["datum-builder-buffer"], [])
+        missing = ar.provider_scoped_missing(self.p, roles)
+        self.assertEqual(len(missing), 3)
+        self.assertEqual(sum(r["priorRoleSymbolOccurrences"] for r in missing), 13)
+        self.assertEqual(sum(r["priorCodeIndexRelocations"] for r in missing), 193)
+        self.assertTrue(all(r["observedCurrentGroupDefinitions"] == r["observedCurrentGroupUses"] == [] for r in missing))
+        self.assertFalse({r["symbol"] for r in missing} & {r["symbol"] for r in self.p["measuredExpectedOwner"]})
+        self.assertEqual(ar.provider_scoped_missing(self.p, ar.selected_provider_roles(self.p, ["bit-utilities"], [])), [])
+        self.assertTrue(ar.provider_strong_target_hold(self.p, ar.selected_provider_roles(self.p, ["datum-builder-buffer","python-helper-residual"], [])))
+        self.assertEqual(len(self.p["measuredWeakCandidates"]), 8)
+        self.assertEqual(len(self.p["priorObservedStrongDefinitions"]), 14)
+
     def test_explicit_compile_selection(self):
         with self.assertRaises(ValueError):
             ar.selected_provider_roles(self.p, [], [], require_explicit=True)

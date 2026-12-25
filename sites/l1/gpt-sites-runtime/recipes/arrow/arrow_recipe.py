@@ -504,7 +504,7 @@ def add_compile_args(p):
     p.add_argument("--arrow-archive", required=True)
 
 # The separate manifest records measured stock provider role candidates, not a full link.
-PROVIDER_LOCK_PIN = [158724,"a8131bbc168670a278f474173d68c624d47571acdb93aa4b6d331ad17f52dc4b"]
+PROVIDER_LOCK_PIN = [231507,"3d8d594d569a7e50832ea95c4a1f1dae8297becb7499e92824b65dd8368f9d60"]
 PROVIDER_FLAGS = ["-DARROW_EXPORTING","-DARROW_WITH_TIMING_TESTS","--no-default-config","-fexceptions","-fwasm-exceptions","-mllvm","-wasm-use-legacy-eh=false","-mllvm","-wasm-enable-sjlj","-Qunused-arguments","-fcolor-diagnostics","-Wall","-Wno-unknown-warning-option","-Wno-pass-failed","-O3","-DNDEBUG","-O2","-std=c++17","-fPIC"]
 
 ACERO_PROVIDER_FLAGS = ["-DARROW_ACERO_EXPORTING", *PROVIDER_FLAGS[1:]]
@@ -529,7 +529,7 @@ def load_provider_lock(path=None):
     finally:
         os.close(fd)
     p = json.loads(raw)
-    checked(p["schema"] == "lx.arrow2000.wasi-provider-candidates/v6" and
+    checked(p["schema"] == "lx.arrow2000.wasi-provider-candidates/v8" and
             p["target"] == "wasm32-wasip1" and p["profile"]["host"] == "linux-x86_64" and
             p["profile"]["flags"] == PROVIDER_FLAGS and
             p["profile"]["flagsByRole"] == PROVIDER_PROFILES, "provider profile mismatch")
@@ -538,11 +538,11 @@ def load_provider_lock(path=None):
             [archive["size"], archive["sha256"]], "provider upstream pin mismatch")
     groups = {g["id"]: g for g in p["groups"]}
     roles = {r["path"]: r for r in p["roles"]}
-    checked(len(groups) == 22 and len(roles) == len(p["roles"]) == 117,
+    checked(len(groups) == 25 and len(roles) == len(p["roles"]) == 126,
             "provider roster size or duplicate")
     for n, r in roles.items():
         relative_name(n)
-        checked(re.fullmatch(r"(?:cpp/src/arrow/(?:compute/[a-zA-Z0-9_/]+|acero/[a-zA-Z0-9_/]+|dataset/[a-zA-Z0-9_/]+|util/fixed_width_internal)|python/pyarrow/src/arrow/python/[a-zA-Z0-9_/]+)[.]cc", n) is not None
+        checked(re.fullmatch(r"(?:cpp/src/arrow/(?:compute/[a-zA-Z0-9_/]+|acero/[a-zA-Z0-9_/]+|dataset/[a-zA-Z0-9_/]+|array/builder_base|datum|buffer|util/(?:fixed_width_internal|bit_block_counter|bitmap_ops|bit_util|bit_run_reader|basic_decimal|decimal))|python/pyarrow/src/arrow/python/[a-zA-Z0-9_/]+)[.]cc", n) is not None
                 and r["group"] in groups and r["profile"] in PROVIDER_PROFILES
                 and r["profile"] == groups[r["group"]]["profile"]
                 and (r["profile"] == "acero") == n.startswith("cpp/src/arrow/acero/")
@@ -553,7 +553,7 @@ def load_provider_lock(path=None):
                 and re.fullmatch("[0-9a-f]{40}", r["gitBlob"]),
                 "invalid provider source role: " + n)
     owners = p["measuredExpectedOwner"]
-    checked(len(owners) == len({r["symbol"] for r in owners}) == 237, "provider owner roster")
+    checked(len(owners) == len({r["symbol"] for r in owners}) == 379, "provider owner roster")
     for r in owners:
         checked(r["source"] in roles and r["group"] == roles[r["source"]]["group"]
                 and r["symbol"].startswith("_ZN") and len(r["wire"]) == 2
@@ -562,12 +562,20 @@ def load_provider_lock(path=None):
                 for v in r["priorReferenceKinds"])) or (r.get("priorReferenceClass") == [0, 0]
                 and type(r.get("priorRoleSymbolOccurrences")) is int and r["priorRoleSymbolOccurrences"] > 0)),
                 "invalid measured provider wire or reference evidence")
+    for group, names, rows, refs in (("bit-utilities", 16, 145, 4879), ("decimal-utilities", 97, 263, 3233),
+                              ("datum-builder-buffer", 29, 258, 1580)):
+        measured = [r for r in owners if r["group"] == group]
+        checked(len(measured) == names and sum(r["priorRoleSymbolOccurrences"] for r in measured) == rows
+                and sum(v[2] for r in measured for v in r["priorReferenceKinds"] if v[:2] == [0, 0]) == refs
+                and all(r["actualFlags"] == 0 and type(r["physicalCodeIndex"]) is int
+                        and r["physicalCodeIndex"] >= 0 for r in measured),
+                "bit/decimal/datum-builder-buffer measured strong provider evidence mismatch")
     for k, g in groups.items():
         checked(sum(r["group"] == k for r in roles.values()) == g["count"] and
                 sum(r["group"] == k for r in owners) == g["measuredExpectedOwners"],
                 "provider group mismatch")
     checked(sum(any(v[0] == 0 and v[1] == 0 for v in r.get("priorReferenceKinds", []))
-                or r.get("priorReferenceClass") == [0, 0] for r in owners) == 231,
+                or r.get("priorReferenceClass") == [0, 0] for r in owners) == 373,
                 "prior reference classification mismatch")
     weak = p["measuredWeakCandidates"]
     checked(len(weak) == len({r["symbol"] for r in weak}) == 8 and
@@ -586,6 +594,20 @@ def load_provider_lock(path=None):
             sum(g.get("measuredWeakCandidates",0) for g in groups.values())==8 and
             not p["evidence"]["writerPythonHelperExpansion"]["pythonHelperResidual"]["strongOnlyTargetGO"],
             "weak candidates are not strong-only target GO")
+    missing = p["measuredScopedMissingCandidates"]
+    checked(len(missing) == len({r["symbol"] for r in missing}) == 3 and
+            not {r["symbol"] for r in missing} & {r["symbol"] for r in owners + weak} and
+            sum(r["priorRoleSymbolOccurrences"] for r in missing) == 13 and
+            sum(r["priorCodeIndexRelocations"] for r in missing) == 193,
+            "separate free Builder scoped HOLD roster")
+    for r in missing:
+        checked(r["group"] == "datum-builder-buffer" and r["priorState"] == "outside_selected_bridge_unknown"
+                and r["symbol"].startswith("_ZN") and len(r["wire"]) == 2
+                and all(isinstance(v, int) for w in r["wire"] for v in w)
+                and type(r["priorRoleSymbolOccurrences"]) is int and r["priorRoleSymbolOccurrences"] > 0
+                and type(r["priorCodeIndexRelocations"]) is int and r["priorCodeIndexRelocations"] > 0
+                and r["observedCurrentGroupDefinitions"] == r["observedCurrentGroupUses"] == [],
+                "scoped missing owner is not global absence")
     observed = p["priorObservedStrongDefinitions"]
     checked(len(observed) == len({r["symbol"] for r in observed}) == 14, "observed strong roster")
     for r in observed:
@@ -641,6 +663,10 @@ def provider_strong_target_hold(p, roles):
     selected = {r["path"] for r in roles}
     return any(w["source"] in selected for w in p["measuredWeakCandidates"])
 
+def provider_scoped_missing(p, roles):
+    selected_groups = {r["group"] for r in roles}
+    return [r for r in p["measuredScopedMissingCandidates"] if r["group"] in selected_groups]
+
 def provider_plan(args):
     p = load_provider_lock()
     roles = selected_provider_roles(p, args.group, args.role)
@@ -653,6 +679,8 @@ def provider_plan(args):
                       "priorMeasuredOwners": owners,
                       "priorMeasuredWeakCandidates": [r for r in p["measuredWeakCandidates"] if r["source"] in paths],
                       "priorStrongOnlyTargetHOLD": provider_strong_target_hold(p, roles),
+                      "priorScopedMissingOwnerCandidates": provider_scoped_missing(p, roles),
+                      "priorScopedMissingOwnerHOLD": bool(provider_scoped_missing(p, roles)),
                       "native": False,
                       "link": False, "guest": False, "site": False}))
     return 0
@@ -759,6 +787,8 @@ def compile_providers(args):
                 "official_source_observer_hold": archive_hold,
                 "prior_owner_wires": "manifest prior independently measured strong and separately weak candidate evidence; not re-decoded by this CLI",
                 "priorStrongOnlyTargetHOLD": provider_strong_target_hold(p, roles),
+                "priorScopedMissingOwnerCandidates": provider_scoped_missing(p, roles),
+                "priorScopedMissingOwnerHOLD": bool(provider_scoped_missing(p, roles)),
                 "link": False, "guest": False, "site": False})
     print(json.dumps({"stage": "compile-only", "GO": go, "objects": sum(r["GO"] for r in seen),
                       "priorStrongOnlyTargetHOLD": provider_strong_target_hold(p, roles)}))

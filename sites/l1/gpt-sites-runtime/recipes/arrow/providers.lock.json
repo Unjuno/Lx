@@ -1,5 +1,5 @@
 {
-  "schema": "lx.arrow2000.wasi-provider-candidates/v6",
+  "schema": "lx.arrow2000.wasi-provider-candidates/v8",
   "target": "wasm32-wasip1",
   "upstream": {
     "archive": "apache-arrow-20.0.0.tar.gz",
@@ -257,6 +257,24 @@
       "count": 2,
       "measuredExpectedOwners": 3,
       "profile": "python"
+    },
+    {
+      "id": "bit-utilities",
+      "count": 4,
+      "measuredExpectedOwners": 16,
+      "profile": "core"
+    },
+    {
+      "id": "decimal-utilities",
+      "count": 2,
+      "measuredExpectedOwners": 97,
+      "profile": "core"
+    },
+    {
+      "id": "datum-builder-buffer",
+      "count": 3,
+      "measuredExpectedOwners": 29,
+      "profile": "core"
     }
   ],
   "roles": [
@@ -1195,6 +1213,78 @@
       "sha256": "dc3f6231b3851e584d5d7e38df6c2c7db7e35af0ebc995a0740d00935f55ffc4",
       "gitBlob": "e18c13e06c050a6357bb629d862559d1cffbf1b6",
       "profile": "python"
+    },
+    {
+      "group": "bit-utilities",
+      "path": "cpp/src/arrow/util/bit_block_counter.cc",
+      "bytes": 3436,
+      "sha256": "5cc063858a80a9bddef135bd0f2b0ba3927e51945ff9d7da2e89aaf3706ac5db",
+      "gitBlob": "7b5590f179720805786be983ad2728d9231f75de",
+      "profile": "core"
+    },
+    {
+      "group": "bit-utilities",
+      "path": "cpp/src/arrow/util/bitmap_ops.cc",
+      "bytes": 18456,
+      "sha256": "92bcdaea06693a0a604f386b7bed31a69b5bc3baa950e507f9480a810247b452",
+      "gitBlob": "d17b477e4c9ae539d29b6d2066646b10dc723341",
+      "profile": "core"
+    },
+    {
+      "group": "bit-utilities",
+      "path": "cpp/src/arrow/util/bit_util.cc",
+      "bytes": 4197,
+      "sha256": "fa5c9d827bcc6ab43fb45985cd452fedb9b854a660e1ad99acdee73e29cb308e",
+      "gitBlob": "fab621f278db3b7a6033664072f9a5aac06927bb",
+      "profile": "core"
+    },
+    {
+      "group": "bit-utilities",
+      "path": "cpp/src/arrow/util/bit_run_reader.cc",
+      "bytes": 1769,
+      "sha256": "9a27c0eeafff4fb2a182d5548507592781ba8c15c25ab2d169cbfc5fcc7c72ab",
+      "gitBlob": "b1284151d5c7f78011cf8854c41dab7fd660682d",
+      "profile": "core"
+    },
+    {
+      "group": "decimal-utilities",
+      "path": "cpp/src/arrow/util/basic_decimal.cc",
+      "bytes": 46005,
+      "sha256": "422e2e4779a66ecef5edfbd7024e6cf0dfde7dcbc69911157c4363f75ad57ca2",
+      "gitBlob": "e82078055f330c57d1e7790e3f7656f8244d6bc7",
+      "profile": "core"
+    },
+    {
+      "group": "decimal-utilities",
+      "path": "cpp/src/arrow/util/decimal.cc",
+      "bytes": 52892,
+      "sha256": "0ad2efd31e54f7c0014e4940828d1fe1ff7b0e98ca40707bc2bd3ba9cc8addf5",
+      "gitBlob": "4c454e81b232d7ad83dba196f32391f6e7be4c87",
+      "profile": "core"
+    },
+    {
+      "group": "datum-builder-buffer",
+      "path": "cpp/src/arrow/array/builder_base.cc",
+      "bytes": 13649,
+      "sha256": "80a833f6d188324f4db8183716a9824da619b0f93d549316e7565f0ca8c9b0f5",
+      "gitBlob": "2e6e1bfd130322cca8b22262a1dec426365ed7bf",
+      "profile": "core"
+    },
+    {
+      "group": "datum-builder-buffer",
+      "path": "cpp/src/arrow/datum.cc",
+      "bytes": 9090,
+      "sha256": "8eb73489e61fa6feb5f0a06b6966727e6572d568919eed4349387760a6487eaf",
+      "gitBlob": "b19d186447547fddd68980668b29de8811b2069d",
+      "profile": "core"
+    },
+    {
+      "group": "datum-builder-buffer",
+      "path": "cpp/src/arrow/buffer.cc",
+      "bytes": 8680,
+      "sha256": "d601883620487d59672040035897f9542ea79fad9b3c8bd0125daa6e034e5a79",
+      "gitBlob": "9667e1590ea16641b962046d16f57c36eed67627",
+      "profile": "core"
     }
   ],
   "measuredExpectedOwner": [
@@ -5991,10 +6081,3410 @@
       ],
       "priorRoleSymbolOccurrences": 1,
       "source": "python/pyarrow/src/arrow/python/benchmark.cc"
+    },
+    {
+      "group": "bit-utilities",
+      "symbol": "_ZN5arrow8internal12CountSetBitsEPKhxx",
+      "wire": [
+        [
+          127,
+          126,
+          126
+        ],
+        [
+          126
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          56
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 16,
+      "source": "cpp/src/arrow/util/bitmap_ops.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 16
+    },
+    {
+      "group": "bit-utilities",
+      "symbol": "_ZN5arrow8internal9BitmapAndEPKhxS2_xxxPh",
+      "wire": [
+        [
+          127,
+          126,
+          127,
+          126,
+          126,
+          126,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          108
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 10,
+      "source": "cpp/src/arrow/util/bitmap_ops.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 43
+    },
+    {
+      "group": "bit-utilities",
+      "symbol": "_ZN5arrow8bit_util9SetBitsToEPhxxb",
+      "wire": [
+        [
+          127,
+          126,
+          126,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          746
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 13,
+      "source": "cpp/src/arrow/util/bit_util.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 0
+    },
+    {
+      "group": "bit-utilities",
+      "symbol": "_ZN5arrow8internal10CopyBitmapEPKhxxPhx",
+      "wire": [
+        [
+          127,
+          126,
+          126,
+          127,
+          126
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          212
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 17,
+      "source": "cpp/src/arrow/util/bitmap_ops.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 22
+    },
+    {
+      "group": "bit-utilities",
+      "symbol": "_ZN5arrow8internal23OptionalBitBlockCounterC1EPKhxx",
+      "wire": [
+        [
+          127,
+          127,
+          126,
+          126
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          3321
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 30,
+      "source": "cpp/src/arrow/util/bit_block_counter.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 3
+    },
+    {
+      "group": "bit-utilities",
+      "symbol": "_ZN5arrow8internal15BitBlockCounter12GetBlockSlowEx",
+      "wire": [
+        [
+          127,
+          127,
+          126
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          219
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 30,
+      "source": "cpp/src/arrow/util/bit_block_counter.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 2
+    },
+    {
+      "group": "bit-utilities",
+      "symbol": "_ZN5arrow8internal10CopyBitmapEPNS_10MemoryPoolEPKhxxx",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          126,
+          126,
+          126
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          23
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 6,
+      "source": "cpp/src/arrow/util/bitmap_ops.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 28
+    },
+    {
+      "group": "bit-utilities",
+      "symbol": "_ZN5arrow8bit_util9SetBitmapEPhxx",
+      "wire": [
+        [
+          127,
+          126,
+          126
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          29
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 3,
+      "source": "cpp/src/arrow/util/bit_util.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 1
+    },
+    {
+      "group": "bit-utilities",
+      "symbol": "_ZN5arrow8internal29OptionalBinaryBitBlockCounterC1EPKhxS3_xx",
+      "wire": [
+        [
+          127,
+          127,
+          126,
+          127,
+          126,
+          126
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          16
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "cpp/src/arrow/util/bit_block_counter.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 5
+    },
+    {
+      "group": "bit-utilities",
+      "symbol": "_ZN5arrow8internal12BitmapAndNotEPKhxS2_xxxPh",
+      "wire": [
+        [
+          127,
+          126,
+          127,
+          126,
+          126,
+          126,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          25
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 3,
+      "source": "cpp/src/arrow/util/bitmap_ops.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 52
+    },
+    {
+      "group": "bit-utilities",
+      "symbol": "_ZN5arrow8internal8BitmapOrEPKhxS2_xxxPh",
+      "wire": [
+        [
+          127,
+          126,
+          127,
+          126,
+          126,
+          126,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          49
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 6,
+      "source": "cpp/src/arrow/util/bitmap_ops.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 46
+    },
+    {
+      "group": "bit-utilities",
+      "symbol": "_ZN5arrow8internal9BitmapXorEPKhxS2_xxxPh",
+      "wire": [
+        [
+          127,
+          126,
+          127,
+          126,
+          126,
+          126,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/bitmap_ops.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 49
+    },
+    {
+      "group": "bit-utilities",
+      "symbol": "_ZN5arrow8internal12BitRunReaderC1EPKhxx",
+      "wire": [
+        [
+          127,
+          127,
+          126,
+          126
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          51
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 3,
+      "source": "cpp/src/arrow/util/bit_run_reader.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 0
+    },
+    {
+      "group": "bit-utilities",
+      "symbol": "_ZN5arrow8bit_util11ClearBitmapEPhxx",
+      "wire": [
+        [
+          127,
+          126,
+          126
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          20
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "cpp/src/arrow/util/bit_util.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 2
+    },
+    {
+      "group": "bit-utilities",
+      "symbol": "_ZN5arrow8internal9BitmapAndEPNS_10MemoryPoolEPKhxS4_xxx",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          126,
+          127,
+          126,
+          126,
+          126
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/bitmap_ops.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 41
+    },
+    {
+      "group": "bit-utilities",
+      "symbol": "_ZN5arrow8internal11BitmapOrNotEPKhxS2_xxxPh",
+      "wire": [
+        [
+          127,
+          126,
+          127,
+          126,
+          126,
+          126,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "cpp/src/arrow/util/bitmap_ops.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 55
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrowltERKNS_14BasicDecimal32ES2_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          144
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 9,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 83
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrowltERKNS_14BasicDecimal64ES2_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          144
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 9,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 85
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrowltERKNS_15BasicDecimal128ES2_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          284
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 11,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 104
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrowltERKNS_15BasicDecimal256ES2_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          410
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 12,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 140
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrowgtERKNS_15BasicDecimal128ES2_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          92
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 6,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 117
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrowgtERKNS_14BasicDecimal32ES2_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          75
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 4,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 87
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrowgtERKNS_14BasicDecimal64ES2_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          75
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 4,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 95
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrow15BasicDecimal1283AbsEv",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          6
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 3,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 103
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrow15BasicDecimal2563AbsEv",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          6
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 3,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 139
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrowplERKNS_15BasicDecimal128ES2_",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          40
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 121
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrowplERKNS_15BasicDecimal256ES2_",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          40
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 159
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrowngERKNS_15BasicDecimal128E",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          49
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 119
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrowngERKNS_15BasicDecimal256E",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          49
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 144
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrowmlERKNS_15BasicDecimal128ES2_",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          37
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 4,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 123
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrowmlERKNS_15BasicDecimal256ES2_",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          37
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 4,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 152
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrowdvERKNS_15BasicDecimal128ES2_",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          26
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 124
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrowdvERKNS_15BasicDecimal256ES2_",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          26
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 162
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrow15BasicDecimal1286NegateEv",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          4
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 102
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrow15BasicDecimal2566NegateEv",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          4
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 138
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrowgeERKNS_14BasicDecimal32ES2_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          34
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 3,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 65
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrowgeERKNS_14BasicDecimal64ES2_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          34
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 3,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 79
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrowgeERKNS_15BasicDecimal128ES2_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          34
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 3,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 118
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrow15BasicDecimal12818GetScaleMultiplierEi",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          23
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 131
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrow15BasicDecimal12822GetHalfScaleMultiplierEi",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          23
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 132
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrow15BasicDecimal25618GetScaleMultiplierEi",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          23
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 156
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrow15BasicDecimal25622GetHalfScaleMultiplierEi",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          23
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 157
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow15BasicDecimal1286DivideERKS0_PS0_S3_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          32
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 3,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 110
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrow15BasicDecimal128mIERKS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          58
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 3,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 108
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow15BasicDecimal12815FitsInPrecisionEi",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          35
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 106
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow15BasicDecimal2566DivideERKS0_PS0_S3_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          32
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 3,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 148
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrow15BasicDecimal256mIERKS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          58
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 3,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 143
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow15BasicDecimal25615FitsInPrecisionEi",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          37
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 154
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrow15BasicDecimal128pLERKS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          48
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 4,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 107
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrow15BasicDecimal256pLERKS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          48
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 4,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 142
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrow14BasicDecimal3218GetScaleMultiplierEi",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          20
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 66
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrow14BasicDecimal3222GetHalfScaleMultiplierEi",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          20
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 67
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrowngERKNS_14BasicDecimal32E",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          30
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 88
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow14BasicDecimal326DivideERKS0_PS0_S3_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          32
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 3,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 56
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow14BasicDecimal3215FitsInPrecisionEi",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          35
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 82
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow14BasicDecimal3213ReduceScaleByEib",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          29
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 4,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 64
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow14BasicDecimal3215IncreaseScaleByEi",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          23
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 4,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 62
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrow14BasicDecimal6418GetScaleMultiplierEi",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          20
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 80
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrow14BasicDecimal6422GetHalfScaleMultiplierEi",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          20
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 81
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrowngERKNS_14BasicDecimal64E",
+      "wire": [
+        [
+          127
+        ],
+        [
+          126
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          30
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 96
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow14BasicDecimal646DivideERKS0_PS0_S3_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          32
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 3,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 70
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow14BasicDecimal6415FitsInPrecisionEi",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          33
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 84
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow14BasicDecimal6413ReduceScaleByEib",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          126
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          25
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 4,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 78
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow14BasicDecimal6415IncreaseScaleByEi",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          126
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          19
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 4,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 76
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow15BasicDecimal12813ReduceScaleByEib",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          29
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 4,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 136
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow15BasicDecimal12815IncreaseScaleByEi",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          23
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 4,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 135
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow15BasicDecimal25613ReduceScaleByEib",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          33
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 4,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 153
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow15BasicDecimal25615IncreaseScaleByEi",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          27
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 4,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 151
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrowdvERKNS_14BasicDecimal32ES2_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          10
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 92
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrowmlERKNS_14BasicDecimal32ES2_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          21
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 3,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 63
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrowdvERKNS_14BasicDecimal64ES2_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          126
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          10
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 100
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrowmlERKNS_14BasicDecimal64ES2_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          126
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          21
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 3,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 77
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrow14BasicDecimal326NegateEv",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 55
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrow14BasicDecimal646NegateEv",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 69
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrowplERKNS_14BasicDecimal32ES2_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          8
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 90
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrowplERKNS_14BasicDecimal64ES2_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          126
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          8
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 98
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow14BasicDecimal327RescaleEiiPS0_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          22
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 126
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow14BasicDecimal647RescaleEiiPS0_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          20
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 127
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow15BasicDecimal1287RescaleEiiPS0_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          22
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 128
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow15BasicDecimal2567RescaleEiiPS0_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          24
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "cpp/src/arrow/util/basic_decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 149
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow10Decimal12813ToArrowStatusENS_13DecimalStatusE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          54
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 5,
+      "source": "cpp/src/arrow/util/decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 149
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow10Decimal1288ToStringEi",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          40
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 3,
+      "source": "cpp/src/arrow/util/decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 115
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow10Decimal25613ToArrowStatusENS_13DecimalStatusE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          56
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 5,
+      "source": "cpp/src/arrow/util/decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 163
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow10Decimal2568ToStringEi",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          40
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 3,
+      "source": "cpp/src/arrow/util/decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 157
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow9Decimal3213ToArrowStatusENS_13DecimalStatusE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          54
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 5,
+      "source": "cpp/src/arrow/util/decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 137
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow9Decimal328ToStringEi",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          40
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 3,
+      "source": "cpp/src/arrow/util/decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 110
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow9Decimal6413ToArrowStatusENS_13DecimalStatusE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          52
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 5,
+      "source": "cpp/src/arrow/util/decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 145
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow9Decimal648ToStringEi",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          40
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 3,
+      "source": "cpp/src/arrow/util/decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 114
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow9Decimal328ToDoubleEi",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          124
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          22
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 5,
+      "source": "cpp/src/arrow/util/decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 79
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow9Decimal648ToDoubleEi",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          124
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          22
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 5,
+      "source": "cpp/src/arrow/util/decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 92
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow10Decimal1288ToDoubleEi",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          124
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          22
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 5,
+      "source": "cpp/src/arrow/util/decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 105
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow10Decimal2568ToDoubleEi",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          124
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          22
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 5,
+      "source": "cpp/src/arrow/util/decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 170
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrow9Decimal328FromRealEfii",
+      "wire": [
+        [
+          127,
+          125,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 72
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrow9Decimal328FromRealEdii",
+      "wire": [
+        [
+          127,
+          124,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 75
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrow9Decimal3210FromStringENSt3__217basic_string_viewIcNS1_11char_traitsIcEEEEPS0_PiS7_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 68
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrow9Decimal648FromRealEfii",
+      "wire": [
+        [
+          127,
+          125,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 87
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrow9Decimal648FromRealEdii",
+      "wire": [
+        [
+          127,
+          124,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 89
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrow9Decimal6410FromStringENSt3__217basic_string_viewIcNS1_11char_traitsIcEEEEPS0_PiS7_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 84
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow9Decimal32cvNS_9Decimal64EEv",
+      "wire": [
+        [
+          127
+        ],
+        [
+          126
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          5
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 82
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrow10Decimal1288FromRealEfii",
+      "wire": [
+        [
+          127,
+          125,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 99
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrow10Decimal1288FromRealEdii",
+      "wire": [
+        [
+          127,
+          124,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 101
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrow10Decimal12810FromStringENSt3__217basic_string_viewIcNS1_11char_traitsIcEEEEPS0_PiS7_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 96
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrow10Decimal2568FromRealEfii",
+      "wire": [
+        [
+          127,
+          125,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 164
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrow10Decimal2568FromRealEdii",
+      "wire": [
+        [
+          127,
+          124,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 166
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrow10Decimal25610FromStringENSt3__217basic_string_viewIcNS1_11char_traitsIcEEEEPS0_PiS7_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 152
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow9Decimal327ToFloatEi",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          125
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 78
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow9Decimal647ToFloatEi",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          125
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 91
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow10Decimal1287ToFloatEi",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          125
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 103
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZNK5arrow10Decimal2567ToFloatEi",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          125
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 168
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrow9Decimal3210FromStringERKNSt3__212basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEPS0_PiSB_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 122
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrow9Decimal6410FromStringERKNSt3__212basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEPS0_PiSB_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 126
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrow10Decimal12810FromStringERKNSt3__212basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEPS0_PiSB_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 130
+    },
+    {
+      "group": "decimal-utilities",
+      "symbol": "_ZN5arrow10Decimal25610FromStringERKNSt3__212basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEPS0_PiSB_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/util/decimal.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 158
+    },
+    {
+      "group": "datum-builder-buffer",
+      "symbol": "_ZN5arrow12ArrayBuilder16UnsafeSetNotNullEx",
+      "wire": [
+        [
+          127,
+          126
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          182
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 19,
+      "source": "cpp/src/arrow/array/builder_base.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 87
+    },
+    {
+      "group": "datum-builder-buffer",
+      "symbol": "_ZN5arrow12ArrayBuilder6FinishEPNSt3__210shared_ptrINS_5ArrayEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          179
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 15,
+      "source": "cpp/src/arrow/array/builder_base.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 78
+    },
+    {
+      "group": "datum-builder-buffer",
+      "symbol": "_ZN5arrow12ArrayBuilder13UnsafeSetNullEx",
+      "wire": [
+        [
+          127,
+          126
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          161
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 18,
+      "source": "cpp/src/arrow/array/builder_base.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 89
+    },
+    {
+      "group": "datum-builder-buffer",
+      "symbol": "_ZN5arrow12ArrayBuilder6FinishEv",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          125
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 8,
+      "source": "cpp/src/arrow/array/builder_base.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 81
+    },
+    {
+      "group": "datum-builder-buffer",
+      "symbol": "_ZN5arrow12ArrayBuilder5ResetEv",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          90
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 18,
+      "source": "cpp/src/arrow/array/builder_base.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 85
+    },
+    {
+      "group": "datum-builder-buffer",
+      "symbol": "_ZN5arrow12ArrayBuilder6ResizeEx",
+      "wire": [
+        [
+          127,
+          127,
+          126
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          73
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 19,
+      "source": "cpp/src/arrow/array/builder_base.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 68
+    },
+    {
+      "group": "datum-builder-buffer",
+      "symbol": "_ZNK5arrow5Datum4typeEv",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          167
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 14,
+      "source": "cpp/src/arrow/datum.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 121
+    },
+    {
+      "group": "datum-builder-buffer",
+      "symbol": "_ZN5arrow5DatumC1ENSt3__210shared_ptrINS_12ChunkedArrayEEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          77
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 11,
+      "source": "cpp/src/arrow/datum.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 79
+    },
+    {
+      "group": "datum-builder-buffer",
+      "symbol": "_ZNK5arrow5Datum10make_arrayEv",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          76
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 22,
+      "source": "cpp/src/arrow/datum.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 119
+    },
+    {
+      "group": "datum-builder-buffer",
+      "symbol": "_ZN5arrow5DatumC1Ex",
+      "wire": [
+        [
+          127,
+          126
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          75
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/datum.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 96
+    },
+    {
+      "group": "datum-builder-buffer",
+      "symbol": "_ZN5arrow5DatumC1Eb",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          60
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 24,
+      "source": "cpp/src/arrow/datum.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 82
+    },
+    {
+      "group": "datum-builder-buffer",
+      "symbol": "_ZN5arrow5DatumC1ERKNSt3__210shared_ptrINS_5ArrayEEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          51
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 22,
+      "source": "cpp/src/arrow/datum.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 78
+    },
+    {
+      "group": "datum-builder-buffer",
+      "symbol": "_ZNK5arrow5Datum8ToStringEv",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          33
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 11,
+      "source": "cpp/src/arrow/datum.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 134
+    },
+    {
+      "group": "datum-builder-buffer",
+      "symbol": "_ZNK5arrow5Datum6lengthEv",
+      "wire": [
+        [
+          127
+        ],
+        [
+          126
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          32
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 8,
+      "source": "cpp/src/arrow/datum.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 126
+    },
+    {
+      "group": "datum-builder-buffer",
+      "symbol": "_ZN5arrow5DatumC1ERKNS_12ChunkedArrayE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          21
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "cpp/src/arrow/datum.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 108
+    },
+    {
+      "group": "datum-builder-buffer",
+      "symbol": "_ZN5arrow5DatumC1ERKNS_5ArrayE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          15
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 6,
+      "source": "cpp/src/arrow/datum.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 77
+    },
+    {
+      "group": "datum-builder-buffer",
+      "symbol": "_ZN5arrow5DatumC1ENSt3__210shared_ptrINS_5TableEEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          13
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 6,
+      "source": "cpp/src/arrow/datum.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 81
+    },
+    {
+      "group": "datum-builder-buffer",
+      "symbol": "_ZN5arrow5DatumC1ENSt3__210shared_ptrINS_11RecordBatchEEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          9
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 7,
+      "source": "cpp/src/arrow/datum.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 80
+    },
+    {
+      "group": "datum-builder-buffer",
+      "symbol": "_ZN5arrow5DatumC2ERKNSt3__210shared_ptrINS_5ArrayEEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          8
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 5,
+      "source": "cpp/src/arrow/datum.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 78
+    },
+    {
+      "group": "datum-builder-buffer",
+      "symbol": "_ZNK5arrow5Datum10null_countEv",
+      "wire": [
+        [
+          127
+        ],
+        [
+          126
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          6
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "cpp/src/arrow/datum.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 128
+    },
+    {
+      "group": "datum-builder-buffer",
+      "symbol": "_ZNK5arrow5Datum6EqualsERKS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "cpp/src/arrow/datum.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 133
+    },
+    {
+      "group": "datum-builder-buffer",
+      "symbol": "_ZN5arrow5DatumC1ENSt3__212basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/datum.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 104
+    },
+    {
+      "group": "datum-builder-buffer",
+      "symbol": "_ZNK5arrow5Datum15TotalBufferSizeEv",
+      "wire": [
+        [
+          127
+        ],
+        [
+          126
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/datum.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 127
+    },
+    {
+      "group": "datum-builder-buffer",
+      "symbol": "_ZN5arrow14AllocateBitmapExPNS_10MemoryPoolE",
+      "wire": [
+        [
+          127,
+          126,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          96
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 5,
+      "source": "cpp/src/arrow/buffer.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 82
+    },
+    {
+      "group": "datum-builder-buffer",
+      "symbol": "_ZN5arrow6Buffer10FromStringENSt3__212basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          14
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "cpp/src/arrow/buffer.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 79
+    },
+    {
+      "group": "datum-builder-buffer",
+      "symbol": "_ZNK5arrow6Buffer8ToStringEv",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          5
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 4,
+      "source": "cpp/src/arrow/buffer.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 66
+    },
+    {
+      "group": "datum-builder-buffer",
+      "symbol": "_ZNK5arrow6Buffer9CopySliceExxPNS_10MemoryPoolE",
+      "wire": [
+        [
+          127,
+          127,
+          126,
+          126,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          5
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "cpp/src/arrow/buffer.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 41
+    },
+    {
+      "group": "datum-builder-buffer",
+      "symbol": "_ZN5arrow6Buffer11ToHexStringEv",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "cpp/src/arrow/buffer.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 63
+    },
+    {
+      "group": "datum-builder-buffer",
+      "symbol": "_ZNK5arrow6Buffer6EqualsERKS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/buffer.cc",
+      "actualFlags": 0,
+      "physicalCodeIndex": 65
     }
   ],
   "evidence": {
-    "scope": "117 finite actual compile-only provider roles; 237 distinct prior strong owner identities (231 prior CODE function-index, six other-only), eight separate actual weak typed CODE candidates. Strong-only Python-helper target HOLD; no full link, guest or Site.",
+    "scope": "126 finite actual compile-only provider roles; 379 distinct prior strong owner identities (373 prior CODE function-index, six other-only), eight separate actual weak typed CODE candidates. Three separately measured free Builder owner candidates remain scoped HOLD after current three-object absence; strong-only Python-helper target HOLD unchanged. No full link, guest or Site.",
     "fullLink": false,
     "guest": false,
     "site": false,
@@ -6090,6 +9580,48 @@
         "warningLines": 0,
         "errorLines": 0
       },
+      "fullLink": false,
+      "guest": false
+    },
+    "bitDecimalExpansion": {
+      "bit": {
+        "objectBytes": 34944,
+        "dependencies": 2361,
+        "warningLines": 8,
+        "errorLines": 0,
+        "distinctStrongNames": 16,
+        "priorRoleSymbolRows": 145,
+        "codeIndexRelocations": 4879,
+        "actualFlags": 0
+      },
+      "decimal": {
+        "objectBytes": 132758,
+        "dependencies": 1292,
+        "warningLines": 0,
+        "errorLines": 0,
+        "distinctStrongNames": 97,
+        "priorRoleSymbolRows": 263,
+        "codeIndexRelocations": 3233,
+        "actualFlags": 0,
+        "excludedSeparateArrayBuilderNames": 16,
+        "excludedSeparateArrayBuilderRows": 24,
+        "excludedSeparateArrayBuilderCodeIndexRelocations": 34
+      },
+      "fullLink": false,
+      "guest": false
+    },
+    "datumBuilderBufferExpansion": {
+      "objectBytes": 224870,
+      "dependencies": 2072,
+      "warningLines": 4,
+      "errorLines": 0,
+      "distinctStrongNames": 29,
+      "priorRoleSymbolRows": 258,
+      "codeIndexRelocations": 1580,
+      "actualFlags": 0,
+      "separateMissingNames": 3,
+      "separateMissingRows": 13,
+      "separateMissingCodeIndexRelocations": 193,
       "fullLink": false,
       "guest": false
     }
@@ -6565,6 +10097,66 @@
         ]
       ],
       "scope": "Exact weak typed CODE candidate; not strong target GO or linker selection."
+    }
+  ],
+  "measuredScopedMissingCandidates": [
+    {
+      "group": "datum-builder-buffer",
+      "symbol": "_ZN5arrow11MakeBuilderEPNS_10MemoryPoolERKNSt3__210shared_ptrINS_8DataTypeEEEPNS2_10unique_ptrINS_12ArrayBuilderENS2_14default_deleteIS9_EEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorState": "outside_selected_bridge_unknown",
+      "priorRoleSymbolOccurrences": 11,
+      "priorCodeIndexRelocations": 167,
+      "observedCurrentGroupDefinitions": [],
+      "observedCurrentGroupUses": [],
+      "scope": "No definition or use in the three selected objects; separate owner remains HOLD, not global absence."
+    },
+    {
+      "group": "datum-builder-buffer",
+      "symbol": "_ZN5arrow21MakeDictionaryBuilderEPNS_10MemoryPoolERKNSt3__210shared_ptrINS_8DataTypeEEERKNS3_INS_5ArrayEEEPNS2_10unique_ptrINS_12ArrayBuilderENS2_14default_deleteISD_EEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorState": "outside_selected_bridge_unknown",
+      "priorRoleSymbolOccurrences": 1,
+      "priorCodeIndexRelocations": 14,
+      "observedCurrentGroupDefinitions": [],
+      "observedCurrentGroupUses": [],
+      "scope": "No definition or use in the three selected objects; separate owner remains HOLD, not global absence."
+    },
+    {
+      "group": "datum-builder-buffer",
+      "symbol": "_ZN5arrow21MakeBuilderExactIndexEPNS_10MemoryPoolERKNSt3__210shared_ptrINS_8DataTypeEEEPNS2_10unique_ptrINS_12ArrayBuilderENS2_14default_deleteIS9_EEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorState": "outside_selected_bridge_unknown",
+      "priorRoleSymbolOccurrences": 1,
+      "priorCodeIndexRelocations": 12,
+      "observedCurrentGroupDefinitions": [],
+      "observedCurrentGroupUses": [],
+      "scope": "No definition or use in the three selected objects; separate owner remains HOLD, not global absence."
     }
   ]
 }
