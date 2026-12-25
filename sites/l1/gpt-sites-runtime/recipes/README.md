@@ -45,3 +45,24 @@ node sites/l1/gpt-sites-runtime/scripts/check-native-recovery-inputs.mjs \
 ```
 
 The supplied manifest uses `lx.native-recovery-inputs/v1` with `roles` entries `{id,file}`, where each file path is relative to the caller-supplied input root. The public role contract is `sites/l1/gpt-sites-runtime/recovery/common-runtime-contract.json`. No runtime routing is enabled by recipe metadata.
+
+## L19 source and toolchain preflight
+
+The [DuckDB 1.3.0 recipe](duckdb/README.md) checks the fixed published source
+archive and seven upstream source anchors. The [Polars 1.30.0 recipe](polars/README.md)
+checks the fixed published source and can stage the exact workspace and four
+pinned Rust distribution archives without running an installer. Use only
+fresh private output directories for staging:
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run duckdb verify_source.py -- \
+  verify --archive /path/to/duckdb-1.3.0.tar.gz
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run polars stage-inputs.py -- \
+  workspace --archive /path/to/polars-1.30.0.tar.gz --output /private/fresh-polars-stage
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run polars stage-inputs.py -- \
+  toolchain --archive-dir /path/to/four-rust-archives --output /private/fresh-rust-stage
+```
+
+These stage source/toolchain inputs only. They do not complete the Cargo
+active dependency graph, native extension build, strict link or original
+L19 execution, and no live Site routing changes.

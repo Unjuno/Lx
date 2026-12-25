@@ -117,7 +117,7 @@ def fetch_public(url: str, host: str, expected_size: int) -> bytes:
     return data
 
 
-def verify_archive(data: bytes, manifest: dict) -> tuple[dict, dict[str, bytes]]:
+def verify_archive(data: bytes, manifest: dict, *, workspace: dict[str, bytes] | None = None) -> tuple[dict, dict[str, bytes]]:
     validate_source_manifest(manifest)
     contract = manifest["archive"]
     check_pin(data, contract["size_bytes"], contract["sha256"], "published sdist")
@@ -146,13 +146,22 @@ def verify_archive(data: bytes, manifest: dict) -> tuple[dict, dict[str, bytes]]
             require(file_bytes <= contract["regular_file_bytes"], "TAR regular-file bytes exceeded")
             require(len(seen) <= contract["regular_files"], "TAR file count exceeded")
             row = expected.get(name)
+            relative = name[len(prefix):]
+            stage = manifest.get('workspace_stage', {})
+            included = workspace is not None and (relative in stage.get('exact', []) or any(relative.startswith(p) for p in stage.get('prefixes', [])))
+            if row is None and not included:
+                continue
+            if row is not None:
+                require(member.size == row["size_bytes"], f"selected member size mismatch: {row['path']}")
+            stream = archive.extractfile(member)
+            require(stream is not None, f"cannot read selected member: {relative}")
+            with stream:
+                body = stream.read(member.size + 1)
+            require(len(body) == member.size, f"member extent mismatch: {relative}")
+            if included:
+                workspace[relative] = body
             if row is None:
                 continue
-            require(member.size == row["size_bytes"], f"selected member size mismatch: {row['path']}")
-            stream = archive.extractfile(member)
-            require(stream is not None, f"cannot read selected member: {row['path']}")
-            with stream:
-                body = stream.read(row["size_bytes"] + 1)
             check_pin(body, row["size_bytes"], row["sha256"], row["path"])
             require(git_blob_sha1(body) == row["git_blob_sha1"], f"Git blob mismatch: {row['path']}")
             mode = stat.S_IMODE(member.mode)

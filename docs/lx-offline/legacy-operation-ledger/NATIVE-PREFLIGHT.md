@@ -129,3 +129,28 @@ The profile does not recreate generated configuration headers or complete
 the target link, import, fixed L19 guest, distribution review, or Site
 activation. It is a source transformation, not a new target runtime.
 The local source-profile tests are separate from existing archive-readback CI.
+
+### DuckDB and Polars source/toolchain inputs
+
+The [DuckDB recipe](../../../sites/l1/gpt-sites-runtime/recipes/duckdb/README.md)
+provides a bounded offline check of the exact 1.3.0 published source archive,
+complete decoded TAR and seven upstream source anchors. The [Polars recipe](../../../sites/l1/gpt-sites-runtime/recipes/polars/README.md)
+provides verification of 66 selected source roles and a separate private stage
+for the 1,938-file metadata workspace and the 149-file fixed Rust toolchain
+payload. Both require explicitly supplied inputs; the staging entrypoint does
+not execute an installer or compiler.
+
+The common recipe dispatcher can run these source-only tools with absolute
+paths. For example, after downloading the exact published inputs independently:
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run duckdb verify_source.py -- \
+  verify --archive /path/to/duckdb-1.3.0.tar.gz
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run polars stage-inputs.py -- \
+  workspace --archive /path/to/polars-1.30.0.tar.gz --output /private/fresh-polars-stage
+```
+
+Actual prior private source/toolchain checks do not establish a fully resolved
+Cargo graph, target Python extension build, strict link, fixed L19 guest or
+hosted Sites result. The new deterministic package tests remain local checks,
+not additional steps in the existing archive-readback workflow.
