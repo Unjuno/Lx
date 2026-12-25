@@ -7,6 +7,19 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(len(l["pybind11"]["files"]),37)
         self.assertTrue(l["evidence"]["correctedSchedulerCompileOnly"])
         self.assertFalse(l["evidence"]["guest"])
+    def test_binding_plan_exact_prior_scope(self):
+        l=c.load_lock();r=c.plan_bindings(l)
+        self.assertEqual(r["roles"],["src/pyconnection.cpp","src/pyrelation.cpp","src/pyresult.cpp","src/pyrelation/initialize.cpp"])
+        self.assertEqual(len(r["priorMeasuredReferences"]),8)
+        self.assertEqual(len(r["includeDirectories"]),47)
+        self.assertFalse(r["native"]);self.assertFalse(r["link"]);self.assertFalse(r["guest"])
+        self.assertNotIn("schedulerVariant",r)
+        self.assertEqual(l["bindingEvidence"]["actualStrongCallableMatches"],8)
+    def test_binding_roster_stock_disjoint(self):
+        l=c.load_lock();self.assertEqual(len(l["bindingRoles"]),4)
+        self.assertFalse(set(x["path"] for x in l["roles"])&set(x["path"] for x in l["bindingRoles"]))
+        self.assertTrue(all(len(x["git"])==40 and len(x["pin"][1])==64 for x in l["bindingRoles"]))
+        self.assertEqual(len(c.plan(l)["roles"]),5)
     def test_reversible_synthetic_guard(self):
         old=b"#elif defined(_GNU_SOURCE)";new=old+b" && !(defined(__wasi__) && defined(DUCKDB_NO_THREADS))"
         stock=b"x\n"+old+b"\ny\n";expected=b"x\n"+new+b"\ny\n"

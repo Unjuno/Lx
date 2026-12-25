@@ -30,6 +30,6 @@
     "future-complete-native-and-provider-closure"
   ],
   "evidence": {
-    "scope": "Exact published source preflight and genuine private source stage. Explicit candidate compile-only recipe for five representative WASIp1 source roles; actual four stock roles and one corrected scheduler role compiled under this profile, with exact source and header pins. SDK full provenance, whole native family, link, original L19 run, guest and Site remain unverified. No runtime activation."
+    "scope": "Exact published source preflight and genuine private source stage. Explicit candidate compile-only recipe for five representative WASIp1 source roles; actual four stock roles and one corrected scheduler role compiled under this profile, with exact source and header pins. SDK full provenance, whole native family, link, original L19 run, guest and Site remain unverified. No runtime activation. Four additional stock Python binding compile-only role candidates were previously verified (eight strong typed owner matches); no complete native link, import, original guest or Site."
   }
 }

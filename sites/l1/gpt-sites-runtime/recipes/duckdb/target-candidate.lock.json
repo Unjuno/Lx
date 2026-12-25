@@ -2356,5 +2356,170 @@
     "link": false,
     "guest": false,
     "site": false
+  },
+  "bindingRoles": [
+    {
+      "path": "src/pyconnection.cpp",
+      "pin": [
+        95419,
+        "a7760b72dc433fe38d14bc70a2852ddf1117165324750fa70c4103e796b62f42"
+      ],
+      "git": "718b946d4002f54bd839c31d279b71f04a15b92e"
+    },
+    {
+      "path": "src/pyrelation.cpp",
+      "pin": [
+        66846,
+        "53813bef05da8863c5f21382b3887ecb0039d82bbc04fb58538353a72d26ace4"
+      ],
+      "git": "245ddf8568042f814256e1179e5fca201e793f72"
+    },
+    {
+      "path": "src/pyresult.cpp",
+      "pin": [
+        19234,
+        "a4c9d04a3ce25a2d20502768d37126db2a1798848a1815156396b6a51a06a678"
+      ],
+      "git": "aa84cee57d7f935a79a902a0872418faedfd8eda"
+    },
+    {
+      "path": "src/pyrelation/initialize.cpp",
+      "pin": [
+        22515,
+        "d7ed470eb35bee8d09200f80d9fb204464f00bb91c1a49670339212b02d8619d"
+      ],
+      "git": "ad78fbaa88ada7f7764bf9fc625cc8f716316057"
+    }
+  ],
+  "bindingOwnerCandidates": [
+    {
+      "caller": "duckdb_python.cpp",
+      "symbol": "_ZN6duckdb18DuckDBPyConnection10InitializeERN8pybind116handleE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorDirectCODE": 1,
+      "source": "src/pyconnection.cpp"
+    },
+    {
+      "caller": "duckdb_python.cpp",
+      "symbol": "_ZN6duckdb18DuckDBPyConnection7ExecuteERKN8pybind116objectES2_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorDirectCODE": 1,
+      "source": "src/pyconnection.cpp"
+    },
+    {
+      "caller": "duckdb_python.cpp",
+      "symbol": "_ZN6duckdb18DuckDBPyConnection20RegisterPythonObjectERKNSt3__212basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEERKN8pybind116objectE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorDirectCODE": 1,
+      "source": "src/pyconnection.cpp"
+    },
+    {
+      "caller": "duckdb_python.cpp",
+      "symbol": "_ZN6duckdb18DuckDBPyConnection8FetchAllEv",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorDirectCODE": 1,
+      "source": "src/pyconnection.cpp"
+    },
+    {
+      "caller": "src/arrow/arrow_array_stream.cpp",
+      "symbol": "_ZN6duckdb18DuckDBPyConnection11ImportCacheEv",
+      "wire": [
+        [],
+        [
+          127
+        ]
+      ],
+      "priorDirectCODE": 5,
+      "source": "src/pyconnection.cpp"
+    },
+    {
+      "caller": "src/arrow/arrow_array_stream.cpp",
+      "symbol": "_ZN6duckdb18DuckDBPyConnection12GetArrowTypeERKN8pybind116handleE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorDirectCODE": 1,
+      "source": "src/pyconnection.cpp"
+    },
+    {
+      "caller": "duckdb_python.cpp",
+      "symbol": "_ZN6duckdb16DuckDBPyRelation10InitializeERN8pybind116handleE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorDirectCODE": 1,
+      "source": "src/pyrelation/initialize.cpp"
+    },
+    {
+      "caller": "duckdb_python.cpp",
+      "symbol": "_ZN6duckdb16DuckDBPyRelation9AggregateERKN8pybind116objectERKNSt3__212basic_stringIcNS5_11char_traitsIcEENS5_9allocatorIcEEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorDirectCODE": 1,
+      "source": "src/pyrelation.cpp"
+    }
+  ],
+  "bindingEvidence": {
+    "scope": "Four genuine stock binding role candidates previously produced actual Wasm relocatable objects (2,903,130 bytes); all eight measured prior direct U matched unique strong actual D exact Wasm wire; result Fetchall candidate actual D independently measured. No complete provider closure, link, guest, Site or promised identical cross-host object bytes.",
+    "compileOnly": true,
+    "objectBytes": 2903130,
+    "actualStrongCallableMatches": 8,
+    "resultFetchall": {
+      "name": "_ZN6duckdb14DuckDBPyResult8FetchallEv",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "flags": 4
+    },
+    "link": false,
+    "guest": false,
+    "site": false
   }
 }

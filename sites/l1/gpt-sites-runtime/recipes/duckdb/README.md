@@ -28,3 +28,16 @@ The source stage above is a required local input. `python3 -IB target_candidate.
 `python3 -IB target_candidate.py compile --stage /absolute/source-stage --sdk /absolute/wasi-sdk --cp-headers /absolute/python3.13-header-dir --pybind /absolute/pybind11-root --output /absolute/new-private-output` verifies the fixed stage receipt and source/header bytes, two known SDK target archives and reported compiler version, then compiles only the five named roles into private outputs. The Linux x86_64 **build host** is explicit; the **target** is wasm32-wasip1. A child-local network-denial policy and named input checks are required. Exact SDK dependencies beyond the fixed anchors are observed, not claimed to be independently pinned before compilation. No package import, link, guest, original L19 PASS or Site activation occurs.
 
 Evidence: four stock representative roles compiled under the candidate profile. The stock parallel umbrella failed because `sched_getcpu` was unavailable; the exact guard adaptation selected the existing no-thread CPU-ID fallback and the same role then compiled. The original failure is retained. These are actual compile-only measurements, not full runtime closure. pybind11 2.13.6 is an official candidate, not an exact recovered historical version. The original DuckDB v1.3.0 MIT notice is included; the only published upstream-derived change is the generic preprocessor guard transformation. No bundled third-party source, raw native outputs, or distribution rights for the bundled package are included here.
+
+## Four Python binding provider candidates
+
+An additional finite stock group covers `src/pyconnection.cpp`, `src/pyrelation.cpp`, `src/pyresult.cpp` and `src/pyrelation/initialize.cpp`. These identify the actual source owners for measured prior direct callable references such as connection initialization, Execute, RegisterPythonObject, FetchAll, ImportCache, GetArrowType, relation Initialize and Aggregate. All four genuine roles previously produced Wasm relocatable objects (2,903,130 bytes), and independent bytes-in analysis matched all eight prior references to unique strong definitions by exact Wasm type. The result Fetchall definition was separately measured; it was a source-route candidate, not a prior direct reference. These are compile-only results, not a full package link, SQL execution, import, original L19 result or hosted Site update.
+
+```sh
+python3 -IB target_candidate.py plan-bindings
+python3 -IB target_candidate.py compile-bindings --stage /absolute/source-stage \\
+  --sdk /absolute/wasi-sdk --cp-headers /absolute/python3.13-header-dir \\
+  --pybind /absolute/pybind11-root --output /absolute/new-private-binding-output
+```
+
+The binding group compiles only these four stock roles and does not construct or apply the scheduler overlay. It uses the same exact source-stage receipt, measured header pins, SDK anchors, candidate C++11 flags and bounded offline child policy as the representative five. It verifies both SHA-256 and Git source identities and records actual dependency pins. SDK headers outside the anchors remain observed, not fully provenance-pinned. New outputs are not independently machine-decoded by this CLI and their identity is not promised identical across build paths. The existing `plan`/`compile` representative five remains unchanged in role scope.
