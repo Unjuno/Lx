@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""DuckDB 1.3.0 finite WASIp1 candidate groups: representative five, four Python binding roles, five binding residual roles, six secondary bindings, six native engine unity roles, three common/exception/function unity roles, four additional binding/PostgresParser stock roles, two cast/buffer native unity roles, and one scalar-operator stock native unity role.
+"""DuckDB 1.3.0 finite WASIp1 candidate groups: representative five, four Python binding roles, five binding residual roles, six secondary bindings, six native engine unity roles, three common/exception/function unity roles, four additional binding/PostgresParser stock roles, two cast/buffer native unity roles, one scalar-operator, one function-cast and one storage-statistics stock native unity role.
 No download, source import, link, guest, runtime distribution or Site activation.
 """
 import argparse, ctypes, hashlib, json, os, re, resource, shlex, signal, stat, subprocess, time
 from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
-LOCK_PIN=[211545, "15d8daa78447bb6321a35dd90fe9979831dc6940fb975d98d043a50325f5c777"]
+LOCK_PIN=[236348,"38285d2a9e1ba991448a6ec7fed3ff4af6003c458c1414704530dbf0b8f83849"]
 D=os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW
 F=os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK
 W=os.O_RDWR|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW
@@ -33,7 +33,7 @@ def read_named(p,expected=None,cap=96*1024*1024):
     finally:os.close(fd)
 def load_lock():
     b,_=read_named(HERE/"target-candidate.lock.json",LOCK_PIN,300000)
-    L=json.loads(b);need(L["schema"]=="lx.duckdb130.wasip1-compile-candidate/v8" and L["target"]=="wasm32-wasip1","exact target lock")
+    L=json.loads(b);need(L["schema"]=="lx.duckdb130.wasip1-compile-candidate/v10" and L["target"]=="wasm32-wasip1","exact target lock")
     paths=[x["path"] for x in L["bindingRoles"]];need(len(paths)==len(set(paths))==4 and set(paths).isdisjoint(x["path"] for x in L["roles"]),"distinct binding roles")
     need(len(L["bindingOwnerCandidates"])==8 and all(x["source"] in paths for x in L["bindingOwnerCandidates"]),"binding owner candidate scope")
     residual=[x["path"] for x in L["bindingResidualRoles"]]
@@ -78,6 +78,26 @@ def load_lock():
     need(len(sm)==6 and all(x["actualStrongExact"] is True and x["actualDefinitionFlags"]==4 and type(x["actualCodeIndex"]) is int and x["actualCodeIndex"]>=0 and all(x[k]==y[k] for k in ("caller","symbol","wire","source","priorCodeFunctionIndexRelocations")) for x,y in zip(sm,sr)) and len({x["symbol"] for x in sm})==2,"exact measured direct code/wire identities")
     need(len(sa)==len({x["name"] for x in sa})==26 and all(x["classification"]=="single-strong-exact-candidate" and x["actualOwner"]==so[0] and x["actualDefinitionFlags"]==4 and x["priorStatus"]=="noDefinition" and type(x["actualCodeIndex"]) is int and x["actualCodeIndex"]>=0 and "caller" not in x for x in sa) and sum(x["priorRoleOccurrences"] for x in sa)==34 and sum(x["priorCodeFunctionIndexRelocations"] for x in sa)==181 and {x["symbol"] for x in sm}<={x["name"] for x in sa},"separate actual aggregate candidates include mandatory two; no additional caller claim")
     need(se["compileOnly"] and se["independentCurrentMachineVerified"] and se["aggregateIncludesMandatoryTwo"] and not any(se[k] for k in ("link","guest","site")),"compile-only evidence scope")
+    fc=[x["path"] for x in L["functionCastRoles"]]
+    need(fc==["duckdb_build/ub_src_function_cast.cpp"] and set(fc).isdisjoint(paths+residual+secondary+engine+common+post+cb+so+[x["path"] for x in L["roles"]]),"distinct stock function-cast unity role")
+    fp=L["functionCastPriorRows"];fm=L["functionCastActualDirect"];fa=L["functionCastAggregateCandidates"];fe=L["functionCastEvidence"]
+    need(len(fp)==len({(x["caller"],x["symbol"]) for x in fp})==3 and len({x["symbol"] for x in fp})==2 and all(x["source"]==fc[0] and x["caller"] in paths+residual+secondary+engine+common+post+cb+so+[y["path"] for y in L["roles"]] and x["priorStatus"]=="noDefinition" and len(x["wire"])==2 and type(x["priorCodeFunctionIndexRelocations"]) is int and x["priorCodeFunctionIndexRelocations"]>0 for x in fp) and sum(x["priorCodeFunctionIndexRelocations"] for x in fp)==105,"exact three measured caller rows and two target names")
+    fr=L["functionCastSourceRoute"];fi=L["functionCastWrapperIncludes"]
+    need(fr["wrapper"]==fc[0] and fr["line"]==11 and fr["include"]=="src/function/cast/default_casts.cpp" and fr["implementation"]["path"]=="duckdb_build/"+safe(fr["include"]) and fr["implementationNotSeparatelyListed"] is True,"exact stock default-cast implementation route")
+    need(len(fi)==len({x["include"] for x in fi})==19 and [x["line"] for x in fi]==list(range(1,38,2)) and all(x["wrapper"]==fc[0] and safe(x["include"]).startswith("src/function/cast/") for x in fi) and fi[5]["include"]==fr["include"],"exact nineteen stock wrapper lexical routes")
+    need(len(fm)==3 and all(x["actualStrongExact"] is True and x["actualDefinitionFlags"]==4 and type(x["actualCodeIndex"]) is int and x["actualCodeIndex"]>=0 and all(x[k]==y[k] for k in ("caller","symbol","wire","source","priorCodeFunctionIndexRelocations")) for x,y in zip(fm,fp)) and len({x["symbol"] for x in fm})==2,"exact measured direct code/wire identities")
+    need(len(fa)==len({x["name"] for x in fa})==6 and all(x["classification"]=="single-strong-exact-candidate" and x["actualOwner"]==fc[0] and x["actualDefinitionFlags"]==4 and x["priorStatus"]=="noDefinition" and type(x["actualCodeIndex"]) is int and x["actualCodeIndex"]>=0 and "caller" not in x for x in fa) and sum(x["priorRoleOccurrences"] for x in fa)==8 and sum(x["priorCodeFunctionIndexRelocations"] for x in fa)==118 and {x["symbol"] for x in fm}<={x["name"] for x in fa},"separate actual aggregate includes mandatory two")
+    need(fe["compileOnly"] and fe["independentCurrentMachineVerified"] and fe["aggregateIncludesMandatoryTwo"] and not any(fe[k] for k in ("link","guest","site")),"compile-only evidence scope")
+    ss=[x["path"] for x in L["statisticsRoles"]]
+    need(ss==["duckdb_build/ub_src_storage_statistics.cpp"] and set(ss).isdisjoint(paths+residual+secondary+engine+common+post+cb+so+fc+[x["path"] for x in L["roles"]]),"distinct stock storage-statistics unity role")
+    sp=L["statisticsPriorRows"];sm=L["statisticsActualDirect"];sa=L["statisticsAggregateCandidates"];se=L["statisticsEvidence"]
+    need(len(sp)==len({(x["caller"],x["symbol"]) for x in sp})==6 and len({x["symbol"] for x in sp})==6 and all(x["source"]==ss[0] and x["caller"]==so[0] and x["priorStatus"]=="noDefinition" and len(x["wire"])==2 and type(x["priorCodeFunctionIndexRelocations"]) is int and x["priorCodeFunctionIndexRelocations"]>0 for x in sp) and sum(x["priorCodeFunctionIndexRelocations"] for x in sp)==134,"exact six actual scalar operator caller rows")
+    sr=L["statisticsSourceRoute"];si=L["statisticsWrapperIncludes"]
+    need(sr["wrapper"]==ss[0] and sr["line"]==11 and sr["include"]=="src/storage/statistics/numeric_stats.cpp" and sr["implementation"]["path"]=="duckdb_build/"+safe(sr["include"]) and sr["implementationNotSeparatelyListed"] is True and [x["method"] for x in sr["targetDefinitionLines"]]==["Min","Max","HasMinMax","CreateEmpty","SetMax","SetMin"] and [x["line"] for x in sr["targetDefinitionLines"]]==[395,402,377,19,333,328],"exact stock NumericStats implementation route and six lexical coordinates")
+    need(len(si)==len({x["include"] for x in si})==9 and [x["line"] for x in si]==list(range(1,18,2)) and all(x["wrapper"]==ss[0] and safe(x["include"]).startswith("src/storage/statistics/") for x in si) and si[5]["include"]==sr["include"],"exact nine stock wrapper lexical routes")
+    need(len(sm)==6 and all(x["actualStrongExact"] is True and x["actualDefinitionFlags"]==4 and type(x["actualCodeIndex"]) is int and x["actualCodeIndex"]>=0 and all(x[k]==y[k] for k in ("caller","symbol","wire","source","priorCodeFunctionIndexRelocations")) for x,y in zip(sm,sp)) and len({x["symbol"] for x in sm})==6,"exact measured direct code/wire identities")
+    need(len(sa)==len({x["name"] for x in sa})==10 and all(x["classification"]=="single-strong-exact-candidate" and x["actualOwner"]==ss[0] and x["actualDefinitionFlags"]==4 and x["priorStatus"]=="noDefinition" and type(x["actualCodeIndex"]) is int and x["actualCodeIndex"]>=0 and "caller" not in x for x in sa) and sum(x["priorRoleOccurrences"] for x in sa)==10 and sum(x["priorCodeFunctionIndexRelocations"] for x in sa)==162 and {x["symbol"] for x in sm}<={x["name"] for x in sa},"separate actual aggregate includes mandatory six")
+    need(se["compileOnly"] and se["independentCurrentMachineVerified"] and se["aggregateIncludesMandatorySix"] and se["serializationLexicalHoldNames"]==2 and se["serializationLexicalHoldRefs"]==12 and not any(se[k] for k in ("link","guest","site")),"compile-only evidence scope and separate serialization HOLD")
     notice,_=read_named(HERE/L["license"]["name"],L["license"]["pin"],4096)
     need(git(notice)==L["license"]["git"],"original MIT notice mismatch")
     return L
@@ -88,13 +108,17 @@ def stage_receipt(stage,L):
     need(len(rows)==len(r["files"])==L["sourceStageFiles"] and sum(x[0] for x in rows.values())==L["sourceStageBytes"],"exact stage roster")
     roles=r["roles"];need(roles["includeDirectories"]==L["includeDirs"] and len(roles["listedNativeSources"])==354 and len(roles["pythonBindingSources"])==37,"exact published stock roster")
     source_git={x["path"]:x["gitBlob"] for x in r["files"]}
-    for row in L["roles"]+L["bindingRoles"]+L["bindingResidualRoles"]+L["bindingSecondaryRoles"]+L["engineUnityRoles"]+L["commonUnityRoles"]+L["bindingPostgresRoles"]+L["castBufferRoles"]+L["scalarOperatorRoles"]:need(rows[row["path"]]==row["pin"] and source_git[row["path"]]==row["git"] and row["path"] in roles["listedNativeSources"]+roles["pythonBindingSources"],"exact selected role")
+    for row in L["roles"]+L["bindingRoles"]+L["bindingResidualRoles"]+L["bindingSecondaryRoles"]+L["engineUnityRoles"]+L["commonUnityRoles"]+L["bindingPostgresRoles"]+L["castBufferRoles"]+L["scalarOperatorRoles"]+L["functionCastRoles"]+L["statisticsRoles"]:need(rows[row["path"]]==row["pin"] and source_git[row["path"]]==row["git"] and row["path"] in roles["listedNativeSources"]+roles["pythonBindingSources"],"exact selected role")
     need(all(x["path"] in roles["pythonBindingSources"] for x in L["bindingPostgresRoles"][:3]) and L["bindingPostgresRoles"][3]["path"] in roles["listedNativeSources"],"exact binding and standalone stock roles")
     need(all(x["path"] in roles["listedNativeSources"] for x in L["castBufferRoles"]),"exact stock unity roster")
     for x in L["castBufferSourceRoutes"]:
         s=x["implementation"];need(rows[s["path"]]==s["pin"] and source_git[s["path"]]==s["git"],"exact included stock implementation metadata")
     so=L["scalarOperatorRoles"][0]["path"];sc=L["scalarOperatorSourceRoute"]["implementation"];need(so in roles["listedNativeSources"] and sc["path"] not in roles["listedNativeSources"] and rows[sc["path"]]==sc["pin"] and source_git[sc["path"]]==sc["git"],"exact genuine listed wrapper and included implementation metadata")
     need(all("duckdb_build/"+safe(x["include"]) in rows for x in L["scalarOperatorWrapperIncludes"]),"all exact stock wrapper route names in source stage")
+    fc=L["functionCastRoles"][0]["path"];fr=L["functionCastSourceRoute"]["implementation"];need(fc in roles["listedNativeSources"] and fr["path"] not in roles["listedNativeSources"] and rows[fr["path"]]==fr["pin"] and source_git[fr["path"]]==fr["git"],"exact genuine function-cast wrapper and included implementation metadata")
+    need(all("duckdb_build/"+safe(x["include"]) in rows for x in L["functionCastWrapperIncludes"]),"all exact function-cast wrapper route names in source stage")
+    ss=L["statisticsRoles"][0]["path"];sr=L["statisticsSourceRoute"]["implementation"];need(ss in roles["listedNativeSources"] and sr["path"] not in roles["listedNativeSources"] and rows[sr["path"]]==sr["pin"] and source_git[sr["path"]]==sr["git"],"exact genuine storage statistics wrapper and included implementation metadata")
+    need(all("duckdb_build/"+safe(x["include"]) in rows for x in L["statisticsWrapperIncludes"]),"all exact storage statistics wrapper route names in source stage")
     h=L["castBufferMultiplyHeader"];need(rows[h["path"]]==h["pin"] and source_git[h["path"]]==h["git"],"exact declaration-only header metadata")
     need(rows[L["eraVariant"]["role"]]==L["eraVariant"]["oldPin"] and source_git[L["eraVariant"]["role"]]==L["eraVariant"]["oldGit"],"exact stock ERA header in stage")
     for spec in L["commonVariant"]["rows"]:need(rows[spec["role"]]==spec["oldPin"] and source_git[spec["role"]]==spec["oldGit"],"exact stock common source in stage")
@@ -246,6 +270,14 @@ def plan_cast_buffer(L):
     return {"GO":True,"stage":"cast-buffer-plan-only","target":L["target"],"roles":[x["path"] for x in L["castBufferRoles"]],"sourcePins":L["castBufferRoles"],"stockSourceRoutes":L["castBufferSourceRoutes"],"flags":L["flags"],"includeDirectories":L["includeDirs"],"priorMeasuredAggregateCodeFunctionIndexReferences":L["castBufferAggregateCandidates"],"excludedMultiply":L["castBufferExcludedMultiply"],"sdkScope":L["sdk"]["scope"],"native":False,"link":False,"guest":False,"site":False}
 def plan_scalar_operator(L):
     return {"GO":True,"stage":"scalar-operator-plan-only","target":L["target"],"roles":[x["path"] for x in L["scalarOperatorRoles"]],"sourcePins":L["scalarOperatorRoles"],"stockSourceRoute":L["scalarOperatorSourceRoute"],"wrapperIncludes":L["scalarOperatorWrapperIncludes"],"flags":L["flags"],"includeDirectories":L["includeDirs"],"priorMeasuredCodeFunctionIndexReferences":L["scalarOperatorPriorRows"],"actualDirectProviderEvidence":L["scalarOperatorActualDirect"],"separateAggregateCandidateEvidence":L["scalarOperatorAggregateCandidates"],"machineEvidence":L["scalarOperatorEvidence"],"sdkScope":L["sdk"]["scope"],"native":False,"link":False,"guest":False,"site":False}
+def plan_function_cast(L):
+    return {"GO":True,"stage":"function-cast-plan-only","target":L["target"],"roles":[x["path"] for x in L["functionCastRoles"]],"sourcePins":L["functionCastRoles"],"stockSourceRoute":L["functionCastSourceRoute"],"wrapperIncludes":L["functionCastWrapperIncludes"],"flags":L["flags"],"includeDirectories":L["includeDirs"],"priorMeasuredCodeFunctionIndexReferences":L["functionCastPriorRows"],"actualDirectProviderEvidence":L["functionCastActualDirect"],"separateAggregateCandidateEvidence":L["functionCastAggregateCandidates"],"machineEvidence":L["functionCastEvidence"],"sdkScope":L["sdk"]["scope"],"native":False,"link":False,"guest":False,"site":False}
+def plan_storage_statistics(L):
+    return {"GO":True,"stage":"storage-statistics-plan-only","target":L["target"],"roles":[x["path"] for x in L["statisticsRoles"]],"sourcePins":L["statisticsRoles"],"stockSourceRoute":L["statisticsSourceRoute"],"wrapperIncludes":L["statisticsWrapperIncludes"],"flags":L["flags"],"includeDirectories":L["includeDirs"],"priorMeasuredCodeFunctionIndexReferences":L["statisticsPriorRows"],"actualDirectProviderEvidence":L["statisticsActualDirect"],"separateAggregateCandidateEvidence":L["statisticsAggregateCandidates"],"machineEvidence":L["statisticsEvidence"],"sdkScope":L["sdk"]["scope"],"native":False,"link":False,"guest":False,"site":False}
+def check_storage_statistics_dependencies(paths,stage,L):
+    need(all(str(stage/("duckdb_build/"+safe(x["include"]))) in paths for x in L["statisticsWrapperIncludes"]),"actual nine stock wrapper implementation dependencies")
+def check_function_cast_dependencies(paths,stage,L):
+    need(all(str(stage/("duckdb_build/"+safe(x["include"]))) in paths for x in L["functionCastWrapperIncludes"]),"actual nineteen stock wrapper implementation dependencies")
 def check_scalar_operator_dependencies(paths,stage,L):
     need(all(str(stage/("duckdb_build/"+safe(x["include"]))) in paths for x in L["scalarOperatorWrapperIncludes"]),"actual four stock wrapper implementation dependencies")
 def check_cast_buffer_include(raw,route):
@@ -294,16 +326,20 @@ def era_preprocess(arg,source,sdk,stage,variant,out,fd,env,L,inputs,common=False
         else:need(Path(p).is_relative_to(sdk/"share/wasi-sysroot/include") or Path(p).is_relative_to(sdk/"lib/clang/23/include"),"foreign preprocessor dependency")
     need(stamp(os.stat(label+".stdout",dir_fd=fd,follow_symlinks=False))==w,"exact temporary preprocessing output");os.unlink(label+".stdout",dir_fd=fd)
     res.update({"dependencyCount":len(paths),"preprocessedTemporaryRemoved":True,"child":run["child"]});return res
-def compile_roles(stage,sdk,cp,pybind,out,L,bindings=False,residuals=False,secondary=False,engine=False,common=False,binding_postgres=False,cast_buffer=False,scalar_operator=False):
-    need(sum(bool(x) for x in (bindings,residuals,secondary,engine,common,binding_postgres,cast_buffer,scalar_operator))<=1,"select one candidate group")
+def compile_roles(stage,sdk,cp,pybind,out,L,bindings=False,residuals=False,secondary=False,engine=False,common=False,binding_postgres=False,cast_buffer=False,scalar_operator=False,function_cast=False,storage_statistics=False):
+    need(sum(bool(x) for x in (bindings,residuals,secondary,engine,common,binding_postgres,cast_buffer,scalar_operator,function_cast,storage_statistics))<=1,"select one candidate group")
     need(os.uname().machine=="x86_64" and os.uname().sysname=="Linux","candidate compiler host Linux x86_64")
-    rows=stage_receipt(stage,L);inputs={};selected=L["scalarOperatorRoles"] if scalar_operator else L["castBufferRoles"] if cast_buffer else L["bindingPostgresRoles"] if binding_postgres else L["commonUnityRoles"] if common else L["engineUnityRoles"] if engine else L["bindingSecondaryRoles"] if secondary else L["bindingResidualRoles"] if residuals else L["bindingRoles"] if bindings else L["roles"]
-    binding_group=bindings or residuals or secondary or binding_postgres or cast_buffer or scalar_operator
+    rows=stage_receipt(stage,L);inputs={};selected=L["statisticsRoles"] if storage_statistics else L["functionCastRoles"] if function_cast else L["scalarOperatorRoles"] if scalar_operator else L["castBufferRoles"] if cast_buffer else L["bindingPostgresRoles"] if binding_postgres else L["commonUnityRoles"] if common else L["engineUnityRoles"] if engine else L["bindingSecondaryRoles"] if secondary else L["bindingResidualRoles"] if residuals else L["bindingRoles"] if bindings else L["roles"]
+    binding_group=bindings or residuals or secondary or binding_postgres or cast_buffer or scalar_operator or function_cast or storage_statistics
     selected_git={r["path"]:r["git"] for r in selected}
     if cast_buffer:
         selected_git.update({x["implementation"]["path"]:x["implementation"]["git"] for x in L["castBufferSourceRoutes"]})
     if scalar_operator:
         selected_git[L["scalarOperatorSourceRoute"]["implementation"]["path"]]=L["scalarOperatorSourceRoute"]["implementation"]["git"]
+    if function_cast:
+        selected_git[L["functionCastSourceRoute"]["implementation"]["path"]]=L["functionCastSourceRoute"]["implementation"]["git"]
+    if storage_statistics:
+        selected_git[L["statisticsSourceRoute"]["implementation"]["path"]]=L["statisticsSourceRoute"]["implementation"]["git"]
     for n,p in rows.items():
         b,w=read_named(stage/n,p)
         if n in selected_git:need(git(b)==selected_git[n],"exact selected stock source Git")
@@ -312,6 +348,12 @@ def compile_roles(stage,sdk,cp,pybind,out,L,bindings=False,residuals=False,secon
                 if n==route["wrapper"]:check_cast_buffer_include(b,route)
         if scalar_operator:
             for route in L["scalarOperatorWrapperIncludes"]:
+                if n==route["wrapper"]:check_cast_buffer_include(b,route)
+        if function_cast:
+            for route in L["functionCastWrapperIncludes"]:
+                if n==route["wrapper"]:check_cast_buffer_include(b,route)
+        if storage_statistics:
+            for route in L["statisticsWrapperIncludes"]:
                 if n==route["wrapper"]:check_cast_buffer_include(b,route)
         inputs[str(stage/n)]=("duckdb-source",n,w,p)
     for n,p in L["cpython"]["files"]:
@@ -359,6 +401,8 @@ def compile_roles(stage,sdk,cp,pybind,out,L,bindings=False,residuals=False,secon
                     before,sep,rest=db.decode().replace("\\\n"," ").partition(":");need(sep and Path(before.strip()).resolve()==target,"actual dependency target")
                     paths=[str((out/"work"/p).resolve(strict=True)) for p in shlex.split(rest)];need(str(source) in paths and len(paths)==len(set(paths)),"exact current unique dependencies")
                     if scalar_operator:check_scalar_operator_dependencies(paths,stage,L)
+                    if function_cast:check_function_cast_dependencies(paths,stage,L)
+                    if storage_statistics:check_storage_statistics_dependencies(paths,stage,L)
                     dr=[]
                     for p in paths:
                         if p in inputs:
@@ -374,14 +418,14 @@ def compile_roles(stage,sdk,cp,pybind,out,L,bindings=False,residuals=False,secon
                     item.update({"GO":True,"object":pin(ob),"dependencyCount":len(dr),"dependencies":dr})
             except (OSError,ValueError,subprocess.SubprocessError) as exc:item["error"]=type(exc).__name__
             reports.append(item)
-        result={"GO":len(reports)==len(selected) and all(r["GO"] for r in reports),"stage":"scalar-operator-candidate-compile-only" if scalar_operator else "cast-buffer-candidate-compile-only" if cast_buffer else "binding-postgres-candidate-compile-only" if binding_postgres else "common-unity-candidate-compile-only" if common else "engine-unity-candidate-compile-only" if engine else "binding-secondary-candidate-compile-only" if secondary else "binding-residual-candidate-compile-only" if residuals else "binding-candidate-compile-only" if bindings else "candidate-compile-only","roles":reports,"sdkScope":L["sdk"]["scope"],"link":False,"guest":False,"site":False}
+        result={"GO":len(reports)==len(selected) and all(r["GO"] for r in reports),"stage":"storage-statistics-candidate-compile-only" if storage_statistics else "function-cast-candidate-compile-only" if function_cast else "scalar-operator-candidate-compile-only" if scalar_operator else "cast-buffer-candidate-compile-only" if cast_buffer else "binding-postgres-candidate-compile-only" if binding_postgres else "common-unity-candidate-compile-only" if common else "engine-unity-candidate-compile-only" if engine else "binding-secondary-candidate-compile-only" if secondary else "binding-residual-candidate-compile-only" if residuals else "binding-candidate-compile-only" if bindings else "candidate-compile-only","roles":reports,"sdkScope":L["sdk"]["scope"],"link":False,"guest":False,"site":False}
         put(fd,"receipt.json",json.dumps(result,sort_keys=True,separators=(",",":")).encode()+b"\n")
         return result
     finally:
         for s,h in previous.items():signal.signal(s,h)
         os.umask(oldmask);os.close(fd)
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("action",choices=["plan","overlay","compile","plan-bindings","compile-bindings","plan-binding-residuals","compile-binding-residuals","plan-binding-secondary","compile-binding-secondary","plan-engine-unity","overlay-era","compile-engine-unity","plan-common-unity","overlay-common","compile-common-unity","plan-binding-postgres","compile-binding-postgres","plan-cast-buffer","compile-cast-buffer","plan-scalar-operator","compile-scalar-operator"]);p.add_argument("--stage");p.add_argument("--output");p.add_argument("--sdk");p.add_argument("--cp-headers");p.add_argument("--pybind");a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("action",choices=["plan","overlay","compile","plan-bindings","compile-bindings","plan-binding-residuals","compile-binding-residuals","plan-binding-secondary","compile-binding-secondary","plan-engine-unity","overlay-era","compile-engine-unity","plan-common-unity","overlay-common","compile-common-unity","plan-binding-postgres","compile-binding-postgres","plan-cast-buffer","compile-cast-buffer","plan-scalar-operator","compile-scalar-operator","plan-function-cast","compile-function-cast","plan-storage-statistics","compile-storage-statistics"]);p.add_argument("--stage");p.add_argument("--output");p.add_argument("--sdk");p.add_argument("--cp-headers");p.add_argument("--pybind");a=p.parse_args()
     os.umask(0o077)
     try:
         L=load_lock()
@@ -394,6 +438,8 @@ def main():
         elif a.action=="plan-binding-postgres":r=plan_binding_postgres(L)
         elif a.action=="plan-cast-buffer":r=plan_cast_buffer(L)
         elif a.action=="plan-scalar-operator":r=plan_scalar_operator(L)
+        elif a.action=="plan-function-cast":r=plan_function_cast(L)
+        elif a.action=="plan-storage-statistics":r=plan_storage_statistics(L)
         else:
             need(a.stage and a.output,"explicit local stage and fresh output required");stage=Path(a.stage).resolve(strict=True);out=Path(a.output).absolute()
             if a.action=="overlay":r=overlay(stage,out,L)
@@ -401,8 +447,8 @@ def main():
             elif a.action=="overlay-common":r=overlay_common(stage,out,L)
             else:
                 need(a.sdk and a.cp_headers and a.pybind,"explicit local SDK and header roots required")
-                r=compile_roles(stage,Path(a.sdk).resolve(strict=True),Path(a.cp_headers).resolve(strict=True),Path(a.pybind).resolve(strict=True),out,L,bindings=(a.action=="compile-bindings"),residuals=(a.action=="compile-binding-residuals"),secondary=(a.action=="compile-binding-secondary"),engine=(a.action=="compile-engine-unity"),common=(a.action=="compile-common-unity"),binding_postgres=(a.action=="compile-binding-postgres"),cast_buffer=(a.action=="compile-cast-buffer"),scalar_operator=(a.action=="compile-scalar-operator"))
-        print(json.dumps({k:v for k,v in r.items() if k!="roles" or a.action in ("plan","plan-bindings","plan-binding-residuals","plan-binding-secondary","plan-engine-unity","plan-common-unity","plan-binding-postgres","plan-cast-buffer","plan-scalar-operator")},sort_keys=True,separators=(",",":")))
+                r=compile_roles(stage,Path(a.sdk).resolve(strict=True),Path(a.cp_headers).resolve(strict=True),Path(a.pybind).resolve(strict=True),out,L,bindings=(a.action=="compile-bindings"),residuals=(a.action=="compile-binding-residuals"),secondary=(a.action=="compile-binding-secondary"),engine=(a.action=="compile-engine-unity"),common=(a.action=="compile-common-unity"),binding_postgres=(a.action=="compile-binding-postgres"),cast_buffer=(a.action=="compile-cast-buffer"),scalar_operator=(a.action=="compile-scalar-operator"),function_cast=(a.action=="compile-function-cast"),storage_statistics=(a.action=="compile-storage-statistics"))
+        print(json.dumps({k:v for k,v in r.items() if k!="roles" or a.action in ("plan","plan-bindings","plan-binding-residuals","plan-binding-secondary","plan-engine-unity","plan-common-unity","plan-binding-postgres","plan-cast-buffer","plan-scalar-operator","plan-function-cast","plan-storage-statistics")},sort_keys=True,separators=(",",":")))
         return 0 if r["GO"] else 2
     except (OSError,ValueError,KeyError,InterruptedError,subprocess.SubprocessError) as e:
         print(json.dumps({"GO":False,"stage":a.action,"error":type(e).__name__,"link":False,"guest":False}));return 2

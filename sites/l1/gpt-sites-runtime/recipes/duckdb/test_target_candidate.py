@@ -157,6 +157,61 @@ class CandidateTests(unittest.TestCase):
         c.check_scalar_operator_dependencies(paths,stage,l)
         for p in paths:
             with self.assertRaises(ValueError):c.check_scalar_operator_dependencies([x for x in paths if x!=p],stage,l)
+    def test_function_cast_plan(self):
+        l=c.load_lock();r=c.plan_function_cast(l)
+        self.assertEqual(r["roles"],["duckdb_build/ub_src_function_cast.cpp"])
+        x=r["priorMeasuredCodeFunctionIndexReferences"];self.assertEqual(len(x),3)
+        self.assertEqual(len({v["symbol"] for v in x}),2)
+        self.assertEqual(sum(v["priorCodeFunctionIndexRelocations"] for v in x),105)
+        self.assertEqual(len(r["actualDirectProviderEvidence"]),3)
+        a=r["separateAggregateCandidateEvidence"];self.assertEqual(len(a),6)
+        self.assertEqual(sum(v["priorRoleOccurrences"] for v in a),8)
+        self.assertEqual(sum(v["priorCodeFunctionIndexRelocations"] for v in a),118)
+        self.assertEqual(r["stockSourceRoute"]["line"],11)
+        self.assertEqual([v["line"] for v in r["wrapperIncludes"]],list(range(1,38,2)))
+        for fn in (c.plan,c.plan_bindings,c.plan_binding_residuals,c.plan_binding_secondary,c.plan_engine_unity,c.plan_common_unity,c.plan_binding_postgres,c.plan_cast_buffer,c.plan_scalar_operator):
+            self.assertTrue(set(r["roles"]).isdisjoint(fn(l)["roles"]))
+        self.assertFalse(r["native"]);self.assertFalse(r["link"]);self.assertFalse(r["guest"]);self.assertFalse(r["site"])
+    def test_function_cast_dependency_fixture(self):
+        l=c.load_lock();stage=pathlib.Path("/stage");routes=l["functionCastWrapperIncludes"]
+        paths=[str(stage/("duckdb_build/"+x["include"])) for x in routes]
+        c.check_function_cast_dependencies(paths,stage,l)
+        for p in paths:
+            with self.assertRaises(ValueError):c.check_function_cast_dependencies([x for x in paths if x!=p],stage,l)
+        lines=[b"" for _ in range(37)]
+        for x in routes:lines[x["line"]-1]=('#include "'+x["include"]+'"').encode()
+        raw=b"\n".join(lines)+b"\n"
+        for x in routes:c.check_cast_buffer_include(raw,x)
+        with self.assertRaises(ValueError):c.check_cast_buffer_include(raw.replace(lines[10],b""),routes[5])
+    def test_storage_statistics_plan(self):
+        l=c.load_lock();r=c.plan_storage_statistics(l)
+        self.assertEqual(r["roles"],["duckdb_build/ub_src_storage_statistics.cpp"])
+        x=r["priorMeasuredCodeFunctionIndexReferences"]
+        self.assertEqual(len({(v["caller"],v["symbol"]) for v in x}),6)
+        self.assertEqual(len({v["symbol"] for v in x}),6)
+        self.assertEqual(sum(v["priorCodeFunctionIndexRelocations"] for v in x),134)
+        self.assertEqual(len(r["actualDirectProviderEvidence"]),6)
+        a=r["separateAggregateCandidateEvidence"];self.assertEqual(len(a),10)
+        self.assertEqual(sum(v["priorRoleOccurrences"] for v in a),10)
+        self.assertEqual(sum(v["priorCodeFunctionIndexRelocations"] for v in a),162)
+        self.assertTrue(r["machineEvidence"]["aggregateIncludesMandatorySix"])
+        self.assertEqual(r["machineEvidence"]["serializationLexicalHoldNames"],2)
+        self.assertEqual(r["stockSourceRoute"]["line"],11)
+        self.assertEqual([v["line"] for v in r["wrapperIncludes"]],list(range(1,18,2)))
+        for fn in (c.plan,c.plan_bindings,c.plan_binding_residuals,c.plan_binding_secondary,c.plan_engine_unity,c.plan_common_unity,c.plan_binding_postgres,c.plan_cast_buffer,c.plan_scalar_operator,c.plan_function_cast):
+            self.assertTrue(set(r["roles"]).isdisjoint(fn(l)["roles"]))
+        self.assertFalse(r["native"]);self.assertFalse(r["link"]);self.assertFalse(r["guest"]);self.assertFalse(r["site"])
+    def test_storage_statistics_dependency_fixture(self):
+        l=c.load_lock();stage=pathlib.Path("/stage");routes=l["statisticsWrapperIncludes"]
+        paths=[str(stage/("duckdb_build/"+x["include"])) for x in routes]
+        c.check_storage_statistics_dependencies(paths,stage,l)
+        for p in paths:
+            with self.assertRaises(ValueError):c.check_storage_statistics_dependencies([x for x in paths if x!=p],stage,l)
+        lines=[b"" for _ in range(17)]
+        for x in routes:lines[x["line"]-1]=('#include "'+x["include"]+'"').encode()
+        raw=b"\n".join(lines)+b"\n"
+        for x in routes:c.check_cast_buffer_include(raw,x)
+        with self.assertRaises(ValueError):c.check_cast_buffer_include(raw.replace(lines[10],b""),routes[5])
     def test_common_exact_insertion_and_inverse(self):
         old=b"abcdef";expected=b"a1bcd2ef"
         spec={"oldPin":c.pin(old),"oldGit":c.git(old),"newPin":c.pin(expected),"newGit":c.git(expected),"spans":[[1,1,"1"],[4,4,"2"]]}
