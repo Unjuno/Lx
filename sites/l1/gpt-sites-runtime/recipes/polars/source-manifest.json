@@ -66,12 +66,44 @@
       "upstream_git_status": "matches_release_tree_or_identical_published_alias"
     },
     {
+      "path": "crates/polars-error/Cargo.toml",
+      "size_bytes": 774,
+      "sha256": "6f81595e00c51a229e8f67dc38d828f1792cb79ab8565cbb5790fea2e9c0ca7b",
+      "git_blob_sha1": "c2d4279ecb565d780c70590008d9beb6fc481f19",
+      "normalized_mode": 420,
+      "upstream_git_status": "not_compared"
+    },
+    {
       "path": "crates/polars-expr/Cargo.toml",
       "size_bytes": 2738,
       "sha256": "063f35517d384949e35f854748e74635923de7be005d914112557df3bf709def",
       "git_blob_sha1": "db094f09d10e606f4d5e4fa6e322f5d29b4f566b",
       "upstream_git_status": "not_compared",
       "normalized_mode": 420
+    },
+    {
+      "path": "crates/polars-ffi/Cargo.toml",
+      "size_bytes": 448,
+      "sha256": "cb719e679dd687bd229908c766537989d4f0925bda1dcb530305d1da5a575168",
+      "git_blob_sha1": "2414c80aae70d5a0500a91389001790733a7f919",
+      "normalized_mode": 420,
+      "upstream_git_status": "not_compared"
+    },
+    {
+      "path": "crates/polars-io/Cargo.toml",
+      "size_bytes": 4889,
+      "sha256": "90d7ae4fff49902a4a23f43e5d26f7f6d4fa99c85ff7e77ec5bc0d6c94406e1b",
+      "git_blob_sha1": "ff1b7715f0b6016878391945f9835811ac1351e4",
+      "normalized_mode": 420,
+      "upstream_git_status": "not_compared"
+    },
+    {
+      "path": "crates/polars-json/Cargo.toml",
+      "size_bytes": 979,
+      "sha256": "29296c68ac5b821f3ab2d119e8948328336efe51a6adbbcf168ba01c89958396",
+      "git_blob_sha1": "9595307c7eb060a8e66c1a3364249bf8c33c7165",
+      "normalized_mode": 420,
+      "upstream_git_status": "not_compared"
     },
     {
       "path": "crates/polars-lazy/Cargo.toml",
@@ -136,6 +168,22 @@
       "git_blob_sha1": "5135a5b98dcaa60e85c7801b74bb8f6c36551e12",
       "upstream_git_status": "not_compared",
       "normalized_mode": 420
+    },
+    {
+      "path": "crates/polars-parquet/Cargo.toml",
+      "size_bytes": 2078,
+      "sha256": "bc1984058101573b02722bd6effe47397ea49eec83d790fa7d8f7fa6d9531ef0",
+      "git_blob_sha1": "086a98c8246700a06636f7b1fa461bcee20fa47d",
+      "normalized_mode": 420,
+      "upstream_git_status": "not_compared"
+    },
+    {
+      "path": "crates/polars-pipe/Cargo.toml",
+      "size_bytes": 1985,
+      "sha256": "a059fc96ccf44501180ee547e097feeb31b41e0097f96caf9b8de99c62ebb2d5",
+      "git_blob_sha1": "c185bd7605919b0a221295a1270fe9f3f964fe05",
+      "normalized_mode": 420,
+      "upstream_git_status": "not_compared"
     },
     {
       "path": "crates/polars-plan/Cargo.toml",
@@ -254,12 +302,44 @@
       "normalized_mode": 420
     },
     {
+      "path": "crates/polars-row/Cargo.toml",
+      "size_bytes": 651,
+      "sha256": "83dcd4eb0f5122bfdcdb393d28d99bc14b51109e829b0c6f804588c60d43e44a",
+      "git_blob_sha1": "4e796a509937bd986ef81dbe790b13c490ee926f",
+      "normalized_mode": 420,
+      "upstream_git_status": "not_compared"
+    },
+    {
+      "path": "crates/polars-schema/Cargo.toml",
+      "size_bytes": 638,
+      "sha256": "44225eed2f10d36537c33ac5710746c9f71af66f34749b4583293e0d54cd78d9",
+      "git_blob_sha1": "b2e4fa7b290dea7c954314aef64f887fd776d042",
+      "normalized_mode": 420,
+      "upstream_git_status": "not_compared"
+    },
+    {
+      "path": "crates/polars-sql/Cargo.toml",
+      "size_bytes": 1732,
+      "sha256": "0780176b2b6c32eff82cc8953216e635b2b8ddef0bae14fa5ab90b871196bc26",
+      "git_blob_sha1": "17375f9ba0f55b0d8b6ff258bfc3f0ae0d7692ec",
+      "normalized_mode": 420,
+      "upstream_git_status": "not_compared"
+    },
+    {
       "path": "crates/polars-stream/Cargo.toml",
       "size_bytes": 2855,
       "sha256": "dc8bb7469d1bff51bd8dd79c491ea3f07294bc7bb112ea65832deac27e4d0880",
       "git_blob_sha1": "01e23adb123425a6f47e01d1958b9c1213b8543f",
       "upstream_git_status": "not_compared",
       "normalized_mode": 420
+    },
+    {
+      "path": "crates/polars-time/Cargo.toml",
+      "size_bytes": 1986,
+      "sha256": "525b9077b3001717002c399b45fb7c88480523ecf72be12ec0ca8f71fc0f0f98",
+      "git_blob_sha1": "e90a5b73db4a617407d40272d47117e53b70cab2",
+      "normalized_mode": 420,
+      "upstream_git_status": "not_compared"
     },
     {
       "path": "crates/polars-utils/Cargo.toml",
@@ -573,7 +653,7 @@
         "required": false
       }
     ],
-    "status": "official_distribution_metadata_only_archives_not_downloaded_or_installed"
+    "status": "four_required_official_archives_and_private_payload_verified; no global installation or target build"
   },
   "locked_dependencies": [
     {
@@ -640,6 +720,32 @@
     "strict_link_verified": false,
     "guest_original_verified": false,
     "distribution_license_gate": "separate",
-    "site_deployment": "not_part_of_this_recipe"
+    "site_deployment": "not_part_of_this_recipe",
+    "workspace_stage_verified": true,
+    "private_rust_payload_verified": true,
+    "host_tool_version_target_verified": true
+  },
+  "workspace_stage": {
+    "prefixes": [
+      "crates/",
+      "py-polars/src/"
+    ],
+    "exact": [
+      "Cargo.lock",
+      "Cargo.toml",
+      "pyproject.toml",
+      "README.md",
+      "LICENSE",
+      "rust-toolchain.toml",
+      "PKG-INFO",
+      "py-polars/Cargo.toml",
+      "py-polars/LICENSE",
+      "py-polars/README.md",
+      "py-polars/build.rs",
+      "py-polars/rust-toolchain.toml"
+    ],
+    "regular_files": 1938,
+    "regular_file_bytes": 13422353,
+    "omitted_regular_files": 942
   }
 }

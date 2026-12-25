@@ -4,7 +4,8 @@
   "target": "wasm32-wasip1",
   "stage": "source-preflight",
   "entrypoints": [
-    "verify-source.py"
+    "verify-source.py",
+    "stage-inputs.py"
   ],
   "publicInputs": [
     {
@@ -29,6 +30,30 @@
       "role": "Locked Polars-specific PyO3 fork",
       "url": "https://github.com/pola-rs/pyo3/tree/4106d8ffb993bf3da30aa79197f6fe454f46357f",
       "gitCommit": "4106d8ffb993bf3da30aa79197f6fe454f46357f"
+    },
+    {
+      "role": "Rust nightly rustc x86_64-unknown-linux-gnu official distribution archive",
+      "url": "https://static.rust-lang.org/dist/2025-04-19/rustc-nightly-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "d77acf4137a6e9b8c55614fdbc600aed22fe958db8102a7b00d75904e32e173b",
+      "sizeBytes": 79548480
+    },
+    {
+      "role": "Rust nightly cargo x86_64-unknown-linux-gnu official distribution archive",
+      "url": "https://static.rust-lang.org/dist/2025-04-19/cargo-nightly-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "1e2d3b4fd1d4049359845b4aa042e49608e1039ebaee72c058d6bc36d41022f3",
+      "sizeBytes": 9972632
+    },
+    {
+      "role": "Rust nightly rust-std x86_64-unknown-linux-gnu official distribution archive",
+      "url": "https://static.rust-lang.org/dist/2025-04-19/rust-std-nightly-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "229a21661e1d0e02e87f73a32d18fb8743d515d5d20945df02c203d9e3a49ce8",
+      "sizeBytes": 30838144
+    },
+    {
+      "role": "Rust nightly rust-std wasm32-wasip1 official distribution archive",
+      "url": "https://static.rust-lang.org/dist/2025-04-19/rust-std-nightly-wasm32-wasip1.tar.xz",
+      "sha256": "537f949c97f35a0528cebf3cbcea1a5537fb65a30ca566a538026f6adcd86b94",
+      "sizeBytes": 21888652
     }
   ],
   "privatePrerequisites": [
@@ -39,12 +64,14 @@
   ],
   "evidence": {
     "publishedSourceVersion": "1.30.0",
-    "selectedSourceRoles": 56,
-    "selectedSourceBytes": 2243599,
+    "selectedSourceRoles": 66,
+    "selectedSourceBytes": 2259759,
     "sourceArchive": "Exact published sdist, logical TAR paths, SHA-256/SHA-512/BLAKE2b and selected SHA-256/Git identities; distinct one published manifest vs upstream release blob.",
-    "rustToolchain": "Dated public metadata only; component archives not acquired or installed.",
+    "rustToolchain": "Four fixed official xz archives verified, 142,247,908 bytes; 149 payload files, 665,215,265 bytes verified privately without running installers/global install. Actual Rustc/Cargo nightly versions and WASIp1 target metadata verified.",
     "runtime": "HOLD: Cargo active feature/target provider closure, target build, strict link and original guest have not been verified.",
     "distribution": "Separate license/notice and distribution gate; no upstream material or executable in this recipe.",
-    "site": "No live Site change."
+    "site": "No live Site change.",
+    "workspaceStage": "Actual private workspace 1,938 files, 13,422,353 bytes, independently verified. The portable stager selects the same source-only workspace; 942 archive files omitted.",
+    "resolution": "Actual Cargo local metadata gave 23 workspace packages and no dependency resolution. Locked offline tree lacked the fixed Git checkout; locked online tree fetched both fixed Git patches and registry index, then failed because published lock requires update. Runtime HOLD; no target build or original guest."
   }
 }
