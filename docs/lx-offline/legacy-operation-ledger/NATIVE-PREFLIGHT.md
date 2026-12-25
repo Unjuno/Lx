@@ -311,3 +311,33 @@ narrow guard recipe; no upstream source tree or native artifact is shipped.
 No strict link, package import, original science, or hosted Site activation
 is claimed. New deterministic local tests remain separate from existing
 archive-readback CI.
+
+### Arrow stock compute provider candidates
+
+The [Arrow provider recipe](../../../sites/l1/gpt-sites-runtime/recipes/arrow/README.md)
+now includes 52 exact stock C++ provider roles: 39 compute registry owners,
+ten cast/core function providers and three selection helpers. These roles
+previously produced actual Wasm relocatable objects (26,126,924 bytes).
+Independent typed evidence matched 64 prior callable owner references by
+exact definition and wire: 62 direct function-index references and two
+prior address-only references. This is a finite provider candidate boundary,
+not proof of complete transitive native closure or a final link.
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run arrow arrow_recipe.py -- \
+  plan-providers --group registry-baseline
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run arrow arrow_recipe.py -- \
+  compile-providers --group cast-core --source /path/to/verified-arrow-source \
+  --profile /path/to/verified-profile --arrow-config /path/to/exact-arrow-config \
+  --sdk /path/to/wasi-sdk --arrow-archive /path/to/apache-arrow-20.0.0.tar.gz \
+  --out /private/fresh-arrow-provider-output
+```
+
+The explicit candidate procedure uses the fixed official source archive and
+selected source pins, verifies observed official source dependencies, and
+checks the generated/profile inputs. SDK identity beyond pinned anchors
+remains incomplete. Linux x86_64 is the build host, not the wasm32-wasip1
+target. The recipe records compile-only outputs, not a second machine-symbol
+verification or cold full build. No source/binary archive distribution,
+package import, original L19 run or hosted Site activation is claimed.
+Deterministic local tests remain separate from existing archive-readback CI.

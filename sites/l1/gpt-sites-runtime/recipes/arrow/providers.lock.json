@@ -1,0 +1,1614 @@
+{
+  "schema": "lx.arrow2000.wasi-provider-candidates/v1",
+  "target": "wasm32-wasip1",
+  "upstream": {
+    "archive": "apache-arrow-20.0.0.tar.gz",
+    "bytes": 17862661,
+    "sha256": "89efbbf852f5a1f79e9c99ab4c217e2eb7f991837c005cba2d4a2fbd35fad212"
+  },
+  "profile": {
+    "host": "linux-x86_64",
+    "compilerVersion": "23.1.0-wasi-sdk",
+    "flags": [
+      "-DARROW_EXPORTING",
+      "-DARROW_WITH_TIMING_TESTS",
+      "--no-default-config",
+      "-fexceptions",
+      "-fwasm-exceptions",
+      "-mllvm",
+      "-wasm-use-legacy-eh=false",
+      "-mllvm",
+      "-wasm-enable-sjlj",
+      "-Qunused-arguments",
+      "-fcolor-diagnostics",
+      "-Wall",
+      "-Wno-unknown-warning-option",
+      "-Wno-pass-failed",
+      "-O3",
+      "-DNDEBUG",
+      "-O2",
+      "-std=c++17",
+      "-fPIC"
+    ]
+  },
+  "groups": [
+    {
+      "id": "registry-baseline",
+      "count": 6,
+      "measuredExpectedOwners": 7
+    },
+    {
+      "id": "registry-vector",
+      "count": 11,
+      "measuredExpectedOwners": 12
+    },
+    {
+      "id": "registry-aggregate",
+      "count": 9,
+      "measuredExpectedOwners": 9
+    },
+    {
+      "id": "registry-scalar",
+      "count": 13,
+      "measuredExpectedOwners": 13
+    },
+    {
+      "id": "cast-core",
+      "count": 10,
+      "measuredExpectedOwners": 16
+    },
+    {
+      "id": "selection",
+      "count": 3,
+      "measuredExpectedOwners": 7
+    }
+  ],
+  "roles": [
+    {
+      "group": "registry-baseline",
+      "path": "cpp/src/arrow/compute/cast.cc",
+      "bytes": 10194,
+      "sha256": "31a1766057e5b4adc572aa6daa13f9733b38167d0b411156f020ea1750702628",
+      "gitBlob": "232638b7fc73830d0d2e3f1312e53af55250ac24"
+    },
+    {
+      "group": "registry-baseline",
+      "path": "cpp/src/arrow/compute/kernels/vector_hash.cc",
+      "bytes": 29303,
+      "sha256": "a979566e4a3d0f0e3942996831cb1ad09e1392ec3f3a07cf098bd87447fc8ef3",
+      "gitBlob": "5067298858132170c23a36bc8d115cd2cda2cba9"
+    },
+    {
+      "group": "registry-baseline",
+      "path": "cpp/src/arrow/compute/kernels/vector_selection.cc",
+      "bytes": 12468,
+      "sha256": "10b638acc63558ecf395403a7d22e7f7e0cb3edfe3daa321db02ed15684857aa",
+      "gitBlob": "b265673e23c8651bd9ee7061a726e6786f5a09c3"
+    },
+    {
+      "group": "registry-baseline",
+      "path": "cpp/src/arrow/compute/api_scalar.cc",
+      "bytes": 43412,
+      "sha256": "eafa0620d242a456f97b39070a4b20b77cc32f21de58ad83f84f8fe89d1ad7f3",
+      "gitBlob": "e36a7acabdb8f30ef610f0796f9917cf080298c6"
+    },
+    {
+      "group": "registry-baseline",
+      "path": "cpp/src/arrow/compute/api_vector.cc",
+      "bytes": 20914,
+      "sha256": "ef45fdd60f4e2ea19d6265b81e8bcfe4d6d3abc5a18cda3abfb7b503a807a927",
+      "gitBlob": "012e403e705276ccc990d4f0a007c2fe941b5ae3"
+    },
+    {
+      "group": "registry-baseline",
+      "path": "cpp/src/arrow/compute/api_aggregate.cc",
+      "bytes": 12501,
+      "sha256": "b12612b446bf00276dbeb57002bae9e22792bc47354eeadde307dec15ac02b95",
+      "gitBlob": "4cd78a296a12c498be9617750a72a4a9002d3812"
+    },
+    {
+      "group": "registry-vector",
+      "path": "cpp/src/arrow/compute/kernels/vector_array_sort.cc",
+      "bytes": 28020,
+      "sha256": "9dc8dabeed9f1358bfe3b7a5338765f515dea88ddedf0fd43ae38eeae9c61546",
+      "gitBlob": "b9cfd38a02a21cd1d4138b909743b4ed90ade9a9"
+    },
+    {
+      "group": "registry-vector",
+      "path": "cpp/src/arrow/compute/kernels/vector_cumulative_ops.cc",
+      "bytes": 13990,
+      "sha256": "b8bd78c30fabb20ccf722346b8a0424c1d3a9a1a1a46cd48fc5ec7677732e577",
+      "gitBlob": "86d2679486726ba44ed81387d0a7145302d5309a"
+    },
+    {
+      "group": "registry-vector",
+      "path": "cpp/src/arrow/compute/kernels/vector_nested.cc",
+      "bytes": 11013,
+      "sha256": "cf70a4f169d257877c85f6d5bfdc6ac0f883875115ed43ba51931c613a8ce692",
+      "gitBlob": "955f9b8cbd14c50712612c3cd9680daf1c2e162e"
+    },
+    {
+      "group": "registry-vector",
+      "path": "cpp/src/arrow/compute/kernels/vector_rank.cc",
+      "bytes": 16186,
+      "sha256": "2e9bef4e896baed003e2b90ab72d8f184125496e2f5ca549c310523b3be40ad4",
+      "gitBlob": "d1323c20302238591b33bc6ff6bbba84af7793a4"
+    },
+    {
+      "group": "registry-vector",
+      "path": "cpp/src/arrow/compute/kernels/vector_replace.cc",
+      "bytes": 39411,
+      "sha256": "748b20c39c5646aea32d4be4601cc7498d184be66c1e702c928e5f6ac611a52a",
+      "gitBlob": "35448b95956d64f1e48686418be4dacae40bb7a3"
+    },
+    {
+      "group": "registry-vector",
+      "path": "cpp/src/arrow/compute/kernels/vector_select_k.cc",
+      "bytes": 23033,
+      "sha256": "15b7f1d53f4cacc97bcf3b80653269a0c750075f17f04f8e039af6520e2f4dda",
+      "gitBlob": "4ef7d80b994ffee645dfa291246344ba21721702"
+    },
+    {
+      "group": "registry-vector",
+      "path": "cpp/src/arrow/compute/kernels/vector_sort.cc",
+      "bytes": 48374,
+      "sha256": "60cb6d81fe349b1a0329f3759302cfae6389acca9239ff6e642ead1f51fcb454",
+      "gitBlob": "f9ae69730f2a6ccd3b3e590b0a91ae341ddde96f"
+    },
+    {
+      "group": "registry-vector",
+      "path": "cpp/src/arrow/compute/kernels/vector_run_end_encode.cc",
+      "bytes": 24472,
+      "sha256": "d29bc48cdfc8946994bcba2fffad4cd1021e4f3f5c3b631accecdcd40371bd9d",
+      "gitBlob": "811ed23e1134bfb401756135bd5696db77ac8211"
+    },
+    {
+      "group": "registry-vector",
+      "path": "cpp/src/arrow/compute/kernels/vector_pairwise.cc",
+      "bytes": 8206,
+      "sha256": "55b93f389146b7b64d973d2ebdb8f55ad6bd1e652bd837de26eb9257ae9574b5",
+      "gitBlob": "ccce0abc339de719421092d1342cf0a08d47d95d"
+    },
+    {
+      "group": "registry-vector",
+      "path": "cpp/src/arrow/compute/kernels/vector_statistics.cc",
+      "bytes": 8401,
+      "sha256": "428a62fb48acd56aa5be6bbbc2836fd639d6573c6660ee99ec5621e5852d01a8",
+      "gitBlob": "0f4e5df2dc7ac116d4c4b00e273d27319395ab37"
+    },
+    {
+      "group": "registry-vector",
+      "path": "cpp/src/arrow/compute/kernels/vector_swizzle.cc",
+      "bytes": 16262,
+      "sha256": "51c860cf633fafb6e431faa9e6f0c4a9a1fe62bd4706a1071c065cd82357b53d",
+      "gitBlob": "43eeb37c94a8a4707d93dbd3acc51d549c3c8a70"
+    },
+    {
+      "group": "registry-aggregate",
+      "path": "cpp/src/arrow/compute/kernels/aggregate_basic.cc",
+      "bytes": 46078,
+      "sha256": "66b502f44e8fcf71efbc83c3ab570177466b91f3f3c669c067f63add1ed0fd0c",
+      "gitBlob": "68b1ac7c03ca8f888a230788f4ac0c4bfe218dda"
+    },
+    {
+      "group": "registry-aggregate",
+      "path": "cpp/src/arrow/compute/kernels/aggregate_mode.cc",
+      "bytes": 18053,
+      "sha256": "5c507088356d949f1bd330cc4032fa95d1258e4b3dc8dd9596f2b901cdaa62be",
+      "gitBlob": "e9723cef7b02a2a0b7281fca85a90065262e0418"
+    },
+    {
+      "group": "registry-aggregate",
+      "path": "cpp/src/arrow/compute/kernels/aggregate_pivot.cc",
+      "bytes": 7977,
+      "sha256": "dddf8b17a7438ca8b0e00dfbe5f906ce802bcefa73bf76e8a9dfc7103500ae7a",
+      "gitBlob": "f3571621e4fd15391bca231595893a12b778612c"
+    },
+    {
+      "group": "registry-aggregate",
+      "path": "cpp/src/arrow/compute/kernels/aggregate_quantile.cc",
+      "bytes": 21636,
+      "sha256": "637f410b219b81693b6a91f1165e681871ec0aabbc51f54cf5c4b436fd0ca49d",
+      "gitBlob": "5e6007a0c1ef3de2c0d5c088ab8c432385232c54"
+    },
+    {
+      "group": "registry-aggregate",
+      "path": "cpp/src/arrow/compute/kernels/aggregate_tdigest.cc",
+      "bytes": 9283,
+      "sha256": "bd4f9a69c26acd509566eb74817d2194e47b30f5964c42ad7e23de0b369f1352",
+      "gitBlob": "83d01091b3c8ded7c8f36d89d8a7f994710603de"
+    },
+    {
+      "group": "registry-aggregate",
+      "path": "cpp/src/arrow/compute/kernels/aggregate_var_std.cc",
+      "bytes": 14547,
+      "sha256": "cd941b41a8352133d6c79e1db196fb6163dfe1a61347d2817aedfae3d4af7088",
+      "gitBlob": "021ca712c51486f65e4e421cff3914f9abacf970"
+    },
+    {
+      "group": "registry-aggregate",
+      "path": "cpp/src/arrow/compute/kernels/hash_aggregate.cc",
+      "bytes": 95585,
+      "sha256": "1e4f53b53879250dab361eeccd2cf114c09cdf5eea48f952a03e2b07daa9403c",
+      "gitBlob": "18a5590b2e307b48bf3d5ff9be58c98820fe7412"
+    },
+    {
+      "group": "registry-aggregate",
+      "path": "cpp/src/arrow/compute/kernels/hash_aggregate_numeric.cc",
+      "bytes": 48927,
+      "sha256": "bfddab76baf2100e5fd3b457a5372be4c6048e1a8df03b0352d12586ee3cc31c",
+      "gitBlob": "4a318942af624f4d05031effbfee253af13203aa"
+    },
+    {
+      "group": "registry-aggregate",
+      "path": "cpp/src/arrow/compute/kernels/hash_aggregate_pivot.cc",
+      "bytes": 20603,
+      "sha256": "b1bd8573e886768be30ead50f7875aff870c2b7aa8f3ca17d351129fcdcc48d0",
+      "gitBlob": "3833d4ddb7852645662f035dc2d901afdfa5846c"
+    },
+    {
+      "group": "registry-scalar",
+      "path": "cpp/src/arrow/compute/kernels/scalar_arithmetic.cc",
+      "bytes": 75866,
+      "sha256": "7695704ebeaa160390bed9b1a27dab95fa9a1f7d692f3c46fdd33e195a19f370",
+      "gitBlob": "c13dae573a3d9c5ccd9e792c859361aba71876d4"
+    },
+    {
+      "group": "registry-scalar",
+      "path": "cpp/src/arrow/compute/kernels/scalar_boolean.cc",
+      "bytes": 19942,
+      "sha256": "ced88d4c335dd89bdaf667d97ea839cdecf7c86f160bd20d08ac48867021056c",
+      "gitBlob": "a55ff71da101eb435494ef204f3a3b96f4f5556b"
+    },
+    {
+      "group": "registry-scalar",
+      "path": "cpp/src/arrow/compute/kernels/scalar_compare.cc",
+      "bytes": 36332,
+      "sha256": "9df003795773adc31017ff56fc438e0ecfd52426dc0fcda088d9a8efe57c8356",
+      "gitBlob": "9b2fd987d81d8e627d6e76ef63da8719b9a79f99"
+    },
+    {
+      "group": "registry-scalar",
+      "path": "cpp/src/arrow/compute/kernels/scalar_if_else.cc",
+      "bytes": 120779,
+      "sha256": "e94293c41069d2bb68bd880b79613e0db47b8f7d51578726303ff74b4691c437",
+      "gitBlob": "6368ef525ff9c1c9f5967507ebbc6b624ae030d7"
+    },
+    {
+      "group": "registry-scalar",
+      "path": "cpp/src/arrow/compute/kernels/scalar_nested.cc",
+      "bytes": 40808,
+      "sha256": "e0c0e63191f44bd22061ec720fd737b422b3517d5376f1b264355947bc4ab4be",
+      "gitBlob": "71e367153d9c75b839e30b4eea5a45da34b883ae"
+    },
+    {
+      "group": "registry-scalar",
+      "path": "cpp/src/arrow/compute/kernels/scalar_random.cc",
+      "bytes": 3630,
+      "sha256": "d128f341b1b05c321b3316a3ce25df2b2d5564a63fad9715a8abeb69863b98ec",
+      "gitBlob": "517cf068673c516195bdfcb93105d02188fd8517"
+    },
+    {
+      "group": "registry-scalar",
+      "path": "cpp/src/arrow/compute/kernels/scalar_round.cc",
+      "bytes": 52197,
+      "sha256": "6ab7a1fa3c2ac03e19fe35afcf264d5ba461e8602bb978e5019884cb756e73f1",
+      "gitBlob": "98ebc8422cdd5a2f283d399433788bed25ecc306"
+    },
+    {
+      "group": "registry-scalar",
+      "path": "cpp/src/arrow/compute/kernels/scalar_set_lookup.cc",
+      "bytes": 25166,
+      "sha256": "86abffb00049dd341aaa92af51b3e86a2727bb08a346b2b82e39423ba38b757d",
+      "gitBlob": "e2d5583e36e6b9ef5317c6bc61e9170aa36a7029"
+    },
+    {
+      "group": "registry-scalar",
+      "path": "cpp/src/arrow/compute/kernels/scalar_string_ascii.cc",
+      "bytes": 143700,
+      "sha256": "2ac66727a9af532248df1f2a15c49b7c14235277470fde604149d8a2a568224f",
+      "gitBlob": "6f02432d3d4efbe35584a610c9ee6d8535be4f9a"
+    },
+    {
+      "group": "registry-scalar",
+      "path": "cpp/src/arrow/compute/kernels/scalar_string_utf8.cc",
+      "bytes": 56484,
+      "sha256": "d713a1426eb71479eb9322e1774ec28911011664810e993a40e50f56664b94df",
+      "gitBlob": "cf248b7c9f87904249a45f9e730b1dae3ea4f008"
+    },
+    {
+      "group": "registry-scalar",
+      "path": "cpp/src/arrow/compute/kernels/scalar_temporal_binary.cc",
+      "bytes": 23300,
+      "sha256": "4154aa6de834b51d9c8f116d500e41b93cdcb1ec22839bf6b9ae7f4fb51e286a",
+      "gitBlob": "350463ddbee5aa3acf0b3f4f04f033e27a7ac02e"
+    },
+    {
+      "group": "registry-scalar",
+      "path": "cpp/src/arrow/compute/kernels/scalar_temporal_unary.cc",
+      "bytes": 84692,
+      "sha256": "1888a293baa00d78f8e6cf55f8efd06f04e917b5e6f180dbed3868f79088f938",
+      "gitBlob": "35b1deb3cda582d7186990559f639dab28f91a15"
+    },
+    {
+      "group": "registry-scalar",
+      "path": "cpp/src/arrow/compute/kernels/scalar_validity.cc",
+      "bytes": 11341,
+      "sha256": "1416c1b89ebce039525090613d3f281686c75c87e9dde02a17b90b6b41c40f02",
+      "gitBlob": "8505fc4c6e0af5d96a71fe0ba7e1fe26528316b1"
+    },
+    {
+      "group": "cast-core",
+      "path": "cpp/src/arrow/compute/function.cc",
+      "bytes": 17443,
+      "sha256": "cefb8497e6c326319e1240c47020a51bb5dd7db600c1887abd376d513801c5c1",
+      "gitBlob": "0478a3d1e801ac2a1adb3325a52e537224353174"
+    },
+    {
+      "group": "cast-core",
+      "path": "cpp/src/arrow/compute/function_internal.cc",
+      "bytes": 5690,
+      "sha256": "7c5a13e6595f4ea5b2c1acd993271f1563cff4521c36e8b5127a7020f5d3a78a",
+      "gitBlob": "8d85254209d7d4cd7d9ca1bb99c8ca743809d10d"
+    },
+    {
+      "group": "cast-core",
+      "path": "cpp/src/arrow/compute/kernel.cc",
+      "bytes": 16373,
+      "sha256": "68aaf81d1315b9f5a81ad98d8858ba2b87b48c2b5b59861bb3771e1b2246d0d3",
+      "gitBlob": "5e7461cc52d0eb5b0c5a2a447ff5d4625dce4aaa"
+    },
+    {
+      "group": "cast-core",
+      "path": "cpp/src/arrow/compute/kernels/scalar_cast_boolean.cc",
+      "bytes": 2754,
+      "sha256": "d8f97eda2f2135c0ccec677444f4fd5393e5094c6717d737d65e0e2b9cfa41a7",
+      "gitBlob": "260981e1c368a13e4fce9612e1632efce7e311c4"
+    },
+    {
+      "group": "cast-core",
+      "path": "cpp/src/arrow/compute/kernels/scalar_cast_dictionary.cc",
+      "bytes": 4664,
+      "sha256": "8ee3e4efc38fb20492c23447695df65f27ab2e8577ad38ae9e0d573c16dafafd",
+      "gitBlob": "ae88ef1cb7534b478712b8889ac817f710182be7"
+    },
+    {
+      "group": "cast-core",
+      "path": "cpp/src/arrow/compute/kernels/scalar_cast_extension.cc",
+      "bytes": 2967,
+      "sha256": "b7eaa1cb23fcd668a18a9d48b9c23caf8518df5a8225a6bbc3b9a53730bea140",
+      "gitBlob": "2a54d28c6fb64353135c474103cc6e1d8feb5629"
+    },
+    {
+      "group": "cast-core",
+      "path": "cpp/src/arrow/compute/kernels/scalar_cast_nested.cc",
+      "bytes": 23128,
+      "sha256": "fddc74ecfce9e348041b907fbe3449a21256c95e162a2d41c6f95721ce16e11d",
+      "gitBlob": "74c098ac15fb6ace9a47c718497667a2b37068ef"
+    },
+    {
+      "group": "cast-core",
+      "path": "cpp/src/arrow/compute/kernels/scalar_cast_numeric.cc",
+      "bytes": 44001,
+      "sha256": "75c5b77e1bf6a6b2d009baba6b9e9bb32ed7ec107667fd936d1b61174fae18eb",
+      "gitBlob": "b000efd1e028bb098628dc74ac417d6e6f300f22"
+    },
+    {
+      "group": "cast-core",
+      "path": "cpp/src/arrow/compute/kernels/scalar_cast_string.cc",
+      "bytes": 33212,
+      "sha256": "cf5fab0ca6fc2acb2ef954350b085dc0c321203b290833cc94f772d37b4f7e1b",
+      "gitBlob": "cab075ec08ddff08bd1c6438432a21d1e07028d1"
+    },
+    {
+      "group": "cast-core",
+      "path": "cpp/src/arrow/compute/kernels/scalar_cast_temporal.cc",
+      "bytes": 26004,
+      "sha256": "1f37889f0218bb6681da200e156b271574410ef281b7847a0d1b87eeee8df095",
+      "gitBlob": "a293000d56640b03784b742aa77fe33285c56916"
+    },
+    {
+      "group": "selection",
+      "path": "cpp/src/arrow/compute/kernels/vector_selection_filter_internal.cc",
+      "bytes": 47973,
+      "sha256": "39fe1da2780de8339f03276d41d7945da937098aa6bdfc6e324f2c1e372baae4",
+      "gitBlob": "bf67a474f31e251530ee0d752d90ad50e74abeaa"
+    },
+    {
+      "group": "selection",
+      "path": "cpp/src/arrow/compute/kernels/vector_selection_internal.cc",
+      "bytes": 40230,
+      "sha256": "0188d14aca9e1372ac5862d770b2b0a4b7e06bab2421329c0f1a6350f406649a",
+      "gitBlob": "7189d42850e79756ae4507a72da024e1129b5659"
+    },
+    {
+      "group": "selection",
+      "path": "cpp/src/arrow/compute/kernels/vector_selection_take_internal.cc",
+      "bytes": 32828,
+      "sha256": "930fc3c1aa2e677b2206434c30c58ecd81a3e18467334666e3d6a2f0dd9f3aaa",
+      "gitBlob": "c45cc552a2cc5e91e02e1c59bb3c5a1311626d99"
+    }
+  ],
+  "measuredExpectedOwner": [
+    {
+      "group": "registry-baseline",
+      "symbol": "_ZN5arrow7compute8internal18RegisterScalarCastEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/cast.cc"
+    },
+    {
+      "group": "registry-baseline",
+      "symbol": "_ZN5arrow7compute8internal24RegisterDictionaryDecodeEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/vector_hash.cc"
+    },
+    {
+      "group": "registry-baseline",
+      "symbol": "_ZN5arrow7compute8internal18RegisterVectorHashEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/vector_hash.cc"
+    },
+    {
+      "group": "registry-baseline",
+      "symbol": "_ZN5arrow7compute8internal23RegisterVectorSelectionEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/vector_selection.cc"
+    },
+    {
+      "group": "registry-baseline",
+      "symbol": "_ZN5arrow7compute8internal21RegisterScalarOptionsEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/api_scalar.cc"
+    },
+    {
+      "group": "registry-baseline",
+      "symbol": "_ZN5arrow7compute8internal21RegisterVectorOptionsEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/api_vector.cc"
+    },
+    {
+      "group": "registry-baseline",
+      "symbol": "_ZN5arrow7compute8internal24RegisterAggregateOptionsEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/api_aggregate.cc"
+    },
+    {
+      "group": "registry-vector",
+      "symbol": "_ZN5arrow7compute8internal23RegisterVectorArraySortEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/vector_array_sort.cc"
+    },
+    {
+      "group": "registry-vector",
+      "symbol": "_ZN5arrow7compute8internal27RegisterVectorCumulativeSumEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/vector_cumulative_ops.cc"
+    },
+    {
+      "group": "registry-vector",
+      "symbol": "_ZN5arrow7compute8internal20RegisterVectorNestedEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/vector_nested.cc"
+    },
+    {
+      "group": "registry-vector",
+      "symbol": "_ZN5arrow7compute8internal18RegisterVectorRankEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/vector_rank.cc"
+    },
+    {
+      "group": "registry-vector",
+      "symbol": "_ZN5arrow7compute8internal21RegisterVectorReplaceEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/vector_replace.cc"
+    },
+    {
+      "group": "registry-vector",
+      "symbol": "_ZN5arrow7compute8internal21RegisterVectorSelectKEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/vector_select_k.cc"
+    },
+    {
+      "group": "registry-vector",
+      "symbol": "_ZN5arrow7compute8internal18RegisterVectorSortEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/vector_sort.cc"
+    },
+    {
+      "group": "registry-vector",
+      "symbol": "_ZN5arrow7compute8internal26RegisterVectorRunEndEncodeEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/vector_run_end_encode.cc"
+    },
+    {
+      "group": "registry-vector",
+      "symbol": "_ZN5arrow7compute8internal26RegisterVectorRunEndDecodeEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/vector_run_end_encode.cc"
+    },
+    {
+      "group": "registry-vector",
+      "symbol": "_ZN5arrow7compute8internal22RegisterVectorPairwiseEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/vector_pairwise.cc"
+    },
+    {
+      "group": "registry-vector",
+      "symbol": "_ZN5arrow7compute8internal24RegisterVectorStatisticsEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/vector_statistics.cc"
+    },
+    {
+      "group": "registry-vector",
+      "symbol": "_ZN5arrow7compute8internal21RegisterVectorSwizzleEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/vector_swizzle.cc"
+    },
+    {
+      "group": "registry-aggregate",
+      "symbol": "_ZN5arrow7compute8internal26RegisterHashAggregateBasicEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/hash_aggregate.cc"
+    },
+    {
+      "group": "registry-aggregate",
+      "symbol": "_ZN5arrow7compute8internal28RegisterHashAggregateNumericEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/hash_aggregate_numeric.cc"
+    },
+    {
+      "group": "registry-aggregate",
+      "symbol": "_ZN5arrow7compute8internal26RegisterHashAggregatePivotEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/hash_aggregate_pivot.cc"
+    },
+    {
+      "group": "registry-aggregate",
+      "symbol": "_ZN5arrow7compute8internal28RegisterScalarAggregateBasicEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/aggregate_basic.cc"
+    },
+    {
+      "group": "registry-aggregate",
+      "symbol": "_ZN5arrow7compute8internal27RegisterScalarAggregateModeEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/aggregate_mode.cc"
+    },
+    {
+      "group": "registry-aggregate",
+      "symbol": "_ZN5arrow7compute8internal28RegisterScalarAggregatePivotEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/aggregate_pivot.cc"
+    },
+    {
+      "group": "registry-aggregate",
+      "symbol": "_ZN5arrow7compute8internal31RegisterScalarAggregateQuantileEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/aggregate_quantile.cc"
+    },
+    {
+      "group": "registry-aggregate",
+      "symbol": "_ZN5arrow7compute8internal30RegisterScalarAggregateTDigestEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/aggregate_tdigest.cc"
+    },
+    {
+      "group": "registry-aggregate",
+      "symbol": "_ZN5arrow7compute8internal31RegisterScalarAggregateVarianceEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/aggregate_var_std.cc"
+    },
+    {
+      "group": "registry-scalar",
+      "symbol": "_ZN5arrow7compute8internal24RegisterScalarArithmeticEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/scalar_arithmetic.cc"
+    },
+    {
+      "group": "registry-scalar",
+      "symbol": "_ZN5arrow7compute8internal21RegisterScalarBooleanEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/scalar_boolean.cc"
+    },
+    {
+      "group": "registry-scalar",
+      "symbol": "_ZN5arrow7compute8internal24RegisterScalarComparisonEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/scalar_compare.cc"
+    },
+    {
+      "group": "registry-scalar",
+      "symbol": "_ZN5arrow7compute8internal20RegisterScalarIfElseEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/scalar_if_else.cc"
+    },
+    {
+      "group": "registry-scalar",
+      "symbol": "_ZN5arrow7compute8internal20RegisterScalarNestedEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/scalar_nested.cc"
+    },
+    {
+      "group": "registry-scalar",
+      "symbol": "_ZN5arrow7compute8internal20RegisterScalarRandomEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/scalar_random.cc"
+    },
+    {
+      "group": "registry-scalar",
+      "symbol": "_ZN5arrow7compute8internal29RegisterScalarRoundArithmeticEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/scalar_round.cc"
+    },
+    {
+      "group": "registry-scalar",
+      "symbol": "_ZN5arrow7compute8internal23RegisterScalarSetLookupEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/scalar_set_lookup.cc"
+    },
+    {
+      "group": "registry-scalar",
+      "symbol": "_ZN5arrow7compute8internal25RegisterScalarStringAsciiEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/scalar_string_ascii.cc"
+    },
+    {
+      "group": "registry-scalar",
+      "symbol": "_ZN5arrow7compute8internal24RegisterScalarStringUtf8EPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/scalar_string_utf8.cc"
+    },
+    {
+      "group": "registry-scalar",
+      "symbol": "_ZN5arrow7compute8internal28RegisterScalarTemporalBinaryEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/scalar_temporal_binary.cc"
+    },
+    {
+      "group": "registry-scalar",
+      "symbol": "_ZN5arrow7compute8internal27RegisterScalarTemporalUnaryEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/scalar_temporal_unary.cc"
+    },
+    {
+      "group": "registry-scalar",
+      "symbol": "_ZN5arrow7compute8internal22RegisterScalarValidityEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/scalar_validity.cc"
+    },
+    {
+      "group": "cast-core",
+      "symbol": "_ZN5arrow7compute8internal15GetBooleanCastsEv",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/scalar_cast_boolean.cc"
+    },
+    {
+      "group": "cast-core",
+      "symbol": "_ZN5arrow7compute8internal18GetBinaryLikeCastsEv",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/scalar_cast_string.cc"
+    },
+    {
+      "group": "cast-core",
+      "symbol": "_ZN5arrow7compute8internal14GetNestedCastsEv",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/scalar_cast_nested.cc"
+    },
+    {
+      "group": "cast-core",
+      "symbol": "_ZN5arrow7compute8internal15GetNumericCastsEv",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/scalar_cast_numeric.cc"
+    },
+    {
+      "group": "cast-core",
+      "symbol": "_ZN5arrow7compute8internal16GetTemporalCastsEv",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/scalar_cast_temporal.cc"
+    },
+    {
+      "group": "cast-core",
+      "symbol": "_ZN5arrow7compute8internal18GetDictionaryCastsEv",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/scalar_cast_dictionary.cc"
+    },
+    {
+      "group": "cast-core",
+      "symbol": "_ZN5arrow7compute8internal17GetExtensionCastsEv",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/scalar_cast_extension.cc"
+    },
+    {
+      "group": "cast-core",
+      "symbol": "_ZN5arrow7compute11FunctionDoc5EmptyEv",
+      "wire": [
+        [],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/function.cc"
+    },
+    {
+      "group": "cast-core",
+      "symbol": "_ZN5arrow7compute14ScalarFunction9AddKernelENS0_12ScalarKernelE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/function.cc"
+    },
+    {
+      "group": "cast-core",
+      "symbol": "_ZN5arrow7compute14VectorFunction9AddKernelENS0_12VectorKernelE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          14
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/function.cc"
+    },
+    {
+      "group": "cast-core",
+      "symbol": "_ZNK5arrow7compute8Function10CheckArityEm",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/function.cc"
+    },
+    {
+      "group": "cast-core",
+      "symbol": "_ZN5arrow7compute15KernelSignature4MakeENSt3__26vectorINS0_9InputTypeENS2_9allocatorIS4_EEEENS0_10OutputTypeEb",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernel.cc"
+    },
+    {
+      "group": "cast-core",
+      "symbol": "_ZNK5arrow7compute15KernelSignature13MatchesInputsERKNSt3__26vectorINS_10TypeHolderENS2_9allocatorIS4_EEEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernel.cc"
+    },
+    {
+      "group": "cast-core",
+      "symbol": "_ZNK5arrow7compute8internal18GenericOptionsType9SerializeERKNS0_15FunctionOptionsE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          1,
+          2,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/function_internal.cc"
+    },
+    {
+      "group": "cast-core",
+      "symbol": "_ZNK5arrow7compute8internal18GenericOptionsType11DeserializeERKNS_6BufferE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          1,
+          2,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/function_internal.cc"
+    },
+    {
+      "group": "cast-core",
+      "symbol": "_ZN5arrow7compute5match10SameTypeIdENS_4Type4typeE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          9
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernel.cc"
+    },
+    {
+      "group": "selection",
+      "symbol": "_ZN5arrow7compute8internal21PopulateFilterKernelsEPNSt3__26vectorINS1_19SelectionKernelDataENS2_9allocatorIS4_EEEE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/vector_selection_filter_internal.cc"
+    },
+    {
+      "group": "selection",
+      "symbol": "_ZN5arrow7compute8internal23GetDefaultFilterOptionsEv",
+      "wire": [
+        [],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/vector_selection_filter_internal.cc"
+    },
+    {
+      "group": "selection",
+      "symbol": "_ZN5arrow7compute8internal22MakeFilterMetaFunctionEv",
+      "wire": [
+        [],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/vector_selection_filter_internal.cc"
+    },
+    {
+      "group": "selection",
+      "symbol": "_ZN5arrow7compute8internal25RegisterSelectionFunctionERKNSt3__212basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEENS0_11FunctionDocENS0_12VectorKernelEONS2_6vectorINS1_19SelectionKernelDataENS6_ISE_EEEEPKNS0_15FunctionOptionsEPNS0_16FunctionRegistryE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/vector_selection_internal.cc"
+    },
+    {
+      "group": "selection",
+      "symbol": "_ZN5arrow7compute8internal19PopulateTakeKernelsEPNSt3__26vectorINS1_19SelectionKernelDataENS2_9allocatorIS4_EEEE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/vector_selection_take_internal.cc"
+    },
+    {
+      "group": "selection",
+      "symbol": "_ZN5arrow7compute8internal21GetDefaultTakeOptionsEv",
+      "wire": [
+        [],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/vector_selection_take_internal.cc"
+    },
+    {
+      "group": "selection",
+      "symbol": "_ZN5arrow7compute8internal20MakeTakeMetaFunctionEv",
+      "wire": [
+        [],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/vector_selection_take_internal.cc"
+    }
+  ],
+  "evidence": {
+    "scope": "All 52 genuine stock C++ source roles compiled successfully in earlier independently checked target attempts. All 64 measured candidate U-to-D joins matched exact function types and actual ordinary code. 62 are direct function-index references and 2 are address-only; these are not complete provider closure. Object bytes are not guaranteed reproducible across build paths, SDK/header provenance is partial, no link, guest or Site.",
+    "fullLink": false,
+    "guest": false,
+    "site": false
+  }
+}
