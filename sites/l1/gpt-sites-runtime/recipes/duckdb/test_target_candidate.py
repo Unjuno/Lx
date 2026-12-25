@@ -97,6 +97,19 @@ class CandidateTests(unittest.TestCase):
         for p in (c.plan,c.plan_bindings,c.plan_binding_residuals,c.plan_binding_secondary,c.plan_engine_unity):
             self.assertTrue(set(r["roles"]).isdisjoint(p(l)["roles"]))
         self.assertFalse(r["native"]);self.assertFalse(r["guest"]);self.assertFalse(r["link"])
+    def test_binding_postgres_plan(self):
+        l=c.load_lock();r=c.plan_binding_postgres(l)
+        self.assertEqual(r["roles"],["src/native/python_conversion.cpp","src/native/python_objects.cpp","src/numpy/raw_array_wrapper.cpp","duckdb_build/third_party/libpg_query/postgres_parser.cpp"])
+        self.assertEqual(len(r["priorMeasuredCodeFunctionIndexReferences"]),13)
+        self.assertEqual(len({x["symbol"] for x in r["priorMeasuredCodeFunctionIndexReferences"]}),12)
+        self.assertEqual(sum(x["priorCodeFunctionIndexRelocations"] for x in r["priorMeasuredCodeFunctionIndexReferences"]),57)
+        self.assertEqual(len(r["priorAggregateOnly"]),1)
+        self.assertEqual(r["priorAggregateOnly"][0]["priorCodeFunctionIndexRelocations"],1)
+        self.assertNotIn("caller",r["priorAggregateOnly"][0])
+        self.assertEqual(len(r["includeDirectories"]),47)
+        for p in (c.plan,c.plan_bindings,c.plan_binding_residuals,c.plan_binding_secondary,c.plan_engine_unity,c.plan_common_unity):
+            self.assertTrue(set(r["roles"]).isdisjoint(p(l)["roles"]))
+        self.assertFalse(r["native"]);self.assertFalse(r["link"]);self.assertFalse(r["guest"]);self.assertFalse(r["site"])
     def test_common_exact_insertion_and_inverse(self):
         old=b"abcdef";expected=b"a1bcd2ef"
         spec={"oldPin":c.pin(old),"oldGit":c.git(old),"newPin":c.pin(expected),"newGit":c.git(expected),"spans":[[1,1,"1"],[4,4,"2"]]}
