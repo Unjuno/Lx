@@ -47,6 +47,24 @@ The compile executor uses the exact normalized compile-only arguments and a Linu
 
 The selected-data verifier reads only the 76 named and pinned leaves, checks each SHA-256 and Git blob, rejects missing, duplicate and nonregular selected roles, and does not extract ZIP members or import Python packages. It does not assert unselected-file identity or a complete installation. The four notices are the historical selected data roles; PySCF’s fixed upstream `NOTICE` is separate and must be retained with applicable attribution for redistribution, alongside the full dependency licensing review.
 
+## Recreate eleven exact source prerequisites
+
+The optional `render_profile.py` entrypoint recreates eight fixed upstream source derivatives and three historical generated headers from a locally supplied, selected, exact PySCF/libcint source tree. It checks each original SHA-256 and Git blob, applies 43 ordered reversible byte-span substitutions, confirms the exact output identities and retains existing upstream opening license headers. It neither runs CMake nor claims a fresh configure result.
+
+```sh
+python3 -IB render_profile.py plan
+python3 -IB render_profile.py render \
+  --pyscf-root /path/to/exact-pyscf-source-tree \
+  --libcint-root /path/to/exact-libcint-source-tree \
+  --output /path/to/fresh-private-source-inputs
+```
+
+Use the exact fixed upstream source inputs identified in the lock and the existing recipe. The output is a fresh private directory containing the eleven named operator-input roles, exact license/notice copies, and a source-only change record. The other six private source prerequisites (CTS implementation/header, static provider, stock registry source and Python static loader) are **not** included or licensed by this source recipe and must still be supplied and independently verified. The CPython header/toolchain prerequisites are also separate. The existing `stage` command checks all required source and data identities.
+
+The pure render function actually reproduced all eleven measured role byte sequences (196,660 original bytes to 201,486 target bytes) in an independently checked source-only run on the exact held stock/template inputs, including all 43 substitutions and seven preserved Apache opening headers. The source-only plan and deterministic fixture tests also passed. This is not a complete cold source-directory render, native build or original L18/L75 run.
+
+See [source change record](PROFILE-CHANGES.md), [PySCF LICENSE](upstream-notices/PySCF-2.8.0/LICENSE), [PySCF NOTICE](upstream-notices/PySCF-2.8.0/NOTICE), and [libcint LICENSE](upstream-notices/libcint-6.1.1/LICENSE). These are exact fixed upstream public license/notice texts. Actual redistribution of modified source files and binaries still requires applicable prominent modification notices and all other dependency notices. No full upstream source, reconstructed source outputs or compiled artifacts are included here.
+
 ## Acceptance boundary
 
 Historical private runs independently verified compile-only native evidence for these candidate roles. The public validator and its deterministic synthetic tests are not scientific execution. A source or machine ABI GO is not a link, package import, runtime or original L18/L75 science PASS. Full fixed-base solver/archive closure, target linking, import-only checks, original scientific guest execution, notices/distribution review and live Site approval remain separate gates. Do not mark the formal ledger passed from this recipe or synthetic tests.

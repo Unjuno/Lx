@@ -1,0 +1,691 @@
+{
+  "schema": "lx.pyscf280.ordinary-h2-private-prerequisite-render/v2-draft",
+  "scope": "Eleven exact stock derivative/historical generated source prerequisites can be reproduced from fixed upstream selected bytes and exact reversible operations. Licensed source-only recipe preparation, no source execution, native/link/guest, or distribution. Independent source origin/changes review and approval before public use.",
+  "roles": [
+    {
+      "kind": "stock-derivative",
+      "sourceGroup": "pyscf",
+      "source": "pyscf/__config__.py",
+      "privatePrerequisite": "runtime/pyscf/__config__.py",
+      "old": [
+        [
+          1011,
+          "8a0b776097a821c560af1116c31cd9650d91eb51afb8ffb87702dcc58df5a545"
+        ],
+        "8c1779e60a5e47e5dc5fe6e062e7c0256cb4dec4"
+      ],
+      "new": [
+        [
+          1870,
+          "fd9dab8af79903eb6910cbb7a149e6d0a95df214e2732c678eee34fdaccf79cb"
+        ],
+        "78f3080eab263057ee13b494f9c489e8ffb53cd2"
+      ],
+      "operations": [
+        {
+          "offset": 238,
+          "oldBytes": 62,
+          "oldSHA256": "988f67b1d7e9235fb19cbfa57e122d96e5011375019ea98eb4ac8f1fbe3ea2f9",
+          "replacement": "# Explicit owner-static, read-only WASIp1 profile. The configured directory\n# is an actual read-only preopen, not a simulated writable temporary store.\n_LX_READONLY_PROFILE = (sys.platform == 'wasi' and\n                        sys._xoptions.get('lx_pyscf_static_cpu') is True)\nif _LX_READONLY_PROFILE:\n    if 'PYSCF_TMPDIR' in os.environ or 'PYSCF_CONFIG_FILE' in os.environ:\n        raise RuntimeError('owner-static read-only PySCF profile forbids external temporary/config paths')\n    TMPDIR = '/usr/local'\n    scf_hf_SCF_mute_chkfile = True\nelse:\n    TMPDIR = os.environ.get('PYSCF_TMPDIR', tempfile.gettempdir())"
+        },
+        {
+          "offset": 1038,
+          "oldBytes": 313,
+          "oldSHA256": "0ca4493cca4ab3c96585b90af5a2cacbb36222f69c4b8dbf27e5d7ff70b2a30f",
+          "replacement": "if _LX_READONLY_PROFILE:\n    # Do not read an ambient configuration in this explicit profile. No file\n    # is created, and ordinary PySCF retains its original config search.\n    conf_file = None\nelse:\n    for conf_file in (os.environ.get('PYSCF_CONFIG_FILE', None),\n                      os.path.join(os.path.abspath('.'), '.pyscf_conf.py'),\n                      os.path.join(os.environ.get('HOME', '.'), '.pyscf_conf.py')):\n        if conf_file is not None and os.path.isfile(conf_file):\n            break\n    else:\n        conf_file = None"
+        },
+        {
+          "offset": 747,
+          "oldBytes": 34,
+          "oldSHA256": "1eaadad51f9bb7b30814c0224557878e2cf0cb1f605c07365c471b34d346c0b0",
+          "replacement": "    scf_hf_SCF_mute_chkfile = True\n    # Use the existing genuine synchronous I/O route.\n    ASYNC_IO = False"
+        }
+      ],
+      "upstream": {
+        "repo": "pyscf/pyscf",
+        "commit": "acfb757507f6697074cba1999da5376965d3f2d2",
+        "tree": "1a6e2c7f3b0682b0a2020c26466865ba9148bcbe",
+        "archive": [
+          11357452,
+          "cdec35387b234939e4ad70abda6ac502e106cda75ad6e7a05b2eb292bb36410c"
+        ]
+      },
+      "origin": "PySCF stock exact official anchor; explicit readonly/no-write and genuine sync V1/V2",
+      "apacheOpeningHeader": false,
+      "preserveOpeningHeader": true
+    },
+    {
+      "kind": "stock-derivative",
+      "sourceGroup": "pyscf",
+      "source": "pyscf/lib/misc.py",
+      "privatePrerequisite": "runtime/pyscf/lib/misc.py",
+      "old": [
+        [
+          52191,
+          "58e001cc5585e5ad547a153d8ae6dc0a0338b5321df780dc2295a53e7b12f9ac"
+        ],
+        "2f19f4450766681b78985648992a6947513a09d0"
+      ],
+      "new": [
+        [
+          53849,
+          "8126ece0465daa7db8fcf3fa6efe3f43335b9d2797f61842b1613be2bc47a755"
+        ],
+        "5c95dc4eeab96c16c5c1f2103f3e42d78a61b8f2"
+      ],
+      "operations": [
+        {
+          "offset": 3779,
+          "oldBytes": 76,
+          "oldSHA256": "c697730dc132250ec8d0386a59c52773d44940603f02b9d18cfa7d1ef9d4023c",
+          "replacement": "if getattr(__config__, '_LX_READONLY_PROFILE', False):\n    # These Linux process-accounting parameters are not used by the genuine\n    # non-Linux current_memory branch. Unavailable is explicit, never guessed.\n    CLOCK_TICKS = None\n    PAGESIZE = None\nelse:\n    CLOCK_TICKS = os.sysconf(\"SC_CLK_TCK\")\n    PAGESIZE = os.sysconf(\"SC_PAGE_SIZE\")"
+        },
+        {
+          "offset": 957,
+          "oldBytes": 180,
+          "oldSHA256": "e656b949453759e5e6531b11e9887b0f507b72697522dbe523fa889474f5bdab",
+          "replacement": "_LX_WASI_READONLY = (sys.platform == 'wasi' and\n                     sys._xoptions.get('lx_pyscf_static_cpu') is True)\nif not _LX_WASI_READONLY:\n    from threading import Thread\n    from multiprocessing import Queue, Process\n    try:\n        from concurrent.futures import ThreadPoolExecutor\n    except ImportError:\n        ThreadPoolExecutor = None\nelse:\n    ThreadPoolExecutor = None  # no worker capability is claimed"
+        },
+        {
+          "offset": 32401,
+          "oldBytes": 2247,
+          "oldSHA256": "2a8cade1488656150b9e9ed1f437a6370035dd72f419310b7d6c33a959027aa4",
+          "replacement": "if not _LX_WASI_READONLY:\n    class ProcessWithReturnValue(Process):\n        def __init__(self, group=None, target=None, name=None, args=(),\n                     kwargs=None):\n            self._q = Queue()\n            self._e = None\n            def qwrap(*args, **kwargs):\n                try:\n                    self._q.put(target(*args, **kwargs))\n                except BaseException as e:\n                    self._e = e\n                    raise e\n            Process.__init__(self, group, qwrap, name, args, kwargs)\n        def join(self):\n            Process.join(self)\n            if self._e is not None:\n                raise ProcessRuntimeError('Error on process %s:\\n%s' % (self, self._e))\n            else:\n                return self._q.get()\n        get = join\n\n    class ProcessRuntimeError(RuntimeError):\n        pass\n\n    class ThreadWithReturnValue(Thread):\n        def __init__(self, group=None, target=None, name=None, args=(),\n                     kwargs=None):\n            self._q = Queue()\n            self._e = None\n            def qwrap(*args, **kwargs):\n                try:\n                    self._q.put(target(*args, **kwargs))\n                except BaseException as e:\n                    self._e = e\n                    raise e\n            Thread.__init__(self, group, qwrap, name, args, kwargs)\n        def join(self):\n            Thread.join(self)\n            if self._e is not None:\n                raise ThreadRuntimeError('Error on thread %s:\\n%s' % (self, self._e))\n            else:\n                # Note: If the return value of target is huge, Queue.get may raise\n                # SystemError: NULL result without error in PyObject_Call\n                # It is because return value is cached somewhere by pickle but pickle is\n                # unable to handle huge amount of data.\n                return self._q.get()\n        get = join\n\n    class ThreadWithTraceBack(Thread):\n        def __init__(self, group=None, target=None, name=None, args=(),\n                     kwargs=None):\n            self._e = None\n            def qwrap(*args, **kwargs):\n                try:\n                    target(*args, **kwargs)\n                except BaseException as e:\n                    self._e = e\n                    raise e\n            Thread.__init__(self, group, qwrap, name, args, kwargs)\n        def join(self):\n            Thread.join(self)\n            if self._e is not None:\n                raise ThreadRuntimeError('Error on thread %s:\\n%s' % (self, self._e))\n\nelse:\n    class ProcessWithReturnValue:\n        def __init__(self, *args, **kwargs):\n            raise NotImplementedError('process workers are unavailable in the explicit WASIp1 profile')\n\n    class ProcessRuntimeError(RuntimeError):\n        pass\n\n    class ThreadWithReturnValue:\n        def __init__(self, *args, **kwargs):\n            raise NotImplementedError('thread workers are unavailable in the explicit WASIp1 profile')\n\n    class ThreadWithTraceBack:\n        def __init__(self, *args, **kwargs):\n            raise NotImplementedError('thread workers are unavailable in the explicit WASIp1 profile')\n\n"
+        },
+        {
+          "offset": 36917,
+          "oldBytes": 52,
+          "oldSHA256": "809e1a5a845b6f4cb155adf5219c8c94c8c72ee97f67d9b5800bc6773304f0ed",
+          "replacement": "        self.sync = kwargs.get('sync', not ASYNC_IO)\n        if _LX_WASI_READONLY and not self.sync:\n            raise NotImplementedError('asynchronous I/O is unavailable in the explicit WASIp1 profile')"
+        },
+        {
+          "offset": 3227,
+          "oldBytes": 35,
+          "oldSHA256": "beeb769e2d82c2d9da4a278d4e0fecf9a9f06d4b16ef976a06e6e56ff8ee5880",
+          "replacement": "def load_library(libname):\n    if _LX_WASI_READONLY:\n        from pyscf.lib._lx_static_loader import StaticLibrary\n        return StaticLibrary(libname)\n    try:"
+        }
+      ],
+      "upstream": {
+        "repo": "pyscf/pyscf",
+        "commit": "acfb757507f6697074cba1999da5376965d3f2d2",
+        "tree": "1a6e2c7f3b0682b0a2020c26466865ba9148bcbe",
+        "archive": [
+          11357452,
+          "cdec35387b234939e4ad70abda6ac502e106cda75ad6e7a05b2eb292bb36410c"
+        ]
+      },
+      "origin": "PySCF stock official anchor; no-write, synchronous, explicit static loader branch",
+      "apacheOpeningHeader": true,
+      "preserveOpeningHeader": true
+    },
+    {
+      "kind": "stock-derivative",
+      "sourceGroup": "pyscf",
+      "source": "pyscf/lib/numpy_helper.py",
+      "privatePrerequisite": "runtime/pyscf/lib/numpy_helper.py",
+      "old": [
+        [
+          52522,
+          "e73730c3c924eb1594063c205e69fd039f49909ab324775ca03ef8f272f520fe"
+        ],
+        "3b4a5e531f61d455fd4dd56718d51abed0b0dacb"
+      ],
+      "new": [
+        [
+          52792,
+          "3c03a5eb36e7324961950ec1b3f8e03e753e28adf7402104410d9b4eedf92c0f"
+        ],
+        "fd8dbb6858e1b0b3ccd709973d742f6c6d03d2f4"
+      ],
+      "operations": [
+        {
+          "offset": 13949,
+          "oldBytes": 32,
+          "oldSHA256": "ed7581e0f4be10178e1a0d72e88c287c8269544ad7d44a30ddd39c1b1ca7f0e5",
+          "replacement": "    fn.restype = (None if getattr(misc.__config__, '_LX_READONLY_PROFILE', False)\n                   else ctypes.c_void_p)"
+        },
+        {
+          "offset": 15293,
+          "oldBytes": 32,
+          "oldSHA256": "ed7581e0f4be10178e1a0d72e88c287c8269544ad7d44a30ddd39c1b1ca7f0e5",
+          "replacement": "    fn.restype = (None if getattr(misc.__config__, '_LX_READONLY_PROFILE', False)\n                   else ctypes.c_void_p)"
+        },
+        {
+          "offset": 22725,
+          "oldBytes": 32,
+          "oldSHA256": "ed7581e0f4be10178e1a0d72e88c287c8269544ad7d44a30ddd39c1b1ca7f0e5",
+          "replacement": "    fn.restype = (None if getattr(misc.__config__, '_LX_READONLY_PROFILE', False)\n                   else ctypes.c_void_p)"
+        }
+      ],
+      "upstream": {
+        "repo": "pyscf/pyscf",
+        "commit": "acfb757507f6697074cba1999da5376965d3f2d2",
+        "tree": "1a6e2c7f3b0682b0a2020c26466865ba9148bcbe",
+        "archive": [
+          11357452,
+          "cdec35387b234939e4ad70abda6ac502e106cda75ad6e7a05b2eb292bb36410c"
+        ]
+      },
+      "origin": "PySCF stock official anchor; finite actual provider route only",
+      "apacheOpeningHeader": true,
+      "preserveOpeningHeader": true
+    },
+    {
+      "kind": "stock-derivative",
+      "sourceGroup": "pyscf",
+      "source": "pyscf/scf/_vhf.py",
+      "privatePrerequisite": "runtime/pyscf/scf/_vhf.py",
+      "old": [
+        [
+          30219,
+          "168f56ba2445bfcbb27112fa7e7e8f6ed51659abf354c7c9c18c4c6012ab1cd8"
+        ],
+        "78ae6437e22fe14c2ce8e0ec8ebafaedf23de104"
+      ],
+      "new": [
+        [
+          30357,
+          "73a4bf1504d18aaa639f73efd3d95d01fea2f8d894a6ea720734234fd6f0b880"
+        ],
+        "bd429c13389f8a54d1446aab0d3b0b4a2ca238c3"
+      ],
+      "operations": [
+        {
+          "offset": 839,
+          "oldBytes": 85,
+          "oldSHA256": "7b4a2879fabf10ce924cec1dcb38938c30dbe246ef7537a4bae43f379f15a22e",
+          "replacement": "def _fpointer(name):\n    if sys.platform == 'wasi' and sys._xoptions.get('lx_pyscf_static_cpu') is True:\n        return ctypes.c_void_p(libcvhf.address(name))\n    return ctypes.c_void_p(_ctypes.dlsym(libcvhf._handle, name))"
+        }
+      ],
+      "upstream": {
+        "repo": "pyscf/pyscf",
+        "commit": "acfb757507f6697074cba1999da5376965d3f2d2",
+        "tree": "1a6e2c7f3b0682b0a2020c26466865ba9148bcbe",
+        "archive": [
+          11357452,
+          "cdec35387b234939e4ad70abda6ac502e106cda75ad6e7a05b2eb292bb36410c"
+        ]
+      },
+      "origin": "PySCF stock official anchor; finite actual provider route only",
+      "apacheOpeningHeader": true,
+      "preserveOpeningHeader": true
+    },
+    {
+      "kind": "stock-derivative",
+      "sourceGroup": "pyscf",
+      "source": "pyscf/ao2mo/_ao2mo.py",
+      "privatePrerequisite": "runtime/pyscf/ao2mo/_ao2mo.py",
+      "old": [
+        [
+          11540,
+          "b2b12f172a56a2ae3a507dd1e016c5cd7889f6ced2c8d21be7d3eabff09ce619"
+        ],
+        "a2b04b458d45270c2cfd7239b14c051add39bc4a"
+      ],
+      "new": [
+        [
+          12365,
+          "53c82140ff46ef4679323c2f3b78fa49f7d7c61d39823e90156cd3edf5c00324"
+        ],
+        "be5886dbd80f4a8018cab840ce90782fd81cdb1a"
+      ],
+      "operations": [
+        {
+          "offset": 878,
+          "oldBytes": 37,
+          "oldSHA256": "c894e1f1f19a7112ab7acb9727bc1205b87597f00140eaf5479ced97975a68ad",
+          "replacement": "_ctypes.dlsym(_get_libao2mo()._handle, name)"
+        },
+        {
+          "offset": 1579,
+          "oldBytes": 28,
+          "oldSHA256": "cf0e71273d638fa447d09a382cca4259b6a514725b99035577dac5d49b9f5ddd",
+          "replacement": "_get_libao2mo().CVHFinit_optimizer("
+        },
+        {
+          "offset": 2154,
+          "oldBytes": 28,
+          "oldSHA256": "0385b4aa6df345d2cedfa06cbfe5c66fd1ef7203e58e1988269c16a5d4869b5d",
+          "replacement": "getattr(_get_libao2mo(), qcondname)"
+        },
+        {
+          "offset": 2246,
+          "oldBytes": 24,
+          "oldSHA256": "2868e877de2da8dbc51e17210cf79c5a3a5b9c226da191b5046b0c0500599609",
+          "replacement": "getattr(_get_libao2mo(), intor)"
+        },
+        {
+          "offset": 2600,
+          "oldBytes": 27,
+          "oldSHA256": "96537fc0e560063cdf6a72d55132cddfffd93224e75f469f122c82427c135a8c",
+          "replacement": "_get_libao2mo().CVHFdel_optimizer("
+        },
+        {
+          "offset": 3764,
+          "oldBytes": 39,
+          "oldSHA256": "45debe479463fba0d5c5b91e718a8cd1f9091e0172f74d84ceb43747b4d83c86",
+          "replacement": "getattr(_get_libao2mo(), 'AO2MOnr_e1fill_drv')"
+        },
+        {
+          "offset": 9179,
+          "oldBytes": 34,
+          "oldSHA256": "5a330782efb3b130505c5b674266e9a05b6cd96cb501efc399d53ad9a16752ad",
+          "replacement": "getattr(_get_libao2mo(), 'AO2MOr_e1_drv')"
+        },
+        {
+          "offset": 11221,
+          "oldBytes": 34,
+          "oldSHA256": "cab8c2d7b0d1e5d1a20e432677d5354ba5b21dc6ac1d177620f990cc1cc7455d",
+          "replacement": "getattr(_get_libao2mo(), 'AO2MOr_e2_drv')"
+        },
+        {
+          "offset": 5415,
+          "oldBytes": 35,
+          "oldSHA256": "ab2bafd7b9a708060cd3f11d70c247436df8b8237a3c47b7230741972542e4bc",
+          "replacement": "getattr(_get_libao2mo(), 'AO2MOnr_e2_drv')"
+        },
+        {
+          "offset": 7520,
+          "oldBytes": 35,
+          "oldSHA256": "ab2bafd7b9a708060cd3f11d70c247436df8b8237a3c47b7230741972542e4bc",
+          "replacement": "getattr(_get_libao2mo(), 'AO2MOnr_e2_drv')"
+        },
+        {
+          "offset": 830,
+          "oldBytes": 31,
+          "oldSHA256": "3fa79695fa9c2f447a5e88188949c4f0e253a8c8b3f7f6ca229bb2771e6cb637",
+          "replacement": "def _fpointer(name):\n    if _LX_OWNER_STATIC:\n        raise NotImplementedError('AO2MO native callback addresses are not available in this owner-static profile')\n    return"
+        },
+        {
+          "offset": 676,
+          "oldBytes": 22,
+          "oldSHA256": "cfa7846f40ca7688fc53c04dfb75d36fefaeeb630a97d745604e90514b7f77c3",
+          "replacement": "from pyscf import lib\nfrom pyscf import __config__\n"
+        },
+        {
+          "offset": 819,
+          "oldBytes": 39,
+          "oldSHA256": "1e042a348d92e3c4f39c937e4656c09da00002bb8265e69827bae99f746dadba",
+          "replacement": "# In the explicitly selected owner-static CPU profile, importing the Python\n# module does not request the optional AO2MO native owner.  The original\n# native loader is still used if an AO2MO native operation is actually called.\n_LX_OWNER_STATIC = getattr(__config__, '_LX_READONLY_PROFILE', False) is True\nif _LX_OWNER_STATIC:\n    def _get_libao2mo():\n        return lib.load_library('libao2mo')\n\n    def __getattr__(name):\n        if name == 'libao2mo':\n            return _get_libao2mo()\n        raise AttributeError(name)\nelse:\n    libao2mo = lib.load_library('libao2mo')\n\n    def _get_libao2mo():\n        return libao2mo"
+        }
+      ],
+      "upstream": {
+        "repo": "pyscf/pyscf",
+        "commit": "acfb757507f6697074cba1999da5376965d3f2d2",
+        "tree": "1a6e2c7f3b0682b0a2020c26466865ba9148bcbe",
+        "archive": [
+          11357452,
+          "cdec35387b234939e4ad70abda6ac502e106cda75ad6e7a05b2eb292bb36410c"
+        ]
+      },
+      "origin": "PySCF fixed official source18; optional native AO2MO/ECP defer only, ordinary nonprofile preserved",
+      "apacheOpeningHeader": true,
+      "preserveOpeningHeader": true
+    },
+    {
+      "kind": "stock-derivative",
+      "sourceGroup": "pyscf",
+      "source": "pyscf/ao2mo/addons.py",
+      "privatePrerequisite": "runtime/pyscf/ao2mo/addons.py",
+      "old": [
+        [
+          7708,
+          "a4392a476c5b461bf997a17f7bfa11f834eb36d1999e1dbb4c946ab3b02a9fec"
+        ],
+        "c14ea03a0c7a2f1a26b5a198d9996c6e1285f052"
+      ],
+      "new": [
+        [
+          8329,
+          "789faba8eea28624907158ee9e9ce6c44f6033e51c2ef562c1aa57bf93dbcb5b"
+        ],
+        "64042293cb78e8c89bc3407596e2c28a4afead60"
+      ],
+      "operations": [
+        {
+          "offset": 7057,
+          "oldBytes": 62,
+          "oldSHA256": "71d29f958dbcc1481a7525d72460aa7e9ffa75b002c1022d0fe6184bebcd4bf0",
+          "replacement": "getattr(_get_libao2mo(), 'AO2MOrestore_nr%sto%s'%(origsym,targetsym))"
+        },
+        {
+          "offset": 721,
+          "oldBytes": 22,
+          "oldSHA256": "cfa7846f40ca7688fc53c04dfb75d36fefaeeb630a97d745604e90514b7f77c3",
+          "replacement": "from pyscf import lib\nfrom pyscf import __config__\n"
+        },
+        {
+          "offset": 773,
+          "oldBytes": 39,
+          "oldSHA256": "1e042a348d92e3c4f39c937e4656c09da00002bb8265e69827bae99f746dadba",
+          "replacement": "# In the explicitly selected owner-static CPU profile, importing the Python\n# module does not request the optional AO2MO native owner.  The original\n# native loader is still used if an AO2MO native operation is actually called.\n_LX_OWNER_STATIC = getattr(__config__, '_LX_READONLY_PROFILE', False) is True\nif _LX_OWNER_STATIC:\n    def _get_libao2mo():\n        return lib.load_library('libao2mo')\n\n    def __getattr__(name):\n        if name == 'libao2mo':\n            return _get_libao2mo()\n        raise AttributeError(name)\nelse:\n    libao2mo = lib.load_library('libao2mo')\n\n    def _get_libao2mo():\n        return libao2mo"
+        }
+      ],
+      "upstream": {
+        "repo": "pyscf/pyscf",
+        "commit": "acfb757507f6697074cba1999da5376965d3f2d2",
+        "tree": "1a6e2c7f3b0682b0a2020c26466865ba9148bcbe",
+        "archive": [
+          11357452,
+          "cdec35387b234939e4ad70abda6ac502e106cda75ad6e7a05b2eb292bb36410c"
+        ]
+      },
+      "origin": "PySCF fixed official source18; optional native AO2MO/ECP defer only, ordinary nonprofile preserved",
+      "apacheOpeningHeader": true,
+      "preserveOpeningHeader": true
+    },
+    {
+      "kind": "stock-derivative",
+      "sourceGroup": "pyscf",
+      "source": "pyscf/gto/ecp.py",
+      "privatePrerequisite": "runtime/pyscf/gto/ecp.py",
+      "old": [
+        [
+          6691,
+          "c7ed5bfc1550c9a6c9352f0e8a043edd7ff4426519d4558e7128f2e16b58141f"
+        ],
+        "a90c5ed1a4b6d95882917bf130b6ff1adfdfc175"
+      ],
+      "new": [
+        [
+          7082,
+          "ac9f950d28c4b69c5ee80b71c2f13a871a9330cdfca3304ca46ca5da07825ed8"
+        ],
+        "240a6569a9cb9478b45c9168b0f9df316dca7604"
+      ],
+      "operations": [
+        {
+          "offset": 1277,
+          "oldBytes": 22,
+          "oldSHA256": "cfa7846f40ca7688fc53c04dfb75d36fefaeeb630a97d745604e90514b7f77c3",
+          "replacement": "from pyscf import lib\nfrom pyscf import __config__\n"
+        },
+        {
+          "offset": 1882,
+          "oldBytes": 45,
+          "oldSHA256": "2718d1696d8e44ca3150e6ee4cd709b2c2f7234d7c9a09c5cb6b70df2abe1fff",
+          "replacement": "    cache_size = _ecp_cache_size("
+        },
+        {
+          "offset": 3086,
+          "oldBytes": 45,
+          "oldSHA256": "2718d1696d8e44ca3150e6ee4cd709b2c2f7234d7c9a09c5cb6b70df2abe1fff",
+          "replacement": "    cache_size = _ecp_cache_size("
+        },
+        {
+          "offset": 1429,
+          "oldBytes": 50,
+          "oldSHA256": "a6d25c651079df83452a17b29c512b0382a76c9c933412eebea1d77053bde3b9",
+          "replacement": "_LX_OWNER_STATIC = getattr(__config__, '_LX_READONLY_PROFILE', False) is True\nif not _LX_OWNER_STATIC:\n    libecp.ECPscalar_cache_size.restype = ctypes.c_int\n\ndef _ecp_cache_size(*args):\n    # In the explicit static profile defer the genuine ECP native lookup\n    # until an ECP integral operation actually requests it.\n    fn = libecp.ECPscalar_cache_size\n    if _LX_OWNER_STATIC:\n        fn.restype = ctypes.c_int\n    return fn(*args)"
+        }
+      ],
+      "upstream": {
+        "repo": "pyscf/pyscf",
+        "commit": "acfb757507f6697074cba1999da5376965d3f2d2",
+        "tree": "1a6e2c7f3b0682b0a2020c26466865ba9148bcbe",
+        "archive": [
+          11357452,
+          "cdec35387b234939e4ad70abda6ac502e106cda75ad6e7a05b2eb292bb36410c"
+        ]
+      },
+      "origin": "PySCF fixed official source18; optional native AO2MO/ECP defer only, ordinary nonprofile preserved",
+      "apacheOpeningHeader": true,
+      "preserveOpeningHeader": true
+    },
+    {
+      "kind": "stock-derivative",
+      "sourceGroup": "pyscf",
+      "source": "pyscf/lib/gto/fill_int2e.c",
+      "privatePrerequisite": "pyscf/source/pyscf/lib/gto/fill_int2e.c",
+      "old": [
+        [
+          24556,
+          "51310def0818af0ebbbf1440279a9130af5b72a877f296bd9e37f9464a2ac35b"
+        ],
+        "ce95bb51352f94077e48c0f5068ae020164fc03b"
+      ],
+      "new": [
+        [
+          24675,
+          "0fd6496b181dff7e89d6abb72f5267d6f8ed2386800f0b9ba88c62aba2e91917"
+        ],
+        "a91a3c00aa48278bcab73f646a0ad4b7aa83dae5"
+      ],
+      "operations": [
+        {
+          "offset": 23250,
+          "oldBytes": 47,
+          "oldSHA256": "6d9bd8c7585f4018522f57f65c6568e65c232607dd08201a78e17cfe2af636f8",
+          "replacement": "static int no_prescreen(int *shls, int *atm, int *bas, double *env)\n{\n        (void)shls;\n        (void)atm;\n        (void)bas;\n        (void)env;\n        return 1;\n}"
+        }
+      ],
+      "upstream": {
+        "repo": "pyscf/pyscf",
+        "commit": "acfb757507f6697074cba1999da5376965d3f2d2",
+        "tree": "1a6e2c7f3b0682b0a2020c26466865ba9148bcbe",
+        "archive": [
+          11357452,
+          "cdec35387b234939e4ad70abda6ac502e106cda75ad6e7a05b2eb292bb36410c"
+        ]
+      },
+      "origin": "Actual genuine official C GTO callback no_prescreen declaration corrected 4i32 exact measured, body return1 and real original semantics preserved",
+      "apacheOpeningHeader": true,
+      "preserveOpeningHeader": true
+    },
+    {
+      "kind": "historical-generated-header",
+      "sourceGroup": "pyscf",
+      "source": "pyscf/lib/config.h.in",
+      "privatePrerequisite": "pyscf/source/pyscf/lib/config.h",
+      "old": [
+        [
+          162,
+          "8e82a5e0359924b0dbe2e3107f15d190f4c7908704295d3292bee031b55afbc7"
+        ],
+        "5e8e0eed21b9d85373fc3b97da367f0237864379"
+      ],
+      "new": [
+        [
+          146,
+          "71b4ede8704ebda3368f9fb67fce429cd1358f096aa8e8297abcc426da571a18"
+        ],
+        "214b6abbe9a3f5236f18b0d78371719b948f6e84"
+      ],
+      "operations": [
+        {
+          "offset": 144,
+          "oldBytes": 17,
+          "oldSHA256": "08b3a7f0f3d45ea3c4fe6a2080afe01f0054de99b6e814b0908bb2de1d91721a",
+          "replacement": "3"
+        }
+      ],
+      "upstream": {
+        "repo": "pyscf/pyscf",
+        "commit": "acfb757507f6697074cba1999da5376965d3f2d2",
+        "tree": "1a6e2c7f3b0682b0a2020c26466865ba9148bcbe"
+      },
+      "renderScope": "Exact prior historical template rendering only; not a fresh configure, not full libcint feature set",
+      "control": {
+        "path": "pyscf/lib/CMakeLists.txt",
+        "pin": [
+          11263,
+          "e7a1865ab33a3752fa7d25138f23e514a29e42e8c9a7beb51876fb1dd0b473d0"
+        ],
+        "git": "4501a197e2b4bf86e14f1bd474e6ba98896b8bee",
+        "lines": [
+          107,
+          109
+        ]
+      }
+    },
+    {
+      "kind": "historical-generated-header",
+      "sourceGroup": "libcint",
+      "source": "include/cint.h.in",
+      "privatePrerequisite": "pyscf/source/include/cint.h",
+      "old": [
+        [
+          9369,
+          "d005fb3622a46024cd8d13cd1acdf69f3945b5efaa8e1d0637980cce5eec41f9"
+        ],
+        "fd9cf74b0ad23dcb92f0b2c98a15e854597f4405"
+      ],
+      "new": [
+        [
+          9345,
+          "e514c7052d80a8f39a6a175cd36eb5703d6acdeb533f1d1d8c4d70d6f579abc2"
+        ],
+        "a45e8f66edee1616bc484f26e82d357b0686ae0e"
+      ],
+      "operations": [
+        {
+          "offset": 152,
+          "oldBytes": 14,
+          "oldSHA256": "48c36759d8daafe42a73befc8ee8ee0e9448963bdfdd68f8d5142895b5e29412",
+          "replacement": "6.1.1"
+        },
+        {
+          "offset": 191,
+          "oldBytes": 16,
+          "oldSHA256": "0a6827103cc7569a5b264b0d3d9e97a793204841efd2d804f5f393e08a8aad84",
+          "replacement": "6"
+        },
+        {
+          "offset": 194,
+          "oldBytes": 15,
+          "oldSHA256": "9082532ec3cfe96c05dbab15be98c981948b1a3353962e06a24ced40fbc52fc2",
+          "replacement": "/* #undef I8 */"
+        },
+        {
+          "offset": 292,
+          "oldBytes": 26,
+          "oldSHA256": "6f4fd7120e29635f72123dba4e3572afdf5e40d453e8238082a17728264fdd30",
+          "replacement": "/* #undef CACHE_SIZE_I8 */"
+        }
+      ],
+      "upstream": {
+        "repo": "sunqm/libcint",
+        "commit": "f2331dfb3f95696d07b176fc285d9adcb6490956",
+        "tree": "ec4bf64e38895847f4c739bad18f2659862f5631"
+      },
+      "renderScope": "Exact prior historical template rendering only; not a fresh configure, not full libcint feature set",
+      "control": {
+        "path": "CMakeLists.txt",
+        "pin": [
+          8022,
+          "6e7355449cc87774f79d403d424cdd989ab7e578e9a19047136efe483d423cd2"
+        ],
+        "git": "71d68676ccdec1512e50fd0b07ca5870589f03ba"
+      }
+    },
+    {
+      "kind": "historical-generated-header",
+      "sourceGroup": "libcint",
+      "source": "src/config.h.in",
+      "privatePrerequisite": "libcint/build/src/config.h",
+      "old": [
+        [
+          691,
+          "2e66535be09f7be1b6d4f1cae505c3481aa83e00733ce2a0bcc5739fbc1fc3a2"
+        ],
+        "02e84f704b05a8dcafb8705900d316c1a4726a52"
+      ],
+      "new": [
+        [
+          676,
+          "245b8036e31c7b05d35632e43d8bd20f06075bdc529c7b04b855e343e3ef82b9"
+        ],
+        "973970173ac3ec16571096bdc3b1b4bbd749366a"
+      ],
+      "operations": [
+        {
+          "offset": 19,
+          "oldBytes": 22,
+          "oldSHA256": "4f95943cbad6d38a54e77435cbe2fdd26e067a96716049df8535a178a795640a",
+          "replacement": "#define HAVE_EXPL"
+        },
+        {
+          "offset": 37,
+          "oldBytes": 23,
+          "oldSHA256": "d44c8774b8bed4e4d615118b2ce31ac027fa8a16be1f4b39aefa7674ce146132",
+          "replacement": "#define HAVE_SQRTL"
+        },
+        {
+          "offset": 56,
+          "oldBytes": 23,
+          "oldSHA256": "8934b84e0f1e2a4fe53d441beeec695612d88d2164b827a25638d6c2a42ee1bf",
+          "replacement": "/* #undef HAVE_FABSL */"
+        },
+        {
+          "offset": 81,
+          "oldBytes": 28,
+          "oldSHA256": "6e99661afdfd689230cac742adcd737081d800da3ef0afad1cfdbd7179059914",
+          "replacement": "/* #undef HAVE_QUADMATH_H */"
+        },
+        {
+          "offset": 111,
+          "oldBytes": 31,
+          "oldSHA256": "1ed8c177122528d6fad2266a218d692ab2f8cea1d36dae03138fa21e13fd1fc6",
+          "replacement": "#define WITH_RANGE_COULOMB"
+        }
+      ],
+      "upstream": {
+        "repo": "sunqm/libcint",
+        "commit": "f2331dfb3f95696d07b176fc285d9adcb6490956",
+        "tree": "ec4bf64e38895847f4c739bad18f2659862f5631",
+        "archive": [
+          50863416,
+          "29fad46b8c4faae1d231951c027876537e758a83146c5e7444dc37c301e4f94d"
+        ]
+      },
+      "renderScope": "Exact historical generated config reconstructed solely from fixed genuine template; not current configure, not F12 toggle or generic ABI. WITH_F12 flag separately controlled."
+    }
+  ],
+  "licenses": [
+    {
+      "sourceGroup": "pyscf",
+      "source": "LICENSE",
+      "output": "notices/PySCF-2.8.0/LICENSE",
+      "pin": [
+        11357,
+        "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      ],
+      "git": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+    },
+    {
+      "sourceGroup": "pyscf",
+      "source": "NOTICE",
+      "output": "notices/PySCF-2.8.0/NOTICE",
+      "pin": [
+        3650,
+        "dfd8ef407ddc19bc3736e0750076144280fe5730e03995c50c53021a696edff7"
+      ],
+      "git": "a29c2d4122176d999c22a4419300b3ffcaaf2a4a"
+    },
+    {
+      "sourceGroup": "libcint",
+      "source": "LICENSE",
+      "output": "notices/libcint-6.1.1/LICENSE",
+      "pin": [
+        1289,
+        "82ac1f5ece755cf995543c0901320f43d60f1970420bdfe1aae4dd42b3c73112"
+      ],
+      "git": "040785926648ad892084081efe3ecb1495dcd782"
+    }
+  ],
+  "remainingPrivateSourcePrerequisites": [
+    "pyscf/source/cts/backend.c",
+    "pyscf/source/cts/typed.S",
+    "pyscf/source/cts/ffi.h",
+    "pyscf/source/registry/provider.c",
+    "registry/stock-entry.c",
+    "runtime/pyscf/lib/_lx_static_loader.py"
+  ],
+  "externalPrerequisites": [
+    "cp31318-flat-target-headers",
+    "wasi-sdk-34-local-toolchain"
+  ],
+  "fixedOrdinaryProfile": "F12 OFF candidate only. Historical F12 ON and complete project feature sets remain separate.",
+  "noticeScope": "Apache License 2.0 and NOTICE exact source, BSD 2-Clause libcint exact source; changes record and existing opening headers, distribution of modified files requires applicable prominent notices and all dependency obligations, no full distribution claim.",
+  "offsetSemantics": "Each operation's offset is relative to the exact current intermediate byte sequence immediately before that operation. Apply recorded order, then reverse exact spans in reverse order. Two generated template recipes were converted from original coordinates; prior libcint src/config.h.in already recorded sequential offsets."
+}

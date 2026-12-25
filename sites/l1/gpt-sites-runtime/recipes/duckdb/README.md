@@ -14,3 +14,9 @@ python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py test duckdb
 ```
 
 The verifier fails closed on mismatches, nonregular archives, traversal, duplicate or linked members, or missing selected sources. It uses file-like archive reads only, not extraction. Successful output is source-preflight evidence, not target compilation or guest certification. Deterministic unit tests use synthetic fixtures and a fixed lock; they do not prove real source or native execution. No private runtime bytes, paths or upstream source bodies are included in this recipe.
+
+## Materialize source candidates (offline)
+
+`python3 -IB stage_source.py --archive /absolute/path/duckdb-1.3.0.tar.gz --output /absolute/path/new-private-source-dir`
+
+Validates the same fixed published archive and exact five packaging controls. The staged stock non-jemalloc source roster uses the published setup.py selection, with a separate prospective `DUCKDB_NO_THREADS` / no-autoload profile. No compiler, Python package import, runtime execution or linking occurs. The source tree and per-file SHA/Git receipt are local private outputs. Do not publish that tree. Target-specific compilation and third-party distribution remain separate gates.

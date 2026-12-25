@@ -202,3 +202,40 @@ and selected LP64 member bytes; no source or binary archive is redistributed.
 No second full cold compile, historical archive equivalence, complete DATA
 resolution, fixed original scientific guest, or hosted Site result is claimed.
 The new deterministic tests remain local, separate from archive-readback CI.
+
+### DuckDB source stage and PySCF source reconstruction
+
+The [DuckDB source-preflight recipe](../../../sites/l1/gpt-sites-runtime/recipes/duckdb/README.md)
+now offers a separate offline source stage that checks the fixed public sdist
+and five packaging controls. Its actual verified private output contains
+4,337 regular source/control files (59,913,118 bytes), 354 non-jemalloc listed
+native sources, 37 Python binding sources and 47 include directories. This
+is a source roster, not a completed target build. Supply an explicit archive
+and a fresh private output directory:
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run duckdb stage_source.py -- \
+  --archive /path/to/duckdb-1.3.0.tar.gz --output /private/fresh-duckdb-source
+```
+
+The [PySCF ordinary H2 recipe](../../../sites/l1/gpt-sites-runtime/recipes/pyscf-ordinary-h2/README.md)
+now includes a separate finite public source reconstruction plan from exact
+fixed PySCF and libcint stock files. Its pure transformation actually matched
+all 11 measured source roles and 43 reversible operations. The original
+upstream PySCF LICENSE/NOTICE and libcint LICENSE and a prominent change record
+accompany the recipe. Six other private authored/registry/CTS prerequisites
+remain separate and are not distributed.
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run pyscf-ordinary-h2 render_profile.py -- plan
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run pyscf-ordinary-h2 render_profile.py -- \
+  render --pyscf-root /path/to/verified-pyscf --libcint-root /path/to/verified-libcint \
+  --output /private/fresh-pyscf-profile
+```
+
+Both operations are source-only. The PySCF pure byte-level proof is not a
+second full directory render, fresh CMake configure, target compile, strict
+link or original science run; the DuckDB stage is not a Python extension
+build. No distribution of reconstructed source, binary or Site activation
+is authorized by these recipes. The new deterministic local tests remain
+separate from the existing archive-readback CI workflow.

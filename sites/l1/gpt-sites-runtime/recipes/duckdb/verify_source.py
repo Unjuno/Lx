@@ -119,17 +119,20 @@ def verify_tar(raw, contract):
     return {"regularFiles": files, "regularBytes": total, "directoriesObserved": directories,
             "rootDirectoryEntry": root_entry, "anchors": [matched[r["path"]] for r in anchors]}
 
-def verify_bytes(payload, contract):
+def verify_payload(payload, contract):
     require(contract["schema"] == "lx.duckdb130.source-preflight/v1", "unexpected source lock schema")
     a = contract["archive"]
     require(len(payload) == a["size"] <= MAX_COMPRESSED and sha(payload) == a["sha256"] and
             hashlib.sha512(payload).hexdigest() == a["sha512"], "source distribution hash mismatch")
     raw = expand(payload, a["tarBytes"])
     result = verify_tar(raw, contract)
-    return {"GO": True, "stage": "source-preflight", "archive": {"name": a["name"],
+    return raw, {"GO": True, "stage": "source-preflight", "archive": {"name": a["name"],
             "bytes": len(payload), "sha256": sha(payload), "tarBytes": len(raw),
             "tarSHA256": sha(raw)}, **result, "native": False, "link": False,
             "guest": False, "site": False}
+
+def verify_bytes(payload, contract):
+    return verify_payload(payload, contract)[1]
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
