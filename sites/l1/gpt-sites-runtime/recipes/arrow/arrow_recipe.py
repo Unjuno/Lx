@@ -504,11 +504,13 @@ def add_compile_args(p):
     p.add_argument("--arrow-archive", required=True)
 
 # The separate manifest records measured stock provider role candidates, not a full link.
-PROVIDER_LOCK_PIN = [96278,"b0fff4dc28d1a827d9862ba17a688f0b7cc2cf20fdf79180d98013086de3ba12"]
+PROVIDER_LOCK_PIN = [120470,"30a19ac35c021e8248b1c40431e36005fe2f7373e94fc88ed4a4b3e244ba2a09"]
 PROVIDER_FLAGS = ["-DARROW_EXPORTING","-DARROW_WITH_TIMING_TESTS","--no-default-config","-fexceptions","-fwasm-exceptions","-mllvm","-wasm-use-legacy-eh=false","-mllvm","-wasm-enable-sjlj","-Qunused-arguments","-fcolor-diagnostics","-Wall","-Wno-unknown-warning-option","-Wno-pass-failed","-O3","-DNDEBUG","-O2","-std=c++17","-fPIC"]
 
 ACERO_PROVIDER_FLAGS = ["-DARROW_ACERO_EXPORTING", *PROVIDER_FLAGS[1:]]
-PROVIDER_PROFILES = {"core": PROVIDER_FLAGS, "acero": ACERO_PROVIDER_FLAGS}
+DATASET_PROVIDER_FLAGS = ["-DARROW_DS_EXPORTING", *PROVIDER_FLAGS[1:]]
+PYTHON_PROVIDER_FLAGS = ['--no-default-config', '-fexceptions', '-fwasm-exceptions', '-mllvm', '-wasm-use-legacy-eh=false', '-mllvm', '-wasm-enable-sjlj', '-Qunused-arguments', '-fcolor-diagnostics', '-Wall', '-Wno-unknown-warning-option', '-Wno-pass-failed', '-fno-omit-frame-pointer', '-Wno-unused-variable', '-Wno-maybe-uninitialized', '-Wno-parentheses-equality', '-Wno-constant-logical-operand', '-Wno-missing-declarations', '-Wno-sometimes-uninitialized', '-Wno-return-type-c-linkage', '-O3', '-DNDEBUG', '-O2', '-std=c++17', '-DARROW_PYTHON_EXPORTING', '-fPIC']
+PROVIDER_PROFILES = {"core": PROVIDER_FLAGS, "acero": ACERO_PROVIDER_FLAGS, "dataset": DATASET_PROVIDER_FLAGS, "python": PYTHON_PROVIDER_FLAGS}
 
 def load_provider_lock(path=None):
     path = Path(path) if path else HERE / "providers.lock.json"
@@ -527,7 +529,7 @@ def load_provider_lock(path=None):
     finally:
         os.close(fd)
     p = json.loads(raw)
-    checked(p["schema"] == "lx.arrow2000.wasi-provider-candidates/v2" and
+    checked(p["schema"] == "lx.arrow2000.wasi-provider-candidates/v3" and
             p["target"] == "wasm32-wasip1" and p["profile"]["host"] == "linux-x86_64" and
             p["profile"]["flags"] == PROVIDER_FLAGS and
             p["profile"]["flagsByRole"] == PROVIDER_PROFILES, "provider profile mismatch")
@@ -536,20 +538,22 @@ def load_provider_lock(path=None):
             [archive["size"], archive["sha256"]], "provider upstream pin mismatch")
     groups = {g["id"]: g for g in p["groups"]}
     roles = {r["path"]: r for r in p["roles"]}
-    checked(len(groups) == 16 and len(roles) == len(p["roles"]) == 97,
+    checked(len(groups) == 18 and len(roles) == len(p["roles"]) == 108,
             "provider roster size or duplicate")
     for n, r in roles.items():
         relative_name(n)
-        checked(re.fullmatch(r"cpp/src/arrow/(?:compute/[a-zA-Z0-9_/]+|acero/[a-zA-Z0-9_/]+|util/fixed_width_internal)[.]cc", n) is not None
+        checked(re.fullmatch(r"(?:cpp/src/arrow/(?:compute/[a-zA-Z0-9_/]+|acero/[a-zA-Z0-9_/]+|dataset/[a-zA-Z0-9_/]+|util/fixed_width_internal)|python/pyarrow/src/arrow/python/[a-zA-Z0-9_/]+)[.]cc", n) is not None
                 and r["group"] in groups and r["profile"] in PROVIDER_PROFILES
                 and r["profile"] == groups[r["group"]]["profile"]
                 and (r["profile"] == "acero") == n.startswith("cpp/src/arrow/acero/")
+                and (r["profile"] == "dataset") == n.startswith("cpp/src/arrow/dataset/")
+                and (r["profile"] == "python") == n.startswith("python/pyarrow/src/arrow/python/")
                 and 0 < r["bytes"] <= 1024 * 1024
                 and re.fullmatch("[0-9a-f]{64}", r["sha256"])
                 and re.fullmatch("[0-9a-f]{40}", r["gitBlob"]),
                 "invalid provider source role: " + n)
     owners = p["measuredExpectedOwner"]
-    checked(len(owners) == len({r["symbol"] for r in owners}) == 142, "provider owner roster")
+    checked(len(owners) == len({r["symbol"] for r in owners}) == 184, "provider owner roster")
     for r in owners:
         checked(r["source"] in roles and r["group"] == roles[r["source"]]["group"]
                 and r["symbol"].startswith("_ZN") and len(r["wire"]) == 2
@@ -563,7 +567,7 @@ def load_provider_lock(path=None):
                 sum(r["group"] == k for r in owners) == g["measuredExpectedOwners"],
                 "provider group mismatch")
     checked(sum(any(v[0] == 0 and v[1] == 0 for v in r.get("priorReferenceKinds", []))
-                or r.get("priorReferenceClass") == [0, 0] for r in owners) == 140,
+                or r.get("priorReferenceClass") == [0, 0] for r in owners) == 178,
                 "prior reference classification mismatch")
     observed = p["priorObservedStrongDefinitions"]
     checked(len(observed) == len({r["symbol"] for r in observed}) == 14, "observed strong roster")
@@ -596,13 +600,24 @@ def provider_argv(roots, src, obj, dep, profile="core"):
     srcroot = roots["source"]
     checked(profile in PROVIDER_PROFILES, "unknown provider profile")
     flags = PROVIDER_PROFILES[profile]
-    checked(flags[:3] == [{"core": "-DARROW_EXPORTING", "acero": "-DARROW_ACERO_EXPORTING"}[profile], "-DARROW_WITH_TIMING_TESTS",
+    if profile == "python":
+        return [str(sdk / "bin/clang++"), "--target=wasm32-wasip1", "--sysroot=" + str(sdk / "share/wasi-sysroot"),
+                *flags, "-I" + str(roots["profile"] / "integrated/cpp/src"), "-I" + str(roots["arrow_config"]),
+                "-I" + str(srcroot / "cpp/src"), "-I" + str(srcroot / "cpp/src/generated"),
+                "-I" + str(srcroot / "python/pyarrow/src"), "-I" + str(roots["api"]),
+                "-I" + str(roots["cpython_include"]), "-isystem", str(roots["numpy_include"]),
+                "-isystem", str(roots["snappy_config"]), "-isystem", str(roots["zlib_include"]),
+                "-MD", "-MF", str(dep), "-MT", str(obj), "-o", str(obj), "-c", str(src)]
+    checked(flags[:3] == [{"core": "-DARROW_EXPORTING", "acero": "-DARROW_ACERO_EXPORTING", "dataset": "-DARROW_DS_EXPORTING"}[profile], "-DARROW_WITH_TIMING_TESTS",
                          "--no-default-config"], "provider flag order changed")
     return [str(sdk / "bin/clang++"),
             "-I" + str(roots["profile"] / "integrated/cpp/src"),
             "--target=wasm32-wasip1", "--sysroot=" + str(sdk / "share/wasi-sysroot"),
             *flags[:2], "-I" + str(roots["arrow_config"]),
             "-I" + str(srcroot / "cpp/src"), "-I" + str(srcroot / "cpp/src/generated"),
+            *(["-I" + str(srcroot / "cpp/src/parquet"), "-isystem", str(roots["thrift_config"]),
+               "-isystem", str(roots["thrift_source"]), "-isystem", str(roots["boost_include"])]
+               if profile == "dataset" else []),
             *flags[2:], "-o", str(obj), "-c", str(src), "-MD", "-MF", str(dep), "-MT", str(obj)]
 
 def provider_plan(args):
@@ -626,6 +641,22 @@ def compile_providers(args):
     for k, rows in (("profile", LOCK["profile"]), ("arrow_config", LOCK["arrowConfig"]),
                     ("sdk", LOCK["sdk"])):
         verify_rows(roots[k], rows)
+    profiles = {r["profile"] for r in roles}
+    if "dataset" in profiles:
+        for k in ("thrift_config", "thrift_source", "boost_include"):
+            checked(getattr(args, k), "dataset profile requires explicit " + k)
+            roots[k] = root_path(getattr(args, k))
+        # In the five measured dataset compiles these explicit search roots had no selected dependency.
+        # If a future build selects any of their contents, fail closed rather than claim unpinned provenance.
+    if "python" in profiles:
+        for k, lk in (("cpython_include", "cpython"), ("numpy_include", "numpy"),
+                      ("snappy_config", "snappy"), ("zlib_include", "zlib")):
+            checked(getattr(args, k), "python profile requires explicit " + k)
+            roots[k] = root_path(getattr(args, k)); verify_rows(roots[k], LOCK[lk])
+        checked(args.api, "python profile requires explicit generated API root")
+        roots["api"] = root_path(args.api)
+        for n, pin in LOCK["generated"]:
+            if n.endswith(".h"): verify_file(roots["api"], "arrow/python/" + n, pin)
     config = named_file(roots["arrow_config"], "arrow/util/config.h").read_text(encoding="utf-8")
     checked(re.search(r"^\s*#\s*define\s+ARROW_COMPUTE(?:\s|$)", config, re.M)
             and not re.search(r"^\s*#\s*define\s+ARROW_ENABLE_THREADING(?:\s|$)", config, re.M),
@@ -648,6 +679,11 @@ def compile_providers(args):
             "compiler version differs from measured SDK")
     known = {k: {n: pin for n, pin in LOCK[lk]} for k, lk in
              (("profile", "profile"), ("arrow_config", "arrowConfig"), ("sdk", "sdk"))}
+    if "python" in profiles:
+        for k, lk in (("cpython_include", "cpython"), ("numpy_include", "numpy"),
+                      ("snappy_config", "snappy"), ("zlib_include", "zlib")):
+            known[k] = dict(LOCK[lk])
+        known["api"] = {"arrow/python/" + n: pin for n, pin in LOCK["generated"] if n.endswith(".h")}
     official_needed = dict(source_pins)
     seen = []
     for r in roles:
@@ -680,7 +716,7 @@ def compile_providers(args):
                     elif k == "sdk" and n not in known["sdk"]:
                         observed_sdk.append(n)
                     else:
-                        checked(known[k].get(n) == pin, "unbound non-SDK dependency: " + k + "/" + n)
+                        checked(k in known and known[k].get(n) == pin, "unbound non-SDK dependency: " + k + "/" + n)
                 row["observed_unpinned_sdk_roles"] = observed_sdk
             row["GO"] = row.get("child") == 0 and "object" in row and "dependency_roles" in row
         except (OSError, ValueError) as exc:
@@ -730,6 +766,9 @@ def main(argv=None):
     add_provider_select_args(pc)
     for name in ("source", "profile", "arrow-config", "sdk", "arrow-archive", "out"):
         pc.add_argument("--" + name, required=True)
+    for name in ("thrift-config", "thrift-source", "boost-include", "cpython-include", "numpy-include",
+                 "snappy-config", "zlib-include", "api"):
+        pc.add_argument("--" + name)
     args = ap.parse_args(argv)
     try:
         if args.op == "verify-archive":

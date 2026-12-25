@@ -88,4 +88,38 @@ class CandidateTests(unittest.TestCase):
                 r=c.run_child([sys.executable,"-I","-B","-S","-c",script],fd,"policy",str(root),{"PATH":"/usr/bin:/bin","LANG":"C","HOME":str(root)},5)
                 self.assertEqual(r["child"],0);self.assertFalse(r["timed"])
             finally:os.close(fd)
+    def test_common_plan_and_prior_groups(self):
+        l=c.load_lock();r=c.plan_common_unity(l)
+        self.assertEqual(r["roles"],["duckdb_build/ub_src_common.cpp","duckdb_build/ub_src_common_exception.cpp","duckdb_build/ub_src_function.cpp"])
+        self.assertEqual(len(r["priorMeasuredCodeFunctionIndexReferences"]),190)
+        self.assertEqual(len({x["symbol"] for x in r["priorMeasuredCodeFunctionIndexReferences"]}),49)
+        self.assertEqual(len(c.common_overlay_rows(l)),4)
+        for p in (c.plan,c.plan_bindings,c.plan_binding_residuals,c.plan_binding_secondary,c.plan_engine_unity):
+            self.assertTrue(set(r["roles"]).isdisjoint(p(l)["roles"]))
+        self.assertFalse(r["native"]);self.assertFalse(r["guest"]);self.assertFalse(r["link"])
+    def test_common_exact_insertion_and_inverse(self):
+        old=b"abcdef";expected=b"a1bcd2ef"
+        spec={"oldPin":c.pin(old),"oldGit":c.git(old),"newPin":c.pin(expected),"newGit":c.git(expected),"spans":[[1,1,"1"],[4,4,"2"]]}
+        self.assertEqual(c.corrected_common(old,spec),expected)
+        with self.assertRaises(ValueError):c.corrected_common(old+b"x",spec)
+        with self.assertRaises(ValueError):c.corrected_common(old,{**spec,"spans":[[4,4,"2"],[1,1,"1"]]})
+        with self.assertRaises(ValueError):c.corrected_common(old,{**spec,"newPin":c.pin(b"wrong")})
+    def test_common_lexical_guard(self):
+        l=c.load_lock();variant=pathlib.Path("/overlay");sdk=pathlib.Path("/sdk")
+        h=variant/l["eraVariant"]["role"];p=variant/l["commonVariant"]["rows"][0]["role"];e=variant/l["commonVariant"]["rows"][1]["role"]
+        raw=(f'# 65 "{sdk}/share/wasi-sysroot/include/wasm32-wasip1/langinfo.h"\n#define ERA 0x2002C\n'
+             f'# 17 "{h}"\n#undef ERA\nenum class DatePartSpecifier : uint8_t {{\nERA,\n}};\n'
+             f'# 1094 "{e}"\n#undef ERA\nDatePartSpecifier::ERA;\n'
+             f'# 60 "{p}"\nif (isatty(1)) {{}}\nreturn 80;\n').encode()
+        self.assertTrue(c.common_lexical(raw,variant,sdk,l)["GO"])
+        for a,b in ((b"::ERA",b"::0x2002C"),(b"80;",b"81;"),(b"isatty",b"other"),(b"return 80;",b"ioctl(1);return 80;"),(b"#undef ERA",b"#define ERA 1")):
+            self.assertFalse(c.common_lexical(raw.replace(a,b),variant,sdk,l)["GO"])
+        self.assertFalse(c.common_lexical(raw+b"DatePartSpecifier::ERA;\n",variant,sdk,l)["GO"])
+    def test_common_overlay_dependency_gate(self):
+        l=c.load_lock();stage=pathlib.Path("/stage");variant=pathlib.Path("/overlay")
+        rows=c.common_overlay_rows(l);paths=[str(variant/n) for n,_ in rows]
+        c.check_common_dependencies(paths,stage,variant,l)
+        for n,_ in rows:
+            with self.assertRaises(ValueError):c.check_common_dependencies(paths+[str(stage/n)],stage,variant,l)
+            with self.assertRaises(ValueError):c.check_common_dependencies([p for p in paths if p!=str(variant/n)],stage,variant,l)
 if __name__=="__main__":unittest.main()

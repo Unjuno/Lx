@@ -35,7 +35,7 @@ An additional finite stock group covers `src/pyconnection.cpp`, `src/pyrelation.
 
 ```sh
 python3 -IB target_candidate.py plan-bindings
-python3 -IB target_candidate.py compile-bindings --stage /absolute/source-stage \\
+python3 -IB target_candidate.py compile-bindings --stage /absolute/source-stage \
   --sdk /absolute/wasi-sdk --cp-headers /absolute/python3.13-header-dir \\
   --pybind /absolute/pybind11-root --output /absolute/new-private-binding-output
 ```
@@ -97,3 +97,49 @@ and removed after lexical checking). No stock source or SDK header is mutated.
 The MIT notice is unchanged. The public recipe is compile-only; no linked
 DuckDB Python package, SQL execution, original L19 result, guest or Site is
 claimed.
+
+
+## Common, exception and function unity candidates
+
+Three genuine stock unity source roles cover common types and enum utilities,
+common exceptions, and function APIs. The common unity initially failed
+because the WASI target lacks terminal-size ioctl support and the SDK locale
+macro ERA collided with both the enum declaration and a qualified enum use.
+The reversible, narrowly scoped WASI insertions use an 80-column formatting
+default while retaining the existing isatty check and protect the exact
+qualified enum row, in addition to the prior enum-header guard. The stock
+unity wrapper is copied without modification. Non-WASI branches are unchanged.
+
+The two other stock roles compiled separately; the corrected common unity was
+compiled only after actual source preprocessing. The two stock objects total
+461,455 bytes and the corrected object 1,490,817 bytes (1,952,272 bytes
+combined). Independently measured exact strong function definitions, CODE
+frames and Wasm types match 190 prior CODE function-index role-symbol
+references (49 names), including 181 references / 44 names in the corrected
+role. The corrected compile observed 1,359 distinct dependencies, 12 warning
+lines and no error lines. This is not proof of all dependencies or prior
+opcodes. The original failed attempt is retained; the other two objects were
+not replayed. Prior objects are not supplied by this recipe. Its plan describes
+these finite measured source-owner candidates. The 80-column value is an
+observed preprocessing formatting default, not a measured terminal result.
+
+```sh
+python3 -IB target_candidate.py plan-common-unity
+python3 -IB target_candidate.py overlay-common --stage /absolute/source-stage --output /absolute/new-private-common-overlay
+python3 -IB target_candidate.py compile-common-unity --stage /absolute/source-stage \
+  --sdk /absolute/wasi-sdk --cp-headers /absolute/python3.13-header-dir \
+  --pybind /absolute/pybind11-root --output /absolute/new-private-common-output
+```
+
+The source-only overlay reproduces exactly four local leaves (stock wrapper,
+two corrected source files and the prior corrected ERA header). The separate
+compile group applies the overlay and an explicit stock include fallback only
+to the common unity. It requires actual preprocessing to show the enum and
+qualified ERA literals, no numeric expansion, the 80-column formatting return,
+no active terminal-size ioctl token, and the genuine isatty check. Both the
+preprocessor and compiler dependency sets must include all four overlay paths
+and exclude all four corresponding stock paths. The original source stage and
+SDK are not mutated. The existing five groups retain their independent scopes.
+The original DuckDB MIT notice remains included; no complete source tree or
+binary is distributed. This is not a full link, Python import, SQL execution,
+original L19 result, guest or Site update.

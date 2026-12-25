@@ -44,11 +44,17 @@ python3 arrow_recipe.py plan-providers --group registry-baseline
 python3 arrow_recipe.py plan-providers --group cast-core --group selection
 python3 arrow_recipe.py plan-providers --group cast-internal --group compute-residual
 python3 arrow_recipe.py plan-providers --group row-helpers --group acero-residual
-python3 arrow_recipe.py compile-providers --group registry-baseline \\
-  --source ./arrow-source --profile ./profile --arrow-config ./arrow-config \\
+python3 arrow_recipe.py compile-providers --group registry-baseline \
+  --source ./arrow-source --profile ./profile --arrow-config ./arrow-config \
   --sdk ./wasi-sdk --arrow-archive /path/to/apache-arrow-20.0.0.tar.gz --out ./provider-native
 ```
 
 Use repeatable `--group` values `registry-baseline`, `registry-vector`, `registry-aggregate`, `registry-scalar`, `cast-core`, `selection`, `cast-internal`, `compute-residual`, `row-helpers`, `acero-root-factories`, `acero-additional-factories`, `acero-support`, `compute-runtime`, `acero-residual`, `acero-partition-locks`, `compute-ree-helpers`; or exact `--role` paths from the plan. Compile requires an explicit group or role. The build host is Linux x86_64, the target is wasm32-wasip1, and children run with the existing resource limits and network-denial policy. No new CI or Site deployment. The new tests exercise the pinned manifest, selection, exact argument order, and plan without running a compiler or guest.
 
 The two additional groups (`acero-partition-locks`, `compute-ree-helpers`) produced genuine Wasm relocatable objects totaling 27,748 bytes in prior bounded attempts. Independent actual CODE frames and exact Wasm wires matched all eight prior callable owner identities (five Acero, three core). This does not prove an opcode, full native closure, link, or runtime behavior.
+
+### Dataset and Python residual provider candidates
+
+The separate groups `dataset-residual` (5 roles) and `python-residual` (6 roles) use genuine stock source pins and distinct export profiles. Prior actual object bytes were 1,594,423 and 1,025,083, with independently measured 22 and 20 distinct typed owner names respectively (25 dataset role-symbol occurrences; 16 Python CODE-function-index and four other-only names). These counts are not full linker closure or runtime tests.
+
+Select either group with `plan-providers --group dataset-residual` or `--group python-residual`. For future `compile-providers`, the dataset profile also requires explicit `--thrift-config`, `--thrift-source` (the Thrift C++ source include directory), and `--boost-include`; none supplied selected dependencies in the five measured compiles, so any newly selected unpinned dependency fails closed. Python additionally requires `--cpython-include`, `--numpy-include`, `--snappy-config`, `--zlib-include` and `--api` (generated API headers). No raw objects or private file paths are included.

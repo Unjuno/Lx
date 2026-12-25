@@ -16,12 +16,12 @@ class ProviderPlanTests(unittest.TestCase):
     def setUp(self):
         self.p = ar.load_provider_lock()
     def test_exact_roster(self):
-        self.assertEqual(len(self.p["roles"]), 97)
-        self.assertEqual(len(self.p["measuredExpectedOwner"]), 142)
-        self.assertEqual([g["count"] for g in self.p["groups"]], [6, 11, 9, 13, 10, 3, 1, 8, 6, 4, 10, 3, 3, 8, 1, 1])
+        self.assertEqual(len(self.p["roles"]), 108)
+        self.assertEqual(len(self.p["measuredExpectedOwner"]), 184)
+        self.assertEqual([g["count"] for g in self.p["groups"]], [6, 11, 9, 13, 10, 3, 1, 8, 6, 4, 10, 3, 3, 8, 1, 1, 5, 6])
     def test_prior_wires(self):
         self.assertEqual(sum(any(v[:2] == [0, 0] for v in r.get("priorReferenceKinds", []))
-                             or r.get("priorReferenceClass") == [0, 0] for r in self.p["measuredExpectedOwner"]), 140)
+                             or r.get("priorReferenceClass") == [0, 0] for r in self.p["measuredExpectedOwner"]), 178)
         self.assertFalse(self.p["evidence"]["fullLink"])
         self.assertFalse(self.p["evidence"]["guest"])
     def test_group_select(self):
@@ -68,6 +68,17 @@ class ProviderPlanTests(unittest.TestCase):
         self.assertIsNone(plan["flags"])
         self.assertEqual(set(plan["flagsByProfile"]),{"core","acero"})
         self.assertFalse(plan["link"])
+    def test_dataset_python_groups_and_exact_profiles(self):
+        roles = ar.selected_provider_roles(self.p, ["dataset-residual", "python-residual"], [])
+        self.assertEqual(len(roles), 11)
+        self.assertEqual(sum(x["group"] in ("dataset-residual","python-residual") for x in self.p["measuredExpectedOwner"]), 42)
+        roots = {k:Path("/"+k) for k in ("sdk","source","profile","arrow_config","thrift_config","thrift_source","boost_include","api","cpython_include","numpy_include","snappy_config","zlib_include")}
+        ds=ar.provider_argv(roots, Path("/source/cpp/src/arrow/dataset/dataset.cc"), Path("/out/d.obj"), Path("/out/d.d"), "dataset")
+        py=ar.provider_argv(roots, Path("/source/python/pyarrow/src/arrow/python/udf.cc"), Path("/out/p.obj"), Path("/out/p.d"), "python")
+        self.assertIn("-DARROW_DS_EXPORTING", ds); self.assertIn("/thrift_source", ds)
+        self.assertIn("-DARROW_PYTHON_EXPORTING", py); self.assertIn("-I/source/python/pyarrow/src", py)
+        self.assertEqual(py[-9:], ["-MD","-MF","/out/p.d","-MT","/out/p.obj","-o","/out/p.obj","-c","/source/python/pyarrow/src/arrow/python/udf.cc"])
+        self.assertNotIn("-pthread", ds+py)
     def test_explicit_compile_selection(self):
         with self.assertRaises(ValueError):
             ar.selected_provider_roles(self.p, [], [], require_explicit=True)

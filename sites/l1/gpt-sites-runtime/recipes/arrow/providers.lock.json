@@ -1,5 +1,5 @@
 {
-  "schema": "lx.arrow2000.wasi-provider-candidates/v2",
+  "schema": "lx.arrow2000.wasi-provider-candidates/v3",
   "target": "wasm32-wasip1",
   "upstream": {
     "archive": "apache-arrow-20.0.0.tar.gz",
@@ -71,6 +71,55 @@
         "-DNDEBUG",
         "-O2",
         "-std=c++17",
+        "-fPIC"
+      ],
+      "dataset": [
+        "-DARROW_DS_EXPORTING",
+        "-DARROW_WITH_TIMING_TESTS",
+        "--no-default-config",
+        "-fexceptions",
+        "-fwasm-exceptions",
+        "-mllvm",
+        "-wasm-use-legacy-eh=false",
+        "-mllvm",
+        "-wasm-enable-sjlj",
+        "-Qunused-arguments",
+        "-fcolor-diagnostics",
+        "-Wall",
+        "-Wno-unknown-warning-option",
+        "-Wno-pass-failed",
+        "-O3",
+        "-DNDEBUG",
+        "-O2",
+        "-std=c++17",
+        "-fPIC"
+      ],
+      "python": [
+        "--no-default-config",
+        "-fexceptions",
+        "-fwasm-exceptions",
+        "-mllvm",
+        "-wasm-use-legacy-eh=false",
+        "-mllvm",
+        "-wasm-enable-sjlj",
+        "-Qunused-arguments",
+        "-fcolor-diagnostics",
+        "-Wall",
+        "-Wno-unknown-warning-option",
+        "-Wno-pass-failed",
+        "-fno-omit-frame-pointer",
+        "-Wno-unused-variable",
+        "-Wno-maybe-uninitialized",
+        "-Wno-parentheses-equality",
+        "-Wno-constant-logical-operand",
+        "-Wno-missing-declarations",
+        "-Wno-sometimes-uninitialized",
+        "-Wno-return-type-c-linkage",
+        "-O3",
+        "-DNDEBUG",
+        "-O2",
+        "-std=c++17",
+        "-DARROW_PYTHON_EXPORTING",
         "-fPIC"
       ]
     }
@@ -171,6 +220,18 @@
       "count": 1,
       "measuredExpectedOwners": 3,
       "profile": "core"
+    },
+    {
+      "id": "dataset-residual",
+      "count": 5,
+      "measuredExpectedOwners": 22,
+      "profile": "dataset"
+    },
+    {
+      "id": "python-residual",
+      "count": 6,
+      "measuredExpectedOwners": 20,
+      "profile": "python"
     }
   ],
   "roles": [
@@ -949,6 +1010,94 @@
       "sha256": "b825e694ef79f1b04bdd1308bc3a2ef148b0341dbedad4b96ad51a10e8de0591",
       "gitBlob": "d35c000678ba4b43da3ff5fa54b0c2af3aa6cfc1",
       "profile": "core"
+    },
+    {
+      "group": "dataset-residual",
+      "path": "cpp/src/arrow/dataset/dataset.cc",
+      "bytes": 19165,
+      "sha256": "c93d36e2d57decbc125091fd6abc832ce29dd5913364dd046700b5b5b35c4842",
+      "gitBlob": "d4c969234d5fe9d1786f3bc04ca6813c6089c91f",
+      "profile": "dataset"
+    },
+    {
+      "group": "dataset-residual",
+      "path": "cpp/src/arrow/dataset/partition.cc",
+      "bytes": 30756,
+      "sha256": "d56751ea5dfe12a8aeb08f81d8fc392d14efa97e7cf7c0aa958a15211a3a41bb",
+      "gitBlob": "4d5c6e8ce7a79dd511098936dd124ddae86f67bd",
+      "profile": "dataset"
+    },
+    {
+      "group": "dataset-residual",
+      "path": "cpp/src/arrow/dataset/file_ipc.cc",
+      "bytes": 9983,
+      "sha256": "32ccce5651cba49cd27e1e0ee3e4fd59c51986e95be69d88768e838f0726594e",
+      "gitBlob": "8e19b2bbee2ae3b6334b032e846961de064bfe16",
+      "profile": "dataset"
+    },
+    {
+      "group": "dataset-residual",
+      "path": "cpp/src/arrow/dataset/file_csv.cc",
+      "bytes": 22017,
+      "sha256": "44af62412b58348b5f8ff6812a94867a218dda1573c406d213a82edb9939d5a1",
+      "gitBlob": "6258a674deee56fb563b93bd29c6f34cdeb7955a",
+      "profile": "dataset"
+    },
+    {
+      "group": "dataset-residual",
+      "path": "cpp/src/arrow/dataset/file_json.cc",
+      "bytes": 17403,
+      "sha256": "d850aa0e383a372f8c3196e2067e6d61291f2d1c268f6703c2e5a43d8bb372a5",
+      "gitBlob": "1d545c3969f6a0f72c8c5e10686820854b7a355f",
+      "profile": "dataset"
+    },
+    {
+      "group": "python-residual",
+      "path": "python/pyarrow/src/arrow/python/udf.cc",
+      "bytes": 29814,
+      "sha256": "ebd0ee1d18d5eab5006d9aa4584284506dce0ee1e0f729b9da59c7ec0fe53396",
+      "gitBlob": "f9c3b11cc75c576c85211771cb5cc4ec45898eca",
+      "profile": "python"
+    },
+    {
+      "group": "python-residual",
+      "path": "python/pyarrow/src/arrow/python/numpy_to_arrow.cc",
+      "bytes": 31937,
+      "sha256": "97ef5ec7b490f147b5364d00dae6021b4626995a1bab8b74e0dd1da525896577",
+      "gitBlob": "a76e82caf4227f5989c9c1bfb36feee75b8af886",
+      "profile": "python"
+    },
+    {
+      "group": "python-residual",
+      "path": "python/pyarrow/src/arrow/python/arrow_to_pandas.cc",
+      "bytes": 95468,
+      "sha256": "a76e16bd8f82a1c0cfabb7dfcff299fbdd8179a89f0fa5fcc19bf4e271969dbd",
+      "gitBlob": "335fbbdd0f8cafac9894bd03b3bc05bb6e63fdb1",
+      "profile": "python"
+    },
+    {
+      "group": "python-residual",
+      "path": "python/pyarrow/src/arrow/python/filesystem.cc",
+      "bytes": 6152,
+      "sha256": "d2dc1abc8f754c4db43adab9924554c27379b229dd53f9815a8540bf3d593202",
+      "gitBlob": "5e9b500a4f7b4a024ba8021f05e230c837494226",
+      "profile": "python"
+    },
+    {
+      "group": "python-residual",
+      "path": "python/pyarrow/src/arrow/python/io.cc",
+      "bytes": 11936,
+      "sha256": "6404500afe164261c342b035765359b7a989b8f8722bcc0db869bbce82fa57bf",
+      "gitBlob": "197f8b9d398046417f4651d93c0df96ffaffd4f1",
+      "profile": "python"
+    },
+    {
+      "group": "python-residual",
+      "path": "python/pyarrow/src/arrow/python/extension_type.cc",
+      "bytes": 6860,
+      "sha256": "794e4fee9b9f5a370472655e3b2bb58ed119d3c01677db644d231fc7ca61d2b4",
+      "gitBlob": "be66b4a1c68ea4d2494fee8b2f0bdde6c6006f90",
+      "profile": "python"
     }
   ],
   "measuredExpectedOwner": [
@@ -3697,13 +3846,938 @@
       ],
       "priorRoleSymbolOccurrences": 1,
       "source": "cpp/src/arrow/acero/partition_util.cc"
+    },
+    {
+      "group": "dataset-residual",
+      "symbol": "_ZN5arrow7dataset7Dataset12GetFragmentsEv",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/dataset/dataset.cc"
+    },
+    {
+      "group": "dataset-residual",
+      "symbol": "_ZN5arrow7dataset7Dataset12GetFragmentsENS_7compute10ExpressionE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/dataset/dataset.cc"
+    },
+    {
+      "group": "dataset-residual",
+      "symbol": "_ZN5arrow7dataset8Fragment18ReadPhysicalSchemaEv",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/dataset/dataset.cc"
+    },
+    {
+      "group": "dataset-residual",
+      "symbol": "_ZN5arrow7dataset15InMemoryDatasetC1ENSt3__210shared_ptrINS_5TableEEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/dataset/dataset.cc"
+    },
+    {
+      "group": "dataset-residual",
+      "symbol": "_ZN5arrow7dataset12UnionDataset4MakeENSt3__210shared_ptrINS_6SchemaEEENS2_6vectorINS3_INS0_7DatasetEEENS2_9allocatorIS8_EEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/dataset/dataset.cc"
+    },
+    {
+      "group": "dataset-residual",
+      "symbol": "_ZN5arrow7dataset13IpcFileFormatC1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/dataset/file_ipc.cc"
+    },
+    {
+      "group": "dataset-residual",
+      "symbol": "_ZN5arrow7dataset13CsvFileFormatC1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/dataset/file_csv.cc"
+    },
+    {
+      "group": "dataset-residual",
+      "symbol": "_ZN5arrow7dataset14JsonFileFormatC1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/dataset/file_json.cc"
+    },
+    {
+      "group": "dataset-residual",
+      "symbol": "_ZN5arrow7dataset21DirectoryPartitioning11MakeFactoryENSt3__26vectorINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEENS7_IS9_EEEENS0_26PartitioningFactoryOptionsE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/dataset/partition.cc"
+    },
+    {
+      "group": "dataset-residual",
+      "symbol": "_ZN5arrow7dataset21DirectoryPartitioningC1ENSt3__210shared_ptrINS_6SchemaEEENS2_6vectorINS3_INS_5ArrayEEENS2_9allocatorIS8_EEEENS0_27KeyValuePartitioningOptionsE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/dataset/partition.cc"
+    },
+    {
+      "group": "dataset-residual",
+      "symbol": "_ZN5arrow7dataset16HivePartitioning11MakeFactoryENS0_30HivePartitioningFactoryOptionsE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/dataset/partition.cc"
+    },
+    {
+      "group": "dataset-residual",
+      "symbol": "_ZN5arrow7dataset20FilenamePartitioning11MakeFactoryENSt3__26vectorINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEENS7_IS9_EEEENS0_26PartitioningFactoryOptionsE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/dataset/partition.cc"
+    },
+    {
+      "group": "dataset-residual",
+      "symbol": "_ZN5arrow7dataset20FilenamePartitioningC1ENSt3__210shared_ptrINS_6SchemaEEENS2_6vectorINS3_INS_5ArrayEEENS2_9allocatorIS8_EEEENS0_27KeyValuePartitioningOptionsE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/dataset/partition.cc"
+    },
+    {
+      "group": "dataset-residual",
+      "symbol": "_ZN5arrow7dataset12Partitioning7DefaultEv",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          6
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "cpp/src/arrow/dataset/partition.cc"
+    },
+    {
+      "group": "dataset-residual",
+      "symbol": "_ZN5arrow7dataset8FragmentC2ENS_7compute10ExpressionENSt3__210shared_ptrINS_6SchemaEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "cpp/src/arrow/dataset/dataset.cc"
+    },
+    {
+      "group": "dataset-residual",
+      "symbol": "_ZN5arrow7dataset7DatasetC2ENSt3__210shared_ptrINS_6SchemaEEENS_7compute10ExpressionE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/dataset/dataset.cc"
+    },
+    {
+      "group": "dataset-residual",
+      "symbol": "_ZN5arrow7dataset8Fragment19ClearCachedMetadataEv",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/dataset/dataset.cc"
+    },
+    {
+      "group": "dataset-residual",
+      "symbol": "_ZN5arrow7dataset11StripPrefixERKNSt3__212basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEES9_",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "cpp/src/arrow/dataset/partition.cc"
+    },
+    {
+      "group": "dataset-residual",
+      "symbol": "_ZN5arrow7dataset22StripPrefixAndFilenameERKNSt3__212basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEES9_",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/dataset/partition.cc"
+    },
+    {
+      "group": "dataset-residual",
+      "symbol": "_ZN5arrow7dataset22StripPrefixAndFilenameERKNSt3__26vectorINS_2fs8FileInfoENS1_9allocatorIS4_EEEERKNS1_12basic_stringIcNS1_11char_traitsIcEENS5_IcEEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/dataset/partition.cc"
+    },
+    {
+      "group": "dataset-residual",
+      "symbol": "_ZN5arrow7dataset21PartitioningOrFactory16GetOrInferSchemaERKNSt3__26vectorINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEENS7_IS9_EEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/dataset/partition.cc"
+    },
+    {
+      "group": "dataset-residual",
+      "symbol": "_ZN5arrow7dataset33MakeBasicDatasetEvolutionStrategyEv",
+      "wire": [
+        [],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/dataset/dataset.cc"
+    },
+    {
+      "group": "python-residual",
+      "symbol": "_ZN5arrow2py22RegisterScalarFunctionEP7_objectNSt3__28functionIFS2_S2_RKNS0_10UdfContextES2_EEERKNS0_10UdfOptionsEPNS_7compute16FunctionRegistryE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          7,
+          1
+        ]
+      ],
+      "source": "python/pyarrow/src/arrow/python/udf.cc",
+      "priorRoleSymbolOccurrences": 1
+    },
+    {
+      "group": "python-residual",
+      "symbol": "_ZN5arrow2py22RegisterVectorFunctionEP7_objectNSt3__28functionIFS2_S2_RKNS0_10UdfContextES2_EEERKNS0_10UdfOptionsEPNS_7compute16FunctionRegistryE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          7,
+          1
+        ]
+      ],
+      "source": "python/pyarrow/src/arrow/python/udf.cc",
+      "priorRoleSymbolOccurrences": 1
+    },
+    {
+      "group": "python-residual",
+      "symbol": "_ZN5arrow2py25RegisterAggregateFunctionEP7_objectNSt3__28functionIFS2_S2_RKNS0_10UdfContextES2_EEERKNS0_10UdfOptionsEPNS_7compute16FunctionRegistryE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          7,
+          1
+        ]
+      ],
+      "source": "python/pyarrow/src/arrow/python/udf.cc",
+      "priorRoleSymbolOccurrences": 1
+    },
+    {
+      "group": "python-residual",
+      "symbol": "_ZN5arrow2py23RegisterTabularFunctionEP7_objectNSt3__28functionIFS2_S2_RKNS0_10UdfContextES2_EEERKNS0_10UdfOptionsEPNS_7compute16FunctionRegistryE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          7,
+          1
+        ]
+      ],
+      "source": "python/pyarrow/src/arrow/python/udf.cc",
+      "priorRoleSymbolOccurrences": 1
+    },
+    {
+      "group": "python-residual",
+      "symbol": "_ZN5arrow2py19CallTabularFunctionERKNSt3__212basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEERKNS1_6vectorINS_5DatumENS5_ISB_EEEEPNS_7compute16FunctionRegistryE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "python/pyarrow/src/arrow/python/udf.cc",
+      "priorRoleSymbolOccurrences": 1
+    },
+    {
+      "group": "python-residual",
+      "symbol": "_ZN5arrow2py2fs12PyFileSystem4MakeEP7_objectNS1_18PyFileSystemVtableE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "python/pyarrow/src/arrow/python/filesystem.cc",
+      "priorRoleSymbolOccurrences": 1
+    },
+    {
+      "group": "python-residual",
+      "symbol": "_ZNK5arrow2py15PyExtensionType11GetInstanceEv",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "python/pyarrow/src/arrow/python/extension_type.cc",
+      "priorRoleSymbolOccurrences": 1
+    },
+    {
+      "group": "python-residual",
+      "symbol": "_ZN5arrow2py23MakeStreamTransformFuncENS0_26TransformInputStreamVTableEP7_object",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "python/pyarrow/src/arrow/python/io.cc",
+      "priorRoleSymbolOccurrences": 1
+    },
+    {
+      "group": "python-residual",
+      "symbol": "_ZN5arrow2py24MakeTransformInputStreamENSt3__210shared_ptrINS_2io11InputStreamEEENS0_26TransformInputStreamVTableEP7_object",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "python/pyarrow/src/arrow/python/io.cc",
+      "priorRoleSymbolOccurrences": 1
+    },
+    {
+      "group": "python-residual",
+      "symbol": "_ZNK5arrow2py15PyExtensionType11SetInstanceEP7_object",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "python/pyarrow/src/arrow/python/extension_type.cc",
+      "priorRoleSymbolOccurrences": 1
+    },
+    {
+      "group": "python-residual",
+      "symbol": "_ZN5arrow2py15PyExtensionType9FromClassENSt3__210shared_ptrINS_8DataTypeEEENS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP7_objectPNS3_INS_13ExtensionTypeEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "source": "python/pyarrow/src/arrow/python/extension_type.cc",
+      "priorRoleSymbolOccurrences": 1
+    },
+    {
+      "group": "python-residual",
+      "symbol": "_ZN5arrow2py20ConvertArrayToPandasERKNS0_13PandasOptionsENSt3__210shared_ptrINS_5ArrayEEEP7_objectPS9_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "source": "python/pyarrow/src/arrow/python/arrow_to_pandas.cc",
+      "priorRoleSymbolOccurrences": 1
+    },
+    {
+      "group": "python-residual",
+      "symbol": "_ZN5arrow2py27ConvertChunkedArrayToPandasERKNS0_13PandasOptionsENSt3__210shared_ptrINS_12ChunkedArrayEEEP7_objectPS9_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "source": "python/pyarrow/src/arrow/python/arrow_to_pandas.cc",
+      "priorRoleSymbolOccurrences": 1
+    },
+    {
+      "group": "python-residual",
+      "symbol": "_ZN5arrow2py14PyReadableFileC1EP7_object",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "python/pyarrow/src/arrow/python/io.cc",
+      "priorRoleSymbolOccurrences": 1
+    },
+    {
+      "group": "python-residual",
+      "symbol": "_ZN5arrow2py14PyOutputStreamC1EP7_object",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "python/pyarrow/src/arrow/python/io.cc",
+      "priorRoleSymbolOccurrences": 1
+    },
+    {
+      "group": "python-residual",
+      "symbol": "_ZN5arrow2py23RegisterPyExtensionTypeERKNSt3__210shared_ptrINS_8DataTypeEEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "source": "python/pyarrow/src/arrow/python/extension_type.cc",
+      "priorRoleSymbolOccurrences": 1
+    },
+    {
+      "group": "python-residual",
+      "symbol": "_ZN5arrow2py25UnregisterPyExtensionTypeERKNSt3__212basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "python/pyarrow/src/arrow/python/extension_type.cc",
+      "priorRoleSymbolOccurrences": 1
+    },
+    {
+      "group": "python-residual",
+      "symbol": "_ZN5arrow2py14NdarrayToArrowEPNS_10MemoryPoolEP7_objectS4_bRKNSt3__210shared_ptrINS_8DataTypeEEERKNS_7compute11CastOptionsEPNS6_INS_12ChunkedArrayEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "python/pyarrow/src/arrow/python/numpy_to_arrow.cc",
+      "priorRoleSymbolOccurrences": 1
+    },
+    {
+      "group": "python-residual",
+      "symbol": "_ZN5arrow2py20ConvertTableToPandasERKNS0_13PandasOptionsENSt3__210shared_ptrINS_5TableEEEPP7_object",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "python/pyarrow/src/arrow/python/arrow_to_pandas.cc",
+      "priorRoleSymbolOccurrences": 1
+    },
+    {
+      "group": "python-residual",
+      "symbol": "_ZN5arrow2py15PyForeignBuffer4MakeEPKhxP7_objectPNSt3__210shared_ptrINS_6BufferEEE",
+      "wire": [
+        [
+          127,
+          127,
+          126,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "python/pyarrow/src/arrow/python/io.cc",
+      "priorRoleSymbolOccurrences": 1
     }
   ],
   "evidence": {
-    "scope": "All 97 genuine stock C++ source roles independently compiled in prior target attempts (29,967,739 object bytes). There are 142 exact independently measured expected owner identities with actual strong code definitions and matching Wasm function wires: 140 CODE function-index reference class and two address-only. The 22 Acero residual prior count fields denote role-symbol occurrences, not relocation counts or opcode-level proof. Fourteen separately observed Acero strong definitions are retained without adding them to the 142 count. Per-role core and Acero export profiles were measured separately with the same remaining flags. SDK full provenance and complete linker closure are unverified; no link, guest or Site. The two additional PartitionLocks and run-end encoding utility roles produced 27,748 Wasm object bytes and eight actual strong definitions with CODE function-index reference types (five Acero, three core).",
+    "scope": "108 finite independently measured compile-only stock provider roles; 184 distinct expected owner identities, 178 prior CODE function-index and six other-only. No complete closure, link, guest or Site.",
     "fullLink": false,
     "guest": false,
-    "site": false
+    "site": false,
+    "datasetPythonExpansion": {
+      "dataset": {
+        "objectBytes": 1594423,
+        "roleSymbolReferences": 25,
+        "uniqueNames": 22,
+        "codeIndexRelocations": 29,
+        "dependencyCount": 3859
+      },
+      "python": {
+        "objectBytes": 1025083,
+        "uniqueNames": 20,
+        "codeIndexNames": 16,
+        "otherOnlyNames": 4,
+        "dependencyCount": 5335
+      }
+    }
   },
   "priorObservedStrongDefinitions": [
     {
