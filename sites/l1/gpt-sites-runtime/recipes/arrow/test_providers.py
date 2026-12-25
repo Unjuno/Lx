@@ -16,12 +16,12 @@ class ProviderPlanTests(unittest.TestCase):
     def setUp(self):
         self.p = ar.load_provider_lock()
     def test_exact_roster(self):
-        self.assertEqual(len(self.p["roles"]), 95)
-        self.assertEqual(len(self.p["measuredExpectedOwner"]), 134)
-        self.assertEqual([g["count"] for g in self.p["groups"]], [6, 11, 9, 13, 10, 3, 1, 8, 6, 4, 10, 3, 3, 8])
+        self.assertEqual(len(self.p["roles"]), 97)
+        self.assertEqual(len(self.p["measuredExpectedOwner"]), 142)
+        self.assertEqual([g["count"] for g in self.p["groups"]], [6, 11, 9, 13, 10, 3, 1, 8, 6, 4, 10, 3, 3, 8, 1, 1])
     def test_prior_wires(self):
         self.assertEqual(sum(any(v[:2] == [0, 0] for v in r.get("priorReferenceKinds", []))
-                             or r.get("priorReferenceClass") == [0, 0] for r in self.p["measuredExpectedOwner"]), 132)
+                             or r.get("priorReferenceClass") == [0, 0] for r in self.p["measuredExpectedOwner"]), 140)
         self.assertFalse(self.p["evidence"]["fullLink"])
         self.assertFalse(self.p["evidence"]["guest"])
     def test_group_select(self):
@@ -57,6 +57,16 @@ class ProviderPlanTests(unittest.TestCase):
         self.assertEqual(len(plan["priorObservedStrongDefinitions"]), 4)
         self.assertIsNone(plan["flags"])
         self.assertEqual(set(plan["flagsByProfile"]), {"core", "acero"})
+        self.assertFalse(plan["link"])
+    def test_partition_and_ree_groups(self):
+        out=io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(ar.main(["plan-providers","--group","acero-partition-locks","--group","compute-ree-helpers"]),0)
+        plan=json.loads(out.getvalue())
+        self.assertEqual(len(plan["roles"]),2)
+        self.assertEqual(len(plan["priorMeasuredOwners"]),8)
+        self.assertIsNone(plan["flags"])
+        self.assertEqual(set(plan["flagsByProfile"]),{"core","acero"})
         self.assertFalse(plan["link"])
     def test_explicit_compile_selection(self):
         with self.assertRaises(ValueError):

@@ -67,3 +67,33 @@ python3 -IB target_candidate.py compile-binding-secondary --stage ./duckdb-sourc
 ```
 
 Exact stage and header pins, bounded offline compile-only children, partial SDK provenance; no full native closure, import, original L19 result, guest or Site.
+
+## Native engine unity provider candidates
+
+Six genuine published stock unity compile roles cover common Arrow, common types,
+column types, main chunk scan state, parser, and Arrow table functions.
+Five stock objects succeeded and the initial common-types role failed with the
+WASI SDK locale macro ERA colliding with the DuckDB enum. The narrowly scoped
+WASI-only push/undef/pop insertion preserves all enum tokens and order; the
+actual preprocessor yielded one enum ERA and no qualified ERA/numeric
+expansion references in that unity, then one corrected genuine compile succeeded.
+Earlier five objects were not replayed. All six prior objects total 2,084,053
+bytes; independent actual strong function definitions and CODE frames matched
+60 prior CODE function-index role-symbol references / 34 names. This is not
+prior opcode proof or full link closure.
+
+```sh
+python3 -IB target_candidate.py plan-engine-unity
+python3 -IB target_candidate.py overlay-era --stage ./duckdb-source-stage --output ./new-private-era-overlay
+python3 -IB target_candidate.py compile-engine-unity --stage ./duckdb-source-stage \
+  --sdk ./wasi-sdk --cp-headers ./cpython-target/include/python3.13 \
+  --pybind ./pybind11 --output ./new-private-engine-output
+```
+
+The separate engine candidate group uses the same fixed source and header
+inputs, the existing bounded offline compiler policy, and actual preprocessing
+before the corrected role (the full temporary preprocessed output is consumed
+and removed after lexical checking). No stock source or SDK header is mutated.
+The MIT notice is unchanged. The public recipe is compile-only; no linked
+DuckDB Python package, SQL execution, original L19 result, guest or Site is
+claimed.

@@ -504,7 +504,7 @@ def add_compile_args(p):
     p.add_argument("--arrow-archive", required=True)
 
 # The separate manifest records measured stock provider role candidates, not a full link.
-PROVIDER_LOCK_PIN = [91787,"53a1c6a95e640f711b972d28e7a8c9f1c940d7be24caf5d20532c37f6ed9bad9"]
+PROVIDER_LOCK_PIN = [96278,"b0fff4dc28d1a827d9862ba17a688f0b7cc2cf20fdf79180d98013086de3ba12"]
 PROVIDER_FLAGS = ["-DARROW_EXPORTING","-DARROW_WITH_TIMING_TESTS","--no-default-config","-fexceptions","-fwasm-exceptions","-mllvm","-wasm-use-legacy-eh=false","-mllvm","-wasm-enable-sjlj","-Qunused-arguments","-fcolor-diagnostics","-Wall","-Wno-unknown-warning-option","-Wno-pass-failed","-O3","-DNDEBUG","-O2","-std=c++17","-fPIC"]
 
 ACERO_PROVIDER_FLAGS = ["-DARROW_ACERO_EXPORTING", *PROVIDER_FLAGS[1:]]
@@ -536,7 +536,7 @@ def load_provider_lock(path=None):
             [archive["size"], archive["sha256"]], "provider upstream pin mismatch")
     groups = {g["id"]: g for g in p["groups"]}
     roles = {r["path"]: r for r in p["roles"]}
-    checked(len(groups) == 14 and len(roles) == len(p["roles"]) == 95,
+    checked(len(groups) == 16 and len(roles) == len(p["roles"]) == 97,
             "provider roster size or duplicate")
     for n, r in roles.items():
         relative_name(n)
@@ -549,7 +549,7 @@ def load_provider_lock(path=None):
                 and re.fullmatch("[0-9a-f]{40}", r["gitBlob"]),
                 "invalid provider source role: " + n)
     owners = p["measuredExpectedOwner"]
-    checked(len(owners) == len({r["symbol"] for r in owners}) == 134, "provider owner roster")
+    checked(len(owners) == len({r["symbol"] for r in owners}) == 142, "provider owner roster")
     for r in owners:
         checked(r["source"] in roles and r["group"] == roles[r["source"]]["group"]
                 and r["symbol"].startswith("_ZN") and len(r["wire"]) == 2
@@ -563,7 +563,7 @@ def load_provider_lock(path=None):
                 sum(r["group"] == k for r in owners) == g["measuredExpectedOwners"],
                 "provider group mismatch")
     checked(sum(any(v[0] == 0 and v[1] == 0 for v in r.get("priorReferenceKinds", []))
-                or r.get("priorReferenceClass") == [0, 0] for r in owners) == 132,
+                or r.get("priorReferenceClass") == [0, 0] for r in owners) == 140,
                 "prior reference classification mismatch")
     observed = p["priorObservedStrongDefinitions"]
     checked(len(observed) == len({r["symbol"] for r in observed}) == 14, "observed strong roster")

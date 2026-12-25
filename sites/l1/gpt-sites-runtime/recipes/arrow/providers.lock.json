@@ -159,6 +159,18 @@
       "count": 8,
       "measuredExpectedOwners": 22,
       "profile": "acero"
+    },
+    {
+      "id": "acero-partition-locks",
+      "count": 1,
+      "measuredExpectedOwners": 5,
+      "profile": "acero"
+    },
+    {
+      "id": "compute-ree-helpers",
+      "count": 1,
+      "measuredExpectedOwners": 3,
+      "profile": "core"
     }
   ],
   "roles": [
@@ -921,6 +933,22 @@
       "sha256": "c32dfdc7ce5ac7ee5b9897453033305f898f73958a341d744c5ac6f71676e04b",
       "gitBlob": "17d82e15ae3bb530c74acc8462e0871b868e7286",
       "profile": "acero"
+    },
+    {
+      "group": "acero-partition-locks",
+      "path": "cpp/src/arrow/acero/partition_util.cc",
+      "bytes": 2998,
+      "sha256": "d014513d5671998b07333cc1c0d2d8065a9d011b1d6baa80393a40289a05f26e",
+      "gitBlob": "a060a4b26b16c00a20968083b969ba887e130c6e",
+      "profile": "acero"
+    },
+    {
+      "group": "compute-ree-helpers",
+      "path": "cpp/src/arrow/compute/kernels/ree_util_internal.cc",
+      "bytes": 6110,
+      "sha256": "b825e694ef79f1b04bdd1308bc3a2ef148b0341dbedad4b96ad51a10e8de0591",
+      "gitBlob": "d35c000678ba4b43da3ff5fa54b0c2af3aa6cfc1",
+      "profile": "core"
     }
   ],
   "measuredExpectedOwner": [
@@ -3513,10 +3541,166 @@
       ],
       "priorRoleSymbolOccurrences": 1,
       "source": "cpp/src/arrow/acero/util.cc"
+    },
+    {
+      "group": "compute-ree-helpers",
+      "symbol": "_ZN5arrow7compute8internal8ree_util19PreallocateREEArrayENSt3__210shared_ptrINS_17RunEndEncodedTypeEEEbxxPNS_10MemoryPoolEx",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          126,
+          126,
+          127,
+          126
+        ],
+        []
+      ],
+      "priorReferenceClass": [
+        0,
+        0
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/compute/kernels/ree_util_internal.cc"
+    },
+    {
+      "group": "compute-ree-helpers",
+      "symbol": "_ZN5arrow7compute8internal8ree_util16MakeNullREEArrayERKNSt3__210shared_ptrINS_8DataTypeEEExPNS_10MemoryPoolE",
+      "wire": [
+        [
+          127,
+          127,
+          126,
+          127
+        ],
+        []
+      ],
+      "priorReferenceClass": [
+        0,
+        0
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/compute/kernels/ree_util_internal.cc"
+    },
+    {
+      "group": "compute-ree-helpers",
+      "symbol": "_ZN5arrow7compute8internal8ree_util22PreallocateValuesArrayERKNSt3__210shared_ptrINS_8DataTypeEEEbxPNS_10MemoryPoolEx",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          126,
+          127,
+          126
+        ],
+        []
+      ],
+      "priorReferenceClass": [
+        0,
+        0
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/compute/kernels/ree_util_internal.cc"
+    },
+    {
+      "group": "acero-partition-locks",
+      "symbol": "_ZN5arrow5acero14PartitionLocks4InitEmi",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceClass": [
+        0,
+        0
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/acero/partition_util.cc"
+    },
+    {
+      "group": "acero-partition-locks",
+      "symbol": "_ZN5arrow5acero14PartitionLocks20AcquirePartitionLockEmiPKibiPiS4_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceClass": [
+        0,
+        0
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/acero/partition_util.cc"
+    },
+    {
+      "group": "acero-partition-locks",
+      "symbol": "_ZN5arrow5acero14PartitionLocks20ReleasePartitionLockEi",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceClass": [
+        0,
+        0
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/acero/partition_util.cc"
+    },
+    {
+      "group": "acero-partition-locks",
+      "symbol": "_ZN5arrow5acero14PartitionLocks7CleanUpEv",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceClass": [
+        0,
+        0
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/acero/partition_util.cc"
+    },
+    {
+      "group": "acero-partition-locks",
+      "symbol": "_ZN5arrow5acero14PartitionLocksD1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceClass": [
+        0,
+        0
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "cpp/src/arrow/acero/partition_util.cc"
     }
   ],
   "evidence": {
-    "scope": "All 95 genuine stock C++ source roles independently compiled in prior target attempts (29,939,991 object bytes). There are 134 exact independently measured expected owner identities with actual strong code definitions and matching Wasm function wires: 132 CODE function-index reference class and two address-only. The 22 Acero residual prior count fields denote role-symbol occurrences, not relocation counts or opcode-level proof. Fourteen separately observed Acero strong definitions are retained without adding them to the 134 count. Per-role core and Acero export profiles were measured separately with the same remaining flags. SDK full provenance and complete linker closure are unverified; no link, guest or Site.",
+    "scope": "All 97 genuine stock C++ source roles independently compiled in prior target attempts (29,967,739 object bytes). There are 142 exact independently measured expected owner identities with actual strong code definitions and matching Wasm function wires: 140 CODE function-index reference class and two address-only. The 22 Acero residual prior count fields denote role-symbol occurrences, not relocation counts or opcode-level proof. Fourteen separately observed Acero strong definitions are retained without adding them to the 142 count. Per-role core and Acero export profiles were measured separately with the same remaining flags. SDK full provenance and complete linker closure are unverified; no link, guest or Site. The two additional PartitionLocks and run-end encoding utility roles produced 27,748 Wasm object bytes and eight actual strong definitions with CODE function-index reference types (five Acero, three core).",
     "fullLink": false,
     "guest": false,
     "site": false

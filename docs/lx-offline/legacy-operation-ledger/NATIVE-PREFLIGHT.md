@@ -522,3 +522,53 @@ scheduler overlay. SDK provenance remains partial. Genuine prior measurements,
 new deterministic local tests and existing CI are distinct. No complete link,
 package import, SQL execution, original L19 result, distribution or hosted Site
 activation is claimed.
+
+### Arrow partition-lock and run-end-encoded helper candidates (20.0.0)
+
+Two additional stock core/Acero roles bring the prior independently verified
+provider candidates to 97 objects (29,967,739 bytes), with 142 exact prior
+owner identities (140 CODE function-index and two address-only). The 14
+separately observed strong definitions remain separate. Earlier 95 roles and
+measured owners are retained without reclassification.
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run arrow arrow_recipe.py -- \
+  plan-providers --group acero-partition-locks --group compute-ree-helpers
+```
+
+The additional mixed-profile plan selects two roles and eight measured prior
+owner rows. The same explicit compile-only provider action uses the distinct
+core and Acero profiles and partially pinned SDK provenance. No full provider
+closure, link, original L19 result, guest or Site is claimed.
+
+### DuckDB six engine unity provider candidates (1.3.0)
+
+Five stock native unity roles produced 991,891 bytes of genuine Wasm objects.
+The sixth, common types, originally failed on a stock date-part enum's ERA
+token colliding with the WASI SDK locale macro. A reversible two-insertion
+WASI-scoped push/undef/pop overlay preserves the enum tokens. Real
+preprocessing confirmed the literal enum token and absence of qualified ERA
+or numeric-expansion tokens; the corrected role then produced 1,092,162 bytes.
+The prior five successes were not replayed. Across all six, 2,084,053 bytes
+and 60 prior CODE function-index role-symbol occurrences (34 distinct names)
+independently matched exact unique strong definitions and actual Wasm types
+and CODE frames. This is not prior opcode proof or complete transitive closure.
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run duckdb target_candidate.py -- plan-engine-unity
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run duckdb target_candidate.py -- \
+  overlay-era --stage /absolute/source-stage --output /absolute/new-private-era-overlay
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run duckdb target_candidate.py -- \
+  compile-engine-unity --stage /absolute/source-stage --sdk /absolute/wasi-sdk \
+  --cp-headers /absolute/python3.13-header-dir --pybind /absolute/pybind11-root \
+  --output /absolute/new-private-engine-unity-output
+```
+
+The separate source-only overlay does not modify the stock stage. The future
+compile-only group applies its overlay only to the previously failed role and
+requires actual lexical preprocessing before that compile; earlier groups
+remain distinct. The original MIT notice remains included. Public deterministic
+fixture tests, genuine prior compile results and existing archive CI are
+separate; the new public compile action was not replayed. SDK provenance
+remains partial. No native family closure, link, package import, SQL execution,
+original L19 result, distribution or hosted Site activation is claimed.
