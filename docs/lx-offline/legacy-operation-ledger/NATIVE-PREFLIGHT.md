@@ -365,3 +365,24 @@ SDK provenance outside fixed anchors remains incomplete. The CLI does not itself
 independently decode new machine symbols or prove link closure, Python import,
 SQL execution, the original L19 result or Site activation. Deterministic recipe
 tests and prior native evidence remain distinct from existing archive-readback CI.
+
+### PySCF CTS record layout comparison (ordinary H2 candidate)
+
+The exact owner-supplied CTS header and a genuine target Clang syntax-only
+record-layout dump were compared by the public read-only comparator. Both
+scoped record definitions agree with the independently measured historical
+retained consumer DWARF: `ffi_type` size 12/alignment 4 and `ffi_cif` size
+28/alignment 4, with ordered member names and offsets and the five-element argument-kind array
+matching; the target dump also matches the fixed header's expected field types. The compiler diagnostic emitted no new object.
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run pyscf-ordinary-h2 verify_cts_layout.py -- \
+  --header /absolute/owner-local-cts-header --layout-dump /absolute/clang-layout-stdout
+```
+
+See the [PySCF recipe](../../../sites/l1/gpt-sites-runtime/recipes/pyscf-ordinary-h2/README.md)
+for the syntax-only target invocation. The comparator consumes the exact header
+pin and checks the supplied dump layout, returning its digest, not compiler
+provenance. Actual private evidence and deterministic fixture tests are separate.
+No private header/dump bytes, new-object DWARF, actual replacement, link, import,
+original science, full distribution or hosted Site activation is claimed.
