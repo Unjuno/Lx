@@ -38,6 +38,19 @@ class CandidateTests(unittest.TestCase):
         self.assertFalse(r["native"]);self.assertFalse(r["link"]);self.assertFalse(r["guest"])
         self.assertNotIn("schedulerVariant",r)
         self.assertFalse(set(r["roles"])&set(c.plan_binding_residuals(l)["roles"]))
+    def test_engine_unity_plan(self):
+        l=c.load_lock();r=c.plan_engine_unity(l)
+        self.assertEqual(len(r["roles"]),6);self.assertEqual(len(r["priorMeasuredCodeFunctionIndexReferences"]),60)
+        self.assertEqual(len({x["symbol"] for x in r["priorMeasuredCodeFunctionIndexReferences"]}),34)
+        self.assertTrue(r["preprocessBeforeCorrectedRole"]);self.assertFalse(r["link"]);self.assertFalse(r["guest"])
+    def test_era_reversible_and_lexical(self):
+        old=b"enum class DatePartSpecifier : uint8_t {\n\tERA,\n};\n";ins="#guard\n";new=ins.encode()+old+b"#end\n"
+        spec={"oldPin":c.pin(old),"oldGit":c.git(old),"newPin":c.pin(new),"newGit":c.git(new),"spans":[[0,0,ins],[len(old),len(old),"#end\n"]]}
+        self.assertEqual(c.corrected_era(old,spec),new)
+        with self.assertRaises(ValueError):c.corrected_era(old+b"x",spec)
+        sample=b'# 65 "/sdk/share/wasi-sysroot/include/wasm32-wasip1/langinfo.h"\n#define ERA 0x2002C\n# 15 "/overlay/header.hpp"\n'+old
+        self.assertTrue(c.era_lexical(sample,pathlib.Path("/overlay/header.hpp"),pathlib.Path("/sdk"))["GO"])
+        self.assertFalse(c.era_lexical(sample+b"DatePartSpecifier::0x2002C",pathlib.Path("/overlay/header.hpp"),pathlib.Path("/sdk"))["GO"])
     def test_reversible_synthetic_guard(self):
         old=b"#elif defined(_GNU_SOURCE)";new=old+b" && !(defined(__wasi__) && defined(DUCKDB_NO_THREADS))"
         stock=b"x\n"+old+b"\ny\n";expected=b"x\n"+new+b"\ny\n"
