@@ -16,12 +16,12 @@ class ProviderPlanTests(unittest.TestCase):
     def setUp(self):
         self.p = ar.load_provider_lock()
     def test_exact_roster(self):
-        self.assertEqual(len(self.p["roles"]), 108)
-        self.assertEqual(len(self.p["measuredExpectedOwner"]), 184)
-        self.assertEqual([g["count"] for g in self.p["groups"]], [6, 11, 9, 13, 10, 3, 1, 8, 6, 4, 10, 3, 3, 8, 1, 1, 5, 6])
+        self.assertEqual(len(self.p["roles"]), 113)
+        self.assertEqual(len(self.p["measuredExpectedOwner"]), 232)
+        self.assertEqual([g["count"] for g in self.p["groups"]], [6, 11, 9, 13, 10, 3, 1, 8, 6, 4, 10, 3, 3, 8, 1, 1, 5, 6, 2, 3])
     def test_prior_wires(self):
         self.assertEqual(sum(any(v[:2] == [0, 0] for v in r.get("priorReferenceKinds", []))
-                             or r.get("priorReferenceClass") == [0, 0] for r in self.p["measuredExpectedOwner"]), 178)
+                             or r.get("priorReferenceClass") == [0, 0] for r in self.p["measuredExpectedOwner"]), 226)
         self.assertFalse(self.p["evidence"]["fullLink"])
         self.assertFalse(self.p["evidence"]["guest"])
     def test_group_select(self):
@@ -79,6 +79,20 @@ class ProviderPlanTests(unittest.TestCase):
         self.assertIn("-DARROW_PYTHON_EXPORTING", py); self.assertIn("-I/source/python/pyarrow/src", py)
         self.assertEqual(py[-9:], ["-MD","-MF","/out/p.d","-MT","/out/p.obj","-o","/out/p.obj","-c","/source/python/pyarrow/src/arrow/python/udf.cc"])
         self.assertNotIn("-pthread", ds+py)
+    def test_weak_candidates_remain_separate(self):
+        out=io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(ar.main(["plan-providers","--group","dataset-writer-init","--group","python-helper-residual"]),0)
+        plan=json.loads(out.getvalue())
+        self.assertEqual(len(plan["roles"]),5)
+        self.assertEqual(len(plan["priorMeasuredOwners"]),48)
+        self.assertEqual(len(plan["priorMeasuredWeakCandidates"]),8)
+        self.assertTrue(plan["priorStrongOnlyTargetHOLD"])
+        self.assertTrue(ar.provider_strong_target_hold(self.p, ar.selected_provider_roles(self.p,["python-helper-residual"],[])))
+        self.assertFalse(ar.provider_strong_target_hold(self.p, ar.selected_provider_roles(self.p,["dataset-writer-init"],[])))
+        self.assertTrue(all(r["actualFlags"]==5 for r in plan["priorMeasuredWeakCandidates"]))
+        self.assertEqual(sum(v[2] for r in plan["priorMeasuredWeakCandidates"] for v in r["priorReferenceKinds"]),23)
+        self.assertFalse(plan["native"]);self.assertFalse(plan["link"])
     def test_explicit_compile_selection(self):
         with self.assertRaises(ValueError):
             ar.selected_provider_roles(self.p, [], [], require_explicit=True)

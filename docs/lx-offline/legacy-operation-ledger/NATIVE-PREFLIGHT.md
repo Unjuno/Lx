@@ -702,3 +702,38 @@ separate scopes. The original MIT notice is unchanged. These recipes and
 their local fixtures are not full native linkage, Python imports, SQL
 execution, original L19 results, guest code execution or Site activation.
 Existing archive CI remains separate.
+
+### Arrow Dataset writer/init and Python helper candidates
+
+The new two Dataset and three Python stock source roles extend the finite
+provider manifest from 108 to 113 roles. Prior actual compile-only objects
+total 32,965,141 bytes across those 113 roles. The two Writer/init objects
+(208,244 bytes) matched six prior role-symbol rows across five distinct
+strong typed owners: five CODE function-index rows (16 relocations) and
+one legacy Initialize row for which no captured reference was available.
+The three Python helper objects (169,652 bytes) matched 52 prior CODE
+function-index role-symbol rows across 43 distinct strong typed owners
+(167 relocations). Eight additional exact typed candidates (23 relocations)
+are actual weak definitions (flags 5) with CODE frames and COMDAT membership,
+not strong definitions or final linker decisions. The prior strong-only
+target remains HOLD. Independent saved-artifact readback confirmed all
+three exact native objects and the separate weak evidence.
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run arrow arrow_recipe.py -- \
+  plan-providers --group dataset-writer-init --group python-helper-residual
+```
+
+The plan selects five roles, 48 strong owner identities and eight separate
+weak candidates. Across all 113 roles the manifest records 232 prior strong
+owner identities (226 with CODE function-index evidence, six other-only)
+and eight weak candidates, plus the previously separate 14 observed strong
+Acero definitions. The plan and compile-only receipt/stdout retain
+`priorStrongOnlyTargetHOLD` for selections containing the measured weak
+candidates. Compilation alone cannot promote that prior typed gate or
+determine the final linker choice. The distinct Dataset/Python source and
+header profiles remain required. The public CLI checks pins and dependencies;
+it does not re-decode the resulting Wasm machine symbols. Neither source
+archives nor raw object bytes are published. Local fixture tests and existing
+archive CI are separate from the actual prior target evidence; complete link,
+original L19 result, guest and Site activation remain unverified.

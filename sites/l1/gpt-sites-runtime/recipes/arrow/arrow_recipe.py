@@ -504,7 +504,7 @@ def add_compile_args(p):
     p.add_argument("--arrow-archive", required=True)
 
 # The separate manifest records measured stock provider role candidates, not a full link.
-PROVIDER_LOCK_PIN = [120470,"30a19ac35c021e8248b1c40431e36005fe2f7373e94fc88ed4a4b3e244ba2a09"]
+PROVIDER_LOCK_PIN = [153682,"92a857e420e906483212a0ba427178a9a935090cc385a4978c1b3410fb4daeb0"]
 PROVIDER_FLAGS = ["-DARROW_EXPORTING","-DARROW_WITH_TIMING_TESTS","--no-default-config","-fexceptions","-fwasm-exceptions","-mllvm","-wasm-use-legacy-eh=false","-mllvm","-wasm-enable-sjlj","-Qunused-arguments","-fcolor-diagnostics","-Wall","-Wno-unknown-warning-option","-Wno-pass-failed","-O3","-DNDEBUG","-O2","-std=c++17","-fPIC"]
 
 ACERO_PROVIDER_FLAGS = ["-DARROW_ACERO_EXPORTING", *PROVIDER_FLAGS[1:]]
@@ -529,7 +529,7 @@ def load_provider_lock(path=None):
     finally:
         os.close(fd)
     p = json.loads(raw)
-    checked(p["schema"] == "lx.arrow2000.wasi-provider-candidates/v3" and
+    checked(p["schema"] == "lx.arrow2000.wasi-provider-candidates/v4" and
             p["target"] == "wasm32-wasip1" and p["profile"]["host"] == "linux-x86_64" and
             p["profile"]["flags"] == PROVIDER_FLAGS and
             p["profile"]["flagsByRole"] == PROVIDER_PROFILES, "provider profile mismatch")
@@ -538,7 +538,7 @@ def load_provider_lock(path=None):
             [archive["size"], archive["sha256"]], "provider upstream pin mismatch")
     groups = {g["id"]: g for g in p["groups"]}
     roles = {r["path"]: r for r in p["roles"]}
-    checked(len(groups) == 18 and len(roles) == len(p["roles"]) == 108,
+    checked(len(groups) == 20 and len(roles) == len(p["roles"]) == 113,
             "provider roster size or duplicate")
     for n, r in roles.items():
         relative_name(n)
@@ -553,7 +553,7 @@ def load_provider_lock(path=None):
                 and re.fullmatch("[0-9a-f]{40}", r["gitBlob"]),
                 "invalid provider source role: " + n)
     owners = p["measuredExpectedOwner"]
-    checked(len(owners) == len({r["symbol"] for r in owners}) == 184, "provider owner roster")
+    checked(len(owners) == len({r["symbol"] for r in owners}) == 232, "provider owner roster")
     for r in owners:
         checked(r["source"] in roles and r["group"] == roles[r["source"]]["group"]
                 and r["symbol"].startswith("_ZN") and len(r["wire"]) == 2
@@ -567,8 +567,25 @@ def load_provider_lock(path=None):
                 sum(r["group"] == k for r in owners) == g["measuredExpectedOwners"],
                 "provider group mismatch")
     checked(sum(any(v[0] == 0 and v[1] == 0 for v in r.get("priorReferenceKinds", []))
-                or r.get("priorReferenceClass") == [0, 0] for r in owners) == 178,
+                or r.get("priorReferenceClass") == [0, 0] for r in owners) == 226,
                 "prior reference classification mismatch")
+    weak = p["measuredWeakCandidates"]
+    checked(len(weak) == len({r["symbol"] for r in weak}) == 8 and
+            not {r["symbol"] for r in weak} & {r["symbol"] for r in owners},
+            "separate weak candidate roster")
+    for r in weak:
+        checked(r["source"] in roles and r["group"] == roles[r["source"]]["group"] == "python-helper-residual"
+                and r["symbol"].startswith("_ZN") and r["actualFlags"] == 5
+                and len(r["wire"]) == 2 and all(isinstance(v,int) for w in r["wire"] for v in w)
+                and all(len(v)==3 and v[0]==v[1]==0 and v[2]>0 for v in r["priorReferenceKinds"])
+                and type(r["physicalCodeIndex"]) is int and r["physicalCodeIndex"] >= 0
+                and len(r["comdat"]) == 1 and r["comdat"][0][0] == r["symbol"]
+                and [1,r["physicalCodeIndex"]] in r["comdat"][0][2],
+                "actual weak CODE/COMDAT candidate profile")
+    checked(sum(v[2] for r in weak for v in r["priorReferenceKinds"]) == 23 and
+            sum(g.get("measuredWeakCandidates",0) for g in groups.values())==8 and
+            not p["evidence"]["writerPythonHelperExpansion"]["pythonHelperResidual"]["strongOnlyTargetGO"],
+            "weak candidates are not strong-only target GO")
     observed = p["priorObservedStrongDefinitions"]
     checked(len(observed) == len({r["symbol"] for r in observed}) == 14, "observed strong roster")
     for r in observed:
@@ -620,6 +637,10 @@ def provider_argv(roots, src, obj, dep, profile="core"):
                if profile == "dataset" else []),
             *flags[2:], "-o", str(obj), "-c", str(src), "-MD", "-MF", str(dep), "-MT", str(obj)]
 
+def provider_strong_target_hold(p, roles):
+    selected = {r["path"] for r in roles}
+    return any(w["source"] in selected for w in p["measuredWeakCandidates"])
+
 def provider_plan(args):
     p = load_provider_lock()
     roles = selected_provider_roles(p, args.group, args.role)
@@ -629,7 +650,10 @@ def provider_plan(args):
                       "roles": roles, "flags": PROVIDER_PROFILES[roles[0]["profile"]] if len({r["profile"] for r in roles}) == 1 else None,
                       "flagsByProfile": {k: PROVIDER_PROFILES[k] for k in sorted({r["profile"] for r in roles})},
                       "priorObservedStrongDefinitions": [r for r in p["priorObservedStrongDefinitions"] if r["source"] in paths],
-                      "priorMeasuredOwners": owners, "native": False,
+                      "priorMeasuredOwners": owners,
+                      "priorMeasuredWeakCandidates": [r for r in p["measuredWeakCandidates"] if r["source"] in paths],
+                      "priorStrongOnlyTargetHOLD": provider_strong_target_hold(p, roles),
+                      "native": False,
                       "link": False, "guest": False, "site": False}))
     return 0
 
@@ -733,9 +757,11 @@ def compile_providers(args):
                {"GO": go, "scope": "stock provider compile-only; complete SDK provenance unbound",
                 "roles": seen, "official_source_dependencies_verified": source_count,
                 "official_source_observer_hold": archive_hold,
-                "prior_owner_wires": "manifest prior independently measured evidence; not re-decoded by this CLI",
+                "prior_owner_wires": "manifest prior independently measured strong and separately weak candidate evidence; not re-decoded by this CLI",
+                "priorStrongOnlyTargetHOLD": provider_strong_target_hold(p, roles),
                 "link": False, "guest": False, "site": False})
-    print(json.dumps({"stage": "compile-only", "GO": go, "objects": sum(r["GO"] for r in seen)}))
+    print(json.dumps({"stage": "compile-only", "GO": go, "objects": sum(r["GO"] for r in seen),
+                      "priorStrongOnlyTargetHOLD": provider_strong_target_hold(p, roles)}))
     return 0 if go else 2
 
 def add_provider_select_args(p):

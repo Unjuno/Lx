@@ -1,5 +1,5 @@
 {
-  "schema": "lx.arrow2000.wasi-provider-candidates/v3",
+  "schema": "lx.arrow2000.wasi-provider-candidates/v4",
   "target": "wasm32-wasip1",
   "upstream": {
     "archive": "apache-arrow-20.0.0.tar.gz",
@@ -231,6 +231,19 @@
       "id": "python-residual",
       "count": 6,
       "measuredExpectedOwners": 20,
+      "profile": "python"
+    },
+    {
+      "id": "dataset-writer-init",
+      "count": 2,
+      "measuredExpectedOwners": 5,
+      "profile": "dataset"
+    },
+    {
+      "id": "python-helper-residual",
+      "count": 3,
+      "measuredExpectedOwners": 43,
+      "measuredWeakCandidates": 8,
       "profile": "python"
     }
   ],
@@ -1097,6 +1110,46 @@
       "bytes": 6860,
       "sha256": "794e4fee9b9f5a370472655e3b2bb58ed119d3c01677db644d231fc7ca61d2b4",
       "gitBlob": "be66b4a1c68ea4d2494fee8b2f0bdde6c6006f90",
+      "profile": "python"
+    },
+    {
+      "group": "dataset-writer-init",
+      "path": "cpp/src/arrow/dataset/dataset_writer.cc",
+      "bytes": 28785,
+      "sha256": "01a9442cdd1c9ceae4f8d410565f29e8d2237e39892d3f26bc88129e93708a22",
+      "gitBlob": "c60042dd6fef843961073d8f04d6409748e9e95a",
+      "profile": "dataset"
+    },
+    {
+      "group": "dataset-writer-init",
+      "path": "cpp/src/arrow/dataset/plan.cc",
+      "bytes": 1378,
+      "sha256": "207780da0715974e9bb74744745060f8cd2d7c80dbf16ccc027576ca4c7b681c",
+      "gitBlob": "fe47e2c483abbf979fbdcd443c2d6188fc71f5b1",
+      "profile": "dataset"
+    },
+    {
+      "group": "python-helper-residual",
+      "path": "python/pyarrow/src/arrow/python/helpers.cc",
+      "bytes": 16627,
+      "sha256": "cebad4239e911ab67c541cd1d9d24526846aecbe9c8655fbdbcf472bbb63a0e0",
+      "gitBlob": "ca89ebe9d8bdd4015531f2b4083c429499c61b9e",
+      "profile": "python"
+    },
+    {
+      "group": "python-helper-residual",
+      "path": "python/pyarrow/src/arrow/python/decimal.cc",
+      "bytes": 9592,
+      "sha256": "45acfb90c6bd379cb68264883345c3908525e934ef5af299aae92c6b0bf42cdd",
+      "gitBlob": "e6caff2201ddccec100af5422fa0ff882e34bb0a",
+      "profile": "python"
+    },
+    {
+      "group": "python-helper-residual",
+      "path": "python/pyarrow/src/arrow/python/numpy_convert.cc",
+      "bytes": 21194,
+      "sha256": "d7ae81216ef355344c2a88312d4ba15787b98ce7af9a89ef46d5c3c9d36e8e07",
+      "gitBlob": "4113cc67d2fc6f1bb899d6d822e50a85e771c4a3",
       "profile": "python"
     }
   ],
@@ -4755,10 +4808,1048 @@
       ],
       "source": "python/pyarrow/src/arrow/python/io.cc",
       "priorRoleSymbolOccurrences": 1
+    },
+    {
+      "group": "dataset-writer-init",
+      "symbol": "_ZN5arrow7dataset8internal10InitializeEv",
+      "wire": [
+        [],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "priorNoCapturedRefRows": 1,
+      "source": "cpp/src/arrow/dataset/plan.cc"
+    },
+    {
+      "group": "dataset-writer-init",
+      "symbol": "_ZN5arrow7dataset8internal13DatasetWriterD1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          9
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "priorNoCapturedRefRows": 0,
+      "source": "cpp/src/arrow/dataset/dataset_writer.cc"
+    },
+    {
+      "group": "dataset-writer-init",
+      "symbol": "_ZN5arrow7dataset8internal13DatasetWriter4MakeENS0_29FileSystemDatasetWriteOptionsEPNS_4util18AsyncTaskSchedulerENSt3__28functionIFvvEEESA_SA_y",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          126
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "priorNoCapturedRefRows": 0,
+      "source": "cpp/src/arrow/dataset/dataset_writer.cc"
+    },
+    {
+      "group": "dataset-writer-init",
+      "symbol": "_ZN5arrow7dataset8internal13DatasetWriter6FinishEv",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "priorNoCapturedRefRows": 0,
+      "source": "cpp/src/arrow/dataset/dataset_writer.cc"
+    },
+    {
+      "group": "dataset-writer-init",
+      "symbol": "_ZN5arrow7dataset8internal13DatasetWriter16WriteRecordBatchENSt3__210shared_ptrINS_11RecordBatchEEERKNS3_12basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEESE_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "priorNoCapturedRefRows": 0,
+      "source": "cpp/src/arrow/dataset/dataset_writer.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py15NdarrayToTensorEPNS_10MemoryPoolEP7_objectRKNSt3__26vectorINS5_12basic_stringIcNS5_11char_traitsIcEENS5_9allocatorIcEEEENSA_ISC_EEEEPNS5_10shared_ptrINS_6TensorEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/numpy_convert.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py15TensorToNdarrayERKNSt3__210shared_ptrINS_6TensorEEEP7_objectPS8_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/numpy_convert.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py25NdarraysToSparseCSRMatrixEPNS_10MemoryPoolEP7_objectS4_S4_RKNSt3__26vectorIxNS5_9allocatorIxEEEERKNS6_INS5_12basic_stringIcNS5_11char_traitsIcEENS7_IcEEEENS7_ISG_EEEEPNS5_10shared_ptrINS_16SparseTensorImplINS_14SparseCSRIndexEEEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/numpy_convert.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py23TensorToSparseCSRMatrixERKNSt3__210shared_ptrINS_6TensorEEEPNS2_INS_16SparseTensorImplINS_14SparseCSRIndexEEEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/numpy_convert.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py24SparseCSRMatrixToNdarrayERKNSt3__210shared_ptrINS_16SparseTensorImplINS_14SparseCSRIndexEEEEEP7_objectPSA_SB_SB_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/numpy_convert.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py25NdarraysToSparseCSCMatrixEPNS_10MemoryPoolEP7_objectS4_S4_RKNSt3__26vectorIxNS5_9allocatorIxEEEERKNS6_INS5_12basic_stringIcNS5_11char_traitsIcEENS7_IcEEEENS7_ISG_EEEEPNS5_10shared_ptrINS_16SparseTensorImplINS_14SparseCSCIndexEEEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/numpy_convert.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py23TensorToSparseCSCMatrixERKNSt3__210shared_ptrINS_6TensorEEEPNS2_INS_16SparseTensorImplINS_14SparseCSCIndexEEEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/numpy_convert.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py24SparseCSCMatrixToNdarrayERKNSt3__210shared_ptrINS_16SparseTensorImplINS_14SparseCSCIndexEEEEEP7_objectPSA_SB_SB_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/numpy_convert.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py25NdarraysToSparseCOOTensorEPNS_10MemoryPoolEP7_objectS4_RKNSt3__26vectorIxNS5_9allocatorIxEEEERKNS6_INS5_12basic_stringIcNS5_11char_traitsIcEENS7_IcEEEENS7_ISG_EEEEPNS5_10shared_ptrINS_16SparseTensorImplINS_14SparseCOOIndexEEEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          3
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/numpy_convert.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py23TensorToSparseCOOTensorERKNSt3__210shared_ptrINS_6TensorEEEPNS2_INS_16SparseTensorImplINS_14SparseCOOIndexEEEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/numpy_convert.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py24SparseCOOTensorToNdarrayERKNSt3__210shared_ptrINS_16SparseTensorImplINS_14SparseCOOIndexEEEEEP7_objectPSA_SB_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          3
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/numpy_convert.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py23TensorToSparseCSFTensorERKNSt3__210shared_ptrINS_6TensorEEEPNS2_INS_16SparseTensorImplINS_14SparseCSFIndexEEEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/numpy_convert.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py24SparseCSFTensorToNdarrayERKNSt3__210shared_ptrINS_16SparseTensorImplINS_14SparseCSFIndexEEEEEP7_objectPSA_SB_SB_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/numpy_convert.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py25NdarraysToSparseCSFTensorEPNS_10MemoryPoolEP7_objectS4_S4_RKNSt3__26vectorIxNS5_9allocatorIxEEEESB_RKNS6_INS5_12basic_stringIcNS5_11char_traitsIcEENS7_IcEEEENS7_ISG_EEEEPNS5_10shared_ptrINS_16SparseTensorImplINS_14SparseCSFIndexEEEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/numpy_convert.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py15PyHalf_FromHalfEt",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/helpers.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py8internal18IsThreadingEnabledEv",
+      "wire": [
+        [],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/helpers.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py17NumPyDtypeToArrowEP7_object",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/numpy_convert.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py8internal16IsModuleImportedERKNSt3__212basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/helpers.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py8internal20InitPandasStaticDataEv",
+      "wire": [
+        [],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          3
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "python/pyarrow/src/arrow/python/helpers.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py8internal18PandasObjectIsNullEP7_object",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          53
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "python/pyarrow/src/arrow/python/helpers.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py8internal12InvalidValueEP7_objectRKNSt3__212basic_stringIcNS4_11char_traitsIcEENS4_9allocatorIcEEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          19
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "python/pyarrow/src/arrow/python/helpers.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py14PyFloat_AsHalfEP7_objectPt",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/helpers.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py8internal26IntegerScalarToFloat32SafeEP7_objectPf",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/helpers.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py8internal25IntegerScalarToDoubleSafeEP7_objectPd",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/helpers.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py8internal17IsPandasTimedeltaEP7_object",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/helpers.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py26NumPyScalarToArrowDataTypeEP7_object",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/numpy_convert.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py8internal17IsPandasTimestampEP7_object",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/helpers.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py8internal22PyObject_StdStringReprEP7_object",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          8
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/helpers.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py8internal26BorrowPandasDataOffsetTypeEv",
+      "wire": [
+        [],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "python/pyarrow/src/arrow/python/helpers.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py8internal19DecimalFromPyObjectEP7_objectRKNS_11DecimalTypeEPNS_9Decimal32E",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/decimal.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py8internal19DecimalFromPyObjectEP7_objectRKNS_11DecimalTypeEPNS_9Decimal64E",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/decimal.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py8internal19DecimalFromPyObjectEP7_objectRKNS_11DecimalTypeEPNS_10Decimal128E",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/decimal.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py8internal19DecimalFromPyObjectEP7_objectRKNS_11DecimalTypeEPNS_10Decimal256E",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/decimal.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py8internal11InvalidTypeEP7_objectRKNSt3__212basic_stringIcNS4_11char_traitsIcEENS4_9allocatorIcEEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          11
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/helpers.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py8internal21PyObject_StdStringStrEP7_objectPNSt3__212basic_stringIcNS4_11char_traitsIcEENS4_9allocatorIcEEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/helpers.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py8internal12ImportModuleERKNSt3__212basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEPNS0_8OwnedRefE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          9
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 3,
+      "source": "python/pyarrow/src/arrow/python/helpers.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py8internal16ImportFromModuleEP7_objectRKNSt3__212basic_stringIcNS4_11char_traitsIcEENS4_9allocatorIcEEEEPNS0_8OwnedRefE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          12
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 3,
+      "source": "python/pyarrow/src/arrow/python/helpers.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py8internal15DecimalMetadataC1Eii",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/decimal.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py8internal17ImportDecimalTypeEPNS0_8OwnedRefE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/decimal.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py17NumPyDtypeToArrowEP14_PyArray_Descr",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/numpy_convert.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py8internal15DecimalMetadata6UpdateEP7_object",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/decimal.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py8internal21PyUnicode_AsStdStringEP7_objectPNSt3__212basic_stringIcNS4_11char_traitsIcEENS4_9allocatorIcEEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          6
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 2,
+      "source": "python/pyarrow/src/arrow/python/helpers.cc"
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py8internal19PyBytes_AsStdStringEP7_object",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/helpers.cc"
     }
   ],
   "evidence": {
-    "scope": "108 finite independently measured compile-only stock provider roles; 184 distinct expected owner identities, 178 prior CODE function-index and six other-only. No complete closure, link, guest or Site.",
+    "scope": "113 finite actual compile-only provider roles; 232 distinct prior strong owner identities (226 prior CODE function-index, six other-only), eight separate actual weak typed CODE candidates. Strong-only Python-helper target HOLD; no full link, guest or Site.",
     "fullLink": false,
     "guest": false,
     "site": false,
@@ -4776,6 +5867,32 @@
         "codeIndexNames": 16,
         "otherOnlyNames": 4,
         "dependencyCount": 5335
+      }
+    },
+    "writerPythonHelperExpansion": {
+      "datasetWriterInit": {
+        "objectBytes": 208244,
+        "dependencies": 1512,
+        "priorRoleSymbolRows": 6,
+        "distinctStrongNames": 5,
+        "codeFunctionIndexRows": 5,
+        "codeIndexRelocations": 16,
+        "legacyNoCapturedRefRows": 1
+      },
+      "pythonHelperResidual": {
+        "objectBytes": 169652,
+        "dependencies": 2574,
+        "priorRoleSymbolRows": 60,
+        "distinctNames": 51,
+        "strongRows": 52,
+        "strongNames": 43,
+        "strongCodeIndexRelocations": 167,
+        "weakRows": 8,
+        "weakNames": 8,
+        "weakCodeIndexRelocations": 23,
+        "strongOnlyTargetGO": false,
+        "actualWeakFlags": 5,
+        "strictLink": false
       }
     }
   },
@@ -4960,6 +6077,296 @@
       ],
       "flags": 4,
       "scope": "previous actual measured internal callable exact typed definition"
+    }
+  ],
+  "measuredWeakCandidates": [
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py8internal14CIntFromPythonIaEENS_6StatusEP7_objectPT_RKNSt3__212basic_stringIcNS8_11char_traitsIcEENS8_9allocatorIcEEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "python/pyarrow/src/arrow/python/helpers.cc",
+      "actualFlags": 5,
+      "physicalCodeIndex": 82,
+      "comdat": [
+        [
+          "_ZN5arrow2py8internal14CIntFromPythonIaEENS_6StatusEP7_objectPT_RKNSt3__212basic_stringIcNS8_11char_traitsIcEENS8_9allocatorIcEEEE",
+          0,
+          [
+            [
+              1,
+              82
+            ]
+          ]
+        ]
+      ],
+      "scope": "Exact weak typed CODE candidate; not strong target GO or linker selection."
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py8internal14CIntFromPythonIhEENS_6StatusEP7_objectPT_RKNSt3__212basic_stringIcNS8_11char_traitsIcEENS8_9allocatorIcEEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "python/pyarrow/src/arrow/python/helpers.cc",
+      "actualFlags": 5,
+      "physicalCodeIndex": 93,
+      "comdat": [
+        [
+          "_ZN5arrow2py8internal14CIntFromPythonIhEENS_6StatusEP7_objectPT_RKNSt3__212basic_stringIcNS8_11char_traitsIcEENS8_9allocatorIcEEEE",
+          0,
+          [
+            [
+              1,
+              93
+            ]
+          ]
+        ]
+      ],
+      "scope": "Exact weak typed CODE candidate; not strong target GO or linker selection."
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py8internal14CIntFromPythonIsEENS_6StatusEP7_objectPT_RKNSt3__212basic_stringIcNS8_11char_traitsIcEENS8_9allocatorIcEEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "python/pyarrow/src/arrow/python/helpers.cc",
+      "actualFlags": 5,
+      "physicalCodeIndex": 90,
+      "comdat": [
+        [
+          "_ZN5arrow2py8internal14CIntFromPythonIsEENS_6StatusEP7_objectPT_RKNSt3__212basic_stringIcNS8_11char_traitsIcEENS8_9allocatorIcEEEE",
+          0,
+          [
+            [
+              1,
+              90
+            ]
+          ]
+        ]
+      ],
+      "scope": "Exact weak typed CODE candidate; not strong target GO or linker selection."
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py8internal14CIntFromPythonItEENS_6StatusEP7_objectPT_RKNSt3__212basic_stringIcNS8_11char_traitsIcEENS8_9allocatorIcEEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "python/pyarrow/src/arrow/python/helpers.cc",
+      "actualFlags": 5,
+      "physicalCodeIndex": 94,
+      "comdat": [
+        [
+          "_ZN5arrow2py8internal14CIntFromPythonItEENS_6StatusEP7_objectPT_RKNSt3__212basic_stringIcNS8_11char_traitsIcEENS8_9allocatorIcEEEE",
+          0,
+          [
+            [
+              1,
+              94
+            ]
+          ]
+        ]
+      ],
+      "scope": "Exact weak typed CODE candidate; not strong target GO or linker selection."
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py8internal14CIntFromPythonIiEENS_6StatusEP7_objectPT_RKNSt3__212basic_stringIcNS8_11char_traitsIcEENS8_9allocatorIcEEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          8
+        ]
+      ],
+      "source": "python/pyarrow/src/arrow/python/helpers.cc",
+      "actualFlags": 5,
+      "physicalCodeIndex": 91,
+      "comdat": [
+        [
+          "_ZN5arrow2py8internal14CIntFromPythonIiEENS_6StatusEP7_objectPT_RKNSt3__212basic_stringIcNS8_11char_traitsIcEENS8_9allocatorIcEEEE",
+          0,
+          [
+            [
+              1,
+              91
+            ]
+          ]
+        ]
+      ],
+      "scope": "Exact weak typed CODE candidate; not strong target GO or linker selection."
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py8internal14CIntFromPythonIjEENS_6StatusEP7_objectPT_RKNSt3__212basic_stringIcNS8_11char_traitsIcEENS8_9allocatorIcEEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "python/pyarrow/src/arrow/python/helpers.cc",
+      "actualFlags": 5,
+      "physicalCodeIndex": 95,
+      "comdat": [
+        [
+          "_ZN5arrow2py8internal14CIntFromPythonIjEENS_6StatusEP7_objectPT_RKNSt3__212basic_stringIcNS8_11char_traitsIcEENS8_9allocatorIcEEEE",
+          0,
+          [
+            [
+              1,
+              95
+            ]
+          ]
+        ]
+      ],
+      "scope": "Exact weak typed CODE candidate; not strong target GO or linker selection."
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py8internal14CIntFromPythonIxEENS_6StatusEP7_objectPT_RKNSt3__212basic_stringIcNS8_11char_traitsIcEENS8_9allocatorIcEEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          9
+        ]
+      ],
+      "source": "python/pyarrow/src/arrow/python/helpers.cc",
+      "actualFlags": 5,
+      "physicalCodeIndex": 92,
+      "comdat": [
+        [
+          "_ZN5arrow2py8internal14CIntFromPythonIxEENS_6StatusEP7_objectPT_RKNSt3__212basic_stringIcNS8_11char_traitsIcEENS8_9allocatorIcEEEE",
+          0,
+          [
+            [
+              1,
+              92
+            ]
+          ]
+        ]
+      ],
+      "scope": "Exact weak typed CODE candidate; not strong target GO or linker selection."
+    },
+    {
+      "group": "python-helper-residual",
+      "symbol": "_ZN5arrow2py8internal14CIntFromPythonIyEENS_6StatusEP7_objectPT_RKNSt3__212basic_stringIcNS8_11char_traitsIcEENS8_9allocatorIcEEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "python/pyarrow/src/arrow/python/helpers.cc",
+      "actualFlags": 5,
+      "physicalCodeIndex": 96,
+      "comdat": [
+        [
+          "_ZN5arrow2py8internal14CIntFromPythonIyEENS_6StatusEP7_objectPT_RKNSt3__212basic_stringIcNS8_11char_traitsIcEENS8_9allocatorIcEEEE",
+          0,
+          [
+            [
+              1,
+              96
+            ]
+          ]
+        ]
+      ],
+      "scope": "Exact weak typed CODE candidate; not strong target GO or linker selection."
     }
   ]
 }
