@@ -928,3 +928,56 @@ third-party source, raw object, private path, full link, COMDAT survival,
 Python import, original calculation, guest or Site is supplied. Local
 deterministic fixture results and existing archive CI remain separate
 from prior actual target evidence.
+
+### DuckDB function-cast and storage-statistics stock unity candidates (1.3.0)
+
+Two further genuine stock native unity wrappers were previously compiled
+for wasm32-wasip1, separately from the earlier scalar-operator candidate.
+The function-cast object measured 2,458,937 bytes, with 1,117 dependency
+entries, eleven warning lines and zero errors. The storage-statistics
+object measured 156,096 bytes, with 1,070 dependency entries, three warning
+lines and zero errors. Both prior actual objects were independently
+machine-decoded and independently verified after private saved version-zero
+readback. The actual strong definitions and physical CODE frames have the
+same Wasm wires as the measured prior caller symbols; this is not execution
+of the referred-to opcode, linker extraction or final survival.
+
+For function-cast, the included default_casts.cpp stock implementation
+supplied two exact HandleCastError definitions (two independent source
+definition signatures, not its separate call site). Three measured prior
+caller/name rows in the 36-role graph carried 105 CODE function-index
+relocations to those two names. All nineteen genuine wrapper include
+routes were verified in the actual dependency list. The same capture
+separately intersects six unique prior unclosed aggregate names,
+eight role occurrences and 118 CODE-index relocations, including the
+mandatory two; no additional individual caller is inferred.
+
+For storage-statistics, the included numeric_stats.cpp stock implementation
+supplied six exact strong NumericStats definitions (Min, Max, HasMinMax,
+CreateEmpty, SetMax and SetMin). Six measured prior caller/name rows in
+the 36-role graph carry 134 CODE function-index relocations, and all nine
+wrapper implementation dependencies were verified in the actual output.
+The same capture separately matched ten unique strong exact candidates,
+ten prior role occurrences and 162 prior CODE-index relocations, including
+the mandatory six; four additional BaseStatistics identities remain
+aggregate-only. These independently measured candidate matches are not
+a 38-role full union or a final link. The separate LogicalType serialization
+and BufferManager implementation owner HOLDs are not claimed as closed.
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run duckdb target_candidate.py -- plan-function-cast
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run duckdb target_candidate.py -- plan-storage-statistics
+```
+
+Each plan is metadata-only, and the corresponding explicit compile
+action selects its one genuine stock wrapper, not a separately compiled
+underlying implementation, overlay, or earlier group. The exact source
+stage and input roots, 47 include directories, partial SDK provenance,
+bounded offline Linux x86-64 compiler-host policy and wasm32-wasip1 target
+remain separate. See the DuckDB recipe README for explicit absolute
+operands and fresh private output directory. The unchanged original MIT
+notice and separate PostgresParser/libpg_query distribution HOLD remain
+applicable. No copied stock source, raw object, private input path,
+full link, import, SQL/original calculation result, guest or Site is
+supplied. Local deterministic fixtures and existing archive CI are
+separate from prior actual target evidence.

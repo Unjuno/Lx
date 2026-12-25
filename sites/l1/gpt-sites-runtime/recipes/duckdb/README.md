@@ -271,3 +271,65 @@ Only source paths, hash pins and independently measured typed metadata are
 published; no raw source, binary, private paths or unverified third-party
 license claims. The separate PostgresParser/libpg_query third-party
 distribution HOLD is unchanged.
+
+### Function-cast stock Unity candidate
+
+One genuine stock `ub_src_function_cast.cpp` role produced an actual 2,458,937-byte WASIp1 relocatable, with 1,117 dependency rows, 11 warning lines and zero errors. Exact source routing identifies `default_casts.cpp` as the included implementation for two HandleCastError definitions; its lexical source proof and actual strong Wasm wire/CODE evidence are distinct. Three prior measured caller/name rows carried 105 CODE function-index relocations. Six separate same-capture strong aggregate candidate names covered eight prior role occurrences and 118 CODE relocations, including the mandatory two. No additional caller identity or whole-link claim.
+
+```sh
+python3 -IB target_candidate.py plan-function-cast
+python3 -IB target_candidate.py compile-function-cast --stage /absolute/source-stage \
+  --sdk /absolute/wasi-sdk --cp-headers /absolute/python3.13-header-dir \
+  --pybind /absolute/pybind11-root --output /absolute/new-private-function-cast-output
+```
+
+The exact stock wrapper is the only selected compile role; the included implementation is not separately compiled. All 19 exact lexical wrapper routes and actual selected dependency paths are required. No overlay or previous group selected. Original MIT notice and prior third-party distribution HOLD unchanged. No raw object, source body, private path, full link, guest, or Site activation.
+
+## Storage statistics unity candidate
+
+One genuine listed stock native unity wrapper includes nine statistics
+implementation files. The selected numeric_stats.cpp implementation
+at wrapper line 11 has independently verified exact SHA-256 and Git
+identity, with six target method definitions at lines 395, 402, 377, 19,
+333 and 328 (Min, Max, HasMinMax, CreateEmpty, SetMax and SetMin).
+The underlying implementation is not separately listed and is not compiled
+as another native role. All nine stock implementation routes were observed
+in the actual dependency file.
+
+A single actual WASIp1 relocatable object (156,096 bytes) compiled in
+10.530 seconds, with 1,070 dependency entries, 3 warning lines and no
+errors. Independent current typed decoding found six unique strong
+definitions (flags 4) with exact Wasm function wires and physical CODE
+frames. Six actual prior caller/name rows in the 36-role graph from the
+scalar-operator unity had 134 CODE function-index relocations (Min 51,
+Max 49, HasMinMax 13, CreateEmpty 7, SetMax 7, SetMin 7).
+
+The same machine capture was separately joined against all 872 prior
+unclosed CODE aggregate names (88,472 prior index relocations); 10
+exact unique strong candidates cover 10 prior role occurrences and 162
+prior index relocations, **including the six mandatory names**.
+Four additional BaseStatistics names are machine-only aggregate candidates,
+not extra measured individual caller identities or source definition claims.
+This is not a 38-role union, full link, transitive closure or runtime
+result. The separate LogicalType Serialize/Deserialize lexical route
+remains unresolved (two names, 12 prior references); no serialization
+wrapper is compiled in this action.
+
+```sh
+python3 -IB target_candidate.py plan-storage-statistics
+python3 -IB target_candidate.py compile-storage-statistics --stage /absolute/source-stage \
+  --sdk /absolute/wasi-sdk --cp-headers /absolute/python3.13-header-dir \
+  --pybind /absolute/pybind11-root --output /absolute/new-private-storage-statistics-output
+```
+
+The stock-only action retains the fixed CXX11 WASIp1 candidate compiler
+profile and 47 include directories on a Linux x86-64 build host. It checks
+the exact selected wrapper and included numeric_stats.cpp source identities,
+nine lexical include routes and nine actual dependency paths. It does not
+compile underlying implementations separately, apply an overlay, compile
+earlier groups or produce a complete GPT Sites runtime module.
+Only source path, hash and independently measured typed metadata are
+published. No raw source or object, private paths or unverified third-party
+license claims. The separate PostgresParser/libpg_query third-party
+distribution HOLD is unchanged; no complete link/import/original SQL
+result/guest/Site execution is claimed.
