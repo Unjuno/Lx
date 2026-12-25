@@ -2,6 +2,10 @@
 
 This source builds portable JavaScript and static WASIp1 modules for the **existing** LX GPT Site. It does not start a Linux execution service, register a new Site, change the main repository root Worker, run any example, or configure CI. Node is only the build host. The output serves the stock L1 /mcp Worker, not a native Python HTTP path.
 
+## Portable source and compile-only recipes
+
+For current WASIp1 migration candidates, see the [portable recipes and local verification guide](recipes/README.md). These host-side entrypoints check pinned inputs and selected source or compile-only roles; they do not replace the existing runtime material contract below, activate the candidates, or certify an original scientific guest calculation.
+
 ## Exact scope
 
 Repository placement: add this subtree at a reviewed `Unjuno/Lx` main base `09fb44b8013d8cf6c82deb50623f266380ea66e2`. The official source inputs come from the separately held v71 source `685e18134ccd34147fe5642e724baf42fcde4b73`; they do not pretend to be the current GitHub root Worker. `source-v71/` preserves canonical source inputs and build-order witnesses. Do not run its legacy packaging scripts as a data-acquisition substitute. The unneeded historical legacy migration source is not shipped. The provenance pin is retained, and the three safe source-only normalization seams are verified against the same canonical unstamped old entry. The new composer builds one unstamped entry directly from that source and verifies reversal to the original and the earlier exact five-profile composition. The six-profile entry is initially off, keeps old plot/default and legacy numerical routes, and has no bound Image owner verification hook.

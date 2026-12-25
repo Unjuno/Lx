@@ -1,0 +1,340 @@
+{
+  "schema": "lx.arrow20.wasip1-source-profile/v1",
+  "upstream": "Apache Arrow 20.0.0",
+  "scope": "LX source-only WASIp1 changes to the specified Apache Arrow 20.0.0 source roles. Eight exact resulting role files, 34 sequential transformations. Original source opening license headers remain unchanged. The patch itself is prominently marked as modified; no complete upstream source or generated object included.",
+  "roles": [
+    {
+      "path": "integrated/cpp/src/arrow/util/io_util.h",
+      "input": "source/cpp/src/arrow/util/io_util.h",
+      "old": [
+        13709,
+        "53a5530a1d322949983dac36a06f8296525de09d3619c7ba6f4a937ea162f44e",
+        "892641d4bc52f61e5aa88b48f7d6651862747c4a"
+      ],
+      "new": [
+        14199,
+        "488150edf2af853fff57bf9c5a7c43c90ffd979481b9ee678fbbabb65f2a6b55",
+        "ff91cfed6963a3c7f9b95798e7abdf1314d6ca83"
+      ],
+      "operations": [
+        {
+          "offset": 816,
+          "oldSize": 54,
+          "oldSHA256": "f269ed38987cc185e4e65c0bd57b68276b030d4fe8e44c68d4674a19ea96160b",
+          "replacement": "#if defined(__wasi__)\n#  include \"arrow/util/config.h\"\n#endif\n#if defined(__wasi__) && !defined(ARROW_ENABLE_THREADING)\n#  define ARROW_LX_WASIP1_NO_ASYNC_SIGNALS 1\n#else\n#  define ARROW_LX_WASIP1_NO_ASYNC_SIGNALS 0\n#endif\n\n#if !defined(_WIN32) && !ARROW_LX_WASIP1_NO_ASYNC_SIGNALS\n#  define ARROW_HAVE_SIGACTION 1\n#endif"
+        },
+        {
+          "offset": 10248,
+          "oldSize": 34,
+          "oldSHA256": "e747c837e2efde2e742fb0554454ca06beec95e58740f3d1c393ab5dcdcf4edd",
+          "replacement": "#if !ARROW_LX_WASIP1_NO_ASYNC_SIGNALS\nclass ARROW_EXPORT SignalHandler {"
+        },
+        {
+          "offset": 11378,
+          "oldSize": 73,
+          "oldSHA256": "f45e4e1d2090100b1f9f7562e2eb65df9cdc0488058ec6d15aa293d149475ff6",
+          "replacement": "void ReinstateSignalHandler(int signum, SignalHandler::Callback handler);\n#endif  // !ARROW_LX_WASIP1_NO_ASYNC_SIGNALS\n\n/// Explicit capability of the single-machine WASIp1 profile, not generic POSIX support.\nARROW_EXPORT\nbool IsWasiAsyncSignalUnsupported();"
+        }
+      ]
+    },
+    {
+      "path": "integrated/cpp/src/arrow/util/io_util.cc",
+      "input": "source/cpp/src/arrow/util/io_util.cc",
+      "old": [
+        66735,
+        "fd797c396250b7b4c7c97ac28d5cfe18f83ee18f7a8f71e86b1e4b3af907af0b",
+        "18d7de64a0efdc88f03c9b8bb2ebab2030ba72ab"
+      ],
+      "new": [
+        67184,
+        "822ae6cb1737d696f9e54b05518ff0ad1ae6b5515aa4f5676134af2605dc5074",
+        "a5645063147797ab98fb859495a4b1d0979745bb"
+      ],
+      "operations": [
+        {
+          "offset": 1691,
+          "oldSize": 19,
+          "oldSHA256": "4af433bbdc99a3480b3fcab582105f71c7e887ffce94fdd1e8e20575ec12cdc5",
+          "replacement": "#if defined(__wasi__)\n#  include \"arrow/util/config.h\"\n#endif\n#if !defined(__wasi__) || defined(ARROW_ENABLE_THREADING)\n#  include <signal.h>\n#endif"
+        },
+        {
+          "offset": 57572,
+          "oldSize": 81,
+          "oldSHA256": "88b2b24beea919221bf4ddabda2c5815bc1cecfa3f27ddb1da499851b02a1a65",
+          "replacement": "#if !ARROW_LX_WASIP1_NO_ASYNC_SIGNALS\nSignalHandler::SignalHandler() : SignalHandler(static_cast<Callback>(nullptr)) {}"
+        },
+        {
+          "offset": 59679,
+          "oldSize": 59,
+          "oldSHA256": "da0078f41623bec4cce113fe027a999a962f52890314b1a752eb3e11f05d4e99",
+          "replacement": "#endif  // !ARROW_LX_WASIP1_NO_ASYNC_SIGNALS\n\nbool IsWasiAsyncSignalUnsupported() {\n  return ARROW_LX_WASIP1_NO_ASYNC_SIGNALS != 0;\n}\n\nStatus SendSignal(int signum) {\n#if ARROW_LX_WASIP1_NO_ASYNC_SIGNALS\n  return Status::NotImplemented(\"Asynchronous signals unavailable in WASIp1 no-thread profile\");\n#else\n  if (raise(signum) == 0) {"
+        },
+        {
+          "offset": 60134,
+          "oldSize": 88,
+          "oldSHA256": "ab676e404dda85ff9b3492508947968c8a1ea4df9510c7fd3909b003b33a6b5c",
+          "replacement": "  return IOErrorFromErrno(errno, \"Failed to raise signal\");\n#endif\n}\n\nStatus SendSignalToThread"
+        }
+      ]
+    },
+    {
+      "path": "integrated/cpp/src/arrow/util/cancel.cc",
+      "input": "source/cpp/src/arrow/util/cancel.cc",
+      "old": [
+        9637,
+        "0f8dfb6d92203cb9d3642593dfa51213c242da6da1dc7805640c12474ba689f1",
+        "242852f46b73c3a1d3291c167eb644142ba7ff86"
+      ],
+      "new": [
+        10567,
+        "4e37825235f581b0a3721994bc951b6d49a2a0c04c54fa2fe0a8ba3d5311fbec",
+        "6d5cb7e5ae9968508032c866eb1438df90b0643b"
+      ],
+      "operations": [
+        {
+          "offset": 888,
+          "oldSize": 17,
+          "oldSHA256": "b80a18d0edf49a1f86fb288a67e1881ec68c48a7c8812342a9d49c9d72202c1a",
+          "replacement": "#if defined(__wasi__)\n#  include \"arrow/util/config.h\"\n#endif\n#if !defined(__wasi__) || defined(ARROW_ENABLE_THREADING)\n#  include <thread>\n#endif"
+        },
+        {
+          "offset": 1081,
+          "oldSize": 39,
+          "oldSHA256": "2f7b5da92c4468f8291734e0b725cbad71c4ade456a5521cc47221249de2b8d1",
+          "replacement": "#if !defined(__wasi__) || defined(ARROW_ENABLE_THREADING)\n#  include \"arrow/util/atfork_internal.h\"\n#endif"
+        },
+        {
+          "offset": 1432,
+          "oldSize": 161,
+          "oldSHA256": "06bf0f3ef5123bbed18d9f88cfc49fd17c20ea6fe7af04058b3b53022c69e786",
+          "replacement": "#if !ARROW_LX_WASIP1_NO_ASYNC_SIGNALS\nusing internal::AtForkHandler;\nusing internal::ReinstateSignalHandler;\nusing internal::SelfPipe;\nusing internal::SetSignalHandler;\nusing internal::SignalHandler;\n#endif"
+        },
+        {
+          "offset": 3188,
+          "oldSize": 92,
+          "oldSHA256": "bf57b8e9aeefdf56f8289100457c9c89e1ed022647be735ada693a18e910e6fd",
+          "replacement": "#if !ARROW_LX_WASIP1_NO_ASYNC_SIGNALS\nnamespace {\n\nstruct SignalStopState : public std::enable_shared_from_this<SignalStopState> {"
+        },
+        {
+          "offset": 9855,
+          "oldSize": 60,
+          "oldSHA256": "724fb1bb8b66d1ee7a019dee4e255d2eab58b5e40bc02807feed88b15d119ad4",
+          "replacement": "  stop_state->UnregisterHandlers();\n}\n#else\nResult<StopSource*> SetSignalStopSource() {\n  return Status::NotImplemented(\"Asynchronous signal stop source unavailable in WASIp1 no-thread profile\");\n}\n\nvoid ResetSignalStopSource() {\n  ARROW_CHECK(false) << \"No asynchronous signal stop source can be set up in this profile\";\n}\n\nStatus RegisterCancellingSignalHandler(const std::vector<int>& signals) {\n  return Status::NotImplemented(\"Asynchronous signal handling unavailable in WASIp1 no-thread profile\");\n}\n\nvoid UnregisterCancellingSignalHandler() {\n  ARROW_CHECK(false) << \"No asynchronous signal handler can be registered in this profile\";\n}\n#endif  // !ARROW_LX_WASIP1_NO_ASYNC_SIGNALS\n\n}  // namespace arrow"
+        }
+      ]
+    },
+    {
+      "path": "integrated/cpp/src/arrow/util/debug.cc",
+      "input": "source/cpp/src/arrow/util/debug.cc",
+      "old": [
+        1053,
+        "eb2037c8e115921508f4c396368caa201130f43489e98333b18b7538a2be997d",
+        "26b0fb744cfbf9ba7683ae05fa9a39468714c40a"
+      ],
+      "new": [
+        1342,
+        "9dd61e2259e79dc9c604115442bc9d91f2f6cc3f241f9b83983705043e11b990",
+        "7784dca7c31e928893d24784fb5207c70bb30801"
+      ],
+      "operations": [
+        {
+          "offset": 833,
+          "oldSize": 95,
+          "oldSHA256": "c4295bca310f4cd127350eada72df7c99ac5627cda797596752910fe08186162",
+          "replacement": "#if defined(__wasi__)\n#  include \"arrow/util/config.h\"\n#endif\n#if !defined(__wasi__) || defined(ARROW_ENABLE_THREADING)\n#  include <csignal>\n#endif\n#include <cstdlib>\n\n#if !defined(__wasi__) || defined(ARROW_ENABLE_THREADING)\n#  include \"arrow/vendored/portable-snippets/debug-trap.h\"\n#endif"
+        },
+        {
+          "offset": 1166,
+          "oldSize": 34,
+          "oldSHA256": "f160267b0d1f3a092914c3a457f5033b69c5d94396a37dcff9cec98991168461",
+          "replacement": "void DebugTrap() {\n#if defined(__wasi__) && !defined(ARROW_ENABLE_THREADING)\n  __builtin_trap();\n#else\n  psnip_trap();\n#endif\n}"
+        }
+      ]
+    },
+    {
+      "path": "integrated/python/pyarrow/includes/libarrow.pxd",
+      "input": "source/python/pyarrow/includes/libarrow.pxd",
+      "old": [
+        118916,
+        "f64299a5918c23abdfdc759cba9dd426fd27c60f4158464181f63d0c61817fda",
+        "bb1135204f3f20120aecca6e2c6df0f99ea314c4"
+      ],
+      "new": [
+        118958,
+        "c45fd7dbe537aad4014e31ab1a1313f503f1e10a0bc453b9e8144e7db7842e28",
+        "ea1ade6545cf7fe7d089e944f54b7b18eda847c8"
+      ],
+      "operations": [
+        {
+          "offset": 112781,
+          "oldSize": 41,
+          "oldSHA256": "cca22b7723e2f9d216e1bcb6fc1632c9e319107c1379aba4063769c02ba3036c",
+          "replacement": "    int SignalFromStatus(CStatus status)\n    c_bool IsWasiAsyncSignalUnsupported()\n"
+        }
+      ]
+    },
+    {
+      "path": "integrated/python/pyarrow/error.pxi",
+      "input": "source/python/pyarrow/error.pxi",
+      "old": [
+        8909,
+        "5a3efe34651f76f944c00c1df136bf26a442f0850e5299bf3e6a6f8b3085bdf6",
+        "cbe25522e8d7ecbb8e0b7e5e024b9c22c56e6e9b"
+      ],
+      "new": [
+        9452,
+        "89f07efc9e61187777a7f750fe049930191ae1291a0b1b832f7c6938a46b6653",
+        "7df206f21758889903053872db28e39252ec9a21"
+      ],
+      "operations": [
+        {
+          "offset": 1065,
+          "oldSize": 30,
+          "oldSHA256": "79da186889c30f3ec89f7a401daa3825bb2fe8229494746a68744c9f5e114b83",
+          "replacement": "if not IsWasiAsyncSignalUnsupported():\n    import signal\nimport threading"
+        },
+        {
+          "offset": 4835,
+          "oldSize": 42,
+          "oldSHA256": "71b5f4ada9fe431866f95e431ef5d06130fcc11716205acff8b787400df037f6",
+          "replacement": "cdef c_bool signal_handlers_enabled = not IsWasiAsyncSignalUnsupported()"
+        },
+        {
+          "offset": 5484,
+          "oldSize": 71,
+          "oldSHA256": "f4156eddef0a88e06a0a864b946324a2cfb9ee99d8165e05860cfbb93323e8fd",
+          "replacement": "    global signal_handlers_enabled\n    if enable and IsWasiAsyncSignalUnsupported():\n        raise ArrowNotImplementedError(\n            \"Asynchronous signal handlers unavailable in WASIp1 no-thread profile\")\n    signal_handlers_enabled = enable"
+        },
+        {
+          "offset": 6127,
+          "oldSize": 84,
+          "oldSHA256": "fdcf8123a06d04074e3f18cc757f72f0b2d766327bd40f1da23532403a4bae42",
+          "replacement": "    def __cinit__(self):\n        self._enabled = False\n        if IsWasiAsyncSignalUnsupported():\n            self._stop_token = StopToken()\n            return\n\n        self._init_signals()"
+        },
+        {
+          "offset": 7700,
+          "oldSize": 78,
+          "oldSHA256": "429c81f527bf0221c6d5a5b459a5f592cfcaad5ea0c5d89fcdede6d6f207b649",
+          "replacement": "    def __exit__(self, exc_type, exc_value, exc_tb):\n        if IsWasiAsyncSignalUnsupported():\n            if exc_value is None:\n                check_status(self._stop_token.stop_token.Poll())\n            return\n        if self._enabled:"
+        },
+        {
+          "offset": 851,
+          "oldSize": 46,
+          "oldSHA256": "9b80902ac66e45aad92c6ddfb5e8c981eafb50347b5f77f6c108667d9da33c6e",
+          "replacement": "from pyarrow.includes.libarrow cimport CStatus, IsWasiAsyncSignalUnsupported"
+        }
+      ]
+    },
+    {
+      "path": "ordinary/cpp/src/arrow/util/io_util.cc",
+      "input": "integrated/cpp/src/arrow/util/io_util.cc",
+      "old": [
+        67184,
+        "822ae6cb1737d696f9e54b05518ff0ad1ae6b5515aa4f5676134af2605dc5074",
+        "a5645063147797ab98fb859495a4b1d0979745bb"
+      ],
+      "new": [
+        68224,
+        "28afd983d8aa8f160e83e4093eda54204ecf114627fb996bee52aa9e5bad327e",
+        "6caf698223189eb0abc3789fff8bde7c4a574c64"
+      ],
+      "operations": [
+        {
+          "offset": 2272,
+          "oldSize": 45,
+          "oldSHA256": "a62c5a0c44869c552037461d9aa0f84d618cdff403d88a01acbff0ea18bc7035",
+          "replacement": "#  if !defined(__wasi__) || defined(ARROW_ENABLE_THREADING)\n#    include <sys/mman.h>\n#  endif\n#  include <unistd.h>"
+        },
+        {
+          "offset": 34723,
+          "oldSize": 38,
+          "oldSHA256": "070461a74535b277a8d48c7eb1e350392f1abccfca9477d9c78053f9839f20ba",
+          "replacement": "Result<Pipe> CreatePipe() {\n#if defined(__wasi__) && !defined(ARROW_ENABLE_THREADING)\n  return Status::NotImplemented(\"OS pipes unavailable in WASIp1 no-thread profile\");\n#else\n  bool ok;"
+        },
+        {
+          "offset": 35782,
+          "oldSize": 57,
+          "oldSHA256": "9330245b33f93d651c67a347b49d96ed36c3f9eebf404393a9764d34a62a5e18",
+          "replacement": "  return pipe;\n#endif\n}\n\nStatus SetPipeFileDescriptorNonBlocking"
+        },
+        {
+          "offset": 36342,
+          "oldSize": 46,
+          "oldSHA256": "464e0732578d8818e2f259e7966b565f3e3334afdad2eab856a49fcf8a71d42b",
+          "replacement": "#if !defined(__wasi__) || defined(ARROW_ENABLE_THREADING)\nnamespace {\n\n#ifdef WIN32\n#  define PIPE_WRITE"
+        },
+        {
+          "offset": 40952,
+          "oldSize": 49,
+          "oldSHA256": "0e0fe32ef46ab7b1550983232738ee1bc0d09f8204151f945ec2e8be0555514a",
+          "replacement": "  return ptr;\n}\n#else\nResult<std::shared_ptr<SelfPipe>> SelfPipe::Make(bool signal_safe) {\n  return Status::NotImplemented(\"OS self-pipe unavailable in WASIp1 no-thread profile\");\n}\n#endif\n\nSelfPipe::~SelfPipe() = default;"
+        },
+        {
+          "offset": 42034,
+          "oldSize": 72,
+          "oldSHA256": "7792086201b78232566c3c46f93148448e9aa4e8a166b1fb97fc127374bff504",
+          "replacement": "  // should only be called with writable files\n#if defined(__wasi__) && !defined(ARROW_ENABLE_THREADING)\n  return Status::NotImplemented(\"True file-backed memory remapping unavailable in WASIp1 no-thread profile\");\n#else\n  *new_addr = MAP_FAILED;"
+        },
+        {
+          "offset": 44091,
+          "oldSize": 37,
+          "oldSHA256": "60c90eb2aee1f045f968fabe249adc70f57457f36b015016a51211e62c85de83",
+          "replacement": "#endif\n#endif\n}\n\nStatus MemoryAdviseWillNeed"
+        },
+        {
+          "offset": 61498,
+          "oldSize": 32,
+          "oldSHA256": "744091000ddc1f3c454e831d2599be0b43f34b99c35cee3974be3363ab012218",
+          "replacement": "#if !defined(__wasi__) || defined(ARROW_ENABLE_THREADING)\nint64_t GetPid() {\n#ifdef _WIN32"
+        },
+        {
+          "offset": 61627,
+          "oldSize": 65,
+          "oldSHA256": "91deccc31173a296d636a8d3992a3797507d9a262681d93d65f28e0305dd4c8d",
+          "replacement": "  return getpid();\n#endif\n}\n#endif\n\nstd::mt19937_64 GetSeedGenerator() {"
+        },
+        {
+          "offset": 61763,
+          "oldSize": 109,
+          "oldSHA256": "2edd4a3417d17ef89bb3b97229c650b2e9e26c141642055d1f1123d0e1f721b3",
+          "replacement": "  // Make sure to mix in process id to minimize risks of clashes when parallel testing.\n#if defined(__wasi__) && !defined(ARROW_ENABLE_THREADING)\n  // WASIp1 has no real process identity. Use genuine random_device entropy without a fake PID.\n  std::random_device true_random;\n  std::mt19937_64 seed_gen(static_cast<uint64_t>(true_random()) ^\n                           (static_cast<uint64_t>(true_random()) << 32));\n#elif defined(ARROW_VALGRIND)"
+        }
+      ]
+    },
+    {
+      "path": "ordinary/cpp/src/arrow/io/file.cc",
+      "input": "source/cpp/src/arrow/io/file.cc",
+      "old": [
+        26280,
+        "218384b88f84d9691c32197d8307eb9e8a8b65c31ef08b3fda9a97f74c9653ec",
+        "9fda5b7fdc16eb5a01f3963d5f1bdc6c1865934b"
+      ],
+      "new": [
+        29061,
+        "26ef544c3cbf94d085a227bbd6ae10825e1a0c0a1857c987cb0c63febd79c6ed",
+        "63a2e8a6b625eb8b3fff8f177293a28abcee4e1d"
+      ],
+      "operations": [
+        {
+          "offset": 1053,
+          "oldSize": 66,
+          "oldSHA256": "4b9fc1f69ee446c92ab63dad82a58af7257f3e0556b549401a9ebe7ac1377c22",
+          "replacement": "#  include <fcntl.h>\n#  if defined(__wasi__)\n#    include \"arrow/util/config.h\"\n#  endif\n#  if !defined(__wasi__) || defined(ARROW_ENABLE_THREADING)\n#    include <sys/mman.h>\n#  endif\n#  include <unistd.h>"
+        },
+        {
+          "offset": 12402,
+          "oldSize": 64,
+          "oldSHA256": "220f2a34df0429240536ac54b55cef1812292a6369e57f1496543ccdfe6af08d",
+          "replacement": "// Implement MemoryMappedFile\n\n#if !defined(__wasi__) || defined(ARROW_ENABLE_THREADING)\nclass MemoryMappedFile::MemoryMap"
+        },
+        {
+          "offset": 26359,
+          "oldSize": 95,
+          "oldSHA256": "db4d7245f7ecff7604c3f0b8b9dff262ad36ec009cc42334a942efcb35229390",
+          "replacement": "int MemoryMappedFile::file_descriptor() const { return memory_map_->fd(); }\n#else\nnamespace {\nStatus UnsupportedFileMapping() {\n  return Status::NotImplemented(\"True file-backed MemoryMappedFile unavailable in WASIp1 no-thread profile\");\n}\n}  // namespace\n\nMemoryMappedFile::MemoryMappedFile() {\n  ARROW_CHECK(false) << \"MemoryMappedFile cannot be constructed in this profile\";\n}\nMemoryMappedFile::~MemoryMappedFile() = default;\n\nResult<std::shared_ptr<MemoryMappedFile>> MemoryMappedFile::Create(\n    const std::string& path, int64_t size) {\n  return UnsupportedFileMapping();\n}\nResult<std::shared_ptr<MemoryMappedFile>> MemoryMappedFile::Open(\n    const std::string& path, FileMode::type mode) {\n  return UnsupportedFileMapping();\n}\nResult<std::shared_ptr<MemoryMappedFile>> MemoryMappedFile::Open(\n    const std::string& path, FileMode::type mode, const int64_t offset,\n    const int64_t length) {\n  return UnsupportedFileMapping();\n}\nStatus MemoryMappedFile::Close() { return UnsupportedFileMapping(); }\nbool MemoryMappedFile::closed() const { return true; }\nResult<int64_t> MemoryMappedFile::Tell() const { return UnsupportedFileMapping(); }\nStatus MemoryMappedFile::Seek(int64_t position) { return UnsupportedFileMapping(); }\nResult<int64_t> MemoryMappedFile::Read(int64_t nbytes, void* out) {\n  return UnsupportedFileMapping();\n}\nResult<std::shared_ptr<Buffer>> MemoryMappedFile::Read(int64_t nbytes) {\n  return UnsupportedFileMapping();\n}\nResult<std::shared_ptr<Buffer>> MemoryMappedFile::ReadAt(int64_t position, int64_t nbytes) {\n  return UnsupportedFileMapping();\n}\nResult<int64_t> MemoryMappedFile::ReadAt(int64_t position, int64_t nbytes, void* out) {\n  return UnsupportedFileMapping();\n}\nFuture<std::shared_ptr<Buffer>> MemoryMappedFile::ReadAsync(\n    const IOContext&, int64_t position, int64_t nbytes) {\n  return Future<std::shared_ptr<Buffer>>::MakeFinished(ReadAt(position, nbytes));\n}\nStatus MemoryMappedFile::WillNeed(const std::vector<ReadRange>& ranges) {\n  return UnsupportedFileMapping();\n}\nbool MemoryMappedFile::supports_zero_copy() const { return false; }\nStatus MemoryMappedFile::Write(const void* data, int64_t nbytes) {\n  return UnsupportedFileMapping();\n}\nStatus MemoryMappedFile::Resize(int64_t new_size) { return UnsupportedFileMapping(); }\nStatus MemoryMappedFile::WriteAt(int64_t position, const void* data, int64_t nbytes) {\n  return UnsupportedFileMapping();\n}\nResult<int64_t> MemoryMappedFile::GetSize() { return UnsupportedFileMapping(); }\nint MemoryMappedFile::file_descriptor() const { return -1; }\nStatus MemoryMappedFile::WriteInternal(const void* data, int64_t nbytes) {\n  return UnsupportedFileMapping();\n}\n#endif\n\n}  // namespace io"
+        }
+      ]
+    }
+  ],
+  "license": "Apache-2.0 (upstream Apache Arrow source); complete fixed-tag license and notice provided alongside this patch."
+}

@@ -19,6 +19,17 @@ For an explicit package operation, first read its README, then invoke a named en
 python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run <recipe-id> <entrypoint.py> -- <package-arguments>
 ```
 
+The dispatcher starts the child in the selected recipe directory, not the
+directory from which you launched the dispatcher. Forwarded relative input
+or output paths are therefore interpreted relative to that recipe directory.
+Prefer absolute paths for operator-supplied inputs and fresh outputs. For example,
+after verifying the exact Arrow source tree:
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run arrow apply_profile.py -- \
+  --source /path/to/verified-arrow-source --out /path/to/fresh-arrow-profile
+```
+
 An operation requiring a source download, target toolchain, or private ABI input must be explicitly selected by the operator. A successful source-preflight or compile-only operation does not imply strict link, native runtime equivalence, original result, or deployment. The supplied public input pins and the package-specific output receipt remain distinct.
 
 ## Existing runtime boundary
