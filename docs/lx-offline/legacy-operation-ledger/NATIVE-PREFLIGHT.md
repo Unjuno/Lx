@@ -108,3 +108,24 @@ link, numerical solver results, or a hosted original case. The candidate stage
 does not overwrite the prior five representative objects. The new deterministic
 solver tests are local checks; the existing archive-readback workflow does not
 run them.
+
+
+### Arrow source-profile reproduction
+
+The [Arrow recipe](../../../sites/l1/gpt-sites-runtime/recipes/arrow/README.md)
+now includes a separate `apply_profile.py` source-only entrypoint. On the exact
+official Arrow 20.0.0 source tree, the locked eight profile roles and 34
+reversible substitutions produce the checked integrated and ordinary
+overlays, with upstream LICENSE/NOTICE and an explicit change record.
+From the checkout root, use absolute paths for forwarded operands when
+invoking the shared dispatcher:
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run arrow apply_profile.py -- \
+  --source /path/to/verified-arrow-source --out /path/to/fresh-arrow-profile
+```
+
+The profile does not recreate generated configuration headers or complete
+the target link, import, fixed L19 guest, distribution review, or Site
+activation. It is a source transformation, not a new target runtime.
+The local source-profile tests are separate from existing archive-readback CI.
