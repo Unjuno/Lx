@@ -606,3 +606,34 @@ Actual Rust staticlib build, executed build scripts, PyInit, Python registration
 strict final link, original L19 calculation, distribution and hosted Site
 activation remain unverified. No private graph, lock, source archive or compiled
 artifact is published.
+
+### Verify the measured Polars LZ4-patched graph
+
+The separate read-only verifier checks both exact 440-package private diagnostic
+locks, including the sole registry-to-local LZ4 identity/checksum change and
+439 unchanged records. It recognizes only the three actual LZ4 derivative
+unit roles, normalizing their package origins and source-role fields in memory
+for comparison with the unchanged stock graph verifier. The actual patched
+metadata graph remains distinct, with 248 units, 582 edges, 133 registry, five
+Git, 19 workspace and one derivative active package; 142 of the original 275
+candidate registry archives are inactive.
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run polars verify-lz4-patched-graph.py -- \
+  --graph /absolute/captured-patched-unit-graph.json \
+  --stock-lock /absolute/stock-diagnostic/Cargo.lock \
+  --patched-lock /absolute/patched-diagnostic/Cargo.lock \
+  --workspace /absolute/polars-workspace --cargo-home /absolute/cargo-home \
+  --derivative /absolute/lz4-wasip1-profile/crate
+```
+
+Use the actual absolute roots from the captured graph. The genuine portable
+CLI verified the existing captured relocated graph (258,431 bytes) and exact
+private diagnostic lock copies, returning the same stock comparison semantic
+pin. Separate independent receipt readback matched the actual CLI result and
+private lock metadata without rereading the graph or locks. The optional
+`--published-lock` was not used in this CLI; prior unchanged-published-lock
+evidence remains separate. No supplied graph or lock is rewritten. The 16
+local deterministic fixture tests, separate neutral derived projection and
+existing CI do not constitute native execution. No Cargo, Rustc, build scripts,
+strict link, guest or Site change is performed by this verifier.
