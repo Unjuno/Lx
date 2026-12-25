@@ -774,3 +774,44 @@ established and its distribution remains HOLD. Local deterministic
 fixtures and existing archive CI are separate from prior native evidence.
 No linked package, SQL execution, original L19 result, guest or Site is
 claimed.
+
+### DuckDB cast and buffer native unity candidates
+
+The two genuine stock common_operator and storage_buffer unity roles were
+independently measured as actual WASIp1 relocatable objects totaling 659,843
+bytes, with 1,651 dependency entries, nine warning lines and no errors.
+Three actual published wrapper include routes join cast operators, string
+conversion and buffer handle implementations to those two unity sources.
+The separate plan records six exact stock source/header identities by
+SHA-256 and Git.
+
+Twenty-three prior aggregate callable names matched exact unique strong
+definitions, Wasm wires and actual CODE frames in their expected owners.
+The earlier 29-role measured graph aggregate contained 50 role occurrences
+and 920 CODE function-index relocations for those names; it did not retain
+individual caller identities. Two different TryMultiply names, with 33
+older aggregate relocations, were excluded rather than inferred as matched
+providers. The actual same-capture typed follow-up found neither definition
+in these two objects and observed exact unresolved wires with 30 and four
+new CODE function-index relocations in common_operator. Those 34 new
+references remain distinct from the older 33; neither global absence nor
+final link selection is established.
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run duckdb target_candidate.py -- plan-cast-buffer
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run duckdb target_candidate.py -- \
+  compile-cast-buffer --stage /absolute/source-stage --sdk /absolute/wasi-sdk \
+  --cp-headers /absolute/python3.13-header-dir --pybind /absolute/pybind11-root \
+  --output /absolute/new-private-cast-buffer-output
+```
+
+The separate stock-only compile group verifies exact stage/source/input pins
+and the three exact lexical include routes in the stock wrappers. The
+existing 47 include roles, partial SDK provenance, candidate Python headers
+and bounded offline Linux x86-64 compiler-host policy apply; target output
+is wasm32-wasip1, not a Linux binary. No prior group or overlay is selected
+by this command. The original MIT notice remains unchanged and the
+PostgresParser/libpg_query distribution HOLD remains separate. No copied
+source, raw object, full link, runtime import, SQL execution, original L19
+result, guest or Site is supplied. Deterministic fixtures and existing
+archive CI are separate from the prior actual machine evidence.

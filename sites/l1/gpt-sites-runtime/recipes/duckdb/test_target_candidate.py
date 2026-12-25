@@ -110,6 +110,28 @@ class CandidateTests(unittest.TestCase):
         for p in (c.plan,c.plan_bindings,c.plan_binding_residuals,c.plan_binding_secondary,c.plan_engine_unity,c.plan_common_unity):
             self.assertTrue(set(r["roles"]).isdisjoint(p(l)["roles"]))
         self.assertFalse(r["native"]);self.assertFalse(r["link"]);self.assertFalse(r["guest"]);self.assertFalse(r["site"])
+    def test_cast_buffer_plan(self):
+        l=c.load_lock();r=c.plan_cast_buffer(l)
+        self.assertEqual(r["roles"],["duckdb_build/ub_src_common_operator.cpp","duckdb_build/ub_src_storage_buffer.cpp"])
+        a=r["priorMeasuredAggregateCodeFunctionIndexReferences"]
+        self.assertEqual(len({x["name"] for x in a}),23)
+        self.assertEqual(sum(x["priorRoleOccurrences"] for x in a),50)
+        self.assertEqual(sum(x["priorCodeFunctionIndexRelocations"] for x in a),920)
+        self.assertTrue(all("caller" not in x for x in a))
+        self.assertEqual(len(r["excludedMultiply"]),2)
+        self.assertEqual(sum(x["priorCodeFunctionIndexRelocations"] for x in r["excludedMultiply"]),33)
+        self.assertEqual([x["currentTwoRoleCodeIndexRelocations"] for x in r["excludedMultiply"]],[30,4])
+        self.assertTrue(all(x["currentTwoRoleDefined"] is False for x in r["excludedMultiply"]))
+        self.assertEqual(len(r["stockSourceRoutes"]),3)
+        for p in (c.plan,c.plan_bindings,c.plan_binding_residuals,c.plan_binding_secondary,c.plan_engine_unity,c.plan_common_unity,c.plan_binding_postgres):
+            self.assertTrue(set(r["roles"]).isdisjoint(p(l)["roles"]))
+        self.assertFalse(r["native"]);self.assertFalse(r["link"]);self.assertFalse(r["guest"]);self.assertFalse(r["site"])
+    def test_cast_buffer_include_fixture(self):
+        route={"include":"src/common/operator/x.cpp","line":2}
+        line=b'#include "src/common/operator/x.cpp"'
+        c.check_cast_buffer_include(b"// wrapper\n"+line+b"\n",route)
+        with self.assertRaises(ValueError):c.check_cast_buffer_include(line+b"\n",route)
+        with self.assertRaises(ValueError):c.check_cast_buffer_include(b"// wrapper\n"+line+b"\n"+line+b"\n",route)
     def test_common_exact_insertion_and_inverse(self):
         old=b"abcdef";expected=b"a1bcd2ef"
         spec={"oldPin":c.pin(old),"oldGit":c.git(old),"newPin":c.pin(expected),"newGit":c.git(expected),"spans":[[1,1,"1"],[4,4,"2"]]}

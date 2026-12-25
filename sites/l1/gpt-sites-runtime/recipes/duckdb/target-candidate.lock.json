@@ -1,5 +1,5 @@
 {
-  "schema": "lx.duckdb130.wasip1-compile-candidate/v6",
+  "schema": "lx.duckdb130.wasip1-compile-candidate/v7",
   "target": "wasm32-wasip1",
   "sourceStageReceipt": [
     951723,
@@ -7104,5 +7104,465 @@
     "link": false,
     "guest": false,
     "site": false
+  },
+  "castBufferRoles": [
+    {
+      "path": "duckdb_build/ub_src_common_operator.cpp",
+      "pin": [
+        153,
+        "9caa6664a279d93cb27be07a2de0571ea0eb5199e4675721091f6f5210d91e8f"
+      ],
+      "git": "672390f04c0c4413c4305ca910c531c676ecea23"
+    },
+    {
+      "path": "duckdb_build/ub_src_storage_buffer.cpp",
+      "pin": [
+        252,
+        "0efe11156ae233f73315b2fed74905c488eb20a40d412b37fd6beaf40a536f4f"
+      ],
+      "git": "1b839a7101227a19e6a690c58d10135e6e52ad0e"
+    }
+  ],
+  "castBufferAggregateCandidates": [
+    {
+      "name": "_ZN6duckdb7TryCast25UnimplementedErrorMessageENS_12PhysicalTypeES1_NS_12optional_ptrINS_14CastParametersELb1EEE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorState": "noDefinition",
+      "priorRoleOccurrences": 2,
+      "priorCodeFunctionIndexRelocations": 463,
+      "candidateOwner": "duckdb_build/ub_src_common_operator.cpp"
+    },
+    {
+      "name": "_ZN6duckdb12BufferHandleD1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorState": "noDefinition",
+      "priorRoleOccurrences": 9,
+      "priorCodeFunctionIndexRelocations": 78,
+      "candidateOwner": "duckdb_build/ub_src_storage_buffer.cpp"
+    },
+    {
+      "name": "_ZN6duckdb15ConvertToString9OperationINS_10uhugeint_tEEENSt3__212basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEET_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorState": "noDefinition",
+      "priorRoleOccurrences": 2,
+      "priorCodeFunctionIndexRelocations": 25,
+      "candidateOwner": "duckdb_build/ub_src_common_operator.cpp"
+    },
+    {
+      "name": "_ZN6duckdb15ConvertToString9OperationINS_8string_tEEENSt3__212basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEET_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorState": "noDefinition",
+      "priorRoleOccurrences": 2,
+      "priorCodeFunctionIndexRelocations": 25,
+      "candidateOwner": "duckdb_build/ub_src_common_operator.cpp"
+    },
+    {
+      "name": "_ZN6duckdb15ConvertToString9OperationINS_9hugeint_tEEENSt3__212basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEET_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorState": "noDefinition",
+      "priorRoleOccurrences": 2,
+      "priorCodeFunctionIndexRelocations": 25,
+      "candidateOwner": "duckdb_build/ub_src_common_operator.cpp"
+    },
+    {
+      "name": "_ZN6duckdb15ConvertToString9OperationIaEENSt3__212basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEET_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorState": "noDefinition",
+      "priorRoleOccurrences": 2,
+      "priorCodeFunctionIndexRelocations": 25,
+      "candidateOwner": "duckdb_build/ub_src_common_operator.cpp"
+    },
+    {
+      "name": "_ZN6duckdb15ConvertToString9OperationIbEENSt3__212basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEET_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorState": "noDefinition",
+      "priorRoleOccurrences": 2,
+      "priorCodeFunctionIndexRelocations": 25,
+      "candidateOwner": "duckdb_build/ub_src_common_operator.cpp"
+    },
+    {
+      "name": "_ZN6duckdb15ConvertToString9OperationIdEENSt3__212basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEET_",
+      "wire": [
+        [
+          127,
+          124
+        ],
+        []
+      ],
+      "priorState": "noDefinition",
+      "priorRoleOccurrences": 2,
+      "priorCodeFunctionIndexRelocations": 25,
+      "candidateOwner": "duckdb_build/ub_src_common_operator.cpp"
+    },
+    {
+      "name": "_ZN6duckdb15ConvertToString9OperationIfEENSt3__212basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEET_",
+      "wire": [
+        [
+          127,
+          125
+        ],
+        []
+      ],
+      "priorState": "noDefinition",
+      "priorRoleOccurrences": 2,
+      "priorCodeFunctionIndexRelocations": 25,
+      "candidateOwner": "duckdb_build/ub_src_common_operator.cpp"
+    },
+    {
+      "name": "_ZN6duckdb15ConvertToString9OperationIhEENSt3__212basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEET_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorState": "noDefinition",
+      "priorRoleOccurrences": 2,
+      "priorCodeFunctionIndexRelocations": 25,
+      "candidateOwner": "duckdb_build/ub_src_common_operator.cpp"
+    },
+    {
+      "name": "_ZN6duckdb15ConvertToString9OperationIiEENSt3__212basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEET_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorState": "noDefinition",
+      "priorRoleOccurrences": 2,
+      "priorCodeFunctionIndexRelocations": 25,
+      "candidateOwner": "duckdb_build/ub_src_common_operator.cpp"
+    },
+    {
+      "name": "_ZN6duckdb15ConvertToString9OperationIjEENSt3__212basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEET_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorState": "noDefinition",
+      "priorRoleOccurrences": 2,
+      "priorCodeFunctionIndexRelocations": 25,
+      "candidateOwner": "duckdb_build/ub_src_common_operator.cpp"
+    },
+    {
+      "name": "_ZN6duckdb15ConvertToString9OperationIsEENSt3__212basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEET_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorState": "noDefinition",
+      "priorRoleOccurrences": 2,
+      "priorCodeFunctionIndexRelocations": 25,
+      "candidateOwner": "duckdb_build/ub_src_common_operator.cpp"
+    },
+    {
+      "name": "_ZN6duckdb15ConvertToString9OperationItEENSt3__212basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEET_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorState": "noDefinition",
+      "priorRoleOccurrences": 2,
+      "priorCodeFunctionIndexRelocations": 25,
+      "candidateOwner": "duckdb_build/ub_src_common_operator.cpp"
+    },
+    {
+      "name": "_ZN6duckdb15ConvertToString9OperationIxEENSt3__212basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEET_",
+      "wire": [
+        [
+          127,
+          126
+        ],
+        []
+      ],
+      "priorState": "noDefinition",
+      "priorRoleOccurrences": 2,
+      "priorCodeFunctionIndexRelocations": 25,
+      "candidateOwner": "duckdb_build/ub_src_common_operator.cpp"
+    },
+    {
+      "name": "_ZN6duckdb15ConvertToString9OperationIyEENSt3__212basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEET_",
+      "wire": [
+        [
+          127,
+          126
+        ],
+        []
+      ],
+      "priorState": "noDefinition",
+      "priorRoleOccurrences": 2,
+      "priorCodeFunctionIndexRelocations": 25,
+      "candidateOwner": "duckdb_build/ub_src_common_operator.cpp"
+    },
+    {
+      "name": "_ZN6duckdb15ConvertToString9OperationINS_11timestamp_tEEENSt3__212basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEET_",
+      "wire": [
+        [
+          127,
+          126
+        ],
+        []
+      ],
+      "priorState": "noDefinition",
+      "priorRoleOccurrences": 2,
+      "priorCodeFunctionIndexRelocations": 12,
+      "candidateOwner": "duckdb_build/ub_src_common_operator.cpp"
+    },
+    {
+      "name": "_ZN6duckdb15ConvertToString9OperationINS_6date_tEEENSt3__212basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEET_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorState": "noDefinition",
+      "priorRoleOccurrences": 2,
+      "priorCodeFunctionIndexRelocations": 4,
+      "candidateOwner": "duckdb_build/ub_src_common_operator.cpp"
+    },
+    {
+      "name": "_ZN6duckdb15ConvertToString9OperationINS_7dtime_tEEENSt3__212basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEET_",
+      "wire": [
+        [
+          127,
+          126
+        ],
+        []
+      ],
+      "priorState": "noDefinition",
+      "priorRoleOccurrences": 2,
+      "priorCodeFunctionIndexRelocations": 4,
+      "candidateOwner": "duckdb_build/ub_src_common_operator.cpp"
+    },
+    {
+      "name": "_ZN6duckdb12BufferHandleC1EOS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorState": "noDefinition",
+      "priorRoleOccurrences": 1,
+      "priorCodeFunctionIndexRelocations": 3,
+      "candidateOwner": "duckdb_build/ub_src_storage_buffer.cpp"
+    },
+    {
+      "name": "_ZN6duckdb12BufferHandleaSEOS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorState": "noDefinition",
+      "priorRoleOccurrences": 1,
+      "priorCodeFunctionIndexRelocations": 3,
+      "candidateOwner": "duckdb_build/ub_src_storage_buffer.cpp"
+    },
+    {
+      "name": "_ZN6duckdb15ConvertToString9OperationINS_10interval_tEEENSt3__212basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEET_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorState": "noDefinition",
+      "priorRoleOccurrences": 2,
+      "priorCodeFunctionIndexRelocations": 2,
+      "candidateOwner": "duckdb_build/ub_src_common_operator.cpp"
+    },
+    {
+      "name": "_ZN6duckdb12BufferHandleC1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorState": "noDefinition",
+      "priorRoleOccurrences": 1,
+      "priorCodeFunctionIndexRelocations": 1,
+      "candidateOwner": "duckdb_build/ub_src_storage_buffer.cpp"
+    }
+  ],
+  "castBufferExcludedMultiply": [
+    {
+      "name": "_ZN6duckdb19TryMultiplyOperator9OperationIxxxEEbT_T0_RT1_",
+      "wire": [
+        [
+          126,
+          126,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorState": "noDefinition",
+      "priorRoleOccurrences": 2,
+      "priorCodeFunctionIndexRelocations": 32,
+      "currentTwoRoleDefined": false,
+      "currentTwoRoleUOwner": "duckdb_build/ub_src_common_operator.cpp",
+      "currentTwoRoleCodeIndexRelocations": 30
+    },
+    {
+      "name": "_ZN6duckdb19TryMultiplyOperator9OperationIyyyEEbT_T0_RT1_",
+      "wire": [
+        [
+          126,
+          126,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorState": "noDefinition",
+      "priorRoleOccurrences": 1,
+      "priorCodeFunctionIndexRelocations": 1,
+      "currentTwoRoleDefined": false,
+      "currentTwoRoleUOwner": "duckdb_build/ub_src_common_operator.cpp",
+      "currentTwoRoleCodeIndexRelocations": 4
+    }
+  ],
+  "castBufferSourceRoutes": [
+    {
+      "wrapper": "duckdb_build/ub_src_common_operator.cpp",
+      "line": 1,
+      "include": "src/common/operator/cast_operators.cpp",
+      "implementation": {
+        "path": "duckdb_build/src/common/operator/cast_operators.cpp",
+        "pin": [
+          105798,
+          "9d187a3695d52e5ada55adc4f93ca130a79cb4809cb349e1a12d5211fbe6bed8"
+        ],
+        "git": "5f91b59774d94654a74ca92fc326ac2e4a5372f0"
+      }
+    },
+    {
+      "wrapper": "duckdb_build/ub_src_common_operator.cpp",
+      "line": 3,
+      "include": "src/common/operator/convert_to_string.cpp",
+      "implementation": {
+        "path": "duckdb_build/src/common/operator/convert_to_string.cpp",
+        "pin": [
+          2137,
+          "b5c51ecc776b00435d01d4477f52eafa49970c30364e65cd75fe8c598d5299ca"
+        ],
+        "git": "758717759f7917e892968ac05f279c3fe425b94a"
+      }
+    },
+    {
+      "wrapper": "duckdb_build/ub_src_storage_buffer.cpp",
+      "line": 1,
+      "include": "src/storage/buffer/buffer_handle.cpp",
+      "implementation": {
+        "path": "duckdb_build/src/storage/buffer/buffer_handle.cpp",
+        "pin": [
+          1054,
+          "daa1a3ba3e0319b860c612ce771ac40f7eee5c9b6c8f340f519b638b78c3ef5d"
+        ],
+        "git": "a0a5d20c91594fc42ea7bae94be0191a6a308268"
+      }
+    }
+  ],
+  "castBufferMultiplyHeader": {
+    "path": "duckdb_build/src/include/duckdb/common/operator/multiply.hpp",
+    "pin": [
+      4018,
+      "98419db523a422943ef2b54f89ede79da53220864a19d5f3448de4baeac32a70"
+    ],
+    "git": "b333202bc4b4f559d5bd218c56d2c6dbd46a71c7",
+    "scope": "Separate declaration-only source evidence; excluded from the 23-name matched provider group."
+  },
+  "castBufferEvidence": {
+    "scope": "Two genuine stock native unity candidates produced actual independently measured WASIp1 relocatable objects. All 23 selected prior aggregate callable names have exact unique strong D, function wires and actual CODE frames in the expected owner. Prior 29-role measured graph aggregate had 50 role occurrences and 920 CODE function-index relocations; callers were not retained in this aggregate. No per-caller, opcode, archive extraction, link, transitive closure or runtime claim. Two separate TryMultiply names/33 prior refs were excluded; declarations-only source evidence did not establish their definitions. The same-capture follow-up measured no actual D for either excluded multiply name in these two new objects; distinct actual U from common_operator have 30 and 4 CODE index relocations, exact wires. This is not global absence.",
+    "compileOnly": true,
+    "objectBytes": 659843,
+    "actualStrongAggregateNames": 23,
+    "weakExactStrongHOLD": 0,
+    "priorRoleOccurrences": 50,
+    "priorCodeFunctionIndexRelocations": 920,
+    "excludedMultiplyNames": 2,
+    "excludedMultiplyPriorRefs": 33,
+    "dependencyEntries": 1651,
+    "warningLines": 9,
+    "errorLines": 0,
+    "independentCurrentMachineVerified": true,
+    "link": false,
+    "guest": false,
+    "site": false,
+    "excludedMultiplyCurrentTwoRoleD": 0,
+    "excludedMultiplyCurrentTwoRoleUCodeRefs": 34
   }
 }

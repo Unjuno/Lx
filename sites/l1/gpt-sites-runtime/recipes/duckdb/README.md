@@ -181,3 +181,44 @@ applicability is not yet established independently; distribution of that
 third-party source, copied code, derivative binaries or an unverified license
 grant remains on hold. No source or object is distributed here, and no complete
 link, import, SQL execution, original L19 calculation, guest or Site is claimed.
+
+## Cast/operator and storage buffer unity candidates
+
+Two separate genuine stock unity sources cover cast/operator conversion and
+storage buffer handles. Three independently verified stock include routes
+connect the two wrappers to cast operators, string conversion and buffer handle
+implementations. The public plan contains exact stock path, SHA-256 and Git
+identity metadata for these roles and included implementations.
+
+The two actual WASI-target relocatable objects total 659,843 bytes (1,651
+dependency entries, 9 warning lines and no errors). Independent actual typed
+machine evidence found 23 unique strong definitions in their expected owners
+with exact Wasm function wires and CODE frames. Those names came from a prior
+29-role graph aggregate (50 role occurrences and 920 CODE function-index
+relocations). Caller identities were not retained in the aggregate; no
+individual caller, opcode, final link or runtime success is claimed. Two
+separate TryMultiply names (33 prior index relocations) were excluded because
+the selected multiply header provided declaration-only evidence for those
+names; they are not treated as part of the 23-name strong match. The later
+same-capture typed projection found no actual definition for either name in
+these two objects, and measured two actual unresolved references from the
+common_operator unity (30 and 4 CODE-index relocations, exact wires). These
+34 new relocations are distinct from the older 33 aggregate references; no
+global absence or final linker behavior is inferred.
+
+```sh
+python3 -IB target_candidate.py plan-cast-buffer
+python3 -IB target_candidate.py compile-cast-buffer --stage /absolute/source-stage \
+  --sdk /absolute/wasi-sdk --cp-headers /absolute/python3.13-header-dir \
+  --pybind /absolute/pybind11-root --output /absolute/new-private-cast-buffer-output
+```
+
+The stock-only group uses the same fixed source-stage and candidate target
+header/SDK pins, 47 include directories, bounded offline compiler policy and
+Linux x86-64 build host with wasm32-wasip1 outputs. The actual include paths
+and exact line coordinates are checked against the supplied stock wrappers,
+and the included source pins are verified in the local stage. No previous
+group or overlay is compiled in this action. The original DuckDB MIT notice
+remains included. No raw source or derived binary is distributed, no complete
+link/import/SQL execution/original L19 result/guest/Site is claimed, and the
+separate PostgresParser/libpg_query third-party distribution HOLD is unchanged.
