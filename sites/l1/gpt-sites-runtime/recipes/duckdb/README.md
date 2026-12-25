@@ -36,7 +36,7 @@ An additional finite stock group covers `src/pyconnection.cpp`, `src/pyrelation.
 ```sh
 python3 -IB target_candidate.py plan-bindings
 python3 -IB target_candidate.py compile-bindings --stage /absolute/source-stage \
-  --sdk /absolute/wasi-sdk --cp-headers /absolute/python3.13-header-dir \\
+  --sdk /absolute/wasi-sdk --cp-headers /absolute/python3.13-header-dir \
   --pybind /absolute/pybind11-root --output /absolute/new-private-binding-output
 ```
 
@@ -48,8 +48,8 @@ Five additional stock Python binding source roles previously produced 1,020,771 
 
 ```sh
 python3 -IB target_candidate.py plan-binding-residuals
-python3 -IB target_candidate.py compile-binding-residuals --stage ./duckdb-source-stage \\
-  --sdk ./wasi-sdk --cp-headers ./cpython-target/include/python3.13 \\
+python3 -IB target_candidate.py compile-binding-residuals --stage ./duckdb-source-stage \
+  --sdk ./wasi-sdk --cp-headers ./cpython-target/include/python3.13 \
   --pybind ./pybind11 --output ./new-private-residual-output
 ```
 
@@ -61,8 +61,8 @@ Six additional stock Python binding roles (importer, type, dataframe, pandas sca
 
 ```sh
 python3 -IB target_candidate.py plan-binding-secondary
-python3 -IB target_candidate.py compile-binding-secondary --stage ./duckdb-source-stage \\
-  --sdk ./wasi-sdk --cp-headers ./cpython-target/include/python3.13 \\
+python3 -IB target_candidate.py compile-binding-secondary --stage ./duckdb-source-stage \
+  --sdk ./wasi-sdk --cp-headers ./cpython-target/include/python3.13 \
   --pybind ./pybind11 --output ./new-private-secondary-output
 ```
 
@@ -222,3 +222,52 @@ group or overlay is compiled in this action. The original DuckDB MIT notice
 remains included. No raw source or derived binary is distributed, no complete
 link/import/SQL execution/original L19 result/guest/Site is claimed, and the
 separate PostgresParser/libpg_query third-party distribution HOLD is unchanged.
+
+## Scalar-operator unity candidate
+
+One genuine listed stock native unity wrapper includes add, arithmetic,
+multiply and subtract implementations at lines 1, 3, 5 and 7. The selected
+multiply.cpp stock source was independently verified against its exact
+SHA-256 and Git identity, including the uint64_t and int64_t specialization
+definitions at lines 153 and 190. The underlying implementation is not a
+separately listed native role; compile the genuine wrapper only. All four
+stock implementation include routes were observed in the actual dependency
+file.
+
+A single actual WASIp1 relocatable object (1,810,740 bytes) compiled in
+29.833 seconds, with 1,093 dependency entries, 7 warning lines and no errors.
+Independent current typed decoding found two strong definitions (flags 4,
+physical CODE indices 429 and 425), both with the exact Wasm function wire
+`(i64, i64, i32) -> i32`. Six actual prior caller/name rows in the
+35-role graph had 68 CODE function-index relocations to those two names (63
+and 5). These rows are actual measured caller identities, not the earlier
+aggregate-only 33 references. The earlier two cast/buffer objects provided
+a separate 34 unresolved relocations; the 35-role graph now includes both
+sets and the additional measured prior caller reference.
+
+The same machine capture was also joined against all 885 unclosed CODE
+aggregate names (83,537 prior index relocations). The resulting 26 unique
+strong exact candidates cover 34 prior role occurrences and 181 prior
+index relocations, including the mandatory two names above. This is an
+aggregate-only candidate intersection, not 26 additional providers, new
+caller identities, opcode execution, or a completed 36-role union/link.
+No full link, transitive closure, Python import, SQL execution, original L19
+result, guest or Site success is established.
+
+```sh
+python3 -IB target_candidate.py plan-scalar-operator
+python3 -IB target_candidate.py compile-scalar-operator --stage /absolute/source-stage \
+  --sdk /absolute/wasi-sdk --cp-headers /absolute/python3.13-header-dir \
+  --pybind /absolute/pybind11-root --output /absolute/new-private-scalar-operator-output
+```
+
+The stock-only action retains the fixed CXX11 WASIp1 compiler profile and
+47 include directories on a Linux x86-64 build host. It verifies the exact
+source-stage pins, selected wrapper and included multiply.cpp Git identities,
+all four lexical include routes and all four actual dependency paths. It does
+not compile an underlying implementation separately, apply an overlay, compile
+earlier candidate groups, or produce a complete GPT Sites runtime module.
+Only source paths, hash pins and independently measured typed metadata are
+published; no raw source, binary, private paths or unverified third-party
+license claims. The separate PostgresParser/libpg_query third-party
+distribution HOLD is unchanged.

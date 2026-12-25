@@ -815,3 +815,80 @@ PostgresParser/libpg_query distribution HOLD remains separate. No copied
 source, raw object, full link, runtime import, SQL execution, original L19
 result, guest or Site is supplied. Deterministic fixtures and existing
 archive CI are separate from the prior actual machine evidence.
+
+### Arrow Dataset projector and second scanner candidate (20.0.0)
+
+The provider recipe now lists 115 distinct stock candidate roles and retains
+the prior 113-role evidence unchanged. The 115 prior objects total
+33,222,166 bytes. The newly selected projector and
+scan_node objects were genuinely compiled for wasm32-wasip1 in
+the existing Dataset CXX17 diagnostic profile: 19,896 and 237,129 bytes
+respectively, with 623 and 814 current dependency entries. Independently
+decoded and independently read back from private saved version zero,
+the two objects supplied two exact strong callable identities:
+CheckProjectable (two prior caller rows, three CODE function-index
+relocations) and InitializeScannerV2 (one prior plan.cc caller row, one
+CODE function-index relocation). These are measured candidate owner matches
+with exact Wasm wires and physical CODE frames, not opcode execution or
+linker selection.
+
+The cumulative public recipe now records 234 measured strong owner
+identities, 228 with prior CODE-index evidence and six other-only; the
+separate 14 observed Acero definitions are not added again. The eight
+previous independently measured weak-only Python owners and the prior
+strong-only target HOLD remain unchanged. The selected two-stock-role
+compile action does not recompile the earlier roles.
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run arrow arrow_recipe.py -- plan-providers --group dataset-projector-scan-node
+```
+
+The plan is metadata-only; an explicit compile-providers invocation needs
+the pinned caller-provided stock source, generated headers, integrated
+variants and SDK roots described in the Arrow recipe README. The offline
+Linux x86-64 compiler host is distinct from the WASIp1 target. A target
+object and independently saved owner proof do not establish full link,
+live registry behavior, Python import, the original calculation, guest
+or GPT Sites execution. No raw object, third-party source or private
+path is included in the public recipe.
+
+### DuckDB scalar-operator stock unity candidate (1.3.0)
+
+One genuine stock native wrapper for add/arithmetic/multiply/subtract
+compiled to a 1,810,740-byte WASIp1 object with 1,093 dependency entries,
+seven warning lines and zero errors. Independent current machine evidence
+confirmed all four actual included implementation dependencies and two
+exact strong TryMultiply definitions (flags 4) with matching Wasm wire
+(i64, i64, i32) -> i32 and physical CODE indices 429 and 425. Six measured
+prior caller/name rows from the 35-role graph carried 68 CODE function-index
+relocations (63 and five respectively). The earlier aggregate-only 33
+references and the two cast/buffer objects' 34 new unresolved references
+remain distinct; the six caller identities are from the measured graph.
+
+The same current machine capture was separately joined against 885 prior
+unclosed aggregate CODE names (83,537 index relocations). Twenty-six
+unique exact strong candidates covered 34 prior role occurrences and 181
+prior index relocations, including the mandatory two above. This is not
+26 additional providers, new individual caller identities, or a completed
+36-role union or full link.
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run duckdb target_candidate.py -- plan-scalar-operator
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run duckdb target_candidate.py -- \
+  compile-scalar-operator --stage /absolute/source-stage --sdk /absolute/wasi-sdk \
+  --cp-headers /absolute/python3.13-header-dir --pybind /absolute/pybind11-root \
+  --output /absolute/new-private-scalar-operator-output
+```
+
+The new command selects the single stock wrapper, not the separately
+included multiply.cpp implementation; verifies exact staged source and
+Git pins, lexical wrapper include routes and actual four selected
+dependencies; uses the existing 47 include directories on a bounded
+offline Linux x86-64 compiler host targeting wasm32-wasip1. No overlay
+or previous group is selected. The original MIT notice stays unchanged
+and PostgresParser/libpg_query third-party distribution HOLD remains.
+The public recipe contains hash-pinned source identities and measured
+typed metadata only, no copied source or raw objects. Deterministic
+local fixtures and existing archive CI are separate from the prior
+actual compile; link, runtime import, SQL result, guest and Site remain
+unverified.

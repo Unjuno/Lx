@@ -1,5 +1,5 @@
 {
-  "schema": "lx.duckdb130.wasip1-compile-candidate/v7",
+  "schema": "lx.duckdb130.wasip1-compile-candidate/v8",
   "target": "wasm32-wasip1",
   "sourceStageReceipt": [
     951723,
@@ -7564,5 +7564,821 @@
     "site": false,
     "excludedMultiplyCurrentTwoRoleD": 0,
     "excludedMultiplyCurrentTwoRoleUCodeRefs": 34
+  },
+  "scalarOperatorRoles": [
+    {
+      "path": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "pin": [
+        213,
+        "01294153bc8e7352be82879b138582c0602acd7ffbf91a825198e68e49b70d78"
+      ],
+      "git": "f31f65916a4bed316cea79cfda9c2061c32d6efb"
+    }
+  ],
+  "scalarOperatorSourceRoute": {
+    "wrapper": "duckdb_build/ub_src_function_scalar_operator.cpp",
+    "line": 5,
+    "include": "src/function/scalar/operator/multiply.cpp",
+    "implementation": {
+      "path": "duckdb_build/src/function/scalar/operator/multiply.cpp",
+      "pin": [
+        11193,
+        "d035fd70cee0a5cf421dbd2cdcede036c1493706da0092788e8830598dd7de1e"
+      ],
+      "git": "a07594348fd4f720fe1b1e64e9072416cbf3a139"
+    },
+    "implementationNotSeparatelyListed": true,
+    "targetDefinitionLines": [
+      153,
+      190
+    ]
+  },
+  "scalarOperatorWrapperIncludes": [
+    {
+      "wrapper": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "line": 1,
+      "include": "src/function/scalar/operator/add.cpp"
+    },
+    {
+      "wrapper": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "line": 3,
+      "include": "src/function/scalar/operator/arithmetic.cpp"
+    },
+    {
+      "wrapper": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "line": 5,
+      "include": "src/function/scalar/operator/multiply.cpp"
+    },
+    {
+      "wrapper": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "line": 7,
+      "include": "src/function/scalar/operator/subtract.cpp"
+    }
+  ],
+  "scalarOperatorPriorRows": [
+    {
+      "caller": "duckdb_build/ub_src_function_table.cpp",
+      "symbol": "_ZN6duckdb19TryMultiplyOperator9OperationIxxxEEbT_T0_RT1_",
+      "wire": [
+        [
+          126,
+          126,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "source": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "priorStatus": "noDefinition",
+      "priorCodeFunctionIndexRelocations": 4
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types.cpp",
+      "symbol": "_ZN6duckdb19TryMultiplyOperator9OperationIxxxEEbT_T0_RT1_",
+      "wire": [
+        [
+          126,
+          126,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "source": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "priorStatus": "noDefinition",
+      "priorCodeFunctionIndexRelocations": 28
+    },
+    {
+      "caller": "src/native/python_objects.cpp",
+      "symbol": "_ZN6duckdb19TryMultiplyOperator9OperationIxxxEEbT_T0_RT1_",
+      "wire": [
+        [
+          126,
+          126,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "source": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "priorStatus": "noDefinition",
+      "priorCodeFunctionIndexRelocations": 1
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_operator.cpp",
+      "symbol": "_ZN6duckdb19TryMultiplyOperator9OperationIxxxEEbT_T0_RT1_",
+      "wire": [
+        [
+          126,
+          126,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "source": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "priorStatus": "noDefinition",
+      "priorCodeFunctionIndexRelocations": 30
+    },
+    {
+      "caller": "duckdb_build/ub_src_common.cpp",
+      "symbol": "_ZN6duckdb19TryMultiplyOperator9OperationIyyyEEbT_T0_RT1_",
+      "wire": [
+        [
+          126,
+          126,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "source": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "priorStatus": "noDefinition",
+      "priorCodeFunctionIndexRelocations": 1
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_operator.cpp",
+      "symbol": "_ZN6duckdb19TryMultiplyOperator9OperationIyyyEEbT_T0_RT1_",
+      "wire": [
+        [
+          126,
+          126,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "source": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "priorStatus": "noDefinition",
+      "priorCodeFunctionIndexRelocations": 4
+    }
+  ],
+  "scalarOperatorActualDirect": [
+    {
+      "caller": "duckdb_build/ub_src_function_table.cpp",
+      "symbol": "_ZN6duckdb19TryMultiplyOperator9OperationIxxxEEbT_T0_RT1_",
+      "wire": [
+        [
+          126,
+          126,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 4,
+      "source": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "actualStrongExact": true,
+      "actualDefinitionFlags": 4,
+      "actualCodeIndex": 429
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types.cpp",
+      "symbol": "_ZN6duckdb19TryMultiplyOperator9OperationIxxxEEbT_T0_RT1_",
+      "wire": [
+        [
+          126,
+          126,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 28,
+      "source": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "actualStrongExact": true,
+      "actualDefinitionFlags": 4,
+      "actualCodeIndex": 429
+    },
+    {
+      "caller": "src/native/python_objects.cpp",
+      "symbol": "_ZN6duckdb19TryMultiplyOperator9OperationIxxxEEbT_T0_RT1_",
+      "wire": [
+        [
+          126,
+          126,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "actualStrongExact": true,
+      "actualDefinitionFlags": 4,
+      "actualCodeIndex": 429
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_operator.cpp",
+      "symbol": "_ZN6duckdb19TryMultiplyOperator9OperationIxxxEEbT_T0_RT1_",
+      "wire": [
+        [
+          126,
+          126,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 30,
+      "source": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "actualStrongExact": true,
+      "actualDefinitionFlags": 4,
+      "actualCodeIndex": 429
+    },
+    {
+      "caller": "duckdb_build/ub_src_common.cpp",
+      "symbol": "_ZN6duckdb19TryMultiplyOperator9OperationIyyyEEbT_T0_RT1_",
+      "wire": [
+        [
+          126,
+          126,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "actualStrongExact": true,
+      "actualDefinitionFlags": 4,
+      "actualCodeIndex": 425
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_operator.cpp",
+      "symbol": "_ZN6duckdb19TryMultiplyOperator9OperationIyyyEEbT_T0_RT1_",
+      "wire": [
+        [
+          126,
+          126,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 4,
+      "source": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "actualStrongExact": true,
+      "actualDefinitionFlags": 4,
+      "actualCodeIndex": 425
+    }
+  ],
+  "scalarOperatorAggregateCandidates": [
+    {
+      "name": "_ZN6duckdb19TryMultiplyOperator9OperationIxxxEEbT_T0_RT1_",
+      "wire": [
+        [
+          126,
+          126,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorStatus": "noDefinition",
+      "priorRoleOccurrences": 4,
+      "priorCodeFunctionIndexRelocations": 63,
+      "classification": "single-strong-exact-candidate",
+      "actualOwner": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "actualDefinitionFlags": 4,
+      "actualCodeIndex": 429
+    },
+    {
+      "name": "_ZN6duckdb14TryAddOperator9OperationIxxxEEbT_T0_RT1_",
+      "wire": [
+        [
+          126,
+          126,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorStatus": "noDefinition",
+      "priorRoleOccurrences": 2,
+      "priorCodeFunctionIndexRelocations": 28,
+      "classification": "single-strong-exact-candidate",
+      "actualOwner": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "actualDefinitionFlags": 4,
+      "actualCodeIndex": 159
+    },
+    {
+      "name": "_ZN6duckdb19TrySubtractOperator9OperationIxxxEEbT_T0_RT1_",
+      "wire": [
+        [
+          126,
+          126,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorStatus": "noDefinition",
+      "priorRoleOccurrences": 3,
+      "priorCodeFunctionIndexRelocations": 15,
+      "classification": "single-strong-exact-candidate",
+      "actualOwner": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "actualDefinitionFlags": 4,
+      "actualCodeIndex": 443
+    },
+    {
+      "name": "_ZN6duckdb14TryAddOperator9OperationIiiiEEbT_T0_RT1_",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorStatus": "noDefinition",
+      "priorRoleOccurrences": 2,
+      "priorCodeFunctionIndexRelocations": 7,
+      "classification": "single-strong-exact-candidate",
+      "actualOwner": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "actualDefinitionFlags": 4,
+      "actualCodeIndex": 156
+    },
+    {
+      "name": "_ZN6duckdb19TryMultiplyOperator9OperationIyyyEEbT_T0_RT1_",
+      "wire": [
+        [
+          126,
+          126,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorStatus": "noDefinition",
+      "priorRoleOccurrences": 2,
+      "priorCodeFunctionIndexRelocations": 5,
+      "classification": "single-strong-exact-candidate",
+      "actualOwner": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "actualDefinitionFlags": 4,
+      "actualCodeIndex": 425
+    },
+    {
+      "name": "_ZN6duckdb11AddOperator9OperationINS_10interval_tES2_S2_EET1_T_T0_",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorStatus": "noDefinition",
+      "priorRoleOccurrences": 1,
+      "priorCodeFunctionIndexRelocations": 4,
+      "classification": "single-strong-exact-candidate",
+      "actualOwner": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "actualDefinitionFlags": 4,
+      "actualCodeIndex": 135
+    },
+    {
+      "name": "_ZN6duckdb14TryAddOperator9OperationIyyyEEbT_T0_RT1_",
+      "wire": [
+        [
+          126,
+          126,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorStatus": "noDefinition",
+      "priorRoleOccurrences": 1,
+      "priorCodeFunctionIndexRelocations": 4,
+      "classification": "single-strong-exact-candidate",
+      "actualOwner": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "actualDefinitionFlags": 4,
+      "actualCodeIndex": 155
+    },
+    {
+      "name": "_ZN6duckdb19TryMultiplyOperator9OperationINS_10uhugeint_tES2_S2_EEbT_T0_RT1_",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorStatus": "noDefinition",
+      "priorRoleOccurrences": 1,
+      "priorCodeFunctionIndexRelocations": 4,
+      "classification": "single-strong-exact-candidate",
+      "actualOwner": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "actualDefinitionFlags": 4,
+      "actualCodeIndex": 431
+    },
+    {
+      "name": "_ZN6duckdb19TryMultiplyOperator9OperationINS_9hugeint_tES2_S2_EEbT_T0_RT1_",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorStatus": "noDefinition",
+      "priorRoleOccurrences": 1,
+      "priorCodeFunctionIndexRelocations": 4,
+      "classification": "single-strong-exact-candidate",
+      "actualOwner": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "actualDefinitionFlags": 4,
+      "actualCodeIndex": 430
+    },
+    {
+      "name": "_ZN6duckdb19TrySubtractOperator9OperationIyyyEEbT_T0_RT1_",
+      "wire": [
+        [
+          126,
+          126,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorStatus": "noDefinition",
+      "priorRoleOccurrences": 1,
+      "priorCodeFunctionIndexRelocations": 4,
+      "classification": "single-strong-exact-candidate",
+      "actualOwner": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "actualDefinitionFlags": 4,
+      "actualCodeIndex": 450
+    },
+    {
+      "name": "_ZN6duckdb14TryAddOperator9OperationIaaaEEbT_T0_RT1_",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorStatus": "noDefinition",
+      "priorRoleOccurrences": 1,
+      "priorCodeFunctionIndexRelocations": 3,
+      "classification": "single-strong-exact-candidate",
+      "actualOwner": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "actualDefinitionFlags": 4,
+      "actualCodeIndex": 157
+    },
+    {
+      "name": "_ZN6duckdb14TryAddOperator9OperationIhhhEEbT_T0_RT1_",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorStatus": "noDefinition",
+      "priorRoleOccurrences": 1,
+      "priorCodeFunctionIndexRelocations": 3,
+      "classification": "single-strong-exact-candidate",
+      "actualOwner": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "actualDefinitionFlags": 4,
+      "actualCodeIndex": 152
+    },
+    {
+      "name": "_ZN6duckdb14TryAddOperator9OperationIjjjEEbT_T0_RT1_",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorStatus": "noDefinition",
+      "priorRoleOccurrences": 1,
+      "priorCodeFunctionIndexRelocations": 3,
+      "classification": "single-strong-exact-candidate",
+      "actualOwner": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "actualDefinitionFlags": 4,
+      "actualCodeIndex": 154
+    },
+    {
+      "name": "_ZN6duckdb14TryAddOperator9OperationIsssEEbT_T0_RT1_",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorStatus": "noDefinition",
+      "priorRoleOccurrences": 1,
+      "priorCodeFunctionIndexRelocations": 3,
+      "classification": "single-strong-exact-candidate",
+      "actualOwner": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "actualDefinitionFlags": 4,
+      "actualCodeIndex": 158
+    },
+    {
+      "name": "_ZN6duckdb14TryAddOperator9OperationItttEEbT_T0_RT1_",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorStatus": "noDefinition",
+      "priorRoleOccurrences": 1,
+      "priorCodeFunctionIndexRelocations": 3,
+      "classification": "single-strong-exact-candidate",
+      "actualOwner": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "actualDefinitionFlags": 4,
+      "actualCodeIndex": 153
+    },
+    {
+      "name": "_ZN6duckdb19TrySubtractOperator9OperationIaaaEEbT_T0_RT1_",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorStatus": "noDefinition",
+      "priorRoleOccurrences": 1,
+      "priorCodeFunctionIndexRelocations": 3,
+      "classification": "single-strong-exact-candidate",
+      "actualOwner": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "actualDefinitionFlags": 4,
+      "actualCodeIndex": 451
+    },
+    {
+      "name": "_ZN6duckdb19TrySubtractOperator9OperationIhhhEEbT_T0_RT1_",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorStatus": "noDefinition",
+      "priorRoleOccurrences": 1,
+      "priorCodeFunctionIndexRelocations": 3,
+      "classification": "single-strong-exact-candidate",
+      "actualOwner": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "actualDefinitionFlags": 4,
+      "actualCodeIndex": 447
+    },
+    {
+      "name": "_ZN6duckdb19TrySubtractOperator9OperationIiiiEEbT_T0_RT1_",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorStatus": "noDefinition",
+      "priorRoleOccurrences": 1,
+      "priorCodeFunctionIndexRelocations": 3,
+      "classification": "single-strong-exact-candidate",
+      "actualOwner": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "actualDefinitionFlags": 4,
+      "actualCodeIndex": 441
+    },
+    {
+      "name": "_ZN6duckdb19TrySubtractOperator9OperationIjjjEEbT_T0_RT1_",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorStatus": "noDefinition",
+      "priorRoleOccurrences": 1,
+      "priorCodeFunctionIndexRelocations": 3,
+      "classification": "single-strong-exact-candidate",
+      "actualOwner": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "actualDefinitionFlags": 4,
+      "actualCodeIndex": 449
+    },
+    {
+      "name": "_ZN6duckdb19TrySubtractOperator9OperationIsssEEbT_T0_RT1_",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorStatus": "noDefinition",
+      "priorRoleOccurrences": 1,
+      "priorCodeFunctionIndexRelocations": 3,
+      "classification": "single-strong-exact-candidate",
+      "actualOwner": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "actualDefinitionFlags": 4,
+      "actualCodeIndex": 452
+    },
+    {
+      "name": "_ZN6duckdb19TrySubtractOperator9OperationItttEEbT_T0_RT1_",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorStatus": "noDefinition",
+      "priorRoleOccurrences": 1,
+      "priorCodeFunctionIndexRelocations": 3,
+      "classification": "single-strong-exact-candidate",
+      "actualOwner": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "actualDefinitionFlags": 4,
+      "actualCodeIndex": 448
+    },
+    {
+      "name": "_ZN6duckdb11AddOperator9OperationINS_11timestamp_tENS_10interval_tES2_EET1_T_T0_",
+      "wire": [
+        [
+          126,
+          127
+        ],
+        [
+          126
+        ]
+      ],
+      "priorStatus": "noDefinition",
+      "priorRoleOccurrences": 1,
+      "priorCodeFunctionIndexRelocations": 2,
+      "classification": "single-strong-exact-candidate",
+      "actualOwner": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "actualDefinitionFlags": 4,
+      "actualCodeIndex": 150
+    },
+    {
+      "name": "_ZN6duckdb14TryAddOperator9OperationINS_10uhugeint_tES2_S2_EEbT_T0_RT1_",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorStatus": "noDefinition",
+      "priorRoleOccurrences": 1,
+      "priorCodeFunctionIndexRelocations": 2,
+      "classification": "single-strong-exact-candidate",
+      "actualOwner": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "actualDefinitionFlags": 4,
+      "actualCodeIndex": 160
+    },
+    {
+      "name": "_ZN6duckdb14TryAddOperator9OperationINS_9hugeint_tES2_S2_EEbT_T0_RT1_",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorStatus": "noDefinition",
+      "priorRoleOccurrences": 1,
+      "priorCodeFunctionIndexRelocations": 2,
+      "classification": "single-strong-exact-candidate",
+      "actualOwner": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "actualDefinitionFlags": 4,
+      "actualCodeIndex": 161
+    },
+    {
+      "name": "_ZN6duckdb19TrySubtractOperator9OperationINS_10uhugeint_tES2_S2_EEbT_T0_RT1_",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorStatus": "noDefinition",
+      "priorRoleOccurrences": 1,
+      "priorCodeFunctionIndexRelocations": 2,
+      "classification": "single-strong-exact-candidate",
+      "actualOwner": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "actualDefinitionFlags": 4,
+      "actualCodeIndex": 454
+    },
+    {
+      "name": "_ZN6duckdb19TrySubtractOperator9OperationINS_9hugeint_tES2_S2_EEbT_T0_RT1_",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorStatus": "noDefinition",
+      "priorRoleOccurrences": 1,
+      "priorCodeFunctionIndexRelocations": 2,
+      "classification": "single-strong-exact-candidate",
+      "actualOwner": "duckdb_build/ub_src_function_scalar_operator.cpp",
+      "actualDefinitionFlags": 4,
+      "actualCodeIndex": 453
+    }
+  ],
+  "scalarOperatorEvidence": {
+    "scope": "One separately compiled genuine stock listed scalar-operator unity role; actual independent typed D CODE and exact Wasm wire match two prior current35 names across six measured caller rows/68 CODE function-index relocations. A separate aggregate-only intersection from the same capture against all 885 prior unclosed CODE names (83,537 prior index relocations) found 26 unique strong exact candidate names, 34 role occurrences and 181 index relocations, including the mandatory two; no additional caller reconstruction, opcode, linker extraction, transitive closure or runtime claim. The four genuine wrapper include routes were all independently observed actual dependencies; only multiply.cpp source body had separate selected source SHA/Git proof. This is compile-only, not a link/guest result.",
+    "objectBytes": 1810740,
+    "dependencyEntries": 1093,
+    "warningLines": 7,
+    "errorLines": 0,
+    "actualStrongDirectNames": 2,
+    "actualStrongDirectCallerRows": 6,
+    "actualStrongDirectCodeIndexRelocations": 68,
+    "aggregateCandidateNames": 26,
+    "aggregatePriorRoleOccurrences": 34,
+    "aggregatePriorCodeIndexRelocations": 181,
+    "aggregateIncludesMandatoryTwo": true,
+    "priorAllUnclosedAggregateNames": 885,
+    "priorAllUnclosedCodeIndexRelocations": 83537,
+    "actualWrapperDependencyRoutes": 4,
+    "actualCallableD": 2118,
+    "actualCallableU": 133,
+    "actualCodeFrames": 2160,
+    "actualDataFrames": 78,
+    "actualComdatGroups": 2043,
+    "compileOnly": true,
+    "independentCurrentMachineVerified": true,
+    "link": false,
+    "guest": false,
+    "site": false
   }
 }

@@ -504,7 +504,7 @@ def add_compile_args(p):
     p.add_argument("--arrow-archive", required=True)
 
 # The separate manifest records measured stock provider role candidates, not a full link.
-PROVIDER_LOCK_PIN = [153682,"92a857e420e906483212a0ba427178a9a935090cc385a4978c1b3410fb4daeb0"]
+PROVIDER_LOCK_PIN = [155919,"20b822016aeb1e28be1176fb43909ce0f507fab84e2338e9f94c518a17ccc46c"]
 PROVIDER_FLAGS = ["-DARROW_EXPORTING","-DARROW_WITH_TIMING_TESTS","--no-default-config","-fexceptions","-fwasm-exceptions","-mllvm","-wasm-use-legacy-eh=false","-mllvm","-wasm-enable-sjlj","-Qunused-arguments","-fcolor-diagnostics","-Wall","-Wno-unknown-warning-option","-Wno-pass-failed","-O3","-DNDEBUG","-O2","-std=c++17","-fPIC"]
 
 ACERO_PROVIDER_FLAGS = ["-DARROW_ACERO_EXPORTING", *PROVIDER_FLAGS[1:]]
@@ -529,7 +529,7 @@ def load_provider_lock(path=None):
     finally:
         os.close(fd)
     p = json.loads(raw)
-    checked(p["schema"] == "lx.arrow2000.wasi-provider-candidates/v4" and
+    checked(p["schema"] == "lx.arrow2000.wasi-provider-candidates/v5" and
             p["target"] == "wasm32-wasip1" and p["profile"]["host"] == "linux-x86_64" and
             p["profile"]["flags"] == PROVIDER_FLAGS and
             p["profile"]["flagsByRole"] == PROVIDER_PROFILES, "provider profile mismatch")
@@ -538,7 +538,7 @@ def load_provider_lock(path=None):
             [archive["size"], archive["sha256"]], "provider upstream pin mismatch")
     groups = {g["id"]: g for g in p["groups"]}
     roles = {r["path"]: r for r in p["roles"]}
-    checked(len(groups) == 20 and len(roles) == len(p["roles"]) == 113,
+    checked(len(groups) == 21 and len(roles) == len(p["roles"]) == 115,
             "provider roster size or duplicate")
     for n, r in roles.items():
         relative_name(n)
@@ -553,7 +553,7 @@ def load_provider_lock(path=None):
                 and re.fullmatch("[0-9a-f]{40}", r["gitBlob"]),
                 "invalid provider source role: " + n)
     owners = p["measuredExpectedOwner"]
-    checked(len(owners) == len({r["symbol"] for r in owners}) == 232, "provider owner roster")
+    checked(len(owners) == len({r["symbol"] for r in owners}) == 234, "provider owner roster")
     for r in owners:
         checked(r["source"] in roles and r["group"] == roles[r["source"]]["group"]
                 and r["symbol"].startswith("_ZN") and len(r["wire"]) == 2
@@ -567,7 +567,7 @@ def load_provider_lock(path=None):
                 sum(r["group"] == k for r in owners) == g["measuredExpectedOwners"],
                 "provider group mismatch")
     checked(sum(any(v[0] == 0 and v[1] == 0 for v in r.get("priorReferenceKinds", []))
-                or r.get("priorReferenceClass") == [0, 0] for r in owners) == 226,
+                or r.get("priorReferenceClass") == [0, 0] for r in owners) == 228,
                 "prior reference classification mismatch")
     weak = p["measuredWeakCandidates"]
     checked(len(weak) == len({r["symbol"] for r in weak}) == 8 and
@@ -670,7 +670,7 @@ def compile_providers(args):
         for k in ("thrift_config", "thrift_source", "boost_include"):
             checked(getattr(args, k), "dataset profile requires explicit " + k)
             roots[k] = root_path(getattr(args, k))
-        # In the five measured dataset compiles these explicit search roots had no selected dependency.
+        # In the measured dataset compiles these explicit search roots had no selected dependency.
         # If a future build selects any of their contents, fail closed rather than claim unpinned provenance.
     if "python" in profiles:
         for k, lk in (("cpython_include", "cpython"), ("numpy_include", "numpy"),

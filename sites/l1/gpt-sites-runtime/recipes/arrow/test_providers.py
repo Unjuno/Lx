@@ -16,12 +16,12 @@ class ProviderPlanTests(unittest.TestCase):
     def setUp(self):
         self.p = ar.load_provider_lock()
     def test_exact_roster(self):
-        self.assertEqual(len(self.p["roles"]), 113)
-        self.assertEqual(len(self.p["measuredExpectedOwner"]), 232)
-        self.assertEqual([g["count"] for g in self.p["groups"]], [6, 11, 9, 13, 10, 3, 1, 8, 6, 4, 10, 3, 3, 8, 1, 1, 5, 6, 2, 3])
+        self.assertEqual(len(self.p["roles"]), 115)
+        self.assertEqual(len(self.p["measuredExpectedOwner"]), 234)
+        self.assertEqual([g["count"] for g in self.p["groups"]], [6, 11, 9, 13, 10, 3, 1, 8, 6, 4, 10, 3, 3, 8, 1, 1, 5, 6, 2, 3, 2])
     def test_prior_wires(self):
         self.assertEqual(sum(any(v[:2] == [0, 0] for v in r.get("priorReferenceKinds", []))
-                             or r.get("priorReferenceClass") == [0, 0] for r in self.p["measuredExpectedOwner"]), 226)
+                             or r.get("priorReferenceClass") == [0, 0] for r in self.p["measuredExpectedOwner"]), 228)
         self.assertFalse(self.p["evidence"]["fullLink"])
         self.assertFalse(self.p["evidence"]["guest"])
     def test_group_select(self):
@@ -93,6 +93,21 @@ class ProviderPlanTests(unittest.TestCase):
         self.assertTrue(all(r["actualFlags"]==5 for r in plan["priorMeasuredWeakCandidates"]))
         self.assertEqual(sum(v[2] for r in plan["priorMeasuredWeakCandidates"] for v in r["priorReferenceKinds"]),23)
         self.assertFalse(plan["native"]);self.assertFalse(plan["link"])
+    def test_dataset_projector_scan_node(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(ar.main(["plan-providers", "--group", "dataset-projector-scan-node"]), 0)
+        plan = json.loads(out.getvalue())
+        self.assertEqual([r["path"] for r in plan["roles"]], [
+            "cpp/src/arrow/dataset/projector.cc", "cpp/src/arrow/dataset/scan_node.cc"])
+        owners = plan["priorMeasuredOwners"]
+        self.assertEqual(len(owners), 2)
+        self.assertEqual(sum(r["priorRoleSymbolOccurrences"] for r in owners), 3)
+        self.assertEqual(sum(v[2] for r in owners for v in r["priorReferenceKinds"] if v[:2] == [0, 0]), 4)
+        self.assertEqual([r["wire"] for r in owners], [[[127,127,127],[]], [[127],[]]])
+        self.assertEqual(set(plan["flagsByProfile"]), {"dataset"})
+        self.assertFalse(plan["priorStrongOnlyTargetHOLD"])
+        self.assertFalse(plan["native"]); self.assertFalse(plan["link"]); self.assertFalse(plan["guest"])
     def test_explicit_compile_selection(self):
         with self.assertRaises(ValueError):
             ar.selected_provider_roles(self.p, [], [], require_explicit=True)
