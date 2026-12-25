@@ -1,5 +1,5 @@
 {
-  "schema": "lx.duckdb130.wasip1-compile-candidate/v4",
+  "schema": "lx.duckdb130.wasip1-compile-candidate/v5",
   "target": "wasm32-wasip1",
   "sourceStageReceipt": [
     951723,
@@ -4019,5 +4019,2846 @@
     "link": false,
     "guest": false,
     "site": false
+  },
+  "commonUnityRoles": [
+    {
+      "path": "duckdb_build/ub_src_common.cpp",
+      "pin": [
+        1412,
+        "dad24a2dfa24450aaf621b96fdac7b95282d2f6ed18e2b6d392f3ee91fab5f5b"
+      ],
+      "git": "16703bf71142819de67c3b09c58a7180cb2c02a2"
+    },
+    {
+      "path": "duckdb_build/ub_src_common_exception.cpp",
+      "pin": [
+        221,
+        "a48801cbc12e234a336e5f144fba0a1a9412cf0862e138fee31b480ed8a63947"
+      ],
+      "git": "31a12adb1a790c058b1377c07ab7ff7bd0ce10a6"
+    },
+    {
+      "path": "duckdb_build/ub_src_function.cpp",
+      "pin": [
+        815,
+        "594a784ca96679bc775e1e3a6eaea97f86b0402f62b0f1b13a04b1dd9fb9b99f"
+      ],
+      "git": "06938e55b1605a2881f65165d58ff596597d94ba"
+    }
+  ],
+  "commonUnityOwnerCandidates": [
+    {
+      "caller": "src/arrow/arrow_array_stream.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeD1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/arrow/arrow_array_stream.cpp",
+      "symbol": "_ZNK6duckdb11LogicalType8ToStringEv",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/arrow/arrow_array_stream.cpp",
+      "symbol": "_ZNK6duckdb11LogicalType20GetDecimalPropertiesERhS1_",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/arrow/arrow_array_stream.cpp",
+      "symbol": "_ZN6duckdb8EnumUtil7ToCharsINS_17ArrowTypeInfoTypeEEEPKcT_",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_function_table.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeD1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 388,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_function_table.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1EOS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 22,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_function_table.cpp",
+      "symbol": "_ZN6duckdb15BinderExceptionC1ERKNSt3__212basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 19,
+      "source": "duckdb_build/ub_src_common_exception.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_function_table.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1ENS_13LogicalTypeIdE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 138,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_function_table.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1ERKS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 36,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_function_table.cpp",
+      "symbol": "_ZN6duckdb10StructType13GetChildTypesERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_function_table.cpp",
+      "symbol": "_ZN6duckdb13TableFunctionC1ENSt3__212basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEENS_6vectorINS_11LogicalTypeELb1EEEPFvRNS_13ClientContextERNS_18TableFunctionInputERNS_9DataChunkEEPFNS_10unique_ptrINS_12FunctionDataENS1_14default_deleteISK_EELb1EEESC_RNS_22TableFunctionBindInputERSA_RNS8_IS7_Lb1EEEEPFNSJ_INS_24GlobalTableFunctionStateENSL_ISV_EELb1EEESC_RNS_22TableFunctionInitInputEEPFNSJ_INS_23LocalTableFunctionStateENSL_IS12_EELb1EEERNS_16ExecutionContextESZ_PSV_E",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 12,
+      "source": "duckdb_build/ub_src_function.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_function_table.cpp",
+      "symbol": "_ZNK6duckdb11LogicalType8ToStringEv",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 7,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_function_table.cpp",
+      "symbol": "_ZN6duckdb9UnionType15CopyMemberTypesERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_function_table.cpp",
+      "symbol": "_ZN6duckdb13TableFunctionC1ERKNS_6vectorINS_11LogicalTypeELb1EEEPFvRNS_13ClientContextERNS_18TableFunctionInputERNS_9DataChunkEEPFNS_10unique_ptrINS_12FunctionDataENSt3__214default_deleteISF_EELb1EEES7_RNS_22TableFunctionBindInputERS3_RNS1_INSG_12basic_stringIcNSG_11char_traitsIcEENSG_9allocatorIcEEEELb1EEEEPFNSE_INS_24GlobalTableFunctionStateENSH_ISX_EELb1EEES7_RNS_22TableFunctionInitInputEEPFNSE_INS_23LocalTableFunctionStateENSH_IS14_EELb1EEERNS_16ExecutionContextES11_PSX_E",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 8,
+      "source": "duckdb_build/ub_src_function.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_function_table.cpp",
+      "symbol": "_ZN6duckdb11LogicalType4LISTERKS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 6,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_function_table.cpp",
+      "symbol": "_ZNK6duckdb11LogicalTypeeqERKS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_function_table.cpp",
+      "symbol": "_ZN6duckdb15BinderExceptionC2ERKNSt3__212basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/ub_src_common_exception.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_function_table.cpp",
+      "symbol": "_ZN6duckdb13TableFunctionC2ENSt3__212basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEENS_6vectorINS_11LogicalTypeELb1EEEPFvRNS_13ClientContextERNS_18TableFunctionInputERNS_9DataChunkEEPFNS_10unique_ptrINS_12FunctionDataENS1_14default_deleteISK_EELb1EEESC_RNS_22TableFunctionBindInputERSA_RNS8_IS7_Lb1EEEEPFNSJ_INS_24GlobalTableFunctionStateENSL_ISV_EELb1EEESC_RNS_22TableFunctionInitInputEEPFNSJ_INS_23LocalTableFunctionStateENSL_IS12_EELb1EEERNS_16ExecutionContextESZ_PSV_E",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_function.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_function_table.cpp",
+      "symbol": "_ZN6duckdb11LogicalType6STRUCTENS_6vectorINSt3__24pairINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEES0_EELb1EEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_function_table.cpp",
+      "symbol": "_ZN6duckdb8ListType12GetChildTypeERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_function_table.cpp",
+      "symbol": "_ZN6duckdb8EnumUtil7ToCharsINS_17ArrowTypeInfoTypeEEEPKcT_",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_function_table.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_main.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeD1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 143,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_main.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1ERKS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 28,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_main.cpp",
+      "symbol": "_ZNK6duckdb11LogicalTypeeqERKS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 8,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_main.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1ENS_13LogicalTypeIdE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 15,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_main.cpp",
+      "symbol": "_ZNK6duckdb11LogicalType8ToStringEv",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 9,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_main.cpp",
+      "symbol": "_ZN6duckdb15BinderExceptionC2ERKNSt3__212basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 4,
+      "source": "duckdb_build/ub_src_common_exception.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_main.cpp",
+      "symbol": "_ZN6duckdb11LogicalType3MAPES0_S0_",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_main.cpp",
+      "symbol": "_ZN6duckdb11LogicalType5UNIONENS_6vectorINSt3__24pairINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEES0_EELb1EEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_main.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1EOS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 13,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_main.cpp",
+      "symbol": "_ZN6duckdb11LogicalType6STRUCTENS_6vectorINSt3__24pairINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEES0_EELb1EEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_main.cpp",
+      "symbol": "_ZN6duckdb11LogicalType5ARRAYERKS0_NS_12optional_idxE",
+      "wire": [
+        [
+          127,
+          127,
+          126
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_main.cpp",
+      "symbol": "_ZN6duckdb11LogicalType4LISTERKS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_main.cpp",
+      "symbol": "_ZN6duckdb10StringType12GetCollationERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_main.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 3,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_main.cpp",
+      "symbol": "_ZN6duckdb11DecimalType8GetWidthERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 72,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_main.cpp",
+      "symbol": "_ZN6duckdb11DecimalType8GetScaleERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 72,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_parallel.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1ERKS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_parallel.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeD1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pyconnection.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1ERKS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 5,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pyconnection.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeD1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 113,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pyconnection.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1ENS_13LogicalTypeIdE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 46,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pyconnection.cpp",
+      "symbol": "_ZN6duckdb10StringType12GetCollationERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pyconnection.cpp",
+      "symbol": "_ZN6duckdb15BinderExceptionC1ERKNSt3__212basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 4,
+      "source": "duckdb_build/ub_src_common_exception.cpp"
+    },
+    {
+      "caller": "src/pyconnection.cpp",
+      "symbol": "_ZN6duckdb15BinderExceptionC2ERKNSt3__212basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common_exception.cpp"
+    },
+    {
+      "caller": "src/pyconnection.cpp",
+      "symbol": "_ZN6duckdb11LogicalType4LISTERKS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pyconnection.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pyrelation.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeD1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 25,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pyrelation.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1EOS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 5,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pyrelation.cpp",
+      "symbol": "_ZNK6duckdb11LogicalTypeeqERKS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pyrelation.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pyrelation.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1ERKS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 6,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pyrelation.cpp",
+      "symbol": "_ZNK6duckdb11LogicalType9IsNumericEv",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pyrelation.cpp",
+      "symbol": "_ZN6duckdb10StructType13GetChildCountERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          126
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pyrelation.cpp",
+      "symbol": "_ZN6duckdb10StructType12GetChildNameERKNS_11LogicalTypeEy",
+      "wire": [
+        [
+          127,
+          126
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pyresult.cpp",
+      "symbol": "_ZN6duckdb8EnumType20GetValuesInsertOrderERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pyresult.cpp",
+      "symbol": "_ZN6duckdb8EnumType7GetSizeERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          126
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pyresult.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1ENS_13LogicalTypeIdE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pyresult.cpp",
+      "symbol": "_ZNK6duckdb11LogicalTypeeqERKS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pyresult.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeD1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 6,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pyresult.cpp",
+      "symbol": "_ZNK6duckdb11LogicalType8HasAliasEv",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pyresult.cpp",
+      "symbol": "_ZNK6duckdb11LogicalType8GetAliasEv",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pyresult.cpp",
+      "symbol": "_ZNK6duckdb11LogicalType8ToStringEv",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pyconnection/type_creation.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1ERKS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 5,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pyconnection/type_creation.cpp",
+      "symbol": "_ZN6duckdb11LogicalType3MAPES0_S0_",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pyconnection/type_creation.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeD1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 36,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pyconnection/type_creation.cpp",
+      "symbol": "_ZN6duckdb11LogicalType4LISTERKS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pyconnection/type_creation.cpp",
+      "symbol": "_ZN6duckdb11LogicalType5ARRAYERKS0_NS_12optional_idxE",
+      "wire": [
+        [
+          127,
+          127,
+          126
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pyconnection/type_creation.cpp",
+      "symbol": "_ZN6duckdb11LogicalType6STRUCTENS_6vectorINSt3__24pairINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEES0_EELb1EEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pyconnection/type_creation.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1EOS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 5,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pyconnection/type_creation.cpp",
+      "symbol": "_ZN6duckdb11LogicalType5UNIONENS_6vectorINSt3__24pairINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEES0_EELb1EEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pyconnection/type_creation.cpp",
+      "symbol": "_ZN6duckdb11LogicalType7DECIMALEhh",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pyconnection/type_creation.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pyconnection/type_creation.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1ENS_13LogicalTypeIdE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pyconnection/type_creation.cpp",
+      "symbol": "_ZN6duckdb11LogicalType17VARCHAR_COLLATIONENSt3__212basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/python_replacement_scan.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1ENS_13LogicalTypeIdE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/python_replacement_scan.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeD1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/numpy/numpy_result_conversion.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeD1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 5,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/typing/pytype.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1EOS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 21,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/typing/pytype.cpp",
+      "symbol": "_ZNK6duckdb11LogicalTypeeqERKS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/typing/pytype.cpp",
+      "symbol": "_ZNK6duckdb11LogicalType8ToStringEv",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/typing/pytype.cpp",
+      "symbol": "_ZN6duckdb10StructType13GetChildTypesERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/typing/pytype.cpp",
+      "symbol": "_ZN6duckdb10StructType12GetChildTypeERKNS_11LogicalTypeEy",
+      "wire": [
+        [
+          127,
+          126
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/typing/pytype.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1ERKS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 14,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/typing/pytype.cpp",
+      "symbol": "_ZN6duckdb8ListType12GetChildTypeERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/typing/pytype.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeD1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 57,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/typing/pytype.cpp",
+      "symbol": "_ZN6duckdb7MapType7KeyTypeERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/typing/pytype.cpp",
+      "symbol": "_ZN6duckdb7MapType9ValueTypeERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/typing/pytype.cpp",
+      "symbol": "_ZN6duckdb11DecimalType8GetWidthERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/typing/pytype.cpp",
+      "symbol": "_ZN6duckdb11DecimalType8GetScaleERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/typing/pytype.cpp",
+      "symbol": "_ZN6duckdb8EnumType20GetValuesInsertOrderERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/typing/pytype.cpp",
+      "symbol": "_ZN6duckdb8EnumType7GetSizeERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          126
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/typing/pytype.cpp",
+      "symbol": "_ZN6duckdb9ArrayType12GetChildTypeERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/typing/pytype.cpp",
+      "symbol": "_ZN6duckdb9ArrayType7GetSizeERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          126
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/typing/pytype.cpp",
+      "symbol": "_ZN6duckdb11LogicalType4LISTERKS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/typing/pytype.cpp",
+      "symbol": "_ZN6duckdb11LogicalType3MAPES0_S0_",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/typing/pytype.cpp",
+      "symbol": "_ZN6duckdb11LogicalType6STRUCTENS_6vectorINSt3__24pairINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEES0_EELb1EEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/typing/pytype.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1ENS_13LogicalTypeIdE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 18,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/typing/pytype.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/typing/pytype.cpp",
+      "symbol": "_ZN6duckdb11LogicalType5UNIONENS_6vectorINSt3__24pairINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEES0_EELb1EEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pandas/scan.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1ENS_13LogicalTypeIdE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pandas/scan.cpp",
+      "symbol": "_ZN6duckdb13TableFunctionC2ENSt3__212basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEENS_6vectorINS_11LogicalTypeELb1EEEPFvRNS_13ClientContextERNS_18TableFunctionInputERNS_9DataChunkEEPFNS_10unique_ptrINS_12FunctionDataENS1_14default_deleteISK_EELb1EEESC_RNS_22TableFunctionBindInputERSA_RNS8_IS7_Lb1EEEEPFNSJ_INS_24GlobalTableFunctionStateENSL_ISV_EELb1EEESC_RNS_22TableFunctionInitInputEEPFNSJ_INS_23LocalTableFunctionStateENSL_IS12_EELb1EEERNS_16ExecutionContextESZ_PSV_E",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_function.cpp"
+    },
+    {
+      "caller": "src/pandas/scan.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeD1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 7,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/pandas/scan.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1ERKS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/numpy/array_wrapper.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeD1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 9,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/numpy/array_wrapper.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1ENS_13LogicalTypeIdE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/numpy/array_wrapper.cpp",
+      "symbol": "_ZN6duckdb8EnumType7GetSizeERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          126
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/numpy/array_wrapper.cpp",
+      "symbol": "_ZN6duckdb11DecimalType8GetScaleERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/numpy/array_wrapper.cpp",
+      "symbol": "_ZNK6duckdb11LogicalType8ToStringEv",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/numpy/array_wrapper.cpp",
+      "symbol": "_ZN6duckdb9ArrayType7GetSizeERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          126
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "src/numpy/array_wrapper.cpp",
+      "symbol": "_ZN6duckdb10StructType13GetChildTypesERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_arrow.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1ERKS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 17,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_arrow.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeD1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 89,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_arrow.cpp",
+      "symbol": "_ZNK6duckdb11LogicalType8ToStringEv",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_arrow.cpp",
+      "symbol": "_ZN6duckdb10StructType13GetChildTypesERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_arrow.cpp",
+      "symbol": "_ZNK6duckdb11LogicalType8HasAliasEv",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_arrow.cpp",
+      "symbol": "_ZNK6duckdb11LogicalType10IsJSONTypeEv",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_arrow.cpp",
+      "symbol": "_ZN6duckdb8ListType12GetChildTypeERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 10,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_arrow.cpp",
+      "symbol": "_ZN6duckdb9ArrayType7GetSizeERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          126
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_arrow.cpp",
+      "symbol": "_ZN6duckdb9ArrayType12GetChildTypeERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_arrow.cpp",
+      "symbol": "_ZN6duckdb9UnionType15CopyMemberTypesERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_arrow.cpp",
+      "symbol": "_ZN6duckdb8EnumType15GetPhysicalTypeERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_arrow.cpp",
+      "symbol": "_ZNK6duckdb11LogicalType20GetDecimalPropertiesERhS1_",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_arrow.cpp",
+      "symbol": "_ZNK6duckdb11LogicalType8GetAliasEv",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 4,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_arrow.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1EOS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 11,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_arrow.cpp",
+      "symbol": "_ZN6duckdb11LogicalType4JSONEv",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 3,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_arrow.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1ENS_13LogicalTypeIdE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 13,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_arrow.cpp",
+      "symbol": "_ZN6duckdb8EnumType7GetSizeERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          126
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 6,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_arrow.cpp",
+      "symbol": "_ZN6duckdb8EnumType20GetValuesInsertOrderERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 3,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_arrow.cpp",
+      "symbol": "_ZN6duckdb7MapType7KeyTypeERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_arrow.cpp",
+      "symbol": "_ZN6duckdb7MapType9ValueTypeERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types_column.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeD1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 25,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types_column.cpp",
+      "symbol": "_ZN6duckdb10StructType13GetChildTypesERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 3,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types_column.cpp",
+      "symbol": "_ZN6duckdb9ArrayType12GetChildTypeERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types_column.cpp",
+      "symbol": "_ZN6duckdb8ListType12GetChildTypeERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types_column.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1ERKS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 3,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types_column.cpp",
+      "symbol": "_ZN6duckdb9ArrayType7GetSizeERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          126
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types_column.cpp",
+      "symbol": "_ZNK6duckdb11LogicalTypeeqERKS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types_column.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1EOS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 4,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_parser.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1EOS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 8,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_parser.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1ENS_13LogicalTypeIdE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_parser.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeD1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 17,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_parser.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1ERKS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 6,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_function_table_arrow.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1ERKS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 23,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_function_table_arrow.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeD1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 87,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_function_table_arrow.cpp",
+      "symbol": "_ZN6duckdb11LogicalType6STRUCTENS_6vectorINSt3__24pairINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEES0_EELb1EEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 4,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_function_table_arrow.cpp",
+      "symbol": "_ZN6duckdb10StructType12GetChildNameERKNS_11LogicalTypeEy",
+      "wire": [
+        [
+          127,
+          126
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_function_table_arrow.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1EOS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 33,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_function_table_arrow.cpp",
+      "symbol": "_ZN6duckdb11LogicalType5UNIONENS_6vectorINSt3__24pairINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEES0_EELb1EEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_function_table_arrow.cpp",
+      "symbol": "_ZN6duckdb9UnionType13GetMemberNameERKNS_11LogicalTypeEy",
+      "wire": [
+        [
+          127,
+          126
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_function_table_arrow.cpp",
+      "symbol": "_ZN6duckdb10StructType12GetChildTypeERKNS_11LogicalTypeEy",
+      "wire": [
+        [
+          127,
+          126
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_function_table_arrow.cpp",
+      "symbol": "_ZN6duckdb11LogicalType3MAPES0_S0_",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_function_table_arrow.cpp",
+      "symbol": "_ZN6duckdb11LogicalType4LISTERKS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_function_table_arrow.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1ENS_13LogicalTypeIdE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 10,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_function_table_arrow.cpp",
+      "symbol": "_ZN6duckdb11LogicalType7DECIMALEhh",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 3,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_function_table_arrow.cpp",
+      "symbol": "_ZN6duckdb11LogicalType5ARRAYERKS0_NS_12optional_idxE",
+      "wire": [
+        [
+          127,
+          127,
+          126
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_function_table_arrow.cpp",
+      "symbol": "_ZN6duckdb8EnumUtil7ToCharsINS_17ArrowTypeInfoTypeEEEPKcT_",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeD1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 515,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1ENS_13LogicalTypeIdE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 200,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1EOS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 222,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1ERKS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 78,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types.cpp",
+      "symbol": "_ZNK6duckdb11LogicalType8HasAliasEv",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 14,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types.cpp",
+      "symbol": "_ZNK6duckdb11LogicalTypeeqERKS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 4,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types.cpp",
+      "symbol": "_ZN6duckdb10StructType13GetChildTypesERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 8,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types.cpp",
+      "symbol": "_ZN6duckdb9UnionType15CopyMemberTypesERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 3,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types.cpp",
+      "symbol": "_ZN6duckdb8ListType12GetChildTypeERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 9,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types.cpp",
+      "symbol": "_ZN6duckdb7MapType7KeyTypeERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types.cpp",
+      "symbol": "_ZN6duckdb7MapType9ValueTypeERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types.cpp",
+      "symbol": "_ZN6duckdb9ArrayType12GetChildTypeERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 8,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types.cpp",
+      "symbol": "_ZN6duckdb9ArrayType7GetSizeERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          126
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 14,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types.cpp",
+      "symbol": "_ZNK6duckdb11LogicalType8ToStringEv",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 28,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types.cpp",
+      "symbol": "_ZN6duckdb11DecimalType8GetWidthERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 4,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types.cpp",
+      "symbol": "_ZN6duckdb11DecimalType8GetScaleERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 4,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types.cpp",
+      "symbol": "_ZN6duckdb20InvalidTypeExceptionC1ERKNS_11LogicalTypeERKNSt3__212basic_stringIcNS4_11char_traitsIcEENS4_9allocatorIcEEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 5,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types.cpp",
+      "symbol": "_ZN6duckdb11LogicalType7DECIMALEhh",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types.cpp",
+      "symbol": "_ZNK6duckdb11LogicalType6VerifyEv",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types.cpp",
+      "symbol": "_ZN6duckdb8EnumType7GetSizeERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          126
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types.cpp",
+      "symbol": "_ZN6duckdb11LogicalType6STRUCTENS_6vectorINSt3__24pairINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEES0_EELb1EEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types.cpp",
+      "symbol": "_ZN6duckdb10StructType12GetChildTypeERKNS_11LogicalTypeEy",
+      "wire": [
+        [
+          127,
+          126
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 4,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types.cpp",
+      "symbol": "_ZN6duckdb11LogicalType3MAPES0_S0_",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types.cpp",
+      "symbol": "_ZN6duckdb11LogicalType5UNIONENS_6vectorINSt3__24pairINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEES0_EELb1EEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types.cpp",
+      "symbol": "_ZN6duckdb11LogicalType4LISTERKS0_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types.cpp",
+      "symbol": "_ZN6duckdb11LogicalType5ARRAYERKS0_NS_12optional_idxE",
+      "wire": [
+        [
+          127,
+          127,
+          126
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types.cpp",
+      "symbol": "_ZN6duckdb10StructType9IsUnnamedERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types.cpp",
+      "symbol": "_ZN6duckdb9UnionType13GetMemberTypeERKNS_11LogicalTypeEy",
+      "wire": [
+        [
+          127,
+          126
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types.cpp",
+      "symbol": "_ZNK6duckdb11LogicalType7IsValidEv",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types.cpp",
+      "symbol": "_ZN6duckdb10StructType12GetChildNameERKNS_11LogicalTypeEy",
+      "wire": [
+        [
+          127,
+          126
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types.cpp",
+      "symbol": "_ZN6duckdb11LogicalTypeC1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/ub_src_common.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_common_types.cpp",
+      "symbol": "_ZN6duckdb9UnionType14GetMemberCountERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          126
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 3,
+      "source": "duckdb_build/ub_src_common.cpp"
+    }
+  ],
+  "commonVariant": {
+    "wrapper": {
+      "path": "duckdb_build/ub_src_common.cpp",
+      "pin": [
+        1412,
+        "dad24a2dfa24450aaf621b96fdac7b95282d2f6ed18e2b6d392f3ee91fab5f5b"
+      ],
+      "git": "16703bf71142819de67c3b09c58a7180cb2c02a2"
+    },
+    "rows": [
+      {
+        "role": "duckdb_build/src/common/printer.cpp",
+        "oldPin": [
+          2277,
+          "b7a2efe46d8fa29f2e4cb73613268b1d6b93197bef59347c347ea5df39555aca"
+        ],
+        "oldGit": "e07d3f8f2bc9d87cde647927eca6f7aca4229bfd",
+        "newPin": [
+          2385,
+          "2008d563cb91571c97f50751ad783bd2587c8003c69dc7ef606f067cfa6c7ed3"
+        ],
+        "newGit": "8ef606967bf76fbb233d407677c4c694140e7a60",
+        "spans": [
+          [
+            2067,
+            2067,
+            "#elif defined(__wasi__)\n\t// WASI preview1 has no terminal-size ioctl; use a formatting default.\n\treturn 80;\n"
+          ]
+        ],
+        "inverseExact": true
+      },
+      {
+        "role": "duckdb_build/src/common/enum_util.cpp",
+        "oldPin": [
+          228177,
+          "e7ed1dcd40e53699d8cc4dbff4395bfbcad1a34931da046e69415f5ad78b22cf"
+        ],
+        "oldGit": "b9cc1001643b27dd71eef06551493a7dbafc3606",
+        "newPin": [
+          228297,
+          "690064fc136856dedd984c7fa0a85136cd4380203adc22b58c3de96d86ad2d03"
+        ],
+        "newGit": "4741e4b381cd432d1c7b4295c30d0714ab767d53",
+        "spans": [
+          [
+            50780,
+            50780,
+            "#if defined(__wasi__)\n#pragma push_macro(\"ERA\")\n#undef ERA\n#endif\n"
+          ],
+          [
+            50840,
+            50840,
+            "#if defined(__wasi__)\n#pragma pop_macro(\"ERA\")\n#endif\n"
+          ]
+        ],
+        "inverseExact": true
+      }
+    ],
+    "scope": "WASI-only 80-column formatting default, genuine isatty unchanged, exactly one qualified ERA row macro push/undef/pop, prior ERA header overlay additionally selected. Non-WASI branches unchanged."
+  },
+  "commonUnityEvidence": {
+    "correctedObject": [
+      1490817,
+      "3cc41c135d9ebf450ac799354145cfd8cc16a9c58aaf94b9a0bd7a5bbd0cff77"
+    ],
+    "priorStockObjectBytes": 461455,
+    "totalObjectBytes": 1952272,
+    "originalFailedRole": "duckdb_build/ub_src_common.cpp",
+    "priorFailure": "WASI lacks terminal-size ioctl and SDK ERA macro collides with DatePartSpecifier enum and qualified use.",
+    "preprocess": {
+      "bytes": 6972045,
+      "enumDeclarations": 1,
+      "literalERA": 1,
+      "qualifiedLiteralERA": 1,
+      "numericExpansion": 0,
+      "printerFormatting80": 1,
+      "activeIoctl": 0,
+      "printerIsatty": 1,
+      "dependencyGroups": {
+        "duckdb-common-variant": 3,
+        "duckdb-source": 580,
+        "SDK": 775,
+        "duckdb-ERA-header-overlay": 1
+      }
+    },
+    "priorRoleSymbolReferences": 190,
+    "uniqueNames": 49,
+    "commonExpectedRoleSymbolReferences": 181,
+    "commonExpectedNames": 44,
+    "priorSuccess9": 9,
+    "priorSuccessNames": 5,
+    "link": false,
+    "guest": false,
+    "site": false,
+    "actualStrongCallableMatches": 190,
+    "actualUniqueNames": 49,
+    "correctedStrongCallableMatches": 181,
+    "correctedUniqueNames": 44,
+    "correctedDependencies": 1359,
+    "correctedWarningLines": 12,
+    "correctedErrorLines": 0,
+    "independentCurrentMachineVerified": true,
+    "preprocessorFormattingOnly": true,
+    "terminalOutputMeasured": false,
+    "priorStockRecompiled": false
   }
 }

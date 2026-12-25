@@ -637,3 +637,68 @@ evidence remains separate. No supplied graph or lock is rewritten. The 16
 local deterministic fixture tests, separate neutral derived projection and
 existing CI do not constitute native execution. No Cargo, Rustc, build scripts,
 strict link, guest or Site change is performed by this verifier.
+
+### Arrow Dataset and Python provider candidates
+
+The two new stock groups extend the prior 97 roles to 108 genuine target
+objects (32,587,245 bytes in the prior measured attempts). The five Dataset
+roles produced 1,594,423 bytes and matched 25 prior role-symbol occurrences
+covering 22 distinct strong typed owner names. The six Python roles produced
+1,025,083 bytes and matched 20 distinct strong typed names, of which 16 had
+prior CODE function-index relocation evidence and four had other relocation
+evidence only. The new 42 owner identities bring the finite manifest roster
+to 184, with 14 separately observed Acero definitions not counted again.
+These are actual prior compile-only observations, not proof of call opcodes
+or complete transitive closure.
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run arrow arrow_recipe.py -- \
+  plan-providers --group dataset-residual --group python-residual
+```
+
+The selected roles have distinct Dataset and Python export profiles. Future
+compilation requires the exact listed archive and generated/header inputs;
+the Dataset profile additionally names Thrift and Boost include roots, for
+which newly selected unpinned dependencies fail closed. The Python profile
+additionally requires the exact CPython and NumPy headers and other listed
+generated API/header roles. Build-host restrictions and partial SDK provenance
+remain explicit. See the recipe README for the full local input route.
+No prior raw object or private source is published, and these plan/fixture
+tests do not rerun source generation or compilation.
+
+### DuckDB common, exception and function unity candidates
+
+Three separate native unity roles were actually compiled: two stock successes
+(461,455 bytes) and a corrected common unity (1,490,817 bytes), totaling
+1,952,272 bytes. Independent Wasm type, strong-definition and CODE-frame
+evidence matched 190 prior CODE function-index role-symbol references
+(49 distinct names): 181/44 for the corrected common role and 9/5 for the
+two earlier stock successes. Prior failures remain evidence, and the
+earlier stock objects were not recompiled in the corrective attempt.
+
+The source-only transform uses reversible, narrow WASI insertions to retain
+the qualified ERA enum token and the existing isatty branch while selecting
+an 80-column formatting default. This default was observed in preprocessing,
+not measured as terminal behavior. The stock wrapper is unchanged and the
+existing ERA header overlay is reused. Actual lexical preprocessing and
+dependency evidence selected all four overlay paths and excluded their stock
+counterparts; the corrected compile observed 1,359 dependencies, 12 warning
+lines and no error lines.
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run duckdb target_candidate.py -- plan-common-unity
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run duckdb target_candidate.py -- \
+  overlay-common --stage /absolute/source-stage --output /absolute/new-private-common-overlay
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run duckdb target_candidate.py -- \
+  compile-common-unity --stage /absolute/source-stage --sdk /absolute/wasi-sdk \
+  --cp-headers /absolute/python3.13-header-dir --pybind /absolute/pybind11-root \
+  --output /absolute/new-private-common-output
+```
+
+The separate compile group applies the overlay and the explicit stock fallback
+only to the corrected role; actual preprocessing and compiler dependencies
+must meet the overlay gate. Existing five candidate groups retain their
+separate scopes. The original MIT notice is unchanged. These recipes and
+their local fixtures are not full native linkage, Python imports, SQL
+execution, original L19 results, guest code execution or Site activation.
+Existing archive CI remains separate.

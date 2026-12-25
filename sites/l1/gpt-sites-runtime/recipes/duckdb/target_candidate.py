@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""DuckDB 1.3.0 finite WASIp1 candidate groups: representative five, Python binding four, five residual six secondary Python binding roles, and six native engine unity roles.
+"""DuckDB 1.3.0 finite WASIp1 candidate groups: representative five, Python binding four, five residual six secondary Python binding roles, six native engine unity roles, and three common/exception/function unity roles.
 No download, source import, link, guest, runtime distribution or Site activation.
 """
 import argparse, ctypes, hashlib, json, os, re, resource, shlex, signal, stat, subprocess, time
 from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
-LOCK_PIN=[100056,"c03fecc0bd1255dfb05b9d5e1fc6b6dcdd16a662277c93300581d9bef1d55f0b"]
+LOCK_PIN=[168254, "8eddb0851f2bfbff42848b65006aa2f964bb9cb01bda6c363c86516eb43ade0b"]
 D=os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW
 F=os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK
 W=os.O_RDWR|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW
@@ -32,8 +32,8 @@ def read_named(p,expected=None,cap=96*1024*1024):
         return b,stamp(s)
     finally:os.close(fd)
 def load_lock():
-    b,_=read_named(HERE/"target-candidate.lock.json",LOCK_PIN,180000)
-    L=json.loads(b);need(L["schema"]=="lx.duckdb130.wasip1-compile-candidate/v4" and L["target"]=="wasm32-wasip1","exact target lock")
+    b,_=read_named(HERE/"target-candidate.lock.json",LOCK_PIN,300000)
+    L=json.loads(b);need(L["schema"]=="lx.duckdb130.wasip1-compile-candidate/v5" and L["target"]=="wasm32-wasip1","exact target lock")
     paths=[x["path"] for x in L["bindingRoles"]];need(len(paths)==len(set(paths))==4 and set(paths).isdisjoint(x["path"] for x in L["roles"]),"distinct binding roles")
     need(len(L["bindingOwnerCandidates"])==8 and all(x["source"] in paths for x in L["bindingOwnerCandidates"]),"binding owner candidate scope")
     residual=[x["path"] for x in L["bindingResidualRoles"]]
@@ -49,6 +49,11 @@ def load_lock():
     pe=L["engineUnityOwnerCandidates"]
     need(len(pe)==len({(x["caller"],x["symbol"]) for x in pe})==60 and len({x["symbol"] for x in pe})==34 and all(x["source"] in engine and type(x["priorCodeFunctionIndexRelocations"]) is int and x["priorCodeFunctionIndexRelocations"]>0 and len(x["wire"])==2 for x in pe),"engine unity owner candidate scope")
     ev=L["eraVariant"];need(ev["role"]=="duckdb_build/src/include/duckdb/common/enums/date_part_specifier.hpp" and len(ev["spans"])==2 and ev["inverseExact"] and ev["enumTokensUnchanged"],"exact ERA overlay scope")
+    common=[x["path"] for x in L["commonUnityRoles"]]
+    need(len(common)==len(set(common))==3 and set(common).isdisjoint(paths+residual+secondary+engine+[x["path"] for x in L["roles"]]),"distinct common unity roles")
+    pc=L["commonUnityOwnerCandidates"]
+    need(len(pc)==len({(x["caller"],x["symbol"]) for x in pc})==190 and len({x["symbol"] for x in pc})==49 and all(x["source"] in common and type(x["priorCodeFunctionIndexRelocations"]) is int and x["priorCodeFunctionIndexRelocations"]>0 and len(x["wire"])==2 for x in pc),"common unity owner scope")
+    cv=L["commonVariant"];need(cv["wrapper"]==L["commonUnityRoles"][0] and [x["role"] for x in cv["rows"]]==["duckdb_build/src/common/printer.cpp","duckdb_build/src/common/enum_util.cpp"] and [len(x["spans"]) for x in cv["rows"]]==[1,2] and all(x["inverseExact"] for x in cv["rows"]),"exact common variant scope")
     notice,_=read_named(HERE/L["license"]["name"],L["license"]["pin"],4096)
     need(git(notice)==L["license"]["git"],"original MIT notice mismatch")
     return L
@@ -59,8 +64,9 @@ def stage_receipt(stage,L):
     need(len(rows)==len(r["files"])==L["sourceStageFiles"] and sum(x[0] for x in rows.values())==L["sourceStageBytes"],"exact stage roster")
     roles=r["roles"];need(roles["includeDirectories"]==L["includeDirs"] and len(roles["listedNativeSources"])==354 and len(roles["pythonBindingSources"])==37,"exact published stock roster")
     source_git={x["path"]:x["gitBlob"] for x in r["files"]}
-    for row in L["roles"]+L["bindingRoles"]+L["bindingResidualRoles"]+L["bindingSecondaryRoles"]+L["engineUnityRoles"]:need(rows[row["path"]]==row["pin"] and source_git[row["path"]]==row["git"] and row["path"] in roles["listedNativeSources"]+roles["pythonBindingSources"],"exact selected role")
+    for row in L["roles"]+L["bindingRoles"]+L["bindingResidualRoles"]+L["bindingSecondaryRoles"]+L["engineUnityRoles"]+L["commonUnityRoles"]:need(rows[row["path"]]==row["pin"] and source_git[row["path"]]==row["git"] and row["path"] in roles["listedNativeSources"]+roles["pythonBindingSources"],"exact selected role")
     need(rows[L["eraVariant"]["role"]]==L["eraVariant"]["oldPin"] and source_git[L["eraVariant"]["role"]]==L["eraVariant"]["oldGit"],"exact stock ERA header in stage")
+    for spec in L["commonVariant"]["rows"]:need(rows[spec["role"]]==spec["oldPin"] and source_git[spec["role"]]==spec["oldGit"],"exact stock common source in stage")
     return rows
 def corrected_scheduler(stock,spec):
     need(pin(stock)==spec["oldPin"] and git(stock)==spec["oldGit"],"exact stock scheduler source")
@@ -82,6 +88,33 @@ def corrected_era(stock,spec):
         need(inv[off:off+len(raw)]==raw,"exact inverse ERA insertion");inv=inv[:off]+inv[off+len(raw):]
     need(inv==stock and pin(result)==spec["newPin"] and git(result)==spec["newGit"] and stock.count(b"\tERA,\n")==result.count(b"\tERA,\n")==1,"reversible enum tokens")
     return result
+def corrected_common(stock,spec):
+    need(pin(stock)==spec["oldPin"] and git(stock)==spec["oldGit"],"exact stock common source")
+    result=bytearray();at=0;insertions=[]
+    for lo,hi,ins in spec["spans"]:
+        need(type(lo) is int and type(hi) is int and lo==hi and at<=lo<=len(stock) and (not insertions or lo>insertions[-1][0]),"unique ordered insertion spans")
+        raw=ins.encode();result+=stock[at:lo];insertions.append((lo,len(result),raw));result+=raw;at=hi
+    result=bytes(result+stock[at:]);inv=result
+    for _,off,raw in reversed(insertions):
+        need(inv[off:off+len(raw)]==raw,"exact common inverse");inv=inv[:off]+inv[off+len(raw):]
+    need(inv==stock and pin(result)==spec["newPin"] and git(result)==spec["newGit"],"exact reversible common variant")
+    return result
+def common_overlay_rows(L):
+    c=L["commonVariant"]
+    return [(c["wrapper"]["path"],c["wrapper"]["pin"])]+[(x["role"],x["newPin"]) for x in c["rows"]]+[(L["eraVariant"]["role"],L["eraVariant"]["newPin"])]
+def overlay_common(stage,out,L):
+    stage_receipt(stage,L);c=L["commonVariant"];u=c["wrapper"]
+    ub,_=read_named(stage/u["path"],u["pin"],10000)
+    need(git(ub)==u["git"] and all(ub.count(('#include "src/common/'+n+'.cpp"').encode())==1 for n in ("printer","enum_util")),"exact stock common umbrella")
+    result={u["path"]:ub}
+    for spec in c["rows"]:
+        old,_=read_named(stage/safe(spec["role"]),spec["oldPin"],500000);result[spec["role"]]=corrected_common(old,spec)
+    e=L["eraVariant"];old,_=read_named(stage/safe(e["role"]),e["oldPin"],10000);result[e["role"]]=corrected_era(old,e)
+    fd=new_root(out)
+    try:
+        r={"GO":True,"stage":"source-only","files":{n:put(fd,n,b) for n,b in result.items()},"native":False,"link":False,"guest":False,"site":False}
+        put(fd,"receipt.json",json.dumps(r,sort_keys=True,separators=(",",":")).encode()+b"\n");return r
+    finally:os.close(fd)
 def new_root(p):
     p=Path(p).absolute();need(p.parent.resolve(strict=True)==p.parent and not os.path.lexists(p),"fresh canonical output required")
     pd=os.open(p.parent,D)
@@ -174,6 +207,27 @@ def plan_binding_secondary(L):
     return {"GO":True,"stage":"binding-secondary-plan-only","target":L["target"],"roles":[x["path"] for x in L["bindingSecondaryRoles"]],"sourcePins":L["bindingSecondaryRoles"],"flags":L["flags"],"includeDirectories":L["includeDirs"],"priorMeasuredCodeFunctionIndexReferences":L["bindingSecondaryOwnerCandidates"],"sdkScope":L["sdk"]["scope"],"native":False,"link":False,"guest":False,"site":False}
 def plan_engine_unity(L):
     return {"GO":True,"stage":"engine-unity-plan-only","target":L["target"],"roles":[x["path"] for x in L["engineUnityRoles"]],"sourcePins":L["engineUnityRoles"],"flags":L["flags"],"includeDirectories":L["includeDirs"],"priorMeasuredCodeFunctionIndexReferences":L["engineUnityOwnerCandidates"],"eraVariant":L["eraVariant"],"preprocessBeforeCorrectedRole":True,"sdkScope":L["sdk"]["scope"],"native":False,"link":False,"guest":False,"site":False}
+def plan_common_unity(L):
+    return {"GO":True,"stage":"common-unity-plan-only","target":L["target"],"roles":[x["path"] for x in L["commonUnityRoles"]],"sourcePins":L["commonUnityRoles"],"flags":L["flags"],"includeDirectories":L["includeDirs"],"priorMeasuredCodeFunctionIndexReferences":L["commonUnityOwnerCandidates"],"commonVariant":L["commonVariant"],"eraVariant":L["eraVariant"],"preprocessBeforeCorrectedRole":True,"stockIncludeFallback":"duckdb_build","sdkScope":L["sdk"]["scope"],"native":False,"link":False,"guest":False,"site":False}
+def common_lexical(b,variant,sdk,L):
+    current="";enum_era=qualified=fmt=isatty=ioctl=macro=undef_header=undef_enum=0
+    header=str(variant/L["eraVariant"]["role"]);printer=str(variant/L["commonVariant"]["rows"][0]["role"]);enum=str(variant/L["commonVariant"]["rows"][1]["role"])
+    qualified_tokens=re.findall(rb"\bDatePartSpecifier\s*::\s*(?:ERA|0[xX]2002[cC]|131116)\b",b)
+    for line in b.splitlines():
+        m=re.fullmatch(rb'# (\d+) "([^"]+)"(?: [0-9 ]+)?',line)
+        if m:current=m[2].decode("utf8","replace");continue
+        if current==header:
+            enum_era+=bool(re.fullmatch(rb"\s*ERA\s*,\s*",line));undef_header+=line==b"#undef ERA"
+        if current==enum:
+            qualified+=len(re.findall(rb"\bDatePartSpecifier\s*::\s*ERA\b",line));undef_enum+=line==b"#undef ERA"
+        if current==printer:
+            fmt+=bool(re.fullmatch(rb"\s*return\s+80\s*;\s*",line));isatty+=len(re.findall(rb"\bisatty\s*\(",line))
+            ioctl+=len(re.findall(rb"\b(?:winsize|TIOCGWINSZ|ioctl)\b",line))
+        if current==str(sdk/"share/wasi-sysroot/include/wasm32-wasip1/langinfo.h") and line==b"#define ERA 0x2002C":macro+=1
+    decl=len(re.findall(rb"\benum class DatePartSpecifier\s*:\s*uint8_t\s*\{",b))
+    return {"GO":decl==enum_era==qualified==len(qualified_tokens)==fmt==isatty==macro==undef_header==undef_enum==1 and ioctl==0,"enumDeclarations":decl,"enumERALiterals":enum_era,"qualifiedLiteralERA":qualified,"qualifiedERAorNumericExpansion":len(qualified_tokens),"printerFormatting80":fmt,"printerIsatty":isatty,"printerActiveIoctl":ioctl,"sdkERAMacro":macro,"headerUndef":undef_header,"enumUndef":undef_enum,"preprocessedPin":pin(b)}
+def check_common_dependencies(paths,stage,variant,L):
+    need(all(str(variant/n) in paths and str(stage/n) not in paths for n,_ in common_overlay_rows(L)),"actual four common overlay dependencies selected; stock counterparts excluded")
 def era_lexical(b,overlay_path,sdk):
     current="";enum_era=0;sdk_macro=0;qualified=re.findall(rb"\bDatePartSpecifier\s*::\s*(?:ERA|0[xX]2002[cC]|131116)\b",b)
     for line in b.splitlines():
@@ -183,24 +237,25 @@ def era_lexical(b,overlay_path,sdk):
         if current==str(sdk/"share/wasi-sysroot/include/wasm32-wasip1/langinfo.h") and line==b"#define ERA 0x2002C":sdk_macro+=1
     decl=len(re.findall(rb"\benum class DatePartSpecifier\s*:\s*uint8_t\s*\{",b))
     return {"GO":decl==enum_era==sdk_macro==1 and len(qualified)==0,"enumDeclarations":decl,"enumERALiterals":enum_era,"sdkERAMacro":sdk_macro,"qualifiedERAorNumericExpansion":len(qualified),"preprocessedPin":pin(b)}
-def era_preprocess(arg,source,sdk,stage,variant,out,fd,env,L,inputs):
-    label="era-preprocess";dep=out/(label+".d");target=out/"era-preprocess.ii"
+def era_preprocess(arg,source,sdk,stage,variant,out,fd,env,L,inputs,common=False):
+    label="common-preprocess" if common else "era-preprocess";dep=out/(label+".d");target=out/"era-preprocess.ii"
     prefix=arg[:arg.index("-o")];argv=[*prefix,"-E","-dD","-o","-","-MD","-MF",str(dep),"-MT",str(target),str(source)]
     run=run_child(argv,fd,label,str(out/"work"),env,90);need(run["child"]==0 and not run["timed"],"actual ERA preprocessing child hold")
-    raw,w=read_named(out/(label+".stdout"),cap=64*1024*1024);res=era_lexical(raw,variant/L["eraVariant"]["role"],sdk)
+    raw,w=read_named(out/(label+".stdout"),cap=64*1024*1024);res=common_lexical(raw,variant,sdk,L) if common else era_lexical(raw,variant/L["eraVariant"]["role"],sdk)
     db,_=read_named(dep,cap=8*1024*1024);before,sep,rest=db.decode().replace("\\\n"," ").partition(":")
     need(sep and Path(before.strip()).resolve()==target,"actual preprocessor dependency target")
     paths=[str((out/"work"/p).resolve(strict=True)) for p in shlex.split(rest)]
     need(str(source) in paths and len(paths)==len(set(paths)) and str(variant/L["eraVariant"]["role"]) in paths and str(stage/L["eraVariant"]["role"]) not in paths,"actual ERA overlay preprocessor dependency")
+    if common:check_common_dependencies(paths,stage,variant,L)
     for p in paths:
         if p in inputs:need(stamp(os.lstat(p))==inputs[p][2],"preprocessor input changed")
         else:need(Path(p).is_relative_to(sdk/"share/wasi-sysroot/include") or Path(p).is_relative_to(sdk/"lib/clang/23/include"),"foreign preprocessor dependency")
     need(stamp(os.stat(label+".stdout",dir_fd=fd,follow_symlinks=False))==w,"exact temporary preprocessing output");os.unlink(label+".stdout",dir_fd=fd)
     res.update({"dependencyCount":len(paths),"preprocessedTemporaryRemoved":True,"child":run["child"]});return res
-def compile_roles(stage,sdk,cp,pybind,out,L,bindings=False,residuals=False,secondary=False,engine=False):
-    need(sum(bool(x) for x in (bindings,residuals,secondary,engine))<=1,"select one binding candidate group")
+def compile_roles(stage,sdk,cp,pybind,out,L,bindings=False,residuals=False,secondary=False,engine=False,common=False):
+    need(sum(bool(x) for x in (bindings,residuals,secondary,engine,common))<=1,"select one candidate group")
     need(os.uname().machine=="x86_64" and os.uname().sysname=="Linux","candidate compiler host Linux x86_64")
-    rows=stage_receipt(stage,L);inputs={};selected=L["engineUnityRoles"] if engine else L["bindingSecondaryRoles"] if secondary else L["bindingResidualRoles"] if residuals else L["bindingRoles"] if bindings else L["roles"]
+    rows=stage_receipt(stage,L);inputs={};selected=L["commonUnityRoles"] if common else L["engineUnityRoles"] if engine else L["bindingSecondaryRoles"] if secondary else L["bindingResidualRoles"] if residuals else L["bindingRoles"] if bindings else L["roles"]
     binding_group=bindings or residuals or secondary
     selected_git={r["path"]:r["git"] for r in selected}
     for n,p in rows.items():
@@ -220,7 +275,11 @@ def compile_roles(stage,sdk,cp,pybind,out,L,bindings=False,residuals=False,secon
     try:
         for n in ("work","tmp"):os.mkdir(n,0o700,dir_fd=fd)
         variant=out/"overlay"
-        if engine:
+        if common:
+            overlay_common(stage,variant,L)
+            for n,p in common_overlay_rows(L):
+                _,w=read_named(variant/n,p,500000);inputs[str(variant/n)]=("common-variant",n,w,p)
+        elif engine:
             overlay_era(stage,variant,L)
             n=L["eraVariant"]["role"];p=L["eraVariant"]["newPin"];_,w=read_named(variant/n,p,10000);inputs[str(variant/n)]=("ERA-variant",n,w,p)
         elif not binding_group:
@@ -232,14 +291,15 @@ def compile_roles(stage,sdk,cp,pybind,out,L,bindings=False,residuals=False,secon
         vb,_=read_named(out/"compiler-version.stdout",cap=65536)
         need(ver["child"]==0 and not ver["timed"] and b"clang version" in vb and b"23.1.0-wasi-sdk" in vb,"actual compiler candidate version mismatch")
         for role in selected:
-            n=role["path"];source=(variant if not binding_group and not engine and n==L["umbrella"]["path"] else stage)/n;label=n.replace("/","__")+".obj";target=out/label;dep=out/(label+".d")
+            n=role["path"];common_role=common and n==L["commonVariant"]["wrapper"]["path"];source=(variant if common_role or (not binding_group and not engine and not common and n==L["umbrella"]["path"]) else stage)/n;label=n.replace("/","__")+".obj";target=out/label;dep=out/(label+".d")
             era_role=engine and n==L["engineUnityEvidence"]["priorFailedRole"]
-            extra=["-I"+str(variant/"duckdb_build/src/include")] if era_role else []
-            arg=[str(sdk/"bin/clang++"),"--target=wasm32-wasip1","--sysroot="+str(sdk/"share/wasi-sysroot"),*L["flags"],*extra,*["-I"+str(stage/p) for p in L["includeDirs"]],"-I"+str(cp),"-I"+str(pybind/"include"),"-o",str(target),"-c",str(source),"-MD","-MF",str(dep),"-MT",str(target)]
+            extra=["-I"+str(variant/"duckdb_build/src/include")] if common_role or era_role else []
+            fallback=["-I"+str(stage/"duckdb_build")] if common_role else []
+            arg=[str(sdk/"bin/clang++"),"--target=wasm32-wasip1","--sysroot="+str(sdk/"share/wasi-sysroot"),*L["flags"],*extra,*["-I"+str(stage/p) for p in L["includeDirs"]],*fallback,"-I"+str(cp),"-I"+str(pybind/"include"),"-o",str(target),"-c",str(source),"-MD","-MF",str(dep),"-MT",str(target)]
             item={"role":n,"GO":False}
             try:
-                if era_role:
-                    item["preprocess"]=era_preprocess(arg,source,sdk,stage,variant,out,fd,env,L,inputs);need(item["preprocess"]["GO"],"actual scoped ERA lexical hold")
+                if era_role or common_role:
+                    item["preprocess"]=era_preprocess(arg,source,sdk,stage,variant,out,fd,env,L,inputs,common=common_role);need(item["preprocess"]["GO"],"actual scoped overlay lexical hold")
                 item.update(run_child(arg,fd,label,str(out/"work"),env,200))
                 if item["child"]==0 and not item["timed"]:
                     ob,_=read_named(target,cap=128*1024*1024);need(ob[:8]==b"\0asm\1\0\0\0","actual relocatable Wasm output framing")
@@ -255,19 +315,20 @@ def compile_roles(stage,sdk,cp,pybind,out,L,bindings=False,residuals=False,secon
                             raw,w=read_named(path,cap=16*1024*1024);kind="SDK-observed-not-pre-pinned";rel=str(path.relative_to(sdk));pin0=pin(raw)
                         dr.append([kind,rel,pin0])
                     if era_role:need(str(variant/L["eraVariant"]["role"]) in paths and str(stage/L["eraVariant"]["role"]) not in paths,"actual ERA variant selected")
-                    if source.is_relative_to(variant):
+                    if common_role:check_common_dependencies(paths,stage,variant,L)
+                    elif source.is_relative_to(variant):
                         need(str(variant/L["scheduler"]["path"]) in paths and str(stage/L["scheduler"]["path"]) not in paths,"actual scheduler variant selected")
                     item.update({"GO":True,"object":pin(ob),"dependencyCount":len(dr),"dependencies":dr})
             except (OSError,ValueError,subprocess.SubprocessError) as exc:item["error"]=type(exc).__name__
             reports.append(item)
-        result={"GO":len(reports)==len(selected) and all(r["GO"] for r in reports),"stage":"engine-unity-candidate-compile-only" if engine else "binding-secondary-candidate-compile-only" if secondary else "binding-residual-candidate-compile-only" if residuals else "binding-candidate-compile-only" if bindings else "candidate-compile-only","roles":reports,"sdkScope":L["sdk"]["scope"],"link":False,"guest":False,"site":False}
+        result={"GO":len(reports)==len(selected) and all(r["GO"] for r in reports),"stage":"common-unity-candidate-compile-only" if common else "engine-unity-candidate-compile-only" if engine else "binding-secondary-candidate-compile-only" if secondary else "binding-residual-candidate-compile-only" if residuals else "binding-candidate-compile-only" if bindings else "candidate-compile-only","roles":reports,"sdkScope":L["sdk"]["scope"],"link":False,"guest":False,"site":False}
         put(fd,"receipt.json",json.dumps(result,sort_keys=True,separators=(",",":")).encode()+b"\n")
         return result
     finally:
         for s,h in previous.items():signal.signal(s,h)
         os.umask(oldmask);os.close(fd)
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("action",choices=["plan","overlay","compile","plan-bindings","compile-bindings","plan-binding-residuals","compile-binding-residuals","plan-binding-secondary","compile-binding-secondary","plan-engine-unity","overlay-era","compile-engine-unity"]);p.add_argument("--stage");p.add_argument("--output");p.add_argument("--sdk");p.add_argument("--cp-headers");p.add_argument("--pybind");a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("action",choices=["plan","overlay","compile","plan-bindings","compile-bindings","plan-binding-residuals","compile-binding-residuals","plan-binding-secondary","compile-binding-secondary","plan-engine-unity","overlay-era","compile-engine-unity","plan-common-unity","overlay-common","compile-common-unity"]);p.add_argument("--stage");p.add_argument("--output");p.add_argument("--sdk");p.add_argument("--cp-headers");p.add_argument("--pybind");a=p.parse_args()
     os.umask(0o077)
     try:
         L=load_lock()
@@ -276,14 +337,16 @@ def main():
         elif a.action=="plan-binding-residuals":r=plan_binding_residuals(L)
         elif a.action=="plan-binding-secondary":r=plan_binding_secondary(L)
         elif a.action=="plan-engine-unity":r=plan_engine_unity(L)
+        elif a.action=="plan-common-unity":r=plan_common_unity(L)
         else:
             need(a.stage and a.output,"explicit local stage and fresh output required");stage=Path(a.stage).resolve(strict=True);out=Path(a.output).absolute()
             if a.action=="overlay":r=overlay(stage,out,L)
             elif a.action=="overlay-era":r=overlay_era(stage,out,L)
+            elif a.action=="overlay-common":r=overlay_common(stage,out,L)
             else:
                 need(a.sdk and a.cp_headers and a.pybind,"explicit local SDK and header roots required")
-                r=compile_roles(stage,Path(a.sdk).resolve(strict=True),Path(a.cp_headers).resolve(strict=True),Path(a.pybind).resolve(strict=True),out,L,bindings=(a.action=="compile-bindings"),residuals=(a.action=="compile-binding-residuals"),secondary=(a.action=="compile-binding-secondary"),engine=(a.action=="compile-engine-unity"))
-        print(json.dumps({k:v for k,v in r.items() if k!="roles" or a.action in ("plan","plan-bindings","plan-binding-residuals","plan-binding-secondary","plan-engine-unity")},sort_keys=True,separators=(",",":")))
+                r=compile_roles(stage,Path(a.sdk).resolve(strict=True),Path(a.cp_headers).resolve(strict=True),Path(a.pybind).resolve(strict=True),out,L,bindings=(a.action=="compile-bindings"),residuals=(a.action=="compile-binding-residuals"),secondary=(a.action=="compile-binding-secondary"),engine=(a.action=="compile-engine-unity"),common=(a.action=="compile-common-unity"))
+        print(json.dumps({k:v for k,v in r.items() if k!="roles" or a.action in ("plan","plan-bindings","plan-binding-residuals","plan-binding-secondary","plan-engine-unity","plan-common-unity")},sort_keys=True,separators=(",",":")))
         return 0 if r["GO"] else 2
     except (OSError,ValueError,KeyError,InterruptedError,subprocess.SubprocessError) as e:
         print(json.dumps({"GO":False,"stage":a.action,"error":type(e).__name__,"link":False,"guest":False}));return 2
