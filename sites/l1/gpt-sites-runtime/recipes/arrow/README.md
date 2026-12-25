@@ -72,3 +72,30 @@ Select the source-pinned stock group `dataset-projector-scan-node` with `plan-pr
 ### Python reader and benchmark candidates
 
 Select the stock source-pinned group `python-reader-benchmark` with `plan-providers --group python-reader-benchmark`. It uses the existing Python provider profile and explicit include roots. The prior compile-only objects were 881 bytes (benchmark) and 34,154 bytes (IPC), with 811 and 857 dependency rows, respectively. Independent actual strong definitions (flags 0), CODE frames and exact Wasm wires matched three prior `pyarrow/lib` callable identities: Benchmark_PandasObjectIsNull (one CODE function-index reference), PyRecordBatchReader::Make and CastingRecordBatchReader::Make (one reference each). The benchmark used target NumPy headers; both used target CPython headers. These are three distinct prior strong candidate identities, not final linkage or opcode/runtime proof. The finite plan now totals 117 roles and 237 distinct prior measured strong identities (231 CODE function-index, six other-only); the eight earlier weak CODE/COMDAT candidates and their strong-only target HOLD remain separate. No full link, final archive-member selection, COMDAT survival, guest, or Site claim.
+
+### Bit and decimal utility provider candidates
+
+The two stock source-pinned groups `bit-utilities` (four roles) and `decimal-utilities` (two roles) use the existing measured core WASIp1 C++17 profile. Previous genuine compile-only objects totaled 34,944 bytes and 132,758 bytes, respectively, with 2,361 and 1,292 dependency rows. Independent actual Wasm wires, strong flags 0 and physical CODE frames match 16 prior bit owner identities (145 role-symbol rows, 4,879 CODE function-index relocations) and 97 prior decimal owner identities (263 rows, 3,233 relocations). These are counts of prior relocation evidence, not opcode execution or linker selection. The separate 16 Array/Builder names (24 rows, 34 references) are not covered by the decimal group.
+
+```sh
+python3 arrow_recipe.py plan-providers --group bit-utilities --group decimal-utilities
+python3 arrow_recipe.py compile-providers --group bit-utilities --group decimal-utilities \
+  --source ./arrow-source --profile ./profile --arrow-config ./arrow-config \
+  --sdk ./wasi-sdk --arrow-archive /path/to/apache-arrow-20.0.0.tar.gz --out ./bit-decimal-native
+```
+
+Before the following increment, the finite plan contained 123 genuine candidates and 350 distinct prior measured strong identities (344 CODE function-index, six other-only); the eight earlier Python-helper weak CODE/COMDAT candidates remain separate with their strong-only target HOLD. A separate roster preserves the fourteen already observed strong definitions. Build host Linux x86_64, target wasm32-wasip1. The same explicit roots, pinned archive and dependency checks, partial SDK provenance, bounded child policies and fresh outputs apply. No new per-role CMake database, full link, COMDAT survival, original scientific calculation, guest or Site activation is established. The plan and synthetic tests do not run a compiler.
+
+
+### Datum, ArrayBuilder base and buffer provider candidates
+
+The stock group `datum-builder-buffer` adds three exact source-pinned core WASIp1 C++17 roles: `array/builder_base.cc`, `datum.cc` and `buffer.cc`. Their previous genuine compile-only objects totaled 224,870 bytes, with 2,072 dependency rows, four warnings and zero error lines. Independent fresh saved-object machine decoding confirmed 29 distinct strong flags-0 definitions, physical CODE frames and exact Wasm wires corresponding to 258 prior role-symbol rows and 1,580 CODE function-index relocations. Three additional free Builder owner names (13 prior rows, 193 CODE relocations) were not defined or used in these three measured objects; they remain a separate scoped HOLD, not global absence or a strong definition claim.
+
+```sh
+python3 arrow_recipe.py plan-providers --group datum-builder-buffer
+python3 arrow_recipe.py compile-providers --group datum-builder-buffer \
+  --source ./arrow-source --profile ./profile --arrow-config ./arrow-config \
+  --sdk ./wasi-sdk --arrow-archive /path/to/apache-arrow-20.0.0.tar.gz --out ./datum-builder-buffer-native
+```
+
+The finite plan now contains 126 roles and 379 distinct prior measured strong identities (373 CODE function-index, six other-only), eight separately retained weak CODE/COMDAT candidates and their earlier strong-only target HOLD, plus fourteen separately observed strong definitions. The separate free Builder HOLD is not counted among strong or weak owners. Existing source and archive pins, target profile, bounded compile-only execution and dependency checks remain unchanged; no per-role CMake database, final link, COMDAT survivor, calculation, guest or Site result is established.

@@ -981,3 +981,56 @@ applicable. No copied stock source, raw object, private input path,
 full link, import, SQL/original calculation result, guest or Site is
 supplied. Local deterministic fixtures and existing archive CI are
 separate from prior actual target evidence.
+
+### Arrow bit, decimal, datum, builder and buffer stock utility candidates (20.0.0)
+
+The finite public provider roster adds six previously compiled stock utility
+roles: `bit_block_counter.cc`, `bitmap_ops.cc`,
+`bit_util.cc`, `bit_run_reader.cc`, `basic_decimal.cc` and `decimal.cc`.
+The four bit utility objects measured 34,944 bytes in total and 2,361
+dependency entries; sixteen measured strong identities matched 145 prior
+caller/name rows with 4,879 CODE function-index relocations. The two decimal
+objects measured 132,758 bytes and 1,292 dependency entries; 97 measured
+strong identities matched 263 prior caller/name rows with 3,233 CODE
+function-index relocations. Actual target objects, wire and CODE evidence,
+and saved private version-zero readbacks were independently verified.
+These candidate owner matches do not assert execution of the corresponding
+opcode, archive extraction, final body survival or complete link.
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run arrow arrow_recipe.py -- plan-providers --group bit-utilities
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run arrow arrow_recipe.py -- plan-providers --group decimal-utilities
+```
+
+The new `datum-builder-buffer` group adds the three previously compiled
+stock roles `array/builder_base.cc`, `datum.cc` and `buffer.cc`. Their actual
+objects measured 224,870 bytes in total, 2,072 dependency entries, four
+warning lines and zero errors. Independent machine decoding and fresh
+private saved-version-zero readback confirmed 29 distinct matching strong
+definitions (flags zero), 258 measured prior caller/name rows, and 1,580
+prior CODE function-index relocations. Three other measured free Builder
+identities, across thirteen prior rows and 193 relocations, have no exact
+D or U occurrence in these three current roles. Their owner target remains
+HOLD in this finite cohort; no global absence or alternative owner is
+inferred.
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run arrow arrow_recipe.py -- plan-providers --group datum-builder-buffer
+```
+
+The cumulative finite recipe is now 126 genuine stock candidate roles,
+33,649,773 bytes across their prior actual compiled objects, and 379
+measured strong owner identities (373 CODE function-index, six other-only).
+The fourteen earlier observed Acero definitions remain separately counted;
+the earlier eight weak identities are not promoted to strong.
+
+Each metadata-only plan and explicit selected compile-providers action uses
+the locked stock source and existing target core profile. The offline Linux
+x86-64 compiler host remains distinct from the wasm32-wasip1 target; partial
+SDK provenance does not establish the complete dependency environment.
+Previously measured eight weak definitions remain separate from strong-only
+owner matches and their strong target HOLD remains. No copied third-party
+source, raw object, private input path, full link, COMDAT survival, Python
+import, original calculation, guest or Site is supplied. Local fixture and
+the existing archive CI results remain distinct from prior actual target
+evidence.
