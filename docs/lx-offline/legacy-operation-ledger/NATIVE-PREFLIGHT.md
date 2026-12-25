@@ -737,3 +737,40 @@ it does not re-decode the resulting Wasm machine symbols. Neither source
 archives nor raw object bytes are published. Local fixture tests and existing
 archive CI are separate from the actual prior target evidence; complete link,
 original L19 result, guest and Site activation remain unverified.
+
+### DuckDB additional binding and standalone PostgresParser candidates
+
+Four separately selected genuine stock source roles cover Python value
+conversion, Python objects, NumPy raw array wrapping, and the standalone
+C++ PostgresParser wrapper. Prior actual compile-only output totaled
+683,723 bytes of Wasm relocatable objects (4,457 dependency entries,
+28 warning lines and no error lines). Same-attempt independent typed
+machine evidence matched 13 named prior CODE function-index role-symbol
+rows (12 distinct names, 57 relocations) to unique strong definitions
+and exact Wasm wires and CODE frames. One additional aggregate-only
+PythonObject::Initialize reference matched an actual strong definition,
+wire and CODE frame; the aggregate did not retain its caller. This is
+index relocation and provider-candidate evidence, not opcode, linker
+closure or runtime proof.
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run duckdb target_candidate.py -- plan-binding-postgres
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run duckdb target_candidate.py -- \
+  compile-binding-postgres --stage /absolute/source-stage --sdk /absolute/wasi-sdk \
+  --cp-headers /absolute/python3.13-header-dir --pybind /absolute/pybind11-root \
+  --output /absolute/new-private-binding-postgres-output
+```
+
+This is a separate stock-only group with no overlay or prior-group replay.
+The existing exact source-stage receipt, 47 include-directory roles, CPython
+and pybind11 candidate header pins, SDK anchors, and bounded offline compiler
+policy apply. The Linux x86-64 build host and wasm32-wasip1 target are distinct;
+the SDK's complete provenance is not claimed. The public recipe contains
+only stock source paths, SHA-256/Git identities and measured role/type
+metadata; it does not supply third-party source, copied code or derivative
+binaries. The original DuckDB MIT notice remains unchanged; third-party
+PostgresParser/libpg_query license applicability is not independently
+established and its distribution remains HOLD. Local deterministic
+fixtures and existing archive CI are separate from prior native evidence.
+No linked package, SQL execution, original L19 result, guest or Site is
+claimed.

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""DuckDB 1.3.0 finite WASIp1 candidate groups: representative five, Python binding four, five residual six secondary Python binding roles, six native engine unity roles, and three common/exception/function unity roles.
+"""DuckDB 1.3.0 finite WASIp1 candidate groups: representative five, four Python binding roles, five binding residual roles, six secondary bindings, six native engine unity roles, three common/exception/function unity roles, and four additional binding/PostgresParser stock roles.
 No download, source import, link, guest, runtime distribution or Site activation.
 """
 import argparse, ctypes, hashlib, json, os, re, resource, shlex, signal, stat, subprocess, time
 from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
-LOCK_PIN=[168254, "8eddb0851f2bfbff42848b65006aa2f964bb9cb01bda6c363c86516eb43ade0b"]
+LOCK_PIN=[175369, "2251778131ab384c9334244b53b1b2e776261b9d26bc00ae9ed3e601adac0007"]
 D=os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW
 F=os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK
 W=os.O_RDWR|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW
@@ -33,7 +33,7 @@ def read_named(p,expected=None,cap=96*1024*1024):
     finally:os.close(fd)
 def load_lock():
     b,_=read_named(HERE/"target-candidate.lock.json",LOCK_PIN,300000)
-    L=json.loads(b);need(L["schema"]=="lx.duckdb130.wasip1-compile-candidate/v5" and L["target"]=="wasm32-wasip1","exact target lock")
+    L=json.loads(b);need(L["schema"]=="lx.duckdb130.wasip1-compile-candidate/v6" and L["target"]=="wasm32-wasip1","exact target lock")
     paths=[x["path"] for x in L["bindingRoles"]];need(len(paths)==len(set(paths))==4 and set(paths).isdisjoint(x["path"] for x in L["roles"]),"distinct binding roles")
     need(len(L["bindingOwnerCandidates"])==8 and all(x["source"] in paths for x in L["bindingOwnerCandidates"]),"binding owner candidate scope")
     residual=[x["path"] for x in L["bindingResidualRoles"]]
@@ -54,6 +54,12 @@ def load_lock():
     pc=L["commonUnityOwnerCandidates"]
     need(len(pc)==len({(x["caller"],x["symbol"]) for x in pc})==190 and len({x["symbol"] for x in pc})==49 and all(x["source"] in common and type(x["priorCodeFunctionIndexRelocations"]) is int and x["priorCodeFunctionIndexRelocations"]>0 and len(x["wire"])==2 for x in pc),"common unity owner scope")
     cv=L["commonVariant"];need(cv["wrapper"]==L["commonUnityRoles"][0] and [x["role"] for x in cv["rows"]]==["duckdb_build/src/common/printer.cpp","duckdb_build/src/common/enum_util.cpp"] and [len(x["spans"]) for x in cv["rows"]]==[1,2] and all(x["inverseExact"] for x in cv["rows"]),"exact common variant scope")
+    post=[x["path"] for x in L["bindingPostgresRoles"]]
+    need(len(post)==len(set(post))==4 and set(post).isdisjoint(paths+residual+secondary+engine+common+[x["path"] for x in L["roles"]]),"distinct three binding and one standalone PostgresParser role")
+    need(post==["src/native/python_conversion.cpp","src/native/python_objects.cpp","src/numpy/raw_array_wrapper.cpp","duckdb_build/third_party/libpg_query/postgres_parser.cpp"],"exact four stock roles")
+    pp=L["bindingPostgresOwnerCandidates"];extra=L["bindingPostgresAggregateOnly"]
+    need(len(pp)==len({(x["caller"],x["symbol"]) for x in pp})==13 and len({x["symbol"] for x in pp})==12 and all(x["source"] in post and type(x["priorCodeFunctionIndexRelocations"]) is int and x["priorCodeFunctionIndexRelocations"]>0 and len(x["wire"])==2 for x in pp) and sum(x["priorCodeFunctionIndexRelocations"] for x in pp)==57,"exact finite owner candidate scope")
+    need(len(extra)==1 and extra[0]["symbol"]=="_ZN6duckdb12PythonObject10InitializeEv" and extra[0]["wire"]==[[],[]] and extra[0]["source"]==post[1] and extra[0]["priorCodeFunctionIndexRelocations"]==1 and "caller" not in extra[0],"aggregate-only additional reference; no inferred caller")
     notice,_=read_named(HERE/L["license"]["name"],L["license"]["pin"],4096)
     need(git(notice)==L["license"]["git"],"original MIT notice mismatch")
     return L
@@ -64,7 +70,8 @@ def stage_receipt(stage,L):
     need(len(rows)==len(r["files"])==L["sourceStageFiles"] and sum(x[0] for x in rows.values())==L["sourceStageBytes"],"exact stage roster")
     roles=r["roles"];need(roles["includeDirectories"]==L["includeDirs"] and len(roles["listedNativeSources"])==354 and len(roles["pythonBindingSources"])==37,"exact published stock roster")
     source_git={x["path"]:x["gitBlob"] for x in r["files"]}
-    for row in L["roles"]+L["bindingRoles"]+L["bindingResidualRoles"]+L["bindingSecondaryRoles"]+L["engineUnityRoles"]+L["commonUnityRoles"]:need(rows[row["path"]]==row["pin"] and source_git[row["path"]]==row["git"] and row["path"] in roles["listedNativeSources"]+roles["pythonBindingSources"],"exact selected role")
+    for row in L["roles"]+L["bindingRoles"]+L["bindingResidualRoles"]+L["bindingSecondaryRoles"]+L["engineUnityRoles"]+L["commonUnityRoles"]+L["bindingPostgresRoles"]:need(rows[row["path"]]==row["pin"] and source_git[row["path"]]==row["git"] and row["path"] in roles["listedNativeSources"]+roles["pythonBindingSources"],"exact selected role")
+    need(all(x["path"] in roles["pythonBindingSources"] for x in L["bindingPostgresRoles"][:3]) and L["bindingPostgresRoles"][3]["path"] in roles["listedNativeSources"],"exact binding and standalone stock roles")
     need(rows[L["eraVariant"]["role"]]==L["eraVariant"]["oldPin"] and source_git[L["eraVariant"]["role"]]==L["eraVariant"]["oldGit"],"exact stock ERA header in stage")
     for spec in L["commonVariant"]["rows"]:need(rows[spec["role"]]==spec["oldPin"] and source_git[spec["role"]]==spec["oldGit"],"exact stock common source in stage")
     return rows
@@ -209,6 +216,8 @@ def plan_engine_unity(L):
     return {"GO":True,"stage":"engine-unity-plan-only","target":L["target"],"roles":[x["path"] for x in L["engineUnityRoles"]],"sourcePins":L["engineUnityRoles"],"flags":L["flags"],"includeDirectories":L["includeDirs"],"priorMeasuredCodeFunctionIndexReferences":L["engineUnityOwnerCandidates"],"eraVariant":L["eraVariant"],"preprocessBeforeCorrectedRole":True,"sdkScope":L["sdk"]["scope"],"native":False,"link":False,"guest":False,"site":False}
 def plan_common_unity(L):
     return {"GO":True,"stage":"common-unity-plan-only","target":L["target"],"roles":[x["path"] for x in L["commonUnityRoles"]],"sourcePins":L["commonUnityRoles"],"flags":L["flags"],"includeDirectories":L["includeDirs"],"priorMeasuredCodeFunctionIndexReferences":L["commonUnityOwnerCandidates"],"commonVariant":L["commonVariant"],"eraVariant":L["eraVariant"],"preprocessBeforeCorrectedRole":True,"stockIncludeFallback":"duckdb_build","sdkScope":L["sdk"]["scope"],"native":False,"link":False,"guest":False,"site":False}
+def plan_binding_postgres(L):
+    return {"GO":True,"stage":"binding-postgres-plan-only","target":L["target"],"roles":[x["path"] for x in L["bindingPostgresRoles"]],"sourcePins":L["bindingPostgresRoles"],"flags":L["flags"],"includeDirectories":L["includeDirs"],"priorMeasuredCodeFunctionIndexReferences":L["bindingPostgresOwnerCandidates"],"priorAggregateOnly":L["bindingPostgresAggregateOnly"],"sdkScope":L["sdk"]["scope"],"native":False,"link":False,"guest":False,"site":False}
 def common_lexical(b,variant,sdk,L):
     current="";enum_era=qualified=fmt=isatty=ioctl=macro=undef_header=undef_enum=0
     header=str(variant/L["eraVariant"]["role"]);printer=str(variant/L["commonVariant"]["rows"][0]["role"]);enum=str(variant/L["commonVariant"]["rows"][1]["role"])
@@ -252,11 +261,11 @@ def era_preprocess(arg,source,sdk,stage,variant,out,fd,env,L,inputs,common=False
         else:need(Path(p).is_relative_to(sdk/"share/wasi-sysroot/include") or Path(p).is_relative_to(sdk/"lib/clang/23/include"),"foreign preprocessor dependency")
     need(stamp(os.stat(label+".stdout",dir_fd=fd,follow_symlinks=False))==w,"exact temporary preprocessing output");os.unlink(label+".stdout",dir_fd=fd)
     res.update({"dependencyCount":len(paths),"preprocessedTemporaryRemoved":True,"child":run["child"]});return res
-def compile_roles(stage,sdk,cp,pybind,out,L,bindings=False,residuals=False,secondary=False,engine=False,common=False):
-    need(sum(bool(x) for x in (bindings,residuals,secondary,engine,common))<=1,"select one candidate group")
+def compile_roles(stage,sdk,cp,pybind,out,L,bindings=False,residuals=False,secondary=False,engine=False,common=False,binding_postgres=False):
+    need(sum(bool(x) for x in (bindings,residuals,secondary,engine,common,binding_postgres))<=1,"select one candidate group")
     need(os.uname().machine=="x86_64" and os.uname().sysname=="Linux","candidate compiler host Linux x86_64")
-    rows=stage_receipt(stage,L);inputs={};selected=L["commonUnityRoles"] if common else L["engineUnityRoles"] if engine else L["bindingSecondaryRoles"] if secondary else L["bindingResidualRoles"] if residuals else L["bindingRoles"] if bindings else L["roles"]
-    binding_group=bindings or residuals or secondary
+    rows=stage_receipt(stage,L);inputs={};selected=L["bindingPostgresRoles"] if binding_postgres else L["commonUnityRoles"] if common else L["engineUnityRoles"] if engine else L["bindingSecondaryRoles"] if secondary else L["bindingResidualRoles"] if residuals else L["bindingRoles"] if bindings else L["roles"]
+    binding_group=bindings or residuals or secondary or binding_postgres
     selected_git={r["path"]:r["git"] for r in selected}
     for n,p in rows.items():
         b,w=read_named(stage/n,p)
@@ -321,14 +330,14 @@ def compile_roles(stage,sdk,cp,pybind,out,L,bindings=False,residuals=False,secon
                     item.update({"GO":True,"object":pin(ob),"dependencyCount":len(dr),"dependencies":dr})
             except (OSError,ValueError,subprocess.SubprocessError) as exc:item["error"]=type(exc).__name__
             reports.append(item)
-        result={"GO":len(reports)==len(selected) and all(r["GO"] for r in reports),"stage":"common-unity-candidate-compile-only" if common else "engine-unity-candidate-compile-only" if engine else "binding-secondary-candidate-compile-only" if secondary else "binding-residual-candidate-compile-only" if residuals else "binding-candidate-compile-only" if bindings else "candidate-compile-only","roles":reports,"sdkScope":L["sdk"]["scope"],"link":False,"guest":False,"site":False}
+        result={"GO":len(reports)==len(selected) and all(r["GO"] for r in reports),"stage":"binding-postgres-candidate-compile-only" if binding_postgres else "common-unity-candidate-compile-only" if common else "engine-unity-candidate-compile-only" if engine else "binding-secondary-candidate-compile-only" if secondary else "binding-residual-candidate-compile-only" if residuals else "binding-candidate-compile-only" if bindings else "candidate-compile-only","roles":reports,"sdkScope":L["sdk"]["scope"],"link":False,"guest":False,"site":False}
         put(fd,"receipt.json",json.dumps(result,sort_keys=True,separators=(",",":")).encode()+b"\n")
         return result
     finally:
         for s,h in previous.items():signal.signal(s,h)
         os.umask(oldmask);os.close(fd)
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("action",choices=["plan","overlay","compile","plan-bindings","compile-bindings","plan-binding-residuals","compile-binding-residuals","plan-binding-secondary","compile-binding-secondary","plan-engine-unity","overlay-era","compile-engine-unity","plan-common-unity","overlay-common","compile-common-unity"]);p.add_argument("--stage");p.add_argument("--output");p.add_argument("--sdk");p.add_argument("--cp-headers");p.add_argument("--pybind");a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("action",choices=["plan","overlay","compile","plan-bindings","compile-bindings","plan-binding-residuals","compile-binding-residuals","plan-binding-secondary","compile-binding-secondary","plan-engine-unity","overlay-era","compile-engine-unity","plan-common-unity","overlay-common","compile-common-unity","plan-binding-postgres","compile-binding-postgres"]);p.add_argument("--stage");p.add_argument("--output");p.add_argument("--sdk");p.add_argument("--cp-headers");p.add_argument("--pybind");a=p.parse_args()
     os.umask(0o077)
     try:
         L=load_lock()
@@ -338,6 +347,7 @@ def main():
         elif a.action=="plan-binding-secondary":r=plan_binding_secondary(L)
         elif a.action=="plan-engine-unity":r=plan_engine_unity(L)
         elif a.action=="plan-common-unity":r=plan_common_unity(L)
+        elif a.action=="plan-binding-postgres":r=plan_binding_postgres(L)
         else:
             need(a.stage and a.output,"explicit local stage and fresh output required");stage=Path(a.stage).resolve(strict=True);out=Path(a.output).absolute()
             if a.action=="overlay":r=overlay(stage,out,L)
@@ -345,8 +355,8 @@ def main():
             elif a.action=="overlay-common":r=overlay_common(stage,out,L)
             else:
                 need(a.sdk and a.cp_headers and a.pybind,"explicit local SDK and header roots required")
-                r=compile_roles(stage,Path(a.sdk).resolve(strict=True),Path(a.cp_headers).resolve(strict=True),Path(a.pybind).resolve(strict=True),out,L,bindings=(a.action=="compile-bindings"),residuals=(a.action=="compile-binding-residuals"),secondary=(a.action=="compile-binding-secondary"),engine=(a.action=="compile-engine-unity"),common=(a.action=="compile-common-unity"))
-        print(json.dumps({k:v for k,v in r.items() if k!="roles" or a.action in ("plan","plan-bindings","plan-binding-residuals","plan-binding-secondary","plan-engine-unity","plan-common-unity")},sort_keys=True,separators=(",",":")))
+                r=compile_roles(stage,Path(a.sdk).resolve(strict=True),Path(a.cp_headers).resolve(strict=True),Path(a.pybind).resolve(strict=True),out,L,bindings=(a.action=="compile-bindings"),residuals=(a.action=="compile-binding-residuals"),secondary=(a.action=="compile-binding-secondary"),engine=(a.action=="compile-engine-unity"),common=(a.action=="compile-common-unity"),binding_postgres=(a.action=="compile-binding-postgres"))
+        print(json.dumps({k:v for k,v in r.items() if k!="roles" or a.action in ("plan","plan-bindings","plan-binding-residuals","plan-binding-secondary","plan-engine-unity","plan-common-unity","plan-binding-postgres")},sort_keys=True,separators=(",",":")))
         return 0 if r["GO"] else 2
     except (OSError,ValueError,KeyError,InterruptedError,subprocess.SubprocessError) as e:
         print(json.dumps({"GO":False,"stage":a.action,"error":type(e).__name__,"link":False,"guest":False}));return 2

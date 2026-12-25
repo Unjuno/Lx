@@ -1,5 +1,5 @@
 {
-  "schema": "lx.duckdb130.wasip1-compile-candidate/v5",
+  "schema": "lx.duckdb130.wasip1-compile-candidate/v6",
   "target": "wasm32-wasip1",
   "sourceStageReceipt": [
     951723,
@@ -6860,5 +6860,249 @@
     "preprocessorFormattingOnly": true,
     "terminalOutputMeasured": false,
     "priorStockRecompiled": false
+  },
+  "bindingPostgresRoles": [
+    {
+      "path": "src/native/python_conversion.cpp",
+      "pin": [
+        37705,
+        "84c49772602efbfa5b91793797deae66848a8766316a090adc21071c38c02335"
+      ],
+      "git": "caa409c56ab424d3f2bec16349c50d19901c4e90"
+    },
+    {
+      "path": "src/native/python_objects.cpp",
+      "pin": [
+        23499,
+        "df3553cca5adc10d05bc2de943de24868ac6c7439ffe62dc085c7311ca90b009"
+      ],
+      "git": "451124838f7f3aa621a58ac5a067fc0a9717e15e"
+    },
+    {
+      "path": "src/numpy/raw_array_wrapper.cpp",
+      "pin": [
+        4490,
+        "9ba8a01f1e17c0814d72ce86b9e3085bb453ccaa2d2331a78c0e2f2ef2f3fd5b"
+      ],
+      "git": "5d73685b20e68d045b08381208804c884815285b"
+    },
+    {
+      "path": "duckdb_build/third_party/libpg_query/postgres_parser.cpp",
+      "pin": [
+        1517,
+        "7460129787cef4835237b9aa32210453f6cf0aecc338857a8d6c853e2efac594"
+      ],
+      "git": "7aea7a21bf9fae00a6ae71cf93be2c721990fb47"
+    }
+  ],
+  "bindingPostgresOwnerCandidates": [
+    {
+      "caller": "src/pyconnection.cpp",
+      "symbol": "_ZN6duckdb20TransformPythonValueEN8pybind116handleERKNS_11LogicalTypeEb",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 24,
+      "source": "src/native/python_conversion.cpp"
+    },
+    {
+      "caller": "src/pyresult.cpp",
+      "symbol": "_ZN6duckdb12PythonObject9FromValueERKNS_5ValueERKNS_11LogicalTypeERKNS_16ClientPropertiesE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "src/native/python_objects.cpp"
+    },
+    {
+      "caller": "src/numpy/array_wrapper.cpp",
+      "symbol": "_ZN6duckdb15RawArrayWrapperC1ERKNS_11LogicalTypeE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "src/numpy/raw_array_wrapper.cpp"
+    },
+    {
+      "caller": "src/numpy/array_wrapper.cpp",
+      "symbol": "_ZN6duckdb15RawArrayWrapper10InitializeEy",
+      "wire": [
+        [
+          127,
+          126
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 4,
+      "source": "src/numpy/raw_array_wrapper.cpp"
+    },
+    {
+      "caller": "src/numpy/array_wrapper.cpp",
+      "symbol": "_ZN6duckdb15RawArrayWrapper6ResizeEy",
+      "wire": [
+        [
+          127,
+          126
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 4,
+      "source": "src/numpy/raw_array_wrapper.cpp"
+    },
+    {
+      "caller": "src/numpy/array_wrapper.cpp",
+      "symbol": "_ZN6duckdb12PythonObject9FromValueERKNS_5ValueERKNS_11LogicalTypeERKNS_16ClientPropertiesE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 4,
+      "source": "src/native/python_objects.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_parser.cpp",
+      "symbol": "_ZN6duckdb14PostgresParser9IsKeywordERKNSt3__212basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 4,
+      "source": "duckdb_build/third_party/libpg_query/postgres_parser.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_parser.cpp",
+      "symbol": "_ZN6duckdb14PostgresParser8TokenizeERKNSt3__212basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/third_party/libpg_query/postgres_parser.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_parser.cpp",
+      "symbol": "_ZN6duckdb14PostgresParser25SetPreserveIdentifierCaseEb",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/third_party/libpg_query/postgres_parser.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_parser.cpp",
+      "symbol": "_ZN6duckdb14PostgresParserC1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/third_party/libpg_query/postgres_parser.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_parser.cpp",
+      "symbol": "_ZN6duckdb14PostgresParser5ParseERKNSt3__212basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "duckdb_build/third_party/libpg_query/postgres_parser.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_parser.cpp",
+      "symbol": "_ZN6duckdb14PostgresParserD1Ev",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 7,
+      "source": "duckdb_build/third_party/libpg_query/postgres_parser.cpp"
+    },
+    {
+      "caller": "duckdb_build/ub_src_parser.cpp",
+      "symbol": "_ZN6duckdb14PostgresParser11KeywordListEv",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "duckdb_build/third_party/libpg_query/postgres_parser.cpp"
+    }
+  ],
+  "bindingPostgresAggregateOnly": [
+    {
+      "symbol": "_ZN6duckdb12PythonObject10InitializeEv",
+      "wire": [
+        [],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "src/native/python_objects.cpp"
+    }
+  ],
+  "bindingPostgresEvidence": {
+    "scope": "Four genuine official stock sources, three Python bindings and one standalone PostgresParser C++ wrapper, produced actual independently measured relocatable Wasm candidate objects. Thirteen prior CODE function-index role-symbol rows (12 distinct names, 57 index relocations) matched unique strong actual definitions, function wire and CODE frames. One additional aggregate-only PythonObject::Initialize reference has an exact strong provider, but its caller was not retained in the aggregate. Not instruction-opcode, transitive link or runtime proof.",
+    "compileOnly": true,
+    "objectBytes": 683723,
+    "actualStrongCallableRoleMatches": 13,
+    "actualStrongCallableNames": 12,
+    "priorCodeFunctionIndexRelocations": 57,
+    "extraAggregateStrongProvider": 1,
+    "extraAggregateCodeIndexRelocations": 1,
+    "extraAggregateCallerKnown": false,
+    "dependencyEntries": 4457,
+    "warningLines": 28,
+    "errorLines": 0,
+    "independentCurrentMachineVerified": true,
+    "thirdPartyDistribution": "HOLD: stock path/hash/role/wire metadata only. No libpg_query or PostgresParser source or derived binary is distributed; third-party license applicability has not been independently established.",
+    "link": false,
+    "guest": false,
+    "site": false
   }
 }
