@@ -572,3 +572,37 @@ fixture tests, genuine prior compile results and existing archive CI are
 separate; the new public compile action was not replayed. SDK provenance
 remains partial. No native family closure, link, package import, SQL execution,
 original L19 result, distribution or hosted Site activation is claimed.
+
+### Polars WASIp1-only LZ4 source profile (1.30.0)
+
+The separate LZ4 source profile checks the exact official registry archive
+and all 219 source files, applies one reversible condition in `build.rs`
+only for `wasm32-wasip1`, and preserves the original MIT wrapper notice.
+A genuine representative C translation unit with the stock shim include
+path used the three Rust-specific allocation shims; changing only that include
+path used ordinary typed SDK malloc/free/calloc instead. This is a measured
+representative compile, not Cargo-emitted native code or a full link.
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run polars stage-lz4-wasip1-profile.py -- \
+  --archive /absolute/lz4-sys-1.11.1+lz4-1.10.0.crate \
+  --output /absolute/new-private-lz4-profile
+```
+
+The portable CLI was genuinely executed on a pinned copied official archive:
+219 output files (1,705,647 bytes), 45 directories, independently verified exact
+source pins/modes, inverse edit and notice. The output's `crate` directory is
+the separate private Cargo path-patch candidate, not a modification to the
+published lock or source. The independently measured private candidate lock
+changed only the registry-to-local LZ4 identity (439 other records unchanged),
+and the metadata-only graph retained 248 units and 582 edges with only three
+LZ4 unit origin/source-role changes. A relocated genuine metadata-only graph
+matched that patched graph. The existing stock verifier remains unchanged
+and does not accept the patched graph as stock.
+
+The source-only helper neither runs Cargo nor compiles. Deterministic local
+fixtures and the existing archive CI are separate from the genuine measurements.
+Actual Rust staticlib build, executed build scripts, PyInit, Python registration,
+strict final link, original L19 calculation, distribution and hosted Site
+activation remain unverified. No private graph, lock, source archive or compiled
+artifact is published.

@@ -6,7 +6,8 @@
   "entrypoints": [
     "verify-source.py",
     "stage-inputs.py",
-    "verify-target-preflight.py"
+    "verify-target-preflight.py",
+    "stage-lz4-wasip1-profile.py"
   ],
   "publicInputs": [
     {
@@ -60,13 +61,20 @@
       "role": "Exact Cargo unit-graph implementation source",
       "url": "https://github.com/rust-lang/cargo/tree/d811228b14ae2707323f37346aee3f4147e247e6",
       "gitCommit": "d811228b14ae2707323f37346aee3f4147e247e6"
+    },
+    {
+      "role": "Exact lz4-sys 1.11.1+lz4-1.10.0 official registry source archive",
+      "url": "https://static.crates.io/crates/lz4-sys/lz4-sys-1.11.1+lz4-1.10.0.crate",
+      "sha256": "6bd8c0d6c6ed0cd30b3652886bb8711dc4bb01d637a68105a3d5158039b418e6",
+      "sizeBytes": 391317
     }
   ],
   "privatePrerequisites": [
     "Genuine WASIp1 SDK34 and ordinary C/C++/Rust toolchain compatibility",
     "Genuine CPython 3.13.18 target headers, static core and module registry",
     "Genuine NumPy 2.4.6 target native providers and Python sources",
-    "Genuine fixed target build-script outputs, Rust native provider closure, static Python module registration and strict final link. Exact private alternate diagnostic lock is required for reproducing the measured unit graph."
+    "Genuine fixed target build-script outputs, Rust native provider closure, static Python module registration and strict final link. Exact private alternate diagnostic lock is required for reproducing the measured unit graph.",
+    "The WASIp1-only LZ4 local source derivative and a separate private path-patch configuration and diagnostic lock are required to reproduce the patched metadata graph. Do not overwrite the published lock or treat this profile as an actual native build."
   ],
   "evidence": {
     "publishedSourceVersion": "1.30.0",
@@ -75,12 +83,14 @@
     "sourceArchive": "Exact published sdist, logical TAR paths, SHA-256/SHA-512/BLAKE2b and selected SHA-256/Git identities; distinct one published manifest vs upstream release blob.",
     "rustToolchain": "Four fixed official xz archives verified, 142,247,908 bytes; 149 payload files, 665,215,265 bytes verified privately without running installers/global install. Actual Rustc/Cargo nightly versions and WASIp1 target metadata verified.",
     "runtime": "HOLD: active staticlib unit graph measured. Profile panic behavior, actual target build scripts/native Rust provider, init/static registry, strict link and original guest remain unverified.",
-    "distribution": "Separate license/notice and distribution gate; no upstream material or executable in this recipe.",
+    "distribution": "Separate bundled-source and binary license/notice distribution gate; only a narrow wrapper adaptation and its complete original MIT permission notice are included, no upstream package bodies or executable in this recipe.",
     "site": "No live Site change.",
     "workspaceStage": "Actual private workspace 1,938 files, 13,422,353 bytes, independently verified. The portable stager selects the same source-only workspace; 942 archive files omitted.",
     "resolution": "Actual fixed Cargo staticlib unit graph succeeded offline with the private diagnostic lock and object/no-default features; 248 reachable units, 582 edges, 134 registry, 5 Git and 19 local active package identities, 141 candidate registry archives inactive. Original published lock unchanged. Build and run-custom-build labels describe planned units only.",
     "runtimeData": "Actual genuine fixed published sdist runtime-data CLI succeeded: canonical 185 source/data files (3,492,434 bytes), two provenance files (16,017 bytes), 185 duplicate alias bodies omitted, all 16 known alias source pin comparisons equal. Separate independent current readback verified every 185 source and 2 provenance SHA-256/Git blob plus receipt (three empty files metadata-only). Local 33/33 synthetic tests (12 new, 21 existing). No wheel install, generated dist-info, native extension, source/import/guest execution.",
     "targetCache": "All 275 exact candidate registry archives (26,091,419 compressed bytes) independently checksum/TAR verified; 151,023,616 decompressed bytes, 13,644 logical members, 139,969,450 regular bytes. Fresh Cargo extraction relative path/size matched all archive safety inventories, prior 18 extracted trees preserved separately. No actual source compile or build-script execution.",
-    "targetGraph": "Actual pure verifier and independently measured same-capture graph semantic identity (246,952 bytes, SHA-256 be51f35539daaee3c42c073d3a0b58abf96f339e5769b2de6e78408696b41cf7). Root staticlib WASIp1 release/object; 166 WASIp1 and 82 host units; 207 build and 41 run-custom-build planned. Local 22 new synthetic tests plus three help checks. No Cargo invocation by public verifier."
+    "targetGraph": "Actual pure verifier and independently measured same-capture graph semantic identity (246,952 bytes, SHA-256 be51f35539daaee3c42c073d3a0b58abf96f339e5769b2de6e78408696b41cf7). Root staticlib WASIp1 release/object; 166 WASIp1 and 82 host units; 207 build and 41 run-custom-build planned. Local 22 new synthetic tests plus three help checks. No Cargo invocation by public verifier.",
+    "lz4SourceProfile": "The genuine stock WASIp1 C translation unit emitted three callable Rust shim dependencies while the Rust WASI cfg excluded that module. A separate genuine same-C compile with only the shim include removed retained 50 strong definitions and instead emitted matching ordinary malloc/free/calloc typed SDK dependencies. The source-only profile changes one exact WASIp1 predicate; a genuine official copied crate was verified through the portable CLI, producing 219 files (1,705,647 bytes), 45 directories, exact reversible build.rs change and unchanged MIT root notice. Separate independent current readback verified all 219 SHA-256/modes, 45 directories, exact full inverse and forward edit, unchanged MIT SHA-256/Git identity and receipt. Local 20 synthetic tests and CLI help are separate. No actual Cargo staticlib or final link/guest.",
+    "relocatedPathPatchGraph": "A separate private candidate lock changed only lz4-sys registry origin to a local derivative, 439 other package records unchanged. The published lock remained unchanged. Genuine fixed Cargo metadata-only graph measured 248 units/582 edges, with 133 active registry, five fixed Git, 19 workspace and one derivative package. The independently reviewed relocated frozen graph matched every complete unit and edge; 141 known inactive registry packages were added to the private copied cache as source metadata only, all prior 9,189 regular files and originals unchanged. No BuildRunner, target compilation, script execution or native library."
   }
 }

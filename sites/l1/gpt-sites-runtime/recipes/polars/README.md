@@ -93,3 +93,85 @@ python3 verify-target-preflight.py unit-graph \
 The exact independently captured genuine graph and candidate lock were reused for the portable semantic verifier, with no original archive or graph body read again and no Cargo replay. The normalized graph pin is 246,952 bytes with SHA-256 `be51f35539daaee3c42c073d3a0b58abf96f339e5769b2de6e78408696b41cf7`. The 22 new local synthetic tests and three CLI help checks are separate from this genuine captured-graph verification; they do not establish the actual cache or guest by themselves.
 
 The nominal measured release profile includes opt-level 3, thin LTO, line-tables-only debuginfo and `panic=unwind`, while the actual fixed WASIp1 target metadata specifies panic abort. Before any actual build, explicitly reconcile the profile and re-evaluate applicable graph/profile facts. Target build-script outputs, static Rust native providers, PyInit machine symbols, CPython module registration, strict final link and the original L19 calculation are still **HOLD**. No source archive, private raw graph, alternate lock, compiled artifact or Site change is included here.
+
+
+## WASIp1-only LZ4 source profile
+
+The stock dependency graph above remains the stock reference. The separate
+`lz4-wasip1-profile.json` and `stage-lz4-wasip1-profile.py` reproduce one
+narrow source-only candidate for `lz4-sys` 1.11.1+lz4-1.10.0. An actual
+stock C translation unit under WASIp1 included the crate's wasm shim headers
+and emitted callable `rust_lz4_wasm_shim_malloc`, `rust_lz4_wasm_shim_free`
+and `rust_lz4_wasm_shim_calloc` dependencies. The independently observed
+Rust source excludes that shim module for WASI. A separate actual
+representative compile of the same C source, changing only the shim include
+path, emitted the ordinary typed `malloc`, `free` and `calloc` dependencies
+that matched genuine SDK definitions. All 50 strong C definition names and
+types matched; the counts remained 53 code bodies and three data segments.
+The object bytes differed. This is not a Cargo-emitted compilation or final
+link proof.
+
+The source profile replaces exactly one conditional in `build.rs`, only
+for the literal target `wasm32-wasip1`:
+
+```diff
+-        || target.starts_with("wasm32-wasi")
++        || (target.starts_with("wasm32-wasi") && target != "wasm32-wasip1")
+```
+
+The other original WASI-prefix, unknown-unknown and Emscripten behavior is
+not changed by this candidate. The exact original MIT wrapper notice is
+included as `LICENSE.lz4-sys` and preserved in the reconstructed crate.
+Bundled third-party source, dependency and binary distribution obligations
+are separate; no upstream crate body, private graph, lock, or binary is
+included in the repository.
+
+Supply the pinned original registry archive explicitly; the CLI never
+downloads or invokes Cargo, compilers, or staged code. Use an absolute
+fresh private output directory:
+
+```sh
+python3 stage-lz4-wasip1-profile.py \
+  --archive /private/lz4-sys-1.11.1+lz4-1.10.0.crate \
+  --output /private/lz4-wasip1-profile
+```
+
+The full original compressed SHA-256, bounded logical TAR, all 219 original
+source and resulting candidate file pins, complete directory roster and
+the exact inverse of the sole edit are checked. The candidate is written
+under `/private/lz4-wasip1-profile/crate`; its private `receipt.json` is a
+sibling, and the CLI must exit successfully with `GO: true` before the
+stage is usable. An actual genuine pinned copied archive passed this
+portable CLI, producing 219 source files (1,705,647 bytes) and 45
+directories. Separate independent current readback verified all 219
+source SHA-256/modes, the 45-directory namespace, exact full inverse and
+forward edit, unchanged MIT SHA-256/Git identity and receipt. The 20 local
+synthetic tests and help check remain separate.
+
+Use a separate private Cargo path patch (not the stock lock or source):
+
+```toml
+[patch.crates-io]
+lz4-sys = { path = "/private/lz4-wasip1-profile/crate" }
+```
+
+The measured candidate diagnostic lock had 440 packages and changed only
+the registry-to-local `lz4-sys` identity; the other 439 records and
+original published lock remained unchanged. The patched metadata graph
+retained all 248 units and 582 edges, with 133 active registry, five fixed
+Git, 19 workspace and one derivative package. Only the three LZ4 units
+changed origin/source-role relative to the stock graph. The genuine
+relocated private `--frozen --unit-graph` produced the same complete
+patched unit/edge/profile/feature graph and four real Rustc metadata-only
+queries. Cargo locally prepared 141 known inactive source packages in the
+copied cache; all original checked metadata and the previous 9,189 copied
+regular file stamps were unchanged. The added package leaves were
+verified by relative path/size/mode, not by a new individual content SHA
+claim.
+
+This profile and graph are **source-only / metadata-only**. The genuine
+Rust static library, actual compiled `PyInit_polars`, executed build
+scripts, strict final executable link, Python static registry, original
+L19 calculation and live Site remain **HOLD**. The existing stock target
+preflight verifier is unchanged and does not accept the path-patched
+graph as the stock graph.
