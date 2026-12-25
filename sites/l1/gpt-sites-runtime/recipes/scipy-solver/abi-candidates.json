@@ -1,0 +1,773 @@
+{
+  "schema": "lx.scipy1153.abi-candidates/v1",
+  "scope": "Seven independently measured representative target objects; no full solver archive, link, guest or release distribution.",
+  "numeric": [
+    {
+      "role": "ssaupd",
+      "family": "ARPACK",
+      "priorNamespacedPin": [
+        33538,
+        "06883ff8cc14067da4e1ae68c341e0d656edbd05f40bf3794bb9809b94b54ab5"
+      ],
+      "correctedPin": [
+        33513,
+        "22771ad941ad9ba3b545747c2ff22d6ee077a31cf18dc88f03ea16036771b0fd"
+      ],
+      "editCount": 2,
+      "providerNames": [
+        "slamch_"
+      ],
+      "objectPin": [
+        6696,
+        "79e568ace6f1c82774c4de021b43f41a960bfe4ad5b861d0ca7d0d157a2bb4e6"
+      ],
+      "required": [
+        [
+          "ssaupd",
+          "slamch_",
+          [
+            [
+              127
+            ],
+            [
+              125
+            ]
+          ],
+          [
+            [
+              [
+                0,
+                0
+              ],
+              1
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "role": "slansvd",
+      "family": "PROPACK-s",
+      "priorNamespacedPin": [
+        16462,
+        "c814d6508a56e19552db62d4c6ed400e3f70aedc38f06417ee6fb6b2ad4d7dc9"
+      ],
+      "correctedPin": [
+        16380,
+        "782401fc86eade6d5af419ae57e1bf144214cd43d1264d85cb14ad557ba2c214"
+      ],
+      "editCount": 9,
+      "providerNames": [
+        "lsame_",
+        "scopy_",
+        "slamch_",
+        "sbdsqr_"
+      ],
+      "objectPin": [
+        6566,
+        "3b119eb248d3a7f64ea75a16fa4537334496685c5ff498e770b18c3bdfdfc6fd"
+      ],
+      "required": [
+        [
+          "slansvd",
+          "scopy_",
+          [
+            [
+              127,
+              127,
+              127,
+              127,
+              127
+            ],
+            []
+          ],
+          [
+            [
+              [
+                0,
+                0
+              ],
+              1
+            ]
+          ]
+        ],
+        [
+          "slansvd",
+          "lsame_",
+          [
+            [
+              127,
+              127
+            ],
+            [
+              127
+            ]
+          ],
+          [
+            [
+              [
+                0,
+                0
+              ],
+              2
+            ]
+          ]
+        ],
+        [
+          "slansvd",
+          "sbdsqr_",
+          [
+            [
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127
+            ],
+            []
+          ],
+          [
+            [
+              [
+                0,
+                0
+              ],
+              1
+            ]
+          ]
+        ],
+        [
+          "slansvd",
+          "slamch_",
+          [
+            [
+              127
+            ],
+            [
+              125
+            ]
+          ],
+          [
+            [
+              [
+                0,
+                0
+              ],
+              2
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "role": "dlansvd",
+      "family": "PROPACK-d",
+      "priorNamespacedPin": [
+        16811,
+        "21003613b05f137bdd849354a8e81b24987fda17c0fc1e48a8714cbf8ddb84cf"
+      ],
+      "correctedPin": [
+        16719,
+        "f8727e4fd1ceb2d6a17303c52a0355b6bdf240efd10d71f92b62b45f878db596"
+      ],
+      "editCount": 9,
+      "providerNames": [
+        "lsame_",
+        "dcopy_",
+        "dlamch_",
+        "dbdsqr_"
+      ],
+      "objectPin": [
+        6606,
+        "66b70547a3339b532978e933105073b3243ffec14044f48710636977c280eb15"
+      ],
+      "required": [
+        [
+          "dlansvd",
+          "dcopy_",
+          [
+            [
+              127,
+              127,
+              127,
+              127,
+              127
+            ],
+            []
+          ],
+          [
+            [
+              [
+                0,
+                0
+              ],
+              1
+            ]
+          ]
+        ],
+        [
+          "dlansvd",
+          "lsame_",
+          [
+            [
+              127,
+              127
+            ],
+            [
+              127
+            ]
+          ],
+          [
+            [
+              [
+                0,
+                0
+              ],
+              2
+            ]
+          ]
+        ],
+        [
+          "dlansvd",
+          "dbdsqr_",
+          [
+            [
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127
+            ],
+            []
+          ],
+          [
+            [
+              [
+                0,
+                0
+              ],
+              1
+            ]
+          ]
+        ],
+        [
+          "dlansvd",
+          "dlamch_",
+          [
+            [
+              127
+            ],
+            [
+              124
+            ]
+          ],
+          [
+            [
+              [
+                0,
+                0
+              ],
+              2
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "role": "clansvd",
+      "family": "PROPACK-c",
+      "priorNamespacedPin": [
+        17008,
+        "224c560f5953318a23dc3ce81a5ebe614041e22bf8d146131466ed3203882d49"
+      ],
+      "correctedPin": [
+        16910,
+        "edd7cabc6649b2012b9a5b22a1d0f7d4d30a375592de21df23dd19d9f82d3dd2"
+      ],
+      "editCount": 9,
+      "providerNames": [
+        "lsame_",
+        "scopy_",
+        "slamch_",
+        "sbdsqr_"
+      ],
+      "objectPin": [
+        6584,
+        "37c27921ec62c2aec9e48065a94f1bfeae2151819dbdedfdccc76d059e58d8d1"
+      ],
+      "required": [
+        [
+          "clansvd",
+          "scopy_",
+          [
+            [
+              127,
+              127,
+              127,
+              127,
+              127
+            ],
+            []
+          ],
+          [
+            [
+              [
+                0,
+                0
+              ],
+              1
+            ]
+          ]
+        ],
+        [
+          "clansvd",
+          "lsame_",
+          [
+            [
+              127,
+              127
+            ],
+            [
+              127
+            ]
+          ],
+          [
+            [
+              [
+                0,
+                0
+              ],
+              2
+            ]
+          ]
+        ],
+        [
+          "clansvd",
+          "sbdsqr_",
+          [
+            [
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127
+            ],
+            []
+          ],
+          [
+            [
+              [
+                0,
+                0
+              ],
+              1
+            ]
+          ]
+        ],
+        [
+          "clansvd",
+          "slamch_",
+          [
+            [
+              127
+            ],
+            [
+              125
+            ]
+          ],
+          [
+            [
+              [
+                0,
+                0
+              ],
+              2
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "role": "zlansvd",
+      "family": "PROPACK-z",
+      "priorNamespacedPin": [
+        17364,
+        "84b0660bd0eedf0febca92efd6209a59820f75db82b919ab4697b3bd88ae6f6f"
+      ],
+      "correctedPin": [
+        17272,
+        "f09366ccca1fc0dab133e832c10cbd8e69cdf7ecbaee310fb157cad807ad92ba"
+      ],
+      "editCount": 9,
+      "providerNames": [
+        "lsame_",
+        "dcopy_",
+        "dlamch_",
+        "dbdsqr_"
+      ],
+      "objectPin": [
+        6630,
+        "2b2c2bc96a7e6752fe2525e71feedcff31c96724712dc5b582a7076c6e8cca14"
+      ],
+      "required": [
+        [
+          "zlansvd",
+          "dcopy_",
+          [
+            [
+              127,
+              127,
+              127,
+              127,
+              127
+            ],
+            []
+          ],
+          [
+            [
+              [
+                0,
+                0
+              ],
+              1
+            ]
+          ]
+        ],
+        [
+          "zlansvd",
+          "lsame_",
+          [
+            [
+              127,
+              127
+            ],
+            [
+              127
+            ]
+          ],
+          [
+            [
+              [
+                0,
+                0
+              ],
+              2
+            ]
+          ]
+        ],
+        [
+          "zlansvd",
+          "dbdsqr_",
+          [
+            [
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127,
+              127
+            ],
+            []
+          ],
+          [
+            [
+              [
+                0,
+                0
+              ],
+              1
+            ]
+          ]
+        ],
+        [
+          "zlansvd",
+          "dlamch_",
+          [
+            [
+              127
+            ],
+            [
+              124
+            ]
+          ],
+          [
+            [
+              [
+                0,
+                0
+              ],
+              2
+            ]
+          ]
+        ]
+      ]
+    }
+  ],
+  "callback": [
+    {
+      "role": "zlanbpro",
+      "family": "PROPACK-z",
+      "old": [
+        31835,
+        "30781bd9bc78f18a226407563cb41490542c8579538d47a90e9b5e2c4ee578b4"
+      ],
+      "new": [
+        32098,
+        "3915c849f4bdabc24e9439e0385033e8eff6d7eeaccb2dcf249bce3634c9378b"
+      ],
+      "editCount": 5,
+      "callbackType": "doublecomplex",
+      "callCount": 2,
+      "argc": 20,
+      "common": [
+        {
+          "name": "lxsp1153_propack_z_timing_",
+          "extent": 108
+        }
+      ],
+      "wrapper": "#include \"zlanbpro.c\"\n_Static_assert(sizeof(void*)==4 && sizeof(U_fp)==4, \"wasm32 pointer ABI\");\n_Static_assert(sizeof(integer)==4 && _Alignof(integer)==4 && sizeof(logical)==4 && sizeof(ftnlen)==4, \"integer logical ftnlen ABI\");\n_Static_assert(sizeof(real)==4 && _Alignof(real)==4 && sizeof(doublereal)==8 && _Alignof(doublereal)==8, \"real ABI\");\n_Static_assert(sizeof(complex)==8 && _Alignof(complex)==4 && sizeof(doublecomplex)==16 && _Alignof(doublecomplex)==8, \"complex ABI\");\n_Static_assert(sizeof(lxsp1153_propack_z_timing_)==108, \"historical COMMON extent\");\n",
+      "objectPin": [
+        14814,
+        "d2019ef5580b98594d8f50fb1daebab33a0e99809a66b88fc692c2b5314a9db8"
+      ]
+    },
+    {
+      "role": "sgetu0",
+      "family": "PROPACK-s",
+      "old": [
+        3583,
+        "3b9fe362c20115e14bd079d7712ed036049e2298d054499f12f3610971e2b328"
+      ],
+      "new": [
+        3710,
+        "7650856d5397ad063acb4a62835e85eeef909ecd568d79fe68e168cc56b35b78"
+      ],
+      "editCount": 4,
+      "callbackType": "real",
+      "callCount": 1,
+      "argc": 17,
+      "common": [
+        {
+          "name": "lxsp1153_propack_s_timing_",
+          "extent": 108
+        }
+      ],
+      "wrapper": "#include \"sgetu0.c\"\n_Static_assert(sizeof(void*)==4 && sizeof(U_fp)==4, \"wasm32 pointer ABI\");\n_Static_assert(sizeof(integer)==4 && _Alignof(integer)==4 && sizeof(logical)==4 && sizeof(ftnlen)==4, \"integer logical ftnlen ABI\");\n_Static_assert(sizeof(real)==4 && _Alignof(real)==4 && sizeof(doublereal)==8 && _Alignof(doublereal)==8, \"real ABI\");\n_Static_assert(sizeof(complex)==8 && _Alignof(complex)==4 && sizeof(doublecomplex)==16 && _Alignof(doublecomplex)==8, \"complex ABI\");\n_Static_assert(sizeof(lxsp1153_propack_s_timing_)==108, \"historical COMMON extent\");\n",
+      "objectPin": [
+        1752,
+        "c2dd56d33c65e099b6d865d7a32036092133503967804548d62a7ad2dd033b44"
+      ]
+    }
+  ],
+  "providers": [
+    {
+      "member": "scopy.o",
+      "offset": 63256,
+      "pin": [
+        526,
+        "6c3383faf265658268be92952693cb5865a6b1630d8a942f709e879ae1cedd82"
+      ],
+      "definedName": "scopy_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ]
+    },
+    {
+      "member": "dcopy.o",
+      "offset": 200564,
+      "pin": [
+        526,
+        "57261f28dfb07107e09ead83999979959a5578582a4a21b754440dbe25af1568"
+      ],
+      "definedName": "dcopy_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ]
+    },
+    {
+      "member": "lsame.o",
+      "offset": 2210106,
+      "pin": [
+        444,
+        "2a660ce87ff71e9d2bb44000944ada6000bda70ca97c0dd16588a4f524cc3db9"
+      ],
+      "definedName": "lsame_",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ]
+    },
+    {
+      "member": "sbdsqr.o",
+      "offset": 9879828,
+      "pin": [
+        8904,
+        "1270552c84bf07676db5a9d608080cf96f4336ef421a1a19864e9b3dce65adc7"
+      ],
+      "definedName": "sbdsqr_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ]
+    },
+    {
+      "member": "dbdsqr.o",
+      "offset": 10121970,
+      "pin": [
+        9232,
+        "d6282eabd48a19ebc7d70f667576249cf1a9d774eedce530c313a2a06c54d0e2"
+      ],
+      "definedName": "dbdsqr_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ]
+    },
+    {
+      "member": "dlamch.o",
+      "offset": 10344684,
+      "pin": [
+        8399,
+        "db9a8d5f9badc03b1ff57cc59993bf61ffe955a48bf2c678771ca10b3ab19678"
+      ],
+      "definedName": "dlamch_",
+      "wire": [
+        [
+          127
+        ],
+        [
+          124
+        ]
+      ]
+    },
+    {
+      "member": "slamch.o",
+      "offset": 10368298,
+      "pin": [
+        6726,
+        "7a55f309661fd8f039d6ce54b8572637529c202d5c3ab49f3b75afa821596562"
+      ],
+      "definedName": "slamch_",
+      "wire": [
+        [
+          127
+        ],
+        [
+          125
+        ]
+      ]
+    }
+  ],
+  "callbackTypeEvidence": {
+    "wire": [
+      [
+        127,
+        127,
+        127,
+        127,
+        127,
+        127,
+        127,
+        127
+      ],
+      []
+    ],
+    "scope": "Separate measured F2PY callback local function type; actual matching direct call_indirect machine types in two candidates, not runtime invocation/dataflow."
+  },
+  "evidence": {
+    "numericMatched": 17,
+    "callbackDirectCalls": 3,
+    "uniqueNativeCandidates": 7,
+    "scope": "Actual compile-only representative evidence, no full archives/co-link/runtime."
+  }
+}

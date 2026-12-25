@@ -86,3 +86,25 @@ operand is not a verified original scientific calculation. The existing
 remains unchanged and has its own authoritative input, owner, capacity,
 rollback, and cutover gates. The existing GitHub Actions workflows are unchanged;
 new recipe tests are local checks, not covered by an older CI success.
+
+
+### Optional SciPy solver ABI candidate check
+
+The [SciPy solver recipe](../../../sites/l1/gpt-sites-runtime/recipes/scipy-solver/README.md)
+now includes an optional, separate seven-object compile-only candidate stage.
+After the earlier exact source-generation stage, use its `abi_candidates.py`
+entrypoint with a locally supplied LP64 archive with exact pinned selected members, SDK and genuine
+f2c header. First check the manifest and the selected provider members:
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/scipy-solver/abi_candidates.py check-manifest
+python3 -IB sites/l1/gpt-sites-runtime/recipes/scipy-solver/abi_candidates.py verify-providers "$LP64_ARCHIVE"
+```
+
+The seven independently measured candidate objects address 17 numeric callable
+wire mismatches and three direct callback call sites. These checks do not
+certify the other unresolved imports, complete archive ownership, a final
+link, numerical solver results, or a hosted original case. The candidate stage
+does not overwrite the prior five representative objects. The new deterministic
+solver tests are local checks; the existing archive-readback workflow does not
+run them.
