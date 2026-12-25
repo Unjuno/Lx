@@ -5,7 +5,8 @@
   "stage": "source-preflight",
   "entrypoints": [
     "verify-source.py",
-    "stage-inputs.py"
+    "stage-inputs.py",
+    "verify-target-preflight.py"
   ],
   "publicInputs": [
     {
@@ -54,13 +55,18 @@
       "url": "https://static.rust-lang.org/dist/2025-04-19/rust-std-nightly-wasm32-wasip1.tar.xz",
       "sha256": "537f949c97f35a0528cebf3cbcea1a5537fb65a30ca566a538026f6adcd86b94",
       "sizeBytes": 21888652
+    },
+    {
+      "role": "Exact Cargo unit-graph implementation source",
+      "url": "https://github.com/rust-lang/cargo/tree/d811228b14ae2707323f37346aee3f4147e247e6",
+      "gitCommit": "d811228b14ae2707323f37346aee3f4147e247e6"
     }
   ],
   "privatePrerequisites": [
     "Genuine WASIp1 SDK34 and ordinary C/C++/Rust toolchain compatibility",
     "Genuine CPython 3.13.18 target headers, static core and module registry",
     "Genuine NumPy 2.4.6 target native providers and Python sources",
-    "Actual Polars Rust target feature and provider closure, static module registration and strict final link"
+    "Genuine fixed target build-script outputs, Rust native provider closure, static Python module registration and strict final link. Exact private alternate diagnostic lock is required for reproducing the measured unit graph."
   ],
   "evidence": {
     "publishedSourceVersion": "1.30.0",
@@ -68,11 +74,13 @@
     "selectedSourceBytes": 2259759,
     "sourceArchive": "Exact published sdist, logical TAR paths, SHA-256/SHA-512/BLAKE2b and selected SHA-256/Git identities; distinct one published manifest vs upstream release blob.",
     "rustToolchain": "Four fixed official xz archives verified, 142,247,908 bytes; 149 payload files, 665,215,265 bytes verified privately without running installers/global install. Actual Rustc/Cargo nightly versions and WASIp1 target metadata verified.",
-    "runtime": "HOLD: Cargo active feature/target provider closure, target build, strict link and original guest have not been verified.",
+    "runtime": "HOLD: active staticlib unit graph measured. Profile panic behavior, actual target build scripts/native Rust provider, init/static registry, strict link and original guest remain unverified.",
     "distribution": "Separate license/notice and distribution gate; no upstream material or executable in this recipe.",
     "site": "No live Site change.",
     "workspaceStage": "Actual private workspace 1,938 files, 13,422,353 bytes, independently verified. The portable stager selects the same source-only workspace; 942 archive files omitted.",
-    "resolution": "Actual Cargo local metadata gave 23 workspace packages and no dependency resolution. Locked offline tree lacked the fixed Git checkout; locked online tree fetched both fixed Git patches and registry index, then failed because published lock requires update. Runtime HOLD; no target build or original guest.",
-    "runtimeData": "Actual genuine fixed published sdist runtime-data CLI succeeded: canonical 185 source/data files (3,492,434 bytes), two provenance files (16,017 bytes), 185 duplicate alias bodies omitted, all 16 known alias source pin comparisons equal. Separate independent current readback verified every 185 source and 2 provenance SHA-256/Git blob plus receipt (three empty files metadata-only). Local 33/33 synthetic tests (12 new, 21 existing). No wheel install, generated dist-info, native extension, source/import/guest execution."
+    "resolution": "Actual fixed Cargo staticlib unit graph succeeded offline with the private diagnostic lock and object/no-default features; 248 reachable units, 582 edges, 134 registry, 5 Git and 19 local active package identities, 141 candidate registry archives inactive. Original published lock unchanged. Build and run-custom-build labels describe planned units only.",
+    "runtimeData": "Actual genuine fixed published sdist runtime-data CLI succeeded: canonical 185 source/data files (3,492,434 bytes), two provenance files (16,017 bytes), 185 duplicate alias bodies omitted, all 16 known alias source pin comparisons equal. Separate independent current readback verified every 185 source and 2 provenance SHA-256/Git blob plus receipt (three empty files metadata-only). Local 33/33 synthetic tests (12 new, 21 existing). No wheel install, generated dist-info, native extension, source/import/guest execution.",
+    "targetCache": "All 275 exact candidate registry archives (26,091,419 compressed bytes) independently checksum/TAR verified; 151,023,616 decompressed bytes, 13,644 logical members, 139,969,450 regular bytes. Fresh Cargo extraction relative path/size matched all archive safety inventories, prior 18 extracted trees preserved separately. No actual source compile or build-script execution.",
+    "targetGraph": "Actual pure verifier and independently measured same-capture graph semantic identity (246,952 bytes, SHA-256 be51f35539daaee3c42c073d3a0b58abf96f339e5769b2de6e78408696b41cf7). Root staticlib WASIp1 release/object; 166 WASIp1 and 82 host units; 207 build and 41 run-custom-build planned. Local 22 new synthetic tests plus three help checks. No Cargo invocation by public verifier."
   }
 }
