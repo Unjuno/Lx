@@ -72,6 +72,7 @@
     "distribution": "Separate license/notice and distribution gate; no upstream material or executable in this recipe.",
     "site": "No live Site change.",
     "workspaceStage": "Actual private workspace 1,938 files, 13,422,353 bytes, independently verified. The portable stager selects the same source-only workspace; 942 archive files omitted.",
-    "resolution": "Actual Cargo local metadata gave 23 workspace packages and no dependency resolution. Locked offline tree lacked the fixed Git checkout; locked online tree fetched both fixed Git patches and registry index, then failed because published lock requires update. Runtime HOLD; no target build or original guest."
+    "resolution": "Actual Cargo local metadata gave 23 workspace packages and no dependency resolution. Locked offline tree lacked the fixed Git checkout; locked online tree fetched both fixed Git patches and registry index, then failed because published lock requires update. Runtime HOLD; no target build or original guest.",
+    "runtimeData": "Actual genuine fixed published sdist runtime-data CLI succeeded: canonical 185 source/data files (3,492,434 bytes), two provenance files (16,017 bytes), 185 duplicate alias bodies omitted, all 16 known alias source pin comparisons equal. Separate independent current readback verified every 185 source and 2 provenance SHA-256/Git blob plus receipt (three empty files metadata-only). Local 33/33 synthetic tests (12 new, 21 existing). No wheel install, generated dist-info, native extension, source/import/guest execution."
   }
 }
