@@ -54,3 +54,16 @@ python3 -IB target_candidate.py compile-binding-residuals --stage ./duckdb-sourc
 ```
 
 This uses the same fixed stage receipt, exact 47 include directories, candidate SDK and header roots, bounded offline compile-only profile, and output evidence; SDK provenance remains partial. No source code, raw compiled object, complete link, package import, original L19 calculation or Site is supplied by this recipe.
+
+## Secondary binding candidates
+
+Six additional stock Python binding roles (importer, type, dataframe, pandas scan, Python dependency, NumPy array wrapper) previously produced 1,071,321 bytes of genuine independently verified Wasm relocatable objects. Fourteen prior CODE function-index role-symbol references matched exact unique strong definitions and actual CODE frames; this is not opcode-level proof or a full link. Existing representative, binding and residual groups remain separate.
+
+```sh
+python3 -IB target_candidate.py plan-binding-secondary
+python3 -IB target_candidate.py compile-binding-secondary --stage ./duckdb-source-stage \\
+  --sdk ./wasi-sdk --cp-headers ./cpython-target/include/python3.13 \\
+  --pybind ./pybind11 --output ./new-private-secondary-output
+```
+
+Exact stage and header pins, bounded offline compile-only children, partial SDK provenance; no full native closure, import, original L19 result, guest or Site.

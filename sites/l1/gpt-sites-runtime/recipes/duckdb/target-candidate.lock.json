@@ -1,5 +1,5 @@
 {
-  "schema": "lx.duckdb130.wasip1-compile-candidate/v2",
+  "schema": "lx.duckdb130.wasip1-compile-candidate/v3",
   "target": "wasm32-wasip1",
   "sourceStageReceipt": [
     951723,
@@ -2818,6 +2818,266 @@
     "compileOnly": true,
     "objectBytes": 1020771,
     "actualStrongCallableRoleMatches": 17,
+    "actualStrongCallableNames": 14,
+    "link": false,
+    "guest": false,
+    "site": false
+  },
+  "bindingSecondaryRoles": [
+    {
+      "path": "src/importer.cpp",
+      "pin": [
+        777,
+        "d347fc720be6474ba7484632866ee7d987f85cddf0daafe3eb828982ab1793dd"
+      ],
+      "git": "8af9bb952280caf7573c44c27a8d22811498769e"
+    },
+    {
+      "path": "src/typing/pytype.cpp",
+      "pin": [
+        14148,
+        "055d5f19514ba4a937bad4af06ac928247dc9922f4c16f8f5e38bb0affd44880"
+      ],
+      "git": "de03fa7dffbc440dfc0f9fbc13b423b39648b7c0"
+    },
+    {
+      "path": "src/dataframe.cpp",
+      "pin": [
+        2053,
+        "07a5d2b1d28f56a6b1d74c564345b5c4109f410ee71a382d248c9d2f6aa53f50"
+      ],
+      "git": "7c36053b14e6583f3f4932a669c971a6830c0049"
+    },
+    {
+      "path": "src/pandas/scan.cpp",
+      "pin": [
+        9400,
+        "7fe2dc15d91170830e8f9bdf5bc048dfd204405de1d463b76171ae17bd2edd25"
+      ],
+      "git": "ebce31bb66e92cd3f17b71d1147c5e7b3d3c4c91"
+    },
+    {
+      "path": "src/python_dependency.cpp",
+      "pin": [
+        773,
+        "4d88d444c6ce4cdf12f169d855f70cf74aafbc485a0ed45ebbbf815ae16ecb6d"
+      ],
+      "git": "dc62d24856ede15e1d461e6e818b76f44c094abc"
+    },
+    {
+      "path": "src/numpy/array_wrapper.cpp",
+      "pin": [
+        22979,
+        "7b1408a5b94e6fc84127de298d81b0b61ad235062cfe78f063c60f1b85f13576"
+      ],
+      "git": "baf1cd709c7105fb18c585cba9c2443f34739255"
+    }
+  ],
+  "bindingSecondaryOwnerCandidates": [
+    {
+      "caller": "src/pyconnection/type_creation.cpp",
+      "symbol": "_ZNK6duckdb12DuckDBPyType4TypeEv",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 6,
+      "source": "src/typing/pytype.cpp"
+    },
+    {
+      "caller": "src/pyconnection/type_creation.cpp",
+      "symbol": "_ZN6duckdb12DuckDBPyTypeC1ENS_11LogicalTypeE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "src/typing/pytype.cpp"
+    },
+    {
+      "caller": "src/python_import_cache.cpp",
+      "symbol": "_ZN6duckdb14PythonImporter6ImportERNSt3__25stackINS1_17reference_wrapperINS_21PythonImportCacheItemEEENS1_5dequeIS5_NS1_9allocatorIS5_EEEEEEb",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "src/importer.cpp"
+    },
+    {
+      "caller": "src/python_replacement_scan.cpp",
+      "symbol": "_ZN6duckdb15PandasDataFrame15IsPyArrowBackedERKN8pybind116handleE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "src/dataframe.cpp"
+    },
+    {
+      "caller": "src/python_replacement_scan.cpp",
+      "symbol": "_ZN6duckdb15PandasDataFrame12ToArrowTableERKN8pybind116objectE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "src/dataframe.cpp"
+    },
+    {
+      "caller": "src/python_replacement_scan.cpp",
+      "symbol": "_ZN6duckdb15PolarsDataFrame11IsDataFrameERKN8pybind116handleE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "src/dataframe.cpp"
+    },
+    {
+      "caller": "src/python_replacement_scan.cpp",
+      "symbol": "_ZN6duckdb15PolarsDataFrame11IsLazyFrameERKN8pybind116handleE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "src/dataframe.cpp"
+    },
+    {
+      "caller": "src/python_replacement_scan.cpp",
+      "symbol": "_ZN6duckdb20PythonDependencyItem6CreateEN8pybind116objectE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 6,
+      "source": "src/python_dependency.cpp"
+    },
+    {
+      "caller": "src/python_replacement_scan.cpp",
+      "symbol": "_ZN6duckdb18PandasScanFunction24PandasReplaceCopiedNamesERKN8pybind116objectE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "src/pandas/scan.cpp"
+    },
+    {
+      "caller": "src/python_replacement_scan.cpp",
+      "symbol": "_ZN6duckdb20PythonDependencyItem6CreateEONS_10unique_ptrINS_16RegisteredObjectENSt3__214default_deleteIS2_EELb1EEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "src/python_dependency.cpp"
+    },
+    {
+      "caller": "src/numpy/numpy_result_conversion.cpp",
+      "symbol": "_ZN6duckdb12ArrayWrapper10InitializeEy",
+      "wire": [
+        [
+          127,
+          126
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 3,
+      "source": "src/numpy/array_wrapper.cpp"
+    },
+    {
+      "caller": "src/numpy/numpy_result_conversion.cpp",
+      "symbol": "_ZN6duckdb12ArrayWrapper6ResizeEy",
+      "wire": [
+        [
+          127,
+          126
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 3,
+      "source": "src/numpy/array_wrapper.cpp"
+    },
+    {
+      "caller": "src/numpy/numpy_result_conversion.cpp",
+      "symbol": "_ZN6duckdb12ArrayWrapperC1ERKNS_11LogicalTypeERKNS_16ClientPropertiesEb",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorCodeFunctionIndexRelocations": 2,
+      "source": "src/numpy/array_wrapper.cpp"
+    },
+    {
+      "caller": "src/numpy/numpy_result_conversion.cpp",
+      "symbol": "_ZN6duckdb12ArrayWrapper6AppendEyRNS_6VectorEyyy",
+      "wire": [
+        [
+          127,
+          126,
+          127,
+          126,
+          126,
+          126
+        ],
+        []
+      ],
+      "priorCodeFunctionIndexRelocations": 1,
+      "source": "src/numpy/array_wrapper.cpp"
+    }
+  ],
+  "bindingSecondaryEvidence": {
+    "scope": "Six additional genuine stock binding roles actual prior independently measured Wasm1,071,321B; all 14 previously measured CODE function-index role-symbol references match unique strong definitions and exact actual function wires, no opcode or full transitive closure.",
+    "compileOnly": true,
+    "objectBytes": 1071321,
+    "actualStrongCallableRoleMatches": 14,
     "actualStrongCallableNames": 14,
     "link": false,
     "guest": false,
