@@ -504,7 +504,7 @@ def add_compile_args(p):
     p.add_argument("--arrow-archive", required=True)
 
 # The separate manifest records measured stock provider role candidates, not a full link.
-PROVIDER_LOCK_PIN = [40866,"6f042dd3cb432468e71d9aaf2e6af729a8b3e3595e4be9aa5969b01436417216"]
+PROVIDER_LOCK_PIN = [55506,"c8b63dea5552680b2bcd55a507d7c9dfc89904c2767c792dabf5204336299a45"]
 PROVIDER_FLAGS = ["-DARROW_EXPORTING","-DARROW_WITH_TIMING_TESTS","--no-default-config","-fexceptions","-fwasm-exceptions","-mllvm","-wasm-use-legacy-eh=false","-mllvm","-wasm-enable-sjlj","-Qunused-arguments","-fcolor-diagnostics","-Wall","-Wno-unknown-warning-option","-Wno-pass-failed","-O3","-DNDEBUG","-O2","-std=c++17","-fPIC"]
 
 def load_provider_lock(path=None):
@@ -532,17 +532,17 @@ def load_provider_lock(path=None):
             [archive["size"], archive["sha256"]], "provider upstream pin mismatch")
     groups = {g["id"]: g for g in p["groups"]}
     roles = {r["path"]: r for r in p["roles"]}
-    checked(len(groups) == 6 and len(roles) == len(p["roles"]) == 52,
+    checked(len(groups) == 8 and len(roles) == len(p["roles"]) == 61,
             "provider roster size or duplicate")
     for n, r in roles.items():
         relative_name(n)
-        checked(re.fullmatch(r"cpp/src/arrow/compute/[a-zA-Z0-9_/]+[.]cc", n) is not None
+        checked(re.fullmatch(r"cpp/src/arrow/(?:compute/[a-zA-Z0-9_/]+|util/fixed_width_internal)[.]cc", n) is not None
                 and r["group"] in groups and 0 < r["bytes"] <= 1024 * 1024
                 and re.fullmatch("[0-9a-f]{64}", r["sha256"])
                 and re.fullmatch("[0-9a-f]{40}", r["gitBlob"]),
                 "invalid provider source role: " + n)
     owners = p["measuredExpectedOwner"]
-    checked(len(owners) == len({r["symbol"] for r in owners}) == 64, "provider owner roster")
+    checked(len(owners) == len({r["symbol"] for r in owners}) == 92, "provider owner roster")
     for r in owners:
         checked(r["source"] in roles and r["group"] == roles[r["source"]]["group"]
                 and r["symbol"].startswith("_ZN") and len(r["wire"]) == 2
@@ -554,7 +554,7 @@ def load_provider_lock(path=None):
                 sum(r["group"] == k for r in owners) == g["measuredExpectedOwners"],
                 "provider group mismatch")
     checked(sum(any(v[0] == 0 and v[1] == 0 for v in r["priorReferenceKinds"])
-                for r in owners) == 62, "prior reference classification mismatch")
+                for r in owners) == 90, "prior reference classification mismatch")
     return p
 
 def selected_provider_roles(p, groups, roles, require_explicit=False):

@@ -61,6 +61,16 @@
       "id": "selection",
       "count": 3,
       "measuredExpectedOwners": 7
+    },
+    {
+      "id": "cast-internal",
+      "count": 1,
+      "measuredExpectedOwners": 4
+    },
+    {
+      "id": "compute-residual",
+      "count": 8,
+      "measuredExpectedOwners": 24
     }
   ],
   "roles": [
@@ -427,6 +437,69 @@
       "bytes": 32828,
       "sha256": "930fc3c1aa2e677b2206434c30c58ecd81a3e18467334666e3d6a2f0dd9f3aaa",
       "gitBlob": "c45cc552a2cc5e91e02e1c59bb3c5a1311626d99"
+    },
+    {
+      "group": "cast-internal",
+      "path": "cpp/src/arrow/compute/kernels/scalar_cast_internal.cc",
+      "bytes": 11949,
+      "sha256": "70b25cd1eea28bf91486ca9954e3c91ec62b4f45b24d31feba3049559dbd3636",
+      "gitBlob": "5c43d87edcab9a08e42a93d95a7cc343a84e599c"
+    },
+    {
+      "group": "compute-residual",
+      "path": "cpp/src/arrow/compute/ordering.cc",
+      "bytes": 2559,
+      "sha256": "6a56cc8f720f2d83289b498ad7a4957cbd4141e12c4fe7d60ae80a9f62897027",
+      "gitBlob": "25ad6a5ca5f822b4c31d83fe82e0bfb488370fef"
+    },
+    {
+      "group": "compute-residual",
+      "path": "cpp/src/arrow/compute/kernels/codegen_internal.cc",
+      "bytes": 17004,
+      "sha256": "d7fa848465ef9f917fdb5e361fc77ae4d9be0fe647a8adc5da62a338ec9efb89",
+      "gitBlob": "0fd9cae7a8d71a826b4c4207accd7c8704d5786c"
+    },
+    {
+      "group": "compute-residual",
+      "path": "cpp/src/arrow/compute/kernels/util_internal.cc",
+      "bytes": 2043,
+      "sha256": "43adb9afcf5a0e19cce4fbd79b1a5783c023b2d2a29ea96890033408337ce8fd",
+      "gitBlob": "50d31362f126ade8db16e12b1bb0a8569db932bc"
+    },
+    {
+      "group": "compute-residual",
+      "path": "cpp/src/arrow/compute/kernels/pivot_internal.cc",
+      "bytes": 6540,
+      "sha256": "91eb765cef88dbba0e9dbe6a411c8d86d9bdaf6f7d02a6159fe229674798f39d",
+      "gitBlob": "ee104919d5736970e335fd1b4c3b2c8280c27cf8"
+    },
+    {
+      "group": "compute-residual",
+      "path": "cpp/src/arrow/compute/row/grouper.cc",
+      "bytes": 39458,
+      "sha256": "c313d907754776cbf4133f29d0669f982ae8d87fb046ba01345e93cc4f214533",
+      "gitBlob": "e6de001e855d003e6993d79c58262e835e5948c9"
+    },
+    {
+      "group": "compute-residual",
+      "path": "cpp/src/arrow/compute/key_hash_internal.cc",
+      "bytes": 34975,
+      "sha256": "51fb481c7df3aaa5e9a4d77a4de2842c98c8b3051eb40a20ac55457a0c5c1fa5",
+      "gitBlob": "a0002efb3faf3551e76dfd3c4033350e9cc5292e"
+    },
+    {
+      "group": "compute-residual",
+      "path": "cpp/src/arrow/compute/kernels/chunked_internal.cc",
+      "bytes": 5042,
+      "sha256": "b1ca13cf696f40f2f552e5a0404372fdacb3d71be8dbb591b6e6a3862518b23d",
+      "gitBlob": "e72b8e1f5bfb7c5e16eedfc8744950e12fa0dc2e"
+    },
+    {
+      "group": "compute-residual",
+      "path": "cpp/src/arrow/util/fixed_width_internal.cc",
+      "bytes": 9037,
+      "sha256": "1278a4d98fee97b20b90d46b0ca71e8103fd34b361df34c1fc016329e877c45e",
+      "gitBlob": "3f12fafb54f0fcec6f7fa60c48b483f3f601907b"
     }
   ],
   "measuredExpectedOwner": [
@@ -1603,10 +1676,575 @@
         ]
       ],
       "source": "cpp/src/arrow/compute/kernels/vector_selection_take_internal.cc"
+    },
+    {
+      "group": "cast-internal",
+      "symbol": "_ZN5arrow7compute8internal14AddCommonCastsENS_4Type4typeENS0_10OutputTypeEPNS1_12CastFunctionE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/scalar_cast_internal.cc"
+    },
+    {
+      "group": "cast-internal",
+      "symbol": "_ZN5arrow7compute8internal15AddZeroCopyCastENS_4Type4typeENS0_9InputTypeENS0_10OutputTypeEPNS1_12CastFunctionE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/scalar_cast_internal.cc"
+    },
+    {
+      "group": "cast-internal",
+      "symbol": "_ZN5arrow7compute8internal24CastNumberToNumberUnsafeENS_4Type4typeES3_RKNS_9ArraySpanEPS4_",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          4
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/scalar_cast_internal.cc"
+    },
+    {
+      "group": "cast-internal",
+      "symbol": "_ZN5arrow7compute8internal16ZeroCopyCastExecEPNS0_13KernelContextERKNS0_8ExecSpanEPNS0_10ExecResultE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          29
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/scalar_cast_internal.cc"
+    },
+    {
+      "group": "compute-residual",
+      "symbol": "_ZNK5arrow7compute8Ordering8ToStringEv",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/ordering.cc"
+    },
+    {
+      "group": "compute-residual",
+      "symbol": "_ZN5arrow7compute12RowSegmenter4MakeERKNSt3__26vectorINS_10TypeHolderENS2_9allocatorIS4_EEEEbPNS0_11ExecContextE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/row/grouper.cc"
+    },
+    {
+      "group": "compute-residual",
+      "symbol": "_ZN5arrow7compute7Grouper4MakeERKNSt3__26vectorINS_10TypeHolderENS2_9allocatorIS4_EEEEPNS0_11ExecContextE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/row/grouper.cc"
+    },
+    {
+      "group": "compute-residual",
+      "symbol": "_ZN5arrow7compute9Hashing329HashBatchERKNS0_9ExecBatchEPjRNSt3__26vectorINS0_14KeyColumnArrayENS6_9allocatorIS8_EEEExPNS_4util15TempVectorStackExx",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127,
+          126,
+          127,
+          126,
+          126
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/key_hash_internal.cc"
+    },
+    {
+      "group": "compute-residual",
+      "symbol": "_ZN5arrow7compute8internal12GetTrueCountERKNS_9ArraySpanE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          126
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/util_internal.cc"
+    },
+    {
+      "group": "compute-residual",
+      "symbol": "_ZN5arrow7compute8internal11AddNullExecEPNS0_14ScalarFunctionE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          57
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/util_internal.cc"
+    },
+    {
+      "group": "compute-residual",
+      "symbol": "_ZN5arrow7compute8internal10HasDecimalERKNSt3__26vectorINS_10TypeHolderENS2_9allocatorIS4_EEEE",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/codegen_internal.cc"
+    },
+    {
+      "group": "compute-residual",
+      "symbol": "_ZN5arrow7compute8internal21CastBinaryDecimalArgsENS1_16DecimalPromotionEPNSt3__26vectorINS_10TypeHolderENS3_9allocatorIS5_EEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          3
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/codegen_internal.cc"
+    },
+    {
+      "group": "compute-residual",
+      "symbol": "_ZN5arrow7compute8internal23EnsureDictionaryDecodedEPNSt3__26vectorINS_10TypeHolderENS2_9allocatorIS4_EEEE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          3
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/codegen_internal.cc"
+    },
+    {
+      "group": "compute-residual",
+      "symbol": "_ZN5arrow7compute8internal24ReplaceNullWithOtherTypeEPNSt3__26vectorINS_10TypeHolderENS2_9allocatorIS4_EEEE",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          3
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/codegen_internal.cc"
+    },
+    {
+      "group": "compute-residual",
+      "symbol": "_ZN5arrow7compute8internal24CommonTemporalResolutionEPKNS_10TypeHolderEmPNS_8TimeUnit4typeE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127
+        ]
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/codegen_internal.cc"
+    },
+    {
+      "group": "compute-residual",
+      "symbol": "_ZN5arrow7compute8internal13CommonNumericERKNSt3__26vectorINS_10TypeHolderENS2_9allocatorIS4_EEEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          3
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/codegen_internal.cc"
+    },
+    {
+      "group": "compute-residual",
+      "symbol": "_ZN5arrow7compute8internal12ReplaceTypesERKNS_10TypeHolderEPNSt3__26vectorIS2_NS5_9allocatorIS2_EEEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          3
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/codegen_internal.cc"
+    },
+    {
+      "group": "compute-residual",
+      "symbol": "_ZN5arrow7compute8internal14CommonTemporalEPKNS_10TypeHolderEm",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/codegen_internal.cc"
+    },
+    {
+      "group": "compute-residual",
+      "symbol": "_ZN5arrow7compute8internal12CommonBinaryEPKNS_10TypeHolderEm",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/codegen_internal.cc"
+    },
+    {
+      "group": "compute-residual",
+      "symbol": "_ZN5arrow7compute8internal24ReplaceNullWithOtherTypeEPNS_10TypeHolderEm",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/codegen_internal.cc"
+    },
+    {
+      "group": "compute-residual",
+      "symbol": "_ZN5arrow7compute8internal23EnsureDictionaryDecodedEPNS_10TypeHolderEm",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/codegen_internal.cc"
+    },
+    {
+      "group": "compute-residual",
+      "symbol": "_ZN5arrow7compute8internal13CommonNumericEPKNS_10TypeHolderEm",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          4
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/codegen_internal.cc"
+    },
+    {
+      "group": "compute-residual",
+      "symbol": "_ZN5arrow7compute8internal12ReplaceTypesERKNS_10TypeHolderEPS2_m",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          6
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/codegen_internal.cc"
+    },
+    {
+      "group": "compute-residual",
+      "symbol": "_ZN5arrow7compute8internal19PivotWiderKeyMapper4MakeERKNS_8DataTypeEPKNS0_17PivotWiderOptionsEPNS0_11ExecContextE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/pivot_internal.cc"
+    },
+    {
+      "group": "compute-residual",
+      "symbol": "_ZN5arrow7compute7Grouper13MakeGroupingsERKNS_12NumericArrayINS_10UInt32TypeEEEjPNS0_11ExecContextE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          21
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/row/grouper.cc"
+    },
+    {
+      "group": "compute-residual",
+      "symbol": "_ZN5arrow7compute7Grouper14ApplyGroupingsERKNS_9ListArrayERKNS_5ArrayEPNS0_11ExecContextE",
+      "wire": [
+        [
+          127,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          21
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/row/grouper.cc"
+    },
+    {
+      "group": "compute-residual",
+      "symbol": "_ZN5arrow7compute8internal16GetArrayPointersERKNSt3__26vectorINS2_10shared_ptrINS_5ArrayEEENS2_9allocatorIS6_EEEE",
+      "wire": [
+        [
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          16
+        ]
+      ],
+      "source": "cpp/src/arrow/compute/kernels/chunked_internal.cc"
+    },
+    {
+      "group": "compute-residual",
+      "symbol": "_ZN5arrow4util8internal30PreallocateFixedWidthArrayDataEPNS_7compute13KernelContextExRKNS_9ArraySpanEbPNS_9ArrayDataE",
+      "wire": [
+        [
+          127,
+          127,
+          126,
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": "cpp/src/arrow/util/fixed_width_internal.cc"
     }
   ],
   "evidence": {
-    "scope": "All 52 genuine stock C++ source roles compiled successfully in earlier independently checked target attempts. All 64 measured candidate U-to-D joins matched exact function types and actual ordinary code. 62 are direct function-index references and 2 are address-only; these are not complete provider closure. Object bytes are not guaranteed reproducible across build paths, SDK/header provenance is partial, no link, guest or Site.",
+    "scope": "All 61 genuine stock C++ source roles compiled successfully in earlier independently checked target attempts (26,583,999 object bytes). All 92 measured candidate U-to-D joins matched exact function types and actual ordinary code. 90 have CODE function-index relocation evidence and 2 are address-only; these are not complete provider closure or opcode-level reachability. Object bytes are not guaranteed reproducible across build paths, SDK/header provenance is partial, no link, guest or Site.",
     "fullLink": false,
     "guest": false,
     "site": false
