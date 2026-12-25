@@ -1,0 +1,76 @@
+"""Deterministic tests only; no source archive or target compiler required."""
+import contextlib
+import importlib.util
+import io
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+HERE = Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location("arrow_recipe_for_provider_tests", HERE / "arrow_recipe.py")
+ar = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(ar)
+
+class ProviderPlanTests(unittest.TestCase):
+    def setUp(self):
+        self.p = ar.load_provider_lock()
+    def test_exact_roster(self):
+        self.assertEqual(len(self.p["roles"]), 52)
+        self.assertEqual(len(self.p["measuredExpectedOwner"]), 64)
+        self.assertEqual([g["count"] for g in self.p["groups"]], [6, 11, 9, 13, 10, 3])
+    def test_prior_wires(self):
+        self.assertEqual(sum(any(v[:2] == [0, 0] for v in r["priorReferenceKinds"])
+                             for r in self.p["measuredExpectedOwner"]), 62)
+        self.assertFalse(self.p["evidence"]["fullLink"])
+        self.assertFalse(self.p["evidence"]["guest"])
+    def test_group_select(self):
+        self.assertEqual(len(ar.selected_provider_roles(self.p, ["cast-core", "selection"], [])), 13)
+    def test_explicit_compile_selection(self):
+        with self.assertRaises(ValueError):
+            ar.selected_provider_roles(self.p, [], [], require_explicit=True)
+    def test_duplicate_role_or_group(self):
+        role = self.p["roles"][0]["path"]
+        with self.assertRaises(ValueError):
+            ar.selected_provider_roles(self.p, ["registry-baseline"], [role])
+        with self.assertRaises(ValueError):
+            ar.selected_provider_roles(self.p, ["selection", "selection"], [])
+    def test_reject_unknown(self):
+        with self.assertRaises(ValueError):
+            ar.selected_provider_roles(self.p, [], ["../unsafe.cc"])
+    def test_pinned_lock_reject_tamper(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "providers.lock.json"
+            raw = (HERE / "providers.lock.json").read_bytes()
+            path.write_bytes(raw[:-1] + b" ")
+            with self.assertRaises(ValueError):
+                ar.load_provider_lock(path)
+    def test_pinned_lock_reject_symlink(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "providers.lock.json"
+            path.symlink_to(HERE / "providers.lock.json")
+            with self.assertRaises(OSError):
+                ar.load_provider_lock(path)
+    def test_provider_exact_argv(self):
+        roots = {"sdk": Path("/sdk"), "source": Path("/source"),
+                 "profile": Path("/profile"), "arrow_config": Path("/config")}
+        src, obj, dep = Path("/source/cpp/src/arrow/compute/cast.cc"), Path("/out/cast.obj"), Path("/out/cast.obj.d")
+        argv = ar.provider_argv(roots, src, obj, dep)
+        self.assertEqual(argv[:10], ["/sdk/bin/clang++", "-I/profile/integrated/cpp/src",
+            "--target=wasm32-wasip1", "--sysroot=/sdk/share/wasi-sysroot",
+            "-DARROW_EXPORTING", "-DARROW_WITH_TIMING_TESTS", "-I/config",
+            "-I/source/cpp/src", "-I/source/cpp/src/generated", "--no-default-config"])
+        self.assertEqual(argv[-9:], ["-o", str(obj), "-c", str(src), "-MD", "-MF", str(dep), "-MT", str(obj)])
+        self.assertNotIn("-pthread", argv)
+    def test_plan_through_cli(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(ar.main(["plan-providers", "--group", "selection"]), 0)
+        plan = json.loads(out.getvalue())
+        self.assertEqual(len(plan["roles"]), 3)
+        self.assertEqual(len(plan["priorMeasuredOwners"]), 7)
+        self.assertFalse(plan["native"])
+        self.assertFalse(plan["guest"])
+
+if __name__ == "__main__":
+    unittest.main()

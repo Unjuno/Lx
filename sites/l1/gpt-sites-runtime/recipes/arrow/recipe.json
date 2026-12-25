@@ -45,6 +45,6 @@
     "numpy-2.4.6-cython-pxd-context"
   ],
   "evidence": {
-    "scope": "Source preflight, exact Cython sourcegen and selected genuine C++ compile-only. Six generated extension objects and five helper objects previously verified; seven measured helper direct typed matches. Full package link, complete target provider closure and original L19 guest remain unverified. The source-only profile generator applies eight exact pinned roles/34 reversible spans from verified official source; opening license header and upstream complete license/notice retained."
+    "scope": "Source preflight, exact Cython sourcegen and selected genuine C++ compile-only. Six generated extension objects and five helper objects previously verified; seven measured helper direct typed matches. Full package link, complete target provider closure and original L19 guest remain unverified. The source-only profile generator applies eight exact pinned roles/34 reversible spans from verified official source; opening license header and upstream complete license/notice retained. A separate source-pinned compile-only provider plan covers 52 genuine stock provider roles with prior independently measured 64 exact callable owner matches (62 direct, two address-only); no complete provider closure/link/guest."
   }
 }

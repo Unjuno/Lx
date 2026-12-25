@@ -503,6 +503,190 @@ def add_compile_args(p):
         p.add_argument("--" + name, required=True)
     p.add_argument("--arrow-archive", required=True)
 
+# The separate manifest records measured stock provider role candidates, not a full link.
+PROVIDER_LOCK_PIN = [40866,"6f042dd3cb432468e71d9aaf2e6af729a8b3e3595e4be9aa5969b01436417216"]
+PROVIDER_FLAGS = ["-DARROW_EXPORTING","-DARROW_WITH_TIMING_TESTS","--no-default-config","-fexceptions","-fwasm-exceptions","-mllvm","-wasm-use-legacy-eh=false","-mllvm","-wasm-enable-sjlj","-Qunused-arguments","-fcolor-diagnostics","-Wall","-Wno-unknown-warning-option","-Wno-pass-failed","-O3","-DNDEBUG","-O2","-std=c++17","-fPIC"]
+
+def load_provider_lock(path=None):
+    path = Path(path) if path else HERE / "providers.lock.json"
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    try:
+        a = os.fstat(fd)
+        checked(stat.S_ISREG(a.st_mode) and a.st_nlink == 1 and a.st_size == PROVIDER_LOCK_PIN[0],
+                "provider lock is not the pinned regular file")
+        raw = os.pread(fd, a.st_size + 1, 0)
+        b = os.fstat(fd)
+        checked((a.st_dev, a.st_ino, a.st_size, a.st_mtime_ns, a.st_ctime_ns) ==
+                (b.st_dev, b.st_ino, b.st_size, b.st_mtime_ns, b.st_ctime_ns)
+                and [len(raw), hashlib.sha256(raw).hexdigest()] == PROVIDER_LOCK_PIN,
+                "provider lock changed or differs from pin")
+        checked(os.path.samestat(os.lstat(path), b), "provider lock name changed")
+    finally:
+        os.close(fd)
+    p = json.loads(raw)
+    checked(p["schema"] == "lx.arrow2000.wasi-provider-candidates/v1" and
+            p["target"] == "wasm32-wasip1" and p["profile"]["host"] == "linux-x86_64" and
+            p["profile"]["flags"] == PROVIDER_FLAGS, "provider profile mismatch")
+    archive = next(x for x in LOCK["archives"] if x["id"] == "arrow-source")
+    checked([p["upstream"]["bytes"], p["upstream"]["sha256"]] ==
+            [archive["size"], archive["sha256"]], "provider upstream pin mismatch")
+    groups = {g["id"]: g for g in p["groups"]}
+    roles = {r["path"]: r for r in p["roles"]}
+    checked(len(groups) == 6 and len(roles) == len(p["roles"]) == 52,
+            "provider roster size or duplicate")
+    for n, r in roles.items():
+        relative_name(n)
+        checked(re.fullmatch(r"cpp/src/arrow/compute/[a-zA-Z0-9_/]+[.]cc", n) is not None
+                and r["group"] in groups and 0 < r["bytes"] <= 1024 * 1024
+                and re.fullmatch("[0-9a-f]{64}", r["sha256"])
+                and re.fullmatch("[0-9a-f]{40}", r["gitBlob"]),
+                "invalid provider source role: " + n)
+    owners = p["measuredExpectedOwner"]
+    checked(len(owners) == len({r["symbol"] for r in owners}) == 64, "provider owner roster")
+    for r in owners:
+        checked(r["source"] in roles and r["group"] == roles[r["source"]]["group"]
+                and r["symbol"].startswith("_ZN") and len(r["wire"]) == 2
+                and all(isinstance(v, int) for w in r["wire"] for v in w)
+                and r["priorReferenceKinds"] and all(len(v) == 3 and v[2] > 0
+                for v in r["priorReferenceKinds"]), "invalid measured provider wire")
+    for k, g in groups.items():
+        checked(sum(r["group"] == k for r in roles.values()) == g["count"] and
+                sum(r["group"] == k for r in owners) == g["measuredExpectedOwners"],
+                "provider group mismatch")
+    checked(sum(any(v[0] == 0 and v[1] == 0 for v in r["priorReferenceKinds"])
+                for r in owners) == 62, "prior reference classification mismatch")
+    return p
+
+def selected_provider_roles(p, groups, roles, require_explicit=False):
+    groups = groups or []
+    roles = roles or []
+    known = {r["path"]: r for r in p["roles"]}
+    allowed = {g["id"] for g in p["groups"]}
+    checked(len(groups) == len(set(groups)) and set(groups) <= allowed and
+            len(roles) == len(set(roles)) and set(roles) <= set(known),
+            "unknown or duplicate provider group/role")
+    checked(not require_explicit or groups or roles,
+            "compile-providers requires an explicit --group or --role")
+    if not groups and not roles:
+        return list(p["roles"])
+    selected = [r for r in p["roles"] if r["group"] in groups or r["path"] in roles]
+    checked(not any(known[n]["group"] in groups for n in roles),
+            "role already selected by group")
+    checked(selected, "empty provider role selection")
+    return selected
+
+def provider_argv(roots, src, obj, dep):
+    sdk = roots["sdk"]
+    srcroot = roots["source"]
+    flags = PROVIDER_FLAGS
+    checked(flags[:3] == ["-DARROW_EXPORTING", "-DARROW_WITH_TIMING_TESTS",
+                         "--no-default-config"], "provider flag order changed")
+    return [str(sdk / "bin/clang++"),
+            "-I" + str(roots["profile"] / "integrated/cpp/src"),
+            "--target=wasm32-wasip1", "--sysroot=" + str(sdk / "share/wasi-sysroot"),
+            *flags[:2], "-I" + str(roots["arrow_config"]),
+            "-I" + str(srcroot / "cpp/src"), "-I" + str(srcroot / "cpp/src/generated"),
+            *flags[2:], "-o", str(obj), "-c", str(src), "-MD", "-MF", str(dep), "-MT", str(obj)]
+
+def provider_plan(args):
+    p = load_provider_lock()
+    roles = selected_provider_roles(p, args.group, args.role)
+    paths = {r["path"] for r in roles}
+    owners = [r for r in p["measuredExpectedOwner"] if r["source"] in paths]
+    print(json.dumps({"stage": "source-only-plan", "target": p["target"],
+                      "roles": roles, "flags": p["profile"]["flags"],
+                      "priorMeasuredOwners": owners, "native": False,
+                      "link": False, "guest": False, "site": False}))
+    return 0
+
+def compile_providers(args):
+    p = load_provider_lock()
+    roles = selected_provider_roles(p, args.group, args.role, require_explicit=True)
+    roots = {k: root_path(getattr(args, k)) for k in
+             ("source", "profile", "arrow_config", "sdk")}
+    for k, rows in (("profile", LOCK["profile"]), ("arrow_config", LOCK["arrowConfig"]),
+                    ("sdk", LOCK["sdk"])):
+        verify_rows(roots[k], rows)
+    config = named_file(roots["arrow_config"], "arrow/util/config.h").read_text(encoding="utf-8")
+    checked(re.search(r"^\s*#\s*define\s+ARROW_COMPUTE(?:\s|$)", config, re.M)
+            and not re.search(r"^\s*#\s*define\s+ARROW_ENABLE_THREADING(?:\s|$)", config, re.M),
+            "measured compute/no-thread profile not active")
+    source_pins = {r["path"]: [r["bytes"], r["sha256"]] for r in roles}
+    for n, pin in source_pins.items():
+        verify_file(roots["source"], n, pin)
+    archive = verified_arrow_archive(args.arrow_archive)
+    checked(verify_source_dependency_members(archive, source_pins) == len(roles),
+            "provider source archive identity")
+    clang = roots["sdk"] / "bin/clang++"
+    checked(clang.is_file() and (roots["sdk"] / "share/wasi-sysroot").is_dir(),
+            "SDK compiler or sysroot absent")
+    os.umask(0o077)
+    out = new_root(args.out)
+    rc = run_child([str(clang), "--version"], out, out / "compiler-version.stdout",
+                   out / "compiler-version.stderr", 10)
+    version = (out / "compiler-version.stdout").read_text(encoding="utf-8")
+    checked(rc == 0 and "23.1.0" in version and "wasi-sdk" in version,
+            "compiler version differs from measured SDK")
+    known = {k: {n: pin for n, pin in LOCK[lk]} for k, lk in
+             (("profile", "profile"), ("arrow_config", "arrowConfig"), ("sdk", "sdk"))}
+    official_needed = dict(source_pins)
+    seen = []
+    for r in roles:
+        name = r["path"]
+        src = verify_file(roots["source"], name, source_pins[name])
+        leaf = name.removeprefix("cpp/src/").replace("/", "__")
+        obj, dep = out / (leaf + ".obj"), out / (leaf + ".obj.d")
+        argv = provider_argv(roots, src, obj, dep)
+        row = {"source": name, "group": r["group"], "GO": False}
+        try:
+            row["child"] = run_child(argv, out, out / (obj.name + ".stdout"),
+                                     out / (obj.name + ".stderr"), 200)
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            row["child_observer_hold"] = str(exc)
+        try:
+            if obj.is_file():
+                with obj.open("rb") as f:
+                    checked(f.read(8) == b"\0asm\1\0\0\0", "not a Wasm object")
+                row["object"] = file_pin(obj)
+            if dep.is_file():
+                row["dependency_roles"] = dep_roles(dep, src, obj, out, roots)
+                observed_sdk = []
+                for k, n, pin in row["dependency_roles"]:
+                    if k == "source":
+                        checked(n != "cpp/src/arrow/util/io_util.h",
+                                "stock signal-unsafe header selected instead of profile")
+                        checked(official_needed.get(n, pin) == pin,
+                                "source dependency changed across roles")
+                        official_needed[n] = pin
+                    elif k == "sdk" and n not in known["sdk"]:
+                        observed_sdk.append(n)
+                    else:
+                        checked(known[k].get(n) == pin, "unbound non-SDK dependency: " + k + "/" + n)
+                row["observed_unpinned_sdk_roles"] = observed_sdk
+            row["GO"] = row.get("child") == 0 and "object" in row and "dependency_roles" in row
+        except (OSError, ValueError) as exc:
+            row["observer_hold"] = str(exc)
+        seen.append(row)
+        write_json(out / (leaf + ".receipt.json"), row)
+    archive_hold = None
+    try:
+        source_count = verify_source_dependency_members(archive, official_needed)
+    except (OSError, ValueError, tarfile.TarError) as exc:
+        source_count, archive_hold = 0, str(exc)
+    go = len(seen) == len(roles) and all(r["GO"] for r in seen) and not archive_hold
+    write_json(out / "provider-compile-receipt.json",
+               {"GO": go, "scope": "stock provider compile-only; complete SDK provenance unbound",
+                "roles": seen, "official_source_dependencies_verified": source_count,
+                "official_source_observer_hold": archive_hold,
+                "prior_owner_wires": "manifest prior independently measured evidence; not re-decoded by this CLI",
+                "link": False, "guest": False, "site": False})
+    print(json.dumps({"stage": "compile-only", "GO": go, "objects": sum(r["GO"] for r in seen)}))
+    return 0 if go else 2
+
+def add_provider_select_args(p):
+    p.add_argument("--group", action="append")
+    p.add_argument("--role", action="append")
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest="op", required=True)
@@ -521,6 +705,12 @@ def main(argv=None):
     add_compile_args(cc)
     cc.add_argument("--out", required=True)
     cc.add_argument("--role", action="append")
+    pp = sub.add_parser("plan-providers")
+    add_provider_select_args(pp)
+    pc = sub.add_parser("compile-providers")
+    add_provider_select_args(pc)
+    for name in ("source", "profile", "arrow-config", "sdk", "arrow-archive", "out"):
+        pc.add_argument("--" + name, required=True)
     args = ap.parse_args(argv)
     try:
         if args.op == "verify-archive":
@@ -534,6 +724,10 @@ def main(argv=None):
             compile_roots(args)
             verified_arrow_archive(args.arrow_archive)
             print(json.dumps({"GO": True, "stage": "source-preflight"}))
+        elif args.op == "plan-providers":
+            return provider_plan(args)
+        elif args.op == "compile-providers":
+            return compile_providers(args)
         else:
             return compile_selected(args)
     except (ValueError, OSError, zipfile.BadZipFile, tarfile.TarError, subprocess.SubprocessError) as exc:

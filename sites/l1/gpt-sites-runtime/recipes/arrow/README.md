@@ -32,3 +32,19 @@ python3 arrow_recipe.py compile --source ./arrow-source --profile ./profile \
 Omit the repeatable `--role` option to compile only the eleven locked roles (six generated extensions and five helpers), never the full library. Fresh output directories are required. Tool execution is deliberately limited to Linux x86_64 with bounded address space, CPU, file size and child time, and socket/network syscall denial; any unavailable child policy fails closed. Exact generated source pins and actual dependency count are checked. Target compiler output receipts include actual dependency role paths relative to explicitly provided roots and byte pins. Both real failures and observer failures must remain evidence. Local compiler diagnostics may contain local paths; do not publish them. No archive/link/import/guest actions are implemented.
 
 The profile patch tests verify the exact eight-role/34-span structure, synthetic hash failure checks, and full license/notice file pins. The tests (`python3 -m unittest discover -s . -p 'test_*.py'`) use only temporary fixtures to verify source pin, path handling, source staging, dependency-root, official archive dependency and manifest rules. A separate local host-only fixture verifies bounded resource settings and that creating a socket is denied. They are **not** native or guest evidence. No new CI workflow has been added; existing workflow path filters do not certify this recipe. License/distribution gate and deployment remain separate.
+
+## Stock compute provider candidates
+
+The independently measured provider set is **52 genuine stock C++ roles** (39 registry owners, 10 cast/core function providers, and three selection helpers). All 52 previously produced actual Wasm relocatable objects (26,126,924 bytes in those attempts), and independent bytes-in analysis matched 64 prior callable owner references by exact Wasm type and strong definition (62 direct function-index references, two prior address-only references). This is not complete transitive provider closure, a link, an import, or the original L19 result.
+
+`providers.lock.json` binds the fixed Arrow source archive and every stock source role by SHA-256 and Git blob identity. It records the measured prior references, source owner, actual target profile and required groups. The new CLI verifies the selected source archive identity before the compiler and every observed official source dependency afterward; non-SDK generated/header inputs must match the existing lock. SDK headers outside the two pinned archive anchors are observed, not fully provenance-closed. The CLI records actual compile-only objects and dependencies; it does not re-decode the resulting machine symbols or claim the prior object bytes are identical under different build paths.
+
+```sh
+python3 arrow_recipe.py plan-providers --group registry-baseline
+python3 arrow_recipe.py plan-providers --group cast-core --group selection
+python3 arrow_recipe.py compile-providers --group registry-baseline \\
+  --source ./arrow-source --profile ./profile --arrow-config ./arrow-config \\
+  --sdk ./wasi-sdk --arrow-archive /path/to/apache-arrow-20.0.0.tar.gz --out ./provider-native
+```
+
+Use repeatable `--group` values `registry-baseline`, `registry-vector`, `registry-aggregate`, `registry-scalar`, `cast-core`, `selection`; or exact `--role` paths from the plan. Compile requires an explicit group or role. The build host is Linux x86_64, the target is wasm32-wasip1, and children run with the existing resource limits and network-denial policy. No new CI or Site deployment. The new tests exercise the pinned manifest, selection, exact argument order, and plan without running a compiler or guest.
