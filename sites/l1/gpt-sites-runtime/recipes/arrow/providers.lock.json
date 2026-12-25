@@ -1,5 +1,5 @@
 {
-  "schema": "lx.arrow2000.wasi-provider-candidates/v5",
+  "schema": "lx.arrow2000.wasi-provider-candidates/v6",
   "target": "wasm32-wasip1",
   "upstream": {
     "archive": "apache-arrow-20.0.0.tar.gz",
@@ -251,6 +251,12 @@
       "count": 2,
       "measuredExpectedOwners": 2,
       "profile": "dataset"
+    },
+    {
+      "id": "python-reader-benchmark",
+      "count": 2,
+      "measuredExpectedOwners": 3,
+      "profile": "python"
     }
   ],
   "roles": [
@@ -1173,6 +1179,22 @@
       "sha256": "bad4ae816ed83acddf4a7680fb3196defb18c29907f776166e2b9ef6e47bda06",
       "gitBlob": "4493332111429a5b93e9de663c566113a6fab749",
       "profile": "dataset"
+    },
+    {
+      "group": "python-reader-benchmark",
+      "path": "python/pyarrow/src/arrow/python/benchmark.cc",
+      "bytes": 1293,
+      "sha256": "cfaa98471e2a32e3573da0bc7ee3c995077dd9aa2c30df39bb5683e74475f945",
+      "gitBlob": "6dcc959ed221247eb93a80179e61a1f40a726e29",
+      "profile": "python"
+    },
+    {
+      "group": "python-reader-benchmark",
+      "path": "python/pyarrow/src/arrow/python/ipc.cc",
+      "bytes": 4472,
+      "sha256": "dc3f6231b3851e584d5d7e38df6c2c7db7e35af0ebc995a0740d00935f55ffc4",
+      "gitBlob": "e18c13e06c050a6357bb629d862559d1cffbf1b6",
+      "profile": "python"
     }
   ],
   "measuredExpectedOwner": [
@@ -5908,10 +5930,71 @@
       ],
       "priorRoleSymbolOccurrences": 1,
       "source": "cpp/src/arrow/dataset/scan_node.cc"
+    },
+    {
+      "group": "python-reader-benchmark",
+      "symbol": "_ZN5arrow2py24CastingRecordBatchReader4MakeENSt3__210shared_ptrINS_17RecordBatchReaderEEENS3_INS_6SchemaEEE",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/ipc.cc"
+    },
+    {
+      "group": "python-reader-benchmark",
+      "symbol": "_ZN5arrow2py19PyRecordBatchReader4MakeENSt3__210shared_ptrINS_6SchemaEEEP7_object",
+      "wire": [
+        [
+          127,
+          127,
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/ipc.cc"
+    },
+    {
+      "group": "python-reader-benchmark",
+      "symbol": "_ZN5arrow2py9benchmark28Benchmark_PandasObjectIsNullEP7_object",
+      "wire": [
+        [
+          127
+        ],
+        []
+      ],
+      "priorReferenceKinds": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "priorRoleSymbolOccurrences": 1,
+      "source": "python/pyarrow/src/arrow/python/benchmark.cc"
     }
   ],
   "evidence": {
-    "scope": "115 finite actual compile-only provider roles; 234 distinct prior strong owner identities (228 prior CODE function-index, six other-only), eight separate actual weak typed CODE candidates. Strong-only Python-helper target HOLD; no full link, guest or Site.",
+    "scope": "117 finite actual compile-only provider roles; 237 distinct prior strong owner identities (231 prior CODE function-index, six other-only), eight separate actual weak typed CODE candidates. Strong-only Python-helper target HOLD; no full link, guest or Site.",
     "fullLink": false,
     "guest": false,
     "site": false,
@@ -5976,6 +6059,35 @@
         "actualFlags": 0,
         "physicalCodeIndex": 100,
         "warningLines": 11,
+        "errorLines": 0
+      },
+      "fullLink": false,
+      "guest": false
+    },
+    "pythonReaderBenchmarkExpansion": {
+      "benchmark": {
+        "objectBytes": 881,
+        "dependencies": 811,
+        "priorRoleSymbolRows": 1,
+        "distinctStrongNames": 1,
+        "codeIndexRelocations": 1,
+        "actualFlags": 0,
+        "physicalCodeIndex": 2,
+        "warningLines": 0,
+        "errorLines": 0
+      },
+      "ipc": {
+        "objectBytes": 34154,
+        "dependencies": 857,
+        "priorRoleSymbolRows": 2,
+        "distinctStrongNames": 2,
+        "codeIndexRelocations": 2,
+        "actualFlags": 0,
+        "physicalCodeIndices": [
+          77,
+          57
+        ],
+        "warningLines": 0,
         "errorLines": 0
       },
       "fullLink": false,
