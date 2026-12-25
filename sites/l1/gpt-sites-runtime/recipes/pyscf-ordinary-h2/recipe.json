@@ -1,0 +1,188 @@
+{
+  "schema": "lx.portable-recipe/v1",
+  "id": "pyscf-ordinary-h2",
+  "target": "wasm32-wasip1",
+  "stage": "compile-only",
+  "entrypoints": [
+    "verify.py"
+  ],
+  "publicInputs": [
+    {
+      "id": "pyscf",
+      "kind": "github-tar-gzip",
+      "repository": "pyscf/pyscf",
+      "version": "2.8.0",
+      "commit": "acfb757507f6697074cba1999da5376965d3f2d2",
+      "tree": "1a6e2c7f3b0682b0a2020c26466865ba9148bcbe",
+      "url": "https://codeload.github.com/pyscf/pyscf/tar.gz/acfb757507f6697074cba1999da5376965d3f2d2",
+      "root": "pyscf-acfb757507f6697074cba1999da5376965d3f2d2",
+      "archive": {
+        "bytes": 11357452,
+        "sha256": "cdec35387b234939e4ad70abda6ac502e106cda75ad6e7a05b2eb292bb36410c"
+      },
+      "expanded": {
+        "bytes": 54067200,
+        "sha256": "5a99fc4c17ea2c4e7f53b99e2b2f27154a46c8343a92a644442b664422e0f55c"
+      },
+      "inventoryCounts": {
+        "regular": 1954,
+        "dirs": 196,
+        "symlink": 23,
+        "executable": 23,
+        "body": 52444420
+      }
+    },
+    {
+      "id": "libcint",
+      "kind": "github-tar-gzip",
+      "repository": "sunqm/libcint",
+      "version": "6.1.1",
+      "commit": "f2331dfb3f95696d07b176fc285d9adcb6490956",
+      "tree": "ec4bf64e38895847f4c739bad18f2659862f5631",
+      "url": "https://codeload.github.com/sunqm/libcint/tar.gz/f2331dfb3f95696d07b176fc285d9adcb6490956",
+      "root": "libcint-f2331dfb3f95696d07b176fc285d9adcb6490956",
+      "archive": {
+        "bytes": 50863416,
+        "sha256": "29fad46b8c4faae1d231951c027876537e758a83146c5e7444dc37c301e4f94d"
+      },
+      "expanded": {
+        "bytes": 132270080,
+        "sha256": "c94a02c12f43ba20f6fbd6bc6895140eb6d2b5925fc022c8ce0ba429a248f4e9"
+      },
+      "inventoryCounts": {
+        "regular": 133,
+        "dirs": 10,
+        "symlink": 0,
+        "executable": 0,
+        "body": 132156924
+      }
+    },
+    {
+      "id": "ase",
+      "kind": "wheel",
+      "version": "3.25.0",
+      "filename": "ase-3.25.0-py3-none-any.whl",
+      "source": "https://pypi.org/project/ase/3.25.0/",
+      "archive": {
+        "bytes": 2951559,
+        "sha256": "f9a5295e1154da355af04726d001fa76a311c076616d98e49cd9f34fc3afe188"
+      }
+    }
+  ],
+  "privatePrerequisites": [
+    "pyscf/source/pyscf/lib/gto/fill_int2e.c",
+    "pyscf/source/pyscf/lib/config.h",
+    "pyscf/source/include/cint.h",
+    "pyscf/source/cts/backend.c",
+    "pyscf/source/cts/typed.S",
+    "pyscf/source/cts/ffi.h",
+    "pyscf/source/registry/provider.c",
+    "libcint/build/src/config.h",
+    "registry/stock-entry.c",
+    "runtime/pyscf/__config__.py",
+    "runtime/pyscf/ao2mo/_ao2mo.py",
+    "runtime/pyscf/ao2mo/addons.py",
+    "runtime/pyscf/gto/ecp.py",
+    "runtime/pyscf/lib/_lx_static_loader.py",
+    "runtime/pyscf/lib/misc.py",
+    "runtime/pyscf/lib/numpy_helper.py",
+    "runtime/pyscf/scf/_vhf.py",
+    "cp31318-flat-target-headers",
+    "wasi-sdk-34-local-toolchain"
+  ],
+  "evidenceScope": "Pin/source reconstruction and real compile-only objects have been independently observed in a private technical environment; this public recipe does not contain private derivative source bytes, binaries, recovered runtime images, or formal Site success. It is a host-side reconstruction and verification contract, not a deployed guest or a Python package.",
+  "profiles": {
+    "ordinaryH2": {
+      "libcintF12": false,
+      "lapackFound": false,
+      "scientificRuntime": "NOT_RUN",
+      "scope": "Only fixed ordinary H2 RHF/STO-3G and ASE geometry; not full PySCF, not F12 replacement. Identity of historical F12 ON lane remains separate.",
+      "originals": [
+        {
+          "key": "science-plus/pyscf",
+          "legacyCommit": "eb36f74e482edd41fbb5911754a28160037a12a3",
+          "fixture": "recovery/linux-cpu/verify_science_plus.py",
+          "fixtureBlob": "6bf5176728ef3ac365fd2200b2750fab53f7b91a",
+          "line": 18,
+          "script": {
+            "bytes": 236,
+            "sha256": "e40399cc3e4cf10aa9871893f06cf2762ad513a26d57626e85549b68481f8225"
+          }
+        },
+        {
+          "key": "L75 ASE + PySCF",
+          "script": {
+            "bytes": 586,
+            "sha256": "eaee9a66130b5e08e6195f8b3e81e988cec0d342d57c7c94ae33fea2e717e429"
+          },
+          "binding": "Fixed exact script digest only; this recipe does not reproduce the source literal or claim a completed run."
+        }
+      ]
+    },
+    "sdk": {
+      "compiler": "clang-23",
+      "reportedVersionContains": [
+        "23.1.0",
+        "wasi-sdk"
+      ],
+      "identityBoundary": "Exact target libc and compiler runtime pins are required; compiler raw SHA/complete SDK distribution not bound in this recipe.",
+      "files": [
+        {
+          "path": "share/wasi-sysroot/lib/wasm32-wasip1/libc.a",
+          "bytes": 3245870,
+          "sha256": "a9aff53312240258085fd94da05e18545f4c98b2f6a91ce4985b519eb8159fb9"
+        },
+        {
+          "path": "lib/clang/23/lib/wasm32-unknown-wasip1/libclang_rt.builtins.a",
+          "bytes": 452748,
+          "sha256": "258840a0ce51e4b9f16a518ce2fe80d4a960bf7f31762d2e743fd6a43063197e"
+        }
+      ]
+    },
+    "cpHeaders": {
+      "version": "3.13.18",
+      "count": 264,
+      "scope": "Explicit flat target header set from known current true compile; no full CPython archive/build."
+    }
+  },
+  "assertions": {
+    "internalCallableOccurrences": 168,
+    "externalCallableOccurrences": 95,
+    "externalCallableUnique": 44,
+    "observedMismatch": 0,
+    "registryEntries": 147,
+    "ctsIndirectTrampolines": 27,
+    "expectedRuntimeFiles": 72,
+    "notices": 4
+  },
+  "limitations": [
+    "No target-link or original-science PASS claim; current H5 base scientific runtime remains separately bound to exact solver and provider archive set.",
+    "No implicit generic ctypes trampoline, no fake AO2MO or ECP provider, no F12 or full-package replacement.",
+    "Never activate an existing GPT Sites material contract or publish native artifacts from this recipe automatically."
+  ],
+  "manifests": {
+    "native.json": {
+      "bytes": 35395,
+      "sha256": "0e8324f442b255abeedc343efc946fbdf22df946e24f623c0136b4693b1d1e04"
+    },
+    "data.json": {
+      "bytes": 21649,
+      "sha256": "2fbf5013f298af27e58e4bbf939ede22ab4d6ca7e300cb1b492dcba399113eed"
+    },
+    "abi.json": {
+      "bytes": 39349,
+      "sha256": "0e87014ff8b48bd80376b1679ec61c60989b861ce75139f8bbbf07cebba500c5"
+    },
+    "cp-headers.json": {
+      "bytes": 37242,
+      "sha256": "d0ebf772cfce5b0685c7fc68c53544185585970f4db2c7579dc7c91c81e98786"
+    }
+  },
+  "evidence": {
+    "scope": "Pin/source reconstruction and real compile-only objects have been independently observed in a private technical environment; this public recipe does not contain private derivative source bytes, binaries, recovered runtime images, or formal Site success. It is a host-side reconstruction and verification contract, not a deployed guest or a Python package.",
+    "observedPrivateStage": "compile-only",
+    "scientificRuntime": "NOT_RUN",
+    "formalSite": "NOT_ACTIVATED",
+    "sdkTargetHeaderIdentity": "NOT_FULLY_BOUND"
+  }
+}

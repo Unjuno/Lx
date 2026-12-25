@@ -56,3 +56,33 @@ that ownership and the remaining link inputs still need verification.
 
 This checkpoint did not produce a combined linked module, demonstrate a
 SciPy import or numerical result, or add a verified hosted Sites result.
+
+## Portable recipes for the existing GPT Sites runtime
+
+The [portable WASIp1 recipes](../../../sites/l1/gpt-sites-runtime/recipes/README.md)
+provide separate source-preflight or compile-only entrypoints for the new
+CPython 3.13.18 / NumPy 2.4.6 recovery candidates. They do **not** replace the
+historical CPython 3.15.2 / NumPy 2.5.4 build described above, modify the fixed
+legacy originals, or activate a new Site profile. Read each package recipe
+before invoking it; the shared dispatcher checks the declared pin format, and
+the package verifier checks the actual supplied input bytes.
+
+From the repository root, validate the recipe manifests and run deterministic
+local checks independently of any Site or native execution:
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py check all
+python3 -IB -m unittest discover -s sites/l1/gpt-sites-runtime/recipes -p test_run_recipe.py -v
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py test all
+node --test sites/l1/gpt-sites-runtime/tests/check-native-recovery-inputs.test.mjs
+```
+
+The [shared native material contract](../../../sites/l1/gpt-sites-runtime/recovery/common-runtime-contract.json)
+is an identity gate for owner-supplied operands, not a source download, a
+substitute for the five missing historical solver archives, or a strict-link
+certificate. It reports incomplete/rejected inputs separately; a matching
+operand is not a verified original scientific calculation. The existing
+[GPT Sites runtime material contract](../../../sites/l1/gpt-sites-runtime/material-contract.json)
+remains unchanged and has its own authoritative input, owner, capacity,
+rollback, and cutover gates. The existing GitHub Actions workflows are unchanged;
+new recipe tests are local checks, not covered by an older CI success.

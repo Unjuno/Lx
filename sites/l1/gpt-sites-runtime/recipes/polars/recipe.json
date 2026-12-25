@@ -1,0 +1,50 @@
+{
+  "schema": "lx.portable-recipe/v1",
+  "id": "polars",
+  "target": "wasm32-wasip1",
+  "stage": "source-preflight",
+  "entrypoints": [
+    "verify-source.py"
+  ],
+  "publicInputs": [
+    {
+      "role": "Polars 1.30.0 published source distribution",
+      "url": "https://files.pythonhosted.org/packages/82/b6/8dbdf626c0705a57f052708c9fc0860ffc2aa97955930d5faaf6a66fcfd3/polars-1.30.0.tar.gz",
+      "sha256": "dfe94ae84a5efd9ba74e616e3e125b24ca155494a931890a8f17480737c4db45",
+      "sizeBytes": 4668318
+    },
+    {
+      "role": "Fixed Rust nightly distribution metadata",
+      "url": "https://static.rust-lang.org/dist/2025-04-19/channel-rust-nightly.toml",
+      "sha256": "d157a059425eddfa8b928fa0593d3b70f2d9b37cb4a0dd4d400edb2837831b42",
+      "sizeBytes": 901480
+    },
+    {
+      "role": "Pinned Polars release tree",
+      "url": "https://github.com/pola-rs/polars/tree/ee0903b7d8cf4ddfa2a2f342d9ab44dea6e67399",
+      "gitCommit": "ee0903b7d8cf4ddfa2a2f342d9ab44dea6e67399",
+      "gitTree": "c70cef5bd37fe47ad566aef861039e9c75ecbb56"
+    },
+    {
+      "role": "Locked Polars-specific PyO3 fork",
+      "url": "https://github.com/pola-rs/pyo3/tree/4106d8ffb993bf3da30aa79197f6fe454f46357f",
+      "gitCommit": "4106d8ffb993bf3da30aa79197f6fe454f46357f"
+    }
+  ],
+  "privatePrerequisites": [
+    "Genuine WASIp1 SDK34 and ordinary C/C++/Rust toolchain compatibility",
+    "Genuine CPython 3.13.18 target headers, static core and module registry",
+    "Genuine NumPy 2.4.6 target native providers and Python sources",
+    "Actual Polars Rust target feature and provider closure, static module registration and strict final link"
+  ],
+  "evidence": {
+    "publishedSourceVersion": "1.30.0",
+    "selectedSourceRoles": 56,
+    "selectedSourceBytes": 2243599,
+    "sourceArchive": "Exact published sdist, logical TAR paths, SHA-256/SHA-512/BLAKE2b and selected SHA-256/Git identities; distinct one published manifest vs upstream release blob.",
+    "rustToolchain": "Dated public metadata only; component archives not acquired or installed.",
+    "runtime": "HOLD: Cargo active feature/target provider closure, target build, strict link and original guest have not been verified.",
+    "distribution": "Separate license/notice and distribution gate; no upstream material or executable in this recipe.",
+    "site": "No live Site change."
+  }
+}

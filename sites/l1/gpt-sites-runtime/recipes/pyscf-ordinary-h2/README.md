@@ -1,0 +1,46 @@
+# PySCF 2.8.0 / libcint 6.1.1 ordinary H₂ WASIp1 recipe
+
+This is a **host-side portable reconstruction and compile-only validator** for the existing LX WASM/GPT Sites route. It does not activate or modify the live Site material contract. The target is `wasm32-wasip1`, not a host Linux Python extension.
+
+## What is pinned
+
+- Official PySCF 2.8.0 and libcint 6.1.1 source commits, Git trees, compressed and expanded archives; ASE 3.25.0 wheel.
+- 65 selected native source roles, including generated/derivative inputs explicitly required from the operator. The ordinary profile compiles 18 genuine libcint translation units without `WITH_F12`, 10 PySCF NP/GTO/VHF units, two bounded ctypes implementation units, one static address provider and one 147-entry CPython registry.
+- 72 selected Python/basis runtime additions and four notices. This is a finite ordinary H₂ overlay, not an installation or complete PySCF/ASE distribution.
+- Actual function D/U ABI shapes, CODE counts, the 27 typed CTS indirect trampoline shapes, the 147-entry registry DATA table and its ordered typed relocations. The fixed original script digests are recorded separately.
+
+The earlier F12-ON configuration remains separate; the finite F12-OFF candidate does not replace the full libcint feature set. Neither unsupported AO2MO nor ECP functionality is silently fabricated. Exact private derivative files and generated headers are named by relative input roles and hashes in the recipe, **not included in this public repository**. Missing inputs are an explicit HOLD. Compiler toolchain identity is partially bound by the target libc / compiler-rt hashes and reported compiler version; the entire SDK distribution is not pinned here.
+
+## Reproduce the finite profile
+
+Use a local Python 3.10+ host. Supply the exact official archives from `recipe.json`, the listed private derivative inputs under one operator-controlled directory (relative names are in `native.json` and `data.json`), the flat CPython target header tree, and the selected WASI SDK. The script performs no download, package installation, link, or guest run.
+
+```sh
+cd sites/l1/gpt-sites-runtime/recipes/pyscf-ordinary-h2
+python3 verify.py plan
+python3 -m unittest discover -s . -p 'test_*.py'
+
+python3 verify.py stage \
+  --pyscf-archive /path/to/pyscf-2.8.0.tar.gz \
+  --libcint-archive /path/to/libcint-6.1.1.tar.gz \
+  --private-inputs /path/to/operator-inputs \
+  --output /path/to/new-source-stage
+
+# Optional selected runtime additions: add --stage-data --ase-wheel /path/to/ase-wheel.
+# Not the base runtime tree; do not copy into a live Site.
+python3 verify.py compile \
+  --stage /path/to/new-source-stage \
+  --sdk /path/to/wasi-sdk \
+  --cp-headers /path/to/cpython-target-headers \
+  --output /path/to/new-native-build
+
+python3 verify.py verify-native --input /path/to/new-native-build
+```
+
+The compile executor uses the exact normalized compile-only arguments and a Linux x86_64 host with bounded child processes, local toolchain and network-denying seccomp. It checks material and CP header hashes before invoking Clang, then verifies real object ABI, dependency counts and exact selected source/CP-header dependency membership. The SDK include tree remains within the explicitly selected SDK root; full SDK header identity is not asserted. The finite check does not assert whole-object byte equivalence across compiler path changes. Outputs remain private in the explicitly provided host directory.
+
+## Acceptance boundary
+
+Historical private runs independently verified compile-only native evidence for these candidate roles. The public validator and its deterministic synthetic tests are not scientific execution. A source or machine ABI GO is not a link, package import, runtime or original L18/L75 science PASS. Full fixed-base solver/archive closure, target linking, import-only checks, original scientific guest execution, notices/distribution review and live Site approval remain separate gates. Do not mark the formal ledger passed from this recipe or synthetic tests.
+
+No raw native object, private derivative file, owner-library identifier, absolute historical workspace path, credential, or private runtime capture is included. Normal public input hashes and source identities are intentionally portable.

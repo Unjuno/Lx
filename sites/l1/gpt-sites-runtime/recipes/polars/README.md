@@ -1,0 +1,33 @@
+# Polars 1.30.0 / WASIp1 source preflight
+
+This recipe belongs to the existing LX GPT Sites runtime. It authenticates the exact public source inputs for the legacy L19 Arrow/Polars/DuckDB calculation. It is not an alternative implementation of the calculation, a built Python extension, a linked artifact, or a runtime certification.
+
+## Reproduce
+
+Python 3.11 or later is sufficient for the source verifier; it does not import or execute Polars or install dependencies.
+
+```sh
+cd sites/l1/gpt-sites-runtime/recipes/polars
+python3 -m unittest discover -s . -p 'test_*.py'
+python3 verify-source.py --archive /path/to/polars-1.30.0.tar.gz
+# Or explicitly fetch this exact public source distribution:
+python3 verify-source.py --download
+# Or verify a previously downloaded official Rust distribution manifest:
+python3 verify-source.py --rust-manifest /path/to/channel-rust-nightly.toml
+# Optional explicit metadata-only fetch; no Rust component archive download:
+python3 verify-source.py --download-rust-manifest
+```
+
+`--archive -` also accepts an exact-size sdist from standard input. The verifier checks the complete compressed source archive, expanded TAR, all 2,880 regular-file metadata entries, and the 56 selected source roles (2,243,599 bytes of selected content). It rejects duplicate or escaping names, nonregular entries, size or digest differences, and selected Git blob or normalized mode mismatches. It never extracts files. Network requests are opt-in, HTTPS, bounded, and do not follow redirects. Unit tests use synthetic archives explicitly and are not a substitute for running the verifier on genuine source.
+
+The published source distribution is pinned by [PyPI 1.30.0](https://pypi.org/project/polars/1.30.0/) and its release commit. The published `crates/polars-python/Cargo.toml` is 6,516 bytes, distinct from the 6,495-byte release-tree blob; the verifier retains the actual published version. The manifest identifies sources whose upstream Git equality was not checked rather than assuming it.
+
+## Why WASIp1 remains a target preflight
+
+The genuine fixture uses `pl.from_arrow(t).group_by('k').agg(pl.col('v').sum()).sort('k')` and converts the resulting series to a Python list. Its source-level path goes from eager methods through LazyFrame collection to the in-memory engine when the Auto sink is not a file or partition. The actual group-by/partitioned and sort executors are among the selected sources.
+
+The published root crate defaults to `all` and `nightly`. The binding's base Polars dependency itself enables 66 features; a no-default-features build is not automatically a small or equivalent implementation. The published non-Emscripten Wasm pool uses direct installation but delegates join, spawn and scope to Rayon. [Locked Rayon-core 1.12.1](https://docs.rs/rayon-core/1.12.1/rayon_core/) documents a sequential fallback for implicit global pool creation on unsupported thread targets, but nonblocking spawn may not run. [Rust's WASIp1 target documentation](https://doc.rust-lang.org/stable/rustc/platform-support/wasm32-wasip1.html) likewise distinguishes the no-thread target from WASIp1-threads. These are source and documentation observations, not evidence of a working guest.
+
+The fixed nightly (2025-04-19) distribution manifest gives a candidate x86_64 Linux host compiler/Cargo/stdlib and wasm32-wasip1 std set of 142,247,908 compressed bytes. The Rust packages are not acquired or installed by this recipe. The exact locked Polars-specific PyO3 fork, target allocator, Cargo feature/provider closure, genuine native extension initialization, static registry, strict link, and one original end-to-end calculation remain separate prerequisites. Do not treat the verifier's source-only success as a native build or runtime PASS.
+
+Only public input URLs, content pins, source-role identities and technical constraints are committed. License notices and distribution review remain required for any later executable or upstream-material delivery. The recipe does not change deployment, workflow permissions or the live Site.

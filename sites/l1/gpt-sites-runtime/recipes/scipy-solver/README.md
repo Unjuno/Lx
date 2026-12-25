@@ -1,0 +1,97 @@
+# SciPy 1.15.3 WASIp1 solver reconstruction
+
+This is a **portable offline reconstruction recipe**, not a hosted deployment.
+It is in the existing GPT Sites runtime tree so future native WASI material can
+be reproduced for that integration. Nothing here activates an executor,
+changes a Sites revision, or runs a guest. No upstream source, generated C,
+compiled object, private local path, or archive is published by this recipe.
+
+## Evidence boundaries
+
+- The official SciPy 1.15.3 source archive and 152 selected roles are pinned
+  by SHA-256 and Git blob hash; these include 136 Fortran roles, seven
+  controls, six required headers and three notices.
+- 48 reversible source patch stages (45 distinct source roles, 226 exact line
+  operations) were measured and independently verified. Diagnostic one-element
+  arrays preserve genuine IVOUT/VOUT read-only behavior; complex operations
+  use the real f2c typed intrinsic contract; the serial CGS helper receives
+  caller-owned workspace through its separate eight-argument helper.
+- All 136 genuine host f2c source generations completed and were independently
+  verified, 2,058,494 bytes of generated C. The generated-source pins are
+  recorded for **cold reproduction**, not a reason to rerun completed local
+  work. The reconstruction CLI has eight deterministic offline tests, all 226 measured line operations and five source transforms were checked against held exact evidence, and its Wasm contract parser was checked against the five actual independently verified target objects. Its
+  complete cold build with the supplied upstream archives has not been
+  rerun solely to duplicate this evidence.
+- Five representative target C17 objects (ARPACK `ssaupd` and PROPACK
+  `s/d/c/z lansvd`) were independently measured: 33,120 bytes, public
+  i32-returning parameter counts 18/25/25/27/27, six scoped COMMON data U
+  references with actual relocations. These five pass APROD through; they
+  do not prove direct callback invocation, the other 131 target objects,
+  a final archive, link, a scientific answer, or a hosted runtime.
+- The current exact F2PY module callbacks for all four PROPACK precisions are
+  local Wasm functions of type i32×8 → void. The source census identified
+  8 direct APROD caller roles (12 call sites), 140 COMMON declarations across
+  90 roles, 44 lexical global-name collision candidates, and two
+  precision-specific `bbcom_` storage definitions requiring distinct
+  ownership. Target caller adaptation, family namespace closure and typed
+  numerical/runtime provider closure are separate prerequisites.
+- No old native archive byte equivalence, formal L1 execution, original
+  PyMC sample, or Site certification is implied. Any later distribution
+  requires its own complete upstream/license/notice gate.
+
+## Local commands
+
+Use Linux x86_64 with Python 3, a locally built **trusted stock f2c 20240504**
+from the fixed archive in `recipe.json`, a C preprocessor (the measured host
+uses GCC 14), and the pinned WASI SDK 34.0 Linux x86_64 distribution. The
+upstream f2c archive SHA-256 is the observed authenticated archive pin;
+the published independent checksum was MD5, not an upstream SHA-256.
+The f2c executable is explicitly supplied rather than downloaded or built
+by this script. Output C pins enforce the actual reproduction boundary.
+
+```sh
+python3 -B reproduce.py check-manifest
+python3 -B -m unittest discover -s . -p 'test_*.py'
+python3 -B reproduce.py verify-source scipy-1.15.3.tar.gz
+
+# Set F2C_SOURCE_ARCHIVE to the verified local archive named by its pin.
+# Explicit cold source generation only; choose a new private output directory.
+python3 -B reproduce.py sourcegen scipy-1.15.3.tar.gz \
+  --f2c-source-archive "$F2C_SOURCE_ARCHIVE" \
+  --f2c ./tools/f2c --cpp ./tools/cpp-14 \
+  --out solver-generated
+
+# Explicit five representative Wasm C17 compiles only, not a link.
+python3 -B reproduce.py compile-representatives solver-generated \
+  --sdk ./wasi-sdk \
+  --sdk-archive wasi-sdk-34.0-x86_64-linux.tar.gz \
+  --f2c-header ./f2c.h --out solver-target-five
+```
+
+Archive members are selected by literal names and verified individually; no
+`extractall` or install. The script uses private exclusive output creation,
+bounded owned child process groups with network socket syscalls denied, the
+same default f2c semantics, and the genuine WASIp1 SDK. A changed source,
+patch anchor, generated C pin, SDK tool, dependency set, actual public Wasm
+type, scoped COMMON relocation or expected representative object pin is a
+HOLD, not permission to relax the checks. Tool and role failures are
+retained in the fresh local output. The recipe never requests network
+downloads, starts any guest, creates a native archive, or links a module.
+
+The source roster and patch plan contain only public upstream names and
+hashes, operation metadata, authored declaration/ABI checks, and measured
+output hashes. Upstream sources and the genuine f2c header must be supplied
+locally. The historical provider objects and full integration materials
+remain separate prerequisites; this recipe supplies no fake replacements.
+
+## Upstream license references
+
+The patch manifest stores SHA-256 anchors of original lines, not their text.
+The new local declaration/operation metadata is only the minimal reversible
+recipe; no upstream Fortran source or generated C is included. Consult the
+SciPy source distribution's `LICENSE.txt`, `LICENSES_bundled.txt`,
+`scipy/sparse/linalg/_eigen/arpack/ARPACK/COPYING`, and
+`scipy/sparse/linalg/_propack/PROPACK/license.txt`, plus the f2c source
+package's `Notice`. The three bundled/solver notice files are individually
+pinned in `sources.json`. This is not a determination that all notices for a
+future linked module or public binary distribution are complete.
