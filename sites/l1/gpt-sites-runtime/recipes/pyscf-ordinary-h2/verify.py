@@ -515,6 +515,149 @@ def verify_native(root, native, abi):
             "scientificRuntime": "NOT_RUN", "linked": False}
 
 
+# The selected data overlay is independently verifiable without native
+# source inputs, package installation, or a live runtime tree.
+_RUNTIME_PREFIX = "usr/local/lib/python3.13/site-packages/"
+_SELECTED_NOTICES = {
+    "notices/PySCF-2.8.0/LICENSE",
+    "notices/ASE-3.25.0/COPYING",
+    "notices/ASE-3.25.0/COPYING.LESSER",
+    "notices/ASE-3.25.0/LICENSE",
+}
+_DATA_CAP = 8 * 1024 * 1024
+_DIR_OPEN = os.O_RDONLY | getattr(os, "O_DIRECTORY", 0) | getattr(os, "O_NOFOLLOW", 0)
+_FILE_OPEN = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+
+
+def file_stamp(s):
+    return (s.st_dev, s.st_ino, s.st_mode, s.st_uid, s.st_gid, s.st_nlink,
+            s.st_size, s.st_mtime_ns, s.st_ctime_ns)
+
+
+def read_selected_data_leaf(root_fd, name, expected):
+    """Open each component nofollow relative to the anchored input root."""
+    parts = safe_relative(name).parts
+    require(0 <= expected <= _DATA_CAP, "bounded data material")
+    chain = []
+    fd = os.dup(root_fd)
+    try:
+        for component in parts[:-1]:
+            child = os.open(component, _DIR_OPEN, dir_fd=fd)
+            try:
+                stamp = file_stamp(os.fstat(child))
+                require(stat.S_ISDIR(os.fstat(child).st_mode) and
+                        stamp == file_stamp(os.stat(component, dir_fd=fd, follow_symlinks=False)),
+                        "data directory changed: " + name)
+            except BaseException:
+                os.close(child)
+                raise
+            chain.append((fd, component, stamp))
+            fd = child
+        leaf = parts[-1]
+        file_fd = os.open(leaf, _FILE_OPEN, dir_fd=fd)
+        try:
+            s = os.fstat(file_fd)
+            stamp = file_stamp(s)
+            require(stat.S_ISREG(s.st_mode) and s.st_size == expected and
+                    stamp == file_stamp(os.stat(leaf, dir_fd=fd, follow_symlinks=False)),
+                    "exact data leaf size/identity: " + name)
+            with os.fdopen(os.dup(file_fd), "rb") as f:
+                b = f.read(expected + 1)
+                require(f.read(1) == b"", "data leaf has trailing bytes: " + name)
+            require(len(b) == expected and stamp == file_stamp(os.fstat(file_fd)) ==
+                    file_stamp(os.stat(leaf, dir_fd=fd, follow_symlinks=False)),
+                    "data leaf changed while reading: " + name)
+        finally:
+            os.close(file_fd)
+        for parent_fd, component, stamp in chain:
+            require(stamp == file_stamp(os.stat(component, dir_fd=parent_fd, follow_symlinks=False)),
+                    "data directory changed while reading: " + name)
+        return b
+    finally:
+        os.close(fd)
+        for parent_fd, _, _ in reversed(chain):
+            os.close(parent_fd)
+
+
+def selected_data_roles(data, layout):
+    require(layout in ("stage", "overlay", "overlay-zip"), "explicit data layout required")
+    rows = data["materials"]
+    require(len(rows) == 76 and all(r["group"] == "data" for r in rows), "fixed 76 data roles")
+    names = [str(safe_relative(r["path"])) for r in rows]
+    require(len(set(names)) == 76, "duplicate data role")
+    runtime = [x for x in names if x.startswith(_RUNTIME_PREFIX)]
+    require(len(runtime) == 72 and
+            sum(x.startswith(_RUNTIME_PREFIX + "pyscf/") for x in runtime) == 59 and
+            sum(x.startswith(_RUNTIME_PREFIX + "ase/") for x in runtime) == 13 and
+            set(names).difference(runtime) == _SELECTED_NOTICES,
+            "exact ordinary H2 data role partition")
+    require(sum(r["bytes"] for r in rows) <= _DATA_CAP and
+            all(0 <= r["bytes"] <= _DATA_CAP and "gitBlob" in r for r in rows),
+            "bounded pinned data roster")
+    return [(r, staged_name(r) if layout == "stage" else
+             ("tree/" + r["path"] if r["path"] in runtime else r["path"]))
+            for r in rows]
+
+
+def verify_data(root, data, layout):
+    """Read each selected data role once. Never extract or execute the tree."""
+    selected = selected_data_roles(data, layout)
+    root = Path(root).absolute()
+    require(root.resolve() == root, "canonical data input path")
+    sizes = {"runtime": 0, "notices": 0}
+    def verify_one(row, name, b):
+        check_pin(b, row, name)
+        sizes["runtime" if row["path"].startswith(_RUNTIME_PREFIX) else "notices"] += len(b)
+    if layout == "overlay-zip":
+        fd = os.open(root, _FILE_OPEN)
+        try:
+            ss = os.fstat(fd)
+            stamp = file_stamp(ss)
+            require(stat.S_ISREG(ss.st_mode) and 0 < ss.st_size <= 32 * 1024 * 1024 and
+                    stamp == file_stamp(os.stat(root, follow_symlinks=False)),
+                    "bounded canonical data ZIP")
+            with os.fdopen(os.dup(fd), "rb") as f, zipfile.ZipFile(f) as z:
+                infos = z.infolist()
+                require(len(infos) <= 4096, "bounded data ZIP central directory")
+                for row, name in selected:
+                    hits = [i for i in infos if i.filename == name]
+                    require(len(hits) == 1, "missing or duplicate ZIP role: " + name)
+                    i = hits[0]
+                    mode = i.external_attr >> 16
+                    require(i.orig_filename == name and not i.is_dir() and not i.flag_bits & 1 and
+                            i.compress_type in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED) and
+                            (not mode or stat.S_ISREG(mode)) and i.file_size == row["bytes"],
+                            "selected regular ZIP data role: " + name)
+                    with z.open(i) as leaf:
+                        b = leaf.read(row["bytes"] + 1)
+                        require(len(b) == row["bytes"] and leaf.read(1) == b"",
+                                "selected ZIP data bounds: " + name)
+                    verify_one(row, name, b)
+            require(stamp == file_stamp(os.fstat(fd)) ==
+                    file_stamp(os.stat(root, follow_symlinks=False)) and root.resolve() == root,
+                    "data ZIP changed while reading")
+        finally:
+            os.close(fd)
+    else:
+        root_fd = os.open(root, _DIR_OPEN)
+        try:
+            stamp = file_stamp(os.fstat(root_fd))
+            require(stat.S_ISDIR(os.fstat(root_fd).st_mode) and
+                    stamp == file_stamp(os.stat(root, follow_symlinks=False)), "canonical data root")
+            for row, name in selected:
+                verify_one(row, name, read_selected_data_leaf(root_fd, name, row["bytes"]))
+            require(stamp == file_stamp(os.fstat(root_fd)) ==
+                    file_stamp(os.stat(root, follow_symlinks=False)) and root.resolve() == root,
+                    "data root changed while reading")
+        finally:
+            os.close(root_fd)
+    return {"status": "SELECTED_DATA_GO", "layout": layout, "roles": len(selected),
+            "runtimeFiles": 72, "runtimeBytes": sizes["runtime"], "selectedNotices": 4,
+            "noticeBytes": sizes["notices"], "totalBytes": sum(sizes.values()),
+            "unselected": "NOT_CHECKED", "distributionReview": "NOT_ESTABLISHED",
+            "sourceExecuted": False, "linked": False, "scientificRuntime": "NOT_RUN"}
+
+
 def no_network():
     """Linux x86_64 host compiler child only, deny sockets and io_uring creation."""
     import ctypes
@@ -730,6 +873,9 @@ def main(argv=None):
     c.add_argument("--output", required=True)
     v = sub.add_parser("verify-native", help="check actual relocatable Wasm ABI only; source provenance separate")
     v.add_argument("--input", required=True)
+    d = sub.add_parser("verify-data", help="read and verify only the 72 runtime data files and four selected notices")
+    d.add_argument("--input", required=True)
+    d.add_argument("--layout", choices=("stage", "overlay", "overlay-zip"), required=True)
     args = p.parse_args(argv)
     try:
         r, n, d, a, h = loaded = load_recipe()
@@ -742,6 +888,8 @@ def main(argv=None):
             result = stage(args, loaded)
         elif args.action == "compile":
             result = compile_profile(args, loaded)
+        elif args.action == "verify-data":
+            result = verify_data(Path(args.input), d, args.layout)
         else:
             result = verify_native(Path(args.input), n, a)
         print(json.dumps(result, indent=2))

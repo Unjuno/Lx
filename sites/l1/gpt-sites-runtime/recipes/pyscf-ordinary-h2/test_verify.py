@@ -1,6 +1,9 @@
 import contextlib
 import gzip
 import io
+import os
+import stat
+import zipfile
 import json
 from pathlib import Path
 import tarfile
@@ -189,6 +192,91 @@ class ProfileTests(unittest.TestCase):
                     ["/test-sdk/bin/clang","-I/test-src/src"])
         with self.assertRaises(verify.Hold):
             verify.expand_argv(["${UNKNOWN}"],{})
+
+
+    @staticmethod
+    def data_fixture():
+        names = [verify._RUNTIME_PREFIX + f"pyscf/f{i}.py" for i in range(59)]
+        names += [verify._RUNTIME_PREFIX + f"ase/f{i}.py" for i in range(13)]
+        names += sorted(verify._SELECTED_NOTICES)
+        bodies = {n: ("synthetic data " + n).encode() for n in names}
+        rows = [{"group": "data", "path": n, **verify.identity(b),
+                 "gitBlob": verify.git_blob(b)} for n, b in bodies.items()]
+        return {"materials": rows}, bodies
+
+    def test_selected_data_both_directory_layouts(self):
+        data, bodies = self.data_fixture()
+        with tempfile.TemporaryDirectory() as td:
+            for layout in ("stage", "overlay"):
+                root = Path(td) / layout
+                root.mkdir()
+                for row, name in verify.selected_data_roles(data, layout):
+                    p = root / name
+                    p.parent.mkdir(parents=True, exist_ok=True)
+                    p.write_bytes(bodies[row["path"]])
+                (root / "unselected").write_bytes(b"must not be included")
+                result = verify.verify_data(root, data, layout)
+                self.assertEqual(result["status"], "SELECTED_DATA_GO")
+                self.assertEqual((result["roles"], result["runtimeFiles"], result["selectedNotices"]),
+                                 (76, 72, 4))
+                self.assertEqual(result["totalBytes"], sum(map(len, bodies.values())))
+                self.assertEqual(result["distributionReview"], "NOT_ESTABLISHED")
+                self.assertFalse(result["sourceExecuted"])
+
+    def test_selected_data_zip_and_tamper(self):
+        data, bodies = self.data_fixture()
+        with tempfile.TemporaryDirectory() as td:
+            for bad in (False, True):
+                archive = Path(td) / ("bad.zip" if bad else "good.zip")
+                with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as z:
+                    for i, (row, path) in enumerate(verify.selected_data_roles(data, "overlay-zip")):
+                        body = bodies[row["path"]]
+                        info = zipfile.ZipInfo(path)
+                        info.create_system = 3
+                        info.external_attr = (stat.S_IFREG | 0o600) << 16
+                        if i == 0 and bad:
+                            body = bytes([body[0] ^ 1]) + body[1:]
+                        z.writestr(info, body)
+                    z.writestr("unselected-metadata.json", b"not read by validator")
+                if bad:
+                    with self.assertRaises(verify.Hold):
+                        verify.verify_data(archive, data, "overlay-zip")
+                else:
+                    self.assertEqual(verify.verify_data(archive, data, "overlay-zip")["roles"], 76)
+
+    def test_selected_data_symlink_and_duplicate_hold(self):
+        data, bodies = self.data_fixture()
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td) / "overlay"
+            root.mkdir()
+            rows = verify.selected_data_roles(data, "overlay")
+            for row, name in rows:
+                p = root / name
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_bytes(bodies[row["path"]])
+            path = root / rows[0][1]
+            outside = Path(td) / "outside"
+            outside.write_bytes(path.read_bytes())
+            path.unlink()
+            path.symlink_to(outside)
+            with self.assertRaises((verify.Hold, OSError)):
+                verify.verify_data(root, data, "overlay")
+            duplicate = {"materials": data["materials"][:-1] + [data["materials"][0]]}
+            with self.assertRaises(verify.Hold):
+                verify.verify_data(root, duplicate, "overlay")
+
+    def test_selected_data_zip_nonregular_hold(self):
+        data, bodies = self.data_fixture()
+        with tempfile.TemporaryDirectory() as td:
+            archive = Path(td) / "linked.zip"
+            with zipfile.ZipFile(archive, "w") as z:
+                for i, (row, path) in enumerate(verify.selected_data_roles(data, "overlay-zip")):
+                    info = zipfile.ZipInfo(path)
+                    info.create_system = 3
+                    info.external_attr = ((stat.S_IFLNK if i == 0 else stat.S_IFREG) | 0o600) << 16
+                    z.writestr(info, bodies[row["path"]])
+            with self.assertRaises(verify.Hold):
+                verify.verify_data(archive, data, "overlay-zip")
 
 
 if __name__ == "__main__":

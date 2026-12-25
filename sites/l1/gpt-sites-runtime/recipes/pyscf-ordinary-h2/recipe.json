@@ -158,7 +158,8 @@
   "limitations": [
     "No target-link or original-science PASS claim; current H5 base scientific runtime remains separately bound to exact solver and provider archive set.",
     "No implicit generic ctypes trampoline, no fake AO2MO or ECP provider, no F12 or full-package replacement.",
-    "Never activate an existing GPT Sites material contract or publish native artifacts from this recipe automatically."
+    "Never activate an existing GPT Sites material contract or publish native artifacts from this recipe automatically.",
+    "The selected 72-file overlay and four notice roles are not a complete distribution notice set. The official PySCF NOTICE and all applicable component notices remain distribution prerequisites."
   ],
   "manifests": {
     "native.json": {
@@ -183,6 +184,7 @@
     "observedPrivateStage": "compile-only",
     "scientificRuntime": "NOT_RUN",
     "formalSite": "NOT_ACTIVATED",
-    "sdkTargetHeaderIdentity": "NOT_FULLY_BOUND"
+    "sdkTargetHeaderIdentity": "NOT_FULLY_BOUND",
+    "selectedDataVerifier": "SELECTED_DATA_GO means only 76 named data leaf SHA-256/Git checks, no import, link, scientific run or Site activation."
   }
 }
