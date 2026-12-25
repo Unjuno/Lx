@@ -112,3 +112,18 @@ python3 abi_candidates.py compile "$GENERATED_ROOT" \
 ```
 
 No archive assembly, final link, guest execution, numerical SVD oracle, or GPT Sites activation occurs. The earlier candidate artifacts remain separate. This recipe includes no generated upstream C body or binary; the notice and future binary distribution gate above remains applicable.
+
+### Full family candidate stage (optional, compile-only)
+
+The complete 136-role measured family roster extends the seven representative ABI candidates. This stage uses exact public source generation and reversible candidate source transformations, scopes collisions among the five solver groups, separates the shared F2PY-owned COMMON storage from the two private precision workspace definitions, and applies only the measured eleven selected LP64 provider interfaces. No compiled artifact is included.
+
+```sh
+python3 -IB family_candidates.py check-manifest
+python3 -IB family_candidates.py verify-source-plan "$GENERATED" --family all
+python3 -IB family_candidates.py compile-family "$GENERATED" --family ARPACK --sdk "$WASI_SDK" --sdk-archive "$SDK_ARCHIVE" --f2c-header "$F2C_HEADER" --lp64-archive "$LP64_ARCHIVE" --out "$ARPACK_OUTPUT"
+python3 -IB family_candidates.py compile-family "$GENERATED" --family PROPACK --sdk "$WASI_SDK" --sdk-archive "$SDK_ARCHIVE" --f2c-header "$F2C_HEADER" --lp64-archive "$LP64_ARCHIVE" --out "$PROPACK_OUTPUT"
+```
+
+The recorded independent compile-only evidence is 136 exact candidate object pins (135 newly compiled and one independently verified retained prior candidate), 24 public strong callable definitions, 380 internal callable joins, 130 selected numerical callable joins, no duplicate strong symbol or internal callable mismatch, and 12 actual direct APROD indirect-call type relocations. The combined graph still has 512 unjoined callable role/symbol occurrences across 120 distinct names beyond the known eleven-provider and internal joins. This does not establish full DATA resolution, complete provider closure, historical archive identity, numerical behavior, linking, guest execution, or a GPT Sites activation. The cold command is a reproducible candidate procedure, not a claim of a second full cold reproduction. It fails closed against the measured exact source and object pins. License and third-party notice requirements already described above remain applicable; no source or binary archive is redistributed.
+
+The pure public source algorithm was also executed on independently captured, exactly pinned derived source controls: all 82 ARPACK and 54 PROPACK candidate C sources were reconstructed from their generated stock identities and matched the measured final byte sequences. This is actual 136-role source reproduction evidence (not only synthetic fixture tests). It is distinct from a second cold native build. Further finite provider inspection is a separate closure task and can reveal genuine ABI mismatches in these preserved first-family candidates; do not link them on this evidence alone.

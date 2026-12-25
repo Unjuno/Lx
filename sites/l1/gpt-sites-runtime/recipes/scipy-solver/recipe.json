@@ -5,7 +5,8 @@
   "stage": "compile-only",
   "entrypoints": [
     "reproduce.py",
-    "abi_candidates.py"
+    "abi_candidates.py",
+    "family_candidates.py"
   ],
   "publicInputs": [
     {
@@ -33,10 +34,11 @@
     "Locally built trusted stock f2c 20240504 executable and its genuine header",
     "Local C preprocessor and extracted WASI SDK 34.0 x86_64 Linux toolchain",
     "Existing F2PY setup/module and numerical provider operands are separate prerequisites for any future link; not included by this recipe",
-    "Locally supplied exact LP64 archive for seven selected numerical provider members (for optional ABI candidate stage only; no archive shipped)"
+    "Locally supplied exact LP64 archive for seven selected numerical provider members (for optional ABI candidate stage only; no archive shipped)",
+    "Locally supplied exact LP64 selected eleven numerical provider members for the optional full-family candidate stage; no archive included"
   ],
   "evidence": {
-    "scope": "Source verification, reversible 48-stage source recipe for 45 distinct roles, exact 136-role generation, earlier five representative targets and seven separate ABI candidate targets. The optional stage proves 17 exact selected numeric caller/provider wire joins and three direct APROD callback type relocations, not complete solver closure, link, guest, or Sites activation.",
+    "scope": "Source verification, reversible 48-stage source recipe for 45 distinct roles, exact 136-role generation, earlier five representative targets and seven separate ABI candidate targets. The optional stage proves 17 exact selected numeric caller/provider wire joins and three direct APROD callback type relocations, not complete solver closure, link, guest, or Sites activation. Full family candidate stage independently measured 136 exact object identities (135 new and one retained exact earlier candidate), 380 internal callable and 130 selected numeric wire matches, 24 public definitions and 12 callback type relocations. 512 callable occurrences / 120 distinct names remain outside these internal and finite numerical joins; full provider and DATA resolution, full link, guest and Site activation are not certified. The exact portable pure source transformation was subsequently executed against independently captured derived source controls for all 136 roles and matched every measured candidate source byte; no second cold compiler run was performed.",
     "actualSourcegenRoles": 136,
     "actualTargetRepresentativeObjects": 5,
     "targetMachinePublicArgs": [
@@ -50,6 +52,16 @@
     "distribution": "No upstream source or compiled binary is included; licenses and notices for any future binary distribution are separate gates.",
     "actualAbiCandidateObjects": 7,
     "actualNumericWireMatches": 17,
-    "actualDirectCallbackTypeRelocations": 3
+    "actualDirectCallbackTypeRelocations": 3,
+    "actualFamilyCandidateObjects": 136,
+    "actualNewFamilyCompilerChildren": 135,
+    "retainedExactPriorCandidate": 1,
+    "actualFamilyPublicD": 24,
+    "actualFamilyKnownNumericMatches": 130,
+    "actualFamilyInternalCallableMatches": 380,
+    "actualFamilyCallbackTypeRelocations": 12,
+    "actualFamilyUnjoinedCallableOccurrences": 512,
+    "actualFamilyUnjoinedCallableNames": 120,
+    "actualPortablePureSourceRoles": 136
   }
 }
