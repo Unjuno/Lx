@@ -154,3 +154,22 @@ Actual prior private source/toolchain checks do not establish a fully resolved
 Cargo graph, target Python extension build, strict link, fixed L19 guest or
 hosted Sites result. The new deterministic package tests remain local checks,
 not additional steps in the existing archive-readback workflow.
+
+### PySCF ordinary H2 selected-data verification
+
+The [PySCF recipe](../../../sites/l1/gpt-sites-runtime/recipes/pyscf-ordinary-h2/README.md)
+now has a read-only `verify-data` command. Supply the explicitly selected
+stage, overlay directory or overlay ZIP; the verifier checks only the 72
+runtime data files and four named notices against the fixed SHA/Git pins.
+For example, from the repository root:
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run pyscf-ordinary-h2 verify.py -- \
+  verify-data --layout overlay-zip --input /path/to/selected-overlay.zip
+```
+
+The actual selected76 verification passed on the independently retained
+ordinary-H2 data candidate. This checks neither unselected file identity nor
+package import, complete installation, strict link, original L18/L75 science,
+or full redistribution notices. The new deterministic tests run locally,
+separately from the existing archive-readback CI.
