@@ -6,7 +6,8 @@
   "entrypoints": [
     "reproduce.py",
     "abi_candidates.py",
-    "family_candidates.py"
+    "family_candidates.py",
+    "provider_corrections.py"
   ],
   "publicInputs": [
     {
@@ -35,10 +36,11 @@
     "Local C preprocessor and extracted WASI SDK 34.0 x86_64 Linux toolchain",
     "Existing F2PY setup/module and numerical provider operands are separate prerequisites for any future link; not included by this recipe",
     "Locally supplied exact LP64 archive for seven selected numerical provider members (for optional ABI candidate stage only; no archive shipped)",
-    "Locally supplied exact LP64 selected eleven numerical provider members for the optional full-family candidate stage; no archive included"
+    "Locally supplied exact LP64 selected eleven numerical provider members for the optional full-family candidate stage; no archive included",
+    "Exact operator-supplied LP64 current archive and genuine libf2c provider archive for optional finite measured ABI correction; no archive distributed"
   ],
   "evidence": {
-    "scope": "Source verification, reversible 48-stage source recipe for 45 distinct roles, exact 136-role generation, earlier five representative targets and seven separate ABI candidate targets. The optional stage proves 17 exact selected numeric caller/provider wire joins and three direct APROD callback type relocations, not complete solver closure, link, guest, or Sites activation. Full family candidate stage independently measured 136 exact object identities (135 new and one retained exact earlier candidate), 380 internal callable and 130 selected numeric wire matches, 24 public definitions and 12 callback type relocations. 512 callable occurrences / 120 distinct names remain outside these internal and finite numerical joins; full provider and DATA resolution, full link, guest and Site activation are not certified. The exact portable pure source transformation was subsequently executed against independently captured derived source controls for all 136 roles and matched every measured candidate source byte; no second cold compiler run was performed.",
+    "scope": "Source verification, reversible 48-stage source recipe for 45 distinct roles, exact 136-role generation, earlier five representative targets and seven separate ABI candidate targets. The optional stage proves 17 exact selected numeric caller/provider wire joins and three direct APROD callback type relocations, not complete solver closure, link, guest, or Sites activation. Full family candidate stage independently measured 136 exact object identities (135 new and one retained exact earlier candidate), 380 internal callable and 130 selected numeric wire matches, 24 public definitions and 12 callback type relocations. 512 callable occurrences / 120 distinct names remain outside these internal and finite numerical joins; full provider and DATA resolution, full link, guest and Site activation are not certified. The exact portable pure source transformation was subsequently executed against independently captured derived source controls for all 136 roles and matched every measured candidate source byte; no second cold compiler run was performed. A separate later measured-provider correction changes and compiles exactly 71 of 136 role candidates and retains the other 65 exact prior objects. Actual corrected direct solver boundary has 380 internal and 642 external callable role/symbol joins (130 external names), no known direct ABI mismatch or residual, 24 public callable definitions, 12 real APROD callback type relocations, 124 scoped COMMON references and two unchanged private precision workspaces. This is not whole transitive provider, complete DATA, link, numerical runtime or Site certification. The public pure corrected source transformation actually matched all 71 corrected role byte pins against independently preserved derived source controls, separate from native compilation.",
     "actualSourcegenRoles": 136,
     "actualTargetRepresentativeObjects": 5,
     "targetMachinePublicArgs": [
@@ -62,6 +64,20 @@
     "actualFamilyCallbackTypeRelocations": 12,
     "actualFamilyUnjoinedCallableOccurrences": 512,
     "actualFamilyUnjoinedCallableNames": 120,
-    "actualPortablePureSourceRoles": 136
+    "actualPortablePureSourceRoles": 136,
+    "correctedFamilyActualTargetCount": 71,
+    "correctedFamilyRetainedCount": 65,
+    "correctedFamilyInternalCallableMatches": 380,
+    "correctedFamilyKnownExternalCallableMatches": 642,
+    "correctedFamilyExternalNames": 130,
+    "correctedFamilyKnownMismatch": 0,
+    "correctedFamilyResidual": 0,
+    "correctedFamilyPublicD": 24,
+    "correctedFamilyAPRODCalls": 12,
+    "correctedFamilyScopedCommonU": 124,
+    "correctedFamilyBBCom": 2,
+    "correctedFamilyActualPortablePureSourceRoles": 71,
+    "correctedFamilyActualPortablePureSourceARPACK": 41,
+    "correctedFamilyActualPortablePureSourcePROPACK": 30
   }
 }
