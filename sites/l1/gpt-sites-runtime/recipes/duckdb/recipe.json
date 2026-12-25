@@ -2,10 +2,11 @@
   "schema": "lx.portable-recipe/v1",
   "id": "duckdb",
   "target": "wasm32-wasip1",
-  "stage": "source-preflight",
+  "stage": "compile-only",
   "entrypoints": [
     "verify_source.py",
-    "stage_source.py"
+    "stage_source.py",
+    "target_candidate.py"
   ],
   "publicInputs": [
     {
@@ -13,13 +14,22 @@
       "version": "1.3.0",
       "sha256": "09aaa4b1dca24f4d1f231e7ae66b6413e317b7e04e2753541d42df6c8113fac7",
       "size": 11617648
+    },
+    {
+      "id": "pybind11-python-sdist-candidate",
+      "version": "2.13.6",
+      "sha256": "ba6af10348c12b24e92fa086b39cfba0eff619b61ac77c406167d813b096d39a",
+      "size": 218403
     }
   ],
   "privatePrerequisites": [
-    "explicit-fixed-duckdb-python-source-archive-for-preflight",
-    "future-wasip1-cpython-extension-toolchain-and-verified-provider-closure"
+    "explicit-fixed-duckdb-python-source-archive",
+    "verified-local-CPython-3.13.18-target-flat-header-roles",
+    "verified-local-pybind11-2.13.6-candidate-header-roles",
+    "explicit-local-WASI-SDK34-candidate-with-pinned-target-archive-anchors",
+    "future-complete-native-and-provider-closure"
   ],
   "evidence": {
-    "scope": "Exact published DuckDB Python 1.3.0 source archive, complete decoded TAR pin and seven upstream Git blob anchors verified; source preflight only. No C++ target build, full native/Arrow provider closure, link, guest or original L19 PASS. This recipe does not activate a Site. Additional verified source-only staging entrypoint: fixed five published build controls, nonjemalloc genuine roster; not native or runtime eligibility."
+    "scope": "Exact published source preflight and genuine private source stage. Explicit candidate compile-only recipe for five representative WASIp1 source roles; actual four stock roles and one corrected scheduler role compiled under this profile, with exact source and header pins. SDK full provenance, whole native family, link, original L19 run, guest and Site remain unverified. No runtime activation."
   }
 }

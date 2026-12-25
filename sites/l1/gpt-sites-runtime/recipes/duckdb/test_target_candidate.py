@@ -1,0 +1,47 @@
+import hashlib, tempfile, pathlib, unittest, json
+import target_candidate as c
+class CandidateTests(unittest.TestCase):
+    def test_exact_actual_lock(self):
+        l=c.load_lock();self.assertEqual(len(l["roles"]),5)
+        self.assertEqual(len(l["cpython"]["files"]),264)
+        self.assertEqual(len(l["pybind11"]["files"]),37)
+        self.assertTrue(l["evidence"]["correctedSchedulerCompileOnly"])
+        self.assertFalse(l["evidence"]["guest"])
+    def test_reversible_synthetic_guard(self):
+        old=b"#elif defined(_GNU_SOURCE)";new=old+b" && !(defined(__wasi__) && defined(DUCKDB_NO_THREADS))"
+        stock=b"x\n"+old+b"\ny\n";expected=b"x\n"+new+b"\ny\n"
+        spec={"oldPin":c.pin(stock),"oldGit":c.git(stock),"newPin":c.pin(expected),"newGit":c.git(expected),
+              "span":{"offset":2,"old":old.decode(),"new":new.decode(),"oldPin":c.pin(old),"newPin":c.pin(new)}}
+        self.assertEqual(c.corrected_scheduler(stock,spec),expected)
+        with self.assertRaises(ValueError):c.corrected_scheduler(stock+b"x",spec)
+    def test_plan_only(self):
+        r=c.plan(c.load_lock());self.assertFalse(r["native"]);self.assertFalse(r["guest"])
+        self.assertEqual(len(r["roles"]),5);self.assertIn("-DDUCKDB_NO_THREADS",r["flags"])
+        self.assertFalse(any("DUCKDB_EXTENSION_AUTO" in x for x in r["flags"]))
+    def test_named_input_symlink(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=pathlib.Path(d).resolve()/"f";p.write_bytes(b"x")
+            q=p.with_name("symlink");q.symlink_to(p)
+            self.assertEqual(c.read_named(p,c.pin(b"x"))[0],b"x")
+            with self.assertRaises(ValueError):c.read_named(q)
+    def test_path_rejection_and_private_put(self):
+        for name in ("../x","/x","a//b","a\\b"):
+            with self.assertRaises(ValueError):c.safe(name)
+        with tempfile.TemporaryDirectory() as d:
+            p=pathlib.Path(d).resolve()/"out";fd=c.new_root(p)
+            try:
+                self.assertEqual(c.put(fd,"a/b",b"x"),c.pin(b"x"))
+                with self.assertRaises(FileExistsError):c.put(fd,"a/b",b"x")
+            finally:
+                import os;os.close(fd)
+    def test_offline_child_policy(self):
+        import os, sys
+        if os.uname().machine!="x86_64" or os.uname().sysname!="Linux":self.skipTest("candidate Linux x86_64 host")
+        with tempfile.TemporaryDirectory() as tmp:
+            root=pathlib.Path(tmp).resolve()/"run";fd=c.new_root(root)
+            try:
+                script="import socket\ntry: socket.socket()\nexcept PermissionError: pass\nelse: raise SystemExit(99)\n"
+                r=c.run_child([sys.executable,"-I","-B","-S","-c",script],fd,"policy",str(root),{"PATH":"/usr/bin:/bin","LANG":"C","HOME":str(root)},5)
+                self.assertEqual(r["child"],0);self.assertFalse(r["timed"])
+            finally:os.close(fd)
+if __name__=="__main__":unittest.main()

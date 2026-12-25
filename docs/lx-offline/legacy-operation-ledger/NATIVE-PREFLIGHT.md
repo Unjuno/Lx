@@ -283,3 +283,31 @@ extension build, Cargo resolution, allocator closure, final link, original
 calculation or hosted Site activation. Require the successful stage receipt;
 upstream material distribution remains a separate license/provenance gate.
 The new local deterministic tests are separate from archive-readback CI.
+
+### DuckDB representative WASIp1 compile candidates
+
+The [DuckDB recipe](../../../sites/l1/gpt-sites-runtime/recipes/duckdb/README.md)
+now adds an explicit five-role candidate compile procedure. Four stock
+roles compiled; the stock parallel scheduler failed on unavailable
+`sched_getcpu`. A minimal reversible source guard selects the genuine
+existing no-thread fallback for WASI, and the corrected fifth role compiled.
+Independent current evidence verifies the actual five Wasm objects
+(4,209,170 bytes), the true `PyInit_duckdb` and corrected scheduler callable
+wires, and absence of the unavailable `sched_getcpu` reference in the
+corrected object. The original failure is retained. The exact public pure
+guard transformation was independently verified; this is not a second cold
+compilation or a complete native extension build.
+
+```sh
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run duckdb target_candidate.py -- plan
+python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run duckdb target_candidate.py -- \
+  overlay --stage /path/to/verified-duckdb-source --output /private/fresh-duckdb-overlay
+```
+
+The build host for the compile candidate is Linux x86_64; its target is
+wasm32-wasip1, not Linux. Use explicit pinned SDK/header operands as
+specified in the recipe. The original DuckDB MIT notice accompanies the
+narrow guard recipe; no upstream source tree or native artifact is shipped.
+No strict link, package import, original science, or hosted Site activation
+is claimed. New deterministic local tests remain separate from existing
+archive-readback CI.
