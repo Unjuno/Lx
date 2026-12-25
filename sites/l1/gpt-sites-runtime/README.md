@@ -6,6 +6,36 @@ This source builds portable JavaScript and static WASIp1 modules for the **exist
 
 For current WASIp1 migration candidates, see the [portable recipes and local verification guide](recipes/README.md). These host-side entrypoints check pinned inputs and selected source or compile-only roles; they do not replace the existing runtime material contract below, activate the candidates, or certify an original scientific guest calculation.
 
+## Fixed-profile source-only components
+
+The `server-addons/server/wasi/fixed-profile/` directory provides two independently authored portable ESM components for fixed-profile host callers. These are reviewed source dependencies, not a new registered Site, a new visitor API, or a substitute for the exact private runtime material below.
+
+- `rights-grant.mjs`: validates bounded unsigned 64-bit requested, parent and permitted masks. Strict mode is the default; an explicit attenuation mode preserves an already-audited caller's intersection-only behavior. It grants no path, descriptor, or network rights by itself. Separate private L15 and L211 host source derivatives use this helper at their existing permission calculation call sites and have generated policy/parity evidence; no original guest was executed by those derivatives. Package-relative private source layouts resolve all 11 fixed direct worker import targets (five L15, six L211) in an independent unlinked static-parser observation; author and independent current generated profile tests passed with read permission limited to the fresh source layout (16 L15, 25 L211 each). This does not establish full transitive runtime closure, build readiness or deployment.
+- `retained-receipt.mjs`: validates the bounded successful raw result response, decoded duplicate keys, exact expected request/context when supplied, profile-provided terminal/metric/outcome policy, receipt and payload digests, and artifact bounds/bytes/digests. The retained receipt digest is the existing JavaScript parsed-value serialization in insertion order, not a hash of arbitrary raw HTTP bytes or exact decimal lexical representation. A self-hash-only initial lookup and an already-parsed compatibility object are not evidence of a trusted same expected receipt. Immediate post-finish verification is not an independently authenticated subsequent session. Actual private L70/L77 client/page source derivatives invoke this helper on the raw GET result path; the prior fixed begin/finish routes are unchanged. Mocked route/client tests are not a live result, visitor identity proof, or scientific acceptance.
+
+From the repository root, run these source-only local tests:
+
+```sh
+node --test --test-isolation=none sites/l1/gpt-sites-runtime/tests/fixed-profile-rights-grant.test.mjs
+node --test --test-isolation=none sites/l1/gpt-sites-runtime/tests/fixed-profile-retained-receipt.test.mjs
+python3 -I -B sites/l1/gpt-sites-runtime/tests/test_source_overlay.py
+python3 -I -B docs/lx-offline/legacy-operation-ledger/validate_stage_checklist.py
+python3 -I -B docs/lx-offline/legacy-operation-ledger/test_stage_checklist_v4.py
+```
+
+The source overlay verifier accepts a separately supplied exact source-role manifest and its independently verified SHA-256:
+
+```sh
+python3 -I -B sites/l1/gpt-sites-runtime/scripts/verify_source_overlay.py \
+  --base <approved-absolute-source-directory> \
+  --manifest <private-source-overlay-manifest> \
+  --manifest-sha256 <independently-verified-manifest-sha256>
+```
+
+Do not put a private manifest, owner/source/archive identifiers, private inputs/results, a vendor shim or raw runtime assets into the Git patch. The overlay verifier checks bounded source identity and direct import edges using an intentionally limited import-line grammar; metadata-only support roles do not establish byte verification or transitive dependency closure. A physical-only import is a relocation HOLD, not deployment readiness. The manifest must remain inactive and omit final pack/result IDs. Source-only overlay verification is separate from the existing full authoritative v71 build, the current owner runtime release, and any future supported provider save/deploy.
+
+The existing [bounded WASIp1 clock poll helper](../../../docs/lx-offline/legacy-netcdf-grid-recovery/clock-poll/README.md) remains the canonical already-published source for that narrow operation; do not duplicate it. These source-only tests never issue a guest or provider request. The version-aware original 38-case checklist and its pinned historical snapshot distinguish native release, actual original science, and independent same-ID read. Existing mandatory archive-readback CI should be reported at its actual tested scope; passing the legacy ledger check alone does not prove these new source tests or a hosted calculation.
+
 ## Exact scope
 
 Repository placement: add this subtree at a reviewed `Unjuno/Lx` main base `09fb44b8013d8cf6c82deb50623f266380ea66e2`. The official source inputs come from the separately held v71 source `685e18134ccd34147fe5642e724baf42fcde4b73`; they do not pretend to be the current GitHub root Worker. `source-v71/` preserves canonical source inputs and build-order witnesses. Do not run its legacy packaging scripts as a data-acquisition substitute. The unneeded historical legacy migration source is not shipped. The provenance pin is retained, and the three safe source-only normalization seams are verified against the same canonical unstamped old entry. The new composer builds one unstamped entry directly from that source and verifies reversal to the original and the earlier exact five-profile composition. The six-profile entry is initially off, keeps old plot/default and legacy numerical routes, and has no bound Image owner verification hook.
