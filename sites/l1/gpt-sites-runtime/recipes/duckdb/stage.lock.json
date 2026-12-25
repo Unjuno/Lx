@@ -1,0 +1,46 @@
+{
+  "schema": "lx.duckdb130.source-stage/v1",
+  "controls": [
+    {
+      "path": "CMakeLists.txt",
+      "bytes": 625,
+      "sha256": "54737cc18b720f129f5af74bb0ff670dab65e080b8043d0507465e900e94abe0",
+      "gitBlob": "da010873cd90d59f734ac00a02f43c7a99c1e626"
+    },
+    {
+      "path": "includes.list",
+      "bytes": 1759,
+      "sha256": "6cc3e6c7a12f1cf8a87755e3ea835d14e900030c70c8ec7439e369a25788ba04",
+      "gitBlob": "4ae9bd48adb3b6e6a5d79b4aac16c055b7a7413a"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 1975,
+      "sha256": "cf9727a49271c08a1671002b22f5395f897d22385db1685bb72ec47c97b00dc7",
+      "gitBlob": "3bb4c37c4b132f68a48ba92d7484ef2d2fc4b5e0"
+    },
+    {
+      "path": "setup.py",
+      "bytes": 15985,
+      "sha256": "fb732881ccb22a968b7db63b7b87b1aeaa0219a63ec306e31846462b0bb58194",
+      "gitBlob": "6c5b8d8e5c0375f51b2654b5f04426080b3f1696"
+    },
+    {
+      "path": "sources.list",
+      "bytes": 21450,
+      "sha256": "93200515f43a30e256f59a72f2b56b622dbf15d32646164ade6aef565a65abbe",
+      "gitBlob": "89f0d8ca8932784be06213337a74978551367e3b"
+    }
+  ],
+  "sourceListCount": 420,
+  "excludedJemallocCount": 66,
+  "includeListCount": 48,
+  "extensions": [
+    "core_functions",
+    "parquet",
+    "icu",
+    "json"
+  ],
+  "target": "wasm32-wasip1",
+  "scope": "source-only, non-threaded candidate; no target build or provider closure"
+}
