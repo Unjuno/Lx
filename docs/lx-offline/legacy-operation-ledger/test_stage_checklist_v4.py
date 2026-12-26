@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Actual V8 document smoke and synthetic mutation tests, no guest/network."""
+"""Actual V10 document smoke and synthetic mutation tests, no guest/network."""
 import copy
 import importlib.util
 import json
@@ -10,7 +10,8 @@ spec=importlib.util.spec_from_file_location("stage_validator",here/"validate_sta
 v=importlib.util.module_from_spec(spec);spec.loader.exec_module(v)
 ledger,prior,doc,human=v.load_context(v.arguments())
 result=v.validate(ledger,prior,doc,human)
-assert result["science"]==38 and result["controls"]==3 and result["historical_reported"]==4 and result["v73_admitted"]==0 and result["deployed_cases"]==3 and result["blocked_cases"]==2
+assert result["science"]==38 and result["controls"]==3 and result["historical_reported"]==4 and result["v73_admitted"]==6 and result["deployed_cases"]==8 and result["blocked_cases"]==2
+assert result["admitted_ids"]==["base/numpy-scipy-pandas","base/sympy","science-plus/ase","engineering/poisson-fem","engineering/meshio","engineering/portable-fem"]
 def row(d, ident="engineering/python-flint"):
     return next(r for r in d["rows"] if r["id"]==ident)
 def c(d):return row(d)["current_site"]
@@ -43,10 +44,12 @@ cases=[
  ("duplicate science id",lambda d:d["rows"][1].__setitem__("id",d["rows"][0]["id"]),"science roster"),
  ("fabricated current count",lambda d:d["formal_tally"].__setitem__("current_v73_admitted_passes",3),"current formal tally"),
  ("historical four as current",lambda d:d["formal_tally"].__setitem__("current_v73_admitted_passes",4),"current formal tally"),
- ("historic tally changed",lambda d:d["formal_tally"].__setitem__("historical_owner_reported_passes",3),"historic tally"),
+ ("v10 actual scope fabricated",lambda d:row(d,"engineering/meshio")["current_site"]["actual_original"].__setitem__("scope","Strict legacy and full filesystem parity"),"v10 exact current evidence"),
+  ("v10 read scope fabricated",lambda d:row(d,"engineering/portable-fem")["current_site"]["independent_same_id"].__setitem__("scope","Archive-only retrieval after TTL certified"),"v10 exact current evidence"),
+  ("historic tally changed",lambda d:d["formal_tally"].__setitem__("historical_owner_reported_passes",3),"historic tally"),
  ("v72 gate mutated",lambda d:row(d)["gates"]["current_v72_site_execution"].__setitem__("scope","changed"),"v72 evidence changed"),
  ("blocked prestart but started",lambda d:c(d)["actual_original"].__setitem__("started",True),"blocked prestart contradiction"),
- ("unknown start with science",lambda d:row(d,"engineering/meshio")["current_site"]["actual_original"].__setitem__("science_pass",True),"unknown original inferred"),
+ ("unknown start with science",lambda d:row(d,"base/wavelets")["current_site"]["actual_original"].__setitem__("science_pass",True),"unknown original inferred"),
  ("science pass without start",lambda d:c(d)["actual_original"].update(state="partial",science_pass=True),"science without an actual start"),
  ("same id true without science",lambda d:c(d)["independent_same_id"].update(state="reported_verified_scoped",same_id_verified=True),"same-ID read without science"),
  ("unknown independent inferred",lambda d:c(d)["independent_same_id"].__setitem__("same_id_verified",True),"unknown read inferred"),
@@ -138,7 +141,7 @@ line=next(l for l in human.splitlines() if l.startswith("| `engineering/python-f
 parts=line.split("|");assert parts[9].strip()=="Blocked";parts[9]=" Reported verified "
 passed.append(reject_human("human actual cell contradiction",human.replace(line,"|".join(parts),1),"human table cell contradicts machine"))
 passed.append(reject_human("human fixture line contradiction",human.replace(line,line.replace("| 70 |","| 71 |",1),1),"human table cell contradicts machine"))
-passed.append(reject_human("human current summary contradiction",human.replace("Current v73 admitted formal PASS: **0/38**","Current v73 admitted formal PASS: **1/38**",1),"human current summary"))
+passed.append(reject_human("human current summary contradiction",human.replace("Current v73 admitted formal PASS: **6/38**","Current v73 admitted formal PASS: **7/38**",1),"human current summary"))
 passed.append(reject_human("human historical summary contradiction",human.replace("Historical owner-reported formal PASS: **4/38 (10.53%)**","Historical owner-reported formal PASS: **5/38 (13.16%)**",1),"human historical summary"))
 local_line=next(l for l in human.splitlines() if l.startswith("- Local evidence `base/wavelets`"))
 passed.append(reject_human("human local evidence contradiction",human.replace(local_line,local_line.replace("Original assertion PASS","Original numerical science PASS",1),1),"human local evidence contradiction"))
@@ -151,10 +154,11 @@ passed.append(reject_human("human retained math omitted",human.replace(math_line
 summary_line=next(l for l in human.splitlines() if l.startswith("- Local semantic summary `science-plus/zarr`"))
 passed.append(reject_human("human local semantic summary contradiction",human.replace(summary_line,summary_line.replace("Local science PASS","Formal Site PASS",1),1),"human local semantic summary contradiction"))
 passed.append(reject_human("human local semantic summary omitted",human.replace(summary_line+"\n","",1),"human local semantic summary contradiction"))
-# Genuine synthetic future success is counted only after separate same-ID evidence;
-# this is not evidence of any actual Site result.
+# Fabricated extra admission must be rejected for this fixed snapshot, even if the table and tally are made internally consistent.
 x=copy.deepcopy(doc);cc=c(x);cc["actual_original"].update(state="reported_verified_scoped",started=True,science_pass=True);cc["independent_same_id"].update(state="reported_verified_scoped",same_id_verified=True)
-x["formal_tally"]["current_v73_admitted_passes"]=1
-h=sync_table(x,human).replace("Current v73 admitted formal PASS: **0/38**","Current v73 admitted formal PASS: **1/38**",1)
-assert v.validate(ledger,prior,x,h)["admitted_ids"]==["engineering/python-flint"]
-print(json.dumps({"positive_actual_document":result,"negative_cases":passed,"synthetic_future_formal_case":True,"tests":len(passed)+2,"scope":"document consistency and synthetic mutations only; no guest/site/network"},sort_keys=True,separators=(",",":")))
+x["formal_tally"]["current_v73_admitted_passes"]=7
+h=sync_table(x,human).replace("Current v73 admitted formal PASS: **6/38**","Current v73 admitted formal PASS: **7/38**",1)
+try:v.validate(ledger,prior,x,h)
+except ValueError as e:assert "v10 exact admission roster" in str(e),str(e)
+else:raise AssertionError("fabricated seventh admission accepted")
+print(json.dumps({"positive_actual_document":result,"negative_cases":passed,"synthetic_extra_admission_rejected":True,"tests":len(passed)+2,"scope":"document consistency and synthetic mutations only; no guest/site/network"},sort_keys=True,separators=(",",":")))

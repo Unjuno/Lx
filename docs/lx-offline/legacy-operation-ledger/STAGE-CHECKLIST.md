@@ -1,11 +1,11 @@
-# LX original 38-case stage checklist (v9)
+# LX original 38-case stage checklist (v10)
 
-As of 2026-12-26T18:37:00+09:00 (JST). Fixed original scientific cases, not package counts, catalog counts or synthetic test totals.
+As of 2026-12-27T02:43:00+09:00 (JST). Fixed original scientific cases, not package counts, catalog counts or synthetic test totals.
 
 - Scientific denominator: **38**; separate non-science controls: **3**.
 - Historical owner-reported formal PASS: **4/38 (10.53%)**; not re-certified by this snapshot.
-- Current v73 admitted formal PASS: **0/38**. Prior v72 admitted PASS remains 0/38 in the prior checklist; original v71 ledger fields remain unchanged.
-- Native v73 release and asset transfer are independently verified at stated scope. Actual authenticated original L70/L77 runs and same-ID independent browser result retrieval have **not** occurred: authentication was cancelled before claim/start and remains on hold. Site release is not science acceptance.
+- Current v73 admitted formal PASS: **6/38**. Prior v72 admitted PASS remains 0/38 in the prior checklist; original v71 ledger fields remain unchanged.
+- Native v73 release and asset transfer are independently verified at stated scope. Six owner-only current-compatible original science cases subsequently passed actual execution and independent same-ID result readback. Strict legacy versions, archive-only readback after hot TTL, remaining cases and prior L70/L77 prestart holds are not implied. Site release alone is not science acceptance.
 
 Full gate scopes, immutable fixture and public CI references and prior measured attempts: [stage-checklist.json](stage-checklist.json).
 
@@ -46,7 +46,7 @@ The following case-scoped local evidence does not add to the formal Site numerat
 
 ## Active release: v73
 
-Existing owner-only Site release succeeded; no new external/group/editor access. Four immutable assets, 46 unique chunks, 182,379,833 bytes, native finish identities exact. Independent official local helper archive: 110 files/9 directories, 109 exact leaves; hosting semantic normalization only. Provider-reported archive digest differs from local expanded TAR, body equivalence unknown. All 23 capability keys preserved; 22 values exact and expected runtime_build sole changed value. No actual browser-delivered bytes or guest execution established.
+Existing owner-only Site release succeeded; no new external/group/editor access. Four immutable assets, 46 unique chunks, 182,379,833 bytes, native finish identities exact. Independent official local helper archive: 110 files/9 directories, 109 exact leaves; hosting semantic normalization only. Provider-reported archive digest differs from local expanded TAR, body equivalence unknown. All 23 capability keys preserved; 22 values exact and expected runtime_build sole changed value. That release operation alone did not establish guest execution. Six subsequent owner-only native original-case compatible results and independent same-ID readbacks are recorded separately; no new release or access-scope change.
 
 Current formal admission requires an exact original case and approved runtime/scope, actual one-start successful terminal, independent scientific/format oracle, bounded complete outputs, and independent authenticated read of the same immutable result and digest without another dispatch. Unknown or blocked is not scientific failure.
 
@@ -54,7 +54,7 @@ Current formal admission requires an exact original case and approved runtime/sc
 
 | Original case | Fixture line | Materials | Migration/link | Local original | Independent result | Owner material | v73 deployment | v73 actual | v73 same-ID read | Historical formal |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `base/numpy-scipy-pandas` | 12 | Partial | Verified scoped | Verified scoped | Verified scoped | Unknown | Unknown | Unknown | Unknown | Reported PASS |
+| `base/numpy-scipy-pandas` | 12 | Partial | Verified scoped | Verified scoped | Verified scoped | Unknown | Reported verified | Reported verified | Reported verified | Reported PASS |
 | `base/cvxpy-osqp` | 13 | Partial | Reported verified | Reported verified | Reported verified | Reported scoped | Unknown | Unknown | Unknown | — |
 | `base/highs` | 14 | Partial | Reported verified | Reported verified | Reported verified | Reported scoped | Unknown | Unknown | Unknown | — |
 | `base/wavelets` | 15 | Reported verified | Reported verified | Reported verified | Reported verified | Reported verified | Unknown | Unknown | Unknown | — |
@@ -64,21 +64,21 @@ Current formal admission requires an exact original case and approved runtime/sc
 | `base/arrow-polars-duckdb` | 19 | Partial | Partial | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | — |
 | `base/scikit-image` | 20 | Partial | Reported verified | Reported verified | Reported verified | Reported scoped | Unknown | Unknown | Unknown | — |
 | `base/sklearn` | 21 | Partial | Verified scoped | Verified scoped | Partial | Unknown | Unknown | Unknown | Unknown | — |
-| `base/sympy` | 22 | Partial | Verified scoped | Verified scoped | Verified scoped | Unknown | Unknown | Unknown | Unknown | Reported PASS |
+| `base/sympy` | 22 | Partial | Verified scoped | Verified scoped | Verified scoped | Unknown | Reported verified | Reported verified | Reported verified | Reported PASS |
 | `base/optuna` | 23 | Partial | Verified scoped | Verified scoped | Verified scoped | Unknown | Unknown | Unknown | Unknown | — |
 | `base/xgboost` | 24 | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | — |
 | `base/lightgbm` | 25 | Unknown | Partial | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | — |
 | `science-plus/pymc-arviz` | 14 | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | — |
 | `science-plus/numpyro` | 15 | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | — |
 | `science-plus/qutip` | 16 | Partial | Reported verified | Reported verified | Reported verified | Reported scoped | Unknown | Unknown | Unknown | — |
-| `science-plus/ase` | 17 | Partial | Verified scoped | Verified scoped | Verified scoped | Unknown | Unknown | Unknown | Unknown | Reported PASS |
+| `science-plus/ase` | 17 | Partial | Verified scoped | Verified scoped | Verified scoped | Unknown | Reported verified | Reported verified | Reported verified | Reported PASS |
 | `science-plus/pyscf` | 18 | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | — |
 | `science-plus/shapely-pyproj` | 19 | Partial | Reported verified | Reported verified | Reported verified | Reported scoped | Unknown | Unknown | Unknown | — |
 | `science-plus/zarr` | 20 | Reported verified | Reported verified | Reported verified | Reported verified | Reported scoped | Unknown | Unknown | Unknown | — |
 | `science-plus/base-regression` | 21 | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | — |
 | `science-plus/portable-materials` | 75 | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | — |
-| `engineering/poisson-fem` | 37 | Partial | Verified scoped | Verified scoped | Verified scoped | Unknown | Unknown | Unknown | Unknown | Reported PASS |
-| `engineering/meshio` | 38 | Partial | Reported verified | Reported verified | Reported verified | Reported scoped | Reported verified | Unknown | Unknown | — |
+| `engineering/poisson-fem` | 37 | Partial | Verified scoped | Verified scoped | Verified scoped | Unknown | Reported verified | Reported verified | Reported verified | Reported PASS |
+| `engineering/meshio` | 38 | Partial | Reported verified | Reported verified | Reported verified | Reported scoped | Reported verified | Reported verified | Reported verified | — |
 | `engineering/pyamg` | 48 | Partial | Unknown | Partial | Partial | Unknown | Unknown | Unknown | Unknown | — |
 | `engineering/control` | 57 | Partial | Verified scoped | Verified scoped | Verified scoped | Unknown | Unknown | Unknown | Unknown | — |
 | `engineering/gmpy2` | 63 | Reported verified | Reported verified | Reported verified | Reported verified | Reported verified | Unknown | Unknown | Unknown | — |
@@ -88,7 +88,7 @@ Current formal admission requires an exact original case and approved runtime/sc
 | `engineering/statsmodels` | 98 | Partial | Reported verified | Reported verified | Reported verified | Reported verified | Unknown | Unknown | Unknown | — |
 | `engineering/salib` | 104 | Partial | Partial | Reported verified | Reported verified | Reported scoped | Unknown | Unknown | Unknown | — |
 | `engineering/dask` | 114 | Partial | Verified scoped | Verified scoped | Verified scoped | Unknown | Unknown | Unknown | Unknown | — |
-| `engineering/portable-fem` | 211 | Reported verified | Reported verified | Reported verified | Reported verified | Reported verified | Unknown | Unknown | Unknown | — |
+| `engineering/portable-fem` | 211 | Reported verified | Reported verified | Reported verified | Reported verified | Reported verified | Reported verified | Reported verified | Reported verified | — |
 | `analysis/shap-tree` | 19 | Partial | Verified scoped | Verified scoped | Partial | Unknown | Unknown | Unknown | Unknown | — |
 | `analysis/hdbscan` | 30 | Partial | Partial | Partial | Unknown | Reported scoped | Unknown | Unknown | Unknown | — |
 | `analysis/umap-hdbscan` | 40 | Partial | Partial | Partial | Partial | Unknown | Unknown | Unknown | Unknown | — |
@@ -99,7 +99,8 @@ Full prior and current scopes remain in the machine-readable checklist. The five
 
 ### base/numpy-scipy-pandas
 
-- Next: Preserve current stock compatibility; retrieve the historical exact IDs if authorized, or obtain a fresh current-version admission/readback under explicit approval.
+- Active v73: Actual current Python 3.15.2 with NumPy 2.5.4, SciPy 1.18.1 and pandas 3.1.0; unchanged fixed matrix solve and grouped sum verified (solve [2, 3] to floating-point tolerance; groups a=3, b=4). One successful terminal; assertion guard and actual values emitted. Independent same-ID result readback verified; archive-only after hot TTL not measured.
+- Next: Preserve the independently verified current compatible result; no replay. Exact legacy dependency versions or filesystem/runtime parity are separate.
 
 ### base/cvxpy-osqp
 
@@ -166,7 +167,8 @@ Full prior and current scopes remain in the machine-readable checklist. The five
 
 ### base/sympy
 
-- Next: Historical stock PASS recorded; preserve current route compatibility and obtain current-version same-result readback only when authorized.
+- Active v73: Actual current SymPy 1.14.0 integration of x squared on [0, 1] returned exact rational 1/3. Same original calculation; assertion guard and actual rational numerator/denominator emitted. Independent same-ID result readback verified; archive-only after hot TTL not measured.
+- Next: Preserve the independently verified current compatible result; no replay. Exact legacy dependency versions or filesystem/runtime parity are separate.
 
 ### base/optuna
 
@@ -194,7 +196,8 @@ Full prior and current scopes remain in the machine-readable checklist. The five
 
 ### science-plus/ase
 
-- Next: Historical original cubic Cu4 result reported; check current stock route and immutable result readback under approved scope, not the different primitive-cell examples.
+- Active v73: Actual current ASE 3.25.0 cubic Cu4 EMT energy -0.02675507474315353 and maximum force magnitude about 1.12e-14; original geometry and calculation preserved. Guest-local HOME/config and already-existing working-directory adaptation only; not original environment identity. Two earlier distinct attempts stopped before the energy/force result; successful method did not replay them. Independent same-ID result readback verified; archive-only after hot TTL not measured.
+- Next: Preserve the independently verified current compatible result; no replay. Exact legacy dependency versions or filesystem/runtime parity are separate.
 
 ### science-plus/pyscf
 
@@ -230,7 +233,8 @@ Full prior and current scopes remain in the machine-readable checklist. The five
 
 ### engineering/poisson-fem
 
-- Next: Historical stock PASS recorded; separate current-version retention proof from public offline/CI convergence tests.
+- Active v73: Actual current scikit-fem 11.0.0 and compatible SciPy sparse solve: three levels with 81/289/1089 degrees of freedom, L2 errors approximately .02113367133/.005377490066/.001350439672, successive ratios approximately 3.9300/3.9820, maximum residual about 3.29e-14. Fixed original convergence assertions and independent numerical checks passed. Independent same-ID result readback verified; archive-only after hot TTL not measured.
+- Next: Preserve the independently verified current compatible result; no replay. Exact legacy dependency versions or filesystem/runtime parity are separate.
 
 ### engineering/meshio
 
@@ -239,8 +243,8 @@ Full prior and current scopes remain in the machine-readable checklist. The five
 - Local original: Original triangle browser local PASS (independent native decoder); source Project local WASI/CI is distinct.
 - Independent result: Prior local browser output independent; current Site output absent.
 - Durability: Existing owner-private v72 deployed additive route and asset receipts; no current Site result.
-- Active v73: Existing v72 fixed route preserved in the independently checked additive v73 release; no visitor execution implied. No current v73 actual original computation established in this snapshot. No current v73 independently retrieved immutable same-ID result established; no dispatch or inferred identifier.
-- Next: Existing v72 owner-private additive route prepared; actual authenticated visitor/browser asset verification, one original triangle calculation and independent immutable result retrieval remain.
+- Active v73: Actual current scoped Meshio 5.3.5 source-lock (version provenance, not a runtime marker) with NumPy 2.5.4: genuine VTU write/read of original three points, one triangle and temperatures 1, 2, 3 (sum 6). Independent raw format verified all five arrays and 17 scalars. Named in-memory I/O, not original /tmp lifecycle or full wheel coverage. Independent same-ID result readback verified; archive-only after hot TTL not measured.
+- Next: Preserve the independently verified current compatible result; no replay. Exact legacy dependency versions or filesystem/runtime parity are separate.
 
 ### engineering/pyamg
 
@@ -309,8 +313,8 @@ Full prior and current scopes remain in the machine-readable checklist. The five
 - Local original: Prior owner local reported original84.570s, rc0, 20.325B fuel and 81DOF/128 triangles/L2 .042267342667656846. Later first parent invocation failed fixed CLI binding before guest branch (receipt start null, independent branch proof excludes material/engine/start). Separate corrected parent invocation validated, compiled, instantiated and observed one start/rc0, memory 58,261,504 bytes, 43 imports, 11,048 calls, 1,432 path opens, zero denials. One bounded virtual tmp writable mount only, field.vtu; no guest host FS write. Parent elapsed 5.270s (not isolated solver duration). Exact old Wasm mesh2418/metrics59 bytes and stdout5001/stderr0; older Linux artifact bytes differ. Original 81DOF/128 triangles/L2 .042267342667656846.
 - Independent result: Independent same current corrected output5 verified exact receipt, complete child wire and old Wasm artifact bytes. Initial independent VTU parser HOLD preserved (benign producer comment rejected and header_type absent); one reviewed narrow XML correction allowed only exact meshio 5.3.5 first root producer comment and standard UInt32 default, with all original geometry/math thresholds unchanged. Generated author and independent 37/37. Same stored mesh/metrics only: independent local original science PASS, 81 dofs/128 triangles, 32 boundary and 49 free nodes, max residual 4.570379974477845e-8, max nodal reference error 1.5010351650524e-7, analytic L2 0.04226561474781879 vs reported 0.042267342667656846, delta 1.727919838052927e-6. No new guest, no old artifact substitution, no Site.
 - Durability: Owner-private exact final neutral data/index/receipt archive 39,263,075 bytes, fresh saved independent all 2,848 entries and 10 chunk hashes; separately new fixed host source8/evidence archive 31,724 bytes, all10 members independently read back. Prior raw module independently verified, no duplicate raw publication. First protocol refusal source/proof separately retained; corrected actual result5 verified same output and independent scientific PASS. Unique corrected success owner-private source/result/proof ZIP12 51,188 bytes independently fresh readback exact all members/CRC/SHA, result receipt/core/complete child wire, corrected worker and narrow oracle proof; prior true entry referenced without duplication. Formal Site and new execution authority false.
-- Active v73: No new fixed case route included in the v73 additive release; no current formal execution evidence. No current v73 actual original computation established in this snapshot. No current v73 independently retrieved immutable same-ID result established; no dispatch or inferred identifier.
-- Next: Local original science and unique result/source custody independently PASS. If later approved, bind exact owner-only Site source/assets and perform genuine authenticated independent same-ID original result; no further guest needed for this local evidence.
+- Active v73: Actual NumPy 2.5.4, SciPy 1.18.1 and scikit-fem 11.0.0 with scoped Meshio source-lock; original config read by name and genuine FEM solve, 81 DOF/128 triangles, L2 .042267342667656846 below .05. Both named outputs independently decoded; independent L2 .04226734266765696 and max residual about 1.57e-15. Named in-memory I/O, not original /tmp or portable planner lifecycle. Independent same-ID result readback verified; archive-only after hot TTL not measured.
+- Next: Preserve the independently verified current compatible result; no replay. Exact legacy dependency versions or filesystem/runtime parity are separate.
 
 ### analysis/shap-tree
 
