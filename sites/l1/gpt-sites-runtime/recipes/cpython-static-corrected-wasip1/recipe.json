@@ -1,0 +1,50 @@
+{
+  "schema": "lx.portable-recipe/v1",
+  "id": "cpython-static-corrected-wasip1",
+  "target": "wasm32-wasip1",
+  "stage": "source-preflight",
+  "entrypoints": [
+    "verify_static.py"
+  ],
+  "publicInputs": [
+    {
+      "role": "official CPython stock release",
+      "repository": "https://github.com/python/cpython",
+      "tag": "v3.13.18",
+      "commit": "0d4bd512fc429e3d4eacdd113c975e161f21644d",
+      "archive": {
+        "url": "https://www.python.org/ftp/python/3.13.18/Python-3.13.18.tar.xz",
+        "bytes": 23243936,
+        "sha256": "abb0102e6d4ae027509bcb82327d9dd85515b44a3ba8ad538cfc5e9847029f68"
+      }
+    },
+    {
+      "role": "official WASI SDK34",
+      "release": "https://github.com/WebAssembly/wasi-sdk/releases/tag/wasi-sdk-34",
+      "archive": {
+        "bytes": 192383077,
+        "sha256": "b761e3a0721dbae9c09a0059e5fdb2bf917d1b4a8a7b430fb3b5aafb0984b2c4"
+      }
+    },
+    {
+      "role": "prior public cpython-wasip1 source material preflight",
+      "profileGit": "369f7b69f3e81fb84ae85961cea1b3a783ad972f"
+    },
+    {
+      "role": "corrected stock profile and compile-only measured scope",
+      "sha256": "a38423e5e278493f39774e14817430e535a6647d6a34f0add6ad300fe1147e2e"
+    }
+  ],
+  "privatePrerequisites": [
+    "Operator-verified official source and SDK material using existing public source preflight",
+    "Separate native host Python3.13.5 and compatible SDK native loader dependencies",
+    "Operator-controlled fresh build directory; no build execution from this recipe",
+    "Separately authorized target linking, runtime and original scientific computation, not provided"
+  ],
+  "evidence": {
+    "recipe": "Source-only plan, selected generated configuration readback and ordinary archive structure verifier. No shell, make, compiler, target execution or Site.",
+    "measuredScope": "Genuine corrected static CPython configure and stock four-target archive build independently verified; complete selected typed owner candidates and separate measured representative first8 NumPy genuine compile-only equality. Old strict-link failure remains distinct; no full target interpreter, NumPy package, link, guest or Site qualification."
+  },
+  "runnable": false,
+  "siteActivation": false
+}
