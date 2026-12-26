@@ -1,0 +1,35 @@
+{
+  "schema": "lx.portable-recipe/v1",
+  "id": "arrow-stock-builder-wasip1",
+  "target": "wasm32-wasip1",
+  "stage": "compile-only",
+  "entrypoints": [
+    "prepare.py"
+  ],
+  "publicInputs": [
+    {
+      "role": "Apache Arrow 20.0.0 official source release/tag",
+      "repository": "https://github.com/apache/arrow",
+      "tag": "apache-arrow-20.0.0",
+      "archiveBytes": 17862661,
+      "sha256": "89efbbf852f5a1f79e9c99ab4c217e2eb7f991837c005cba2d4a2fbd35fad212"
+    },
+    {
+      "role": "WASI SDK34 official Linux x86_64 release",
+      "repository": "https://github.com/WebAssembly/wasi-sdk",
+      "archiveBytes": 192383077,
+      "sha256": "b761e3a0721dbae9c09a0059e5fdb2bf917d1b4a8a7b430fb3b5aafb0984b2c4"
+    }
+  ],
+  "privatePrerequisites": [
+    {
+      "role": "exact official Arrow checkout and compatible SDK native host library; operator supplies fresh local paths"
+    }
+  ],
+  "evidence": {
+    "profile": "provider-evidence.json",
+    "scope": "13 distinct stock native WASIp1 compile-only roles with independent current output proof; 82 exact original callable demand matches, prior expected8 not revalidated, other Arrow22 and toolchain26 separate. Source-group plan not a final transitive link or Table registration result."
+  },
+  "runnable": false,
+  "siteActivation": false
+}
