@@ -1,0 +1,43 @@
+{
+  "schema": "lx.portable-recipe/v1",
+  "id": "iree-jax-vmvx-wasip1",
+  "target": "wasm32-wasip1",
+  "stage": "source-preflight",
+  "entrypoints": [
+    "prepare_source.py"
+  ],
+  "publicInputs": [
+    {
+      "role": "IREE pinned public source",
+      "repository": "https://github.com/iree-org/iree",
+      "commit": "358baa59dcf3a94ae3314e18828f9bc5de56fbf6",
+      "tree": "c206ecc2149d98d742bf1a8dc2f2d16211cb1f49"
+    },
+    {
+      "role": "WASI SDK34 public Linux x86-64 release",
+      "url": "https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-34/wasi-sdk-34.0-x86_64-linux.tar.gz",
+      "bytes": 192383077,
+      "sha256": "b761e3a0721dbae9c09a0059e5fdb2bf917d1b4a8a7b430fb3b5aafb0984b2c4"
+    },
+    {
+      "role": "exact selected public source profile",
+      "sha256": "ab91120a66219563922d67c151820aad7a331f34a40965f36772d41fd6756b64"
+    },
+    {
+      "role": "upstream IREE license text",
+      "sha256": "579fa63489ca4714793e90fa778b320f84527d7ebee37f1798db487e80c13cc0"
+    }
+  ],
+  "privatePrerequisites": [
+    "Operator-local complete pinned IREE source checkout with submodules",
+    "Operator-local verified SDK34 extraction and compatible host IREE tools",
+    "Operator-local exact original-case exported executable and authorized runtime host for a separate execution, not used by this recipe"
+  ],
+  "evidence": {
+    "recipe": "Offline selected-source verification and reversible patch staging only; no build, install, strict link, guest, or deployment is invoked.",
+    "reportedMeasuredScope": "One fixed original CPU JIT gradient case exported from JAX and executed using an adapted genuine local IREE WASIp1/VMVX runtime; same-attempt independent local scientific result, no complete target Python JAX/JAXlib port or formal Site admission.",
+    "sourceProfile": "Eight selected public upstream files, nine ordered reversible adaptations; whole repository/submodule closure not certified by this recipe."
+  },
+  "runnable": false,
+  "siteActivation": false
+}
