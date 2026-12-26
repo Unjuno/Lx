@@ -1,0 +1,773 @@
+{
+  "schema": "lx.numpyro-svi-vmvx-source-profile/v1",
+  "scope": "Official source/tree and host wheel lock, offline preflight only; no package execution, installation, target compilation, guest, Site or result storage.",
+  "original": {
+    "repository": "https://github.com/Unjuno/Lx",
+    "commit": "eb36f74e482edd41fbb5911754a28160037a12a3",
+    "path": "recovery/linux-cpu/verify_science_plus.py",
+    "git": "6bf5176728ef3ac365fd2200b2750fab53f7b91a",
+    "line": 15,
+    "model": "x ~ Normal(0.,1.); y ~ Normal(x,1.) observed .5",
+    "guide": "AutoNormal",
+    "optimizer": "Adam(.05)",
+    "loss": "Trace_ELBO",
+    "key": "jax.random.PRNGKey(3)",
+    "updates": 10,
+    "legacyAcceptance": "final loss finite and JAX default backend CPU; no historical numerical baseline"
+  },
+  "numpyro": {
+    "repository": "https://github.com/pyro-ppl/numpyro",
+    "version": "0.18.0",
+    "commit": "fc3a7b169357b516608cb30f51dc2ad53f7c1343",
+    "rootTree": "60031aaccef10f5a7a0c2e7d8504f0a3699b0713",
+    "packageTree": "02c1e9f44ec6c2210a2720d0ec59692a7e7ad7d5",
+    "sourceFiles": 87,
+    "sourceBytes": 1366075,
+    "rows": [
+      {
+        "path": "numpyro/__init__.py",
+        "git": "a3990d13a502a1ee5d890e8b412bfe1a44435da8",
+        "bytes": 1496,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/compat/__init__.py",
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/compat/distributions.py",
+        "git": "5139440ed14059cc33978ad9e018e494270c0d70",
+        "bytes": 141,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/compat/handlers.py",
+        "git": "d5b0071b2170eaabbe9ecb0b48aaa786d9d7e3b7",
+        "bytes": 136,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/compat/infer.py",
+        "git": "7da6c4075da41434f0b74480180a800710c5cc3f",
+        "bytes": 5149,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/compat/ops.py",
+        "git": "1ceff04ba2a2fd443d47938cfdf2e3ee815c3949",
+        "bytes": 1207,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/compat/optim.py",
+        "git": "f57972ac47c1bea6b18912c40bfcce9cd62683b8",
+        "bytes": 756,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/compat/pyro.py",
+        "git": "18a443748b8701227ff3b74cacf44c781c2112e4",
+        "bytes": 1269,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/compat/util.py",
+        "git": "7d8b014b3ed0ef0b7943de5fa6337c7517cd7579",
+        "bytes": 358,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/contrib/__init__.py",
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/contrib/control_flow/__init__.py",
+        "git": "ad8ca00da6fba489b770487c534c66d49ea33271",
+        "bytes": 215,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/contrib/control_flow/cond.py",
+        "git": "d8dfa3febb4b065fea532369f9a977a16edf74bc",
+        "bytes": 5882,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/contrib/control_flow/scan.py",
+        "git": "901093768b82b30364d6c61c80d88575ae045536",
+        "bytes": 20333,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/contrib/ecs_proxies.py",
+        "git": "65c125abe500b95ce50c39cd503e7c64fc6289b5",
+        "bytes": 10414,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/contrib/einstein/__init__.py",
+        "git": "1b0c7b9ca53fe9acc45841079650f9b45d2361a5",
+        "bytes": 751,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/contrib/einstein/mixture_guide_predictive.py",
+        "git": "af67a9331ff127db075a3a7cae7c137742ff32f1",
+        "bytes": 5042,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/contrib/einstein/stein_kernels.py",
+        "git": "3fd92c0ec1476c89ba7805866b5693837eb0be69",
+        "bytes": 17406,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/contrib/einstein/stein_loss.py",
+        "git": "ddc1db26ad42d001d9e0ada3339fe32c15d32993",
+        "bytes": 3479,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/contrib/einstein/stein_util.py",
+        "git": "741e7c8167a80fceca2b5006d58d681d27e0a13c",
+        "bytes": 2968,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/contrib/einstein/steinvi.py",
+        "git": "aedbbf9409fc6c13b50483e4100b5c7e396229b3",
+        "bytes": 35335,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/contrib/funsor/__init__.py",
+        "git": "8b845a0ea2d0652462e637d40a3c54bfe048ccd0",
+        "bytes": 1023,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/contrib/funsor/discrete.py",
+        "git": "db074b8ef98defd01e7b805750a59b54ea5753a3",
+        "bytes": 6241,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/contrib/funsor/enum_messenger.py",
+        "git": "025d4931d6e972d0acca345c7dcd891b43980009",
+        "bytes": 25830,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/contrib/funsor/infer_util.py",
+        "git": "5e97f82d230da70bb39bd1016f6629ceb4dc9f01",
+        "bytes": 11742,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/contrib/hsgp/__init__.py",
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/contrib/hsgp/approximation.py",
+        "git": "1b71361a1d9846a48c5847cdafb5b855cd1b90c4",
+        "bytes": 7857,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/contrib/hsgp/laplacian.py",
+        "git": "ae0cbbd6b78b82c2e723ab4fdd24fbd65745c298",
+        "bytes": 7892,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/contrib/hsgp/spectral_densities.py",
+        "git": "383a57a6124935d68df6ad49f94027b33f0fab84",
+        "bytes": 7042,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/contrib/module.py",
+        "git": "a73f0f4126eb68b62c5925c12866f743b8841cd6",
+        "bytes": 23660,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/contrib/nested_sampling.py",
+        "git": "de953aa9a9f9aa1228e0559309a4ed13dd8bcaaf",
+        "bytes": 13211,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/contrib/render.py",
+        "git": "95880d1e3a7a9a255cb73f1cfb45ecee55e55bdf",
+        "bytes": 336,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/contrib/stochastic_support/__init__.py",
+        "git": "8b99025b6cda22290b238a4baa60969754c1dbea",
+        "bytes": 235,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/contrib/stochastic_support/dcc.py",
+        "git": "02a68acf3c715aa7ef860042be46f48b3049e7ec",
+        "bytes": 10872,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/contrib/stochastic_support/sdvi.py",
+        "git": "37abbed867f60f5cb78f00067689ff1bf67f004d",
+        "bytes": 5210,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/contrib/tfp/__init__.py",
+        "git": "c3fe18f31e2d39c350647e8056527b2f6aa98eed",
+        "bytes": 363,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/contrib/tfp/distributions.py",
+        "git": "4c3a76009ec762eb9be042e36800e2fe7257d566",
+        "bytes": 11201,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/contrib/tfp/mcmc.py",
+        "git": "416b6806d8ec0cdb33c7a1539aba6005031df523",
+        "bytes": 9742,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/diagnostics.py",
+        "git": "746289f2e3c32c2d9ed8dd90afab8f35d60557b9",
+        "bytes": 12235,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/distributions/__init__.py",
+        "git": "50fe509832571c0ccdad78da180e8f474a924d68",
+        "bytes": 4661,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/distributions/batch_util.py",
+        "git": "de0ad382e552845ed901084a4494e3a54762a490",
+        "bytes": 17417,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/distributions/conjugate.py",
+        "git": "d3d364da9c8de4162e97fbc0cb7f7119e1f912c4",
+        "bytes": 11042,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/distributions/constraints.py",
+        "git": "f8a11e1bb2ff1f44548bccf476c57bd59e3477cf",
+        "bytes": 25995,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/distributions/continuous.py",
+        "git": "50d8312483dd636bf4d62599be1dcec285e47148",
+        "bytes": 120209,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/distributions/copula.py",
+        "git": "383bee2c032d23ed828af9fbae07b5a6996f09dd",
+        "bytes": 4572,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/distributions/directional.py",
+        "git": "70dc6bee662d4b5d0cf9fbfb6aa1d7ec2a475cb7",
+        "bytes": 25894,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/distributions/discrete.py",
+        "git": "356a750a6667f63c022c84d7da46d6b3efbfba02",
+        "bytes": 33567,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/distributions/distribution.py",
+        "git": "3aa6e69a2daa428a523a13e4702aee67599669f9",
+        "bytes": 47769,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/distributions/flows.py",
+        "git": "2980587b4557c41cbfb2f485151b22d0e7f2d8cc",
+        "bytes": 5374,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/distributions/gof.py",
+        "git": "b1f917303614c9f4e3b69eadd276cc8e93b326e7",
+        "bytes": 12933,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/distributions/kl.py",
+        "git": "07e3d64f630b24749c6cd5838da8187430da7b14",
+        "bytes": 10036,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/distributions/mixtures.py",
+        "git": "d8447b35a8606f4cfee066d22256c729cd3f78c0",
+        "bytes": 16934,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/distributions/transforms.py",
+        "git": "4a75ae2ff41a086cc1e2d7495e0bf5f84a623f2b",
+        "bytes": 59193,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/distributions/truncated.py",
+        "git": "5cfa130c1dbd81000cec7936eb3aead49f4f5e94",
+        "bytes": 34801,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/distributions/util.py",
+        "git": "08c9a15a6aac454a5646108e0664e447c6968e7c",
+        "bytes": 26860,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/examples/__init__.py",
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/examples/datasets.py",
+        "git": "0c6563da6ed48a4a18aaee9531f6196006022787",
+        "bytes": 13431,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/handlers.py",
+        "git": "4faa87db2c51fe41909251e079c7055b31987f53",
+        "bytes": 37180,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/infer/__init__.py",
+        "git": "d44eadc201fd0b1ddaf7270c7b7b5b36a14788bf",
+        "bytes": 1333,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/infer/autoguide.py",
+        "git": "85351a0a56fbecef6249aa7f71e77981b3394eae",
+        "bytes": 91972,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/infer/barker.py",
+        "git": "0a1e757b7655aa4d5a4d7f51dcfd17747859b35e",
+        "bytes": 10844,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/infer/elbo.py",
+        "git": "b917dbcaaba94ae85c916c558996a9ab5bd2112c",
+        "bytes": 55234,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/infer/ensemble.py",
+        "git": "d12689c84d708e442fdfb8dbc34ce0cf868d0e1a",
+        "bytes": 31647,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/infer/ensemble_util.py",
+        "git": "a5a3dd569e734434e2ccc0151ceb273ac81c4eb0",
+        "bytes": 1562,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/infer/hmc.py",
+        "git": "8a28dd1f0ffec9e9a684c66e1359803718e276a5",
+        "bytes": 42360,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/infer/hmc_gibbs.py",
+        "git": "88d42125f7766e1bb4e2c5690f1446269ac10047",
+        "bytes": 30904,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/infer/hmc_util.py",
+        "git": "a21e7329e06b36d0766faf53628532aced0b0861",
+        "bytes": 50007,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/infer/initialization.py",
+        "git": "2d694c72f2a0ffa41d446e44d8d5f33d34ee9573",
+        "bytes": 5283,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/infer/inspect.py",
+        "git": "4c197e634e032a2172415a1ace6646d6d4828c27",
+        "bytes": 23186,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/infer/mcmc.py",
+        "git": "af49f0d992964a854578cb87c02b45bb4bc43f70",
+        "bytes": 34182,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/infer/mixed_hmc.py",
+        "git": "2960e02161fc5e576986ab921120750e9c674265",
+        "bytes": 13487,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/infer/reparam.py",
+        "git": "f191100c7c7701c0c9a9fb2967b2642bf0695f6e",
+        "bytes": 15323,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/infer/sa.py",
+        "git": "e2abe0775a160aca3011f7f22f07d0d7bed871cc",
+        "bytes": 15862,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/infer/svi.py",
+        "git": "76cbc9f0e9e00b919b3bda7a77bb71d26e88b2b7",
+        "bytes": 19437,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/infer/util.py",
+        "git": "fe39a87bf389bcff873a255d38d8849f95fed10b",
+        "bytes": 48629,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/nn/__init__.py",
+        "git": "fcc55c4ba8bce963787db36da1e481797b0fbd0d",
+        "bytes": 346,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/nn/auto_reg_nn.py",
+        "git": "727a0580212021a0a385e9abd9b4bf6618f6692e",
+        "bytes": 7067,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/nn/block_neural_arn.py",
+        "git": "1d2e00c7edfea5298f235ad49472343be261531d",
+        "bytes": 8182,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/nn/masked_dense.py",
+        "git": "4c24442eb23d91f652f09b03d26738e5e8c8fb0b",
+        "bytes": 1457,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/ops/__init__.py",
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/ops/indexing.py",
+        "git": "3dfc4efd8ba090540c828b8fb6ed5194474859e8",
+        "bytes": 5446,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/ops/provenance.py",
+        "git": "b410c90bb40dc459fa93bc23a7e133f96d721530",
+        "bytes": 4628,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/ops/pytree.py",
+        "git": "5f90acab1c39d8610b74da0c0a3c20cc1736040b",
+        "bytes": 2592,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/optim.py",
+        "git": "bb25fa8960b4a7d438d9962744d033afc71bbc94",
+        "bytes": 13945,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/patch.py",
+        "git": "b4d22005c15aa6cfc52906fa58f3d8f5f3570fd0",
+        "bytes": 709,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/primitives.py",
+        "git": "157cf069de14fc83abd50ee29a8a308585efd37a",
+        "bytes": 26976,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/util.py",
+        "git": "87f34065ab8abdc94318f977b584583f5e8f2460",
+        "bytes": 28470,
+        "mode": "100644"
+      },
+      {
+        "path": "numpyro/version.py",
+        "git": "e67129cc941186d9da5d63e7cd8ad2d0d751bf45",
+        "bytes": 108,
+        "mode": "100644"
+      }
+    ],
+    "selectedSHA": [
+      {
+        "path": "numpyro/infer/svi.py",
+        "git": "76cbc9f0e9e00b919b3bda7a77bb71d26e88b2b7",
+        "pin": [
+          19437,
+          "3435772cd94853cbdbd76b55ed72d7485be4ca260e9aea45d588d03fdaf34798"
+        ]
+      },
+      {
+        "path": "numpyro/infer/autoguide.py",
+        "git": "85351a0a56fbecef6249aa7f71e77981b3394eae",
+        "pin": [
+          91972,
+          "100816a4ff10a43e5ef7ced0b79eb9d6ba112f7c4fb2d614e49b7c0428d60872"
+        ]
+      },
+      {
+        "path": "numpyro/infer/elbo.py",
+        "git": "b917dbcaaba94ae85c916c558996a9ab5bd2112c",
+        "pin": [
+          55234,
+          "a9edea772acecd0b21bef28382bd553e32a52fa4c2cd7b01772caaad9c054ae2"
+        ]
+      },
+      {
+        "path": "numpyro/optim.py",
+        "git": "bb25fa8960b4a7d438d9962744d033afc71bbc94",
+        "pin": [
+          13945,
+          "754d649e3316695d36e80904def2ccffc91646768193eb89669dbd027d24f332"
+        ]
+      },
+      {
+        "path": "numpyro/distributions/continuous.py",
+        "git": "50d8312483dd636bf4d62599be1dcec285e47148",
+        "pin": [
+          120209,
+          "7a520c3875bc291075f7e2e46bb821020cc3b75b8ba36ae0d5606e8f4b4a5b2e"
+        ]
+      },
+      {
+        "path": "numpyro/version.py",
+        "git": "e67129cc941186d9da5d63e7cd8ad2d0d751bf45",
+        "pin": [
+          108,
+          "28aa33080e7d07f3acb6199f0640704fa4dbb9b84a53b6af2a375b279c615a27"
+        ]
+      }
+    ]
+  },
+  "host": {
+    "python": "3.13.5",
+    "cacheTag": "cpython-313",
+    "system": "Linux",
+    "machine": "x86_64",
+    "glibc": "2.41",
+    "isolatedFlags": [
+      "-I",
+      "-S",
+      "-B"
+    ],
+    "historicalPython": "3.12.3",
+    "historicalNumericParity": false,
+    "selectedWheelBytes": 166363626,
+    "wheels": [
+      {
+        "name": "opt-einsum",
+        "version": "3.4.0",
+        "filename": "opt_einsum-3.4.0-py3-none-any.whl",
+        "bytes": 71932,
+        "sha256": "69bb92469f86a1565195ece4ac0323943e83477171b91d24c35afe028a90d7cd",
+        "url": "https://files.pythonhosted.org/packages/23/cd/066e86230ae37ed0be70aae89aabf03ca8d9f39c8aea0dec8029455b5540/opt_einsum-3.4.0-py3-none-any.whl",
+        "coreMetadataSha256": "9f6791140c5e1be4f1b189365e6312d711a1eaaeb399b5dd6741f7a4bd99d03b",
+        "module": "opt_einsum",
+        "kind": "pure"
+      },
+      {
+        "name": "multipledispatch",
+        "version": "1.0.0",
+        "filename": "multipledispatch-1.0.0-py3-none-any.whl",
+        "bytes": 12818,
+        "sha256": "0c53cd8b077546da4e48869f49b13164bebafd0c2a5afceb6bb6a316e7fb46e4",
+        "url": "https://files.pythonhosted.org/packages/51/c0/00c9809d8b9346eb238a6bbd5f83e846a4ce4503da94a4c08cb7284c325b/multipledispatch-1.0.0-py3-none-any.whl",
+        "coreMetadataSha256": "e2011496013a8de2a26c3ce487cd07ab9e9fb82cd0dffbba475c8f07ccda4358",
+        "module": "multipledispatch",
+        "kind": "pure"
+      },
+      {
+        "name": "tqdm",
+        "version": "4.67.1",
+        "filename": "tqdm-4.67.1-py3-none-any.whl",
+        "bytes": 78540,
+        "sha256": "26445eca388f82e72884e0d580d5464cd801a3ea01e63e5601bdff9ba6a48de2",
+        "url": "https://files.pythonhosted.org/packages/d0/30/dc54f88dd4a2b5dc8a0279bdd7270e735851848b762aeb1c1184ed1f6b14/tqdm-4.67.1-py3-none-any.whl",
+        "coreMetadataSha256": "688a1632df525a198fec52dcfefb1246d31eacee9c035aacac2d7eaf8d8ff669",
+        "module": "tqdm",
+        "kind": "pure"
+      },
+      {
+        "name": "flatbuffers",
+        "version": "25.2.10",
+        "filename": "flatbuffers-25.2.10-py2.py3-none-any.whl",
+        "bytes": 30953,
+        "sha256": "ebba5f4d5ea615af3f7fd70fc310636fbb2bbd1f566ac0a23d98dd412de50051",
+        "url": "https://files.pythonhosted.org/packages/b8/25/155f9f080d5e4bc0082edfda032ea2bc2b8fab3f4d25d46c1e9dd22a1a89/flatbuffers-25.2.10-py2.py3-none-any.whl",
+        "coreMetadataSha256": "304b2ef58070ef87861162bc834c1147791f8689524007875b43e2f566c5ce92",
+        "module": "flatbuffers",
+        "kind": "pure"
+      },
+      {
+        "name": "absl-py",
+        "version": "2.1.0",
+        "filename": "absl_py-2.1.0-py3-none-any.whl",
+        "bytes": 133706,
+        "sha256": "526a04eadab8b4ee719ce68f204172ead1027549089702d99b9059f129ff1308",
+        "url": "https://files.pythonhosted.org/packages/a2/ad/e0d3c824784ff121c03cc031f944bc7e139a8f1870ffd2845cc2dd76f6c4/absl_py-2.1.0-py3-none-any.whl",
+        "coreMetadataSha256": "093a793882e012362fe18edda421f35b9426339ee197eda2f808b3c059674580",
+        "module": "absl",
+        "kind": "pure"
+      },
+      {
+        "name": "numpy",
+        "version": "2.2.6",
+        "filename": "numpy-2.2.6-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "bytes": 16526072,
+        "sha256": "1bc23a79bfabc5d056d106f9befb8d50c31ced2fbc70eedb8155aec74a45798f",
+        "url": "https://files.pythonhosted.org/packages/19/49/4df9123aafa7b539317bf6d342cb6d227e49f7a35b99c287a6109b13dd93/numpy-2.2.6-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "coreMetadataSha256": "22d648f53848429464ca643b40d73b49a920d47876fc77c395d4dca4e834904a",
+        "module": "numpy",
+        "kind": "native"
+      },
+      {
+        "name": "scipy",
+        "version": "1.15.3",
+        "filename": "scipy-1.15.3-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "bytes": 37269716,
+        "sha256": "c9deabd6d547aee2c9a81dee6cc96c6d7e9a9b1953f74850c179f91fdc729cb7",
+        "url": "https://files.pythonhosted.org/packages/b5/09/c5b6734a50ad4882432b6bb7c02baf757f5b2f256041da5df242e2d7e6b6/scipy-1.15.3-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "coreMetadataSha256": "c75caf32b67a13a9fc16aacf993a8bb883b7a69744ffe77cbbd4f3bfbad28f3d",
+        "module": "scipy",
+        "kind": "native"
+      },
+      {
+        "name": "ml-dtypes",
+        "version": "0.5.1",
+        "filename": "ml_dtypes-0.5.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "bytes": 4702722,
+        "sha256": "bf9975bda82a99dc935f2ae4c83846d86df8fd6ba179614acac8e686910851da",
+        "url": "https://files.pythonhosted.org/packages/be/26/adc36e3ea09603d9f6d114894e1c1b7b8e8a9ef6d0b031cc270c6624a37c/ml_dtypes-0.5.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "coreMetadataSha256": "1b593e31d4b6ed262a951f2d8ed331a587f72d4108149b0dd89de1661ab0479c",
+        "module": "ml_dtypes",
+        "kind": "native"
+      },
+      {
+        "name": "jax",
+        "version": "0.5.3",
+        "filename": "jax-0.5.3-py3-none-any.whl",
+        "bytes": 2406371,
+        "sha256": "1483dc237b4f47e41755d69429e8c3c138736716147cd43bb2b99b259d4e3c41",
+        "url": "https://files.pythonhosted.org/packages/86/bb/fdc6513a9aada13fd21e9860e2adee5f6eea2b4f0a145b219288875acb26/jax-0.5.3-py3-none-any.whl",
+        "coreMetadataSha256": "c14350c50eccd39253eea75ecf9158a8067e13e2576c744f6aed6b57fcd283db",
+        "module": "jax",
+        "kind": "pure"
+      },
+      {
+        "name": "jaxlib",
+        "version": "0.5.3",
+        "filename": "jaxlib-0.5.3-cp313-cp313-manylinux2014_x86_64.whl",
+        "bytes": 105130796,
+        "sha256": "bb7593cb7fffcb13963f22fa5229ed960b8fb4ae5ec3b0820048cbd67f1e8e31",
+        "url": "https://files.pythonhosted.org/packages/86/c7/fc0755ebd999c7c66ac4203d99f958d5ffc0a34eb270f57932ca0213bb54/jaxlib-0.5.3-cp313-cp313-manylinux2014_x86_64.whl",
+        "coreMetadataSha256": "a6f499d45bf70d0732073e72b3f94fdf8302e0fa2656a77952256e1a851a5830",
+        "module": "jaxlib",
+        "kind": "native"
+      }
+    ],
+    "wheelLimits": {
+      "entryCount": 20000,
+      "expandedBytes": 1073741824,
+      "memberBytes": 536870912,
+      "metadataBytes": 1048576
+    }
+  },
+  "export": {
+    "callingConvention": 9,
+    "dynamicInput": "uint32[2]",
+    "originalKeyAPI": "PRNGKey(3)",
+    "expectedInputValues": [
+      0,
+      3
+    ],
+    "hostOutputs": 27,
+    "hostElements": 120,
+    "integerElements": 36,
+    "floatElements": 84,
+    "originalUpdates": 10,
+    "comparison": "float32 finite; |a-b| <= 32*2^-23*max(1,abs(a)); integer leaves exact. No historical numerical value.",
+    "sourcePin": [
+      14615,
+      "da1cba972b0f5a807eca479a2e7d1a5d044a86f3a682efe3cf78c6ce945dbadc"
+    ]
+  },
+  "iree": {
+    "sourceRecipe": "iree-jax-vmvx-wasip1",
+    "repository": "https://github.com/iree-org/iree",
+    "commit": "358baa59dcf3a94ae3314e18828f9bc5de56fbf6",
+    "release": "iree-3.16.0rc20261225",
+    "asset": "iree-dist-3.16.0rc20261225-linux-x86_64.tar.xz",
+    "assetBytes": 88799220,
+    "assetSHA256": "c6e6186e37d4f38d9c69a2278ecf6e130270aaa10e20ff6dbce1fd48666ec638",
+    "targetFlags": [
+      "--iree-input-type=stablehlo",
+      "--iree-hal-target-device=local",
+      "--iree-hal-local-target-device-backends=vmvx",
+      "--iree-opt-const-eval=false"
+    ],
+    "scope": "Corrected optional host compile-time JIT disabled; genuine target VMVX, not a full CPython/NumPyro/JAXlib target port. No compiler executable or VMFB included."
+  },
+  "reportedMeasuredEvidence": {
+    "host": "Current controlled stock original SVI reference and genuine dynamic JAX export call, independently checked all27 leaves/120 elements including ten chained RNG/optimizer states. Historical Python differs and old fixture has no numeric baseline.",
+    "target": "Corrected genuine VMVX compile and independent structural ABI check completed; external unsigned encoding for dynamic input and three output tensors, one ref to27 result refs, nested VMVX entry ABI. No target guest execution or formal Site admission is claimed."
+  }
+}
