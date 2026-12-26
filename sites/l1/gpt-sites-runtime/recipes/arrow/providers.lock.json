@@ -1,5 +1,5 @@
 {
-  "schema": "lx.arrow2000.wasi-provider-candidates/v8",
+  "schema": "lx.arrow2000.wasi-provider-candidates/v9",
   "target": "wasm32-wasip1",
   "upstream": {
     "archive": "apache-arrow-20.0.0.tar.gz",
@@ -275,6 +275,18 @@
       "count": 3,
       "measuredExpectedOwners": 29,
       "profile": "core"
+    },
+    {
+      "id": "table-c-stream-core",
+      "count": 3,
+      "measuredExpectedOwners": 0,
+      "profile": "core"
+    },
+    {
+      "id": "table-dataset-scanner",
+      "count": 1,
+      "measuredExpectedOwners": 0,
+      "profile": "dataset"
     }
   ],
   "roles": [
@@ -1285,6 +1297,38 @@
       "sha256": "d601883620487d59672040035897f9542ea79fad9b3c8bd0125daa6e034e5a79",
       "gitBlob": "9667e1590ea16641b962046d16f57c36eed67627",
       "profile": "core"
+    },
+    {
+      "group": "table-c-stream-core",
+      "path": "cpp/src/arrow/c/bridge.cc",
+      "bytes": 95558,
+      "sha256": "ffc039f5ad6c9fe713b1675df4c70b109c51fc46d87e6f487ff265fd94c89953",
+      "gitBlob": "6b30802c78ec1bb56a69cd02b62c39fe24685a21",
+      "profile": "core"
+    },
+    {
+      "group": "table-c-stream-core",
+      "path": "cpp/src/arrow/table.cc",
+      "bytes": 25131,
+      "sha256": "11e9bc83c5ee6201f9b45b8563e75ab660f2eac52b31efebec8bd71e9f6a5ddc",
+      "gitBlob": "5dc5e4c1a9a8c4b95a64493dc0b751ed6744166b",
+      "profile": "core"
+    },
+    {
+      "group": "table-c-stream-core",
+      "path": "cpp/src/arrow/record_batch.cc",
+      "bytes": 30177,
+      "sha256": "ce727007c8c5a03292ffa316a8754cfd9b214f3b3dcf972cd11b1504a9d382d4",
+      "gitBlob": "9622fe8322cca89b18a142fa28fa2bc1701d0d22",
+      "profile": "core"
+    },
+    {
+      "group": "table-dataset-scanner",
+      "path": "cpp/src/arrow/dataset/scanner.cc",
+      "bytes": 48491,
+      "sha256": "fcb4bd499d8e71e85e2dc7a30195bdb047c1c341f42754d3c08266c311d573e6",
+      "gitBlob": "8fa45ac36d218fd28af89c4912692171387772b4",
+      "profile": "dataset"
     }
   ],
   "measuredExpectedOwner": [
@@ -9623,6 +9667,23 @@
       "separateMissingRows": 13,
       "separateMissingCodeIndexRelocations": 193,
       "fullLink": false,
+      "guest": false
+    },
+    "tableRegistrationSourceCandidates": {
+      "scope": "Official source-only role admission; expected owner wires, complete linker closure, native compilation and runtime are not measured for these four roles.",
+      "groups": [
+        "table-c-stream-core",
+        "table-dataset-scanner"
+      ],
+      "roles": [
+        "cpp/src/arrow/c/bridge.cc",
+        "cpp/src/arrow/table.cc",
+        "cpp/src/arrow/record_batch.cc",
+        "cpp/src/arrow/dataset/scanner.cc"
+      ],
+      "compiled": false,
+      "typedOwnerObserved": false,
+      "link": false,
       "guest": false
     }
   },
