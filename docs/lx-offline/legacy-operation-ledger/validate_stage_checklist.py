@@ -156,7 +156,7 @@ ZARR_CURRENT_SITE = json.loads("{\"version\":73,\"deployment\":{\"state\":\"unkn
 ZARR_NEXT = "Preserve the separately verified local result under owner-only authorization, and evaluate integration with the existing Site under a separate approved release/execution scope; no new guest, transfer or formal Site acceptance is implied by this public summary."
 ZARR_SUMMARY_LINE = "- Local semantic summary `science-plus/zarr`: **Local science PASS**; Current local original-case Zarr workflow completed with guest return code 0 and one start; fresh read-only reopening and all 12 expected values agreed, independently verified on the same retained result. No guest replay or formal Site admission."
 def check_v8_local_summary(rows, human):
-    require({r["id"] for r in rows if "local_semantic_summary" in r}=={"science-plus/zarr"},"local semantic summary roster")
+    require({r["id"] for r in rows if "local_semantic_summary" in r}=={"science-plus/zarr","base/jax"},"local semantic summary roster")
     row=next(r for r in rows if r["id"]=="science-plus/zarr")
     require(set(row)==ZARR_ROW_KEYS,"local semantic row exact keys")
     require(exact_evidence(row["local_semantic_summary"], ZARR_LOCAL_SUMMARY),"local semantic summary exact evidence")
@@ -165,13 +165,33 @@ def check_v8_local_summary(rows, human):
     require(exact_evidence(row["gates"]["durable_and_github"]["owner_private_material"],ZARR_OWNER_GATE) and exact_evidence(row["public_evidence"],ZARR_PUBLIC_REFERENCES),"local semantic owner/private unchanged")
     require(exact_evidence(row["current_site"],ZARR_CURRENT_SITE),"local semantic summary not formal Site")
     require(row["next"]==ZARR_NEXT,"local semantic next scope")
-    require([line for line in human.splitlines() if line.startswith("- Local semantic summary `")]==[ZARR_SUMMARY_LINE],"human local semantic summary contradiction")
+    require([line for line in human.splitlines() if line.startswith("- Local semantic summary `")]==[JAX_SUMMARY_LINE,ZARR_SUMMARY_LINE],"human local semantic summary contradiction")
+# v9 adds only the independently checked path-free JAX summary.
+JAX_ROW_KEYS = set(json.loads("[\"id\",\"profile\",\"case\",\"legacy_fixture\",\"legacy_terminal\",\"selected_legacy_distribution_versions\",\"gates\",\"historical_formal\",\"public_evidence\",\"next\",\"current_site\",\"attempt_history\",\"local_semantic_summary\"]"))
+JAX_LOCAL_SUMMARY = json.loads("{\"classification\":\"local_semantic_science_pass\",\"input\":[1,2],\"expected\":[2,4],\"observed\":[2,4],\"shape\":\"2xf32\",\"guest_return_code\":0,\"guest_start_count\":1,\"same_result_independent\":true,\"guest_replay\":false,\"full_target_python_port\":false,\"formal_site\":false,\"scope\":\"Current local original-case CPU JIT gradient of the sum of squares, exported from JAX and executed in an adapted genuine IREE WASIp1/VMVX local-sync single-thread runtime, returned a 2xf32 vector [2,4] for the fixed input [1,2]. One successful guest start and return code 0; independent review of the same retained result verified shape and values. No full target CPython JAX/JAXlib port, guest replay, or formal Site admission.\"}")
+JAX_LOCAL_GATES = json.loads("{\"original_material\":{\"state\":\"reported_verified_scoped\",\"scope\":\"The selected exported original-case executable and adapted genuine CPU runtime were independently checked for the bounded local execution; not full original Python package closure or owner-library save.\"},\"migration_link\":{\"state\":\"reported_verified_scoped\",\"scope\":\"A genuine IREE WASIp1/VMVX single-thread runtime was linked and used for the fixed local case; narrow stdin and no-custom-pool adaptations preserve the actual stock direct allocator path. This is not a full CPython JAX/JAXlib target package port.\"},\"local_original\":{\"state\":\"reported_verified_scoped\",\"scope\":\"The fixed original CPU JIT gradient of the sum of squares at [1,2] returned the expected [2,4] in one successful local guest. Earlier failed attempts are not counted as successful.\"},\"independent_result\":{\"state\":\"reported_verified_scoped\",\"scope\":\"An independent reviewer checked the same retained successful local result, confirming exact input and output shape/values and successful terminal without replay. No hosted result is implied.\"}}")
+JAX_PUBLIC_GATE = json.loads("{\"state\":\"reported_scoped\",\"scope\":\"Path-free owner-reported local science summary only; no private runtime, receipt, raw code, identifier or binary is published.\"}")
+JAX_OWNER_GATE = json.loads("{\"state\":\"unknown\",\"scope\":\"No independent owner runtime artifact custody established in this checklist snapshot.\"}")
+JAX_PUBLIC_REFERENCES = json.loads("{\"offline\":[],\"github_ci\":[],\"historical_catalog\":[],\"additional_public_reference\":null}")
+JAX_ATTEMPTS = json.loads("[{\"state\":\"measured_failed\",\"scope\":\"Earlier local attempt failed because the runtime had file input support compiled out, before reading the bytecode input.\"},{\"state\":\"measured_failed\",\"scope\":\"A later genuine local attempt read the module input but failed because the single-thread JavaScript proactor did not support notifications during local-sync device creation.\"}]")
+JAX_NEXT = "Preserve the independently verified local result under separate owner-only scope. Full target CPython JAX/JAXlib package support and existing Site integration require separate work and acceptance; no new guest or formal Site admission is implied."
+JAX_SUMMARY_LINE = "- Local semantic summary `base/jax`: **Local science PASS**; Current local original-case CPU JIT gradient of the sum of squares, exported from JAX and executed in an adapted genuine IREE WASIp1/VMVX local-sync single-thread runtime, returned a 2xf32 vector [2,4] for the fixed input [1,2]. One successful guest start and return code 0; independent review of the same retained result verified shape and values. No full target CPython JAX/JAXlib port, guest replay, or formal Site admission."
+def check_v9_jax(rows):
+    row=next(r for r in rows if r["id"]=="base/jax")
+    require(set(row)==JAX_ROW_KEYS,"JAX row exact keys")
+    require(exact_evidence(row["local_semantic_summary"],JAX_LOCAL_SUMMARY),"JAX exact local science evidence")
+    require(all(exact_evidence(row["gates"][k], e) for k,e in JAX_LOCAL_GATES.items()),"JAX scoped local gates")
+    require(exact_evidence(row["gates"]["durable_and_github"]["public_evidence"],JAX_PUBLIC_GATE),"JAX public scope")
+    require(exact_evidence(row["gates"]["durable_and_github"]["owner_private_material"],JAX_OWNER_GATE) and exact_evidence(row["public_evidence"],JAX_PUBLIC_REFERENCES),"JAX owner/private unchanged")
+    require(exact_evidence(row["current_site"],ZARR_CURRENT_SITE),"JAX not formal Site")
+    require(exact_evidence(row["attempt_history"],JAX_ATTEMPTS),"JAX earlier failures preserved")
+    require(row["next"]==JAX_NEXT,"JAX next scope")
 def validate(ledger, previous, doc, human):
     require(previous.get("schema") == "lx.original38.stage-checklist/v1", "previous schema")
     require(doc.get("schema") == "lx.original38.stage-checklist/v2", "current schema")
-    require(type(doc.get("snapshot_version")) is int and doc["snapshot_version"]==8, "snapshot version")
-    require(doc.get("snapshot_parent_commit")=="19760e9a0c9f5eac65f135827bc87ca7d7a17b06", "snapshot parent")
-    require(doc.get("as_of")=="2026-12-26T13:05:00+09:00" and doc.get("scope")=="Status by fixed original scientific case, not package count, catalog count, or average of intermediate gates. Public references and path-free owner-reported results only; no private runtime binary/IDs or raw records. Updated local-first; new guest or deployment still requires its own authorization. Prior snapshot v6 preserved v5 distinctions between same-attempt local assertion/scientific/semantic evidence and previously archived or owner-index-reported local evidence, adds three independently joined prior local evidence cases, and separates the Zarr historical Linux submitted-source identity, archived Wasm numeric/directory evidence, current material custody and unmeasured compile/guest gates. All formal Site admission gates remain unchanged; a local PASS alone never admits a formal case. Prior unsuccessful guest and preflight/observer stages remain distinct. No raw owner identifiers are published. Snapshot v8 preserves the prior public source/compile-only and retained mathematical evidence and adds one approved path-free local Zarr science summary. Historical source identity and formal Site admission remain separate; no owner-private raw files, trace, runtime identifiers or code are published.","snapshot V8 exact date/scope")
+    require(type(doc.get("snapshot_version")) is int and doc["snapshot_version"]==9, "snapshot version")
+    require(doc.get("snapshot_parent_commit")=="d9e70f9709b6ae254c359ea95b88f7be27e57b6f", "snapshot parent")
+    require(doc.get("as_of")=="2026-12-26T18:37:00+09:00" and doc.get("scope")=="Status by fixed original scientific case, not package count, catalog count, or average of intermediate gates. Public references and path-free owner-reported results only; no private runtime binary/IDs or raw records. Updated local-first; new guest or deployment still requires its own authorization. Prior snapshot v6 preserved v5 distinctions between same-attempt local assertion/scientific/semantic evidence and previously archived or owner-index-reported local evidence, adds three independently joined prior local evidence cases, and separates the Zarr historical Linux submitted-source identity, archived Wasm numeric/directory evidence, current material custody and unmeasured compile/guest gates. All formal Site admission gates remain unchanged; a local PASS alone never admits a formal case. Prior unsuccessful guest and preflight/observer stages remain distinct. No raw owner identifiers are published. Snapshot v8 preserves the prior public source/compile-only and retained mathematical evidence and adds one approved path-free local Zarr science summary. Historical source identity and formal Site admission remain separate; no owner-private raw files, trace, runtime identifiers or code are published. Snapshot v9 adds a path-free, independently checked same-attempt JAX original-case local scientific summary; full target Python package support, owner-library preservation and formal Site admission remain separate.","snapshot V9 exact date/scope")
     require(doc["active_site_version"] == 73 and type(doc["active_site_version"]) is int, "active version")
     require(doc["states"] == previous["states"], "state vocabulary changed")
     states = set(doc["states"])
@@ -199,6 +219,7 @@ def validate(ledger, previous, doc, human):
     historical_linux_line=check_historical_linux(next(r for r in rows if r["id"]=="science-plus/zarr"))
     check_v7_evidence(rows, human)
     check_v8_local_summary(rows, human)
+    check_v9_jax(rows)
     historical=set();admitted=[];deployed=[];blocked=[]
     for r,cells in zip(rows,human_rows):
         ident=r["id"];src=old[ident];pr=prior[ident]
@@ -261,7 +282,7 @@ def validate(ledger, previous, doc, human):
     current=[line for line in lines if line.startswith("- Current v73 admitted formal PASS: ")]
     require(len(historic)==1 and historic[0].startswith("- Historical owner-reported formal PASS: **4/38 (10.53%)**;"),"human historical summary")
     require(len(current)==1 and current[0].startswith("- Current v73 admitted formal PASS: **"+str(len(admitted))+"/38**."),"human current summary")
-    require("# LX original 38-case stage checklist (v8)" in lines, "human snapshot heading")
+    require("# LX original 38-case stage checklist (v9)" in lines, "human snapshot heading")
     require([line for line in lines if line.startswith("- Local evidence `")]==local_lines, "human local evidence contradiction")
     require([line for line in lines if line.startswith("- Historical Linux reference `")]==[historical_linux_line], "human historical Linux evidence contradiction")
     encoded=json.dumps(doc,ensure_ascii=False)

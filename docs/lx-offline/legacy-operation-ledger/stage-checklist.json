@@ -1,6 +1,6 @@
 {
   "schema": "lx.original38.stage-checklist/v2",
-  "as_of": "2026-12-26T13:05:00+09:00",
+  "as_of": "2026-12-26T18:37:00+09:00",
   "baseline": {
     "repository": "Unjuno/Lx",
     "ref": "42bc5ba3fb71dd3eb2e2d8478f3bcc4c7a9459fc",
@@ -10,7 +10,7 @@
     "legacy_commit": "eb36f74e482edd41fbb5911754a28160037a12a3",
     "checklist_parent_commit": "35c129663780f0fc5651c833df0fa5f65f554082"
   },
-  "scope": "Status by fixed original scientific case, not package count, catalog count, or average of intermediate gates. Public references and path-free owner-reported results only; no private runtime binary/IDs or raw records. Updated local-first; new guest or deployment still requires its own authorization. Prior snapshot v6 preserved v5 distinctions between same-attempt local assertion/scientific/semantic evidence and previously archived or owner-index-reported local evidence, adds three independently joined prior local evidence cases, and separates the Zarr historical Linux submitted-source identity, archived Wasm numeric/directory evidence, current material custody and unmeasured compile/guest gates. All formal Site admission gates remain unchanged; a local PASS alone never admits a formal case. Prior unsuccessful guest and preflight/observer stages remain distinct. No raw owner identifiers are published. Snapshot v8 preserves the prior public source/compile-only and retained mathematical evidence and adds one approved path-free local Zarr science summary. Historical source identity and formal Site admission remain separate; no owner-private raw files, trace, runtime identifiers or code are published.",
+  "scope": "Status by fixed original scientific case, not package count, catalog count, or average of intermediate gates. Public references and path-free owner-reported results only; no private runtime binary/IDs or raw records. Updated local-first; new guest or deployment still requires its own authorization. Prior snapshot v6 preserved v5 distinctions between same-attempt local assertion/scientific/semantic evidence and previously archived or owner-index-reported local evidence, adds three independently joined prior local evidence cases, and separates the Zarr historical Linux submitted-source identity, archived Wasm numeric/directory evidence, current material custody and unmeasured compile/guest gates. All formal Site admission gates remain unchanged; a local PASS alone never admits a formal case. Prior unsuccessful guest and preflight/observer stages remain distinct. No raw owner identifiers are published. Snapshot v8 preserves the prior public source/compile-only and retained mathematical evidence and adds one approved path-free local Zarr science summary. Historical source identity and formal Site admission remain separate; no owner-private raw files, trace, runtime identifiers or code are published. Snapshot v9 adds a path-free, independently checked same-attempt JAX original-case local scientific summary; full target Python package support, owner-library preservation and formal Site admission remain separate.",
   "states": {
     "verified_reference": "Exact recorded immutable public reference, not live execution.",
     "verified_scoped": "Measured public scope only; not universal API or formal Site.",
@@ -717,25 +717,25 @@
           "scope": "Pinned original Linux fixture and reported legacy successful terminal exist; this is not current dependency acquisition or migration."
         },
         "original_material": {
-          "state": "unknown",
-          "scope": "Exact new target source/runtime closure not established."
+          "state": "reported_verified_scoped",
+          "scope": "The selected exported original-case executable and adapted genuine CPU runtime were independently checked for the bounded local execution; not full original Python package closure or owner-library save."
         },
         "migration_link": {
-          "state": "unknown",
-          "scope": "No matching target link/runtime execution established."
+          "state": "reported_verified_scoped",
+          "scope": "A genuine IREE WASIp1/VMVX single-thread runtime was linked and used for the fixed local case; narrow stdin and no-custom-pool adaptations preserve the actual stock direct allocator path. This is not a full CPython JAX/JAXlib target package port."
         },
         "local_original": {
-          "state": "unknown",
-          "scope": "No qualifying local original WASI result in current pinned ledger."
+          "state": "reported_verified_scoped",
+          "scope": "The fixed original CPU JIT gradient of the sum of squares at [1,2] returned the expected [2,4] in one successful local guest. Earlier failed attempts are not counted as successful."
         },
         "independent_result": {
-          "state": "unknown",
-          "scope": "Original local result and independent oracle/retrieval unverified in pinned ledger."
+          "state": "reported_verified_scoped",
+          "scope": "An independent reviewer checked the same retained successful local result, confirming exact input and output shape/values and successful terminal without replay. No hosted result is implied."
         },
         "durable_and_github": {
           "public_evidence": {
-            "state": "unknown",
-            "scope": "No specific admitted public migration evidence in this checklist snapshot."
+            "state": "reported_scoped",
+            "scope": "Path-free owner-reported local science summary only; no private runtime, receipt, raw code, identifier or binary is published."
           },
           "owner_private_material": {
             "state": "unknown",
@@ -758,7 +758,7 @@
         "historical_catalog": [],
         "additional_public_reference": null
       },
-      "next": "Acquire the exact legacy source/runtime dependencies, prove supported CPU/WASI execution, then reproduce the fixed original array/algorithm and oracle.",
+      "next": "Preserve the independently verified local result under separate owner-only scope. Full target CPython JAX/JAXlib package support and existing Site integration require separate work and acceptance; no new guest or formal Site admission is implied.",
       "current_site": {
         "version": 73,
         "deployment": {
@@ -776,6 +776,39 @@
           "scope": "No current v73 independently retrieved immutable same-ID result established; no dispatch or inferred identifier.",
           "same_id_verified": null
         }
+      },
+      "attempt_history": [
+        {
+          "state": "measured_failed",
+          "scope": "Earlier local attempt failed because the runtime had file input support compiled out, before reading the bytecode input."
+        },
+        {
+          "state": "measured_failed",
+          "scope": "A later genuine local attempt read the module input but failed because the single-thread JavaScript proactor did not support notifications during local-sync device creation."
+        }
+      ],
+      "local_semantic_summary": {
+        "classification": "local_semantic_science_pass",
+        "input": [
+          1,
+          2
+        ],
+        "expected": [
+          2,
+          4
+        ],
+        "observed": [
+          2,
+          4
+        ],
+        "shape": "2xf32",
+        "guest_return_code": 0,
+        "guest_start_count": 1,
+        "same_result_independent": true,
+        "guest_replay": false,
+        "full_target_python_port": false,
+        "formal_site": false,
+        "scope": "Current local original-case CPU JIT gradient of the sum of squares, exported from JAX and executed in an adapted genuine IREE WASIp1/VMVX local-sync single-thread runtime, returned a 2xf32 vector [2,4] for the fixed input [1,2]. One successful guest start and return code 0; independent review of the same retained result verified shape and values. No full target CPython JAX/JAXlib port, guest replay, or formal Site admission."
       }
     },
     {
@@ -4239,6 +4272,6 @@
     "state": "reported_verified_scoped",
     "scope": "Existing owner-only Site release succeeded; no new external/group/editor access. Four immutable assets, 46 unique chunks, 182,379,833 bytes, native finish identities exact. Independent official local helper archive: 110 files/9 directories, 109 exact leaves; hosting semantic normalization only. Provider-reported archive digest differs from local expanded TAR, body equivalence unknown. All 23 capability keys preserved; 22 values exact and expected runtime_build sole changed value. No actual browser-delivered bytes or guest execution established."
   },
-  "snapshot_version": 8,
-  "snapshot_parent_commit": "19760e9a0c9f5eac65f135827bc87ca7d7a17b06"
+  "snapshot_version": 9,
+  "snapshot_parent_commit": "d9e70f9709b6ae254c359ea95b88f7be27e57b6f"
 }
