@@ -1,0 +1,647 @@
+{
+  "schema": "lx.pyscf-stock-f12-public-preflight/v1",
+  "upstreams": {
+    "pyscf/pyscf": {
+      "version": "2.8.0",
+      "commit": "acfb757507f6697074cba1999da5376965d3f2d2",
+      "tree": "1a6e2c7f3b0682b0a2020c26466865ba9148bcbe"
+    },
+    "sunqm/libcint": {
+      "version": "6.1.1",
+      "commit": "f2331dfb3f95696d07b176fc285d9adcb6490956",
+      "tree": "ec4bf64e38895847f4c739bad18f2659862f5631"
+    }
+  },
+  "sources": [
+    {
+      "repository": "pyscf/pyscf",
+      "path": "LICENSE",
+      "kind": "notice",
+      "size": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "git": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+    },
+    {
+      "repository": "pyscf/pyscf",
+      "path": "NOTICE",
+      "kind": "notice",
+      "size": 3650,
+      "sha256": "dfd8ef407ddc19bc3736e0750076144280fe5730e03995c50c53021a696edff7",
+      "git": "a29c2d4122176d999c22a4419300b3ffcaaf2a4a"
+    },
+    {
+      "repository": "pyscf/pyscf",
+      "path": "pyscf/lib/config.h.in",
+      "kind": "template",
+      "size": 162,
+      "sha256": "8e82a5e0359924b0dbe2e3107f15d190f4c7908704295d3292bee031b55afbc7",
+      "git": "5e8e0eed21b9d85373fc3b97da367f0237864379"
+    },
+    {
+      "repository": "pyscf/pyscf",
+      "path": "pyscf/lib/gto/fill_int2c.c",
+      "kind": "source",
+      "size": 7798,
+      "sha256": "728be43221494cd93d9006cc2f921df2f2f1121502f4ef3b0ee6ad70d242b0a2",
+      "git": "137fe8c15ab4dff5bf15fbd6479fea1b5a462292"
+    },
+    {
+      "repository": "pyscf/pyscf",
+      "path": "pyscf/lib/gto/fill_int2e.c",
+      "kind": "source",
+      "size": 24556,
+      "sha256": "51310def0818af0ebbbf1440279a9130af5b72a877f296bd9e37f9464a2ac35b",
+      "git": "ce95bb51352f94077e48c0f5068ae020164fc03b"
+    },
+    {
+      "repository": "pyscf/pyscf",
+      "path": "pyscf/lib/gto/gto.h",
+      "kind": "header",
+      "size": 851,
+      "sha256": "413ac6b4a5d175fcd72088374c076aa657f8ade64a947e49b328b936b4a2d8a3",
+      "git": "5e5617e656f0b03f7e94e19389fcb517081a324e"
+    },
+    {
+      "repository": "pyscf/pyscf",
+      "path": "pyscf/lib/np_helper/np_helper.c",
+      "kind": "source",
+      "size": 4095,
+      "sha256": "2c875766b8b721287ef8e210cae6ca94bcea2ea101930a7a31f1aeb80a656dea",
+      "git": "d6c6b96848cae41601bd583ce811fb9ae4b195c9"
+    },
+    {
+      "repository": "pyscf/pyscf",
+      "path": "pyscf/lib/np_helper/np_helper.h",
+      "kind": "priorPublicHeaderReuse",
+      "size": 4412,
+      "sha256": "815fbcf4dea43a624361a19ed4b051be4ab6b93204a398962eb56f248797c30c",
+      "git": "5c7f834399698c8a7d2e6f0b06cdcc646e15655d"
+    },
+    {
+      "repository": "pyscf/pyscf",
+      "path": "pyscf/lib/np_helper/npdot.c",
+      "kind": "source",
+      "size": 8172,
+      "sha256": "d8274a28176611f66ec821106c1052e555ac898a59f49b7591379ddee3939c4a",
+      "git": "0ae03987d5678439f51da815f5bbdf3b697768f8"
+    },
+    {
+      "repository": "pyscf/pyscf",
+      "path": "pyscf/lib/np_helper/omp_reduce.c",
+      "kind": "source",
+      "size": 5047,
+      "sha256": "a13533b0a744db98c2f7763b4b7e9a3dae79097af3ca2be026716f1622b921e8",
+      "git": "c59620a1edf7367cf5b64ace02cc42527bd6f37f"
+    },
+    {
+      "repository": "pyscf/pyscf",
+      "path": "pyscf/lib/np_helper/pack_tril.c",
+      "kind": "source",
+      "size": 7709,
+      "sha256": "40041d3883e98164ab3740f6cf15f684c401385e50aebff2fedd7024d421aa08",
+      "git": "0859c44305505a1fb3b2c3a335ee820756968e68"
+    },
+    {
+      "repository": "pyscf/pyscf",
+      "path": "pyscf/lib/np_helper/transpose.c",
+      "kind": "source",
+      "size": 4398,
+      "sha256": "228c9abda86b7218f3a904abe7cb7776db5825a687f7fca1079266ff568e69d5",
+      "git": "cb4ba042d5d8d1081826f9a4cbb3ca115bfe22d2"
+    },
+    {
+      "repository": "pyscf/pyscf",
+      "path": "pyscf/lib/vhf/cvhf.h",
+      "kind": "header",
+      "size": 806,
+      "sha256": "7a37668f61b64376fff9d1c34abadefb024e718c3545e94b6963f7e12903bb78",
+      "git": "53623bc18c9aaa2144a5b2c4898833e8c7d7f7ee"
+    },
+    {
+      "repository": "pyscf/pyscf",
+      "path": "pyscf/lib/vhf/fblas.h",
+      "kind": "header",
+      "size": 4347,
+      "sha256": "c69d72654c37114d74e925060b213a6771b50ad0a729a9782af1ca72d6d40747",
+      "git": "9be91ca986f77cdb3563603f097ee0bc6f218d14"
+    },
+    {
+      "repository": "pyscf/pyscf",
+      "path": "pyscf/lib/vhf/fill_nr_s8.c",
+      "kind": "source",
+      "size": 5153,
+      "sha256": "35515812f15c75e967b16099d30fcabbed3a5e4c7ed47e63c9420d84e0532873",
+      "git": "4a8b1747e62024155b97843a47683cb73010a8dc"
+    },
+    {
+      "repository": "pyscf/pyscf",
+      "path": "pyscf/lib/vhf/nr_direct.h",
+      "kind": "header",
+      "size": 3511,
+      "sha256": "df7f96a170594e1d180a44cf2f0b1b5d1b00bbadd01e3ef288c23ecc15149a8f",
+      "git": "4cce49d0c0f3e8a8631f3585796c33bca650c7ce"
+    },
+    {
+      "repository": "pyscf/pyscf",
+      "path": "pyscf/lib/vhf/nr_incore.c",
+      "kind": "source",
+      "size": 29999,
+      "sha256": "e62c78128793ba024d77d1ded99ba65d4b2f0b64a176ba74a756b81a1a7f91c7",
+      "git": "b3472f0262cb2fa76a67eaa952e1416846f3f39d"
+    },
+    {
+      "repository": "pyscf/pyscf",
+      "path": "pyscf/lib/vhf/optimizer.c",
+      "kind": "source",
+      "size": 19014,
+      "sha256": "bc2c1890058633ab06efe4f421e740562fe7a668dae6d6e0d42e7da7a7a4200b",
+      "git": "63f384c001021aaea2bfeba56711057c85eae83a"
+    },
+    {
+      "repository": "pyscf/pyscf",
+      "path": "pyscf/lib/vhf/optimizer.h",
+      "kind": "header",
+      "size": 3532,
+      "sha256": "00dad3aa1db54f528836db4a12e7fbcaa2a8666306ca8bce3f85a770c6e2b26e",
+      "git": "310a21a73aae0ff0f0f6e5868c551fcb4ab48714"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "include/cint.h.in",
+      "kind": "template",
+      "size": 9369,
+      "sha256": "d005fb3622a46024cd8d13cd1acdf69f3945b5efaa8e1d0637980cce5eec41f9",
+      "git": "fd9cf74b0ad23dcb92f0b2c98a15e854597f4405"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "LICENSE",
+      "kind": "notice",
+      "size": 1289,
+      "sha256": "82ac1f5ece755cf995543c0901320f43d60f1970420bdfe1aae4dd42b3c73112",
+      "git": "040785926648ad892084081efe3ecb1495dcd782"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/autocode/intor1.c",
+      "kind": "source",
+      "size": 144638,
+      "sha256": "2e98ab6cb3d2cb0e8a9412058b2328ee3b780e6c014aafae4097ac30db015932",
+      "git": "b1ed08b23a9d47936547a5808dc3f1dc9d2e02c6"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/c2f.h",
+      "kind": "header",
+      "size": 2770,
+      "sha256": "df048c0904787599b4f1d6de5442c14311790d9facc40713c64c95cff607cb30",
+      "git": "29536898f15f21a52f52c3cb61213a812d5ac9ad"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/cart2sph.c",
+      "kind": "source",
+      "size": 710358,
+      "sha256": "40034d07e9f394834250da054ccfc39accd8c9e97288dd20cdfe6e34d49e8491",
+      "git": "9aa5ad1285ecdf4238c12e871fbcae2bb687fafb"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/cart2sph.h",
+      "kind": "header",
+      "size": 4244,
+      "sha256": "4a58f077b74081d205d33681f57c429ea2aba001e416672434c6764bb1986626",
+      "git": "707a1a637768d1fd39acc8051e5f7e2872287fe5"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/cint_bas.c",
+      "kind": "source",
+      "size": 4263,
+      "sha256": "d68ca42a3c84eb5158fdb566fe10495483426283d3871a93979ab01aabbeb2bd",
+      "git": "61d8b8fb385c56ee46d916be0b12046c71e01c32"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/cint_bas.h",
+      "kind": "header",
+      "size": 1163,
+      "sha256": "75eac23bc47a90ddf737f9b51dfa5af62432a48862fe775708a9617ad735c63a",
+      "git": "ac9eac56c62dee9c3832503ed561db49285cc654"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/cint1e.c",
+      "kind": "source",
+      "size": 15548,
+      "sha256": "d6d4fc3c987010feeab8519c11b0281368b0d5c603259dd90f8e573c71507b5b",
+      "git": "fbdfb7bae8d08074b9e922ccca86d110830bfd8e"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/cint1e.h",
+      "kind": "header",
+      "size": 1326,
+      "sha256": "445ab8deb7339108610d766e3398697352dd36eec3a4ce8f14da65c0d8bf628c",
+      "git": "c374766e5a5570b9ff04a25e0ab5caf05c5fb6f7"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/cint2e_f12.c",
+      "kind": "source",
+      "size": 8471,
+      "sha256": "49cd9633fdf1040c1c5ded1229d759032cedba4481b1aaa7fc48145ba8ccfac5",
+      "git": "1ded897367c9f0f79e81fef05f375295db67aae4"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/cint2e.c",
+      "kind": "source",
+      "size": 54412,
+      "sha256": "0757bf312d6574f6a2b925b8f9e5bf818b81ef4e8316f52c77426654bee82529",
+      "git": "33bb5ff52a0dcb1db9b42b1d13c43fbee1b185bd"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/cint2e.h",
+      "kind": "header",
+      "size": 1253,
+      "sha256": "20d9b44eba64da4f117c091617da56bfa01031be2b1ec5adbed2e54b3fb37a14",
+      "git": "ec026299b84a4ec60a3a81626cdc71a7f61299dc"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/config.h.in",
+      "kind": "template",
+      "size": 691,
+      "sha256": "2e66535be09f7be1b6d4f1cae505c3481aa83e00733ce2a0bcc5739fbc1fc3a2",
+      "git": "02e84f704b05a8dcafb8705900d316c1a4726a52"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/eigh.c",
+      "kind": "source",
+      "size": 46562,
+      "sha256": "8e04d0ccdf735518e6e045632238680ab9e36936c5d1d475ac14b192d6a3d1a3",
+      "git": "8cbfe6d9d922ef2db279bf3d46a5fe217f0ea539"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/fblas.c",
+      "kind": "source",
+      "size": 5756,
+      "sha256": "1f295e46a6e4349cecc2e3a9cdfe941968b41adf12186c57b44488481d815ec5",
+      "git": "75cb4a30c4850e179b992e1b6711b5ad7d58c945"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/fblas.h",
+      "kind": "header",
+      "size": 1033,
+      "sha256": "418dff7e41e425468b490aa1abbd11632f42f1f8551634e273febec32bbd4c69",
+      "git": "24541914f23539f4831ee81c1a15ae9e9de0b708"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/find_roots.c",
+      "kind": "source",
+      "size": 10387,
+      "sha256": "ffa16838521c25356c4362b9dda0b17b09ec07be685647a5622eca9583f48d96",
+      "git": "9db13577b5d9898048659eff4c113ccd50574d9c"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/fmt.c",
+      "kind": "source",
+      "size": 15474,
+      "sha256": "dd896ea8d129bcdc415175d8425ae2eef6a8b11124b3031b791dd79f77768c6c",
+      "git": "0ce47dcdcf3de8e36315a6ec31645e89c26bcf37"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/g1e_grids.c",
+      "kind": "source",
+      "size": 19714,
+      "sha256": "09edd25ca85d20949eec4968e7375d62089cd6ae8c94141c0d00f8f6d8eabb1f",
+      "git": "8721c78946af3386036fe25f31f8a2494c80ddcc"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/g1e_grids.h",
+      "kind": "header",
+      "size": 1528,
+      "sha256": "ff2ba66d21f16f96d77283e4c6d18d87aa4e02d83100d5381f67ec3327d80d52",
+      "git": "1ed4c4866994dabc5bf9de90fd845dfd2b521ec8"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/g1e.c",
+      "kind": "source",
+      "size": 18974,
+      "sha256": "0bfbd1c216b9941f11c8ed032fa2771ea84210265b42bf312341429147359703",
+      "git": "112b783abc10eec80c96be75b433d8c1fca3f3e4"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/g1e.h",
+      "kind": "header",
+      "size": 2749,
+      "sha256": "b63bc78e6ac277ee1f652eaf2996f040a6ed63c1e1f8e9dae941a75cb603f443",
+      "git": "fcd3f179c8dc7a581c19839bc3fea9c02b1501b1"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/g2c2e.c",
+      "kind": "source",
+      "size": 3569,
+      "sha256": "d3d66d473fc9a05e853d827aadb620af25c132a921d9f003104a0b78bbdb7d55",
+      "git": "1ba07f51fb749d2d2fde7cdb58283c881d04d225"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/g2e_f12.c",
+      "kind": "source",
+      "size": 12139,
+      "sha256": "28b1b100d1e9cfeed19e9ecd7e4fc5a0f5d279af08567c7ccdcddc2a08452245",
+      "git": "fcc892f53485614750f08a6221c2ba8a310cc413"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/g2e.c",
+      "kind": "source",
+      "size": 176903,
+      "sha256": "e130fb2c39f2bca1a8059c2474c667ddd9dffcd943c9a12675e86656031a60e2",
+      "git": "fce2c18610cad44ab6ad2b7eef1431e443ea1bf7"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/g2e.h",
+      "kind": "header",
+      "size": 5025,
+      "sha256": "fd479ef3138126a055c78322908dd83fa88ac956860755ed248c246c09ab9534",
+      "git": "49ae622017db7abda2c0e99682193bfe4c06123a"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/g3c1e.c",
+      "kind": "source",
+      "size": 15935,
+      "sha256": "76e2f7950bf22112f3d62d77825b6a078515bf509ec5545b092dcfc8793bdb0a",
+      "git": "6ab5eefb81d665173059c3c5429f104302199d6d"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/g3c1e.h",
+      "kind": "header",
+      "size": 2422,
+      "sha256": "6b1eeaf2548bdbbed4e7dbfe812108353336af566b615a99e7b6ea9c42b90a67",
+      "git": "8c58cfeeccfcf6e1891612307dd39154ca384968"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/g3c2e.c",
+      "kind": "source",
+      "size": 4537,
+      "sha256": "a0502656e8a8cdfd5944bc9bb9b089bdb37ce6cfe60de30de3dc0634a55ee2d1",
+      "git": "57473fdc38bba2e21be361f8470f9d376877dc03"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/misc.h",
+      "kind": "header",
+      "size": 3316,
+      "sha256": "f98d88d9d821e4db7e58c9ee442c2f0c57877eb9adbd1d3b50e29aab4f8e8522",
+      "git": "0cc80395cd41762e82050e4e7b7ddac4ba069bd3"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/optimizer.c",
+      "kind": "source",
+      "size": 18651,
+      "sha256": "4a74b26d74238ad622fe5daf49e7c06428987566cdc3a061cb5c2391268289f5",
+      "git": "3baf843a406c0d95073075ea932a241eaaa7c023"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/optimizer.h",
+      "kind": "header",
+      "size": 3582,
+      "sha256": "81afab26eb67313fdc18e80b1df1c3cf08dc21606422d93ca17c01ec0e499d1d",
+      "git": "495dae4de8a683b0814b1fae463b5b2e5f4756fb"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/roots_for_x0.dat",
+      "kind": "includeData",
+      "size": 75385,
+      "sha256": "5f014589d4350666ab08a428fcc45fa49cfa0eadf7143abec43704f4d15134dc",
+      "git": "98c10bedab2c76e79ec583bc19a04499c4eabc50"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/roots_xw.dat",
+      "kind": "coefficient-data",
+      "size": 99882018,
+      "sha256": "72cdca08395ea38bca0b38ab2eb10b6082c17bbfe804f92854d54b0c1bfd2875",
+      "git": "ef83b962878ea22c67cba61e493ec0ffb08eadd2"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/rys_roots.c",
+      "kind": "source",
+      "size": 109483,
+      "sha256": "470a46dfbefaec6b4894b51cc3c08f5b0d2315b7e8b4a2aceda72a509a31181d",
+      "git": "45cf7c8c3ab64c152cc8e5ae635597f96dd0ffbb"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/rys_roots.h",
+      "kind": "header",
+      "size": 2435,
+      "sha256": "a42ab62dec73780ee60bbd15891436f0bf0a6a566f05743a9853ca317044e6d9",
+      "git": "76a3b33ca00feb18d118c6e229b12e2a14e7411f"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/rys_wheeler.c",
+      "kind": "source",
+      "size": 250826,
+      "sha256": "d8e162ef2e684c93a5a1e2ede40eb2a54440629c43481efd76e9b374274cce59",
+      "git": "04a65d237aac7fbd9ec05180425a5fb88da72c8b"
+    },
+    {
+      "repository": "sunqm/libcint",
+      "path": "src/stg_roots.c",
+      "kind": "source",
+      "size": 13915,
+      "sha256": "b26880f4a6ced3385456572e2c244ce193b0512df05bb4d7f2cf7d5f1356c6de",
+      "git": "abb8427975eb6395869d5927caa73c4487a25ca2"
+    }
+  ],
+  "profile": {
+    "target": "wasm32-wasip1",
+    "sdk": "34.0",
+    "clangResource": "23",
+    "flags": [
+      "--no-default-config",
+      "--target=wasm32-wasip1",
+      "-O2",
+      "-DNDEBUG",
+      "-std=gnu11",
+      "-fPIC",
+      "-DWITH_F12",
+      "-DMIN_EXPCUTOFF=20",
+      "-DKEEP_GOING"
+    ],
+    "config": {
+      "CACHE_SIZE_I8": false,
+      "CINT_SOVERSION": 6,
+      "CINT_VERSION": "6.1.1",
+      "HAVE_EXPL": true,
+      "HAVE_FABSL": "unset-by-stock-cmake",
+      "HAVE_QUADMATH_H": false,
+      "HAVE_SQRTL": true,
+      "I8": false,
+      "WITH_RANGE_COULOMB": true,
+      "XCFUN_MAX_DERIV_ORDER": 3
+    }
+  },
+  "measuredCompileOnly": [
+    {
+      "role": "cint/cint_bas",
+      "path": "src/cint_bas.c",
+      "group": 1,
+      "dependencyCount": 5,
+      "compilerRC": 0,
+      "strictStructuralAccepted": true
+    },
+    {
+      "role": "cint/fblas",
+      "path": "src/fblas.c",
+      "group": 1,
+      "dependencyCount": 19,
+      "compilerRC": 0,
+      "strictStructuralAccepted": true
+    },
+    {
+      "role": "cint/optimizer",
+      "path": "src/optimizer.c",
+      "group": 1,
+      "dependencyCount": 37,
+      "compilerRC": 0,
+      "strictStructuralAccepted": true
+    },
+    {
+      "role": "cint/eigh",
+      "path": "src/eigh.c",
+      "group": 1,
+      "dependencyCount": 25,
+      "compilerRC": 0,
+      "strictStructuralAccepted": true
+    },
+    {
+      "role": "cint/cint1e",
+      "path": "src/cint1e.c",
+      "group": 2,
+      "dependencyCount": 32,
+      "compilerRC": 0,
+      "strictStructuralAccepted": true
+    },
+    {
+      "role": "cint/cint2e",
+      "path": "src/cint2e.c",
+      "group": 2,
+      "dependencyCount": 35,
+      "compilerRC": 0,
+      "strictStructuralAccepted": true
+    },
+    {
+      "role": "cint/g1e",
+      "path": "src/g1e.c",
+      "group": 2,
+      "dependencyCount": 29,
+      "compilerRC": 0,
+      "strictStructuralAccepted": true
+    },
+    {
+      "role": "cint/g2e",
+      "path": "src/g2e.c",
+      "group": 2,
+      "dependencyCount": 33,
+      "compilerRC": 0,
+      "strictStructuralAccepted": true
+    },
+    {
+      "role": "cint/g2c2e",
+      "path": "src/g2c2e.c",
+      "group": 3,
+      "dependencyCount": 33,
+      "compilerRC": 0,
+      "strictStructuralAccepted": true
+    },
+    {
+      "role": "cint/g3c2e",
+      "path": "src/g3c2e.c",
+      "group": 3,
+      "dependencyCount": 33,
+      "compilerRC": 0,
+      "strictStructuralAccepted": true
+    },
+    {
+      "role": "cint/g3c1e",
+      "path": "src/g3c1e.c",
+      "group": 3,
+      "dependencyCount": 28,
+      "compilerRC": 0,
+      "strictStructuralAccepted": true
+    },
+    {
+      "role": "cint/g1e_grids",
+      "path": "src/g1e_grids.c",
+      "group": 3,
+      "dependencyCount": 30,
+      "compilerRC": 0,
+      "strictStructuralAccepted": true
+    },
+    {
+      "role": "f12/g2e_f12",
+      "path": "src/g2e_f12.c",
+      "group": "f12-small2",
+      "dependencyCount": 31,
+      "compilerRC": 0,
+      "strictStructuralAccepted": true
+    },
+    {
+      "role": "f12/cint2e_f12",
+      "path": "src/cint2e_f12.c",
+      "group": "f12-small2",
+      "dependencyCount": 29,
+      "compilerRC": 0,
+      "strictStructuralAccepted": true
+    }
+  ],
+  "f12DependencyOnly": [
+    {
+      "path": "src/g2e_f12.c",
+      "count": 31
+    },
+    {
+      "path": "src/cint2e_f12.c",
+      "count": 29
+    },
+    {
+      "path": "src/stg_roots.c",
+      "count": 28,
+      "coefficient": "src/roots_xw.dat"
+    }
+  ],
+  "boundary": {
+    "generatedConfigRequired": true,
+    "coefficientDataOptionalForSourcePreflight": true,
+    "stgRootsCodegenIncluded": false,
+    "fullLink": false,
+    "pythonImport": false,
+    "guest": false,
+    "formalSite": false
+  }
+}

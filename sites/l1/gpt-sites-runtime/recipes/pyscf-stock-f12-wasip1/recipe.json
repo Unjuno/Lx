@@ -1,0 +1,43 @@
+{
+  "schema": "lx.portable-recipe/v1",
+  "id": "pyscf-stock-f12-wasip1",
+  "target": "wasm32-wasip1",
+  "stage": "source-preflight",
+  "entrypoints": [
+    "verify_source.py"
+  ],
+  "publicInputs": [
+    {
+      "role": "official PySCF 2.8.0 source",
+      "repository": "https://github.com/pyscf/pyscf",
+      "commit": "acfb757507f6697074cba1999da5376965d3f2d2",
+      "tree": "1a6e2c7f3b0682b0a2020c26466865ba9148bcbe"
+    },
+    {
+      "role": "official libcint 6.1.1 source",
+      "repository": "https://github.com/sunqm/libcint",
+      "commit": "f2331dfb3f95696d07b176fc285d9adcb6490956",
+      "tree": "ec4bf64e38895847f4c739bad18f2659862f5631"
+    },
+    {
+      "role": "WASI SDK34 Linux x86-64",
+      "url": "https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-34/wasi-sdk-34.0-x86_64-linux.tar.gz",
+      "bytes": 192383077,
+      "sha256": "b761e3a0721dbae9c09a0059e5fdb2bf917d1b4a8a7b430fb3b5aafb0984b2c4"
+    },
+    {
+      "role": "selected public source and measured compile-only checklist",
+      "sha256": "8390cf4862c54b8f4759fefb422486e069f83e02c083f6a142df17acebb240ec"
+    }
+  ],
+  "privatePrerequisites": [
+    "Operator-local exact official stock source trees",
+    "Operator-local verified SDK34 and generated target configuration headers for any separate actual compile"
+  ],
+  "evidence": {
+    "scope": "Read-only selected public source preflight and deterministic tests only. Reported local WASIp1 F12-ON stock compile evidence is separate; no link, import, original scientific guest or Site qualification.",
+    "reportedMeasuredScope": "Twelve stock libcint translation units plus two small F12 translation units; all actual successful target compiler return codes and independent current evidence, including a narrow real GOT relocation observer correction. stg_roots dependency-only; large coefficient data is not included or compiled by this recipe."
+  },
+  "runnable": false,
+  "siteActivation": false
+}
