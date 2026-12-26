@@ -1,0 +1,175 @@
+{
+  "schema": "lx.native-consumer-wasip1.compile-only/v1",
+  "scope": "Measured relocatable-object and source-generator evidence; no provider link or guest acceptance.",
+  "toolchain": {
+    "version": "WASI SDK 34.0, clang 23.1.0",
+    "target": "wasm32-wasip1",
+    "archive": {
+      "bytes": 192383077,
+      "sha256": "b761e3a0721dbae9c09a0059e5fdb2bf917d1b4a8a7b430fb3b5aafb0984b2c4"
+    },
+    "official_release": "https://github.com/WebAssembly/wasi-sdk/releases/tag/wasi-sdk-34"
+  },
+  "source_files": {
+    "xgboost-fixed.c": [
+      4698,
+      "afe1bc9c98026567fbe4d388ec302906d4f2efb64410d8eab4a1944362c0bd00"
+    ],
+    "lightgbm-dense-native-closure.hpp": [
+      6245,
+      "00d6c584c33d447821f61a000c4017563513ef5c7c21c1ba2fd1f83c9904afe0"
+    ],
+    "lightgbm-dense-native-closure.cc": [
+      926,
+      "43743ded3455672d0e59d339e9f4e64167647d7ceacf2c870dd8b3504d123383"
+    ],
+    "pyscf-typed-new.S": [
+      14119,
+      "ae9903557d6998eecdc50364e2fb8d6b32bf5e80ac282d8afbc6e4eb772123ac"
+    ]
+  },
+  "upstream": {
+    "xgboost": {
+      "version": "3.0.2",
+      "commit": "2ddf6aefe6cd334e7639a68d1b811503c5fbe084",
+      "header": "include/xgboost/c_api.h",
+      "license": "Apache-2.0"
+    },
+    "lightgbm": {
+      "version": "4.6.0",
+      "commit": "d02a01ac6f51d36c9e62388243bcb75c3b1b1774",
+      "header": "include/LightGBM/c_api.h",
+      "license": "MIT"
+    },
+    "pyscf": {
+      "source": "public measured typed ABI contract in existing repository recipe",
+      "license": "new authored trampoline; upstream notice obligations separate"
+    }
+  },
+  "evidence": {
+    "base/xgboost": {
+      "stage": "compile_only_relocatable_wasm32_wasip1",
+      "provider_link": false,
+      "guest": false,
+      "owner_runtime": false,
+      "formal_site": false,
+      "independent_same_object": true,
+      "source": "sites/l1/gpt-sites-runtime/recipes/native-consumer-wasip1/xgboost-fixed.c",
+      "object": {
+        "bytes": 6745,
+        "sha256": "7d991d51f7d21eaa68faccf1b936ce1fb828c986e428b479b0a69ec6ac1f36de"
+      },
+      "observations": {
+        "native_api_undefined": 16,
+        "code_frames": 4,
+        "other_callable_undefined": 3
+      },
+      "scope": "Fixed native C API semantic fixture and reversed-label control compiled only; stock Python API, native provider, final link and scientific result unverified."
+    },
+    "base/lightgbm": {
+      "stage": "compile_only_relocatable_wasm32_wasip1",
+      "provider_link": false,
+      "guest": false,
+      "owner_runtime": false,
+      "formal_site": false,
+      "independent_same_object": true,
+      "source": "sites/l1/gpt-sites-runtime/recipes/native-consumer-wasip1/lightgbm-dense-native-closure.cc",
+      "object": {
+        "bytes": 1581,
+        "sha256": "9f4e0a371e7bf1c27704a3d969955e059c5bc50d9a76a8cedcfaada890e6dfda"
+      },
+      "observations": {
+        "native_api_undefined": 20,
+        "typed_data_relocations": 20,
+        "pointer_carrier_bytes": 80,
+        "code_frames": 1
+      },
+      "scope": "Typed native API reference object only; no actual provider, static resolver, ctypes callback, training or prediction."
+    },
+    "science-plus/pyscf": {
+      "stage": "compile_only_relocatable_wasm32_wasip1",
+      "provider_link": false,
+      "guest": false,
+      "owner_runtime": false,
+      "formal_site": false,
+      "independent_same_object": true,
+      "source": "sites/l1/gpt-sites-runtime/recipes/native-consumer-wasip1/pyscf-typed-new.S",
+      "object": {
+        "bytes": 2774,
+        "sha256": "2d0e43e05ab49ee08394bab30817834da2cbbc202bba8b28203c1f05218c04d6"
+      },
+      "observations": {
+        "strong_definitions": 27,
+        "indirect_calls": 27,
+        "exact_local_forwarding": 27,
+        "callable_undefined": 0
+      },
+      "scope": "New standalone finite typed trampoline object, not historical private object; dispatcher, PySCF native closure, RHF and portable-materials guest unverified."
+    },
+    "base/hdf5": {
+      "stage": "source_generation_only",
+      "provider_link": false,
+      "guest": false,
+      "owner_runtime": false,
+      "formal_site": false,
+      "independent_same_object": false,
+      "upstream": "h5py 3.13.0",
+      "upstream_commit": "c96b93d9ca3a92741c0b2476554f9026cdd47e00",
+      "candidate_hdf5": "1.14.6",
+      "generated": [
+        {
+          "name": "_hdf5.pxd",
+          "bytes": 29424,
+          "sha256": "2be6b0d82b8374e957bbed153a44f0d59ac99263a50ef1df0d2ce2390b0de572"
+        },
+        {
+          "name": "defs.pxd",
+          "bytes": 36312,
+          "sha256": "f0245998576165276f631e99f4c3e4152681508eb99c888252e243b6cf43ece0"
+        },
+        {
+          "name": "defs.pyx",
+          "bytes": 151541,
+          "sha256": "050008cb253856a5b7822221dcb166d3114e04d388a3d8687238ad551e5813c5"
+        }
+      ],
+      "observations": {
+        "selected_signatures": 392,
+        "excluded_signatures": 15,
+        "independent_same_generated_files": true
+      },
+      "scope": "Unmodified upstream API generator with explicit prospective HDF5 version and MPI/ROS3/direct VFD disabled; no Cython extension build, native HDF5 provider or original h5py guest.",
+      "source_custody": {
+        "version": "HDF5 1.14.6",
+        "official_commit": "7bf340440909d468dbb3cf41f0ea0d87f5050cea",
+        "tree": "550b47a3c62d5d29073a95a8a865c39459723608",
+        "independent_current_git_identity": true,
+        "build": false,
+        "guest": false
+      }
+    },
+    "base/arrow-polars-duckdb": {
+      "stage": "compile_only_relocatable_wasm32_wasip1",
+      "provider_link": false,
+      "guest": false,
+      "owner_runtime": false,
+      "formal_site": false,
+      "independent_same_object": true,
+      "source": "Apache Arrow 20.0.0, cpp/src/arrow/builder.cc, unchanged official source",
+      "object": {
+        "bytes": 1976032,
+        "sha256": "eb6546c738bc7661cfcce27e5b85098a1f8a22636cded58733913cc8bf2ef644"
+      },
+      "observations": {
+        "strong_typed_scoped_builder_definitions": 3,
+        "code_frames": 2236,
+        "nonlocal_definitions": 2244,
+        "callable_undefined": 138,
+        "source_dependencies": 67,
+        "sdk_dependencies": 676,
+        "generated_dependencies": 0
+      },
+      "scope": "One genuine stock Arrow builder owner object; three prior scoped typed provider obligations satisfied in this object. No full Arrow/DuckDB/Polars ownership, link, import, Table registration or guest."
+    }
+  }
+}
