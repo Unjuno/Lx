@@ -1,6 +1,6 @@
 {
   "schema": "lx.original38.stage-checklist/v2",
-  "as_of": "2026-12-26T11:41:00+09:00",
+  "as_of": "2026-12-26T13:05:00+09:00",
   "baseline": {
     "repository": "Unjuno/Lx",
     "ref": "42bc5ba3fb71dd3eb2e2d8478f3bcc4c7a9459fc",
@@ -10,7 +10,7 @@
     "legacy_commit": "eb36f74e482edd41fbb5911754a28160037a12a3",
     "checklist_parent_commit": "35c129663780f0fc5651c833df0fa5f65f554082"
   },
-  "scope": "Status by fixed original scientific case, not package count, catalog count, or average of intermediate gates. Public references and path-free owner-reported results only; no private runtime binary/IDs or raw records. Updated local-first; new guest or deployment still requires its own authorization. Snapshot v6 preserves v5 distinctions between same-attempt local assertion/scientific/semantic evidence and previously archived or owner-index-reported local evidence, adds three independently joined prior local evidence cases, and separates the Zarr historical Linux submitted-source identity, archived Wasm numeric/directory evidence, current material custody and unmeasured compile/guest gates. All formal Site admission gates remain unchanged; a local PASS alone never admits a formal case. Prior unsuccessful guest and preflight/observer stages remain distinct. No raw owner identifiers are published.",
+  "scope": "Status by fixed original scientific case, not package count, catalog count, or average of intermediate gates. Public references and path-free owner-reported results only; no private runtime binary/IDs or raw records. Updated local-first; new guest or deployment still requires its own authorization. Prior snapshot v6 preserved v5 distinctions between same-attempt local assertion/scientific/semantic evidence and previously archived or owner-index-reported local evidence, adds three independently joined prior local evidence cases, and separates the Zarr historical Linux submitted-source identity, archived Wasm numeric/directory evidence, current material custody and unmeasured compile/guest gates. All formal Site admission gates remain unchanged; a local PASS alone never admits a formal case. Prior unsuccessful guest and preflight/observer stages remain distinct. No raw owner identifiers are published. Snapshot v8 preserves the prior public source/compile-only and retained mathematical evidence and adds one approved path-free local Zarr science summary. Historical source identity and formal Site admission remain separate; no owner-private raw files, trace, runtime identifiers or code are published.",
   "states": {
     "verified_reference": "Exact recorded immutable public reference, not live execution.",
     "verified_scoped": "Measured public scope only; not universal API or formal Site.",
@@ -2321,21 +2321,21 @@
           "scope": "Exact selected current raw module49,103,494 bytes and deterministic neutral sorted data2,684 files /277 dirs /37,275,969 bytes independently restored/verified from owner-private archive plus prior exact L15 base; selected136 delta leaves1,085,546 bytes only added, no whole archive replay or duplicate base restoration. All current slice and whole digests, index and receipt independently verified; historical module raw SHA unknown. Current materials are local, not a finalized Site lock or new combined saved archive."
         },
         "migration_link": {
-          "state": "partial",
-          "scope": "Prior archived host reports 42 exact provider wires; full actual current typed ABI/compile terminal not established after environment interruption. Dormant bounded virtual directory host corrected exact-path BOM alias; generated23/23 independently matched, no guest or real filesystem/network. Synthetic proof is not actual LocalStore create/reopen. New standalone entry/trace plan remains held; no inferred module declaration or final IDs."
+          "state": "reported_verified_scoped",
+          "scope": "The current fixed local Wasm route was measured and independently joined to the bounded original-case workflow. source-only and preflight readiness are not guest acceptance. This is local evidence, not historical Wasm wrapper identity or a Site provider/deployment proof."
         },
         "local_original": {
-          "state": "partial",
-          "scope": "Prior archived Wasm terminal has one start, host/guest return0, elapsed47.581605s, stdout39 and nonempty stderr257 crc32c deprecation warning. Selected retained proof verifies real directory metadata/four chunks, int32 shape3x4/chunks2x2 and all 12 values0–11. Exact 475-byte transport candidate is reconstructed from public literal and matches archived manifest membership, but actual historical Wasm submitted argv/source binding and direct new read-only LocalStore reopening are not established. No new Wasm guest in this snapshot."
+          "state": "reported_verified_scoped",
+          "scope": "A newly authorized genuine local original-case Zarr 3.0.8 workflow completed with one guest start and return code 0. It created the directory array, wrote and closed the data, freshly reopened it read-only and read all 12 expected values. Earlier unsuccessful or incomplete efforts are not counted as successful workflows. This is a local original-case semantic science result, not formal Site acceptance."
         },
         "independent_result": {
-          "state": "partial",
-          "scope": "Existing archived independent host Zstd decode and current retained projection independently join exact values, four chunk positions and edge zero padding (sum66); this is scoped numeric/directory evidence, not proof of the guest LocalStore API create/reopen or exact Wasm execution source. New material readback is independent custody only. The exact 313-byte historical Linux source-terminal join is separate and does not transfer to Wasm."
+          "state": "reported_verified_scoped",
+          "scope": "An independent reviewer checked the same retained successful local result without another guest run. All 12 expected values agreed, fresh read-only reopening and successful completion were independently confirmed. Local semantic science PASS only; no current Site or historical Wasm submitted-source identity assertion."
         },
         "durable_and_github": {
           "public_evidence": {
-            "state": "unknown",
-            "scope": "No specific admitted public migration evidence in this checklist snapshot."
+            "state": "reported_scoped",
+            "scope": "This snapshot contains only an approved path-free public summary of the independently verified local Zarr result; no private raw proof, runtime identifiers, trace or private code is published."
           },
           "owner_private_material": {
             "state": "reported_scoped",
@@ -2358,7 +2358,7 @@
         "historical_catalog": [],
         "additional_public_reference": null
       },
-      "next": "Resolve current compile-only terminal under a valid separate gate, bind exact source/typed host/limits and fixed directory-create/write/fresh-reopen trace, and obtain only the necessary distinct authorized actual workflow evidence if prior Wasm binding remains unproved. No root/auth/guest replay from this ledger; formal owner-only Site and independent same-ID result remain separate.",
+      "next": "Preserve the separately verified local result under owner-only authorization, and evaluate integration with the existing Site under a separate approved release/execution scope; no new guest, transfer or formal Site acceptance is implied by this public summary.",
       "attempt_history": [
         {
           "state": "measured_failed",
@@ -2397,9 +2397,22 @@
         "fresh_readonly_reopen_in_source": true,
         "prior_writer_explicit_close_in_source": false,
         "historical_wasm_submitted_source_bound": null,
-        "current_wasm_compile_measured": null,
-        "new_local_wasm_guest_this_snapshot": false,
-        "scope": "Exact public historical Linux source and terminal digest join only; fresh read-only reopen is explicit in source, no writer close. Existing archived Wasm numeric/directory receipt does not establish historical Wasm argv or direct API reopening. Current material and generated host evidence separate."
+        "current_wasm_compile_measured": true,
+        "new_local_wasm_guest_this_snapshot": true,
+        "scope": "Exact public historical Linux source and terminal digest join only; fresh read-only reopen is explicit in Linux source, no writer close. The historical archived Wasm submitted-source identity remains unknown. The separately recorded current local Wasm workflow has independent successful create/write/close/fresh read-only reopen and all 12 values agreeing; this is not a historical byte-identity claim."
+      },
+      "local_semantic_summary": {
+        "classification": "local_semantic_science_pass",
+        "guest_return_code": 0,
+        "guest_start_count": 1,
+        "expected_values_agree": 12,
+        "expected_values_total": 12,
+        "fresh_read_only_reopen": true,
+        "same_result_independent": true,
+        "guest_replay": false,
+        "historical_wasm_submitted_source_bound": null,
+        "formal_site": false,
+        "scope": "Current local original-case Zarr workflow completed with guest return code 0 and one start; fresh read-only reopening and all 12 expected values agreed, independently verified on the same retained result. No guest replay or formal Site admission."
       }
     },
     {
@@ -4226,6 +4239,6 @@
     "state": "reported_verified_scoped",
     "scope": "Existing owner-only Site release succeeded; no new external/group/editor access. Four immutable assets, 46 unique chunks, 182,379,833 bytes, native finish identities exact. Independent official local helper archive: 110 files/9 directories, 109 exact leaves; hosting semantic normalization only. Provider-reported archive digest differs from local expanded TAR, body equivalence unknown. All 23 capability keys preserved; 22 values exact and expected runtime_build sole changed value. No actual browser-delivered bytes or guest execution established."
   },
-  "snapshot_version": 7,
-  "snapshot_parent_commit": "efbacaad198860c06074155c056418fa5f475128"
+  "snapshot_version": 8,
+  "snapshot_parent_commit": "19760e9a0c9f5eac65f135827bc87ca7d7a17b06"
 }
