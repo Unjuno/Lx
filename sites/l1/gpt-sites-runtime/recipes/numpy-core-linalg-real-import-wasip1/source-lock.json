@@ -1,0 +1,1854 @@
+{
+  "schema": "lx.numpy-core-linalg-public-preflight/v1",
+  "sourceLockComplete": false,
+  "upstreams": {
+    "cpython": {
+      "repository": "python/cpython",
+      "commit": "0d4bd512fc429e3d4eacdd113c975e161f21644d",
+      "version": "3.13.18"
+    },
+    "numpy": {
+      "repository": "numpy/numpy",
+      "commit": "2b686f659642080e2fc708719385de6e8be0955f",
+      "version": "2.2.6"
+    },
+    "sdk": {
+      "url": "https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-34/wasi-sdk-34.0-x86_64-linux.tar.gz",
+      "bytes": 192383077,
+      "sha256": "b761e3a0721dbae9c09a0059e5fdb2bf917d1b4a8a7b430fb3b5aafb0984b2c4"
+    }
+  },
+  "roles": [
+    {
+      "role": "numpy/_core/libnpymath.a.p/meson-generated_ieee754.c.o",
+      "source": "numpy/_core/libnpymath.a.p/ieee754.c",
+      "kind": "generated",
+      "area": "core",
+      "sourcePin": [
+        12651,
+        "dfa828c1fccfdef06079f37cf25cfa5b7b21a178ae775513b3d0dd0d968f93c9"
+      ],
+      "git": null,
+      "generator": {
+        "classification": "explicit-template-edge",
+        "sourceInputs": [
+          "numpy/_core/src/npymath/ieee754.c.src"
+        ],
+        "tools": [
+          "numpy/_build_utils/process_src_template.py"
+        ],
+        "rule": "CUSTOM_COMMAND"
+      }
+    },
+    {
+      "role": "numpy/_core/libnpymath.a.p/meson-generated_npy_math_complex.c.o",
+      "source": "numpy/_core/libnpymath.a.p/npy_math_complex.c",
+      "kind": "generated",
+      "area": "core",
+      "sourcePin": [
+        152821,
+        "4e78f8ddd778d9439ded9e3621e3ac125ac3c13bab210bafaf019548a624eaa4"
+      ],
+      "git": null,
+      "generator": {
+        "classification": "explicit-template-edge",
+        "sourceInputs": [
+          "numpy/_core/src/npymath/npy_math_complex.c.src"
+        ],
+        "tools": [
+          "numpy/_build_utils/process_src_template.py"
+        ],
+        "rule": "CUSTOM_COMMAND"
+      }
+    },
+    {
+      "role": "numpy/_core/libnpymath.a.p/src_npymath_halffloat.cpp.o",
+      "source": "numpy/_core/src/npymath/halffloat.cpp",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        5567,
+        "a8aa790b87e143563584c618d6c752fe6c062cb5339a7e5b485f0784e2b70470"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/libnpymath.a.p/src_npymath_npy_math.c.o",
+      "source": "numpy/_core/src/npymath/npy_math.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        272,
+        "c5b26c2efedb88ac724678d19ff589756f374122b7cc8da2994c1c85688bcc5c"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/meson-generated_arraytypes.c.o",
+      "source": "numpy/_core/_multiarray_umath.a.p/arraytypes.c",
+      "kind": "generated",
+      "area": "core",
+      "sourcePin": [
+        592073,
+        "d781f5f049abc3aa1203d049b527c3338caf4942aead4cd8e67a9e80999afcbd"
+      ],
+      "git": null,
+      "generator": {
+        "classification": "explicit-template-edge",
+        "sourceInputs": [
+          "numpy/_core/src/multiarray/arraytypes.c.src"
+        ],
+        "tools": [
+          "numpy/_build_utils/process_src_template.py"
+        ],
+        "rule": "CUSTOM_COMMAND"
+      }
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/meson-generated_einsum.c.o",
+      "source": "numpy/_core/_multiarray_umath.a.p/einsum.c",
+      "kind": "generated",
+      "area": "core",
+      "sourcePin": [
+        39205,
+        "ee8d872f681deeeda61fbc81104ed8b70eb247987d5b1711a4060259c4d12a96"
+      ],
+      "git": null,
+      "generator": {
+        "classification": "explicit-template-edge",
+        "sourceInputs": [
+          "numpy/_core/src/multiarray/einsum.c.src"
+        ],
+        "tools": [
+          "numpy/_build_utils/process_src_template.py"
+        ],
+        "rule": "CUSTOM_COMMAND"
+      }
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/meson-generated_einsum_sumprod.c.o",
+      "source": "numpy/_core/_multiarray_umath.a.p/einsum_sumprod.c",
+      "kind": "generated",
+      "area": "core",
+      "sourcePin": [
+        2725921,
+        "f5b7ecd3056ffcc024339fe0830a88b7138105e662c2723b9a0ace12151bca6c"
+      ],
+      "git": null,
+      "generator": {
+        "classification": "explicit-template-edge",
+        "sourceInputs": [
+          "numpy/_core/src/multiarray/einsum_sumprod.c.src"
+        ],
+        "tools": [
+          "numpy/_build_utils/process_src_template.py"
+        ],
+        "rule": "CUSTOM_COMMAND"
+      }
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/meson-generated_lowlevel_strided_loops.c.o",
+      "source": "numpy/_core/_multiarray_umath.a.p/lowlevel_strided_loops.c",
+      "kind": "generated",
+      "area": "core",
+      "sourcePin": [
+        5324442,
+        "116a46c082bf319cbaf682bc0fc3227c1e415a52568f77e0b48b2750eeda581e"
+      ],
+      "git": null,
+      "generator": {
+        "classification": "explicit-template-edge",
+        "sourceInputs": [
+          "numpy/_core/src/multiarray/lowlevel_strided_loops.c.src"
+        ],
+        "tools": [
+          "numpy/_build_utils/process_src_template.py"
+        ],
+        "rule": "CUSTOM_COMMAND"
+      }
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/meson-generated_nditer_templ.c.o",
+      "source": "numpy/_core/_multiarray_umath.a.p/nditer_templ.c",
+      "kind": "generated",
+      "area": "core",
+      "sourcePin": [
+        238479,
+        "d569df7f3bc1221487f1a28ff3405dd804725eb17dc6c8839edf90bc843c4bf7"
+      ],
+      "git": null,
+      "generator": {
+        "classification": "explicit-template-edge",
+        "sourceInputs": [
+          "numpy/_core/src/multiarray/nditer_templ.c.src"
+        ],
+        "tools": [
+          "numpy/_build_utils/process_src_template.py"
+        ],
+        "rule": "CUSTOM_COMMAND"
+      }
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/meson-generated_scalartypes.c.o",
+      "source": "numpy/_core/_multiarray_umath.a.p/scalartypes.c",
+      "kind": "generated",
+      "area": "core",
+      "sourcePin": [
+        337032,
+        "c1815ffe77d4df95229c9d0ad0ddcb716124712a9f1147d295c306f742dfab88"
+      ],
+      "git": null,
+      "generator": {
+        "classification": "explicit-template-edge",
+        "sourceInputs": [
+          "numpy/_core/src/multiarray/scalartypes.c.src"
+        ],
+        "tools": [
+          "numpy/_build_utils/process_src_template.py"
+        ],
+        "rule": "CUSTOM_COMMAND"
+      }
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/meson-generated_loops.c.o",
+      "source": "numpy/_core/_multiarray_umath.a.p/loops.c",
+      "kind": "generated",
+      "area": "core",
+      "sourcePin": [
+        251769,
+        "7653b9d18772c5d74aaabbef200b28c735e0f9eeeeee9a8bcada2d4683a59081"
+      ],
+      "git": null,
+      "generator": {
+        "classification": "explicit-template-edge",
+        "sourceInputs": [
+          "numpy/_core/src/umath/loops.c.src"
+        ],
+        "tools": [
+          "numpy/_build_utils/process_src_template.py"
+        ],
+        "rule": "CUSTOM_COMMAND"
+      }
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/meson-generated_matmul.c.o",
+      "source": "numpy/_core/_multiarray_umath.a.p/matmul.c",
+      "kind": "generated",
+      "area": "core",
+      "sourcePin": [
+        239041,
+        "a07bd0c51ad869ce028b0d8a8e1e118afa766e1348d4217f955efcddbb53ece5"
+      ],
+      "git": null,
+      "generator": {
+        "classification": "explicit-template-edge",
+        "sourceInputs": [
+          "numpy/_core/src/umath/matmul.c.src"
+        ],
+        "tools": [
+          "numpy/_build_utils/process_src_template.py"
+        ],
+        "rule": "CUSTOM_COMMAND"
+      }
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/meson-generated_scalarmath.c.o",
+      "source": "numpy/_core/_multiarray_umath.a.p/scalarmath.c",
+      "kind": "generated",
+      "area": "core",
+      "sourcePin": [
+        1205763,
+        "68e81b76783f96aadad01a002e5ec0f0f0b4d896cd07a6f8de2347fdc6f39bf3"
+      ],
+      "git": null,
+      "generator": {
+        "classification": "explicit-template-edge",
+        "sourceInputs": [
+          "numpy/_core/src/umath/scalarmath.c.src"
+        ],
+        "tools": [
+          "numpy/_build_utils/process_src_template.py"
+        ],
+        "rule": "CUSTOM_COMMAND"
+      }
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_abstractdtypes.c.o",
+      "source": "numpy/_core/src/multiarray/abstractdtypes.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        16391,
+        "5f85d1f50bb8950674a69a4d39b7ccbdaa0d7b7c339de010a251f38c3f6d050b"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_alloc.c.o",
+      "source": "numpy/_core/src/multiarray/alloc.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        15646,
+        "e29208d865e3c29dfeffa22ef59382f98fdd7d0e3262a8ddd740aa39e7bf5bf8"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_arrayobject.c.o",
+      "source": "numpy/_core/src/multiarray/arrayobject.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        41345,
+        "b98284e2b603ccbadb1250c221fa4b61ab9aa7c81140b1351bf10fa3d45c94d4"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_array_coercion.c.o",
+      "source": "numpy/_core/src/multiarray/array_coercion.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        51864,
+        "c08d8ed4fbc8a405ef4aa0774e67b3229f54f43199375f7452ed836750e53578"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_array_converter.c.o",
+      "source": "numpy/_core/src/multiarray/array_converter.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        13127,
+        "ba374fd4c29b83de91f02fe54adc00c8ae52b9e65e0f249132ab5d5a482fb239"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_array_method.c.o",
+      "source": "numpy/_core/src/multiarray/array_method.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        34277,
+        "8f00d963070172741d56cf7094bd17311a794a07f2752ad977ddadcd5a3087ac"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_array_api_standard.c.o",
+      "source": "numpy/_core/src/multiarray/array_api_standard.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        2362,
+        "c87f5a2adc87cdb492f1ede7a05c9f75e12372b2f5099fbd718d9a82a6e71520"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_array_assign_scalar.c.o",
+      "source": "numpy/_core/src/multiarray/array_assign_scalar.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        10930,
+        "e1103f12cbc4a7a7f94f37bd212a96acba52a344cc4ca7eb923a57a6bff0ffef"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_array_assign_array.c.o",
+      "source": "numpy/_core/src/multiarray/array_assign_array.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        16294,
+        "6bbe5b3cf5926c5420de1b486bfb296303551b120eecdc26c8c9bf31eb6cff31"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_arrayfunction_override.c.o",
+      "source": "numpy/_core/src/multiarray/arrayfunction_override.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        23597,
+        "dacdb4c2d5978d8a9e39eaa51f5defbd5daa2d9795d744043953d7c214fcb1d1"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_arraywrap.c.o",
+      "source": "numpy/_core/src/multiarray/arraywrap.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        10143,
+        "eb485d96d5784af521845d80233124e481cced3aabd5a83c59f86da2804a0c8b"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_buffer.c.o",
+      "source": "numpy/_core/src/multiarray/buffer.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        33876,
+        "12f8d6c80937ef0e1d4f265d3069ced5d8fe8b8c3af6086455da19baf0dc4632"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_calculation.c.o",
+      "source": "numpy/_core/src/multiarray/calculation.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        22712,
+        "4557ba51bb4b6749be659aa7be80613758b0ea974e7c0795b65310f0418dc93e"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_compiled_base.c.o",
+      "source": "numpy/_core/src/multiarray/compiled_base.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        63156,
+        "67ecf0cc063143e1abc12b8bc0f8d443f7de6cf804e265bc523684e4ab5b9c6d"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_common.c.o",
+      "source": "numpy/_core/src/multiarray/common.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        14307,
+        "a1b81bff2c6c43c929d9ef001becfef286a74c652c92e95f857805866ced2473"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_common_dtype.c.o",
+      "source": "numpy/_core/src/multiarray/common_dtype.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        11874,
+        "dd677b3863ecf6824a45ad9becd2c412b7cf7f2817c62c95d584c167019b2595"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_convert.c.o",
+      "source": "numpy/_core/src/multiarray/convert.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        16168,
+        "0c433eaa4ecbb11df06f74dc98af67c7fab216870e299701d805838a91525aaf"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_convert_datatype.c.o",
+      "source": "numpy/_core/src/multiarray/convert_datatype.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        115378,
+        "d8c2eff6918efe42018e2260f2b2cd1cb61760286318a494953076a3d726e99e"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_conversion_utils.c.o",
+      "source": "numpy/_core/src/multiarray/conversion_utils.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        39243,
+        "60a9747fd6bf0f08163c8678ff6ce4c98b906043c42083c9cde0056dee179da5"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_ctors.c.o",
+      "source": "numpy/_core/src/multiarray/ctors.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        127892,
+        "ddeaf89f2b3c4c75542c6acb6f3354e943410a5ddaf56326e30f31bb7875a898"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_datetime.c.o",
+      "source": "numpy/_core/src/multiarray/datetime.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        131259,
+        "0ef1afe1bd65a9946b468fca3482dd3f8ad221a1c99b20935f46758c5db90b18"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_datetime_strings.c.o",
+      "source": "numpy/_core/src/multiarray/datetime_strings.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        45572,
+        "8b65fbe839c72d9d28b2f52349f0a447076a056992c47bc48f480d3d9307b30d"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_datetime_busday.c.o",
+      "source": "numpy/_core/src/multiarray/datetime_busday.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        42735,
+        "1fa60314326ed9f000c94c12f5222f95b6be7d8a5a9f40f91fc98e67c359aa69"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_datetime_busdaycal.c.o",
+      "source": "numpy/_core/src/multiarray/datetime_busdaycal.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        14385,
+        "89c62fe18d4c875833c480c41134352391a9d101c6fe039d455e67e944819e03"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_descriptor.c.o",
+      "source": "numpy/_core/src/multiarray/descriptor.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        117201,
+        "f972616545244bc2818ccc71a1752e2b50857ab4aec2baa4c0e1f07e5720f586"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_dlpack.c.o",
+      "source": "numpy/_core/src/multiarray/dlpack.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        22449,
+        "2a7ef99bdbde6f282bafc5c3e73c599d7c4cc55abd06c27ff6478ab0a230739f"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_dtypemeta.c.o",
+      "source": "numpy/_core/src/multiarray/dtypemeta.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        50646,
+        "296ed7d0c11918b3496434c04e8a3ec07faada7cdb999853b5edeabfe8892c9f"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_dragon4.c.o",
+      "source": "numpy/_core/src/multiarray/dragon4.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        113202,
+        "e7715d267ccc42622272f371991747664a229eda24eecf42f86894df6a593c67"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_dtype_transfer.c.o",
+      "source": "numpy/_core/src/multiarray/dtype_transfer.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        126449,
+        "646fb1bceb05e09f2d86f5c973262ab578bcad7c4f72a4b9967946e6251953a4"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_dtype_traversal.c.o",
+      "source": "numpy/_core/src/multiarray/dtype_traversal.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        20358,
+        "c58306db2eb42b09f1618a26be748057f1f544f98984b3add2c33ab89f300ebe"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_public_dtype_api.c.o",
+      "source": "numpy/_core/src/multiarray/public_dtype_api.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        6561,
+        "5dd71711ca702cddbfa90fc3d2c478a52a4096df3416d0429c84a85d42aec50d"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_flagsobject.c.o",
+      "source": "numpy/_core/src/multiarray/flagsobject.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        19556,
+        "02d36af64768ccbcc743d9fb558ba4ed02a45955cdbb63e59e41bc0765156a86"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_getset.c.o",
+      "source": "numpy/_core/src/multiarray/getset.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        27893,
+        "d1ce8f52cec4a4900de13f25bce271b71613141db78cf7d2a0f3015422f13f47"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_hashdescr.c.o",
+      "source": "numpy/_core/src/multiarray/hashdescr.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        8530,
+        "b6e570375efd030ba173419ce86a1adac081f2594756fdf3a185dc891ce159be"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_item_selection.c.o",
+      "source": "numpy/_core/src/multiarray/item_selection.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        95813,
+        "82799862278a0c9d3ca045e2e80f083f1f35c8e454c8a8b6bea8af7053448946"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_iterators.c.o",
+      "source": "numpy/_core/src/multiarray/iterators.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        53621,
+        "b12f64db83d6a8d84ee46c1d5b484c3afce8e1af6185eb971f1885a8f95ca957"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_legacy_dtype_implementation.c.o",
+      "source": "numpy/_core/src/multiarray/legacy_dtype_implementation.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        18267,
+        "cc74b4f941ff45fb997e00747b49e154c392e3a6353d3995e7f8ab25f51757ea"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_mapping.c.o",
+      "source": "numpy/_core/src/multiarray/mapping.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        115075,
+        "07ec6b522f1ca2de3c47e6972aeed2bbcc295b937a9e7c99ecc427e20b069509"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_methods.c.o",
+      "source": "numpy/_core/src/multiarray/methods.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        91651,
+        "a9171119567c8401a4115f9a097d43668ed697cddb62bbd1584c519d63092281"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_multiarraymodule.c.o",
+      "source": "numpy/_core/src/multiarray/multiarraymodule.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        153162,
+        "bea8832bd59c85f797177c91cfc7a2d75ced020de17801821a1ce827edcc0c2c"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_nditer_api.c.o",
+      "source": "numpy/_core/src/multiarray/nditer_api.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        101911,
+        "383e15bf4ecd843e766586ded2b752f9d4f60986482e940f378651d0c4a14a42"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_nditer_constr.c.o",
+      "source": "numpy/_core/src/multiarray/nditer_constr.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        115260,
+        "79425fe80f245fa2106da34458655c94befd7af707d3945df1c452fe98125c9e"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_nditer_pywrap.c.o",
+      "source": "numpy/_core/src/multiarray/nditer_pywrap.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        70685,
+        "0dd37985b4107525daded5fd266212c397521ddef5d90676d3ac2486a4765af8"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_npy_static_data.c.o",
+      "source": "numpy/_core/src/multiarray/npy_static_data.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        9722,
+        "eb3cf3b1f484ed9bcb6d5807a21c15d105af4d4df8945e1380d7bf682502b1ac"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_number.c.o",
+      "source": "numpy/_core/src/multiarray/number.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        25994,
+        "bff31d46e305aa073ce55e2e94b33f7bbc6ebef83dd089a8843a9b3a122a7842"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_refcount.c.o",
+      "source": "numpy/_core/src/multiarray/refcount.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        15802,
+        "4642f97fbdb0b21520bb1e08d5d5b0530564deadcd82028c0f6e56090e735356"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_sequence.c.o",
+      "source": "numpy/_core/src/multiarray/sequence.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        2341,
+        "7feeaa10c2cfdbe63dd0ceafb2e71c4f9f0c1622c84cbc786601cd694729d74b"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_scalarapi.c.o",
+      "source": "numpy/_core/src/multiarray/scalarapi.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        20657,
+        "11c65ec23082dbc9063d9486088a6b37a9864aabb170105ad77d0e2e649187f0"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_shape.c.o",
+      "source": "numpy/_core/src/multiarray/shape.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        30911,
+        "9b0531d6d8a2cc2fdd6766caede495f6aac0ee16cee8fc99fa25575157b5ee4e"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_strfuncs.c.o",
+      "source": "numpy/_core/src/multiarray/strfuncs.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        2667,
+        "70ce97497b295bebf59f3b89e6a22f2b7bf36086158749a8ddfdff7b17e1347e"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_stringdtype_casts.c.o",
+      "source": "numpy/_core/src/multiarray/stringdtype/casts.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        86268,
+        "c4e2299d1755233baaea5ed70bea4a63e52d6e1a6ab42173b076f57c429dfb6e"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_stringdtype_dtype.c.o",
+      "source": "numpy/_core/src/multiarray/stringdtype/dtype.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        29631,
+        "e7cf3a4bb4d90048ea38525a743c777a1c749d5191660cac930684ea79301194"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_stringdtype_utf8_utils.c.o",
+      "source": "numpy/_core/src/multiarray/stringdtype/utf8_utils.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        10987,
+        "9291be72268ec0bbc2104fa7046caf1aead02ed584e6f423553df9c9f2ba0272"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_stringdtype_static_string.c.o",
+      "source": "numpy/_core/src/multiarray/stringdtype/static_string.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        26181,
+        "a9415e4eeeb5f1a82d64471e7e9f90aa481f031fd1b16a60e20889fa0e207ebb"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_temp_elide.c.o",
+      "source": "numpy/_core/src/multiarray/temp_elide.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        13126,
+        "95a57db0b7b2b632be0d03a3db15f66947055fbff4f85a25221dba567e637f8d"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_usertypes.c.o",
+      "source": "numpy/_core/src/multiarray/usertypes.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        21728,
+        "4e5ae218a110ba7a579c8b5e95bbd57c4ee2248103899fe67207e7fc5d72ac7a"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_vdot.c.o",
+      "source": "numpy/_core/src/multiarray/vdot.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        5159,
+        "9bce6c57f5f9e60b96aafc9bcb9938c17e62fb49235dc03b079d0b4c79ac9e3d"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_npysort_quicksort.cpp.o",
+      "source": "numpy/_core/src/npysort/quicksort.cpp",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        30321,
+        "cf971d568a68c7d48fe8c81451dc142adce9e0ff0b474f2f785b8155aede299a"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_textreading_conversions.c.o",
+      "source": "numpy/_core/src/multiarray/textreading/conversions.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        10153,
+        "b25dbbc898c161c7a7fe88f5b92809320c74851b380e343571517c3cbdc1467c"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_textreading_field_types.c.o",
+      "source": "numpy/_core/src/multiarray/textreading/field_types.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        6248,
+        "2468b5b307c575792eb82c873936c05cffb88fb0696b045d6d393ab2c1ec97bb"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_textreading_growth.c.o",
+      "source": "numpy/_core/src/multiarray/textreading/growth.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        1583,
+        "267a82c274e04b1c768048f070fab47e796ef6213b464aab4425a86582b4d29f"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_textreading_readtext.c.o",
+      "source": "numpy/_core/src/multiarray/textreading/readtext.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        10140,
+        "56d15986bb25f1c87ee6825d8d7196eb00b5140af31fde8879aafa954da2845d"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_textreading_rows.c.o",
+      "source": "numpy/_core/src/multiarray/textreading/rows.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        19580,
+        "774eb825546a2ee761894416a04cf93549f6aac75ee5c07761d69ee167bde6a9"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_textreading_stream_pyobject.c.o",
+      "source": "numpy/_core/src/multiarray/textreading/stream_pyobject.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        5561,
+        "14d865b71ddffe1975944670e27f34c28d4f8784e77f8b1ae069ba9e43c7195e"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_textreading_str_to_int.c.o",
+      "source": "numpy/_core/src/multiarray/textreading/str_to_int.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        7016,
+        "7a8e57dcb48295c9c7c7722ba386add4d8c8452fe7d9ddce30b64addb0e90c3e"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_common_array_assign.c.o",
+      "source": "numpy/_core/src/common/array_assign.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        4986,
+        "fa133055e6982f53cac77f3b2d27d9aab7d305c203d303a08598eb77d086fa16"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_common_gil_utils.c.o",
+      "source": "numpy/_core/src/common/gil_utils.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        868,
+        "63a76f6a0cce4ae3dfd2f21633c567f21faad7539a5cedf0a93de7a5e99127d7"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_common_mem_overlap.c.o",
+      "source": "numpy/_core/src/common/mem_overlap.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        25983,
+        "82c35756532e99625daff030f2e5dd3f505e090251a0b28b80378879f3f5c25b"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_npysort_mergesort.cpp.o",
+      "source": "numpy/_core/src/npysort/mergesort.cpp",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        20632,
+        "012884e7b6764bf5d4f41efa60d41c0f5cd20c9ba3ec358e5e9bf5c660e18f52"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_npysort_timsort.cpp.o",
+      "source": "numpy/_core/src/npysort/timsort.cpp",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        71143,
+        "9bdb9e293ed0bd6edf84293e144e8d01a2d7e29365cd6f98eb23ccc7f54a6a46"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_npysort_heapsort.cpp.o",
+      "source": "numpy/_core/src/npysort/heapsort.cpp",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        17075,
+        "2526c80d9208f9bd07272ec150d92b7da34de0a470c4e3db966e2f621eb49642"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_npysort_radixsort.cpp.o",
+      "source": "numpy/_core/src/npysort/radixsort.cpp",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        8810,
+        "6e623ab6328740e5f70dc52480ce1205d0d38063211ec2a54dcf7f56df8565a8"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_npysort_selection.cpp.o",
+      "source": "numpy/_core/src/npysort/selection.cpp",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        17066,
+        "cdfb3e5f435f1f31e76c5672f87bc9c0927c29038ad74390509649141818843d"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_npysort_binsearch.cpp.o",
+      "source": "numpy/_core/src/npysort/binsearch.cpp",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        12306,
+        "31f87e50d7ab777ac02f973574747ebe0a930622f414b65cc4fce8c65d8833d2"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_multiarray_textreading_tokenize.cpp.o",
+      "source": "numpy/_core/src/multiarray/textreading/tokenize.cpp",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        15324,
+        "5363aa25c98badac176b1a6db88b8d7d4f982c0a8e60922b9fca3e5de7cc8083"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_common_npy_argparse.c.o",
+      "source": "numpy/_core/src/common/npy_argparse.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        14412,
+        "f5c7b70e464f09b1a52115d29c285f7e003c480cf8bf9036e0283e1ebbb1d98b"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_common_npy_hashtable.cpp.o",
+      "source": "numpy/_core/src/common/npy_hashtable.cpp",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        7550,
+        "fb444698b36e276e3113fcdaff2e3a7a79d73262f209da32e03a19bf07de03ec"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_common_npy_import.c.o",
+      "source": "numpy/_core/src/common/npy_import.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        492,
+        "9383b4047367ac519c6fffca91de1845b5521bc3fbfdcd86d01a2a381de6cd9f"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_common_npy_longdouble.c.o",
+      "source": "numpy/_core/src/common/npy_longdouble.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        4614,
+        "e83a40c0e845f48c838e797c49b8d0ce83c93fe539e369b2598d7ac6815d603b"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_common_ucsnarrow.c.o",
+      "source": "numpy/_core/src/common/ucsnarrow.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        1802,
+        "fdb842f7e99488774e8a1718557f2d10e367ed48ca594fbbb45ae8dbd84e983e"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_common_ufunc_override.c.o",
+      "source": "numpy/_core/src/common/ufunc_override.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        3811,
+        "6588912eb3c40bc0e6790a5eec7387affc50442dc05073e7a846b724909999d3"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_common_numpyos.c.o",
+      "source": "numpy/_core/src/common/numpyos.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        22934,
+        "a9e5cfd2fc5f17ab009cb7122aec3099c73d3a70032651682eca3d59f16a0e83"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_common_npy_cpu_features.c.o",
+      "source": "numpy/_core/src/common/npy_cpu_features.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        31084,
+        "61c41b9a014ae246b7449d84035cc7d0043f89b68f72ae1fcf8a0953bfae6c3b"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_common_npy_cpu_dispatch.c.o",
+      "source": "numpy/_core/src/common/npy_cpu_dispatch.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        2220,
+        "f98c7d7660eb628f76835387dd5a5cc16a3704996b3799ec7fb96755fa481ea2"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_umath_ufunc_type_resolution.c.o",
+      "source": "numpy/_core/src/umath/ufunc_type_resolution.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        77931,
+        "fdf24895570ba5d35b504f36464e52b2fc00157c516446a681bbb1533bc550eb"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_umath_clip.cpp.o",
+      "source": "numpy/_core/src/umath/clip.cpp",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        10862,
+        "28d217d287823031237ff24825e404383a7443447e5c149e307028e1130aac52"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_umath_dispatching.cpp.o",
+      "source": "numpy/_core/src/umath/dispatching.cpp",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        51044,
+        "46bf812c5c99672106d43aa07cebfe13b34948eed5e8252f8f7467a4922e875e"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_umath_extobj.c.o",
+      "source": "numpy/_core/src/umath/extobj.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        15782,
+        "fca65c48114d7b9c4f7140e453e3ea69a24d8ce4aa0619d35ba974c1de1c1813"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_umath_legacy_array_method.c.o",
+      "source": "numpy/_core/src/umath/legacy_array_method.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        14825,
+        "c2e78098574cabb5182548de992778dba8ad4c05aa99a53bb38e0bee00553fb3"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_umath_override.c.o",
+      "source": "numpy/_core/src/umath/override.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        13632,
+        "9159c1a7c1756ca791e437cdd1934b473fd36b6c6f658f7e2fee414534b3c38f"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_umath_reduction.c.o",
+      "source": "numpy/_core/src/umath/reduction.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        16302,
+        "21dedc0e398bbc87ae422ad3465f7d619919d8bdb387b91e70a88a5cac1bf84a"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_umath_ufunc_object.c.o",
+      "source": "numpy/_core/src/umath/ufunc_object.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        219992,
+        "bf5476975362c8bd86a62a8ad4dd3c646d3fbb069a2bae7ded61b295fcfe1a96"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_umath_umathmodule.c.o",
+      "source": "numpy/_core/src/umath/umathmodule.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        9318,
+        "9f7a0ce6d83d09ab9a06a4afa091b2da324a12e73772042446c1baa925c98853"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_umath_special_integer_comparisons.cpp.o",
+      "source": "numpy/_core/src/umath/special_integer_comparisons.cpp",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        13675,
+        "aa11ee0ddc566703f4871b43b884848313cc902ddd24f44f20e9ab915e1eac31"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_umath_string_ufuncs.cpp.o",
+      "source": "numpy/_core/src/umath/string_ufuncs.cpp",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        56093,
+        "d4c3fa1e21ce518bdc8a843e907f5e2b24c3b331d4ce68bbb515a854a0a04470"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_umath_stringdtype_ufuncs.cpp.o",
+      "source": "numpy/_core/src/umath/stringdtype_ufuncs.cpp",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        97737,
+        "cc6381e0d4476b26a5005485b4d2c7b787cb2f7d92ae56431ae974d4fefb53dd"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_umath_wrapping_array_method.c.o",
+      "source": "numpy/_core/src/umath/wrapping_array_method.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        10932,
+        "57504ed683527893d7b4ac65464727a4ba086af03e3604d99797c57c69ae312d"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_umath__scaled_float_dtype.c.o",
+      "source": "numpy/_core/src/umath/_scaled_float_dtype.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        25523,
+        "0e759a75d750ef2abfb7ffb694716a3df3445827fc19a15b02e9301599cc9bb8"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/libargfunc.dispatch.h_baseline.a.p/meson-generated_argfunc.dispatch.c.o",
+      "source": "numpy/_core/libargfunc.dispatch.h_baseline.a.p/argfunc.dispatch.c",
+      "kind": "generated",
+      "area": "core",
+      "sourcePin": [
+        132861,
+        "25af177595b2bf181b48e0381338516a8f8a54133cc64e3b04c57a23863176d4"
+      ],
+      "git": null,
+      "generator": {
+        "classification": "configured-build-input",
+        "exactExplicitGeneratorEdgeRetained": false
+      }
+    },
+    {
+      "role": "numpy/_core/libloops_arithm_fp.dispatch.h_baseline.a.p/meson-generated_loops_arithm_fp.dispatch.c.o",
+      "source": "numpy/_core/libloops_arithm_fp.dispatch.h_baseline.a.p/loops_arithm_fp.dispatch.c",
+      "kind": "generated",
+      "area": "core",
+      "sourcePin": [
+        131873,
+        "2c6574edf3934a4e45629771f267bf221f03ae21d3b69f2a56c64ec61c94e572"
+      ],
+      "git": null,
+      "generator": {
+        "classification": "configured-build-input",
+        "exactExplicitGeneratorEdgeRetained": false
+      }
+    },
+    {
+      "role": "numpy/_core/libloops_arithmetic.dispatch.h_baseline.a.p/meson-generated_loops_arithmetic.dispatch.c.o",
+      "source": "numpy/_core/libloops_arithmetic.dispatch.h_baseline.a.p/loops_arithmetic.dispatch.c",
+      "kind": "generated",
+      "area": "core",
+      "sourcePin": [
+        67142,
+        "937a7039fe16222bdcd89bda8a2505f971f73b471ca899f6c3f87a7ab38018e3"
+      ],
+      "git": null,
+      "generator": {
+        "classification": "configured-build-input",
+        "exactExplicitGeneratorEdgeRetained": false
+      }
+    },
+    {
+      "role": "numpy/_core/libloops_autovec.dispatch.h_baseline.a.p/meson-generated_loops_autovec.dispatch.c.o",
+      "source": "numpy/_core/libloops_autovec.dispatch.h_baseline.a.p/loops_autovec.dispatch.c",
+      "kind": "generated",
+      "area": "core",
+      "sourcePin": [
+        70126,
+        "94ba2c6903c8277520186cc0343ed02fe001e6ba9e95f69ec90d73ad7fd8008a"
+      ],
+      "git": null,
+      "generator": {
+        "classification": "configured-build-input",
+        "exactExplicitGeneratorEdgeRetained": false
+      }
+    },
+    {
+      "role": "numpy/_core/libloops_comparison.dispatch.h_baseline.a.p/meson-generated_loops_comparison.dispatch.c.o",
+      "source": "numpy/_core/libloops_comparison.dispatch.h_baseline.a.p/loops_comparison.dispatch.c",
+      "kind": "generated",
+      "area": "core",
+      "sourcePin": [
+        362662,
+        "7e070eefb9eeca2e17a7b5c9c0773ad7ac20e7b63259fc3a1b578289cf5d296b"
+      ],
+      "git": null,
+      "generator": {
+        "classification": "configured-build-input",
+        "exactExplicitGeneratorEdgeRetained": false
+      }
+    },
+    {
+      "role": "numpy/_core/libloops_exponent_log.dispatch.h_baseline.a.p/meson-generated_loops_exponent_log.dispatch.c.o",
+      "source": "numpy/_core/libloops_exponent_log.dispatch.h_baseline.a.p/loops_exponent_log.dispatch.c",
+      "kind": "generated",
+      "area": "core",
+      "sourcePin": [
+        72897,
+        "2959d49ac66b999701b2ef69b1cf68ab9bbbaf94a228f40d2b9646859774c68c"
+      ],
+      "git": null,
+      "generator": {
+        "classification": "configured-build-input",
+        "exactExplicitGeneratorEdgeRetained": false
+      }
+    },
+    {
+      "role": "numpy/_core/libloops_hyperbolic.dispatch.h_baseline.a.p/meson-generated_loops_hyperbolic.dispatch.c.o",
+      "source": "numpy/_core/libloops_hyperbolic.dispatch.h_baseline.a.p/loops_hyperbolic.dispatch.c",
+      "kind": "generated",
+      "area": "core",
+      "sourcePin": [
+        41859,
+        "866a4a076b90120f9c0b3d2836e9cd14af98b67aabf760a964393f5a303aa882"
+      ],
+      "git": null,
+      "generator": {
+        "classification": "configured-build-input",
+        "exactExplicitGeneratorEdgeRetained": false
+      }
+    },
+    {
+      "role": "numpy/_core/libloops_logical.dispatch.h_baseline.a.p/meson-generated_loops_logical.dispatch.c.o",
+      "source": "numpy/_core/libloops_logical.dispatch.h_baseline.a.p/loops_logical.dispatch.c",
+      "kind": "generated",
+      "area": "core",
+      "sourcePin": [
+        33465,
+        "a2ae693da5177e54710b0d98ab8fb23841cd57777cc1927dc3a49d3d8aa0fd86"
+      ],
+      "git": null,
+      "generator": {
+        "classification": "configured-build-input",
+        "exactExplicitGeneratorEdgeRetained": false
+      }
+    },
+    {
+      "role": "numpy/_core/libloops_minmax.dispatch.h_baseline.a.p/meson-generated_loops_minmax.dispatch.c.o",
+      "source": "numpy/_core/libloops_minmax.dispatch.h_baseline.a.p/loops_minmax.dispatch.c",
+      "kind": "generated",
+      "area": "core",
+      "sourcePin": [
+        592233,
+        "9494368e388ed0994bf219908ea3eef7e8d7e2291343da4ac1876f67b26a2465"
+      ],
+      "git": null,
+      "generator": {
+        "classification": "configured-build-input",
+        "exactExplicitGeneratorEdgeRetained": false
+      }
+    },
+    {
+      "role": "numpy/_core/libloops_modulo.dispatch.h_baseline.a.p/meson-generated_loops_modulo.dispatch.c.o",
+      "source": "numpy/_core/libloops_modulo.dispatch.h_baseline.a.p/loops_modulo.dispatch.c",
+      "kind": "generated",
+      "area": "core",
+      "sourcePin": [
+        206802,
+        "be3902b90411764eadce2e88865a82d2013250ffb833f9f2a02b1140698a1182"
+      ],
+      "git": null,
+      "generator": {
+        "classification": "configured-build-input",
+        "exactExplicitGeneratorEdgeRetained": false
+      }
+    },
+    {
+      "role": "numpy/_core/libloops_trigonometric.dispatch.h_baseline.a.p/src_umath_loops_trigonometric.dispatch.cpp.o",
+      "source": "numpy/_core/src/umath/loops_trigonometric.dispatch.cpp",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        11514,
+        "fb1ca5adef328d6ac9fa645f1642bcefea86188b385f4984eb8d8338aa1cebac"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/_core/libloops_umath_fp.dispatch.h_baseline.a.p/meson-generated_loops_umath_fp.dispatch.c.o",
+      "source": "numpy/_core/libloops_umath_fp.dispatch.h_baseline.a.p/loops_umath_fp.dispatch.c",
+      "kind": "generated",
+      "area": "core",
+      "sourcePin": [
+        109037,
+        "0c90380360bf7c992cf8b42e8f945b5448c49d94978d48dad6365d55310c953e"
+      ],
+      "git": null,
+      "generator": {
+        "classification": "configured-build-input",
+        "exactExplicitGeneratorEdgeRetained": false
+      }
+    },
+    {
+      "role": "numpy/_core/libloops_unary.dispatch.h_baseline.a.p/meson-generated_loops_unary.dispatch.c.o",
+      "source": "numpy/_core/libloops_unary.dispatch.h_baseline.a.p/loops_unary.dispatch.c",
+      "kind": "generated",
+      "area": "core",
+      "sourcePin": [
+        271263,
+        "a2ae8685c32117c5564c6681104a38c8c3fa9e45590cbc5d9579f767ed7fc413"
+      ],
+      "git": null,
+      "generator": {
+        "classification": "configured-build-input",
+        "exactExplicitGeneratorEdgeRetained": false
+      }
+    },
+    {
+      "role": "numpy/_core/libloops_unary_complex.dispatch.h_baseline.a.p/meson-generated_loops_unary_complex.dispatch.c.o",
+      "source": "numpy/_core/libloops_unary_complex.dispatch.h_baseline.a.p/loops_unary_complex.dispatch.c",
+      "kind": "generated",
+      "area": "core",
+      "sourcePin": [
+        8129,
+        "ceb2814a1748217b01170dc60283e6468ab636f8984c308c4c3832f26134b043"
+      ],
+      "git": null,
+      "generator": {
+        "classification": "configured-build-input",
+        "exactExplicitGeneratorEdgeRetained": false
+      }
+    },
+    {
+      "role": "numpy/_core/libloops_unary_fp.dispatch.h_baseline.a.p/meson-generated_loops_unary_fp.dispatch.c.o",
+      "source": "numpy/_core/libloops_unary_fp.dispatch.h_baseline.a.p/loops_unary_fp.dispatch.c",
+      "kind": "generated",
+      "area": "core",
+      "sourcePin": [
+        273351,
+        "0c6386df052b781f28ce4ded6cbb000429ef3b5a0895b279de2d191e70369432"
+      ],
+      "git": null,
+      "generator": {
+        "classification": "configured-build-input",
+        "exactExplicitGeneratorEdgeRetained": false
+      }
+    },
+    {
+      "role": "numpy/_core/libloops_unary_fp_le.dispatch.h_baseline.a.p/meson-generated_loops_unary_fp_le.dispatch.c.o",
+      "source": "numpy/_core/libloops_unary_fp_le.dispatch.h_baseline.a.p/loops_unary_fp_le.dispatch.c",
+      "kind": "generated",
+      "area": "core",
+      "sourcePin": [
+        136843,
+        "4bf5f353c7f3080b184e920969278f9ea1858ff5a0f72853facee3e8d569d1b7"
+      ],
+      "git": null,
+      "generator": {
+        "classification": "configured-build-input",
+        "exactExplicitGeneratorEdgeRetained": false
+      }
+    },
+    {
+      "role": "numpy/_core/_multiarray_umath.a.p/src_npymath_arm64_exports.c.o",
+      "source": "numpy/_core/src/npymath/arm64_exports.c",
+      "kind": "stock",
+      "area": "core",
+      "sourcePin": [
+        694,
+        "7bb65c68f628d8586be39f00b3d8e56480ee8553c27fd44fb3525c9265a012e1"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/linalg/lx_linalg_common.a.p/lapack_lite_python_xerbla.c.o",
+      "source": "numpy/linalg/lapack_lite/python_xerbla.c",
+      "kind": "stock",
+      "area": "linalg",
+      "sourcePin": [
+        1324,
+        "0b83fe0b2dc30520276b00490306f33084fa86e3781ffeeb9c4beb573d838cbb"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/linalg/lx_linalg_common.a.p/lapack_lite_f2c.c.o",
+      "source": "numpy/linalg/lapack_lite/f2c.c",
+      "kind": "stock",
+      "area": "linalg",
+      "sourcePin": [
+        12145,
+        "2dc58f3570188a34aea9ea3a8ba567ad6ff02e989fb11d67e2ff0b6e8703ff5a"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/linalg/lx_linalg_common.a.p/lapack_lite_f2c_c_lapack.c.o",
+      "source": "numpy/linalg/lapack_lite/f2c_c_lapack.c",
+      "kind": "stock",
+      "area": "linalg",
+      "sourcePin": [
+        878639,
+        "972924c41c0f250380594306dd4b5da66a44f3fbad5338ce80c8eb94263d58ed"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/linalg/lx_linalg_common.a.p/lapack_lite_f2c_d_lapack.c.o",
+      "source": "numpy/linalg/lapack_lite/f2c_d_lapack.c",
+      "kind": "stock",
+      "area": "linalg",
+      "sourcePin": [
+        1180203,
+        "324cf7772bca516b2910cf60bb4ff969bf6f3405aff116f281f9276f856f7fd4"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/linalg/lx_linalg_common.a.p/lapack_lite_f2c_s_lapack.c.o",
+      "source": "numpy/linalg/lapack_lite/f2c_s_lapack.c",
+      "kind": "stock",
+      "area": "linalg",
+      "sourcePin": [
+        1161781,
+        "d113d73157b14769cd19a0149cab296de3cb63326eb48e236b4e4d63fa18e371"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/linalg/lx_linalg_common.a.p/lapack_lite_f2c_z_lapack.c.o",
+      "source": "numpy/linalg/lapack_lite/f2c_z_lapack.c",
+      "kind": "stock",
+      "area": "linalg",
+      "sourcePin": [
+        882581,
+        "f14974a1276e6243bd781076a9043780b5484aa12933da777e24b41af5da7b8c"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/linalg/lx_linalg_common.a.p/lapack_lite_f2c_blas.c.o",
+      "source": "numpy/linalg/lapack_lite/f2c_blas.c",
+      "kind": "stock",
+      "area": "linalg",
+      "sourcePin": [
+        561076,
+        "8e86fc4768ff8ac863589cc53c6c48383985ea840c05f2a3249db7fb0be1333f"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/linalg/lx_linalg_common.a.p/lapack_lite_f2c_config.c.o",
+      "source": "numpy/linalg/lapack_lite/f2c_config.c",
+      "kind": "stock",
+      "area": "linalg",
+      "sourcePin": [
+        50226,
+        "738f73fa85e94bbcc2e6fcfc48d9fe138f6518fc35c4b0c811febec7104a4e9b"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/linalg/lx_linalg_common.a.p/lapack_lite_f2c_lapack.c.o",
+      "source": "numpy/linalg/lapack_lite/f2c_lapack.c",
+      "kind": "stock",
+      "area": "linalg",
+      "sourcePin": [
+        45814,
+        "467c1d4ff22220f85cd0769ae7aeff2f2332645753ebe5817ad85fb9c5001132"
+      ],
+      "git": null,
+      "generator": null
+    },
+    {
+      "role": "numpy/linalg/_umath_linalg.a.p/umath_linalg.cpp.o",
+      "source": "numpy/linalg/umath_linalg.cpp",
+      "kind": "stock",
+      "area": "linalg",
+      "sourcePin": [
+        139576,
+        "ef6d46bcd3ba3e59642c4ea54e9728b881f23af4e883164051028f3acd37ff0b"
+      ],
+      "git": null,
+      "generator": null
+    }
+  ],
+  "missing": [
+    "official-stock-git-and-transitive-source-lock",
+    "derivative-transform-source-lock",
+    "configured-baseline-generator-mechanism",
+    "host-generator-and-target-toolchain-locks",
+    "upstream-license-notice-locks"
+  ],
+  "evidence": {
+    "scope": "Independent current local compile/archive/strict-link/engine validate+Module only; no import, guest, original scientific case or formal Site",
+    "coreRoles": 128,
+    "linalgRoles": 10,
+    "stockRoles": 112,
+    "generatedRoles": 26,
+    "definedCallableWires": 21,
+    "typedWasiImports": 40,
+    "wasmBytes": 34600803,
+    "mapBytes": 6906516,
+    "currentSelectedBytes": 41533711,
+    "engineValidated": true,
+    "engineModuleConstructed": true,
+    "engineInstanceConstructed": false,
+    "guestExecuted": false
+  },
+  "runtime": {
+    "target": "wasm32-wasip1",
+    "profile": "corrected static CPython, derivative NumPy Meson graph, bundled genuine Linalg fallback",
+    "sourceOnly": true,
+    "realImportExecuted": false,
+    "legacyCasePassed": false,
+    "siteActivation": false
+  }
+}
