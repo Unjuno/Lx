@@ -16,9 +16,29 @@ class ProviderPlanTests(unittest.TestCase):
     def setUp(self):
         self.p = ar.load_provider_lock()
     def test_exact_roster(self):
-        self.assertEqual(len(self.p["roles"]), 126)
+        self.assertEqual(len(self.p["roles"]), 130)
         self.assertEqual(len(self.p["measuredExpectedOwner"]), 379)
-        self.assertEqual([g["count"] for g in self.p["groups"]], [6, 11, 9, 13, 10, 3, 1, 8, 6, 4, 10, 3, 3, 8, 1, 1, 5, 6, 2, 3, 2, 2, 4, 2, 3])
+        self.assertEqual([g["count"] for g in self.p["groups"]], [6, 11, 9, 13, 10, 3, 1, 8, 6, 4, 10, 3, 3, 8, 1, 1, 5, 6, 2, 3, 2, 2, 4, 2, 3, 3, 1])
+    def test_table_registration_candidate_plan(self):
+        roles = ar.selected_provider_roles(self.p, ["table-c-stream-core", "table-dataset-scanner"], [])
+        self.assertEqual([(r["path"], r["profile"]) for r in roles], [
+            ("cpp/src/arrow/c/bridge.cc", "core"),
+            ("cpp/src/arrow/table.cc", "core"),
+            ("cpp/src/arrow/record_batch.cc", "core"),
+            ("cpp/src/arrow/dataset/scanner.cc", "dataset")])
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(ar.main(["plan-providers", "--group", "table-c-stream-core",
+                                      "--group", "table-dataset-scanner"]), 0)
+        plan = json.loads(out.getvalue())
+        self.assertEqual(plan["priorMeasuredOwners"], [])
+        self.assertIsNone(plan["flags"])
+        self.assertEqual(plan["flagsByProfile"]["core"], ar.PROVIDER_FLAGS)
+        self.assertEqual(plan["flagsByProfile"]["dataset"], ar.DATASET_PROVIDER_FLAGS)
+        self.assertFalse(plan["native"]); self.assertFalse(plan["link"])
+        self.assertFalse(plan["guest"]); self.assertFalse(plan["site"])
+        self.assertFalse(self.p["evidence"]["tableRegistrationSourceCandidates"]["compiled"])
+        self.assertFalse(self.p["evidence"]["tableRegistrationSourceCandidates"]["typedOwnerObserved"])
     def test_prior_wires(self):
         self.assertEqual(sum(any(v[:2] == [0, 0] for v in r.get("priorReferenceKinds", []))
                              or r.get("priorReferenceClass") == [0, 0] for r in self.p["measuredExpectedOwner"]), 373)

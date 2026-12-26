@@ -98,4 +98,14 @@ python3 arrow_recipe.py compile-providers --group datum-builder-buffer \
   --sdk ./wasi-sdk --arrow-archive /path/to/apache-arrow-20.0.0.tar.gz --out ./datum-builder-buffer-native
 ```
 
-The finite plan now contains 126 roles and 379 distinct prior measured strong identities (373 CODE function-index, six other-only), eight separately retained weak CODE/COMDAT candidates and their earlier strong-only target HOLD, plus fourteen separately observed strong definitions. The separate free Builder HOLD is not counted among strong or weak owners. Existing source and archive pins, target profile, bounded compile-only execution and dependency checks remain unchanged; no per-role CMake database, final link, COMDAT survivor, calculation, guest or Site result is established.
+The previously measured finite plan contains 126 roles and 379 distinct prior measured strong identities (373 CODE function-index, six other-only), eight separately retained weak CODE/COMDAT candidates and their earlier strong-only target HOLD, plus fourteen separately observed strong definitions. The separate free Builder HOLD is not counted among strong or weak owners. Existing source and archive pins, target profile, bounded compile-only execution and dependency checks remain unchanged; no per-role CMake database, final link, COMDAT survivor, calculation, guest or Site result is established.
+
+### Table-to-DuckDB registration source candidates
+
+The new source-only candidate plan adds four exact official Arrow 20.0.0 translation units: core `table.cc`, `record_batch.cc`, `c/bridge.cc`, and dataset `dataset/scanner.cc`. The finite plan now contains 130 roles, but all 379 prior strong measured owner identities, eight separate weak candidates, and three scoped missing owners are unchanged; there are zero newly measured typed owner identities. The two new groups use the existing core and dataset profiles and the same explicit dataset include roots.
+
+```sh
+python3 arrow_recipe.py plan-providers --group table-c-stream-core --group table-dataset-scanner
+```
+
+The genuine DuckDB 1.3.0 PyArrow Table registration branch uses the dataset scanner and a RecordBatchReader C stream export; registering a raw capsule instead is a different dispatch path. Existing generated `lib.cpp` and `_dataset.cpp` pins and prior native compile-only evidence are retained, not repeated. Current object custody and type/link closure, generated extension package importability, original calculation, C-stream lifetime and release at runtime, and Site execution remain unverified. This narrow shared route is separate from any original workload that requires actual Polars or Parquet operations.

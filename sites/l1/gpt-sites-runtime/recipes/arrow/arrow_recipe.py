@@ -504,7 +504,7 @@ def add_compile_args(p):
     p.add_argument("--arrow-archive", required=True)
 
 # The separate manifest records measured stock provider role candidates, not a full link.
-PROVIDER_LOCK_PIN = [231507,"3d8d594d569a7e50832ea95c4a1f1dae8297becb7499e92824b65dd8368f9d60"]
+PROVIDER_LOCK_PIN = [233510,"b65a6e27091ab0e69db3d06ba5435581b1a6b54042a0c3e589f59edab13fd163"]
 PROVIDER_FLAGS = ["-DARROW_EXPORTING","-DARROW_WITH_TIMING_TESTS","--no-default-config","-fexceptions","-fwasm-exceptions","-mllvm","-wasm-use-legacy-eh=false","-mllvm","-wasm-enable-sjlj","-Qunused-arguments","-fcolor-diagnostics","-Wall","-Wno-unknown-warning-option","-Wno-pass-failed","-O3","-DNDEBUG","-O2","-std=c++17","-fPIC"]
 
 ACERO_PROVIDER_FLAGS = ["-DARROW_ACERO_EXPORTING", *PROVIDER_FLAGS[1:]]
@@ -529,7 +529,7 @@ def load_provider_lock(path=None):
     finally:
         os.close(fd)
     p = json.loads(raw)
-    checked(p["schema"] == "lx.arrow2000.wasi-provider-candidates/v8" and
+    checked(p["schema"] == "lx.arrow2000.wasi-provider-candidates/v9" and
             p["target"] == "wasm32-wasip1" and p["profile"]["host"] == "linux-x86_64" and
             p["profile"]["flags"] == PROVIDER_FLAGS and
             p["profile"]["flagsByRole"] == PROVIDER_PROFILES, "provider profile mismatch")
@@ -538,11 +538,11 @@ def load_provider_lock(path=None):
             [archive["size"], archive["sha256"]], "provider upstream pin mismatch")
     groups = {g["id"]: g for g in p["groups"]}
     roles = {r["path"]: r for r in p["roles"]}
-    checked(len(groups) == 25 and len(roles) == len(p["roles"]) == 126,
+    checked(len(groups) == 27 and len(roles) == len(p["roles"]) == 130,
             "provider roster size or duplicate")
     for n, r in roles.items():
         relative_name(n)
-        checked(re.fullmatch(r"(?:cpp/src/arrow/(?:compute/[a-zA-Z0-9_/]+|acero/[a-zA-Z0-9_/]+|dataset/[a-zA-Z0-9_/]+|array/builder_base|datum|buffer|util/(?:fixed_width_internal|bit_block_counter|bitmap_ops|bit_util|bit_run_reader|basic_decimal|decimal))|python/pyarrow/src/arrow/python/[a-zA-Z0-9_/]+)[.]cc", n) is not None
+        checked(re.fullmatch(r"(?:cpp/src/arrow/(?:compute/[a-zA-Z0-9_/]+|acero/[a-zA-Z0-9_/]+|dataset/[a-zA-Z0-9_/]+|table|record_batch|c/bridge|array/builder_base|datum|buffer|util/(?:fixed_width_internal|bit_block_counter|bitmap_ops|bit_util|bit_run_reader|basic_decimal|decimal))|python/pyarrow/src/arrow/python/[a-zA-Z0-9_/]+)[.]cc", n) is not None
                 and r["group"] in groups and r["profile"] in PROVIDER_PROFILES
                 and r["profile"] == groups[r["group"]]["profile"]
                 and (r["profile"] == "acero") == n.startswith("cpp/src/arrow/acero/")
