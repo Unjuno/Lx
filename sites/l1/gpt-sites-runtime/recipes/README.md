@@ -66,3 +66,18 @@ python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py run polars stage-in
 These stage source/toolchain inputs only. They do not complete the Cargo
 active dependency graph, native extension build, strict link or original
 L19 execution, and no live Site routing changes.
+
+## CPython WASIp1 static-provider source profile
+
+The [CPython 3.13.18 WASIp1 recipe](cpython-wasip1/README.md)
+provides offline source and configured-text checks plus an explicit
+static-only command plan for operator-supplied, pinned public inputs.
+An independently checked native build produced 289 Wasm object members
+in the static CPython archive. The selected target configuration and
+archive member evidence are provider-level results, not a complete
+Python-extension link or original scientific execution.
+
+The common dispatcher can discover and check this source-preflight recipe
+without changing existing workflows or GPT Sites routing. The recipe does
+not download sources, install a runtime, execute build commands, or
+start a guest calculation.
