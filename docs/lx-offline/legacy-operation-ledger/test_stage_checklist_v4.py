@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Actual V7 document smoke and synthetic mutation tests, no guest/network."""
+"""Actual V8 document smoke and synthetic mutation tests, no guest/network."""
 import copy
 import importlib.util
 import json
@@ -78,13 +78,30 @@ cases=[
     ("historical Linux source digest fabricated",lambda d:row(d,"science-plus/zarr")["historical_linux_evidence"].__setitem__("submitted_source_sha256","0"*64),"historical Linux evidence field: submitted_source_sha256"),
     ("historical Wasm source binding fabricated",lambda d:row(d,"science-plus/zarr")["historical_linux_evidence"].__setitem__("historical_wasm_submitted_source_bound",True),"historical Linux evidence field: historical_wasm_submitted_source_bound"),
     ("historical writer close fabricated",lambda d:row(d,"science-plus/zarr")["historical_linux_evidence"].__setitem__("prior_writer_explicit_close_in_source",True),"historical Linux evidence field: prior_writer_explicit_close_in_source"),
-    ("current compile fabricated",lambda d:row(d,"science-plus/zarr")["historical_linux_evidence"].__setitem__("current_wasm_compile_measured",True),"historical Linux evidence field: current_wasm_compile_measured"),
-    ("current guest fabricated",lambda d:row(d,"science-plus/zarr")["historical_linux_evidence"].__setitem__("new_local_wasm_guest_this_snapshot",True),"historical Linux evidence field: new_local_wasm_guest_this_snapshot"),
+    ("current compile evidence omitted",lambda d:row(d,"science-plus/zarr")["historical_linux_evidence"].__setitem__("current_wasm_compile_measured",None),"historical Linux evidence field: current_wasm_compile_measured"),
+    ("current guest evidence removed",lambda d:row(d,"science-plus/zarr")["historical_linux_evidence"].__setitem__("new_local_wasm_guest_this_snapshot",False),"historical Linux evidence field: new_local_wasm_guest_this_snapshot"),
     ("historical Linux reference removed",lambda d:row(d,"science-plus/zarr").pop("historical_linux_evidence"),"historical Linux reference roster"),
     ("historical Linux reference copied other case",lambda d:row(d,"base/scikit-image").__setitem__("historical_linux_evidence",copy.deepcopy(row(d,"science-plus/zarr")["historical_linux_evidence"])),"historical Linux reference roster"),
-    ("Linux promoted to local Wasm PASS",lambda d:row(d,"science-plus/zarr")["gates"]["local_original"].__setitem__("state","reported_verified_scoped"),"historical Linux is not Wasm acceptance"),
+    ("historical Linux alone promoted to local Wasm PASS",lambda d:row(d,"science-plus/zarr").pop("local_semantic_summary"),"local semantic summary roster"),
     ("historical fixture byte count bool",lambda d:row(d,"science-plus/zarr")["historical_linux_evidence"].__setitem__("fixture_bytes",True),"historical Linux evidence field: fixture_bytes"),
 
+    ("misplaced local semantic summary",lambda d:row(d,"base/wavelets").__setitem__("local_semantic_summary",copy.deepcopy(row(d,"science-plus/zarr")["local_semantic_summary"])),"local semantic summary roster"),
+    ("local guest nonzero return forged",lambda d:row(d,"science-plus/zarr")["local_semantic_summary"].__setitem__("guest_return_code",1),"local semantic summary exact evidence"),
+    ("local return bool instead of int",lambda d:row(d,"science-plus/zarr")["local_semantic_summary"].__setitem__("guest_return_code",False),"local semantic summary exact evidence"),
+    ("local expected count fabricated",lambda d:row(d,"science-plus/zarr")["local_semantic_summary"].__setitem__("expected_values_agree",11),"local semantic summary exact evidence"),
+    ("local reopen omitted",lambda d:row(d,"science-plus/zarr")["local_semantic_summary"].__setitem__("fresh_read_only_reopen",False),"local semantic summary exact evidence"),
+    ("local same-result verification omitted",lambda d:row(d,"science-plus/zarr")["local_semantic_summary"].__setitem__("same_result_independent",False),"local semantic summary exact evidence"),
+    ("local guest replay fabricated",lambda d:row(d,"science-plus/zarr")["local_semantic_summary"].__setitem__("guest_replay",True),"local semantic summary exact evidence"),
+    ("local historical Wasm identity fabricated",lambda d:row(d,"science-plus/zarr")["local_semantic_summary"].__setitem__("historical_wasm_submitted_source_bound",True),"local semantic summary exact evidence"),
+    ("local formal Site invented",lambda d:row(d,"science-plus/zarr")["local_semantic_summary"].__setitem__("formal_site",True),"local semantic summary exact evidence"),
+    ("local private raw row field added",lambda d:row(d,"science-plus/zarr").__setitem__("private_raw","synthetic"),"local semantic row exact keys"),
+    ("local private owner scope fabricated",lambda d:row(d,"science-plus/zarr")["gates"]["durable_and_github"]["owner_private_material"].__setitem__("scope","new raw archive posted"),"local semantic owner/private unchanged"),
+    ("local private reference fabricated",lambda d:row(d,"science-plus/zarr")["public_evidence"].__setitem__("additional_public_reference","new private reference"),"local semantic owner/private unchanged"),
+    ("local summary private trace field added",lambda d:row(d,"science-plus/zarr")["local_semantic_summary"].__setitem__("private_trace","synthetic"),"local semantic summary exact evidence"),
+    ("local scoped gate altered",lambda d:row(d,"science-plus/zarr")["gates"]["local_original"].__setitem__("state","partial"),"local semantic summary gate"),
+    ("local public scope raw publication",lambda d:row(d,"science-plus/zarr")["gates"]["durable_and_github"]["public_evidence"].__setitem__("scope","raw receipt published"),"local semantic public scope"),
+    ("local Site current gate fabricated",lambda d:row(d,"science-plus/zarr")["current_site"]["actual_original"].update(state="reported_verified_scoped",started=True,science_pass=True),"local semantic summary not formal Site"),
+    ("local next guest replay request",lambda d:row(d,"science-plus/zarr").__setitem__("next","Run guest again"),"local semantic next scope"),
     ("missing port build evidence",lambda d:row(d,"base/xgboost").pop("port_build_evidence"),"port build evidence roster"),
     ("misplaced port build evidence",lambda d:row(d,"base/sklearn").__setitem__("port_build_evidence",copy.deepcopy(row(d,"base/lightgbm")["port_build_evidence"])),"port build evidence roster"),
     ("fabricated object digest",lambda d:row(d,"base/xgboost")["port_build_evidence"]["object"].__setitem__("sha256","0"*64),"port build exact evidence"),
@@ -125,6 +142,9 @@ build_line=next(l for l in human.splitlines() if l.startswith("- Port build evid
 passed.append(reject_human("human compiled evidence contradiction",human.replace(build_line,build_line.replace("compile_only_relocatable_wasm32_wasip1","linked_provider",1),1),"human port build evidence contradiction"))
 math_line=next(l for l in human.splitlines() if l.startswith("- Public retained math `base/sklearn`"))
 passed.append(reject_human("human retained math omitted",human.replace(math_line+"\n","",1),"human public math evidence contradiction"))
+summary_line=next(l for l in human.splitlines() if l.startswith("- Local semantic summary `science-plus/zarr`"))
+passed.append(reject_human("human local semantic summary contradiction",human.replace(summary_line,summary_line.replace("Local science PASS","Formal Site PASS",1),1),"human local semantic summary contradiction"))
+passed.append(reject_human("human local semantic summary omitted",human.replace(summary_line+"\n","",1),"human local semantic summary contradiction"))
 # Genuine synthetic future success is counted only after separate same-ID evidence;
 # this is not evidence of any actual Site result.
 x=copy.deepcopy(doc);cc=c(x);cc["actual_original"].update(state="reported_verified_scoped",started=True,science_pass=True);cc["independent_same_id"].update(state="reported_verified_scoped",same_id_verified=True)

@@ -1,6 +1,6 @@
-# LX original 38-case stage checklist (v7)
+# LX original 38-case stage checklist (v8)
 
-As of 2026-12-26T11:41:00+09:00 (JST). Fixed original scientific cases, not package counts, catalog counts or synthetic test totals.
+As of 2026-12-26T13:05:00+09:00 (JST). Fixed original scientific cases, not package counts, catalog counts or synthetic test totals.
 
 - Scientific denominator: **38**; separate non-science controls: **3**.
 - Historical owner-reported formal PASS: **4/38 (10.53%)**; not re-certified by this snapshot.
@@ -11,7 +11,7 @@ Full gate scopes, immutable fixture and public CI references and prior measured 
 
 ## New source and compile-only port evidence (v7)
 
-These are independently checked prerequisite artifacts, not provider links, original scientific guest executions, or formal Site admissions. Existing case gates and tallies remain unchanged.
+These are independently checked prerequisite artifacts, not provider links, original scientific guest executions, or formal Site admissions. These v7 prerequisite evidence fields remain unchanged in v8; the separately recorded local Zarr science result is not a formal Site admission.
 
 - Port build evidence `base/xgboost`: **compile_only_relocatable_wasm32_wasip1**; Fixed native C API semantic fixture and reversed-label control compiled only; stock Python API, native provider, final link and scientific result unverified.
 - Port build evidence `base/lightgbm`: **compile_only_relocatable_wasm32_wasip1**; Typed native API reference object only; no actual provider, static resolver, ctypes callback, training or prediction.
@@ -29,18 +29,19 @@ These use exact pre-existing public witnesses and do not replay guests or establ
 
 ## Local evidence, not formal Site admission
 
-The following case-scoped local evidence does not add to the formal Site numerator. Earlier archived evidence recovered in this snapshot is not a newly executed result. Historical wrapper identity and numerical-result scope are kept distinct.
+The following case-scoped local evidence does not add to the formal Site numerator. Previously archived evidence is not a newly executed result; v8 adds one path-free, independently verified current local Zarr result. Historical wrapper identity and numerical-result scope are kept distinct.
 
 - Local evidence `base/cvxpy-osqp`: **Prior archived original PASS** (prior archived receipt and current independent selected projection; historical reviewer unknown; no new execution); Prior corrected archived original result and reported independent-science flag; current selected projection independently joined numeric fields and exact receipt identities, not a new actual or proof of the historical reviewer.
 - Local evidence `base/highs`: **Prior archived original PASS** (prior archived receipt and current independent selected projection; historical reviewer unknown; no new execution); Prior archived standalone highspy and distinct SciPy optimization native results; exact public submitted-source reference joined and existing numerical witness independently projected. No new guest or historical reviewer re-certification.
 - Local evidence `base/wavelets`: **Original assertion PASS** (same-attempt independent local evidence); Local fixed original assertion marker and byte-exact historical output independently verified. No independent numeric vector emitted and first exact cause unproven.
 - Local evidence `base/scikit-image`: **Prior archived original PASS** (prior archived receipt and current independent selected projection; historical reviewer unknown; no new execution); Prior archived original numerical result; exact public 183-byte fixture and current selected proof joined, independent flood-fill labels/areas and derived answer digest match. No new guest or historical reviewer re-certification.
 - Local evidence `science-plus/shapely-pyproj`: **Prior independently reported original PASS** (pre-existing owner index reports independent local evidence; no new execution); Prior technical index reports independently verified exact original geometric intersection and projection; public submitted-source reference matches prior reported pin. Current rendered index projection independently joined, not new raw result or guest. The rendered index does not explicitly establish a start count or separate return code.
+- Local semantic summary `science-plus/zarr`: **Local science PASS**; Current local original-case Zarr workflow completed with guest return code 0 and one start; fresh read-only reopening and all 12 expected values agreed, independently verified on the same retained result. No guest replay or formal Site admission.
 - Local evidence `engineering/gmpy2`: **New-wrapper semantic PASS** (same-attempt independent local evidence); Exact old metric and independent binary256 numerical oracle with new wrapper and designed nonempty warning. Historical submitted wrapper identity false.
 - Local evidence `engineering/statsmodels`: **Prior independently reported original PASS** (pre-existing owner index reports independent local evidence; no new execution); Prior version-0 owner cross-index explicitly records independent exact original numerical PASS at 96 MiB. Existing metadata found in this snapshot, not a newly executed/observed guest or new archive readback.
 - Local evidence `engineering/portable-fem`: **Original numerical science PASS** (same-attempt independent local evidence); Independent same-attempt exact old Wasm artifacts, corrected narrow format oracle and independently measured analytic FEM solution; no threshold change.
 
-- Historical Linux reference `science-plus/zarr`: **Exact submitted source** (313 bytes, terminal digest match); Exact public historical Linux source and terminal digest join only; fresh read-only reopen is explicit in source, no writer close. Existing archived Wasm numeric/directory receipt does not establish historical Wasm argv or direct API reopening. Current material and generated host evidence separate.
+- Historical Linux reference `science-plus/zarr`: **Exact submitted source** (313 bytes, terminal digest match); Exact public historical Linux source and terminal digest join only; fresh read-only reopen is explicit in Linux source, no writer close. The historical archived Wasm submitted-source identity remains unknown. The separately recorded current local Wasm workflow has independent successful create/write/close/fresh read-only reopen and all 12 values agreeing; this is not a historical byte-identity claim.
 
 ## Active release: v73
 
@@ -72,7 +73,7 @@ Current formal admission requires an exact original case and approved runtime/sc
 | `science-plus/ase` | 17 | Partial | Verified scoped | Verified scoped | Verified scoped | Unknown | Unknown | Unknown | Unknown | Reported PASS |
 | `science-plus/pyscf` | 18 | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | — |
 | `science-plus/shapely-pyproj` | 19 | Partial | Reported verified | Reported verified | Reported verified | Reported scoped | Unknown | Unknown | Unknown | — |
-| `science-plus/zarr` | 20 | Reported verified | Partial | Partial | Partial | Reported scoped | Unknown | Unknown | Unknown | — |
+| `science-plus/zarr` | 20 | Reported verified | Reported verified | Reported verified | Reported verified | Reported scoped | Unknown | Unknown | Unknown | — |
 | `science-plus/base-regression` | 21 | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | — |
 | `science-plus/portable-materials` | 75 | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | — |
 | `engineering/poisson-fem` | 37 | Partial | Verified scoped | Verified scoped | Verified scoped | Unknown | Unknown | Unknown | Unknown | Reported PASS |
@@ -208,11 +209,11 @@ Full prior and current scopes remain in the machine-readable checklist. The five
 
 - Original reference: Pinned original Linux fixture and successful terminal; exact 272-byte public literal plus 41-byte harness suffix independently matches the historical submitted-source SHA (313 bytes). Linux source creates a path-based directory array, writes all 12 values, calls a fresh read-only open_array and asserts values/chunks; it does not explicitly close the prior writer. This Linux identity is not a historical or current Wasm execution binding.
 - Material: Exact selected current raw module49,103,494 bytes and deterministic neutral sorted data2,684 files /277 dirs /37,275,969 bytes independently restored/verified from owner-private archive plus prior exact L15 base; selected136 delta leaves1,085,546 bytes only added, no whole archive replay or duplicate base restoration. All current slice and whole digests, index and receipt independently verified; historical module raw SHA unknown. Current materials are local, not a finalized Site lock or new combined saved archive.
-- Migration/link: Prior archived host reports 42 exact provider wires; full actual current typed ABI/compile terminal not established after environment interruption. Dormant bounded virtual directory host corrected exact-path BOM alias; generated23/23 independently matched, no guest or real filesystem/network. Synthetic proof is not actual LocalStore create/reopen. New standalone entry/trace plan remains held; no inferred module declaration or final IDs.
-- Local original: Prior archived Wasm terminal has one start, host/guest return0, elapsed47.581605s, stdout39 and nonempty stderr257 crc32c deprecation warning. Selected retained proof verifies real directory metadata/four chunks, int32 shape3x4/chunks2x2 and all 12 values0–11. Exact 475-byte transport candidate is reconstructed from public literal and matches archived manifest membership, but actual historical Wasm submitted argv/source binding and direct new read-only LocalStore reopening are not established. No new Wasm guest in this snapshot.
-- Independent result: Existing archived independent host Zstd decode and current retained projection independently join exact values, four chunk positions and edge zero padding (sum66); this is scoped numeric/directory evidence, not proof of the guest LocalStore API create/reopen or exact Wasm execution source. New material readback is independent custody only. The exact 313-byte historical Linux source-terminal join is separate and does not transfer to Wasm.
+- Migration/link: The current fixed local Wasm route was measured and independently joined to the bounded original-case workflow. source-only and preflight readiness are not guest acceptance. This is local evidence, not historical Wasm wrapper identity or a Site provider/deployment proof.
+- Local original: A newly authorized genuine local original-case Zarr 3.0.8 workflow completed with one guest start and return code 0. It created the directory array, wrote and closed the data, freshly reopened it read-only and read all 12 expected values. Earlier unsuccessful or incomplete efforts are not counted as successful workflows. This is a local original-case semantic science result, not formal Site acceptance.
+- Independent result: An independent reviewer checked the same retained successful local result without another guest run. All 12 expected values agreed, fresh read-only reopening and successful completion were independently confirmed. Local semantic science PASS only; no current Site or historical Wasm submitted-source identity assertion.
 - Durability: Existing owner version-0 archive17,832,005 bytes observed current whole digest, bounded selected proof and metadata only; historical whole digest unknown. Independently current restored module and neutral data/index/receipt plus already preserved L15 base, no combined new owner save or public distribution. No formal Site transfer.
-- Next: Resolve current compile-only terminal under a valid separate gate, bind exact source/typed host/limits and fixed directory-create/write/fresh-reopen trace, and obtain only the necessary distinct authorized actual workflow evidence if prior Wasm binding remains unproved. No root/auth/guest replay from this ledger; formal owner-only Site and independent same-ID result remain separate.
+- Next: Preserve the separately verified local result under owner-only authorization, and evaluate integration with the existing Site under a separate approved release/execution scope; no new guest, transfer or formal Site acceptance is implied by this public summary.
 
 ### science-plus/base-regression
 

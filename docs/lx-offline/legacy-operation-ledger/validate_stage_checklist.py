@@ -104,8 +104,8 @@ HISTORICAL_LINUX_EXPECTED = {
     "fresh_readonly_reopen_in_source":True,
     "prior_writer_explicit_close_in_source":False,
     "historical_wasm_submitted_source_bound":None,
-    "current_wasm_compile_measured":None,
-    "new_local_wasm_guest_this_snapshot":False,
+    "current_wasm_compile_measured":True,
+    "new_local_wasm_guest_this_snapshot":True,
 }
 def check_historical_linux(row):
     require(row["id"]=="science-plus/zarr","historical Linux case")
@@ -114,7 +114,8 @@ def check_historical_linux(row):
     for key,value in HISTORICAL_LINUX_EXPECTED.items():
         require(type(e[key]) is type(value) and e[key]==value,"historical Linux evidence field: "+key)
     require(type(e["scope"]) is str and bool(e["scope"].strip()),"historical Linux scope")
-    require(all(row["gates"][key]["state"]=="partial" for key in ("migration_link","local_original","independent_result")) and "local_evidence" not in row,"historical Linux is not Wasm acceptance")
+    require("local_evidence" not in row,"historical Linux is not Wasm acceptance")
+    require(e["scope"] == "Exact public historical Linux source and terminal digest join only; fresh read-only reopen is explicit in Linux source, no writer close. The historical archived Wasm submitted-source identity remains unknown. The separately recorded current local Wasm workflow has independent successful create/write/close/fresh read-only reopen and all 12 values agreeing; this is not a historical byte-identity claim.","historical Linux scope exact")
     return "- Historical Linux reference \x60science-plus/zarr\x60: **Exact submitted source** (313 bytes, terminal digest match); "+e["scope"]
 # Fixed finite evidence set for this public snapshot. Exact types and values matter:
 # a compiled object is not a linked provider or a scientific result.
@@ -144,11 +145,33 @@ def check_v7_evidence(rows, human):
             "human port build evidence contradiction")
     require([l for l in actual_lines if l.startswith("- Public retained math `")] == math_lines,
             "human public math evidence contradiction")
+# The sole new local result is a user-approved, path-free summary, not a receipt.
+ZARR_ROW_KEYS = set(json.loads("[\"id\",\"profile\",\"case\",\"legacy_fixture\",\"legacy_terminal\",\"selected_legacy_distribution_versions\",\"gates\",\"historical_formal\",\"public_evidence\",\"next\",\"attempt_history\",\"current_site\",\"historical_linux_evidence\",\"local_semantic_summary\"]"))
+ZARR_OWNER_GATE = json.loads("{\"state\":\"reported_scoped\",\"scope\":\"Existing owner version-0 archive17,832,005 bytes observed current whole digest, bounded selected proof and metadata only; historical whole digest unknown. Independently current restored module and neutral data/index/receipt plus already preserved L15 base, no combined new owner save or public distribution. No formal Site transfer.\"}")
+ZARR_PUBLIC_REFERENCES = json.loads("{\"offline\":[],\"github_ci\":[],\"historical_catalog\":[],\"additional_public_reference\":null}")
+ZARR_LOCAL_SUMMARY = json.loads("{\"classification\":\"local_semantic_science_pass\",\"guest_return_code\":0,\"guest_start_count\":1,\"expected_values_agree\":12,\"expected_values_total\":12,\"fresh_read_only_reopen\":true,\"same_result_independent\":true,\"guest_replay\":false,\"historical_wasm_submitted_source_bound\":null,\"formal_site\":false,\"scope\":\"Current local original-case Zarr workflow completed with guest return code 0 and one start; fresh read-only reopening and all 12 expected values agreed, independently verified on the same retained result. No guest replay or formal Site admission.\"}")
+ZARR_LOCAL_GATES = json.loads("{\"migration_link\":{\"state\":\"reported_verified_scoped\",\"scope\":\"The current fixed local Wasm route was measured and independently joined to the bounded original-case workflow. source-only and preflight readiness are not guest acceptance. This is local evidence, not historical Wasm wrapper identity or a Site provider/deployment proof.\"},\"local_original\":{\"state\":\"reported_verified_scoped\",\"scope\":\"A newly authorized genuine local original-case Zarr 3.0.8 workflow completed with one guest start and return code 0. It created the directory array, wrote and closed the data, freshly reopened it read-only and read all 12 expected values. Earlier unsuccessful or incomplete efforts are not counted as successful workflows. This is a local original-case semantic science result, not formal Site acceptance.\"},\"independent_result\":{\"state\":\"reported_verified_scoped\",\"scope\":\"An independent reviewer checked the same retained successful local result without another guest run. All 12 expected values agreed, fresh read-only reopening and successful completion were independently confirmed. Local semantic science PASS only; no current Site or historical Wasm submitted-source identity assertion.\"}}")
+ZARR_PUBLIC_GATE = json.loads("{\"state\":\"reported_scoped\",\"scope\":\"This snapshot contains only an approved path-free public summary of the independently verified local Zarr result; no private raw proof, runtime identifiers, trace or private code is published.\"}")
+ZARR_CURRENT_SITE = json.loads("{\"version\":73,\"deployment\":{\"state\":\"unknown\",\"scope\":\"Exact current case-specific deployment not established in this snapshot.\"},\"actual_original\":{\"state\":\"unknown\",\"scope\":\"No current v73 actual original computation established in this snapshot.\",\"started\":null,\"science_pass\":null},\"independent_same_id\":{\"state\":\"unknown\",\"scope\":\"No current v73 independently retrieved immutable same-ID result established; no dispatch or inferred identifier.\",\"same_id_verified\":null}}")
+ZARR_NEXT = "Preserve the separately verified local result under owner-only authorization, and evaluate integration with the existing Site under a separate approved release/execution scope; no new guest, transfer or formal Site acceptance is implied by this public summary."
+ZARR_SUMMARY_LINE = "- Local semantic summary `science-plus/zarr`: **Local science PASS**; Current local original-case Zarr workflow completed with guest return code 0 and one start; fresh read-only reopening and all 12 expected values agreed, independently verified on the same retained result. No guest replay or formal Site admission."
+def check_v8_local_summary(rows, human):
+    require({r["id"] for r in rows if "local_semantic_summary" in r}=={"science-plus/zarr"},"local semantic summary roster")
+    row=next(r for r in rows if r["id"]=="science-plus/zarr")
+    require(set(row)==ZARR_ROW_KEYS,"local semantic row exact keys")
+    require(exact_evidence(row["local_semantic_summary"], ZARR_LOCAL_SUMMARY),"local semantic summary exact evidence")
+    require(all(exact_evidence(row["gates"][k], e) for k,e in ZARR_LOCAL_GATES.items()),"local semantic summary gate")
+    require(exact_evidence(row["gates"]["durable_and_github"]["public_evidence"],ZARR_PUBLIC_GATE),"local semantic public scope")
+    require(exact_evidence(row["gates"]["durable_and_github"]["owner_private_material"],ZARR_OWNER_GATE) and exact_evidence(row["public_evidence"],ZARR_PUBLIC_REFERENCES),"local semantic owner/private unchanged")
+    require(exact_evidence(row["current_site"],ZARR_CURRENT_SITE),"local semantic summary not formal Site")
+    require(row["next"]==ZARR_NEXT,"local semantic next scope")
+    require([line for line in human.splitlines() if line.startswith("- Local semantic summary `")]==[ZARR_SUMMARY_LINE],"human local semantic summary contradiction")
 def validate(ledger, previous, doc, human):
     require(previous.get("schema") == "lx.original38.stage-checklist/v1", "previous schema")
     require(doc.get("schema") == "lx.original38.stage-checklist/v2", "current schema")
-    require(type(doc.get("snapshot_version")) is int and doc["snapshot_version"]==7, "snapshot version")
-    require(doc.get("snapshot_parent_commit")=="efbacaad198860c06074155c056418fa5f475128", "snapshot parent")
+    require(type(doc.get("snapshot_version")) is int and doc["snapshot_version"]==8, "snapshot version")
+    require(doc.get("snapshot_parent_commit")=="19760e9a0c9f5eac65f135827bc87ca7d7a17b06", "snapshot parent")
+    require(doc.get("as_of")=="2026-12-26T13:05:00+09:00" and doc.get("scope")=="Status by fixed original scientific case, not package count, catalog count, or average of intermediate gates. Public references and path-free owner-reported results only; no private runtime binary/IDs or raw records. Updated local-first; new guest or deployment still requires its own authorization. Prior snapshot v6 preserved v5 distinctions between same-attempt local assertion/scientific/semantic evidence and previously archived or owner-index-reported local evidence, adds three independently joined prior local evidence cases, and separates the Zarr historical Linux submitted-source identity, archived Wasm numeric/directory evidence, current material custody and unmeasured compile/guest gates. All formal Site admission gates remain unchanged; a local PASS alone never admits a formal case. Prior unsuccessful guest and preflight/observer stages remain distinct. No raw owner identifiers are published. Snapshot v8 preserves the prior public source/compile-only and retained mathematical evidence and adds one approved path-free local Zarr science summary. Historical source identity and formal Site admission remain separate; no owner-private raw files, trace, runtime identifiers or code are published.","snapshot V8 exact date/scope")
     require(doc["active_site_version"] == 73 and type(doc["active_site_version"]) is int, "active version")
     require(doc["states"] == previous["states"], "state vocabulary changed")
     states = set(doc["states"])
@@ -175,6 +198,7 @@ def validate(ledger, previous, doc, human):
     require({r["id"] for r in rows if "historical_linux_evidence" in r}=={"science-plus/zarr"},"historical Linux reference roster")
     historical_linux_line=check_historical_linux(next(r for r in rows if r["id"]=="science-plus/zarr"))
     check_v7_evidence(rows, human)
+    check_v8_local_summary(rows, human)
     historical=set();admitted=[];deployed=[];blocked=[]
     for r,cells in zip(rows,human_rows):
         ident=r["id"];src=old[ident];pr=prior[ident]
@@ -237,7 +261,7 @@ def validate(ledger, previous, doc, human):
     current=[line for line in lines if line.startswith("- Current v73 admitted formal PASS: ")]
     require(len(historic)==1 and historic[0].startswith("- Historical owner-reported formal PASS: **4/38 (10.53%)**;"),"human historical summary")
     require(len(current)==1 and current[0].startswith("- Current v73 admitted formal PASS: **"+str(len(admitted))+"/38**."),"human current summary")
-    require("# LX original 38-case stage checklist (v7)" in lines, "human snapshot heading")
+    require("# LX original 38-case stage checklist (v8)" in lines, "human snapshot heading")
     require([line for line in lines if line.startswith("- Local evidence `")]==local_lines, "human local evidence contradiction")
     require([line for line in lines if line.startswith("- Historical Linux reference `")]==[historical_linux_line], "human historical Linux evidence contradiction")
     encoded=json.dumps(doc,ensure_ascii=False)
