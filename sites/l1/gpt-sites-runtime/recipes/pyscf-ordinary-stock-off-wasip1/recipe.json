@@ -1,0 +1,48 @@
+{
+  "schema": "lx.portable-recipe/v1",
+  "id": "pyscf-ordinary-stock-off-wasip1",
+  "target": "wasm32-wasip1",
+  "stage": "source-preflight",
+  "entrypoints": [
+    "prepare_source.py"
+  ],
+  "publicInputs": [
+    {
+      "role": "Official PySCF stock source",
+      "repository": "https://github.com/pyscf/pyscf",
+      "commit": "acfb757507f6697074cba1999da5376965d3f2d2"
+    },
+    {
+      "role": "Official libcint stock source",
+      "repository": "https://github.com/sunqm/libcint",
+      "commit": "f2331dfb3f95696d07b176fc285d9adcb6490956"
+    },
+    {
+      "role": "Exact selected source/config/MD profile",
+      "sha256": "55473eb885960c97b9e98e890ce6493ec1781b2095a7f0c683650ab562e2c0bf",
+      "bytes": 64798
+    },
+    {
+      "role": "Path-free independently measured current typed frontier",
+      "sha256": "c50c022f43e9ef96195af9788742966557eb86267846f63a9d2b0125e0747f2c",
+      "bytes": 72399
+    },
+    {
+      "role": "Official WASI SDK34 distribution",
+      "url": "https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-34/wasi-sdk-34.0-x86_64-linux.tar.gz",
+      "bytes": 192383077,
+      "sha256": "b761e3a0721dbae9c09a0059e5fdb2bf917d1b4a8a7b430fb3b5aafb0984b2c4"
+    }
+  ],
+  "privatePrerequisites": [
+    "Operator-provided verified public stock source and exact generated stock configuration, separate controlled SDK compiler runtime (not supplied or invoked).",
+    "Separately provenance-verified owner-supplied Registry/CTS source and same-build target CPython/NumPy/SciPy ABI.",
+    "Real LP64 BLAS/LAPACK provider, ordinary basis data, actual strict link and original H2 RHF/ASE scientific computation plus independent result verification."
+  ],
+  "evidence": {
+    "recipe": "Read-only exact public source/header SHA/Git verification and inert compile-plan projection, no compiler or guest invocation.",
+    "reportedMeasuredScope": "All 28 distinct ordinary F12-OFF public stock roles actual compile-only and independently same-current checked, M760 / D508 / U252 / 110 internal callable joins / 142 residual rows / 1,207,433 object bytes. Prior typed SDK candidate coverage separate. No ON byte equivalence, strict link, original scientific guest, full runtime port or formal Site claim."
+  },
+  "runnable": false,
+  "siteActivation": false
+}
