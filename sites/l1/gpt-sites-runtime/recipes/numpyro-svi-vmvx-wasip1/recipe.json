@@ -1,0 +1,48 @@
+{
+  "schema": "lx.portable-recipe/v1",
+  "id": "numpyro-svi-vmvx-wasip1",
+  "target": "wasm32-wasip1",
+  "stage": "source-preflight",
+  "entrypoints": [
+    "prepare_source.py"
+  ],
+  "publicInputs": [
+    {
+      "role": "official NumPyro source package",
+      "repository": "https://github.com/pyro-ppl/numpyro",
+      "commit": "fc3a7b169357b516608cb30f51dc2ad53f7c1343",
+      "tree": "02c1e9f44ec6c2210a2720d0ec59692a7e7ad7d5"
+    },
+    {
+      "role": "public exact selected source and host wheel profile",
+      "sha256": "dce81487583bf22f721a246cd4bd07ef945af62ddf0111027a3ab7ac264a43a6"
+    },
+    {
+      "role": "original public legacy case",
+      "repository": "https://github.com/Unjuno/Lx",
+      "commit": "eb36f74e482edd41fbb5911754a28160037a12a3",
+      "git": "6bf5176728ef3ac365fd2200b2750fab53f7b91a"
+    },
+    {
+      "role": "own dormant original SVI export source",
+      "sha256": "da1cba972b0f5a807eca479a2e7d1a5d044a86f3a682efe3cf78c6ce945dbadc"
+    },
+    {
+      "role": "official IREE native host release asset",
+      "url": "https://github.com/iree-org/iree/releases/download/iree-3.16.0rc20261225/iree-dist-3.16.0rc20261225-linux-x86_64.tar.xz",
+      "bytes": 88799220,
+      "sha256": "c6e6186e37d4f38d9c69a2278ecf6e130270aaa10e20ff6dbce1fd48666ec638"
+    }
+  ],
+  "privatePrerequisites": [
+    "Operator-local verified official NumPyro source and exact selected compatible host wheel files",
+    "Separate controlled host package execution environment and genuine compatible IREE compiler/runtime/Worker host (not supplied or invoked)",
+    "Separate authorized target computation and result verification, not supplied by source-preflight"
+  ],
+  "evidence": {
+    "recipe": "Offline source tree and official host wheel verification only; no install, import of scientific packages, native compile, target guest, deployment or result save.",
+    "reportedMeasuredScope": "Current controlled stock original SVI reference and genuine dynamic JAX export call, independently checked all27 leaves/120 elements including ten chained RNG/optimizer states. Historical Python differs and old fixture has no numeric baseline. Corrected genuine VMVX compile and independent structural ABI check completed; external unsigned encoding for dynamic input and three output tensors, one ref to27 result refs, nested VMVX entry ABI. No target guest execution or formal Site admission is claimed."
+  },
+  "runnable": false,
+  "siteActivation": false
+}
