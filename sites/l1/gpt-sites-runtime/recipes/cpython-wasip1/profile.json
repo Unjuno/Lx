@@ -1,0 +1,161 @@
+{
+  "schema": "lx.cpython-wasip1.static-provider/v1",
+  "scope": "Offline official-source cross configure and static library only; target interpreter link, guest, package initialization and Site are separate.",
+  "source": {
+    "version": "3.13.18",
+    "official_release": "https://www.python.org/downloads/release/python-31318/",
+    "archive": {
+      "url": "https://www.python.org/ftp/python/3.13.18/Python-3.13.18.tar.xz",
+      "bytes": 23243936,
+      "sha256": "abb0102e6d4ae027509bcb82327d9dd85515b44a3ba8ad538cfc5e9847029f68"
+    },
+    "archive_inventory": {
+      "members": 5275,
+      "regular_files": 4866,
+      "directories_including_root": 409,
+      "regular_bytes": 110404898
+    },
+    "anchors": {
+      "Include/Python.h": {
+        "bytes": 4038,
+        "sha256": "0660af70363eeea689133b9ee0dc3b0cf3e4afc62eed177354d8f9b725fbc86a"
+      },
+      "LICENSE": {
+        "bytes": 13809,
+        "sha256": "78b12c3a81360b357002334f0e70ea0e92eebf7a9b358805c03c48484945f3bb"
+      },
+      "Tools/wasm/config.site-wasm32-wasi": {
+        "bytes": 1724,
+        "sha256": "c5a748adda8e186a2287cf82e02e1167a025838234b46bf7afe7298aa02c9106"
+      },
+      "Tools/wasm/wasi.py": {
+        "bytes": 15034,
+        "sha256": "166df8635e4f22d32751f3eb8284b8d727609184eea0d89dd00ef2ef168cfbe0"
+      },
+      "config.guess": {
+        "bytes": 49348,
+        "sha256": "af8a1922c9b3c240bf2119d4ec0965a0b5ec36b1016017ba66db44b3b53e9cea"
+      },
+      "config.sub": {
+        "bytes": 37009,
+        "sha256": "e24a965c9d6c27bafa1ea9886b668e512c2ba71f6f589dc3a27b47cabf0d923c"
+      },
+      "configure": {
+        "bytes": 904843,
+        "sha256": "75b8ac90ad67d6ff1975565a9a866e8eb8b0b910a5fd07551e540d21a37e61fc"
+      },
+      "pyconfig.h.in": {
+        "bytes": 56692,
+        "sha256": "064dc793d9a0afe95b5c9383535857e4711f39c3c84234f97736305cc01d1645"
+      }
+    },
+    "license": "Retain official CPython LICENSE and applicable bundled third-party notices; no upstream source distributed by this recipe."
+  },
+  "toolchain": {
+    "version": "WASI SDK 34.0, clang 23.1.0",
+    "official_release": "https://github.com/WebAssembly/wasi-sdk/releases/tag/wasi-sdk-34",
+    "archive": {
+      "bytes": 192383077,
+      "sha256": "b761e3a0721dbae9c09a0059e5fdb2bf917d1b4a8a7b430fb3b5aafb0984b2c4"
+    },
+    "target": "wasm32-wasip1",
+    "sysroot": "share/wasi-sysroot",
+    "compiler": "bin/clang-23",
+    "cxx": "bin/clang++",
+    "ar": "bin/llvm-ar",
+    "ranlib": "bin/llvm-ranlib",
+    "host_dependency": "Compatible native libedit.so.0 may be needed for this SDK distribution. Use an independently verified existing host library or isolated compatible public package; no system install or target substitute.",
+    "anchors": {
+      "bin/clang-23": {
+        "bytes": 118616,
+        "sha256": "061f88b9f4c48f3742434c2513d5038ab7fa4dc27abff5cb13b5eaedcb51d6ea"
+      },
+      "share/wasi-sysroot/lib/wasm32-wasip1/libc.a": {
+        "bytes": 3245870,
+        "sha256": "a9aff53312240258085fd94da05e18545f4c98b2f6a91ce4985b519eb8159fb9"
+      },
+      "lib/clang/23/lib/wasm32-unknown-wasip1/libclang_rt.builtins.a": {
+        "bytes": 452748,
+        "sha256": "258840a0ce51e4b9f16a518ce2fe80d4a960bf7f31762d2e743fd6a43063197e"
+      }
+    }
+  },
+  "configure": {
+    "build_triplet": "x86_64-pc-linux-gnu",
+    "host_argument": "wasm32-wasip1",
+    "reported_host": "wasm32-unknown-wasip1",
+    "build_python_major_minor": "3.13",
+    "measured_host_build_python": "3.13.5",
+    "site_file": "Tools/wasm/config.site-wasm32-wasi",
+    "compiler_flags": [
+      "--target=wasm32-wasip1",
+      "--sysroot=${SDK_ROOT}/share/wasi-sysroot",
+      "--no-default-config"
+    ],
+    "hostrunner": "/usr/bin/false",
+    "cross_compiling": true,
+    "size_macros": {
+      "SIZEOF_VOID_P": 4,
+      "SIZEOF_INT": 4,
+      "SIZEOF_LONG": 4,
+      "SIZEOF_SIZE_T": 4,
+      "SIZEOF_LONG_LONG": 8,
+      "SIZEOF_DOUBLE": 8,
+      "SIZEOF_LONG_DOUBLE": 16
+    },
+    "gil_disabled": false
+  },
+  "build": {
+    "argv": [
+      "/usr/bin/make",
+      "-j2",
+      "libpython3.13.a"
+    ],
+    "target": "libpython3.13.a",
+    "parallelism": 2,
+    "source_mutation_intended": false,
+    "target_executable_requested": false,
+    "target_guest_requested": false,
+    "reproducibility": "Preserve source/toolchain/configure semantics. Debug paths and host tooling may affect binary bytes; byte-identical outputs are not promised."
+  },
+  "evidence": {
+    "stage": "actual_static_library_wasip1",
+    "source_custody_independently_checked": true,
+    "actual_target_configure": true,
+    "independent_target_header": true,
+    "configure_warning_categories": [
+      "non-triplet cross tools",
+      "configure shell test with compiler flags",
+      "bundled libmpdec fallback"
+    ],
+    "actual_static_build": true,
+    "static_build_rc": 0,
+    "measured_archive": {
+      "bytes": 43232228,
+      "wasm_object_members": 289,
+      "gnu_index_symbols": 3251
+    },
+    "independent_selected_members": {
+      "members": 7,
+      "bytes": 3916184,
+      "strong_typed_definitions": 9,
+      "code_frames": 857,
+      "whole_archive_rehash": false
+    },
+    "build_diagnostics": {
+      "warning_lines": 52,
+      "error_lines": 0,
+      "warning_options": {
+        "-Wmacro-redefined": 32,
+        "-Wunreachable-code-fallthrough": 19,
+        "-Wunused-function": 1
+      }
+    },
+    "source_metadata_observed_unchanged": true,
+    "hard_filesystem_isolation_claim": false,
+    "target_interpreter_link": false,
+    "guest": false,
+    "full_transitive_provider_closure": false,
+    "formal_site": false
+  }
+}
