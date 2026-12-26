@@ -1,0 +1,940 @@
+{
+  "schema": "lx.pandas223-native-khash-traced4-evidence/v1",
+  "scope": "Scoped static Wasm object evidence; not a full package, link, registration, import, guest calculation, or formal Site pass.",
+  "upstream": {
+    "name": "pandas",
+    "version": "2.2.3",
+    "commit": "0691c5cf90477d3503834d983f69350f250a6ff7",
+    "header": "pandas/_libs/include/pandas/vendored/klib/khash_python.h",
+    "stockBytes": 13318,
+    "stockSHA256": "727209adb2370bb68969650a70abbb99366bec41c403f84658d8aa3376947b80",
+    "stockGitBlob": "5a933b45d9e211c5e4ceb02570576e077944ac8c",
+    "derivativeBytes": 13346,
+    "derivativeSHA256": "e0e285edce3d14f641896ec24ba99c56800c0059e6fad4158664c7fd75acf255",
+    "derivativeGitBlob": "d75851914e559adaa546ed9bae1491e3af7cd7db",
+    "changedDefinitionLines": [
+      28,
+      36,
+      44,
+      55
+    ],
+    "insertedText": "static ",
+    "insertedBytes": 28,
+    "domain": 424242,
+    "allocationBodiesAndTraceGuardsChanged": false,
+    "stockPreserved": true,
+    "independentInverseExact": true
+  },
+  "measuredProfile": {
+    "python": "3.13.18",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "cython": "3.0.12",
+    "wasiSDK": "34.0",
+    "clangMajor": 23,
+    "target": "wasm32-wasip1",
+    "derivativeConsumers": [
+      "hashtable",
+      "algos",
+      "interval"
+    ],
+    "derivativeM": {
+      "totalRows": 713,
+      "rowsByRole": {
+        "hashtable": 236,
+        "algos": 236,
+        "interval": 241
+      },
+      "onlyHeaderSubstitution": true,
+      "quotedStockSiblingPreserved": true
+    }
+  },
+  "currentObjectFrontier": {
+    "roles": [
+      {
+        "role": "groupby",
+        "compilerRC": 0,
+        "objectBytes": 3613096,
+        "dependencies": 234,
+        "definitions": 2,
+        "undefinedRows": 225,
+        "codeBodies": 1098,
+        "dataSegments": 1753,
+        "relocations": 79409
+      },
+      {
+        "role": "hashtable",
+        "compilerRC": 0,
+        "objectBytes": 3557884,
+        "dependencies": 236,
+        "definitions": 2,
+        "undefinedRows": 219,
+        "codeBodies": 2121,
+        "dataSegments": 2793,
+        "relocations": 71735
+      },
+      {
+        "role": "io",
+        "compilerRC": 0,
+        "objectBytes": 2301,
+        "dependencies": 199,
+        "definitions": 3,
+        "undefinedRows": 13,
+        "codeBodies": 6,
+        "dataSegments": 3,
+        "relocations": 39
+      },
+      {
+        "role": "pd_parser",
+        "compilerRC": 0,
+        "objectBytes": 5938,
+        "dependencies": 201,
+        "definitions": 1,
+        "undefinedRows": 43,
+        "codeBodies": 9,
+        "dataSegments": 19,
+        "relocations": 109
+      },
+      {
+        "role": "tokenizer",
+        "compilerRC": 0,
+        "objectBytes": 33268,
+        "dependencies": 206,
+        "definitions": 20,
+        "undefinedRows": 19,
+        "codeBodies": 44,
+        "dataSegments": 13,
+        "relocations": 302
+      },
+      {
+        "role": "date_conversions",
+        "compilerRC": 0,
+        "objectBytes": 1851,
+        "dependencies": 210,
+        "definitions": 3,
+        "undefinedRows": 12,
+        "codeBodies": 3,
+        "dataSegments": 2,
+        "relocations": 25
+      },
+      {
+        "role": "pd_datetime",
+        "compilerRC": 0,
+        "objectBytes": 9830,
+        "dependencies": 218,
+        "definitions": 3,
+        "undefinedRows": 46,
+        "codeBodies": 9,
+        "dataSegments": 35,
+        "relocations": 202
+      },
+      {
+        "role": "np_datetime",
+        "compilerRC": 0,
+        "objectBytes": 18226,
+        "dependencies": 213,
+        "definitions": 11,
+        "undefinedRows": 14,
+        "codeBodies": 25,
+        "dataSegments": 16,
+        "relocations": 294
+      },
+      {
+        "role": "np_datetime_strings",
+        "compilerRC": 0,
+        "objectBytes": 14754,
+        "dependencies": 210,
+        "definitions": 4,
+        "undefinedRows": 9,
+        "codeBodies": 6,
+        "dataSegments": 28,
+        "relocations": 123
+      },
+      {
+        "role": "algos",
+        "compilerRC": 0,
+        "objectBytes": 3313423,
+        "dependencies": 236,
+        "definitions": 2,
+        "undefinedRows": 216,
+        "codeBodies": 1166,
+        "dataSegments": 1989,
+        "relocations": 66473
+      },
+      {
+        "role": "missing",
+        "compilerRC": 0,
+        "objectBytes": 388625,
+        "dependencies": 238,
+        "definitions": 2,
+        "undefinedRows": 177,
+        "codeBodies": 299,
+        "dataSegments": 678,
+        "relocations": 7830
+      },
+      {
+        "role": "ops_dispatch",
+        "compilerRC": 0,
+        "objectBytes": 104134,
+        "dependencies": 212,
+        "definitions": 2,
+        "undefinedRows": 108,
+        "codeBodies": 128,
+        "dataSegments": 252,
+        "relocations": 2062
+      },
+      {
+        "role": "interval",
+        "compilerRC": 0,
+        "objectBytes": 2361387,
+        "dependencies": 241,
+        "definitions": 3,
+        "undefinedRows": 214,
+        "codeBodies": 1369,
+        "dataSegments": 1727,
+        "relocations": 48897
+      }
+    ],
+    "all13ObservedCompilerRC0": true,
+    "independentCurrentObjectChecks": 13,
+    "rawObjectBytes": 13424717,
+    "selectedEvidenceBytes": 14124611,
+    "selectedEvidenceIncludesNonObjectMetadataAndReceipts": true,
+    "counts": {
+      "roles": 13,
+      "objectsBytes": 13424717,
+      "D": 58,
+      "uniqueStrongDNames": 58,
+      "strongDuplicateNames": 0,
+      "UroleRows": 1315,
+      "Unames": 317,
+      "Urefs": 75159,
+      "MD": 2854,
+      "CODE": 6283,
+      "DATA": 9308,
+      "relocations": 277500,
+      "states": {
+        "exact-callable-candidate": {
+          "rows": 1002,
+          "refs": 42821,
+          "names": 223
+        },
+        "linker-managed": {
+          "rows": 22,
+          "refs": 19800,
+          "names": 2
+        },
+        "DATA-storage-candidate": {
+          "rows": 246,
+          "refs": 12487,
+          "names": 52
+        },
+        "internal-exact-callable": {
+          "rows": 43,
+          "refs": 49,
+          "names": 38
+        },
+        "internal-DATA-storage-candidate": {
+          "rows": 2,
+          "refs": 2,
+          "names": 2
+        }
+      }
+    },
+    "selectedExternalStrongNames": 613,
+    "unmatchedSelectedRoster": 0,
+    "traceGlobalNamesRemaining": 0,
+    "strongDuplicateNames": 0,
+    "strongInitOwners": [
+      {
+        "role": "groupby",
+        "name": "PyInit_groupby",
+        "params": [],
+        "returns": [
+          "i32"
+        ]
+      },
+      {
+        "role": "hashtable",
+        "name": "PyInit_hashtable",
+        "params": [],
+        "returns": [
+          "i32"
+        ]
+      },
+      {
+        "role": "pd_parser",
+        "name": "PyInit_pandas_parser",
+        "params": [],
+        "returns": [
+          "i32"
+        ]
+      },
+      {
+        "role": "pd_datetime",
+        "name": "PyInit_pandas_datetime",
+        "params": [],
+        "returns": [
+          "i32"
+        ]
+      },
+      {
+        "role": "algos",
+        "name": "PyInit_algos",
+        "params": [],
+        "returns": [
+          "i32"
+        ]
+      },
+      {
+        "role": "missing",
+        "name": "PyInit_missing",
+        "params": [],
+        "returns": [
+          "i32"
+        ]
+      },
+      {
+        "role": "ops_dispatch",
+        "name": "PyInit_ops_dispatch",
+        "params": [],
+        "returns": [
+          "i32"
+        ]
+      },
+      {
+        "role": "interval",
+        "name": "PyInit_interval",
+        "params": [],
+        "returns": [
+          "i32"
+        ]
+      }
+    ]
+  },
+  "ownershipCorrection": {
+    "historicalStrongDuplicateNames": 4,
+    "historicalExcessDefinitions": 8,
+    "correctedNonlocalDefinitionsRemoved": 12,
+    "roles": [
+      {
+        "role": "hashtable",
+        "oldObjectBytes": 3557698,
+        "newObjectBytes": 3557884,
+        "oldNonlocalDefinitions": 6,
+        "newNonlocalDefinitions": 2,
+        "oldUndefinedRows": 219,
+        "newUndefinedRows": 219,
+        "removed": [
+          {
+            "name": "traced_malloc",
+            "kind": "function",
+            "undefined": false,
+            "relocationRefs": 14,
+            "wire": [
+              [
+                127
+              ],
+              [
+                127
+              ]
+            ]
+          },
+          {
+            "name": "traced_calloc",
+            "kind": "function",
+            "undefined": false,
+            "relocationRefs": 14,
+            "wire": [
+              [
+                127,
+                127
+              ],
+              [
+                127
+              ]
+            ]
+          },
+          {
+            "name": "traced_realloc",
+            "kind": "function",
+            "undefined": false,
+            "relocationRefs": 56,
+            "wire": [
+              [
+                127,
+                127
+              ],
+              [
+                127
+              ]
+            ]
+          },
+          {
+            "name": "traced_free",
+            "kind": "function",
+            "undefined": false,
+            "relocationRefs": 70,
+            "wire": [
+              [
+                127
+              ],
+              []
+            ]
+          }
+        ],
+        "newRows": 0,
+        "otherReferenceCountChanges": [],
+        "localTrace": [
+          {
+            "name": "traced_malloc",
+            "wire": [
+              [
+                127
+              ],
+              [
+                127
+              ]
+            ],
+            "refs": 14
+          },
+          {
+            "name": "traced_calloc",
+            "wire": [
+              [
+                127,
+                127
+              ],
+              [
+                127
+              ]
+            ],
+            "refs": 14
+          },
+          {
+            "name": "traced_realloc",
+            "wire": [
+              [
+                127,
+                127
+              ],
+              [
+                127
+              ]
+            ],
+            "refs": 56
+          },
+          {
+            "name": "traced_free",
+            "wire": [
+              [
+                127
+              ],
+              []
+            ],
+            "refs": 70
+          }
+        ],
+        "trackingImports": [
+          {
+            "name": "PyTraceMalloc_Track",
+            "wire": [
+              [
+                127,
+                127,
+                127
+              ],
+              [
+                127
+              ]
+            ],
+            "refs": 3
+          },
+          {
+            "name": "PyTraceMalloc_Untrack",
+            "wire": [
+              [
+                127,
+                127
+              ],
+              [
+                127
+              ]
+            ],
+            "refs": 2
+          }
+        ]
+      },
+      {
+        "role": "algos",
+        "oldObjectBytes": 3313710,
+        "newObjectBytes": 3313423,
+        "oldNonlocalDefinitions": 6,
+        "newNonlocalDefinitions": 2,
+        "oldUndefinedRows": 216,
+        "newUndefinedRows": 216,
+        "removed": [
+          {
+            "name": "traced_malloc",
+            "kind": "function",
+            "undefined": false,
+            "relocationRefs": 1,
+            "wire": [
+              [
+                127
+              ],
+              [
+                127
+              ]
+            ]
+          },
+          {
+            "name": "traced_calloc",
+            "kind": "function",
+            "undefined": false,
+            "relocationRefs": 1,
+            "wire": [
+              [
+                127,
+                127
+              ],
+              [
+                127
+              ]
+            ]
+          },
+          {
+            "name": "traced_realloc",
+            "kind": "function",
+            "undefined": false,
+            "relocationRefs": 4,
+            "wire": [
+              [
+                127,
+                127
+              ],
+              [
+                127
+              ]
+            ]
+          },
+          {
+            "name": "traced_free",
+            "kind": "function",
+            "undefined": false,
+            "relocationRefs": 5,
+            "wire": [
+              [
+                127
+              ],
+              []
+            ]
+          }
+        ],
+        "newRows": 0,
+        "otherReferenceCountChanges": [],
+        "localTrace": [
+          {
+            "name": "traced_malloc",
+            "wire": [
+              [
+                127
+              ],
+              [
+                127
+              ]
+            ],
+            "refs": 1
+          },
+          {
+            "name": "traced_calloc",
+            "wire": [
+              [
+                127,
+                127
+              ],
+              [
+                127
+              ]
+            ],
+            "refs": 1
+          },
+          {
+            "name": "traced_realloc",
+            "wire": [
+              [
+                127,
+                127
+              ],
+              [
+                127
+              ]
+            ],
+            "refs": 4
+          },
+          {
+            "name": "traced_free",
+            "wire": [
+              [
+                127
+              ],
+              []
+            ],
+            "refs": 5
+          }
+        ],
+        "trackingImports": [
+          {
+            "name": "PyTraceMalloc_Track",
+            "wire": [
+              [
+                127,
+                127,
+                127
+              ],
+              [
+                127
+              ]
+            ],
+            "refs": 3
+          },
+          {
+            "name": "PyTraceMalloc_Untrack",
+            "wire": [
+              [
+                127,
+                127
+              ],
+              [
+                127
+              ]
+            ],
+            "refs": 2
+          }
+        ]
+      },
+      {
+        "role": "interval",
+        "oldObjectBytes": 2362173,
+        "newObjectBytes": 2361387,
+        "oldNonlocalDefinitions": 7,
+        "newNonlocalDefinitions": 3,
+        "oldUndefinedRows": 218,
+        "newUndefinedRows": 214,
+        "removed": [
+          {
+            "name": "traced_malloc",
+            "kind": "function",
+            "undefined": false,
+            "relocationRefs": 0,
+            "wire": [
+              [
+                127
+              ],
+              [
+                127
+              ]
+            ]
+          },
+          {
+            "name": "PyTraceMalloc_Track",
+            "kind": "function",
+            "undefined": true,
+            "relocationRefs": 3,
+            "wire": [
+              [
+                127,
+                127,
+                127
+              ],
+              [
+                127
+              ]
+            ]
+          },
+          {
+            "name": "traced_calloc",
+            "kind": "function",
+            "undefined": false,
+            "relocationRefs": 0,
+            "wire": [
+              [
+                127,
+                127
+              ],
+              [
+                127
+              ]
+            ]
+          },
+          {
+            "name": "calloc",
+            "kind": "function",
+            "undefined": true,
+            "relocationRefs": 1,
+            "wire": [
+              [
+                127,
+                127
+              ],
+              [
+                127
+              ]
+            ]
+          },
+          {
+            "name": "traced_realloc",
+            "kind": "function",
+            "undefined": false,
+            "relocationRefs": 0,
+            "wire": [
+              [
+                127,
+                127
+              ],
+              [
+                127
+              ]
+            ]
+          },
+          {
+            "name": "realloc",
+            "kind": "function",
+            "undefined": true,
+            "relocationRefs": 1,
+            "wire": [
+              [
+                127,
+                127
+              ],
+              [
+                127
+              ]
+            ]
+          },
+          {
+            "name": "PyTraceMalloc_Untrack",
+            "kind": "function",
+            "undefined": true,
+            "relocationRefs": 2,
+            "wire": [
+              [
+                127,
+                127
+              ],
+              [
+                127
+              ]
+            ]
+          },
+          {
+            "name": "traced_free",
+            "kind": "function",
+            "undefined": false,
+            "relocationRefs": 0,
+            "wire": [
+              [
+                127
+              ],
+              []
+            ]
+          }
+        ],
+        "newRows": 0,
+        "otherReferenceCountChanges": [
+          {
+            "name": "__stack_pointer",
+            "previous": 4012,
+            "current": 4000,
+            "wire": [
+              127,
+              1
+            ]
+          },
+          {
+            "name": "malloc",
+            "previous": 4,
+            "current": 3,
+            "wire": [
+              [
+                127
+              ],
+              [
+                127
+              ]
+            ]
+          },
+          {
+            "name": "free",
+            "previous": 6,
+            "current": 5,
+            "wire": [
+              [
+                127
+              ],
+              []
+            ]
+          }
+        ],
+        "localTrace": [],
+        "trackingImports": []
+      }
+    ],
+    "oldAlgosEvidence": "Historical recovered object had structural evidence but actual compiler exit was unobserved; corrected algos is a new independently verified RC0 object."
+  },
+  "cpSixSelectedDependencies": {
+    "index": {
+      "symbols": 3246,
+      "payloadBytes": 82442,
+      "physicalBytes": 82750,
+      "exactUniqueSymbolEntries": 6,
+      "uniqueOwners": 4
+    },
+    "structural": {
+      "logicalOwnerMemberBytes": 1088811,
+      "physicalBytes": 35895,
+      "preadCalls": 4857,
+      "strongSingletonCallable": 5,
+      "strongSingletonData": 1,
+      "callerRows": 6,
+      "callerRefs": 31,
+      "sourceMemberBodyFullReads": 0,
+      "indexPayloadReread": 0,
+      "opcodePayloadExceptFrameEndRead": 0,
+      "initializedDataPayloadRead": 0,
+      "debugPayloadRead": 0,
+      "relocationPayloadRead": 0
+    },
+    "targets": [
+      {
+        "role": "missing",
+        "name": "PyStaticMethod_New",
+        "kind": "function",
+        "wire": [
+          [
+            127
+          ],
+          [
+            127
+          ]
+        ],
+        "refs": 1,
+        "member": "funcobject.o",
+        "strongSingleton": true,
+        "storage": null
+      },
+      {
+        "role": "missing",
+        "name": "PyNumber_InPlacePower",
+        "kind": "function",
+        "wire": [
+          [
+            127,
+            127,
+            127
+          ],
+          [
+            127
+          ]
+        ],
+        "refs": 1,
+        "member": "abstract.o",
+        "strongSingleton": true,
+        "storage": null
+      },
+      {
+        "role": "ops_dispatch",
+        "name": "PySet_New",
+        "kind": "function",
+        "wire": [
+          [
+            127
+          ],
+          [
+            127
+          ]
+        ],
+        "refs": 2,
+        "member": "setobject.o",
+        "strongSingleton": true,
+        "storage": null
+      },
+      {
+        "role": "ops_dispatch",
+        "name": "PySet_Add",
+        "kind": "function",
+        "wire": [
+          [
+            127,
+            127
+          ],
+          [
+            127
+          ]
+        ],
+        "refs": 25,
+        "member": "setobject.o",
+        "strongSingleton": true,
+        "storage": null
+      },
+      {
+        "role": "interval",
+        "name": "PyWrapperDescr_Type",
+        "kind": "data",
+        "wire": null,
+        "refs": 1,
+        "member": "descrobject.o",
+        "strongSingleton": true,
+        "storage": {
+          "bytes": 208,
+          "alignmentLog2": 2
+        }
+      },
+      {
+        "role": "interval",
+        "name": "PyFrozenSet_New",
+        "kind": "function",
+        "wire": [
+          [
+            127
+          ],
+          [
+            127
+          ]
+        ],
+        "refs": 1,
+        "member": "setobject.o",
+        "strongSingleton": true,
+        "storage": null
+      }
+    ]
+  },
+  "qualification": {
+    "directCandidatesOnly": true,
+    "completeArchivesUniqueness": false,
+    "transitiveClosure": false,
+    "strictLink": false,
+    "builtinRegistration": false,
+    "pandasImport": false,
+    "numericalGuest": false,
+    "formalSiteCaseIncrement": 0,
+    "dataCallerLayoutOrInitializerProved": false,
+    "existingFormalBaseRuntimeVersionDifferent": true,
+    "sourceRecipeLocalTests": {
+      "status": "PASS_LOCAL_SOURCE_FIXTURE",
+      "testsExpected": 7,
+      "testsPassed": 7,
+      "skipped": 0,
+      "failed": 0,
+      "syntheticGuards": 3,
+      "exactOfficialStockHeaderTests": 4,
+      "pythonVersion": "3.13.5",
+      "fixtureStageFiles": 3,
+      "fixtureStageBytes": 28665,
+      "unittestReportedSeconds": 0.006,
+      "childExitCode": 0,
+      "scope": "Exact official stock header and the two public Python scripts only; not a complete checkout or a GitHub CI run. No Pandas package execution, target compilation, linking, guest, network or Site execution."
+    },
+    "existingCIWorkflowChanged": false
+  }
+}
