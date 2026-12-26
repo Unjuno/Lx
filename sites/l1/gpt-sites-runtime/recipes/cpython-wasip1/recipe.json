@@ -1,0 +1,30 @@
+{
+  "schema": "lx.portable-recipe/v1",
+  "id": "cpython-wasip1",
+  "target": "wasm32-wasip1",
+  "stage": "source-preflight",
+  "entrypoints": [
+    "prepare.py"
+  ],
+  "publicInputs": [
+    {
+      "role": "official CPython 3.13.18 source archive",
+      "url": "https://www.python.org/ftp/python/3.13.18/Python-3.13.18.tar.xz",
+      "bytes": 23243936,
+      "sha256": "abb0102e6d4ae027509bcb82327d9dd85515b44a3ba8ad538cfc5e9847029f68"
+    },
+    {
+      "role": "official WASI SDK 34.0 x86_64 Linux archive",
+      "url": "https://github.com/WebAssembly/wasi-sdk/releases/tag/wasi-sdk-34",
+      "bytes": 192383077,
+      "sha256": "b761e3a0721dbae9c09a0059e5fdb2bf917d1b4a8a7b430fb3b5aafb0984b2c4"
+    }
+  ],
+  "privatePrerequisites": [],
+  "evidence": {
+    "profile": "profile.json",
+    "scope": "Official source and toolchain preflight plus explicit offline configure/static command plan. Prior actual official configure and libpython static archive had independent target header and selected typed-provider checks. No automatic compiler/guest invocation, executable link, package runtime, result retrieval or Site certification."
+  },
+  "runnable": false,
+  "siteActivation": false
+}
