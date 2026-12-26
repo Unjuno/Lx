@@ -1,0 +1,62 @@
+{
+  "schema": "lx.portable-recipe/v1",
+  "id": "h5py-wasip1",
+  "target": "wasm32-wasip1",
+  "stage": "source-preflight",
+  "entrypoints": [
+    "prepare.py"
+  ],
+  "publicInputs": [
+    {
+      "role": "official h5py 3.13.0 source distribution",
+      "url": "https://files.pythonhosted.org/packages/03/2e/a22d6a8bfa6f8be33e7febd985680fba531562795f0a9077ed1eb047bfb0/h5py-3.13.0.tar.gz",
+      "bytes": 414876,
+      "sha256": "1870e46518720023da85d0895a1960ff2ce398c5671eac3b1a41ec696b7105c3"
+    },
+    {
+      "role": "official Cython 3.0.12 pure Python wheel",
+      "url": "https://files.pythonhosted.org/packages/27/6b/7c87867d255cbce8167ed99fc65635e9395d2af0f0c915428f5b17ec412d/Cython-3.0.12-py2.py3-none-any.whl",
+      "bytes": 1171640,
+      "sha256": "0038c9bae46c459669390e53a1ec115f8096b2e4647ae007ff1bf4e6dee92806"
+    },
+    {
+      "role": "official CPython 3.13.18 source archive",
+      "url": "https://www.python.org/ftp/python/3.13.18/Python-3.13.18.tar.xz",
+      "bytes": 23243936,
+      "sha256": "abb0102e6d4ae027509bcb82327d9dd85515b44a3ba8ad538cfc5e9847029f68"
+    },
+    {
+      "role": "official WASI SDK 34.0 x86_64 Linux archive",
+      "url": "https://github.com/WebAssembly/wasi-sdk/releases/tag/wasi-sdk-34",
+      "bytes": 192383077,
+      "sha256": "b761e3a0721dbae9c09a0059e5fdb2bf917d1b4a8a7b430fb3b5aafb0984b2c4"
+    },
+    {
+      "role": "official NumPy 2.2.6 Cython declaration numpy/__init__.cython-30.pxd",
+      "url": "https://github.com/numpy/numpy/blob/2b686f659642080e2fc708719385de6e8be0955f/numpy/__init__.cython-30.pxd",
+      "bytes": 46791,
+      "sha256": "7167e44f734c6775f45779236c4792eaa648851fde04d55874effc329f9e6c69",
+      "gitBlob": "0728aad4829f01f8277545facb2f2cfd0cfcc18e"
+    },
+    {
+      "role": "official NumPy 2.2.6 Cython declaration numpy/__init__.pxd",
+      "url": "https://github.com/numpy/numpy/blob/2b686f659642080e2fc708719385de6e8be0955f/numpy/__init__.pxd",
+      "bytes": 43427,
+      "sha256": "a4f7c3dbe45b84e40a67b2200a476e0601986442e1bf271678449848587fdbbe",
+      "gitBlob": "6a62a38200426043fe3259f06434473b8bd8bb5c"
+    }
+  ],
+  "privatePrerequisites": [
+    "verified HDF5 1.14.6 target source and generated public-header tree, static and HL configuration",
+    "verified NumPy 2.2.6 target consumer-header tree with measured WASIp1 ABI",
+    "verified CPython 3.13.18 target configured include tree",
+    "official isolated Cython pure Python tool tree and NumPy declarations",
+    "WASI SDK 34.0 host-compatible toolchain and native libedit if needed"
+  ],
+  "evidence": {
+    "profile": "profile.json",
+    "scope": "Official source/input preflight and declarative command plan only. Prior actual generated 24 C source roles, 24 WASIp1 relocatable objects and 3 stock LZF provider objects with independent checks. Target NumPy runtime, native data/relocation/strict link, genuine package import, scientific guest, evidence retrieval and Site activation remain unproven."
+  },
+  "runnable": false,
+  "siteActivation": false
+}
