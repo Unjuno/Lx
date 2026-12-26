@@ -1,0 +1,26 @@
+name: LX portable recipe checks
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/lx-recipe-check.yml'
+      - 'sites/l1/gpt-sites-runtime/recipes/**'
+permissions:
+  contents: read
+jobs:
+  recipe-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out exact pull request head
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Verify exact checkout
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+      - name: Validate portable recipe manifests
+        run: python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py check all
+      - name: Test all portable recipe packages
+        run: python3 -IB sites/l1/gpt-sites-runtime/recipes/run-recipe.py test all
