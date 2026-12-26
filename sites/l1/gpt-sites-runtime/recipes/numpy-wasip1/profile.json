@@ -1,0 +1,403 @@
+{
+  "schema": "lx.numpy226-wasip1-consumer-header-profile/v1",
+  "target": "wasm32-wasip1",
+  "numpyVersion": "2.2.6",
+  "upstream": {
+    "repo": "https://github.com/numpy/numpy/tree/v2.2.6",
+    "license": "https://github.com/numpy/numpy/blob/v2.2.6/LICENSE.txt",
+    "bundledNotices": "https://github.com/numpy/numpy/blob/v2.2.6/LICENSES_bundled.txt",
+    "archive": {
+      "url": "https://files.pythonhosted.org/packages/76/21/7d2a95e4bba9dc13d043ee156a356c0a8f0c6309dff6b21b4d71a073b8a8/numpy-2.2.6.tar.gz",
+      "bytes": 20276440,
+      "sha256": "e29554e2bef54a90aa5cc07da6ce955accb83f21ab5de01a62c8478897b264fd",
+      "blake2b_256": "76217d2a95e4bba9dc13d043ee156a356c0a8f0c6309dff6b21b4d71a073b8a8"
+    }
+  },
+  "requires": {
+    "cpythonTargetRecipe": "cpython-wasip1",
+    "cpythonVersion": "3.13.18",
+    "wasiSDK": "34.0",
+    "hostGenerator": "Python 3.13, standard library only; no target NumPy import"
+  },
+  "sourceAnchors": [
+    {
+      "path": "numpy/_core/include/numpy/_numpyconfig.h.in",
+      "pin": [
+        932,
+        "5aa64d49a942bfbc105cc43ba2ca7e7d2191a6cefe69abe0e7d27107137e31bf"
+      ]
+    },
+    {
+      "path": "numpy/_core/code_generators/generate_numpy_api.py",
+      "pin": [
+        9686,
+        "474ede15171ce8b2b1dfeaae94760755cd958ccf73c04ca0eebf884e63f5441b"
+      ]
+    },
+    {
+      "path": "numpy/_core/code_generators/generate_ufunc_api.py",
+      "pin": [
+        5452,
+        "674f92e7bed38c067d9e0b232b707832571dc4d888c63f9efd2567d03a39602d"
+      ]
+    },
+    {
+      "path": "numpy/_core/code_generators/genapi.py",
+      "pin": [
+        19428,
+        "ee3fc73046926a6a9452999d83144c5773e6db6521618b087366b343dd6a2ddc"
+      ]
+    },
+    {
+      "path": "numpy/_core/code_generators/numpy_api.py",
+      "pin": [
+        23605,
+        "abb06b7ba8eaacee0206ad2b38e91b0951d9f3186ad3799029b9719255f69fec"
+      ]
+    },
+    {
+      "path": "meson.options",
+      "pin": [
+        2646,
+        "35f4f98bee2babd25150320efb67c93336877e4c6e3387c45bc573818d36d726"
+      ]
+    },
+    {
+      "path": "numpy/_core/include/meson.build",
+      "pin": [
+        959,
+        "7908581f510e33eb6208c8046417b3f6f2577b15369b055ab5eabe70ec7e4a6b"
+      ]
+    },
+    {
+      "path": "numpy/distutils/conv_template.py",
+      "pin": [
+        9536,
+        "17ee2f9247c08c26fe7cdefd598ad75f704c1cca2240ef96daed3dab5d8e3ee2"
+      ]
+    }
+  ],
+  "installedHeaders": [
+    {
+      "source": "numpy/_core/include/numpy/_neighborhood_iterator_imp.h",
+      "dest": "include/numpy/_neighborhood_iterator_imp.h"
+    },
+    {
+      "source": "numpy/_core/include/numpy/_public_dtype_api_table.h",
+      "dest": "include/numpy/_public_dtype_api_table.h"
+    },
+    {
+      "source": "numpy/_core/include/numpy/arrayobject.h",
+      "dest": "include/numpy/arrayobject.h"
+    },
+    {
+      "source": "numpy/_core/include/numpy/arrayscalars.h",
+      "dest": "include/numpy/arrayscalars.h"
+    },
+    {
+      "source": "numpy/_core/include/numpy/dtype_api.h",
+      "dest": "include/numpy/dtype_api.h"
+    },
+    {
+      "source": "numpy/_core/include/numpy/halffloat.h",
+      "dest": "include/numpy/halffloat.h"
+    },
+    {
+      "source": "numpy/_core/include/numpy/ndarrayobject.h",
+      "dest": "include/numpy/ndarrayobject.h"
+    },
+    {
+      "source": "numpy/_core/include/numpy/ndarraytypes.h",
+      "dest": "include/numpy/ndarraytypes.h"
+    },
+    {
+      "source": "numpy/_core/include/numpy/npy_1_7_deprecated_api.h",
+      "dest": "include/numpy/npy_1_7_deprecated_api.h"
+    },
+    {
+      "source": "numpy/_core/include/numpy/npy_2_compat.h",
+      "dest": "include/numpy/npy_2_compat.h"
+    },
+    {
+      "source": "numpy/_core/include/numpy/npy_2_complexcompat.h",
+      "dest": "include/numpy/npy_2_complexcompat.h"
+    },
+    {
+      "source": "numpy/_core/include/numpy/npy_3kcompat.h",
+      "dest": "include/numpy/npy_3kcompat.h"
+    },
+    {
+      "source": "numpy/_core/include/numpy/npy_common.h",
+      "dest": "include/numpy/npy_common.h"
+    },
+    {
+      "source": "numpy/_core/include/numpy/npy_cpu.h",
+      "dest": "include/numpy/npy_cpu.h"
+    },
+    {
+      "source": "numpy/_core/include/numpy/npy_endian.h",
+      "dest": "include/numpy/npy_endian.h"
+    },
+    {
+      "source": "numpy/_core/include/numpy/npy_math.h",
+      "dest": "include/numpy/npy_math.h"
+    },
+    {
+      "source": "numpy/_core/include/numpy/npy_no_deprecated_api.h",
+      "dest": "include/numpy/npy_no_deprecated_api.h"
+    },
+    {
+      "source": "numpy/_core/include/numpy/npy_os.h",
+      "dest": "include/numpy/npy_os.h"
+    },
+    {
+      "source": "numpy/_core/include/numpy/numpyconfig.h",
+      "dest": "include/numpy/numpyconfig.h"
+    },
+    {
+      "source": "numpy/_core/include/numpy/ufuncobject.h",
+      "dest": "include/numpy/ufuncobject.h"
+    },
+    {
+      "source": "numpy/_core/include/numpy/utils.h",
+      "dest": "include/numpy/utils.h"
+    },
+    {
+      "source": "numpy/_core/include/numpy/random/bitgen.h",
+      "dest": "include/numpy/random/bitgen.h"
+    },
+    {
+      "source": "numpy/_core/include/numpy/random/distributions.h",
+      "dest": "include/numpy/random/distributions.h"
+    },
+    {
+      "source": "numpy/_core/include/numpy/libdivide/libdivide.h",
+      "dest": "include/numpy/random/libdivide.h"
+    },
+    {
+      "source": "numpy/_core/include/numpy/libdivide/LICENSE.txt",
+      "dest": "include/numpy/random/LICENSE.txt"
+    }
+  ],
+  "codegenInputs": [
+    "numpy/_core/src/multiarray/alloc.c",
+    "numpy/_core/src/multiarray/abstractdtypes.c",
+    "numpy/_core/src/multiarray/arrayfunction_override.c",
+    "numpy/_core/src/multiarray/array_api_standard.c",
+    "numpy/_core/src/multiarray/array_assign_array.c",
+    "numpy/_core/src/multiarray/array_assign_scalar.c",
+    "numpy/_core/src/multiarray/array_coercion.c",
+    "numpy/_core/src/multiarray/array_converter.c",
+    "numpy/_core/src/multiarray/array_method.c",
+    "numpy/_core/src/multiarray/arrayobject.c",
+    "numpy/_core/src/multiarray/arraytypes.c.src",
+    "numpy/_core/src/multiarray/buffer.c",
+    "numpy/_core/src/multiarray/calculation.c",
+    "numpy/_core/src/multiarray/common_dtype.c",
+    "numpy/_core/src/multiarray/conversion_utils.c",
+    "numpy/_core/src/multiarray/convert.c",
+    "numpy/_core/src/multiarray/convert_datatype.c",
+    "numpy/_core/src/multiarray/ctors.c",
+    "numpy/_core/src/multiarray/datetime.c",
+    "numpy/_core/src/multiarray/datetime_busday.c",
+    "numpy/_core/src/multiarray/datetime_busdaycal.c",
+    "numpy/_core/src/multiarray/datetime_strings.c",
+    "numpy/_core/src/multiarray/descriptor.c",
+    "numpy/_core/src/multiarray/dlpack.c",
+    "numpy/_core/src/multiarray/dtypemeta.c",
+    "numpy/_core/src/multiarray/einsum.c.src",
+    "numpy/_core/src/multiarray/public_dtype_api.c",
+    "numpy/_core/src/multiarray/flagsobject.c",
+    "numpy/_core/src/multiarray/getset.c",
+    "numpy/_core/src/multiarray/item_selection.c",
+    "numpy/_core/src/multiarray/iterators.c",
+    "numpy/_core/src/multiarray/mapping.c",
+    "numpy/_core/src/multiarray/methods.c",
+    "numpy/_core/src/multiarray/multiarraymodule.c",
+    "numpy/_core/src/multiarray/nditer_api.c",
+    "numpy/_core/src/multiarray/nditer_constr.c",
+    "numpy/_core/src/multiarray/nditer_pywrap.c",
+    "numpy/_core/src/multiarray/nditer_templ.c.src",
+    "numpy/_core/src/multiarray/number.c",
+    "numpy/_core/src/multiarray/refcount.c",
+    "numpy/_core/src/multiarray/scalartypes.c.src",
+    "numpy/_core/src/multiarray/scalarapi.c",
+    "numpy/_core/src/multiarray/sequence.c",
+    "numpy/_core/src/multiarray/shape.c",
+    "numpy/_core/src/multiarray/stringdtype/static_string.c",
+    "numpy/_core/src/multiarray/strfuncs.c",
+    "numpy/_core/src/multiarray/usertypes.c",
+    "numpy/_core/src/umath/dispatching.cpp",
+    "numpy/_core/src/umath/extobj.c",
+    "numpy/_core/src/umath/loops.c.src",
+    "numpy/_core/src/umath/reduction.c",
+    "numpy/_core/src/umath/ufunc_object.c",
+    "numpy/_core/src/umath/ufunc_type_resolution.c",
+    "numpy/_core/src/umath/wrapping_array_method.c",
+    "numpy/_core/code_generators/generate_numpy_api.py",
+    "numpy/_core/code_generators/generate_ufunc_api.py",
+    "numpy/_core/code_generators/genapi.py",
+    "numpy/_core/code_generators/numpy_api.py",
+    "numpy/distutils/conv_template.py"
+  ],
+  "template": "numpy/_core/include/numpy/_numpyconfig.h.in",
+  "cpuHeader": {
+    "path": "numpy/_core/include/numpy/npy_cpu.h",
+    "gitBlobSHA1": "15f9f12931c82f0be8bfe6e32903754c5915485d",
+    "newBranch": "#elif defined(__wasi__) && defined(__wasm32__)\n    /* WASI SDK WebAssembly32 target; do not impersonate Emscripten. */\n    #define NPY_CPU_WASM\n",
+    "rule": "Insert immediately after the existing Emscripten branch that defines NPY_CPU_WASM, before the final #else; exact inverse required.",
+    "stockPin": [
+      4703,
+      "0142790aa960bad791dfe4742233ede6bca55adbef71c096b6dd06a6365b7b15"
+    ],
+    "derivedPin": [
+      4847,
+      "08e4fda369f77c8c93d9d003b6fcd2e32cab3d1308463607187860a39e3a05d5"
+    ]
+  },
+  "targetProbe": {
+    "source": "probe.c",
+    "pin": [
+      1183,
+      "54e9b1bac5532b551a895fbb24c1f8d9a9302ab8a9ddd8fb666792f9ac6bc0c7"
+    ],
+    "fields": [
+      "NPY_SIZEOF_SHORT",
+      "NPY_SIZEOF_INT",
+      "NPY_SIZEOF_LONG",
+      "NPY_SIZEOF_FLOAT",
+      "NPY_SIZEOF_COMPLEX_FLOAT",
+      "NPY_SIZEOF_DOUBLE",
+      "NPY_SIZEOF_COMPLEX_DOUBLE",
+      "NPY_SIZEOF_LONGDOUBLE",
+      "NPY_SIZEOF_COMPLEX_LONGDOUBLE",
+      "NPY_SIZEOF_PY_INTPTR_T",
+      "NPY_SIZEOF_INTP",
+      "NPY_SIZEOF_UINTP",
+      "NPY_SIZEOF_WCHAR_T",
+      "NPY_SIZEOF_OFF_T",
+      "NPY_SIZEOF_PY_LONG_LONG",
+      "NPY_SIZEOF_LONGLONG",
+      "endian_header",
+      "sys_endian_header",
+      "visibility_hidden",
+      "sizeof_void_p"
+    ],
+    "expectedValues": {
+      "NPY_SIZEOF_COMPLEX_DOUBLE": 16,
+      "NPY_SIZEOF_COMPLEX_FLOAT": 8,
+      "NPY_SIZEOF_COMPLEX_LONGDOUBLE": 32,
+      "NPY_SIZEOF_DOUBLE": 8,
+      "NPY_SIZEOF_FLOAT": 4,
+      "NPY_SIZEOF_INT": 4,
+      "NPY_SIZEOF_INTP": 4,
+      "NPY_SIZEOF_LONG": 4,
+      "NPY_SIZEOF_LONGDOUBLE": 16,
+      "NPY_SIZEOF_LONGLONG": 8,
+      "NPY_SIZEOF_OFF_T": 8,
+      "NPY_SIZEOF_PY_INTPTR_T": 4,
+      "NPY_SIZEOF_PY_LONG_LONG": 8,
+      "NPY_SIZEOF_SHORT": 2,
+      "NPY_SIZEOF_UINTP": 4,
+      "NPY_SIZEOF_WCHAR_T": 4,
+      "endian_header": 1,
+      "sizeof_void_p": 4,
+      "sys_endian_header": 0,
+      "visibility_hidden": 1
+    },
+    "expectedTriple": "wasm32-unknown-wasip1",
+    "expectedLayout": "little-endian 32-bit pointer",
+    "measuredABI": "Official Clang target IR, no target execution."
+  },
+  "config": {
+    "ABI": "0x02000000",
+    "API": "0x00000013",
+    "disableThreading": true,
+    "expectedPin": [
+      926,
+      "ca83275b0d9c9ae217b37a0a6ee71007df6c018910c1cce1bd388e33aba9d782"
+    ]
+  },
+  "generatedAPI": {
+    "__multiarray_api.c": [
+      12669,
+      "bbb1f13c8c7bc5dc403d313482b8acb5438ed3ed4bfbf7e5d0878aa91e2fa312"
+    ],
+    "__multiarray_api.h": [
+      61383,
+      "6a47405dd350bc7c4f14f6dd7a86e1a06cf22d492855dc332838f375bb64e734"
+    ],
+    "__ufunc_api.c": [
+      1755,
+      "160ed6947e0ec3a8c44ca440ad52ff405d75001298cf55693af7b9ebf537134c"
+    ],
+    "__ufunc_api.h": [
+      13166,
+      "b5ac99b8309ebaa9b782016f5b126ea00473e686f3e9269ab3d2fb25c28efde4"
+    ]
+  },
+  "consumer": {
+    "source": "consumer.c",
+    "pin": [
+      1251,
+      "8de80df79f8dbc1d48513f6658a6236eac8c161bfbdc1a345073386735bffd90"
+    ],
+    "requiredAssertions": [
+      "CHAR_BIT==8",
+      "sizeof(void*)==4",
+      "sizeof(npy_intp)==sizeof(void*)",
+      "NPY_BYTE_ORDER==NPY_LITTLE_ENDIAN",
+      "NPY_BITSOF_LONGDOUBLE==128",
+      "NPY_COMPLEX256==NPY_CLONGDOUBLE",
+      "sizeof(npy_complex256)==32"
+    ],
+    "expectedObject": "Relocatable WebAssembly; no link/run.",
+    "expectedObjectPin": [
+      676,
+      "b0e003172ea442e3965d59879150ce95621b5912bed055590bfcd35511ff23eb"
+    ],
+    "expectedObjectScope": "Exact previous independently typed consumer artifact; a different object hash requires a new typed proof, not a runtime claim."
+  },
+  "evidence": {
+    "officialSourceFiles": 7822,
+    "officialSourceBytes": 64905189,
+    "selectedStockFiles": 88,
+    "selectedStockBytes": 3178380,
+    "targetProbeFields": 20,
+    "targetProbeDependencyCount": 202,
+    "codegenInvocations": 2,
+    "consumerCompileCount": 1,
+    "consumerObjectBytes": 676,
+    "consumerDependencyFileBytes": 27330,
+    "formalSite": false,
+    "fullNumPyBuild": false,
+    "targetRuntimeImport": false,
+    "targetExecution": false,
+    "link": false,
+    "scope": "Measured official public source-derived target consumer-header profile and independent selected current artifact checks. Two official host codegens, one genuine target consumer compile, no complete NumPy build, runtime import, link, guest or Site claim.",
+    "independentSelectedArtifactBytes": 151675,
+    "consumerDependencyCount": 216,
+    "consumerStrongTypedD": {
+      "flags": 4,
+      "index": 0,
+      "name": "lx_numpy_consumer_probe",
+      "wire": [
+        [
+          127
+        ],
+        [
+          127
+        ]
+      ]
+    },
+    "consumerCODE": 1,
+    "generatedPyArrayFromAnySlot": 69,
+    "generatedPyArrayFromAnySlotJoined": true,
+    "consumerDiagnosticBytes": 2337,
+    "consumerDiagnosticsInterpreted": false
+  },
+  "noticePaths": [
+    "LICENSE.txt",
+    "LICENSES_bundled.txt"
+  ]
+}
