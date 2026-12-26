@@ -1,6 +1,6 @@
-# LX original 38-case stage checklist (v6)
+# LX original 38-case stage checklist (v7)
 
-As of 2026-12-26T08:48:00+09:00 (JST). Fixed original scientific cases, not package counts, catalog counts or synthetic test totals.
+As of 2026-12-26T11:41:00+09:00 (JST). Fixed original scientific cases, not package counts, catalog counts or synthetic test totals.
 
 - Scientific denominator: **38**; separate non-science controls: **3**.
 - Historical owner-reported formal PASS: **4/38 (10.53%)**; not re-certified by this snapshot.
@@ -8,6 +8,24 @@ As of 2026-12-26T08:48:00+09:00 (JST). Fixed original scientific cases, not pack
 - Native v73 release and asset transfer are independently verified at stated scope. Actual authenticated original L70/L77 runs and same-ID independent browser result retrieval have **not** occurred: authentication was cancelled before claim/start and remains on hold. Site release is not science acceptance.
 
 Full gate scopes, immutable fixture and public CI references and prior measured attempts: [stage-checklist.json](stage-checklist.json).
+
+## New source and compile-only port evidence (v7)
+
+These are independently checked prerequisite artifacts, not provider links, original scientific guest executions, or formal Site admissions. Existing case gates and tallies remain unchanged.
+
+- Port build evidence `base/xgboost`: **compile_only_relocatable_wasm32_wasip1**; Fixed native C API semantic fixture and reversed-label control compiled only; stock Python API, native provider, final link and scientific result unverified.
+- Port build evidence `base/lightgbm`: **compile_only_relocatable_wasm32_wasip1**; Typed native API reference object only; no actual provider, static resolver, ctypes callback, training or prediction.
+- Port build evidence `science-plus/pyscf`: **compile_only_relocatable_wasm32_wasip1**; New standalone finite typed trampoline object, not historical private object; dispatcher, PySCF native closure, RHF and portable-materials guest unverified.
+- Port build evidence `base/hdf5`: **source_generation_only**; Unmodified upstream API generator with explicit prospective HDF5 version and MPI/ROS3/direct VFD disabled; no Cython extension build, native HDF5 provider or original h5py guest.
+- Port build evidence `base/arrow-polars-duckdb`: **compile_only_relocatable_wasm32_wasip1**; One genuine stock Arrow builder owner object; three prior scoped typed provider obligations satisfied in this object. No full Arrow/DuckDB/Polars ownership, link, import, Table registration or guest.
+
+## Retained public mathematical checks (v7)
+
+These use exact pre-existing public witnesses and do not replay guests or establish current owner identity.
+
+- Public retained math `base/sklearn`: Independent exact rational recalculation of immutable public KMeans output; no current owner retrieval or guest replay.
+- Public retained math `analysis/shap-tree`: Independent retained tree/path-conditional mathematical witness; no current owner retrieval or guest replay.
+- Public retained math `analysis/hdbscan`: Independent Prim/Kruskal and condensed tree mathematics over retained generic/precomputed public witness; historical default Boruvka, owner identity and formal Site not established.
 
 ## Local evidence, not formal Site admission
 

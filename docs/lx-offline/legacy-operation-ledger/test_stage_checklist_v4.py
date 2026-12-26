@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Actual V6 document smoke and synthetic mutation tests, no guest/network."""
+"""Actual V7 document smoke and synthetic mutation tests, no guest/network."""
 import copy
 import importlib.util
 import json
@@ -85,6 +85,23 @@ cases=[
     ("Linux promoted to local Wasm PASS",lambda d:row(d,"science-plus/zarr")["gates"]["local_original"].__setitem__("state","reported_verified_scoped"),"historical Linux is not Wasm acceptance"),
     ("historical fixture byte count bool",lambda d:row(d,"science-plus/zarr")["historical_linux_evidence"].__setitem__("fixture_bytes",True),"historical Linux evidence field: fixture_bytes"),
 
+    ("missing port build evidence",lambda d:row(d,"base/xgboost").pop("port_build_evidence"),"port build evidence roster"),
+    ("misplaced port build evidence",lambda d:row(d,"base/sklearn").__setitem__("port_build_evidence",copy.deepcopy(row(d,"base/lightgbm")["port_build_evidence"])),"port build evidence roster"),
+    ("fabricated object digest",lambda d:row(d,"base/xgboost")["port_build_evidence"]["object"].__setitem__("sha256","0"*64),"port build exact evidence"),
+    ("compiled object promoted to provider link",lambda d:row(d,"base/lightgbm")["port_build_evidence"].__setitem__("provider_link",True),"port build exact evidence"),
+    ("compiled object promoted to guest",lambda d:row(d,"science-plus/pyscf")["port_build_evidence"].__setitem__("guest",True),"port build exact evidence"),
+    ("compiled object promoted to owner runtime",lambda d:row(d,"base/xgboost")["port_build_evidence"].__setitem__("owner_runtime",True),"port build exact evidence"),
+    ("compiled object promoted to formal Site",lambda d:row(d,"base/xgboost")["port_build_evidence"].__setitem__("formal_site",True),"port build exact evidence"),
+    ("independent object bool replaced by int",lambda d:row(d,"base/xgboost")["port_build_evidence"].__setitem__("independent_same_object",1),"port build exact evidence"),
+    ("generated HDF5 binding fabricated",lambda d:row(d,"base/hdf5")["port_build_evidence"]["generated"][0].__setitem__("bytes",1),"port build exact evidence"),
+    ("missing public math evidence",lambda d:row(d,"base/sklearn").pop("public_math_evidence"),"public retained math evidence roster"),
+    ("misplaced public math evidence",lambda d:row(d,"engineering/control").__setitem__("public_math_evidence",copy.deepcopy(row(d,"analysis/hdbscan")["public_math_evidence"])),"public retained math evidence roster"),
+    ("retained math promoted to new guest",lambda d:row(d,"analysis/shap-tree")["public_math_evidence"].__setitem__("new_guest",True),"public retained math exact evidence"),
+    ("retained math guest count boolean",lambda d:row(d,"base/sklearn")["public_math_evidence"].__setitem__("prior_guest_count",True),"public retained math exact evidence"),
+    ("retained math digest fabricated",lambda d:row(d,"analysis/hdbscan")["public_math_evidence"]["stdout"].__setitem__("sha256","0"*64),"public retained math exact evidence"),
+    ("Arrow scoped definitions forged",lambda d:row(d,"base/arrow-polars-duckdb")["port_build_evidence"]["observations"].__setitem__("strong_typed_scoped_builder_definitions",4),"port build exact evidence"),
+    ("Arrow object promoted to full provider",lambda d:row(d,"base/arrow-polars-duckdb")["port_build_evidence"].__setitem__("scope","Full Arrow runtime"),"port build exact evidence"),
+    ("HDF5 checkout promoted to native build",lambda d:row(d,"base/hdf5")["port_build_evidence"]["source_custody"].__setitem__("build",True),"port build exact evidence"),
 ]
 passed=[reject(*case) for case in cases]
 def reject_human(name,changed,expected):
@@ -104,6 +121,10 @@ local_line=next(l for l in human.splitlines() if l.startswith("- Local evidence 
 passed.append(reject_human("human local evidence contradiction",human.replace(local_line,local_line.replace("Original assertion PASS","Original numerical science PASS",1),1),"human local evidence contradiction"))
 historical_linux=next(l for l in human.splitlines() if l.startswith("- Historical Linux reference `science-plus/zarr`"))
 passed.append(reject_human("human historical Linux evidence contradiction",human.replace(historical_linux,historical_linux.replace("Exact submitted source","New Wasm execution",1),1),"human historical Linux evidence contradiction"))
+build_line=next(l for l in human.splitlines() if l.startswith("- Port build evidence `base/xgboost`"))
+passed.append(reject_human("human compiled evidence contradiction",human.replace(build_line,build_line.replace("compile_only_relocatable_wasm32_wasip1","linked_provider",1),1),"human port build evidence contradiction"))
+math_line=next(l for l in human.splitlines() if l.startswith("- Public retained math `base/sklearn`"))
+passed.append(reject_human("human retained math omitted",human.replace(math_line+"\n","",1),"human public math evidence contradiction"))
 # Genuine synthetic future success is counted only after separate same-ID evidence;
 # this is not evidence of any actual Site result.
 x=copy.deepcopy(doc);cc=c(x);cc["actual_original"].update(state="reported_verified_scoped",started=True,science_pass=True);cc["independent_same_id"].update(state="reported_verified_scoped",same_id_verified=True)

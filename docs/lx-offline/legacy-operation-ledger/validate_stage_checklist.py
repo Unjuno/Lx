@@ -116,11 +116,39 @@ def check_historical_linux(row):
     require(type(e["scope"]) is str and bool(e["scope"].strip()),"historical Linux scope")
     require(all(row["gates"][key]["state"]=="partial" for key in ("migration_link","local_original","independent_result")) and "local_evidence" not in row,"historical Linux is not Wasm acceptance")
     return "- Historical Linux reference \x60science-plus/zarr\x60: **Exact submitted source** (313 bytes, terminal digest match); "+e["scope"]
+# Fixed finite evidence set for this public snapshot. Exact types and values matter:
+# a compiled object is not a linked provider or a scientific result.
+PORT_BUILD_EVIDENCE = json.loads("{\"base/xgboost\":{\"stage\":\"compile_only_relocatable_wasm32_wasip1\",\"provider_link\":false,\"guest\":false,\"owner_runtime\":false,\"formal_site\":false,\"independent_same_object\":true,\"source\":\"sites/l1/gpt-sites-runtime/recipes/native-consumer-wasip1/xgboost-fixed.c\",\"object\":{\"bytes\":6745,\"sha256\":\"7d991d51f7d21eaa68faccf1b936ce1fb828c986e428b479b0a69ec6ac1f36de\"},\"observations\":{\"native_api_undefined\":16,\"code_frames\":4,\"other_callable_undefined\":3},\"scope\":\"Fixed native C API semantic fixture and reversed-label control compiled only; stock Python API, native provider, final link and scientific result unverified.\"},\"base/lightgbm\":{\"stage\":\"compile_only_relocatable_wasm32_wasip1\",\"provider_link\":false,\"guest\":false,\"owner_runtime\":false,\"formal_site\":false,\"independent_same_object\":true,\"source\":\"sites/l1/gpt-sites-runtime/recipes/native-consumer-wasip1/lightgbm-dense-native-closure.cc\",\"object\":{\"bytes\":1581,\"sha256\":\"9f4e0a371e7bf1c27704a3d969955e059c5bc50d9a76a8cedcfaada890e6dfda\"},\"observations\":{\"native_api_undefined\":20,\"typed_data_relocations\":20,\"pointer_carrier_bytes\":80,\"code_frames\":1},\"scope\":\"Typed native API reference object only; no actual provider, static resolver, ctypes callback, training or prediction.\"},\"science-plus/pyscf\":{\"stage\":\"compile_only_relocatable_wasm32_wasip1\",\"provider_link\":false,\"guest\":false,\"owner_runtime\":false,\"formal_site\":false,\"independent_same_object\":true,\"source\":\"sites/l1/gpt-sites-runtime/recipes/native-consumer-wasip1/pyscf-typed-new.S\",\"object\":{\"bytes\":2774,\"sha256\":\"2d0e43e05ab49ee08394bab30817834da2cbbc202bba8b28203c1f05218c04d6\"},\"observations\":{\"strong_definitions\":27,\"indirect_calls\":27,\"exact_local_forwarding\":27,\"callable_undefined\":0},\"scope\":\"New standalone finite typed trampoline object, not historical private object; dispatcher, PySCF native closure, RHF and portable-materials guest unverified.\"},\"base/hdf5\":{\"stage\":\"source_generation_only\",\"provider_link\":false,\"guest\":false,\"owner_runtime\":false,\"formal_site\":false,\"independent_same_object\":false,\"upstream\":\"h5py 3.13.0\",\"upstream_commit\":\"c96b93d9ca3a92741c0b2476554f9026cdd47e00\",\"candidate_hdf5\":\"1.14.6\",\"generated\":[{\"name\":\"_hdf5.pxd\",\"bytes\":29424,\"sha256\":\"2be6b0d82b8374e957bbed153a44f0d59ac99263a50ef1df0d2ce2390b0de572\"},{\"name\":\"defs.pxd\",\"bytes\":36312,\"sha256\":\"f0245998576165276f631e99f4c3e4152681508eb99c888252e243b6cf43ece0\"},{\"name\":\"defs.pyx\",\"bytes\":151541,\"sha256\":\"050008cb253856a5b7822221dcb166d3114e04d388a3d8687238ad551e5813c5\"}],\"observations\":{\"selected_signatures\":392,\"excluded_signatures\":15,\"independent_same_generated_files\":true},\"scope\":\"Unmodified upstream API generator with explicit prospective HDF5 version and MPI/ROS3/direct VFD disabled; no Cython extension build, native HDF5 provider or original h5py guest.\",\"source_custody\":{\"version\":\"HDF5 1.14.6\",\"official_commit\":\"7bf340440909d468dbb3cf41f0ea0d87f5050cea\",\"tree\":\"550b47a3c62d5d29073a95a8a865c39459723608\",\"independent_current_git_identity\":true,\"build\":false,\"guest\":false}},\"base/arrow-polars-duckdb\":{\"stage\":\"compile_only_relocatable_wasm32_wasip1\",\"provider_link\":false,\"guest\":false,\"owner_runtime\":false,\"formal_site\":false,\"independent_same_object\":true,\"source\":\"Apache Arrow 20.0.0, cpp/src/arrow/builder.cc, unchanged official source\",\"object\":{\"bytes\":1976032,\"sha256\":\"eb6546c738bc7661cfcce27e5b85098a1f8a22636cded58733913cc8bf2ef644\"},\"observations\":{\"strong_typed_scoped_builder_definitions\":3,\"code_frames\":2236,\"nonlocal_definitions\":2244,\"callable_undefined\":138,\"source_dependencies\":67,\"sdk_dependencies\":676,\"generated_dependencies\":0},\"scope\":\"One genuine stock Arrow builder owner object; three prior scoped typed provider obligations satisfied in this object. No full Arrow/DuckDB/Polars ownership, link, import, Table registration or guest.\"}}")
+PUBLIC_MATH_EVIDENCE = json.loads("{\"base/sklearn\":{\"stage\":\"retained_public_mathematical_verification\",\"stdout\":{\"bytes\":99,\"sha256\":\"8669cf7f3baf61b8c456028fd3e9618a00ba67b3c252f7759f524e1611f91f44\"},\"prior_guest_count\":1,\"new_guest\":false,\"owner_runtime\":false,\"formal_site\":false,\"observations\":{\"centers\":[[0,0.5],[10,10.5]],\"labels\":[0,0,1,1],\"inertia\":1,\"iterations\":2,\"weighted_control\":true},\"scope\":\"Independent exact rational recalculation of immutable public KMeans output; no current owner retrieval or guest replay.\"},\"analysis/shap-tree\":{\"stage\":\"retained_public_mathematical_verification\",\"stdout\":{\"bytes\":3712,\"sha256\":\"6f9c2b8ea3ef5cebbc113700f15af730c5b64a6118aacc2e631ec66a2b94722b\"},\"prior_guest_count\":1,\"new_guest\":false,\"owner_runtime\":false,\"formal_site\":false,\"observations\":{\"predictions\":24,\"attributions\":48,\"splits\":709,\"leaves\":733,\"max_prediction_error\":1.7763568394002505e-15,\"max_attribution_error\":4.440892098500626e-15,\"max_additive_error\":4.440892098500626e-16},\"scope\":\"Independent retained tree/path-conditional mathematical witness; no current owner retrieval or guest replay.\"},\"analysis/hdbscan\":{\"stage\":\"retained_public_mathematical_verification\",\"stdout\":{\"bytes\":1276,\"sha256\":\"574f2133c1d6cecb552518c06dcb9f2e05d93a7555b521dd7da92510390ab900\"},\"prior_guest_count\":1,\"new_guest\":false,\"owner_runtime\":false,\"formal_site\":false,\"observations\":{\"rows\":96,\"clusters\":3,\"noise\":0,\"ari\":1,\"pairs\":4560,\"mst_edges\":93,\"max_probability_error\":4.42313e-13},\"scope\":\"Independent Prim/Kruskal and condensed tree mathematics over retained generic/precomputed public witness; historical default Boruvka, owner identity and formal Site not established.\"}}")
+def exact_evidence(value, expected):
+    if type(value) is not type(expected):
+        return False
+    if type(expected) is dict:
+        return set(value) == set(expected) and all(exact_evidence(value[k], v) for k, v in expected.items())
+    if type(expected) is list:
+        return len(value) == len(expected) and all(exact_evidence(v, e) for v, e in zip(value, expected))
+    return value == expected
+def check_v7_evidence(rows, human):
+    by_id = {r["id"]: r for r in rows}
+    for field, expected, label in (("port_build_evidence", PORT_BUILD_EVIDENCE, "port build"),
+                                    ("public_math_evidence", PUBLIC_MATH_EVIDENCE, "public retained math")):
+        require({r["id"] for r in rows if field in r} == set(expected), label+" evidence roster")
+        for ident, e in expected.items():
+            require(exact_evidence(by_id[ident][field], e), label+" exact evidence")
+    actual_lines = human.splitlines()
+    build_lines = ["- Port build evidence `"+ident+"`: **"+e["stage"]+"**; "+e["scope"]
+                   for ident, e in PORT_BUILD_EVIDENCE.items()]
+    math_lines = ["- Public retained math `"+ident+"`: "+e["scope"]
+                  for ident, e in PUBLIC_MATH_EVIDENCE.items()]
+    require([l for l in actual_lines if l.startswith("- Port build evidence `")] == build_lines,
+            "human port build evidence contradiction")
+    require([l for l in actual_lines if l.startswith("- Public retained math `")] == math_lines,
+            "human public math evidence contradiction")
 def validate(ledger, previous, doc, human):
     require(previous.get("schema") == "lx.original38.stage-checklist/v1", "previous schema")
     require(doc.get("schema") == "lx.original38.stage-checklist/v2", "current schema")
-    require(type(doc.get("snapshot_version")) is int and doc["snapshot_version"]==6, "snapshot version")
-    require(doc.get("snapshot_parent_commit")=="7bd3415553a49d51bcb2e04492b07e2a79b720c6", "snapshot parent")
+    require(type(doc.get("snapshot_version")) is int and doc["snapshot_version"]==7, "snapshot version")
+    require(doc.get("snapshot_parent_commit")=="efbacaad198860c06074155c056418fa5f475128", "snapshot parent")
     require(doc["active_site_version"] == 73 and type(doc["active_site_version"]) is int, "active version")
     require(doc["states"] == previous["states"], "state vocabulary changed")
     states = set(doc["states"])
@@ -146,6 +174,7 @@ def validate(ledger, previous, doc, human):
     local_lines=[check_local_evidence(r["id"],r["local_evidence"]) for r in rows if "local_evidence" in r]
     require({r["id"] for r in rows if "historical_linux_evidence" in r}=={"science-plus/zarr"},"historical Linux reference roster")
     historical_linux_line=check_historical_linux(next(r for r in rows if r["id"]=="science-plus/zarr"))
+    check_v7_evidence(rows, human)
     historical=set();admitted=[];deployed=[];blocked=[]
     for r,cells in zip(rows,human_rows):
         ident=r["id"];src=old[ident];pr=prior[ident]
@@ -208,7 +237,7 @@ def validate(ledger, previous, doc, human):
     current=[line for line in lines if line.startswith("- Current v73 admitted formal PASS: ")]
     require(len(historic)==1 and historic[0].startswith("- Historical owner-reported formal PASS: **4/38 (10.53%)**;"),"human historical summary")
     require(len(current)==1 and current[0].startswith("- Current v73 admitted formal PASS: **"+str(len(admitted))+"/38**."),"human current summary")
-    require("# LX original 38-case stage checklist (v6)" in lines, "human snapshot heading")
+    require("# LX original 38-case stage checklist (v7)" in lines, "human snapshot heading")
     require([line for line in lines if line.startswith("- Local evidence `")]==local_lines, "human local evidence contradiction")
     require([line for line in lines if line.startswith("- Historical Linux reference `")]==[historical_linux_line], "human historical Linux evidence contradiction")
     encoded=json.dumps(doc,ensure_ascii=False)
