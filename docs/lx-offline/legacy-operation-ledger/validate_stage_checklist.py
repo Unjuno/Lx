@@ -45,8 +45,8 @@ def state_gate(gate, states, additional=()):
     require(gate["state"] in states and type(gate["scope"]) is str and bool(gate["scope"].strip()), "gate state/scope")
 def tristate(x):
     return x is None or type(x) is bool
-LOCAL_CASES = {"base/cvxpy-osqp":"prior_archived_original_pass","base/wavelets":"original_assertion_pass","engineering/gmpy2":"semantic_new_wrapper_pass","engineering/statsmodels":"prior_reported_original_pass","engineering/portable-fem":"original_numerical_science_pass"}
-LOCAL_STAGE_RESULTS = {"base/cvxpy-osqp":[["prior_reported_local_guest","numerical_pass"]],"base/wavelets":[["local_guest","science_hold"],["local_guest","assertion_pass"]],"engineering/gmpy2":[["local_guest","semantic_pass"]],"engineering/statsmodels":[["prior_reported_local_guest","numerical_pass"]],"engineering/portable-fem":[["preflight_protocol","not_run"],["local_guest","candidate_only"],["same_result_observer","science_hold"],["same_result_observer","numerical_pass"]]}
+LOCAL_CASES = {"base/cvxpy-osqp":"prior_archived_original_pass","base/highs":"prior_archived_original_pass","base/wavelets":"original_assertion_pass","base/scikit-image":"prior_archived_original_pass","science-plus/shapely-pyproj":"prior_reported_original_pass","engineering/gmpy2":"semantic_new_wrapper_pass","engineering/statsmodels":"prior_reported_original_pass","engineering/portable-fem":"original_numerical_science_pass"}
+LOCAL_STAGE_RESULTS = {"base/cvxpy-osqp":[["prior_reported_local_guest","numerical_pass"]],"base/wavelets":[["local_guest","science_hold"],["local_guest","assertion_pass"]],"engineering/gmpy2":[["local_guest","semantic_pass"]],"engineering/statsmodels":[["prior_reported_local_guest","numerical_pass"]],"engineering/portable-fem":[["preflight_protocol","not_run"],["local_guest","candidate_only"],["same_result_observer","science_hold"],["same_result_observer","numerical_pass"]],"base/highs":[["prior_reported_local_guest","numerical_pass"]],"base/scikit-image":[["prior_reported_local_guest","numerical_pass"]],"science-plus/shapely-pyproj":[["prior_reported_local_guest","numerical_pass"]]}
 LOCAL_CLASS = {
     "original_assertion_pass": ("same_attempt_independent", "assertion_pass", "assertion_marker_only", "Original assertion PASS"),
     "semantic_new_wrapper_pass": ("same_attempt_independent", "semantic_pass", "same_attempt_independent_numeric", "New-wrapper semantic PASS"),
@@ -81,7 +81,7 @@ def check_local_evidence(ident, e):
         elif stage=="same_result_observer":
             require(start is None and excluded is False and a["result"] in {"science_hold","numerical_pass"}, "local observer was not a guest")
         elif stage=="prior_reported_local_guest":
-            require(start is True and excluded is False and a["result"]=="numerical_pass", "local prior guest evidence")
+            require(start is (None if ident=="science-plus/shapely-pyproj" else True) and excluded is False and a["result"]=="numerical_pass", "local prior guest evidence")
         else:
             require(start is True and excluded is False and a["result"] in {"science_hold","candidate_only","assertion_pass","semantic_pass","numerical_pass"}, "local actual guest evidence")
     stages=[a["stage"] for a in attempts]
@@ -92,11 +92,35 @@ def check_local_evidence(ident, e):
     require([[a["stage"],a["result"]] for a in attempts]==LOCAL_STAGE_RESULTS[ident], "local exact stage history")
     require(attempts[-1]["result"]==result, "local final disposition")
     return local_line(ident,e)
+HISTORICAL_LINUX_EXPECTED = {
+    "classification":"exact_historical_linux_submitted_source",
+    "fixture_bytes":272,
+    "fixture_sha256":"92a8e63e4018a46b8a2f2b5202a5d2d82b058525f0133df8a2e4401cbba9ca4b",
+    "submitted_source_bytes":313,
+    "submitted_source_sha256":"64626b2d80bf0e58f86a9eea9a154208ac105127034789e5ef7b81ebcc532985",
+    "source_terminal_digest_match":True,
+    "exit":0,"stop_observed":True,"answer_bytes":6,
+    "answer_sha256":"284d1e8c4918248233df17642bbb940c001e1fa856c18aab86ba6dbe7813eb13",
+    "fresh_readonly_reopen_in_source":True,
+    "prior_writer_explicit_close_in_source":False,
+    "historical_wasm_submitted_source_bound":None,
+    "current_wasm_compile_measured":None,
+    "new_local_wasm_guest_this_snapshot":False,
+}
+def check_historical_linux(row):
+    require(row["id"]=="science-plus/zarr","historical Linux case")
+    e=row["historical_linux_evidence"]
+    require(type(e) is dict and set(e)==set(HISTORICAL_LINUX_EXPECTED)|{"scope"},"historical Linux evidence shape")
+    for key,value in HISTORICAL_LINUX_EXPECTED.items():
+        require(type(e[key]) is type(value) and e[key]==value,"historical Linux evidence field: "+key)
+    require(type(e["scope"]) is str and bool(e["scope"].strip()),"historical Linux scope")
+    require(all(row["gates"][key]["state"]=="partial" for key in ("migration_link","local_original","independent_result")) and "local_evidence" not in row,"historical Linux is not Wasm acceptance")
+    return "- Historical Linux reference \x60science-plus/zarr\x60: **Exact submitted source** (313 bytes, terminal digest match); "+e["scope"]
 def validate(ledger, previous, doc, human):
     require(previous.get("schema") == "lx.original38.stage-checklist/v1", "previous schema")
     require(doc.get("schema") == "lx.original38.stage-checklist/v2", "current schema")
-    require(type(doc.get("snapshot_version")) is int and doc["snapshot_version"]==5, "snapshot version")
-    require(doc.get("snapshot_parent_commit")=="72f4f8fda7991a7f028e0b173e8fbc035b62dcb2", "snapshot parent")
+    require(type(doc.get("snapshot_version")) is int and doc["snapshot_version"]==6, "snapshot version")
+    require(doc.get("snapshot_parent_commit")=="7bd3415553a49d51bcb2e04492b07e2a79b720c6", "snapshot parent")
     require(doc["active_site_version"] == 73 and type(doc["active_site_version"]) is int, "active version")
     require(doc["states"] == previous["states"], "state vocabulary changed")
     states = set(doc["states"])
@@ -120,6 +144,8 @@ def validate(ledger, previous, doc, human):
     require([c[0] for c in human_rows]==["`"+r["id"]+"`" for r in rows], "human roster")
     require({r["id"] for r in rows if "local_evidence" in r}==set(LOCAL_CASES), "local evidence roster")
     local_lines=[check_local_evidence(r["id"],r["local_evidence"]) for r in rows if "local_evidence" in r]
+    require({r["id"] for r in rows if "historical_linux_evidence" in r}=={"science-plus/zarr"},"historical Linux reference roster")
+    historical_linux_line=check_historical_linux(next(r for r in rows if r["id"]=="science-plus/zarr"))
     historical=set();admitted=[];deployed=[];blocked=[]
     for r,cells in zip(rows,human_rows):
         ident=r["id"];src=old[ident];pr=prior[ident]
@@ -182,8 +208,9 @@ def validate(ledger, previous, doc, human):
     current=[line for line in lines if line.startswith("- Current v73 admitted formal PASS: ")]
     require(len(historic)==1 and historic[0].startswith("- Historical owner-reported formal PASS: **4/38 (10.53%)**;"),"human historical summary")
     require(len(current)==1 and current[0].startswith("- Current v73 admitted formal PASS: **"+str(len(admitted))+"/38**."),"human current summary")
-    require("# LX original 38-case stage checklist (v5)" in lines, "human snapshot heading")
+    require("# LX original 38-case stage checklist (v6)" in lines, "human snapshot heading")
     require([line for line in lines if line.startswith("- Local evidence `")]==local_lines, "human local evidence contradiction")
+    require([line for line in lines if line.startswith("- Historical Linux reference `")]==[historical_linux_line], "human historical Linux evidence contradiction")
     encoded=json.dumps(doc,ensure_ascii=False)
     require(not any(x in encoded or x in human for x in FORBIDDEN),"private marker")
     return {"science":38,"controls":3,"historical_reported":4,"v72_admitted":0,"active_version":73,"v73_admitted":len(admitted),"deployed_cases":len(deployed),"blocked_cases":len(blocked),"admitted_ids":admitted,"scope":"document consistency only; not independent provider/guest evidence"}

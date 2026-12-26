@@ -1,0 +1,42 @@
+import {FIXTURE_SHA256,LEGACY_OPTUNA_VERSION,PROOF_CAP,validateOptunaGridMetric,canonicalOptunaGridMetric,canonicalOptunaGridProof,verifyOptunaGridArtifact,deriveOptunaGridOutcome} from '../server-addons/server/wasi/fixed-profile/optuna-grid-proof.mjs';
+const checks=[];
+const assert=(v,m='assertion')=>{if(!v)throw new Error(m)};
+const test=(name,fn)=>{fn();checks.push(name)};
+const rejects=fn=>{let failed=false;try{fn()}catch{failed=true}assert(failed,'expected rejection')};
+const bytes=s=>Uint8Array.from(s,c=>c.charCodeAt(0));
+const fresh=()=>({schema:'lx.optuna-fixed-grid-proof/v1',fixture_sha256:FIXTURE_SHA256,optuna_version:LEGACY_OPTUNA_VERSION,sampler:'GridSampler',seed:4,direction:'minimize',trials:[3,1,0,2].map((x,number)=>({number,state:'COMPLETE',params:{x},value:(x-2)**2})),best_value:0,best_params:{x:2}});
+const raw=z=>bytes(JSON.stringify(z)+'\n');
+const proof=z=>bytes(canonicalOptunaGridProof(z));
+const metric=()=>({trial_count:4,best_value:0,best_x:2,optuna_version:LEGACY_OPTUNA_VERSION});
+const receipt=()=>({fixture_sha256:FIXTURE_SHA256,client_outcome:'completed',failure_kind:null,metric:metric()});
+const cb=(r,b)=>deriveOptunaGridOutcome(r,{'grid-proof':b});
+test('exact grid, objective and unique best',()=>{let q=verifyOptunaGridArtifact(proof(fresh()));assert(q.numericVerified&&q.versionExact&&q.outcome==='passed'&&!q.nativeOriginVerified&&!q.actualGuestVerified&&!q.formalSiteAccepted)});
+test('trial order is visit order, not grid order',()=>{let z=fresh();z.trials=[0,2,1,3].map((x,number)=>({number,state:'COMPLETE',params:{x},value:(x-2)**2}));assert(verifyOptunaGridArtifact(proof(z)).numericVerified)});
+test('different well-formed version is semantic hold',()=>{let z=fresh();z.optuna_version='4.4.0';let q=verifyOptunaGridArtifact(proof(z));assert(q.numericVerified&&!q.versionExact&&q.outcome==='semantic_hold')});
+for(const [name,mut] of [
+ ['wrong fixture SHA',z=>z.fixture_sha256='0'.repeat(64)],['wrong seed',z=>z.seed=5],['wrong sampler',z=>z.sampler='RandomSampler'],['wrong direction',z=>z.direction='maximize'],['noncanonical version',z=>z.optuna_version='04.3.0'],['version trailing LF',z=>z.optuna_version='4.3.0\n'],['missing trial',z=>z.trials.pop()],['extra trial',z=>z.trials.push(z.trials[0])],['duplicate grid value',z=>{z.trials[1].params.x=3;z.trials[1].value=1}],['boolean grid alias',z=>z.trials[1].params.x=true],['string grid alias',z=>z.trials[1].params.x='1'],['out-of-domain grid',z=>z.trials[1].params.x=4],['trial numbering error',z=>z.trials[1].number=0],['failed trial',z=>z.trials[1].state='FAIL'],['objective error',z=>z.trials[0].value=2],['nonfinite objective',z=>z.trials[0].value=null],['false best parameter',z=>z.best_params.x=1],['false best value',z=>z.best_value=1],['extra proof field',z=>z.extra=1],['extra trial parameter',z=>z.trials[0].params.y=1]
+])test(name,()=>{let z=fresh();mut(z);rejects(()=>verifyOptunaGridArtifact(raw(z)))});
+test('duplicate JSON key rejected',()=>rejects(()=>verifyOptunaGridArtifact(bytes(canonicalOptunaGridProof(fresh()).replace('"seed":4','"seed":4,"seed":4')))));
+test('duplicate escaped JSON key rejected',()=>rejects(()=>verifyOptunaGridArtifact(bytes(canonicalOptunaGridProof(fresh()).replace('"seed":4','"seed":4,"s\\u0065ed":4')))));
+test('negative zero alias rejected',()=>rejects(()=>verifyOptunaGridArtifact(bytes(canonicalOptunaGridProof(fresh()).replace('"best_value":0','"best_value":-0')))));
+test('noncanonical key order and whitespace rejected',()=>{let z=fresh();let s=canonicalOptunaGridProof(z);rejects(()=>verifyOptunaGridArtifact(bytes(' '+s)));delete z.schema;z.schema='lx.optuna-fixed-grid-proof/v1';rejects(()=>verifyOptunaGridArtifact(raw(z)))});
+test('missing LF and BOM rejected',()=>{let s=canonicalOptunaGridProof(fresh());rejects(()=>verifyOptunaGridArtifact(bytes(s.slice(0,-1))));rejects(()=>verifyOptunaGridArtifact(Uint8Array.from([239,187,191,...bytes(s)])))});
+test('oversized input and nonbyte input rejected',()=>{rejects(()=>verifyOptunaGridArtifact(new Uint8Array(PROOF_CAP+1)));rejects(()=>verifyOptunaGridArtifact('x'))});
+test('strict version terminal and nonfinite object',()=>{let m=metric();m.optuna_version='4.3.0\u2028';assert(!validateOptunaGridMetric(m));let z=fresh();z.trials[0].value=Infinity;rejects(()=>canonicalOptunaGridProof(z))});
+test('metric helper exact canonical shape',()=>{assert(validateOptunaGridMetric(null)&&validateOptunaGridMetric(metric())&&!validateOptunaGridMetric({...metric(),extra:1}));assert(JSON.stringify(canonicalOptunaGridMetric(metric()))===JSON.stringify(metric()))});
+test('future callback completed artifact match',()=>assert(cb(receipt(),proof(fresh()))==='passed'));
+test('future callback semantic hold version',()=>{let z=fresh(),r=receipt();z.optuna_version=r.metric.optuna_version='4.4.0';assert(cb(r,proof(z))==='semantic_hold')});
+test('future callback rejects mismatched metric',()=>{let r=receipt();r.metric.optuna_version='4.4.0';rejects(()=>cb(r,proof(fresh())))});
+test('future callback rejects wrong fixture',()=>{let r=receipt();r.fixture_sha256='0'.repeat(64);rejects(()=>cb(r,proof(fresh())))});
+test('future callback failed requires artifact suppression',()=>{let r=receipt();r.client_outcome='failed';r.failure_kind='preflight';r.metric=null;assert(cb(r,new Uint8Array(0))==='failed');rejects(()=>cb(r,proof(fresh())));r.metric=metric();rejects(()=>cb(r,new Uint8Array(0)))});
+test('future callback rejects missing proof',()=>rejects(()=>deriveOptunaGridOutcome(receipt(),{})));
+test('fake typed-array prototype cannot supply proof bytes',()=>{let actual=proof(fresh()),fake=Object.create(Uint8Array.prototype);Object.defineProperties(fake,{length:{value:actual.length},byteLength:{value:actual.length}});for(let i=0;i<actual.length;i++)Object.defineProperty(fake,i,{value:actual[i]});assert(fake instanceof Uint8Array);rejects(()=>verifyOptunaGridArtifact(fake));rejects(()=>cb(receipt(),fake))});
+test('other views and proxy reject byte brand',()=>{let actual=proof(fresh());rejects(()=>verifyOptunaGridArtifact(new DataView(actual.buffer)));rejects(()=>verifyOptunaGridArtifact(new Uint16Array(actual.buffer,0,Math.floor(actual.length/2))));rejects(()=>verifyOptunaGridArtifact(new Proxy(actual,{})))});
+test('real view uses intrinsic bounds not own metadata',()=>{let actual=proof(fresh()),back=new Uint8Array(actual.length+2);back.set(actual,1);let v=back.subarray(1,actual.length+1);Object.defineProperties(v,{length:{value:0},byteLength:{value:1},byteOffset:{value:0},buffer:{value:new ArrayBuffer(0)}});assert(verifyOptunaGridArtifact(v).numericVerified)});
+test('failed callback rejects real nonempty view with false own length',()=>{let actual=proof(fresh());Object.defineProperty(actual,'length',{value:0});let r=receipt();r.client_outcome='failed';r.failure_kind='preflight';r.metric=null;rejects(()=>cb(r,actual))});
+test('failed callback rejects spoof zero length',()=>{let fake=Object.create(Uint8Array.prototype);Object.defineProperties(fake,{length:{value:0},byteLength:{value:0}});let r=receipt();r.client_outcome='failed';r.failure_kind='preflight';r.metric=null;rejects(()=>cb(r,fake))});
+const sharedArrayBufferAvailable=typeof SharedArrayBuffer==='function';
+if(sharedArrayBufferAvailable)test('shared backing memory rejected',()=>{let actual=proof(fresh()),shared=new Uint8Array(new SharedArrayBuffer(actual.length));shared.set(actual);rejects(()=>verifyOptunaGridArtifact(shared))});
+export const SYNTHETIC_RESULT={GO:true,tests:checks.length,checks,actualOptuna:0,actualGuest:0,site:0,public:0,wire:'proposed-only',sharedArrayBufferTested:sharedArrayBufferAvailable};
+// Node runner count is distinct from the internal generated groups.
+console.log(JSON.stringify(SYNTHETIC_RESULT));
