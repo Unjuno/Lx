@@ -1,0 +1,2512 @@
+{
+  "schema": "lx.arrow2000.stock-builder-wasip1-native-evidence/v4",
+  "scope": "Finite public source stock Arrow13 compile-only, independent current object proof. 82 exact original callable U demand matches, 8 prior expected not revalidated, 22 other Arrow demand names, 26 toolchain names. No full transitive closure, historical Table2, Python/DuckDB Table registration, final link, guest, science or Site.",
+  "upstream": {
+    "repository": "https://github.com/apache/arrow",
+    "tag": "apache-arrow-20.0.0",
+    "releaseArchive": {
+      "archive": "apache-arrow-20.0.0.tar.gz",
+      "bytes": 17862661,
+      "sha256": "89efbbf852f5a1f79e9c99ab4c217e2eb7f991837c005cba2d4a2fbd35fad212"
+    },
+    "releaseArchiveBodyAcquired": false,
+    "selectedOfficialTagGitBlobs": true
+  },
+  "priorFiniteLock": {
+    "repository": "Unjuno/Lx",
+    "publicDraftCommit": "3c0ab9863ed5c4b57eace3c6d4e940d4d46294d9",
+    "path": "sites/l1/gpt-sites-runtime/recipes/arrow/providers.lock.json",
+    "sha256": "b65a6e27091ab0e69db3d06ba5435581b1a6b54042a0c3e589f59edab13fd163",
+    "bytes": 233510,
+    "roles": 130,
+    "measuredExpectedOwner": 379,
+    "priorObservedStrongDefinitions": 14,
+    "weakCandidates": 8,
+    "scopedMissingCandidates": 3,
+    "scope": "Finite historical roles only; unknown global custody, no reconstruction or deletion of prior records."
+  },
+  "toolchain": {
+    "target": "wasm32-wasip1",
+    "compilerVersion": "23.1.0-wasi-sdk",
+    "sdkVersion": "34.0",
+    "coreFlags": [
+      "-DARROW_EXPORTING",
+      "-DARROW_WITH_TIMING_TESTS",
+      "--no-default-config",
+      "-fexceptions",
+      "-fwasm-exceptions",
+      "-mllvm",
+      "-wasm-use-legacy-eh=false",
+      "-mllvm",
+      "-wasm-enable-sjlj",
+      "-Qunused-arguments",
+      "-fcolor-diagnostics",
+      "-Wall",
+      "-Wno-unknown-warning-option",
+      "-Wno-pass-failed",
+      "-O3",
+      "-DNDEBUG",
+      "-O2",
+      "-std=c++17",
+      "-fPIC"
+    ],
+    "resourceDirectoryRelative": "lib/clang/23",
+    "sysrootRelative": "share/wasi-sysroot",
+    "compilerRelative": "bin/clang-23",
+    "mode": "--driver-mode=g++",
+    "includeRootPlan": "official selected cpp/src roots only, no generated config fabrication."
+  },
+  "sources": {
+    "files": [
+      {
+        "path": "cpp/src/arrow/builder.cc",
+        "bytes": 13452,
+        "sha256": "5ac4bc44a8f6616e41d81df15791c247a1fd213420ebee046faeffcb00ece724",
+        "gitBlob": "46969e73e22ae020359a4727d7ab52b0cde7fe3c",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/builder.h",
+        "bytes": 1546,
+        "sha256": "981c4c928dbbd6527b5db92ed210a2c63f78dd8c7e7768b84391e6d967f08863",
+        "gitBlob": "f0aa14c1e0612d1872a5959998651a12668f449f",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/status.h",
+        "bytes": 16401,
+        "sha256": "058d01fb316ef37733bdcd1bbc116427de9b5a36750f12452b59d8ae0060da44",
+        "gitBlob": "42e8929ce0b4c95bc4b0be1094dc15e10606f934",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/type.h",
+        "bytes": 96939,
+        "sha256": "5ef38df1021a233b8c1a0ddce83399edc56c8c6110ffa913472fc5f3a1008106",
+        "gitBlob": "0dd1d56c65288b86c984679ab7e235c69cfa744f",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/util/checked_cast.h",
+        "bytes": 2076,
+        "sha256": "491f5083c36e2d2049c36c3551f81e1af09f4fc93bc2b6cdec1cc00d03997c05",
+        "gitBlob": "97f6b61a1f8cebd297a5f4a8fe4401b6073de45f",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/util/hashing.h",
+        "bytes": 33214,
+        "sha256": "4bcf234d3439936dcbecd392a844a9fbf285bc74bf7e0d06c9f885f4d030bd5f",
+        "gitBlob": "52525a83aa2ea7cf9ed880d024754535955839ad",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/visit_type_inline.h",
+        "bytes": 4387,
+        "sha256": "3b4054471d93a30a9d3bad56f43244af970a3f906c56452df01a5cf15ba25de7",
+        "gitBlob": "30f5bb5416218f3cc786a375b68b9e9b979ff117",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/array/builder_adaptive.h",
+        "bytes": 6861,
+        "sha256": "f760e98886435d223fc8eacc7ed8fb3fad339422e3366c1f18ce6e6dd6d758ce",
+        "gitBlob": "0cea571be3e3244741f3df15f87c8958eedddf76",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/array/builder_base.h",
+        "bytes": 13723,
+        "sha256": "08ff644bca4315de17c8941d808941a77a53217f66343d4bbe1f39adee080bcc",
+        "gitBlob": "ecd2136f5d20ba126bd359977ea17f76c4fe23ed",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/array/builder_binary.h",
+        "bytes": 32718,
+        "sha256": "d3506b4b090540d004cb8155622f04b1b77609a7b2c4dd381835285ec4141615",
+        "gitBlob": "442e4a26320a2eab2e10b57735827e738bf07344",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/array/builder_decimal.h",
+        "bytes": 5051,
+        "sha256": "0c5c72165a73591652f7374186c8c82397c550e318f5b5c79f7108ac8be638ca",
+        "gitBlob": "a0bf0a04220842cceada0d0754ad6be4e41a3093",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/array/builder_dict.h",
+        "bytes": 27899,
+        "sha256": "1598ef091203995bb09b3c7f1c27032ba66336864a084b1257e7c62342bdef86",
+        "gitBlob": "116c82049eea9ea49a716452090297f57be4eb6b",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/array/builder_nested.h",
+        "bytes": 31231,
+        "sha256": "d489ff33ca6391aa93baf35995b197586203df7096d9e061cb88a7d2866c6af0",
+        "gitBlob": "d0e5b6d3c0edf2e0fc31dd9e1a3ca1fd22bf910b",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/array/builder_primitive.h",
+        "bytes": 20926,
+        "sha256": "d9c5de452e32634e02cc03c23686c5608ae4404ae52b2eafd35bfa55ea4736c9",
+        "gitBlob": "be9761fb46b32c84fa4816fe4c8d7bb16e2bf176",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/array/builder_run_end.h",
+        "bytes": 11416,
+        "sha256": "49921db1428ad6a01cf697689cf19fd00fda8a4647731c7389c7b344647984bb",
+        "gitBlob": "ac92efbd0dbe6b470b8275219e75b41aa3f7ab3a",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/array/builder_time.h",
+        "bytes": 2548,
+        "sha256": "f0cda27d99c382e8d222d5cab1ebf205db4ce88932dc89b2788740a995777de7",
+        "gitBlob": "da29ae3124b5d3da32605503b29edf6920cdf6d6",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/array/builder_union.h",
+        "bytes": 10144,
+        "sha256": "f01179df6b0031cec9c5621b48dfb25fa67d7ea63d8e69ac21ad39e033ef6d61",
+        "gitBlob": "718ef4c32cebef1d30e4f7c036a7ab8f4b333e4a",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/util/visibility.h",
+        "bytes": 2835,
+        "sha256": "0c511d97c4c2af7d2bddbeef969833248880e4db0aede5bd52678be3b3e070b9",
+        "gitBlob": "9a53cdbdeff1b5b84fbba111f01852b1b916f9b4",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/util/compare.h",
+        "bytes": 1982,
+        "sha256": "38bad24b2965918e12bf4d082bedfb03677af20af83b09d626cc67d5a17dc535",
+        "gitBlob": "0594b6002ff573afcb420b260c921a78277c9daf",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/util/macros.h",
+        "bytes": 9336,
+        "sha256": "76a9c588352b154caa1f234fe3112be785a06801175fc804e191bbfa2de77d94",
+        "gitBlob": "af29fd636b51a0f6bedff279a19e8fb4c112f77b",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/util/string_builder.h",
+        "bytes": 2653,
+        "sha256": "1064f46b3445e1d075710a309b67ebbb04918cf6ee1ede61d239daf095b24f09",
+        "gitBlob": "448fb57d7a79accc4c9d02ecce1f9451ce89662c",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/result.h",
+        "bytes": 18185,
+        "sha256": "f15dbf3bc8aa641c62d1be01f5f73da431f8f98a97beb7508b5d2bc88b18df23",
+        "gitBlob": "f8ae5b15d527cd31c484d7ae61ec5f82067de1f0",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/type_fwd.h",
+        "bytes": 23504,
+        "sha256": "5fe76b130302657879c6df378a57cdbd12bb7f99f2117667776493e0d5007dfb",
+        "gitBlob": "5a2fbde0232d695031620230d6a14269e3b5b316",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/util/endian.h",
+        "bytes": 8176,
+        "sha256": "8e9e10a10f6bdaf6fea2282b95bf408505bb2f18318e3edd7ac423ce412b7bb8",
+        "gitBlob": "9c603144a7fd88ab6b304a7c92f0817e0a80d628",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/visitor.h",
+        "bytes": 8690,
+        "sha256": "34aa2cf7c8f9e2e63db5d5f372d23f9ff9f0151ad734ec1a9f12c3a8364e370e",
+        "gitBlob": "87f23b2bbe8007fc36fd01b0ff5dfdc27ef7366e",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/buffer_builder.h",
+        "bytes": 17371,
+        "sha256": "b575882f01d6d0c2a9bdeecd214d8494494f634cb4a282126bcd83aba51d8555",
+        "gitBlob": "a84c98b6b24917faf53a821c5c3e5f62471bb9aa",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/type_traits.h",
+        "bytes": 55275,
+        "sha256": "46693c89479ee52bfd692805bc7e95ae57c3acac10d5bf43532da5c4a1129bb9",
+        "gitBlob": "6ed495dcb2b4b4f331060c530ab6b73405d3a067",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/util/bit_util.h",
+        "bytes": 12108,
+        "sha256": "4b44db45e65eb7c3293c5664f708df6337caa6406abad86490593642dc7307b5",
+        "gitBlob": "e7eb3f833ea8a2d044af48664c0f067ed18e1ca9",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/util/bitmap_builders.h",
+        "bytes": 1596,
+        "sha256": "dbcae307d006c06f95333b9e9fd14046cb1d32e974449c766663c540bf525751",
+        "gitBlob": "4bf2edfdcbd69046e060489b7940370d7778a4c6",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/util/logging.h",
+        "bytes": 9694,
+        "sha256": "798d6c67540272fcb99692707ce08bdabb5180b8dcf15f320dff6eb126bdf9de",
+        "gitBlob": "04c6bc21cac73669c0a4e14c1525c1a69f354ad0",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/util/ubsan.h",
+        "bytes": 2817,
+        "sha256": "9b5f0fc6763e074c78b707b08f236dd94532e6a1e7b62a25327582d099244e63",
+        "gitBlob": "2308ee33519ca0ea49103aac79a431fac8599dab",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/vendored/xxhash.h",
+        "bytes": 844,
+        "sha256": "314c2dcb3bbbc63931f6605c4bae526837022bbb607aa4208fe29810cc5c1d67",
+        "gitBlob": "a33cdf8610dd6aa3b22bc24eef8ea3f871b8be9f",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/extension_type.h",
+        "bytes": 6639,
+        "sha256": "614bd4ccfcfed10886fa33a3b3ffd37f23c4a6c1d61a418ee4f3151b5bcc8e46",
+        "gitBlob": "38200f42c62e8fe42fb8270172896d6b252d28bb",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/util/unreachable.h",
+        "bytes": 1070,
+        "sha256": "3b54c6e28cc2613dffc6f0e9268b8a5ab945003204a487a6436f32e03a88c2ee",
+        "gitBlob": "d2e383e714b3eb8e0a0b6a23b1086913093a5c29",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/visitor_generate.h",
+        "bytes": 3324,
+        "sha256": "9f660a656fb9858ec80904b01140592188767a0f59a137c3e785d177d3a5343a",
+        "gitBlob": "a87a97764845dc5af5287a59d8003d81625cc5c5",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/buffer.h",
+        "bytes": 23221,
+        "sha256": "fdb2ad5a4f128f439d74652311c66f6edf40249be0518a85f11ac8a7f3ed3016",
+        "gitBlob": "1b546a83ccc4de2698998cbaa31d160c6ea6b93a",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/array/array_base.h",
+        "bytes": 12147,
+        "sha256": "2b05650ea3e22beda42d8dc2f3fedcf9948684a233051e235906a4ae7f959acf",
+        "gitBlob": "fa77f4ff4ed95f96956a116021d9a667ac31b660",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/array/array_primitive.h",
+        "bytes": 8184,
+        "sha256": "fd4f3fa531e0f9a1d8e636921631d9e21a913d77588b2293a6bdb2dce70971d8",
+        "gitBlob": "cebf47ad93d8aa719328007f3c4fa6d960855027",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/array/array_binary.h",
+        "bytes": 11247,
+        "sha256": "26fb41f03a11d3fb6a7d2152ffd9cc46b277f65b757139b9c9787e0cb921aa35",
+        "gitBlob": "63903eac46d413c24ccaeb048273e8f5e6c8d3c6",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/array/data.h",
+        "bytes": 25160,
+        "sha256": "940919c9c877b9ed71cb9e366564863fa652fe207acfc5b8a81c3e233acf27a1",
+        "gitBlob": "eed7860a9f703edb24f243fef056dd57f096852e",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/util/binary_view_util.h",
+        "bytes": 4625,
+        "sha256": "fac140417f5c9df5a6999268f2cb455f9be42648bb4f6525a00bc3cd83b430df",
+        "gitBlob": "eb079e2c548abee644a1d87669a2a11d52196985",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/array/array_decimal.h",
+        "bytes": 3105,
+        "sha256": "c517eb6752053b4f449a41c4a250b0ac9e25b178cba390d775f1f9fefda04b2c",
+        "gitBlob": "2f10bb842999640a8cada703ff12ea29c0e5f718",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/array/util.h",
+        "bytes": 3652,
+        "sha256": "a951ef09a56500bcfc589c008f2330b019b927688df3d092823ecda669aa9642",
+        "gitBlob": "fd8e75ddb86405c523a8083f559dab0e72364e24",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/scalar.h",
+        "bytes": 36543,
+        "sha256": "ed282e4af278c28863a95f8548a6e80b5a60685541d3d74d7e4333dfa26370cf",
+        "gitBlob": "7ef37301203bcb9bd9916b1dfa48f0731b335de4",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/util/bit_block_counter.h",
+        "bytes": 20162,
+        "sha256": "89221e9b38b3c55a24c02d197ba4a34a2f9a97f9eb3f65625c5e893e82155167",
+        "gitBlob": "73a1ee8600fb4e0be10f26e921083c3be5740490",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/util/decimal.h",
+        "bytes": 20831,
+        "sha256": "a3363fa51b0181fb46ef7ab3d0a2843dc8454391d14dbe68c4271321d5842fb8",
+        "gitBlob": "640dc9aec157c9234b30fcd997451c96bd87cd85",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/array/array_nested.h",
+        "bytes": 37605,
+        "sha256": "c724a21796f569bf7b1a27ca331e85b986566f6ffa7b762f48c7ce39119edc9e",
+        "gitBlob": "f122f9378b52592403633f62ff50d8e804b02d12",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/array.h",
+        "bytes": 1981,
+        "sha256": "3f9a16ea1bc3da3f7b6cb6924c4e3f507b95e98dfc0d3c09570c3711bdf17534",
+        "gitBlob": "4d72ea9506a414fd6e50d5c7d0af437084045e05",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/memory_pool.h",
+        "bytes": 11392,
+        "sha256": "779b8c966469e02dd3aef2e3e3bfbde4baaaf3455fd45d38142e7341c463b7dd",
+        "gitBlob": "19a938c33601b01d26628fa9319628fae7b6968b",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/util/aligned_storage.h",
+        "bytes": 4254,
+        "sha256": "7b4a424c167d867f550154e710db9b6c48a2ff08ad17bdf151e05934841def72",
+        "gitBlob": "588806507039c90dc655a1a6df961151ace25502",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/util/type_traits.h",
+        "bytes": 1731,
+        "sha256": "17419d83fddf68cd0c99904e5ceb29473530bb19e329b15a5692624c468e5c65",
+        "gitBlob": "c1906152423c97e11ef9f577f46c7f4d4d124597",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/util/bitmap_generate.h",
+        "bytes": 3661,
+        "sha256": "9ba66c370c751a1b0492d42beb73715c74245f607b36d8b4d755d8b0f836c5fa",
+        "gitBlob": "52a1e228e01f1d6c3c37a5e2d49d843f0a4573f9",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/util/bitmap_ops.h",
+        "bytes": 10877,
+        "sha256": "7cf3c3fdcbd779b60bac0790382098c9d5350301747da3790f040a57ca29f84b",
+        "gitBlob": "ac05bc87b30738a9cf875a5d57af833d5b526bdf",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/util/span.h",
+        "bytes": 4298,
+        "sha256": "d5e76f7a1279ebbb107d99f8806be7e24715a4b00953dada5c76ea13f743a594",
+        "gitBlob": "8a84d028b2ad80ab545084ac9b04248142e7eae1",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/vendored/xxhash/xxhash.h",
+        "bytes": 253096,
+        "sha256": "be275e9db21a503c37f24683cdb4908f2370a3e35ab96e02c4ea73dc8e399c43",
+        "gitBlob": "a18e8c762daaaaa0db8974232a876315ed6ca6f2",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/device.h",
+        "bytes": 15344,
+        "sha256": "98bcfdf6d6fbe15763c57b4ab7a45909828943c4d8cfddee682149d59888b4cc",
+        "gitBlob": "1dbe5b4b13e898bb6402f833b982b33e134f7d7b",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/compare.h",
+        "bytes": 5555,
+        "sha256": "53972b6979d7002094cd0f079866328537a136b39ecdc5543f5001025c48eb61",
+        "gitBlob": "6dbacfa86af592c1e2aecf22aea2322ce5bc5090",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/stl_iterator.h",
+        "bytes": 9953,
+        "sha256": "45e94d42b0031eea4a593b850420a4a95972b861d7537c81ea072c0e9429adaf",
+        "gitBlob": "577066cba0fcd5b044dab9ffa6ff41d4906bda81",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/array/statistics.h",
+        "bytes": 5325,
+        "sha256": "ee2354766f6f39da0dda00e8afe014740c18700cd3ba1663b3e7cea419da4c84",
+        "gitBlob": "6ccd2f4766e67657b98e87cfdb28bef27e8ea203",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/util/basic_decimal.h",
+        "bytes": 33569,
+        "sha256": "436cdf92c51d61cf764cbf29a3cd48fda40e9b01d3c1918f8ea5ef24cedc81e9",
+        "gitBlob": "638c4870f1ded4567f9b77f695ac8c8f67db85b5",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/array/array_dict.h",
+        "bytes": 7611,
+        "sha256": "e8031b4a7668323fa7850859846e11367c72f5554f9360ef66355b9702148606",
+        "gitBlob": "bf376b51f8c9470d2b4e4c7ed950c9a513fddc9b",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/array/array_run_end.h",
+        "bytes": 5101,
+        "sha256": "e33b37b5c52b2200ce85210ecb0275bc663696c1fee50b84067f3b9b19c36e2f",
+        "gitBlob": "b46b0855ab36776eec4e22cef1a35112e2d18fa8",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/util/launder.h",
+        "bytes": 1046,
+        "sha256": "0b7acd051878adeb94a7c62e45d19053de563dcf2f9786c063ecf92d78038ae0",
+        "gitBlob": "9e4533c4b4760a416b0aca4b91c32ffd324d7f08",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/io/type_fwd.h",
+        "bytes": 2315,
+        "sha256": "3e2ec416916f057b05375c4a3b26634d23fde71343b3a5b98716f91ae7285551",
+        "gitBlob": "a1b9e626bba289a030d87d0a14bfa2f1fb2dc29d",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/chunked_array.h",
+        "bytes": 10647,
+        "sha256": "cfa2c0f4e077ba1b669fb6597b9c1f8b7026de271543e2ff7bcb3728432eab5f",
+        "gitBlob": "02bcd0f9026bc7ba8ac9ef2daf2a3bd7ab31d56f",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/chunk_resolver.h",
+        "bytes": 12841,
+        "sha256": "a159bb0e96d64668c985ec63fe1e81b62b29081c4564f2072b5925f60a01186f",
+        "gitBlob": "3d6458167fac979c2d6c6c112fa00194b9818092",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/device_allocation_type_set.h",
+        "bytes": 3306,
+        "sha256": "ca7a19f97c8594e023874d4f53e475d6613f10ec6ec37c7373de2fe4e5dad2ee",
+        "gitBlob": "974367307e6d49695fec17a661f00ede9f620637",
+        "sourceSet": "stockBuilder67"
+      },
+      {
+        "path": "cpp/src/arrow/array/builder_dict.cc",
+        "bytes": 7809,
+        "sha256": "f4e9e232c3c5a060bc82e109c69dc6bf1ac55bcc8ea3d0aa8009ac45b5cd5025",
+        "gitBlob": "7a96463ec3c43fa99679ad0dbbc5ea1be1d9afa9",
+        "sourceSet": "stockDictionary2"
+      },
+      {
+        "path": "cpp/src/arrow/array/dict_internal.h",
+        "bytes": 7871,
+        "sha256": "a4cd28d9ce22d46aebad3d7dfa73001df65a4963b7eed88bfc53f5b7173b484b",
+        "gitBlob": "63d8583b17324f30465bfa7ee777580787a63d72",
+        "sourceSet": "stockDictionary2"
+      },
+      {
+        "path": "cpp/src/arrow/record_batch.h",
+        "bytes": 18533,
+        "sha256": "37bd727360761d1fae8b9bab1438eafd3f262dcf699ca93e3b2cc8a4c2925df0",
+        "gitBlob": "2b9fe0bda890a104732d72022281d716791451fa",
+        "sourceSet": "stockType12"
+      },
+      {
+        "path": "cpp/src/arrow/table.h",
+        "bytes": 14647,
+        "sha256": "5288b15c69394b5724577e6eb578db03e294050ad27aabdfae14a6936da4efad",
+        "gitBlob": "79675fa92b1f320650bd2646348d535de18a4c08",
+        "sourceSet": "stockType12"
+      },
+      {
+        "path": "cpp/src/arrow/type.cc",
+        "bytes": 116930,
+        "sha256": "d4b696a4271466d48dbb2ee116d464d40e8bcd267be0aa044accd81fdf9752d6",
+        "gitBlob": "0ffa07a882fcd095e2c4f06bb8576b61b36d6093",
+        "sourceSet": "stockType12"
+      },
+      {
+        "path": "cpp/src/arrow/util/algorithm.h",
+        "bytes": 1229,
+        "sha256": "d38e44573b02f6b4e1951545682a019a6b56666172e72dbc3d1f726a99fdb176",
+        "gitBlob": "2a0e6ba709d974daebf81cf9e6cdb7aa8b947cc8",
+        "sourceSet": "stockType12"
+      },
+      {
+        "path": "cpp/src/arrow/util/functional.h",
+        "bytes": 5612,
+        "sha256": "e258ca5d2597dc6fe5053d817cb5ee1b8e29cd9c1529e6a88e92d60a78aa2b27",
+        "gitBlob": "41e268852fa6ea76ce195240498bb11277a7228c",
+        "sourceSet": "stockType12"
+      },
+      {
+        "path": "cpp/src/arrow/util/hash_util.h",
+        "bytes": 1918,
+        "sha256": "0a388d54f5093f15ef549cbbcacefd6886fb601e819bee674c9011e031ecc5cb",
+        "gitBlob": "7b3de2208935fa8c7c8afbc83ba9982f4907491d",
+        "sourceSet": "stockType12"
+      },
+      {
+        "path": "cpp/src/arrow/util/iterator.h",
+        "bytes": 18354,
+        "sha256": "d3199fa3aaeff03c0220ddc89af2a716405786a4169156eaa7ee146dd781dcad",
+        "gitBlob": "d18cb90f042f40324e2c1edb4f91285e65b2dd1b",
+        "sourceSet": "stockType12"
+      },
+      {
+        "path": "cpp/src/arrow/util/key_value_metadata.h",
+        "bytes": 3590,
+        "sha256": "c2353ab9019c4a6cbe605a8cb3aaf02cfec4e17fb42050633eb599b2d8acb734",
+        "gitBlob": "57ade11e758684777fc8e2828c9c3d1b9deb0bee",
+        "sourceSet": "stockType12"
+      },
+      {
+        "path": "cpp/src/arrow/util/range.h",
+        "bytes": 8526,
+        "sha256": "ca17b9a498992222d43bcb58af8d3c63dc84b05ac577b16b04c7932f684038a6",
+        "gitBlob": "20553287985423970c228308742a7f85464a4a87",
+        "sourceSet": "stockType12"
+      },
+      {
+        "path": "cpp/src/arrow/util/string.h",
+        "bytes": 5756,
+        "sha256": "858b60e1dde419004775dd2f1ae2894e555eb9e08281fc83de2abe7de300de9f",
+        "gitBlob": "f2081d0937b77ffacb9097808d08ca09291101bf",
+        "sourceSet": "stockType12"
+      },
+      {
+        "path": "cpp/src/arrow/util/type_fwd.h",
+        "bytes": 1803,
+        "sha256": "25e6759ae22254ac477005f306290c0a693fed2c45cff22a9b3b93eb263517e0",
+        "gitBlob": "b8934ecbd4c22d3118e6037ddef6f3ed7411ab65",
+        "sourceSet": "stockType12"
+      },
+      {
+        "path": "cpp/src/arrow/util/vector.h",
+        "bytes": 5697,
+        "sha256": "c35971646dc253482ad99ac1c9e53c417d80d09793b68a0675a64e354b1595fb",
+        "gitBlob": "e77d713a44d018e8d4c735d94ba1b947e180969f",
+        "sourceSet": "stockType12"
+      },
+      {
+        "path": "cpp/src/arrow/array/builder_adaptive.cc",
+        "bytes": 12298,
+        "sha256": "984ac8a66c2844594816ca243a2742916dc3dcaa0044cb780b078d5ba9590ff6",
+        "gitBlob": "3012891cf75862cc611d770aeba37d57e4d3cced",
+        "sourceSet": "stockSmall5"
+      },
+      {
+        "path": "cpp/src/arrow/array/builder_binary.cc",
+        "bytes": 8820,
+        "sha256": "276c8050bd5bbec7b912e3249287875145ef713cee37b81a2f8daf770cd28557",
+        "gitBlob": "7e5721917f3a029256642a1806154b1d381e1444",
+        "sourceSet": "stockSmall5"
+      },
+      {
+        "path": "cpp/src/arrow/array/builder_decimal.cc",
+        "bytes": 5978,
+        "sha256": "ea741257d95d2d8d5454dc4947c27c0539c896838ca5ea075037c39fc29601f7",
+        "gitBlob": "868183768c1d17557be8c3e384a651bb15796aaf",
+        "sourceSet": "stockSmall5"
+      },
+      {
+        "path": "cpp/src/arrow/util/int_util.h",
+        "bytes": 4859,
+        "sha256": "cd3380ab9ecce2951ee3af56a675ba23984db717b7bc64479595a19e00350f33",
+        "gitBlob": "59a2ac7109a3c08b4cd265f88b7ca0ecffe5ae9d",
+        "sourceSet": "stockSmall5"
+      },
+      {
+        "path": "cpp/src/arrow/visit_data_inline.h",
+        "bytes": 12460,
+        "sha256": "e0c91d155b2b8e13324c336b49c42d39857f9f0cea47675d492db26276f22edd",
+        "gitBlob": "3fa557af2079d6c42e54a7b9fe20f7ffc19eb506",
+        "sourceSet": "stockSmall5"
+      },
+      {
+        "path": "cpp/src/arrow/status.cc",
+        "bytes": 4991,
+        "sha256": "301032d4022b206ac4a6fd33a064c53c8e01ac5186f2b49b91a4a12083e3a177",
+        "gitBlob": "55ce3fb78d257718c33329223083569edc7543d5",
+        "sourceSet": "stockStatusString2"
+      },
+      {
+        "path": "cpp/src/arrow/util/string_builder.cc",
+        "bytes": 1241,
+        "sha256": "451885c625fa16b0fd49b81792df82b839097b430d2833280281d16764a671b4",
+        "gitBlob": "ae526494141c4b4280a1110c005a2ab5cc56c91b",
+        "sourceSet": "stockStatusString2"
+      },
+      {
+        "path": "cpp/src/arrow/array/array_decimal.cc",
+        "bytes": 3006,
+        "sha256": "b4b54106d68e5eb5d591f8cb6aaaf41962908757baf99f1a3e24500863fd0e78",
+        "gitBlob": "a2c9cae3451a18877c75b1340a2b74b4c3b81747",
+        "sourceSet": "stockArrayPrimitiveDecimal2"
+      },
+      {
+        "path": "cpp/src/arrow/array/array_primitive.cc",
+        "bytes": 5187,
+        "sha256": "25e18b317ad8d586af20fbd3bcf254cce0db62872311f72e5fe9ca069b31a722",
+        "gitBlob": "10d4e9e6aa2842d03fb4b20526abd8f6a87c1f21",
+        "sourceSet": "stockArrayPrimitiveDecimal2"
+      },
+      {
+        "path": "cpp/src/arrow/array/builder_nested.cc",
+        "bytes": 11448,
+        "sha256": "8cbbffd44c6bea3d42b04fb5a4006e4aa3d728d86191e2bf3665a8295be0a796",
+        "gitBlob": "5bdc76d96c8f0edff990e9214453c93bde48432e",
+        "sourceSet": "stockNestedUnionPrimitive3"
+      },
+      {
+        "path": "cpp/src/arrow/array/builder_primitive.cc",
+        "bytes": 5294,
+        "sha256": "9d80e995f7040dc983a1eb97174f4a8b3c8aac80556faedb365ff38dbae5be47",
+        "gitBlob": "adff9c2accacca2cb01dce9cbcf32134b9437e2d",
+        "sourceSet": "stockNestedUnionPrimitive3"
+      },
+      {
+        "path": "cpp/src/arrow/array/builder_union.cc",
+        "bytes": 5954,
+        "sha256": "dd8b948ede59a57b2d76036cbbee72717f39b8c13b5496bfe5852b23cf2423e6",
+        "gitBlob": "d6200d9001a48d37e6129f1f6054274446d100e3",
+        "sourceSet": "stockNestedUnionPrimitive3"
+      }
+    ],
+    "filesCount": 93,
+    "bytes": 1426827,
+    "sourceSets": [
+      {
+        "name": "stockBuilder67",
+        "count": 67,
+        "bytes": 1127016
+      },
+      {
+        "name": "stockDictionary2",
+        "count": 2,
+        "bytes": 15680
+      },
+      {
+        "name": "stockType12",
+        "count": 12,
+        "bytes": 202595
+      },
+      {
+        "name": "stockSmall5",
+        "count": 5,
+        "bytes": 44415
+      },
+      {
+        "name": "stockStatusString2",
+        "count": 2,
+        "bytes": 6232
+      },
+      {
+        "name": "stockArrayPrimitiveDecimal2",
+        "count": 2,
+        "bytes": 8193
+      },
+      {
+        "name": "stockNestedUnionPrimitive3",
+        "count": 3,
+        "bytes": 22696
+      }
+    ],
+    "allIndependentlyConfirmedSHAAndGit": true,
+    "headerSourceOnlyNotCompileRole": true
+  },
+  "roles": [
+    {
+      "name": "builder",
+      "source": "cpp/src/arrow/builder.cc",
+      "stage": "actual_stock_wasm_object_independent_same_output",
+      "object": {
+        "bytes": 1976032,
+        "sha256": "eb6546c738bc7661cfcce27e5b85098a1f8a22636cded58733913cc8bf2ef644"
+      },
+      "dependencyFile": {
+        "bytes": 121702,
+        "sha256": "eec196be55723e2703693a936630cabbd6663134a139bb1981892a9596375515"
+      },
+      "dependencyCounts": {
+        "newSource": 67,
+        "retainedSource": 0,
+        "typeSource": 0,
+        "sdk": 676,
+        "generatedOrProfile": 0
+      },
+      "actualCodeFrames": 2236,
+      "actualNonlocalCallableDefinitions": 2244,
+      "actualUndefinedCallableCount": 138,
+      "selectedStrongDefinitions": [
+        {
+          "symbol": "_ZN5arrow11MakeBuilderEPNS_10MemoryPoolERKNSt3__210shared_ptrINS_8DataTypeEEEPNS2_10unique_ptrINS_12ArrayBuilderENS2_14default_deleteIS9_EEEE",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 154,
+          "exactBuilderUWire": false
+        },
+        {
+          "symbol": "_ZN5arrow21MakeDictionaryBuilderEPNS_10MemoryPoolERKNSt3__210shared_ptrINS_8DataTypeEEERKNS3_INS_5ArrayEEEPNS2_10unique_ptrINS_12ArrayBuilderENS2_14default_deleteISD_EEEE",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              127,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 173,
+          "exactBuilderUWire": false
+        },
+        {
+          "symbol": "_ZN5arrow21MakeBuilderExactIndexEPNS_10MemoryPoolERKNSt3__210shared_ptrINS_8DataTypeEEEPNS2_10unique_ptrINS_12ArrayBuilderENS2_14default_deleteIS9_EEEE",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 172,
+          "exactBuilderUWire": false
+        }
+      ],
+      "guest": false,
+      "link": false
+    },
+    {
+      "name": "dict",
+      "source": "cpp/src/arrow/array/builder_dict.cc",
+      "stage": "actual_stock_wasm_object_independent_same_output",
+      "object": {
+        "bytes": 314342,
+        "sha256": "319c4ce905b5eea467cbf3593e5d8d760fb73c516e711aaaad9cf4857f01fe39"
+      },
+      "dependencyFile": {
+        "bytes": 121174,
+        "sha256": "be0aba4448cc3f3b59a17cf96d315681f2de121c8cde9645d970737aa8c45c2a"
+      },
+      "dependencyCounts": {
+        "newSource": 2,
+        "retainedSource": 60,
+        "typeSource": 0,
+        "sdk": 676,
+        "generatedOrProfile": 0
+      },
+      "actualCodeFrames": 377,
+      "actualNonlocalCallableDefinitions": 381,
+      "actualUndefinedCallableCount": 58,
+      "selectedStrongDefinitions": [
+        {
+          "symbol": "_ZN5arrow8internal19DictionaryMemoTable11GetOrInsertEPKNS_10BinaryTypeENSt3__217basic_string_viewIcNS5_11char_traitsIcEEEEPi",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              127,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 135,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow8internal19DictionaryMemoTable11GetOrInsertEPKNS_10Date32TypeEiPi",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              127,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 123,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow8internal19DictionaryMemoTable11GetOrInsertEPKNS_10Date64TypeExPi",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              126,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 125,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow8internal19DictionaryMemoTable11GetOrInsertEPKNS_10DoubleTypeEdPi",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              124,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 119,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow8internal19DictionaryMemoTable11GetOrInsertEPKNS_10Time32TypeEiPi",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              127,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 126,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow8internal19DictionaryMemoTable11GetOrInsertEPKNS_10Time64TypeExPi",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              126,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 128,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow8internal19DictionaryMemoTable11GetOrInsertEPKNS_10UInt16TypeEtPi",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              127,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 109,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow8internal19DictionaryMemoTable11GetOrInsertEPKNS_10UInt32TypeEjPi",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              127,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 112,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow8internal19DictionaryMemoTable11GetOrInsertEPKNS_10UInt64TypeEyPi",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              126,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 115,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow8internal19DictionaryMemoTable11GetOrInsertEPKNS_11BooleanTypeEbPi",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              127,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 95,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow8internal19DictionaryMemoTable11GetOrInsertEPKNS_12DurationTypeExPi",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              126,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 121,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow8internal19DictionaryMemoTable11GetOrInsertEPKNS_13TimestampTypeExPi",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              126,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 122,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow8internal19DictionaryMemoTable11GetOrInsertEPKNS_14BinaryViewTypeENSt3__217basic_string_viewIcNS5_11char_traitsIcEEEEPi",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              127,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 137,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow8internal19DictionaryMemoTable11GetOrInsertEPKNS_15LargeBinaryTypeENSt3__217basic_string_viewIcNS5_11char_traitsIcEEEEPi",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              127,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 138,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow8internal19DictionaryMemoTable11GetOrInsertEPKNS_17MonthIntervalTypeEiPi",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              127,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 133,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow8internal19DictionaryMemoTable11GetOrInsertEPKNS_19DayTimeIntervalTypeENS2_15DayMillisecondsEPi",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              127,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 131,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow8internal19DictionaryMemoTable11GetOrInsertEPKNS_24MonthDayNanoIntervalTypeENS2_13MonthDayNanosEPi",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              127,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 129,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow8internal19DictionaryMemoTable11GetOrInsertEPKNS_8Int8TypeEaPi",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              127,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 97,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow8internal19DictionaryMemoTable11GetOrInsertEPKNS_9FloatTypeEfPi",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              125,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 117,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow8internal19DictionaryMemoTable11GetOrInsertEPKNS_9Int16TypeEsPi",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              127,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 99,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow8internal19DictionaryMemoTable11GetOrInsertEPKNS_9Int32TypeEiPi",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              127,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 102,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow8internal19DictionaryMemoTable11GetOrInsertEPKNS_9Int64TypeExPi",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              126,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 105,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow8internal19DictionaryMemoTable11GetOrInsertEPKNS_9UInt8TypeEhPi",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              127,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 107,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow8internal19DictionaryMemoTable12GetArrayDataExPNSt3__210shared_ptrINS_9ArrayDataEEE",
+          "wire": [
+            [
+              127,
+              127,
+              126,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 140,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow8internal19DictionaryMemoTableC1EPNS_10MemoryPoolERKNSt3__210shared_ptrINS_5ArrayEEE",
+          "wire": [
+            [
+              127,
+              127,
+              127
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 87,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow8internal19DictionaryMemoTableC1EPNS_10MemoryPoolERKNSt3__210shared_ptrINS_8DataTypeEEE",
+          "wire": [
+            [
+              127,
+              127,
+              127
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 74,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow8internal19DictionaryMemoTableD1Ev",
+          "wire": [
+            [
+              127
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 94,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZNK5arrow8internal19DictionaryMemoTable4sizeEv",
+          "wire": [
+            [
+              127
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 144,
+          "exactBuilderUWire": true
+        }
+      ],
+      "guest": false,
+      "link": false
+    },
+    {
+      "name": "type",
+      "source": "cpp/src/arrow/type.cc",
+      "stage": "actual_stock_wasm_object_independent_same_output",
+      "object": {
+        "bytes": 632933,
+        "sha256": "bbeea928acf47c5b9ad575a2b29040f6fac8ff2bb44e9b6e54ac760239d6aeca"
+      },
+      "dependencyFile": {
+        "bytes": 124824,
+        "sha256": "08d998c6da764e57dffa19a007b6178c3b35739d2ca89b4236eb958585cf8a67"
+      },
+      "dependencyCounts": {
+        "newSource": 12,
+        "retainedSource": 55,
+        "typeSource": 0,
+        "sdk": 695,
+        "generatedOrProfile": 0
+      },
+      "actualCodeFrames": 1079,
+      "actualNonlocalCallableDefinitions": 1072,
+      "actualUndefinedCallableCount": 82,
+      "selectedStrongDefinitions": [
+        {
+          "symbol": "_ZN5arrow10dictionaryERKNSt3__210shared_ptrINS_8DataTypeEEES5_b",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 691,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow10large_utf8Ev",
+          "wire": [
+            [],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 639,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow12BaseListTypeD2Ev",
+          "wire": [
+            [
+              127
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 746,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow12large_binaryEv",
+          "wire": [
+            [],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 641,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow4int8Ev",
+          "wire": [
+            [],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 624,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow4nullEv",
+          "wire": [
+            [],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 619,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow4utf8Ev",
+          "wire": [
+            [],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 635,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow5int16Ev",
+          "wire": [
+            [],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 626,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow5int32Ev",
+          "wire": [
+            [],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 628,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow5int64Ev",
+          "wire": [
+            [],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 630,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow5uint8Ev",
+          "wire": [
+            [],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 625,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow6binaryEv",
+          "wire": [
+            [],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 640,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow6uint16Ev",
+          "wire": [
+            [],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 627,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow6uint32Ev",
+          "wire": [
+            [],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 629,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow6uint64Ev",
+          "wire": [
+            [],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 631,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow9utf8_viewEv",
+          "wire": [
+            [],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 647,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrowlsERNSt3__213basic_ostreamIcNS0_11char_traitsIcEEEERKNS_8DataTypeE",
+          "wire": [
+            [
+              127,
+              127
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 240,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZNK5arrow5Field8WithTypeERKNSt3__210shared_ptrINS_8DataTypeEEE",
+          "wire": [
+            [
+              127,
+              127,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 177,
+          "exactBuilderUWire": true
+        }
+      ],
+      "guest": false,
+      "link": false
+    },
+    {
+      "name": "adaptive",
+      "source": "cpp/src/arrow/array/builder_adaptive.cc",
+      "stage": "actual_stock_wasm_object_independent_same_output",
+      "object": {
+        "bytes": 39740,
+        "sha256": "440d8471d80e852ca4bc7ecbd2b944b2f7a028218bd98463264d852e0b43e6a0"
+      },
+      "dependencyFile": {
+        "bytes": 112398,
+        "sha256": "1639c680288f9e281398a420a160e84e4c09e2501f07ad2177ef2d9a1829130d"
+      },
+      "dependencyCounts": {
+        "newSource": 2,
+        "retainedSource": 37,
+        "typeSource": 0,
+        "sdk": 639,
+        "generatedOrProfile": 0
+      },
+      "actualCodeFrames": 76,
+      "actualNonlocalCallableDefinitions": 86,
+      "actualUndefinedCallableCount": 58,
+      "selectedStrongDefinitions": [
+        {
+          "symbol": "_ZN5arrow18AdaptiveIntBuilder14FinishInternalEPNSt3__210shared_ptrINS_9ArrayDataEEE",
+          "wire": [
+            [
+              127,
+              127,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 84,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow18AdaptiveIntBuilderC1EhPNS_10MemoryPoolEx",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              126
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 83,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow18AdaptiveIntBuilderC2EhPNS_10MemoryPoolEx",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              126
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 83,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow8internal22AdaptiveIntBuilderBase5ResetEv",
+          "wire": [
+            [
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 75,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow8internal22AdaptiveIntBuilderBase6ResizeEx",
+          "wire": [
+            [
+              127,
+              127,
+              126
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 76,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZNK5arrow18AdaptiveIntBuilder4typeEv",
+          "wire": [
+            [
+              127,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 82,
+          "exactBuilderUWire": true
+        }
+      ],
+      "guest": false,
+      "link": false
+    },
+    {
+      "name": "binary",
+      "source": "cpp/src/arrow/array/builder_binary.cc",
+      "stage": "actual_stock_wasm_object_independent_same_output",
+      "object": {
+        "bytes": 68666,
+        "sha256": "c7ef5eb87b721ecaccd6bf5f43e0b046bfa2ca5d2660da131094841396b014d3"
+      },
+      "dependencyFile": {
+        "bytes": 116458,
+        "sha256": "063eb2b102d1d85cda4d72a3441f8e2ac91b3ddac039db2376ea79df2a1f46e5"
+      },
+      "dependencyCounts": {
+        "newSource": 2,
+        "retainedSource": 48,
+        "typeSource": 1,
+        "sdk": 655,
+        "generatedOrProfile": 0
+      },
+      "actualCodeFrames": 129,
+      "actualNonlocalCallableDefinitions": 141,
+      "actualUndefinedCallableCount": 53,
+      "selectedStrongDefinitions": [
+        {
+          "symbol": "_ZN5arrow17BinaryViewBuilder14FinishInternalEPNSt3__210shared_ptrINS_9ArrayDataEEE",
+          "wire": [
+            [
+              127,
+              127,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 74,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow17BinaryViewBuilder16AppendArraySliceERKNS_9ArraySpanExx",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              126,
+              126
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 70,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow17BinaryViewBuilder5ResetEv",
+          "wire": [
+            [
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 91,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow17BinaryViewBuilderC1ERKNSt3__210shared_ptrINS_8DataTypeEEEPNS_10MemoryPoolE",
+          "wire": [
+            [
+              127,
+              127,
+              127
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 69,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow17BinaryViewBuilderC2ERKNSt3__210shared_ptrINS_8DataTypeEEEPNS_10MemoryPoolE",
+          "wire": [
+            [
+              127,
+              127,
+              127
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 69,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow22FixedSizeBinaryBuilderC1ERKNSt3__210shared_ptrINS_8DataTypeEEEPNS_10MemoryPoolEx",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              126
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 92,
+          "exactBuilderUWire": true
+        }
+      ],
+      "guest": false,
+      "link": false
+    },
+    {
+      "name": "decimal",
+      "source": "cpp/src/arrow/array/builder_decimal.cc",
+      "stage": "actual_stock_wasm_object_independent_same_output",
+      "object": {
+        "bytes": 30736,
+        "sha256": "9bedd535b7733a7f9fa5e6ee1d0b8f3b14c81f27edbba545b48917c1768e0be5"
+      },
+      "dependencyFile": {
+        "bytes": 115594,
+        "sha256": "5b21dcc86cab056ed8cacbaf614dadcf210901a59264fe6846a00d27665f20d9"
+      },
+      "dependencyCounts": {
+        "newSource": 1,
+        "retainedSource": 42,
+        "typeSource": 0,
+        "sdk": 655,
+        "generatedOrProfile": 0
+      },
+      "actualCodeFrames": 68,
+      "actualNonlocalCallableDefinitions": 80,
+      "actualUndefinedCallableCount": 18,
+      "selectedStrongDefinitions": [
+        {
+          "symbol": "_ZN5arrow16Decimal32BuilderC1ERKNSt3__210shared_ptrINS_8DataTypeEEEPNS_10MemoryPoolEx",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              126
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 34,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow16Decimal64BuilderC1ERKNSt3__210shared_ptrINS_8DataTypeEEEPNS_10MemoryPoolEx",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              126
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 47,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow17Decimal128BuilderC1ERKNSt3__210shared_ptrINS_8DataTypeEEEPNS_10MemoryPoolEx",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              126
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 52,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow17Decimal256BuilderC1ERKNSt3__210shared_ptrINS_8DataTypeEEEPNS_10MemoryPoolEx",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              126
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 57,
+          "exactBuilderUWire": true
+        }
+      ],
+      "guest": false,
+      "link": false
+    },
+    {
+      "name": "status",
+      "source": "cpp/src/arrow/status.cc",
+      "stage": "actual_stock_wasm_object_independent_same_output",
+      "object": {
+        "bytes": 13168,
+        "sha256": "fa4c65353a2ccba94e2b5e64482987a9bfa1457f7a492a764723b63aad42d07a"
+      },
+      "dependencyFile": {
+        "bytes": 77840,
+        "sha256": "773731abce6a72bf2dab5499c22dbc4e70d214c3b329aa883b457e36a82b8fe4"
+      },
+      "dependencyCounts": {
+        "newSource": 1,
+        "retainedSource": 6,
+        "typeSource": 0,
+        "sdk": 457,
+        "generatedOrProfile": 0
+      },
+      "actualCodeFrames": 25,
+      "actualNonlocalCallableDefinitions": 25,
+      "actualUndefinedCallableCount": 29,
+      "selectedStrongDefinitions": [
+        {
+          "symbol": "_ZN5arrow6Status8CopyFromERKS0_",
+          "wire": [
+            [
+              127,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 35,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow6StatusC1ENS_10StatusCodeERKNSt3__212basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE",
+          "wire": [
+            [
+              127,
+              127,
+              127
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 29,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZNK5arrow6Status8ToStringEv",
+          "wire": [
+            [
+              127,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 41,
+          "exactBuilderUWire": true
+        }
+      ],
+      "guest": false,
+      "link": false
+    },
+    {
+      "name": "string_builder",
+      "source": "cpp/src/arrow/util/string_builder.cc",
+      "stage": "actual_stock_wasm_object_independent_same_output",
+      "object": {
+        "bytes": 3096,
+        "sha256": "89a3b981f351e37ab82a752174c16d716384a9f21ff910b16c7545663c11f973"
+      },
+      "dependencyFile": {
+        "bytes": 77150,
+        "sha256": "3146a86aef54fe832e42927fa037484f5d34e496da19d4408723d31fdb6e3723"
+      },
+      "dependencyCounts": {
+        "newSource": 1,
+        "retainedSource": 2,
+        "typeSource": 0,
+        "sdk": 455,
+        "generatedOrProfile": 0
+      },
+      "actualCodeFrames": 5,
+      "actualNonlocalCallableDefinitions": 7,
+      "actualUndefinedCallableCount": 9,
+      "selectedStrongDefinitions": [
+        {
+          "symbol": "_ZN5arrow4util6detail19StringStreamWrapper3strEv",
+          "wire": [
+            [
+              127,
+              127
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 12,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow4util6detail19StringStreamWrapperC1Ev",
+          "wire": [
+            [
+              127
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 9,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow4util6detail19StringStreamWrapperD1Ev",
+          "wire": [
+            [
+              127
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 11,
+          "exactBuilderUWire": true
+        }
+      ],
+      "guest": false,
+      "link": false
+    },
+    {
+      "name": "array_primitive",
+      "source": "cpp/src/arrow/array/array_primitive.cc",
+      "stage": "actual_stock_wasm_object_independent_same_output",
+      "object": {
+        "bytes": 19236,
+        "sha256": "423d0eece23af6252869600714102c02d537c647d728cbfbd3ebb5608f80e6b6"
+      },
+      "dependencyFile": {
+        "bytes": 111880,
+        "sha256": "998da91c8342d7aad7edd1d57b975a962a0e1004a3adeddfd1ddc069bb9e4324"
+      },
+      "dependencyCounts": {
+        "newSource": 1,
+        "retainedSource": 33,
+        "typeSource": 0,
+        "sdk": 639,
+        "generatedOrProfile": 0
+      },
+      "actualCodeFrames": 45,
+      "actualNonlocalCallableDefinitions": 62,
+      "actualUndefinedCallableCount": 28,
+      "selectedStrongDefinitions": [
+        {
+          "symbol": "_ZN5arrow12BooleanArrayC1ERKNSt3__210shared_ptrINS_9ArrayDataEEE",
+          "wire": [
+            [
+              127,
+              127
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 50,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow20DayTimeIntervalArrayC1ERKNSt3__210shared_ptrINS_9ArrayDataEEE",
+          "wire": [
+            [
+              127,
+              127
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 56,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow25MonthDayNanoIntervalArrayC1ERKNSt3__210shared_ptrINS_9ArrayDataEEE",
+          "wire": [
+            [
+              127,
+              127
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 60,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZNK5arrow20DayTimeIntervalArray8GetValueEx",
+          "wire": [
+            [
+              127,
+              127,
+              126
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 59,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZNK5arrow25MonthDayNanoIntervalArray8GetValueEx",
+          "wire": [
+            [
+              127,
+              127,
+              126
+            ],
+            []
+          ],
+          "flags": 0,
+          "functionIndex": 63,
+          "exactBuilderUWire": true
+        }
+      ],
+      "guest": false,
+      "link": false
+    },
+    {
+      "name": "array_decimal",
+      "source": "cpp/src/arrow/array/array_decimal.cc",
+      "stage": "actual_stock_wasm_object_independent_same_output",
+      "object": {
+        "bytes": 13678,
+        "sha256": "d24cc793e909b96e9c60ac5c1d53e8d6761c226cd09050647aed3cc87c772af4"
+      },
+      "dependencyFile": {
+        "bytes": 111977,
+        "sha256": "56645b5aa89f1b4d71fb7d438bc3281482f1c98730d9cc96ad1df46a87d10d57"
+      },
+      "dependencyCounts": {
+        "newSource": 1,
+        "retainedSource": 34,
+        "typeSource": 0,
+        "sdk": 639,
+        "generatedOrProfile": 0
+      },
+      "actualCodeFrames": 37,
+      "actualNonlocalCallableDefinitions": 49,
+      "actualUndefinedCallableCount": 26,
+      "selectedStrongDefinitions": [
+        {
+          "symbol": "_ZN5arrow14Decimal32ArrayC1ERKNSt3__210shared_ptrINS_9ArrayDataEEE",
+          "wire": [
+            [
+              127,
+              127
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 42,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow14Decimal64ArrayC1ERKNSt3__210shared_ptrINS_9ArrayDataEEE",
+          "wire": [
+            [
+              127,
+              127
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 47,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow15Decimal128ArrayC1ERKNSt3__210shared_ptrINS_9ArrayDataEEE",
+          "wire": [
+            [
+              127,
+              127
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 49,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow15Decimal256ArrayC1ERKNSt3__210shared_ptrINS_9ArrayDataEEE",
+          "wire": [
+            [
+              127,
+              127
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 52,
+          "exactBuilderUWire": true
+        }
+      ],
+      "guest": false,
+      "link": false
+    },
+    {
+      "name": "builder_nested",
+      "source": "cpp/src/arrow/array/builder_nested.cc",
+      "stage": "actual_stock_wasm_object_independent_same_output",
+      "object": {
+        "bytes": 155226,
+        "sha256": "e43a9f5fa5e866932fcbb74cf32564de10512496278fd0f11cae782c7bd3f130"
+      },
+      "dependencyFile": {
+        "bytes": 112434,
+        "sha256": "291640690bc036974c27a39f882c299d018ff4ce4685067c24f049541bf7fcd7"
+      },
+      "dependencyCounts": {
+        "newSource": 1,
+        "retainedSource": 38,
+        "typeSource": 0,
+        "sdk": 639,
+        "generatedOrProfile": 0
+      },
+      "actualCodeFrames": 272,
+      "actualNonlocalCallableDefinitions": 286,
+      "actualUndefinedCallableCount": 54,
+      "selectedStrongDefinitions": [
+        {
+          "symbol": "_ZN5arrow10MapBuilderC1EPNS_10MemoryPoolERKNSt3__210shared_ptrINS_12ArrayBuilderEEERKNS4_INS_8DataTypeEEE",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              127
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 205,
+          "exactBuilderUWire": false
+        },
+        {
+          "symbol": "_ZN5arrow10MapBuilderC1EPNS_10MemoryPoolERKNSt3__210shared_ptrINS_12ArrayBuilderEEES8_RKNS4_INS_8DataTypeEEE",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              127,
+              127
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 197,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow10MapBuilderC1EPNS_10MemoryPoolERKNSt3__210shared_ptrINS_12ArrayBuilderEEES8_b",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              127,
+              127
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 204,
+          "exactBuilderUWire": false
+        },
+        {
+          "symbol": "_ZN5arrow13StructBuilderC1ERKNSt3__210shared_ptrINS_8DataTypeEEEPNS_10MemoryPoolENS1_6vectorINS2_INS_12ArrayBuilderEEENS1_9allocatorISB_EEEE",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              127
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 232,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow20FixedSizeListBuilderC1EPNS_10MemoryPoolERKNSt3__210shared_ptrINS_12ArrayBuilderEEERKNS4_INS_8DataTypeEEE",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              127
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 218,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow20FixedSizeListBuilderC1EPNS_10MemoryPoolERKNSt3__210shared_ptrINS_12ArrayBuilderEEEi",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              127
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 219,
+          "exactBuilderUWire": false
+        }
+      ],
+      "guest": false,
+      "link": false
+    },
+    {
+      "name": "builder_union",
+      "source": "cpp/src/arrow/array/builder_union.cc",
+      "stage": "actual_stock_wasm_object_current_independently_observed_after_constructor_observer_hold",
+      "object": {
+        "bytes": 45220,
+        "sha256": "4ebc072fabee2bbc0a9900873d26358f9f0a929946fc87f2982e14cccef883a0"
+      },
+      "dependencyFile": {
+        "bytes": 112430,
+        "sha256": "507f57746e0c4030ed758273acb3136ee9c46552ad8484000c13d6f6f0242601"
+      },
+      "dependencyCounts": {
+        "newSource": 1,
+        "retainedSource": 38,
+        "typeSource": 0,
+        "sdk": 639,
+        "generatedOrProfile": 0
+      },
+      "actualCodeFrames": 89,
+      "actualNonlocalCallableDefinitions": 97,
+      "actualUndefinedCallableCount": 43,
+      "selectedStrongDefinitions": [
+        {
+          "symbol": "_ZN5arrow17BasicUnionBuilderC2EPNS_10MemoryPoolExRKNSt3__26vectorINS3_10shared_ptrINS_12ArrayBuilderEEENS3_9allocatorIS7_EEEERKNS5_INS_8DataTypeEEE",
+          "wire": [
+            [
+              127,
+              127,
+              126,
+              127,
+              127
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 76,
+          "exactBuilderUWire": true
+        }
+      ],
+      "guest": false,
+      "link": false
+    },
+    {
+      "name": "builder_primitive",
+      "source": "cpp/src/arrow/array/builder_primitive.cc",
+      "stage": "actual_stock_wasm_object_independent_same_output",
+      "object": {
+        "bytes": 38479,
+        "sha256": "d5be51c94283a1d182afcff0c3b3955b88d30713c6107bc1c37100d45beb5cc4"
+      },
+      "dependencyFile": {
+        "bytes": 113189,
+        "sha256": "c556fd52a6f487c4cd8b75e62516c1fe7bfaedd99434e9f0427092d159c40242"
+      },
+      "dependencyCounts": {
+        "newSource": 1,
+        "retainedSource": 44,
+        "typeSource": 1,
+        "sdk": 639,
+        "generatedOrProfile": 0
+      },
+      "actualCodeFrames": 80,
+      "actualNonlocalCallableDefinitions": 90,
+      "actualUndefinedCallableCount": 46,
+      "selectedStrongDefinitions": [
+        {
+          "symbol": "_ZN5arrow14BooleanBuilderC1EPNS_10MemoryPoolEx",
+          "wire": [
+            [
+              127,
+              127,
+              126
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 67,
+          "exactBuilderUWire": false
+        },
+        {
+          "symbol": "_ZN5arrow14BooleanBuilderC1ERKNSt3__210shared_ptrINS_8DataTypeEEEPNS_10MemoryPoolEx",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              126
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 68,
+          "exactBuilderUWire": true
+        },
+        {
+          "symbol": "_ZN5arrow14BooleanBuilderC2EPNS_10MemoryPoolEx",
+          "wire": [
+            [
+              127,
+              127,
+              126
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 67,
+          "exactBuilderUWire": false
+        },
+        {
+          "symbol": "_ZN5arrow14BooleanBuilderC2ERKNSt3__210shared_ptrINS_8DataTypeEEEPNS_10MemoryPoolEx",
+          "wire": [
+            [
+              127,
+              127,
+              127,
+              126
+            ],
+            [
+              127
+            ]
+          ],
+          "flags": 0,
+          "functionIndex": 68,
+          "exactBuilderUWire": false
+        }
+      ],
+      "distinctPhysicalConstructorIndices": 2,
+      "guest": false,
+      "link": false
+    }
+  ],
+  "measuredBuilderU": {
+    "currentObject": {
+      "bytes": 1976032,
+      "sha256": "eb6546c738bc7661cfcce27e5b85098a1f8a22636cded58733913cc8bf2ef644"
+    },
+    "callableUndefined": 138,
+    "arrowCallableNames": 112,
+    "toolchainOrLibcNames": 26,
+    "priorExpectedOwnerWireMatches": 8,
+    "independentlyConfirmedNewStrongMatches": 82,
+    "additionalAuthorVerifiedBatchMatches": 16,
+    "independentBatchPending": false,
+    "remainingOutsideIndependentlyConfirmedAndPrior": 22,
+    "otherObjectUndefinedCountsNotAdditive": true,
+    "additionalAuthorVerifiedStatusStringMatches": 6,
+    "independentStatusStringPending": false,
+    "additionalAuthorVerifiedArrayMatches": 9,
+    "independentArrayPending": false,
+    "additionalNestedUnionOriginalUWireMatches": 4,
+    "independentNestedUnionPending": false,
+    "originalUMapRetainedPin": {
+      "bytes": 11037,
+      "sha256": "4aa05c1fe2e456d08dadeef5d8a3fada99d4c873a66816f8785585deb95fddbe"
+    },
+    "primitiveCompileAuthorPendingIndependent": false,
+    "independentPrimitiveOriginalUWireMatches": 1,
+    "priorExpectedOwnersAreNotIndependentlyRevalidatedByThese13": true
+  },
+  "permissionsAndRights": {
+    "noVendorBodiesBundled": true,
+    "noPrivateIdsOrPaths": true,
+    "existingRecipeLicenseNoticeUnchanged": true,
+    "noDistributionGrant": true
+  },
+  "formalSite": false,
+  "guest": false,
+  "finalLink": false,
+  "scientificResult": false
+}
