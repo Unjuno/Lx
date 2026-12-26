@@ -1,6 +1,6 @@
-# LX original 38-case stage checklist (v8)
+# LX original 38-case stage checklist (v9)
 
-As of 2026-12-26T13:05:00+09:00 (JST). Fixed original scientific cases, not package counts, catalog counts or synthetic test totals.
+As of 2026-12-26T18:37:00+09:00 (JST). Fixed original scientific cases, not package counts, catalog counts or synthetic test totals.
 
 - Scientific denominator: **38**; separate non-science controls: **3**.
 - Historical owner-reported formal PASS: **4/38 (10.53%)**; not re-certified by this snapshot.
@@ -29,13 +29,14 @@ These use exact pre-existing public witnesses and do not replay guests or establ
 
 ## Local evidence, not formal Site admission
 
-The following case-scoped local evidence does not add to the formal Site numerator. Previously archived evidence is not a newly executed result; v8 adds one path-free, independently verified current local Zarr result. Historical wrapper identity and numerical-result scope are kept distinct.
+The following case-scoped local evidence does not add to the formal Site numerator. Previously archived evidence is not a newly executed result; v8 adds one path-free, independently verified current local Zarr result. V9 adds one path-free, same-attempt independent current local JAX scientific result. Historical wrapper identity and numerical-result scope are kept distinct.
 
 - Local evidence `base/cvxpy-osqp`: **Prior archived original PASS** (prior archived receipt and current independent selected projection; historical reviewer unknown; no new execution); Prior corrected archived original result and reported independent-science flag; current selected projection independently joined numeric fields and exact receipt identities, not a new actual or proof of the historical reviewer.
 - Local evidence `base/highs`: **Prior archived original PASS** (prior archived receipt and current independent selected projection; historical reviewer unknown; no new execution); Prior archived standalone highspy and distinct SciPy optimization native results; exact public submitted-source reference joined and existing numerical witness independently projected. No new guest or historical reviewer re-certification.
 - Local evidence `base/wavelets`: **Original assertion PASS** (same-attempt independent local evidence); Local fixed original assertion marker and byte-exact historical output independently verified. No independent numeric vector emitted and first exact cause unproven.
 - Local evidence `base/scikit-image`: **Prior archived original PASS** (prior archived receipt and current independent selected projection; historical reviewer unknown; no new execution); Prior archived original numerical result; exact public 183-byte fixture and current selected proof joined, independent flood-fill labels/areas and derived answer digest match. No new guest or historical reviewer re-certification.
 - Local evidence `science-plus/shapely-pyproj`: **Prior independently reported original PASS** (pre-existing owner index reports independent local evidence; no new execution); Prior technical index reports independently verified exact original geometric intersection and projection; public submitted-source reference matches prior reported pin. Current rendered index projection independently joined, not new raw result or guest. The rendered index does not explicitly establish a start count or separate return code.
+- Local semantic summary `base/jax`: **Local science PASS**; Current local original-case CPU JIT gradient of the sum of squares, exported from JAX and executed in an adapted genuine IREE WASIp1/VMVX local-sync single-thread runtime, returned a 2xf32 vector [2,4] for the fixed input [1,2]. One successful guest start and return code 0; independent review of the same retained result verified shape and values. No full target CPython JAX/JAXlib port, guest replay, or formal Site admission.
 - Local semantic summary `science-plus/zarr`: **Local science PASS**; Current local original-case Zarr workflow completed with guest return code 0 and one start; fresh read-only reopening and all 12 expected values agreed, independently verified on the same retained result. No guest replay or formal Site admission.
 - Local evidence `engineering/gmpy2`: **New-wrapper semantic PASS** (same-attempt independent local evidence); Exact old metric and independent binary256 numerical oracle with new wrapper and designed nonempty warning. Historical submitted wrapper identity false.
 - Local evidence `engineering/statsmodels`: **Prior independently reported original PASS** (pre-existing owner index reports independent local evidence; no new execution); Prior version-0 owner cross-index explicitly records independent exact original numerical PASS at 96 MiB. Existing metadata found in this snapshot, not a newly executed/observed guest or new archive readback.
@@ -58,7 +59,7 @@ Current formal admission requires an exact original case and approved runtime/sc
 | `base/highs` | 14 | Partial | Reported verified | Reported verified | Reported verified | Reported scoped | Unknown | Unknown | Unknown | — |
 | `base/wavelets` | 15 | Reported verified | Reported verified | Reported verified | Reported verified | Reported verified | Unknown | Unknown | Unknown | — |
 | `base/hdf5` | 16 | Partial | Partial | Partial | Partial | Unknown | Unknown | Unknown | Unknown | — |
-| `base/jax` | 17 | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | — |
+| `base/jax` | 17 | Reported verified | Reported verified | Reported verified | Reported verified | Unknown | Unknown | Unknown | Unknown | — |
 | `base/torch` | 18 | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | — |
 | `base/arrow-polars-duckdb` | 19 | Partial | Partial | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | — |
 | `base/scikit-image` | 20 | Partial | Reported verified | Reported verified | Reported verified | Reported scoped | Unknown | Unknown | Unknown | — |
@@ -135,7 +136,11 @@ Full prior and current scopes remain in the machine-readable checklist. The five
 
 ### base/jax
 
-- Next: Acquire the exact legacy source/runtime dependencies, prove supported CPU/WASI execution, then reproduce the fixed original array/algorithm and oracle.
+- Materials: The selected exported original-case executable and adapted genuine CPU runtime were independently checked for the bounded local execution; not full original Python package closure or owner-library save.
+- Migration/link: A genuine IREE WASIp1/VMVX single-thread runtime was linked and used for the fixed local case; narrow stdin and no-custom-pool adaptations preserve the actual stock direct allocator path. This is not a full CPython JAX/JAXlib target package port.
+- Local original: The fixed original CPU JIT gradient of the sum of squares at [1,2] returned the expected [2,4] in one successful local guest. Earlier failed attempts are not counted as successful.
+- Independent result: An independent reviewer checked the same retained successful local result, confirming exact input and output shape/values and successful terminal without replay. No hosted result is implied.
+- Next: Preserve the independently verified local result under separate owner-only scope. Full target CPython JAX/JAXlib package support and existing Site integration require separate work and acceptance; no new guest or formal Site admission is implied.
 
 ### base/torch
 

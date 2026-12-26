@@ -119,6 +119,12 @@ cases=[
     ("Arrow scoped definitions forged",lambda d:row(d,"base/arrow-polars-duckdb")["port_build_evidence"]["observations"].__setitem__("strong_typed_scoped_builder_definitions",4),"port build exact evidence"),
     ("Arrow object promoted to full provider",lambda d:row(d,"base/arrow-polars-duckdb")["port_build_evidence"].__setitem__("scope","Full Arrow runtime"),"port build exact evidence"),
     ("HDF5 checkout promoted to native build",lambda d:row(d,"base/hdf5")["port_build_evidence"]["source_custody"].__setitem__("build",True),"port build exact evidence"),
+    ("JAX local summary removed",lambda d:row(d,"base/jax").pop("local_semantic_summary"),"local semantic summary roster"),
+    ("JAX fake vector",lambda d:row(d,"base/jax")["local_semantic_summary"].__setitem__("observed",[2,5]),"JAX exact local science evidence"),
+    ("JAX full Python port fabricated",lambda d:row(d,"base/jax")["local_semantic_summary"].__setitem__("full_target_python_port",True),"JAX exact local science evidence"),
+    ("JAX false Site admission",lambda d:row(d,"base/jax")["local_semantic_summary"].__setitem__("formal_site",True),"JAX exact local science evidence"),
+    ("JAX earlier failure removed",lambda d:row(d,"base/jax")["attempt_history"].pop(),"JAX earlier failures preserved"),
+    ("JAX owner save fabricated",lambda d:row(d,"base/jax")["gates"]["durable_and_github"]["owner_private_material"].update(state="reported_verified_scoped"),"JAX owner/private unchanged"),
 ]
 passed=[reject(*case) for case in cases]
 def reject_human(name,changed,expected):
