@@ -1,0 +1,24 @@
+{
+  "schema": "lx.portable-recipe/v1",
+  "id": "numpy-wasip1",
+  "target": "wasm32-wasip1",
+  "stage": "source-preflight",
+  "entrypoints": [
+    "prepare.py"
+  ],
+  "publicInputs": [
+    {
+      "role": "official NumPy 2.2.6 source release archive",
+      "url": "https://files.pythonhosted.org/packages/76/21/7d2a95e4bba9dc13d043ee156a356c0a8f0c6309dff6b21b4d71a073b8a8/numpy-2.2.6.tar.gz",
+      "bytes": 20276440,
+      "sha256": "e29554e2bef54a90aa5cc07da6ce955accb83f21ab5de01a62c8478897b264fd"
+    }
+  ],
+  "privatePrerequisites": [],
+  "evidence": {
+    "profile": "profile.json",
+    "scope": "Official source custody and target header profile plan/verification. Prior real target ABI probe, two stock host API generators and one target consumer compile-only succeeded; selected current outputs independently checked. Does not build NumPy or invoke compiler, link, guest, runtime import or Site."
+  },
+  "runnable": false,
+  "siteActivation": false
+}
