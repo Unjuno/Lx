@@ -1,6 +1,6 @@
-# LX original 38-case stage checklist (v5)
+# LX original 38-case stage checklist (v6)
 
-As of 2026-12-26T06:41:00+09:00 (JST). Fixed original scientific cases, not package counts, catalog counts or synthetic test totals.
+As of 2026-12-26T08:48:00+09:00 (JST). Fixed original scientific cases, not package counts, catalog counts or synthetic test totals.
 
 - Scientific denominator: **38**; separate non-science controls: **3**.
 - Historical owner-reported formal PASS: **4/38 (10.53%)**; not re-certified by this snapshot.
@@ -14,10 +14,15 @@ Full gate scopes, immutable fixture and public CI references and prior measured 
 The following case-scoped local evidence does not add to the formal Site numerator. Earlier archived evidence recovered in this snapshot is not a newly executed result. Historical wrapper identity and numerical-result scope are kept distinct.
 
 - Local evidence `base/cvxpy-osqp`: **Prior archived original PASS** (prior archived receipt and current independent selected projection; historical reviewer unknown; no new execution); Prior corrected archived original result and reported independent-science flag; current selected projection independently joined numeric fields and exact receipt identities, not a new actual or proof of the historical reviewer.
+- Local evidence `base/highs`: **Prior archived original PASS** (prior archived receipt and current independent selected projection; historical reviewer unknown; no new execution); Prior archived standalone highspy and distinct SciPy optimization native results; exact public submitted-source reference joined and existing numerical witness independently projected. No new guest or historical reviewer re-certification.
 - Local evidence `base/wavelets`: **Original assertion PASS** (same-attempt independent local evidence); Local fixed original assertion marker and byte-exact historical output independently verified. No independent numeric vector emitted and first exact cause unproven.
+- Local evidence `base/scikit-image`: **Prior archived original PASS** (prior archived receipt and current independent selected projection; historical reviewer unknown; no new execution); Prior archived original numerical result; exact public 183-byte fixture and current selected proof joined, independent flood-fill labels/areas and derived answer digest match. No new guest or historical reviewer re-certification.
+- Local evidence `science-plus/shapely-pyproj`: **Prior independently reported original PASS** (pre-existing owner index reports independent local evidence; no new execution); Prior technical index reports independently verified exact original geometric intersection and projection; public submitted-source reference matches prior reported pin. Current rendered index projection independently joined, not new raw result or guest. The rendered index does not explicitly establish a start count or separate return code.
 - Local evidence `engineering/gmpy2`: **New-wrapper semantic PASS** (same-attempt independent local evidence); Exact old metric and independent binary256 numerical oracle with new wrapper and designed nonempty warning. Historical submitted wrapper identity false.
 - Local evidence `engineering/statsmodels`: **Prior independently reported original PASS** (pre-existing owner index reports independent local evidence; no new execution); Prior version-0 owner cross-index explicitly records independent exact original numerical PASS at 96 MiB. Existing metadata found in this snapshot, not a newly executed/observed guest or new archive readback.
 - Local evidence `engineering/portable-fem`: **Original numerical science PASS** (same-attempt independent local evidence); Independent same-attempt exact old Wasm artifacts, corrected narrow format oracle and independently measured analytic FEM solution; no threshold change.
+
+- Historical Linux reference `science-plus/zarr`: **Exact submitted source** (313 bytes, terminal digest match); Exact public historical Linux source and terminal digest join only; fresh read-only reopen is explicit in source, no writer close. Existing archived Wasm numeric/directory receipt does not establish historical Wasm argv or direct API reopening. Current material and generated host evidence separate.
 
 ## Active release: v73
 
@@ -31,13 +36,13 @@ Current formal admission requires an exact original case and approved runtime/sc
 |---|---|---|---|---|---|---|---|---|---|---|
 | `base/numpy-scipy-pandas` | 12 | Partial | Verified scoped | Verified scoped | Verified scoped | Unknown | Unknown | Unknown | Unknown | Reported PASS |
 | `base/cvxpy-osqp` | 13 | Partial | Reported verified | Reported verified | Reported verified | Reported scoped | Unknown | Unknown | Unknown | — |
-| `base/highs` | 14 | Partial | Partial | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | — |
+| `base/highs` | 14 | Partial | Reported verified | Reported verified | Reported verified | Reported scoped | Unknown | Unknown | Unknown | — |
 | `base/wavelets` | 15 | Reported verified | Reported verified | Reported verified | Reported verified | Reported verified | Unknown | Unknown | Unknown | — |
 | `base/hdf5` | 16 | Partial | Partial | Partial | Partial | Unknown | Unknown | Unknown | Unknown | — |
 | `base/jax` | 17 | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | — |
 | `base/torch` | 18 | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | — |
 | `base/arrow-polars-duckdb` | 19 | Partial | Partial | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | — |
-| `base/scikit-image` | 20 | Partial | Partial | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | — |
+| `base/scikit-image` | 20 | Partial | Reported verified | Reported verified | Reported verified | Reported scoped | Unknown | Unknown | Unknown | — |
 | `base/sklearn` | 21 | Partial | Verified scoped | Verified scoped | Partial | Unknown | Unknown | Unknown | Unknown | — |
 | `base/sympy` | 22 | Partial | Verified scoped | Verified scoped | Verified scoped | Unknown | Unknown | Unknown | Unknown | Reported PASS |
 | `base/optuna` | 23 | Partial | Verified scoped | Verified scoped | Verified scoped | Unknown | Unknown | Unknown | Unknown | — |
@@ -48,8 +53,8 @@ Current formal admission requires an exact original case and approved runtime/sc
 | `science-plus/qutip` | 16 | Partial | Reported verified | Reported verified | Reported verified | Reported scoped | Unknown | Unknown | Unknown | — |
 | `science-plus/ase` | 17 | Partial | Verified scoped | Verified scoped | Verified scoped | Unknown | Unknown | Unknown | Unknown | Reported PASS |
 | `science-plus/pyscf` | 18 | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | — |
-| `science-plus/shapely-pyproj` | 19 | Partial | Partial | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | — |
-| `science-plus/zarr` | 20 | Partial | Partial | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | — |
+| `science-plus/shapely-pyproj` | 19 | Partial | Reported verified | Reported verified | Reported verified | Reported scoped | Unknown | Unknown | Unknown | — |
+| `science-plus/zarr` | 20 | Reported verified | Partial | Partial | Partial | Reported scoped | Unknown | Unknown | Unknown | — |
 | `science-plus/base-regression` | 21 | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | — |
 | `science-plus/portable-materials` | 75 | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | — |
 | `engineering/poisson-fem` | 37 | Partial | Verified scoped | Verified scoped | Verified scoped | Unknown | Unknown | Unknown | Unknown | Reported PASS |
@@ -70,7 +75,7 @@ Current formal admission requires an exact original case and approved runtime/sc
 
 ## Case-specific evidence and remaining gates
 
-Full prior and current scopes remain in the machine-readable checklist. Detailed current changes are shown for five cases; the other rows show the next gate.
+Full prior and current scopes remain in the machine-readable checklist. The five earlier detailed changes are preserved, and four additional factual rows are detailed here; the other rows show the next gate.
 
 ### base/numpy-scipy-pandas
 
@@ -87,7 +92,13 @@ Full prior and current scopes remain in the machine-readable checklist. Detailed
 
 ### base/highs
 
-- Next: Close genuine highspy API ABI and the fixed original model under the target runner; the alternate SciPy-vendored solver is only scoped evidence.
+- Original reference: Pinned original Linux fixture and successful terminal; public 350-byte literal plus the harness 41-byte suffix independently joins the 391-byte submitted source recorded in the archived original proof. No new Linux or WASI execution.
+- Material: Prior genuine standalone highspy 1.10.0 and distinct SciPy 1.15.3 bundled native owner reported. Existing owner version-0 runtime archive 33,068,382 bytes observed current whole digest and three selected proof members only; historical whole SHA and raw module SHA unknown. Reported module size 99,301,099 bytes exceeds the 64 MiB individual target cap. Complete raw restoration and deployment remain separate.
+- Migration/link: Earlier archived strict local native link reports standalone highspy._core and SciPy bundled scipy.optimize._highspy._core as separate built-in owners, 43 typed WASI imports and exact host wiring. The measured original calculation exercised both paths; no new source build, module restoration or guest in this snapshot.
+- Local original: Prior archived 391-byte original source-reference match. One start, host/guest return0, stderr0, elapsed167.048484s and fuel18,278,911,602. Standalone highspy1.10.0 optimum2; distinct SciPy1.15.3 linprog HiGHS x=[3,0], objective3 and success. Existing archived local result recovered, not newly run.
+- Independent result: Current selected archive proof/manifest/host-status projection independently joined the declared original source, separate native owners, terminal and numerical fields. Archived prior same-attempt independent analytic primal/dual lower bounds2 and3 are recorded; historical distinct reviewer identity not re-established. No new raw answer, guest or current formal Site result.
+- Durability: Existing owner version-0 archive33,068,382 bytes current whole digest observed, three selected proof members and independent held projection verified. Historical whole SHA, unselected module/data raw identities and current cold restore unknown; no new save or public distribution.
+- Next: Preserve recovered prior original local evidence without duplicate guest. Resolve the reported module size above the target individual cap and exact current material/deployment identity before authorized owner-only Site execution and independent same-ID readback.
 
 ### base/wavelets
 
@@ -117,7 +128,13 @@ Full prior and current scopes remain in the machine-readable checklist. Detailed
 
 ### base/scikit-image
 
-- Next: Join the original fixed scikit-image fixture to the owner-private local result and exact compatible runtime; verify same-result evidence before a Site proposal.
+- Original reference: Pinned original Linux fixture and successful terminal; exact 183-byte decoded public no-LF fixture SHA matches the archived declared original source. No new Linux or WASI execution.
+- Material: Prior archived genuine scikit-image0.25.2 / NumPy2.4.6 / SciPy1.15.3 source/native proof: 33 source files, four generated/native roles and registry136. Selected nine retained proof members independently joined. Reported module 94,238,837 bytes exceeds the 64 MiB individual target cap; raw module/data were not newly read or restored.
+- Migration/link: Archived native link/host reports four built-ins: measure._ccomp, measure._moments_cy, measure._find_contours_cy and measure._marching_cubes_lewiner_cy; 43 WASI imports, 56 host status rows and one actual start. Current selected proof projection joined source generation, link and terminal; no new compile, source restoration or guest.
+- Local original: Prior archived exact public 183-byte original fixture result: one start, host/guest return0, elapsed172.126089s, stderr0. The 8x8 mask has two disjoint connected components with regions label1 area4 and label2 area4; reported answer pin agrees with the independently constructed 16-byte canonical areas output. Existing prior result, no new guest.
+- Independent result: Current independently decoded bounded selected-nine proof projection verified exact public original literal, native identities, archived terminal and source/link proof. Independent 8- and 4-connectivity flood fill agree on all labels, regions and areas[4,4], and the derived answer pin matches the archived reported output. Historical distinct reviewer identity and raw answer/member body not re-established; no current Site evidence.
+- Durability: Existing immutable owner version-0 archive29,911,727 bytes current observed whole digest and nine selected proof members verified with independent held projection. Historical whole SHA, unselected raw module/data and current cold restore unknown. No new save, raw answer or module extraction.
+- Next: Prior original local numerical evidence recovered, no duplicate guest. Resolve reported module size above individual target cap and verify exact current target material/deployment; authorized owner-only Site result and independent same-ID readback remain separate.
 
 ### base/sklearn
 
@@ -161,11 +178,23 @@ Full prior and current scopes remain in the machine-readable checklist. Detailed
 
 ### science-plus/shapely-pyproj
 
-- Next: Finish genuine GEOS/PROJ/Python bindings strict runtime link and database path/hash verification; run original fixed transform/geometry with oracle.
+- Original reference: Pinned original Linux fixture and successful terminal; public 254-byte literal plus the 41-byte harness suffix independently matches the 295-byte original source pin reported by the prior owner technical index. No new Linux or WASI execution.
+- Material: Prior owner technical cross-index reports genuine native source/PROJ9.5.1 DB9,261,056 bytes, module55,182,560 bytes, 42 WASI imports and logical data2,628 files /271 dirs /45,749,447 bytes. Native role coverage26/95, 69 unjoined, not absence. Current rendered technical index metadata independently joined; runtime/data archive bodies and cold restore not reverified.
+- Migration/link: Prior owner index reports strict V1 unsupported pthread_atfork HOLD, then narrow genuine PROJ no-fork correction retaining mutex/SQLite VFS and strict V2 original pass. Native PROJ9.5.1, EPSG v11.022 layout1.4, network disabled, memory640 pages unchanged under96MiB. Current independent held index projection not a new build/guest.
+- Local original: Prior owner technical index reports exact 295-byte original geometry/coordinate result [1,111319.49079327357,0], oracle [1,111319.49079327358,0], error1.4551915228366852e-11. Prior one actual result, elapsed84.551817s, fuel11,172,334,034, 42 imports and 40 MiB unchanged. Existing prior reported local science, not newly executed. Explicit receipt start count and separate return code are not established by this rendered index.
+- Independent result: Prior owner index explicitly reports independently verified original numerical result and archived readbacks. Current rendered metadata and numerical fields independently joined, including exact public submitted-source reference. Metadata size differs by one byte from rendered text; raw index digest and archive bodies not re-established. No new guest/cold restore or current Site. Receipt start count is not inferred from numerical PASS.
+- Durability: Existing owner version-0 technical index records runtime archive20 entries and native/source/data archive53 entries with prior independent readbacks; current identity metadata joined. Native strict inputs26/95 joined, 69 unjoined; logical data map not current restoration. No new archive readback or save.
+- Next: Preserve reported prior exact original numerical evidence without duplicate guest; exact material/current target verification only where needed, then separate authorized owner-only Site original and independent same-ID readback.
 
 ### science-plus/zarr
 
-- Next: Earlier original LocalStore guest NG (crc32c mmap) preserved. Prove genuine directory-store create/reopen/readback under corrected supported WASIp1 route; recovered bytes and MemoryStore evidence insufficient.
+- Original reference: Pinned original Linux fixture and successful terminal; exact 272-byte public literal plus 41-byte harness suffix independently matches the historical submitted-source SHA (313 bytes). Linux source creates a path-based directory array, writes all 12 values, calls a fresh read-only open_array and asserts values/chunks; it does not explicitly close the prior writer. This Linux identity is not a historical or current Wasm execution binding.
+- Material: Exact selected current raw module49,103,494 bytes and deterministic neutral sorted data2,684 files /277 dirs /37,275,969 bytes independently restored/verified from owner-private archive plus prior exact L15 base; selected136 delta leaves1,085,546 bytes only added, no whole archive replay or duplicate base restoration. All current slice and whole digests, index and receipt independently verified; historical module raw SHA unknown. Current materials are local, not a finalized Site lock or new combined saved archive.
+- Migration/link: Prior archived host reports 42 exact provider wires; full actual current typed ABI/compile terminal not established after environment interruption. Dormant bounded virtual directory host corrected exact-path BOM alias; generated23/23 independently matched, no guest or real filesystem/network. Synthetic proof is not actual LocalStore create/reopen. New standalone entry/trace plan remains held; no inferred module declaration or final IDs.
+- Local original: Prior archived Wasm terminal has one start, host/guest return0, elapsed47.581605s, stdout39 and nonempty stderr257 crc32c deprecation warning. Selected retained proof verifies real directory metadata/four chunks, int32 shape3x4/chunks2x2 and all 12 values0–11. Exact 475-byte transport candidate is reconstructed from public literal and matches archived manifest membership, but actual historical Wasm submitted argv/source binding and direct new read-only LocalStore reopening are not established. No new Wasm guest in this snapshot.
+- Independent result: Existing archived independent host Zstd decode and current retained projection independently join exact values, four chunk positions and edge zero padding (sum66); this is scoped numeric/directory evidence, not proof of the guest LocalStore API create/reopen or exact Wasm execution source. New material readback is independent custody only. The exact 313-byte historical Linux source-terminal join is separate and does not transfer to Wasm.
+- Durability: Existing owner version-0 archive17,832,005 bytes observed current whole digest, bounded selected proof and metadata only; historical whole digest unknown. Independently current restored module and neutral data/index/receipt plus already preserved L15 base, no combined new owner save or public distribution. No formal Site transfer.
+- Next: Resolve current compile-only terminal under a valid separate gate, bind exact source/typed host/limits and fixed directory-create/write/fresh-reopen trace, and obtain only the necessary distinct authorized actual workflow evidence if prior Wasm binding remains unproved. No root/auth/guest replay from this ledger; formal owner-only Site and independent same-ID result remain separate.
 
 ### science-plus/base-regression
 

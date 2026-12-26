@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Actual V5 document smoke and synthetic mutation tests, no guest/network."""
+"""Actual V6 document smoke and synthetic mutation tests, no guest/network."""
 import copy
 import importlib.util
 import json
@@ -70,6 +70,20 @@ cases=[
     ("wrong snapshot parent",lambda d:d.__setitem__("snapshot_parent_commit","0"*40),"snapshot parent"),
     ("archived reviewer invented",lambda d:row(d,"base/cvxpy-osqp")["local_evidence"].__setitem__("origin","same_attempt_independent"),"local evidence origin"),
     ("protocol history removed",lambda d:row(d,"engineering/portable-fem")["local_evidence"]["attempts"].pop(0),"local exact stage history"),
+    ("highs prior archive relabelled new guest",lambda d:row(d,"base/highs")["local_evidence"].__setitem__("origin","same_attempt_independent"),"local evidence origin"),
+    ("geo prior index relabelled selected archive",lambda d:row(d,"science-plus/shapely-pyproj")["local_evidence"].__setitem__("classification","prior_archived_original_pass"),"local classification"),
+    ("geo unknown receipt start fabricated true",lambda d:row(d,"science-plus/shapely-pyproj")["local_evidence"]["attempts"][0].__setitem__("receipt_start_observed",True),"local prior guest evidence"),
+    ("geo unknown receipt start fabricated false",lambda d:row(d,"science-plus/shapely-pyproj")["local_evidence"]["attempts"][0].__setitem__("receipt_start_observed",False),"local prior guest evidence"),
+    ("scikit prior archive removed",lambda d:row(d,"base/scikit-image").pop("local_evidence"),"local evidence roster"),
+    ("historical Linux source digest fabricated",lambda d:row(d,"science-plus/zarr")["historical_linux_evidence"].__setitem__("submitted_source_sha256","0"*64),"historical Linux evidence field: submitted_source_sha256"),
+    ("historical Wasm source binding fabricated",lambda d:row(d,"science-plus/zarr")["historical_linux_evidence"].__setitem__("historical_wasm_submitted_source_bound",True),"historical Linux evidence field: historical_wasm_submitted_source_bound"),
+    ("historical writer close fabricated",lambda d:row(d,"science-plus/zarr")["historical_linux_evidence"].__setitem__("prior_writer_explicit_close_in_source",True),"historical Linux evidence field: prior_writer_explicit_close_in_source"),
+    ("current compile fabricated",lambda d:row(d,"science-plus/zarr")["historical_linux_evidence"].__setitem__("current_wasm_compile_measured",True),"historical Linux evidence field: current_wasm_compile_measured"),
+    ("current guest fabricated",lambda d:row(d,"science-plus/zarr")["historical_linux_evidence"].__setitem__("new_local_wasm_guest_this_snapshot",True),"historical Linux evidence field: new_local_wasm_guest_this_snapshot"),
+    ("historical Linux reference removed",lambda d:row(d,"science-plus/zarr").pop("historical_linux_evidence"),"historical Linux reference roster"),
+    ("historical Linux reference copied other case",lambda d:row(d,"base/scikit-image").__setitem__("historical_linux_evidence",copy.deepcopy(row(d,"science-plus/zarr")["historical_linux_evidence"])),"historical Linux reference roster"),
+    ("Linux promoted to local Wasm PASS",lambda d:row(d,"science-plus/zarr")["gates"]["local_original"].__setitem__("state","reported_verified_scoped"),"historical Linux is not Wasm acceptance"),
+    ("historical fixture byte count bool",lambda d:row(d,"science-plus/zarr")["historical_linux_evidence"].__setitem__("fixture_bytes",True),"historical Linux evidence field: fixture_bytes"),
 
 ]
 passed=[reject(*case) for case in cases]
@@ -88,6 +102,8 @@ passed.append(reject_human("human current summary contradiction",human.replace("
 passed.append(reject_human("human historical summary contradiction",human.replace("Historical owner-reported formal PASS: **4/38 (10.53%)**","Historical owner-reported formal PASS: **5/38 (13.16%)**",1),"human historical summary"))
 local_line=next(l for l in human.splitlines() if l.startswith("- Local evidence `base/wavelets`"))
 passed.append(reject_human("human local evidence contradiction",human.replace(local_line,local_line.replace("Original assertion PASS","Original numerical science PASS",1),1),"human local evidence contradiction"))
+historical_linux=next(l for l in human.splitlines() if l.startswith("- Historical Linux reference `science-plus/zarr`"))
+passed.append(reject_human("human historical Linux evidence contradiction",human.replace(historical_linux,historical_linux.replace("Exact submitted source","New Wasm execution",1),1),"human historical Linux evidence contradiction"))
 # Genuine synthetic future success is counted only after separate same-ID evidence;
 # this is not evidence of any actual Site result.
 x=copy.deepcopy(doc);cc=c(x);cc["actual_original"].update(state="reported_verified_scoped",started=True,science_pass=True);cc["independent_same_id"].update(state="reported_verified_scoped",same_id_verified=True)

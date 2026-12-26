@@ -1,6 +1,6 @@
 {
   "schema": "lx.original38.stage-checklist/v2",
-  "as_of": "2026-12-26T06:41:00+09:00",
+  "as_of": "2026-12-26T08:48:00+09:00",
   "baseline": {
     "repository": "Unjuno/Lx",
     "ref": "42bc5ba3fb71dd3eb2e2d8478f3bcc4c7a9459fc",
@@ -10,7 +10,7 @@
     "legacy_commit": "eb36f74e482edd41fbb5911754a28160037a12a3",
     "checklist_parent_commit": "35c129663780f0fc5651c833df0fa5f65f554082"
   },
-  "scope": "Status by fixed original scientific case, not package count, catalog count, or average of intermediate gates. Public references and path-free owner-reported results only; no private runtime binary/IDs or raw records. Updated local-first; new guest or deployment still requires its own authorization. Snapshot v5 distinguishes same-attempt local assertion/scientific/semantic evidence from previously archived or owner-index-reported local evidence. All formal Site admission gates remain unchanged; a local PASS alone never admits a formal case. Prior unsuccessful guest and preflight/observer stages remain distinct. No raw owner identifiers are published.",
+  "scope": "Status by fixed original scientific case, not package count, catalog count, or average of intermediate gates. Public references and path-free owner-reported results only; no private runtime binary/IDs or raw records. Updated local-first; new guest or deployment still requires its own authorization. Snapshot v6 preserves v5 distinctions between same-attempt local assertion/scientific/semantic evidence and previously archived or owner-index-reported local evidence, adds three independently joined prior local evidence cases, and separates the Zarr historical Linux submitted-source identity, archived Wasm numeric/directory evidence, current material custody and unmeasured compile/guest gates. All formal Site admission gates remain unchanged; a local PASS alone never admits a formal case. Prior unsuccessful guest and preflight/observer stages remain distinct. No raw owner identifiers are published.",
   "states": {
     "verified_reference": "Exact recorded immutable public reference, not live execution.",
     "verified_scoped": "Measured public scope only; not universal API or formal Site.",
@@ -359,23 +359,23 @@
       "gates": {
         "original_fixture": {
           "state": "verified_reference",
-          "scope": "Pinned original Linux fixture and reported legacy successful terminal exist; this is not current dependency acquisition or migration."
+          "scope": "Pinned original Linux fixture and successful terminal; public 350-byte literal plus the harness 41-byte suffix independently joins the 391-byte submitted source recorded in the archived original proof. No new Linux or WASI execution."
         },
         "original_material": {
           "state": "partial",
-          "scope": "Original highspy source/native report."
+          "scope": "Prior genuine standalone highspy 1.10.0 and distinct SciPy 1.15.3 bundled native owner reported. Existing owner version-0 runtime archive 33,068,382 bytes observed current whole digest and three selected proof members only; historical whole SHA and raw module SHA unknown. Reported module size 99,301,099 bytes exceeds the 64 MiB individual target cap. Complete raw restoration and deployment remain separate."
         },
         "migration_link": {
-          "state": "partial",
-          "scope": "Alternative SciPy-vendored HiGHS numeric conditions, not exact highspy WASI API."
+          "state": "reported_verified_scoped",
+          "scope": "Earlier archived strict local native link reports standalone highspy._core and SciPy bundled scipy.optimize._highspy._core as separate built-in owners, 43 typed WASI imports and exact host wiring. The measured original calculation exercised both paths; no new source build, module restoration or guest in this snapshot."
         },
         "local_original": {
-          "state": "unknown",
-          "scope": "No qualifying local original WASI result in current pinned ledger."
+          "state": "reported_verified_scoped",
+          "scope": "Prior archived 391-byte original source-reference match. One start, host/guest return0, stderr0, elapsed167.048484s and fuel18,278,911,602. Standalone highspy1.10.0 optimum2; distinct SciPy1.15.3 linprog HiGHS x=[3,0], objective3 and success. Existing archived local result recovered, not newly run."
         },
         "independent_result": {
-          "state": "unknown",
-          "scope": "Original local result and independent oracle/retrieval unverified in pinned ledger."
+          "state": "reported_verified_scoped",
+          "scope": "Current selected archive proof/manifest/host-status projection independently joined the declared original source, separate native owners, terminal and numerical fields. Archived prior same-attempt independent analytic primal/dual lower bounds2 and3 are recorded; historical distinct reviewer identity not re-established. No new raw answer, guest or current formal Site result."
         },
         "durable_and_github": {
           "public_evidence": {
@@ -383,8 +383,8 @@
             "scope": "docs/lx-offline/legacy-highs-source-and-donor/README.md"
           },
           "owner_private_material": {
-            "state": "unknown",
-            "scope": "No independent owner runtime artifact custody established in this checklist snapshot."
+            "state": "reported_scoped",
+            "scope": "Existing owner version-0 archive33,068,382 bytes current whole digest observed, three selected proof members and independent held projection verified. Historical whole SHA, unselected module/data raw identities and current cold restore unknown; no new save or public distribution."
           }
         },
         "current_v72_site_execution": {
@@ -403,7 +403,7 @@
         "historical_catalog": [],
         "additional_public_reference": "docs/lx-offline/legacy-highs-source-and-donor/README.md"
       },
-      "next": "Close genuine highspy API ABI and the fixed original model under the target runner; the alternate SciPy-vendored solver is only scoped evidence.",
+      "next": "Preserve recovered prior original local evidence without duplicate guest. Resolve the reported module size above the target individual cap and exact current material/deployment identity before authorized owner-only Site execution and independent same-ID readback.",
       "current_site": {
         "version": 73,
         "deployment": {
@@ -421,6 +421,22 @@
           "scope": "No current v73 independently retrieved immutable same-ID result established; no dispatch or inferred identifier.",
           "same_id_verified": null
         }
+      },
+      "local_evidence": {
+        "classification": "prior_archived_original_pass",
+        "origin": "prior_archive_selected_projection_independent",
+        "historical_submitted_wrapper_identity": null,
+        "scope": "Prior archived standalone highspy and distinct SciPy optimization native results; exact public submitted-source reference joined and existing numerical witness independently projected. No new guest or historical reviewer re-certification.",
+        "attempts": [
+          {
+            "stage": "prior_reported_local_guest",
+            "receipt_start_observed": true,
+            "independent_fixed_branch_excludes_start": false,
+            "result": "numerical_pass",
+            "scope": "Prior one-start native standalone optimum2 and SciPy x=[3,0], objective3, rc0/stderr0, archived independent primal/dual witness; current selected proof independent only."
+          }
+        ],
+        "numeric_evidence_scope": "archived_receipt_fields_independently_projected"
       }
     },
     {
@@ -922,23 +938,23 @@
       "gates": {
         "original_fixture": {
           "state": "verified_reference",
-          "scope": "Pinned original Linux fixture and reported legacy successful terminal exist; this is not current dependency acquisition or migration."
+          "scope": "Pinned original Linux fixture and successful terminal; exact 183-byte decoded public no-LF fixture SHA matches the archived declared original source. No new Linux or WASI execution."
         },
         "original_material": {
           "state": "partial",
-          "scope": "Owner artifact title candidate located, exact current body/old-case proof not joined."
+          "scope": "Prior archived genuine scikit-image0.25.2 / NumPy2.4.6 / SciPy1.15.3 source/native proof: 33 source files, four generated/native roles and registry136. Selected nine retained proof members independently joined. Reported module 94,238,837 bytes exceeds the 64 MiB individual target cap; raw module/data were not newly read or restored."
         },
         "migration_link": {
-          "state": "partial",
-          "scope": "Unknown for exact old workflow."
+          "state": "reported_verified_scoped",
+          "scope": "Archived native link/host reports four built-ins: measure._ccomp, measure._moments_cy, measure._find_contours_cy and measure._marching_cubes_lewiner_cy; 43 WASI imports, 56 host status rows and one actual start. Current selected proof projection joined source generation, link and terminal; no new compile, source restoration or guest."
         },
         "local_original": {
-          "state": "unknown",
-          "scope": "No qualifying local original WASI result in current pinned ledger."
+          "state": "reported_verified_scoped",
+          "scope": "Prior archived exact public 183-byte original fixture result: one start, host/guest return0, elapsed172.126089s, stderr0. The 8x8 mask has two disjoint connected components with regions label1 area4 and label2 area4; reported answer pin agrees with the independently constructed 16-byte canonical areas output. Existing prior result, no new guest."
         },
         "independent_result": {
-          "state": "unknown",
-          "scope": "Original local result and independent oracle/retrieval unverified in pinned ledger."
+          "state": "reported_verified_scoped",
+          "scope": "Current independently decoded bounded selected-nine proof projection verified exact public original literal, native identities, archived terminal and source/link proof. Independent 8- and 4-connectivity flood fill agree on all labels, regions and areas[4,4], and the derived answer pin matches the archived reported output. Historical distinct reviewer identity and raw answer/member body not re-established; no current Site evidence."
         },
         "durable_and_github": {
           "public_evidence": {
@@ -946,8 +962,8 @@
             "scope": "No specific admitted public migration evidence in this checklist snapshot."
           },
           "owner_private_material": {
-            "state": "unknown",
-            "scope": "No independent owner runtime artifact custody established in this checklist snapshot."
+            "state": "reported_scoped",
+            "scope": "Existing immutable owner version-0 archive29,911,727 bytes current observed whole digest and nine selected proof members verified with independent held projection. Historical whole SHA, unselected raw module/data and current cold restore unknown. No new save, raw answer or module extraction."
           }
         },
         "current_v72_site_execution": {
@@ -966,7 +982,7 @@
         "historical_catalog": [],
         "additional_public_reference": null
       },
-      "next": "Join the original fixed scikit-image fixture to the owner-private local result and exact compatible runtime; verify same-result evidence before a Site proposal.",
+      "next": "Prior original local numerical evidence recovered, no duplicate guest. Resolve reported module size above individual target cap and verify exact current target material/deployment; authorized owner-only Site result and independent same-ID readback remain separate.",
       "current_site": {
         "version": 73,
         "deployment": {
@@ -984,6 +1000,22 @@
           "scope": "No current v73 independently retrieved immutable same-ID result established; no dispatch or inferred identifier.",
           "same_id_verified": null
         }
+      },
+      "local_evidence": {
+        "classification": "prior_archived_original_pass",
+        "origin": "prior_archive_selected_projection_independent",
+        "historical_submitted_wrapper_identity": null,
+        "scope": "Prior archived original numerical result; exact public 183-byte fixture and current selected proof joined, independent flood-fill labels/areas and derived answer digest match. No new guest or historical reviewer re-certification.",
+        "attempts": [
+          {
+            "stage": "prior_reported_local_guest",
+            "receipt_start_observed": true,
+            "independent_fixed_branch_excludes_start": false,
+            "result": "numerical_pass",
+            "scope": "Prior original actual two connected components areas[4,4], one start, rc0/stderr0; existing selected proof independently verified."
+          }
+        ],
+        "numeric_evidence_scope": "archived_receipt_fields_independently_projected"
       }
     },
     {
@@ -2021,23 +2053,23 @@
       "gates": {
         "original_fixture": {
           "state": "verified_reference",
-          "scope": "Pinned original Linux fixture and reported legacy successful terminal exist; this is not current dependency acquisition or migration."
+          "scope": "Pinned original Linux fixture and successful terminal; public 254-byte literal plus the 41-byte harness suffix independently matches the 295-byte original source pin reported by the prior owner technical index. No new Linux or WASI execution."
         },
         "original_material": {
           "state": "partial",
-          "scope": "Genuine official source, PROJ DB and compiled source cohorts reported."
+          "scope": "Prior owner technical cross-index reports genuine native source/PROJ9.5.1 DB9,261,056 bytes, module55,182,560 bytes, 42 WASI imports and logical data2,628 files /271 dirs /45,749,447 bytes. Native role coverage26/95, 69 unjoined, not absence. Current rendered technical index metadata independently joined; runtime/data archive bodies and cold restore not reverified."
         },
         "migration_link": {
-          "state": "partial",
-          "scope": "Separate native objects/archives, exact combined WASI link and original computation not established."
+          "state": "reported_verified_scoped",
+          "scope": "Prior owner index reports strict V1 unsupported pthread_atfork HOLD, then narrow genuine PROJ no-fork correction retaining mutex/SQLite VFS and strict V2 original pass. Native PROJ9.5.1, EPSG v11.022 layout1.4, network disabled, memory640 pages unchanged under96MiB. Current independent held index projection not a new build/guest."
         },
         "local_original": {
-          "state": "unknown",
-          "scope": "No qualifying local original WASI result in current pinned ledger."
+          "state": "reported_verified_scoped",
+          "scope": "Prior owner technical index reports exact 295-byte original geometry/coordinate result [1,111319.49079327357,0], oracle [1,111319.49079327358,0], error1.4551915228366852e-11. Prior one actual result, elapsed84.551817s, fuel11,172,334,034, 42 imports and 40 MiB unchanged. Existing prior reported local science, not newly executed. Explicit receipt start count and separate return code are not established by this rendered index."
         },
         "independent_result": {
-          "state": "unknown",
-          "scope": "Original local result and independent oracle/retrieval unverified in pinned ledger."
+          "state": "reported_verified_scoped",
+          "scope": "Prior owner index explicitly reports independently verified original numerical result and archived readbacks. Current rendered metadata and numerical fields independently joined, including exact public submitted-source reference. Metadata size differs by one byte from rendered text; raw index digest and archive bodies not re-established. No new guest/cold restore or current Site. Receipt start count is not inferred from numerical PASS."
         },
         "durable_and_github": {
           "public_evidence": {
@@ -2045,8 +2077,8 @@
             "scope": "No specific admitted public migration evidence in this checklist snapshot."
           },
           "owner_private_material": {
-            "state": "unknown",
-            "scope": "No independent owner runtime artifact custody established in this checklist snapshot."
+            "state": "reported_scoped",
+            "scope": "Existing owner version-0 technical index records runtime archive20 entries and native/source/data archive53 entries with prior independent readbacks; current identity metadata joined. Native strict inputs26/95 joined, 69 unjoined; logical data map not current restoration. No new archive readback or save."
           }
         },
         "current_v72_site_execution": {
@@ -2065,7 +2097,7 @@
         "historical_catalog": [],
         "additional_public_reference": null
       },
-      "next": "Finish genuine GEOS/PROJ/Python bindings strict runtime link and database path/hash verification; run original fixed transform/geometry with oracle.",
+      "next": "Preserve reported prior exact original numerical evidence without duplicate guest; exact material/current target verification only where needed, then separate authorized owner-only Site original and independent same-ID readback.",
       "current_site": {
         "version": 73,
         "deployment": {
@@ -2083,6 +2115,22 @@
           "scope": "No current v73 independently retrieved immutable same-ID result established; no dispatch or inferred identifier.",
           "same_id_verified": null
         }
+      },
+      "local_evidence": {
+        "classification": "prior_reported_original_pass",
+        "origin": "prior_owner_index_reported_independent",
+        "historical_submitted_wrapper_identity": null,
+        "scope": "Prior technical index reports independently verified exact original geometric intersection and projection; public submitted-source reference matches prior reported pin. Current rendered index projection independently joined, not new raw result or guest. The rendered index does not explicitly establish a start count or separate return code.",
+        "attempts": [
+          {
+            "stage": "prior_reported_local_guest",
+            "receipt_start_observed": null,
+            "independent_fixed_branch_excludes_start": false,
+            "result": "numerical_pass",
+            "scope": "Prior local original numerical [1,111319.49079327357,0], analytic reference error1.4551915228366852e-11 with PROJ DB and network disabled; existing index reports independent proof. Receipt start count not separately established in the rendered index."
+          }
+        ],
+        "numeric_evidence_scope": "prior_owner_index_reports_independent_numeric"
       }
     },
     {
@@ -2109,23 +2157,23 @@
       "gates": {
         "original_fixture": {
           "state": "verified_reference",
-          "scope": "Pinned original Linux fixture and reported legacy successful terminal exist; this is not current dependency acquisition or migration."
+          "scope": "Pinned original Linux fixture and successful terminal; exact 272-byte public literal plus 41-byte harness suffix independently matches the historical submitted-source SHA (313 bytes). Linux source creates a path-based directory array, writes all 12 values, calls a fresh read-only open_array and asserts values/chunks; it does not explicitly close the prior writer. This Linux identity is not a historical or current Wasm execution binding."
         },
         "original_material": {
-          "state": "partial",
-          "scope": "Exact old Python/data bytes recovered as part of another target; source closure of original directory case separate."
+          "state": "reported_verified_scoped",
+          "scope": "Exact selected current raw module49,103,494 bytes and deterministic neutral sorted data2,684 files /277 dirs /37,275,969 bytes independently restored/verified from owner-private archive plus prior exact L15 base; selected136 delta leaves1,085,546 bytes only added, no whole archive replay or duplicate base restoration. All current slice and whole digests, index and receipt independently verified; historical module raw SHA unknown. Current materials are local, not a finalized Site lock or new combined saved archive."
         },
         "migration_link": {
           "state": "partial",
-          "scope": "Prior genuine serial WASIp1 adaptation; original LocalStore guest completion not established."
+          "scope": "Prior archived host reports 42 exact provider wires; full actual current typed ABI/compile terminal not established after environment interruption. Dormant bounded virtual directory host corrected exact-path BOM alias; generated23/23 independently matched, no guest or real filesystem/network. Synthetic proof is not actual LocalStore create/reopen. New standalone entry/trace plan remains held; no inferred module declaration or final IDs."
         },
         "local_original": {
-          "state": "unknown",
-          "scope": "No qualifying local original WASI result in current pinned ledger."
+          "state": "partial",
+          "scope": "Prior archived Wasm terminal has one start, host/guest return0, elapsed47.581605s, stdout39 and nonempty stderr257 crc32c deprecation warning. Selected retained proof verifies real directory metadata/four chunks, int32 shape3x4/chunks2x2 and all 12 values0–11. Exact 475-byte transport candidate is reconstructed from public literal and matches archived manifest membership, but actual historical Wasm submitted argv/source binding and direct new read-only LocalStore reopening are not established. No new Wasm guest in this snapshot."
         },
         "independent_result": {
-          "state": "unknown",
-          "scope": "Original local result and independent oracle/retrieval unverified in pinned ledger."
+          "state": "partial",
+          "scope": "Existing archived independent host Zstd decode and current retained projection independently join exact values, four chunk positions and edge zero padding (sum66); this is scoped numeric/directory evidence, not proof of the guest LocalStore API create/reopen or exact Wasm execution source. New material readback is independent custody only. The exact 313-byte historical Linux source-terminal join is separate and does not transfer to Wasm."
         },
         "durable_and_github": {
           "public_evidence": {
@@ -2133,8 +2181,8 @@
             "scope": "No specific admitted public migration evidence in this checklist snapshot."
           },
           "owner_private_material": {
-            "state": "unknown",
-            "scope": "No independent owner runtime artifact custody established in this checklist snapshot."
+            "state": "reported_scoped",
+            "scope": "Existing owner version-0 archive17,832,005 bytes observed current whole digest, bounded selected proof and metadata only; historical whole digest unknown. Independently current restored module and neutral data/index/receipt plus already preserved L15 base, no combined new owner save or public distribution. No formal Site transfer."
           }
         },
         "current_v72_site_execution": {
@@ -2153,7 +2201,7 @@
         "historical_catalog": [],
         "additional_public_reference": null
       },
-      "next": "Earlier original LocalStore guest NG (crc32c mmap) preserved. Prove genuine directory-store create/reopen/readback under corrected supported WASIp1 route; recovered bytes and MemoryStore evidence insufficient.",
+      "next": "Resolve current compile-only terminal under a valid separate gate, bind exact source/typed host/limits and fixed directory-create/write/fresh-reopen trace, and obtain only the necessary distinct authorized actual workflow evidence if prior Wasm binding remains unproved. No root/auth/guest replay from this ledger; formal owner-only Site and independent same-ID result remain separate.",
       "attempt_history": [
         {
           "state": "measured_failed",
@@ -2177,6 +2225,24 @@
           "scope": "No current v73 independently retrieved immutable same-ID result established; no dispatch or inferred identifier.",
           "same_id_verified": null
         }
+      },
+      "historical_linux_evidence": {
+        "classification": "exact_historical_linux_submitted_source",
+        "fixture_bytes": 272,
+        "fixture_sha256": "92a8e63e4018a46b8a2f2b5202a5d2d82b058525f0133df8a2e4401cbba9ca4b",
+        "submitted_source_bytes": 313,
+        "submitted_source_sha256": "64626b2d80bf0e58f86a9eea9a154208ac105127034789e5ef7b81ebcc532985",
+        "source_terminal_digest_match": true,
+        "exit": 0,
+        "stop_observed": true,
+        "answer_bytes": 6,
+        "answer_sha256": "284d1e8c4918248233df17642bbb940c001e1fa856c18aab86ba6dbe7813eb13",
+        "fresh_readonly_reopen_in_source": true,
+        "prior_writer_explicit_close_in_source": false,
+        "historical_wasm_submitted_source_bound": null,
+        "current_wasm_compile_measured": null,
+        "new_local_wasm_guest_this_snapshot": false,
+        "scope": "Exact public historical Linux source and terminal digest join only; fresh read-only reopen is explicit in source, no writer close. Existing archived Wasm numeric/directory receipt does not establish historical Wasm argv or direct API reopening. Current material and generated host evidence separate."
       }
     },
     {
@@ -3961,6 +4027,6 @@
     "state": "reported_verified_scoped",
     "scope": "Existing owner-only Site release succeeded; no new external/group/editor access. Four immutable assets, 46 unique chunks, 182,379,833 bytes, native finish identities exact. Independent official local helper archive: 110 files/9 directories, 109 exact leaves; hosting semantic normalization only. Provider-reported archive digest differs from local expanded TAR, body equivalence unknown. All 23 capability keys preserved; 22 values exact and expected runtime_build sole changed value. No actual browser-delivered bytes or guest execution established."
   },
-  "snapshot_version": 5,
-  "snapshot_parent_commit": "72f4f8fda7991a7f028e0b173e8fbc035b62dcb2"
+  "snapshot_version": 6,
+  "snapshot_parent_commit": "7bd3415553a49d51bcb2e04492b07e2a79b720c6"
 }
