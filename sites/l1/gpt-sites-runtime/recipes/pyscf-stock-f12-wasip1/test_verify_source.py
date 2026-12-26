@@ -24,6 +24,25 @@ class PublicSourceTests(unittest.TestCase):
         self.assertEqual(len(V.selected(lock, True)), 58)
         self.assertEqual(sum(r["size"] for r in V.selected(lock, False)), 1928664)
 
+    def test_measured_roster(self):
+        lock = V.load_lock()
+        self.assertEqual(len(lock["measuredCompileOnly"]), 31)
+        self.assertEqual(sum(r["dependencyCount"] for r in lock["measuredCompileOnly"]), 848)
+        self.assertEqual(sum(r["repository"] == "pyscf/pyscf" for r in lock["measuredCompileOnly"]), 10)
+        self.assertFalse(lock["boundary"]["recipeCompiles"])
+
+    def test_reject_changed_measured_role(self):
+        lock = copy.deepcopy(V.load_lock())
+        lock["measuredCompileOnly"][-1]["path"] = "src/fmt.c"
+        with self.assertRaises(ValueError):
+            V.validate_lock(lock)
+
+    def test_reject_changed_project_flags(self):
+        lock = copy.deepcopy(V.load_lock())
+        lock["profile"]["pyscfExtraFlags"] = ["-DWITH_F12"]
+        with self.assertRaises(ValueError):
+            V.validate_lock(lock)
+
     def test_plan(self):
         self.assertEqual(V.run(["plan"]), 0)
 

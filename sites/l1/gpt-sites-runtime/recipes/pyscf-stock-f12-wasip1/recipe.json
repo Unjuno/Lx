@@ -27,7 +27,7 @@
     },
     {
       "role": "selected public source and measured compile-only checklist",
-      "sha256": "8390cf4862c54b8f4759fefb422486e069f83e02c083f6a142df17acebb240ec"
+      "sha256": "4de30324490f3370f121b8577c736bb9a447b81aba75cdd395a0eac1dc1c5cf8"
     }
   ],
   "privatePrerequisites": [
@@ -36,7 +36,7 @@
   ],
   "evidence": {
     "scope": "Read-only selected public source preflight and deterministic tests only. Reported local WASIp1 F12-ON stock compile evidence is separate; no link, import, original scientific guest or Site qualification.",
-    "reportedMeasuredScope": "Twelve stock libcint translation units plus two small F12 translation units; all actual successful target compiler return codes and independent current evidence, including a narrow real GOT relocation observer correction. stg_roots dependency-only; large coefficient data is not included or compiled by this recipe."
+    "reportedMeasuredScope": "Twenty-eight stock translation units (18 libcint and 10 PySCF) plus three stock F12 translation units (31 total), all genuine target compiler return codes zero and independent current structural/dependency evidence, with narrow GOT and large-object observer corrections. Large coefficient is an optional source-preflight input; the recipe compiles nothing."
   },
   "runnable": false,
   "siteActivation": false

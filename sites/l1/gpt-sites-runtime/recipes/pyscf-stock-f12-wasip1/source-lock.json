@@ -1,5 +1,5 @@
 {
-  "schema": "lx.pyscf-stock-f12-public-preflight/v1",
+  "schema": "lx.pyscf-stock-f12-public-preflight/v2",
   "upstreams": {
     "pyscf/pyscf": {
       "version": "2.8.0",
@@ -504,6 +504,26 @@
       "I8": false,
       "WITH_RANGE_COULOMB": true,
       "XCFUN_MAX_DERIV_ORDER": 3
+    },
+    "commonFlags": [
+      "--no-default-config",
+      "--target=wasm32-wasip1",
+      "-O2",
+      "-DNDEBUG",
+      "-std=gnu11",
+      "-fPIC"
+    ],
+    "libcintOnlyFlags": [
+      "-DWITH_F12",
+      "-DMIN_EXPCUTOFF=20",
+      "-DKEEP_GOING"
+    ],
+    "pyscfExtraFlags": [],
+    "stgRootsMeasuredObjectBytes": 28543708,
+    "stgRootsObserverSizeCorrection": {
+      "priorMaximumObjectBytes": 8388608,
+      "correctedMaximumObjectBytes": 67108864,
+      "recompiled": false
     }
   },
   "measuredCompileOnly": [
@@ -513,7 +533,8 @@
       "group": 1,
       "dependencyCount": 5,
       "compilerRC": 0,
-      "strictStructuralAccepted": true
+      "strictStructuralAccepted": true,
+      "repository": "sunqm/libcint"
     },
     {
       "role": "cint/fblas",
@@ -521,7 +542,8 @@
       "group": 1,
       "dependencyCount": 19,
       "compilerRC": 0,
-      "strictStructuralAccepted": true
+      "strictStructuralAccepted": true,
+      "repository": "sunqm/libcint"
     },
     {
       "role": "cint/optimizer",
@@ -529,7 +551,8 @@
       "group": 1,
       "dependencyCount": 37,
       "compilerRC": 0,
-      "strictStructuralAccepted": true
+      "strictStructuralAccepted": true,
+      "repository": "sunqm/libcint"
     },
     {
       "role": "cint/eigh",
@@ -537,7 +560,8 @@
       "group": 1,
       "dependencyCount": 25,
       "compilerRC": 0,
-      "strictStructuralAccepted": true
+      "strictStructuralAccepted": true,
+      "repository": "sunqm/libcint"
     },
     {
       "role": "cint/cint1e",
@@ -545,7 +569,8 @@
       "group": 2,
       "dependencyCount": 32,
       "compilerRC": 0,
-      "strictStructuralAccepted": true
+      "strictStructuralAccepted": true,
+      "repository": "sunqm/libcint"
     },
     {
       "role": "cint/cint2e",
@@ -553,7 +578,8 @@
       "group": 2,
       "dependencyCount": 35,
       "compilerRC": 0,
-      "strictStructuralAccepted": true
+      "strictStructuralAccepted": true,
+      "repository": "sunqm/libcint"
     },
     {
       "role": "cint/g1e",
@@ -561,7 +587,8 @@
       "group": 2,
       "dependencyCount": 29,
       "compilerRC": 0,
-      "strictStructuralAccepted": true
+      "strictStructuralAccepted": true,
+      "repository": "sunqm/libcint"
     },
     {
       "role": "cint/g2e",
@@ -569,7 +596,8 @@
       "group": 2,
       "dependencyCount": 33,
       "compilerRC": 0,
-      "strictStructuralAccepted": true
+      "strictStructuralAccepted": true,
+      "repository": "sunqm/libcint"
     },
     {
       "role": "cint/g2c2e",
@@ -577,7 +605,8 @@
       "group": 3,
       "dependencyCount": 33,
       "compilerRC": 0,
-      "strictStructuralAccepted": true
+      "strictStructuralAccepted": true,
+      "repository": "sunqm/libcint"
     },
     {
       "role": "cint/g3c2e",
@@ -585,7 +614,8 @@
       "group": 3,
       "dependencyCount": 33,
       "compilerRC": 0,
-      "strictStructuralAccepted": true
+      "strictStructuralAccepted": true,
+      "repository": "sunqm/libcint"
     },
     {
       "role": "cint/g3c1e",
@@ -593,7 +623,8 @@
       "group": 3,
       "dependencyCount": 28,
       "compilerRC": 0,
-      "strictStructuralAccepted": true
+      "strictStructuralAccepted": true,
+      "repository": "sunqm/libcint"
     },
     {
       "role": "cint/g1e_grids",
@@ -601,7 +632,152 @@
       "group": 3,
       "dependencyCount": 30,
       "compilerRC": 0,
-      "strictStructuralAccepted": true
+      "strictStructuralAccepted": true,
+      "repository": "sunqm/libcint"
+    },
+    {
+      "role": "cint/fmt",
+      "path": "src/fmt.c",
+      "group": 4,
+      "dependencyCount": 21,
+      "compilerRC": 0,
+      "strictStructuralAccepted": true,
+      "repository": "sunqm/libcint"
+    },
+    {
+      "role": "cint/find_roots",
+      "path": "src/find_roots.c",
+      "group": 4,
+      "dependencyCount": 15,
+      "compilerRC": 0,
+      "strictStructuralAccepted": true,
+      "repository": "sunqm/libcint"
+    },
+    {
+      "role": "cint/rys_roots",
+      "path": "src/rys_roots.c",
+      "group": 4,
+      "dependencyCount": 37,
+      "compilerRC": 0,
+      "strictStructuralAccepted": true,
+      "repository": "sunqm/libcint"
+    },
+    {
+      "role": "cint/cart2sph",
+      "path": "src/cart2sph.c",
+      "group": 5,
+      "dependencyCount": 28,
+      "compilerRC": 0,
+      "strictStructuralAccepted": true,
+      "repository": "sunqm/libcint"
+    },
+    {
+      "role": "cint/rys_wheeler",
+      "path": "src/rys_wheeler.c",
+      "group": 6,
+      "dependencyCount": 33,
+      "compilerRC": 0,
+      "strictStructuralAccepted": true,
+      "repository": "sunqm/libcint"
+    },
+    {
+      "role": "cint/intor1",
+      "path": "src/autocode/intor1.c",
+      "group": 7,
+      "dependencyCount": 36,
+      "compilerRC": 0,
+      "strictStructuralAccepted": true,
+      "repository": "sunqm/libcint"
+    },
+    {
+      "role": "pyscf/npdot",
+      "path": "pyscf/lib/np_helper/npdot.c",
+      "group": 8,
+      "dependencyCount": 24,
+      "compilerRC": 0,
+      "strictStructuralAccepted": true,
+      "repository": "pyscf/pyscf"
+    },
+    {
+      "role": "pyscf/omp_reduce",
+      "path": "pyscf/lib/np_helper/omp_reduce.c",
+      "group": 8,
+      "dependencyCount": 22,
+      "compilerRC": 0,
+      "strictStructuralAccepted": true,
+      "repository": "pyscf/pyscf"
+    },
+    {
+      "role": "pyscf/fill_int2c",
+      "path": "pyscf/lib/gto/fill_int2c.c",
+      "group": 8,
+      "dependencyCount": 26,
+      "compilerRC": 0,
+      "strictStructuralAccepted": true,
+      "repository": "pyscf/pyscf"
+    },
+    {
+      "role": "pyscf/fill_int2e",
+      "path": "pyscf/lib/gto/fill_int2e.c",
+      "group": 8,
+      "dependencyCount": 24,
+      "compilerRC": 0,
+      "strictStructuralAccepted": true,
+      "repository": "pyscf/pyscf"
+    },
+    {
+      "role": "pyscf/pack_tril",
+      "path": "pyscf/lib/np_helper/pack_tril.c",
+      "group": 8,
+      "dependencyCount": 23,
+      "compilerRC": 0,
+      "strictStructuralAccepted": true,
+      "repository": "pyscf/pyscf"
+    },
+    {
+      "role": "pyscf/transpose",
+      "path": "pyscf/lib/np_helper/transpose.c",
+      "group": 9,
+      "dependencyCount": 22,
+      "compilerRC": 0,
+      "strictStructuralAccepted": true,
+      "repository": "pyscf/pyscf"
+    },
+    {
+      "role": "pyscf/np_helper",
+      "path": "pyscf/lib/np_helper/np_helper.c",
+      "group": 9,
+      "dependencyCount": 22,
+      "compilerRC": 0,
+      "strictStructuralAccepted": true,
+      "repository": "pyscf/pyscf"
+    },
+    {
+      "role": "pyscf/fill_nr_s8",
+      "path": "pyscf/lib/vhf/fill_nr_s8.c",
+      "group": 9,
+      "dependencyCount": 28,
+      "compilerRC": 0,
+      "strictStructuralAccepted": true,
+      "repository": "pyscf/pyscf"
+    },
+    {
+      "role": "pyscf/nr_incore",
+      "path": "pyscf/lib/vhf/nr_incore.c",
+      "group": 9,
+      "dependencyCount": 28,
+      "compilerRC": 0,
+      "strictStructuralAccepted": true,
+      "repository": "pyscf/pyscf"
+    },
+    {
+      "role": "pyscf/optimizer",
+      "path": "pyscf/lib/vhf/optimizer.c",
+      "group": 9,
+      "dependencyCount": 32,
+      "compilerRC": 0,
+      "strictStructuralAccepted": true,
+      "repository": "pyscf/pyscf"
     },
     {
       "role": "f12/g2e_f12",
@@ -609,7 +785,8 @@
       "group": "f12-small2",
       "dependencyCount": 31,
       "compilerRC": 0,
-      "strictStructuralAccepted": true
+      "strictStructuralAccepted": true,
+      "repository": "sunqm/libcint"
     },
     {
       "role": "f12/cint2e_f12",
@@ -617,7 +794,17 @@
       "group": "f12-small2",
       "dependencyCount": 29,
       "compilerRC": 0,
-      "strictStructuralAccepted": true
+      "strictStructuralAccepted": true,
+      "repository": "sunqm/libcint"
+    },
+    {
+      "role": "f12/stg_roots",
+      "path": "src/stg_roots.c",
+      "group": "f12-large1",
+      "dependencyCount": 28,
+      "compilerRC": 0,
+      "strictStructuralAccepted": true,
+      "repository": "sunqm/libcint"
     }
   ],
   "f12DependencyOnly": [
@@ -638,10 +825,31 @@
   "boundary": {
     "generatedConfigRequired": true,
     "coefficientDataOptionalForSourcePreflight": true,
-    "stgRootsCodegenIncluded": false,
     "fullLink": false,
     "pythonImport": false,
     "guest": false,
-    "formalSite": false
+    "formalSite": false,
+    "recipeCompiles": false,
+    "stgRootsCodegenObserved": true
+  },
+  "priorReportedSnapshot": {
+    "stockRoles": 12,
+    "f12Roles": 2,
+    "dependencyRows": 399
+  },
+  "measuredAggregate": {
+    "stockRoles": 28,
+    "f12Roles": 3,
+    "stockObjectBytes": 1208457,
+    "f12ObjectBytes": 28557253,
+    "totalObjectBytes": 29765710,
+    "stockDependencyRows": 760,
+    "f12DependencyRows": 88,
+    "totalDependencyRows": 848,
+    "stockWarnings": 52,
+    "f12Warnings": 2,
+    "totalWarnings": 54,
+    "errors": 0,
+    "strongDefinitions": 555
   }
 }
