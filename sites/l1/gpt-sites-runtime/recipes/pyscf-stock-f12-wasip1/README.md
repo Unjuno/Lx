@@ -10,16 +10,19 @@ run a guest, or activate a Site.
 The reported local compile-only work used official PySCF 2.8.0 and libcint
 6.1.1 source, WASI SDK 34 Linux x86-64 / clang resource version 23, target
 `wasm32-wasip1`, stock F12-ON flags, and measured generated configuration
-headers. The 28-role stock dependency-only batch succeeded. Twelve selected
-stock libcint translation units and two small F12 translation units actually
-compiled as relocatable Wasm objects with compiler return code 0; the
-measured dependency counts are listed in the lock (total 399). The three
-stock groups are separate from the two F12 roles. The 3-role F12
-dependency-only batch measured 88 dependency rows; `stg_roots.c` really
-depends on `roots_xw.dat`. That large role is not included in the measured
-code-generation checklist here. No target library, final link, Python
-extension import, RHF, portable-materials computation, full F12 engine, or
-formal Site admission is asserted.
+headers. The 28-role stock dependency-only batch succeeded (760 dependency
+rows). All 28 stock roles (18 libcint and 10 PySCF) and the three F12
+roles actually compiled as relocatable Wasm objects with compiler return
+code 0; all 31 have independent current structural/dependency evidence.
+The measured dependency counts are listed in the lock (total 848). This
+supersedes the earlier 14-role, 399-row report, not its evidence. The
+31 actual objects total 29,765,710 bytes; observed diagnostics were 54
+warnings and zero errors. The
+three-role F12 dependency-only batch measured 88 rows; the 95.26 MiB
+coefficient is a real dependency of the large `stg_roots.c` role. No
+target library, final link, Python extension import, RHF, portable-materials
+computation, full F12 engine, or formal Site admission is asserted.
+
 
 One first-group object initially hit a strict parser limitation, not a
 compiler failure: a relocation of type `R_WASM_GLOBAL_INDEX_LEB` referenced
@@ -35,6 +38,13 @@ relocations and all 24 relocations structurally accepted without recompiling.
 The I32 global-index relocation rule was not broadened. This is not full
 instruction validation or a linker proof. The LLVM release semantic
 reference is not an independent proof of the SDK vendored commit.
+
+The large `stg_roots.c` compiler run succeeded, producing a 28,543,708-byte
+relocatable Wasm object. The initial observer's 8 MiB object ceiling was
+insufficient. A nonauthor independently examined the same retained object
+under a 64 MiB ceiling, keeping the structural checks unchanged; no
+recompile was needed. This is a bounded observer correction, not proof of
+runtime behavior or general permission to increase compilation limits.
 
 ## Public source identities
 
@@ -77,14 +87,17 @@ guest.
 
 The measured profile used `--no-default-config --target=wasm32-wasip1`,
 an explicit SDK sysroot and clang resource directory, `-O2 -DNDEBUG
--std=gnu11 -fPIC -DWITH_F12 -DMIN_EXPCUTOFF=20 -DKEEP_GOING`.
+-std=gnu11 -fPIC`. The 18 libcint stock and three F12 roles also used
+`-DWITH_F12 -DMIN_EXPCUTOFF=20 -DKEEP_GOING`; the ten PySCF roles did not.
 The stock target header options in the lock reflect the actual measured
 configuration: expl/sqrtl available, quadmath absent, HAVE_FABSL not set by
 stock CMake, no I8/cache-size I8, range Coulomb enabled, version 6.1.1.
 The generated headers are a separate operator prerequisite, not reconstructed
 or shipped here. The measured include order was generated libcint include,
 selected stock libcint src, generated libcint src; F12 roles additionally
-prepended the fresh F12 stock source directory. A separately authorized
+prepended the fresh F12 stock source directory. The PySCF roles used
+separate generated PySCF config, public PySCF library, and generated
+libcint include directories in that order. A separately authorized
 compile used `-MD -MF <dependency-file> -MT <object-name> -c <source> -o <object>`.
 Audit actual dependency membership and raw object structure, not simply
 compiler exit status. The lock records observed dependency counts, not
