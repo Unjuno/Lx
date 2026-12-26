@@ -1,6 +1,6 @@
 {
   "schema": "lx.original38.stage-checklist/v2",
-  "as_of": "2026-12-26T18:37:00+09:00",
+  "as_of": "2026-12-27T02:43:00+09:00",
   "baseline": {
     "repository": "Unjuno/Lx",
     "ref": "42bc5ba3fb71dd3eb2e2d8478f3bcc4c7a9459fc",
@@ -10,7 +10,7 @@
     "legacy_commit": "eb36f74e482edd41fbb5911754a28160037a12a3",
     "checklist_parent_commit": "35c129663780f0fc5651c833df0fa5f65f554082"
   },
-  "scope": "Status by fixed original scientific case, not package count, catalog count, or average of intermediate gates. Public references and path-free owner-reported results only; no private runtime binary/IDs or raw records. Updated local-first; new guest or deployment still requires its own authorization. Prior snapshot v6 preserved v5 distinctions between same-attempt local assertion/scientific/semantic evidence and previously archived or owner-index-reported local evidence, adds three independently joined prior local evidence cases, and separates the Zarr historical Linux submitted-source identity, archived Wasm numeric/directory evidence, current material custody and unmeasured compile/guest gates. All formal Site admission gates remain unchanged; a local PASS alone never admits a formal case. Prior unsuccessful guest and preflight/observer stages remain distinct. No raw owner identifiers are published. Snapshot v8 preserves the prior public source/compile-only and retained mathematical evidence and adds one approved path-free local Zarr science summary. Historical source identity and formal Site admission remain separate; no owner-private raw files, trace, runtime identifiers or code are published. Snapshot v9 adds a path-free, independently checked same-attempt JAX original-case local scientific summary; full target Python package support, owner-library preservation and formal Site admission remain separate.",
+  "scope": "Status by fixed original scientific case, not package count, catalog count, or average of intermediate gates. Public references and path-free owner-reported results only; no private runtime binary/IDs or raw records. Updated local-first; new guest or deployment still requires its own authorization. Prior snapshot v6 preserved v5 distinctions between same-attempt local assertion/scientific/semantic evidence and previously archived or owner-index-reported local evidence, adds three independently joined prior local evidence cases, and separates the Zarr historical Linux submitted-source identity, archived Wasm numeric/directory evidence, current material custody and unmeasured compile/guest gates. All formal Site admission gates remain unchanged; a local PASS alone never admits a formal case. Prior unsuccessful guest and preflight/observer stages remain distinct. No raw owner identifiers are published. Snapshot v8 preserves the prior public source/compile-only and retained mathematical evidence and adds one approved path-free local Zarr science summary. Historical source identity and formal Site admission remain separate; no owner-private raw files, trace, runtime identifiers or code are published. Snapshot v9 adds a path-free, independently checked same-attempt JAX original-case local scientific summary; full target Python package support, owner-library preservation and formal Site admission remain separate. Snapshot v10 records six independently checked current v73 original-case compatible executions and same-ID readbacks as path-free owner-reported evidence; updated versions and named I/O adaptations are distinct from strict legacy parity. No private job identifiers, result digests, raw output, or runtime assets are published.",
   "states": {
     "verified_reference": "Exact recorded immutable public reference, not live execution.",
     "verified_scoped": "Measured public scope only; not universal API or formal Site.",
@@ -35,8 +35,8 @@
       "Separate authenticated read of same immutable job/result identity and digest without new dispatch.",
       "Missing identifiers/unknown terminal remain unknown; do not replay."
     ],
-    "current_v73_admitted_passes": 0,
-    "current_v73_scope": "Native release v73 succeeded owner-only, but owner authentication was cancelled before any new guest start for L70/L77. This snapshot contains no admitted original current v73 actual science result with independent same-ID readback. Historical 4/38 not re-certified."
+    "current_v73_admitted_passes": 6,
+    "current_v73_scope": "Six actual original-case executions under current v73 updated-compatible profiles have successful terminals, independent scientific/format checks, and independent authenticated same-ID result readbacks. This does not certify strict legacy versions, post-hot-TTL archive-only retrieval, other cases, or historical four anew as legacy parity."
   },
   "controls": [
     {
@@ -203,23 +203,23 @@
         "historical_catalog": [],
         "additional_public_reference": null
       },
-      "next": "Preserve current stock compatibility; retrieve the historical exact IDs if authorized, or obtain a fresh current-version admission/readback under explicit approval.",
+      "next": "Preserve the independently verified current compatible result; no replay. Exact legacy dependency versions or filesystem/runtime parity are separate.",
       "current_site": {
         "version": 73,
         "deployment": {
-          "state": "unknown",
-          "scope": "Exact current case-specific deployment not established in this snapshot."
+          "state": "reported_verified_scoped",
+          "scope": "Existing owner-only v73 native runner executed this fixed original case with its verified current-compatible profile; no new Site release or access-scope change."
         },
         "actual_original": {
-          "state": "unknown",
-          "scope": "No current v73 actual original computation established in this snapshot.",
-          "started": null,
-          "science_pass": null
+          "state": "reported_verified_scoped",
+          "scope": "Actual current Python 3.15.2 with NumPy 2.5.4, SciPy 1.18.1 and pandas 3.1.0; unchanged fixed matrix solve and grouped sum verified (solve [2, 3] to floating-point tolerance; groups a=3, b=4). One successful terminal; assertion guard and actual values emitted.",
+          "started": true,
+          "science_pass": true
         },
         "independent_same_id": {
-          "state": "unknown",
-          "scope": "No current v73 independently retrieved immutable same-ID result established; no dispatch or inferred identifier.",
-          "same_id_verified": null
+          "state": "reported_verified_scoped",
+          "scope": "Independent authenticated same-ID terminal/result readback verified exact saved identity and scientific/format evidence; archived-retention manifest observed. Immediate readback may be hot; archive-only retrieval after hot TTL not separately observed.",
+          "same_id_verified": true
         }
       }
     },
@@ -1354,23 +1354,23 @@
         "historical_catalog": [],
         "additional_public_reference": null
       },
-      "next": "Historical stock PASS recorded; preserve current route compatibility and obtain current-version same-result readback only when authorized.",
+      "next": "Preserve the independently verified current compatible result; no replay. Exact legacy dependency versions or filesystem/runtime parity are separate.",
       "current_site": {
         "version": 73,
         "deployment": {
-          "state": "unknown",
-          "scope": "Exact current case-specific deployment not established in this snapshot."
+          "state": "reported_verified_scoped",
+          "scope": "Existing owner-only v73 native runner executed this fixed original case with its verified current-compatible profile; no new Site release or access-scope change."
         },
         "actual_original": {
-          "state": "unknown",
-          "scope": "No current v73 actual original computation established in this snapshot.",
-          "started": null,
-          "science_pass": null
+          "state": "reported_verified_scoped",
+          "scope": "Actual current SymPy 1.14.0 integration of x squared on [0, 1] returned exact rational 1/3. Same original calculation; assertion guard and actual rational numerator/denominator emitted.",
+          "started": true,
+          "science_pass": true
         },
         "independent_same_id": {
-          "state": "unknown",
-          "scope": "No current v73 independently retrieved immutable same-ID result established; no dispatch or inferred identifier.",
-          "same_id_verified": null
+          "state": "reported_verified_scoped",
+          "scope": "Independent authenticated same-ID terminal/result readback verified exact saved identity and scientific/format evidence; archived-retention manifest observed. Immediate readback may be hot; archive-only retrieval after hot TTL not separately observed.",
+          "same_id_verified": true
         }
       }
     },
@@ -2081,23 +2081,23 @@
         ],
         "additional_public_reference": null
       },
-      "next": "Historical original cubic Cu4 result reported; check current stock route and immutable result readback under approved scope, not the different primitive-cell examples.",
+      "next": "Preserve the independently verified current compatible result; no replay. Exact legacy dependency versions or filesystem/runtime parity are separate.",
       "current_site": {
         "version": 73,
         "deployment": {
-          "state": "unknown",
-          "scope": "Exact current case-specific deployment not established in this snapshot."
+          "state": "reported_verified_scoped",
+          "scope": "Existing owner-only v73 native runner executed this fixed original case with its verified current-compatible profile; no new Site release or access-scope change."
         },
         "actual_original": {
-          "state": "unknown",
-          "scope": "No current v73 actual original computation established in this snapshot.",
-          "started": null,
-          "science_pass": null
+          "state": "reported_verified_scoped",
+          "scope": "Actual current ASE 3.25.0 cubic Cu4 EMT energy -0.02675507474315353 and maximum force magnitude about 1.12e-14; original geometry and calculation preserved. Guest-local HOME/config and already-existing working-directory adaptation only; not original environment identity. Two earlier distinct attempts stopped before the energy/force result; successful method did not replay them.",
+          "started": true,
+          "science_pass": true
         },
         "independent_same_id": {
-          "state": "unknown",
-          "scope": "No current v73 independently retrieved immutable same-ID result established; no dispatch or inferred identifier.",
-          "same_id_verified": null
+          "state": "reported_verified_scoped",
+          "scope": "Independent authenticated same-ID terminal/result readback verified exact saved identity and scientific/format evidence; archived-retention manifest observed. Immediate readback may be hot; archive-only retrieval after hot TTL not separately observed.",
+          "same_id_verified": true
         }
       }
     },
@@ -2725,23 +2725,23 @@
         ],
         "additional_public_reference": null
       },
-      "next": "Historical stock PASS recorded; separate current-version retention proof from public offline/CI convergence tests.",
+      "next": "Preserve the independently verified current compatible result; no replay. Exact legacy dependency versions or filesystem/runtime parity are separate.",
       "current_site": {
         "version": 73,
         "deployment": {
-          "state": "unknown",
-          "scope": "Exact current case-specific deployment not established in this snapshot."
+          "state": "reported_verified_scoped",
+          "scope": "Existing owner-only v73 native runner executed this fixed original case with its verified current-compatible profile; no new Site release or access-scope change."
         },
         "actual_original": {
-          "state": "unknown",
-          "scope": "No current v73 actual original computation established in this snapshot.",
-          "started": null,
-          "science_pass": null
+          "state": "reported_verified_scoped",
+          "scope": "Actual current scikit-fem 11.0.0 and compatible SciPy sparse solve: three levels with 81/289/1089 degrees of freedom, L2 errors approximately .02113367133/.005377490066/.001350439672, successive ratios approximately 3.9300/3.9820, maximum residual about 3.29e-14. Fixed original convergence assertions and independent numerical checks passed.",
+          "started": true,
+          "science_pass": true
         },
         "independent_same_id": {
-          "state": "unknown",
-          "scope": "No current v73 independently retrieved immutable same-ID result established; no dispatch or inferred identifier.",
-          "same_id_verified": null
+          "state": "reported_verified_scoped",
+          "scope": "Independent authenticated same-ID terminal/result readback verified exact saved identity and scientific/format evidence; archived-retention manifest observed. Immediate readback may be hot; archive-only retrieval after hot TTL not separately observed.",
+          "same_id_verified": true
         }
       }
     },
@@ -2838,23 +2838,23 @@
         "historical_catalog": [],
         "additional_public_reference": "docs/lx-offline/legacy-meshio-named-vtu/README.md"
       },
-      "next": "Existing v72 owner-private additive route prepared; actual authenticated visitor/browser asset verification, one original triangle calculation and independent immutable result retrieval remain.",
+      "next": "Preserve the independently verified current compatible result; no replay. Exact legacy dependency versions or filesystem/runtime parity are separate.",
       "current_site": {
         "version": 73,
         "deployment": {
           "state": "reported_verified_scoped",
-          "scope": "Existing v72 fixed route preserved in the independently checked additive v73 release; no visitor execution implied."
+          "scope": "Existing owner-only v73 native runner executed this fixed original case with its verified current-compatible profile; no new Site release or access-scope change."
         },
         "actual_original": {
-          "state": "unknown",
-          "scope": "No current v73 actual original computation established in this snapshot.",
-          "started": null,
-          "science_pass": null
+          "state": "reported_verified_scoped",
+          "scope": "Actual current scoped Meshio 5.3.5 source-lock (version provenance, not a runtime marker) with NumPy 2.5.4: genuine VTU write/read of original three points, one triangle and temperatures 1, 2, 3 (sum 6). Independent raw format verified all five arrays and 17 scalars. Named in-memory I/O, not original /tmp lifecycle or full wheel coverage.",
+          "started": true,
+          "science_pass": true
         },
         "independent_same_id": {
-          "state": "unknown",
-          "scope": "No current v73 independently retrieved immutable same-ID result established; no dispatch or inferred identifier.",
-          "same_id_verified": null
+          "state": "reported_verified_scoped",
+          "scope": "Independent authenticated same-ID terminal/result readback verified exact saved identity and scientific/format evidence; archived-retention manifest observed. Immediate readback may be hot; archive-only retrieval after hot TTL not separately observed.",
+          "same_id_verified": true
         }
       }
     },
@@ -3828,23 +3828,23 @@
         "historical_catalog": [],
         "additional_public_reference": null
       },
-      "next": "Local original science and unique result/source custody independently PASS. If later approved, bind exact owner-only Site source/assets and perform genuine authenticated independent same-ID original result; no further guest needed for this local evidence.",
+      "next": "Preserve the independently verified current compatible result; no replay. Exact legacy dependency versions or filesystem/runtime parity are separate.",
       "current_site": {
         "version": 73,
         "deployment": {
-          "state": "unknown",
-          "scope": "No new fixed case route included in the v73 additive release; no current formal execution evidence."
+          "state": "reported_verified_scoped",
+          "scope": "Existing owner-only v73 native runner executed this fixed original case with its verified current-compatible profile; no new Site release or access-scope change."
         },
         "actual_original": {
-          "state": "unknown",
-          "scope": "No current v73 actual original computation established in this snapshot.",
-          "started": null,
-          "science_pass": null
+          "state": "reported_verified_scoped",
+          "scope": "Actual NumPy 2.5.4, SciPy 1.18.1 and scikit-fem 11.0.0 with scoped Meshio source-lock; original config read by name and genuine FEM solve, 81 DOF/128 triangles, L2 .042267342667656846 below .05. Both named outputs independently decoded; independent L2 .04226734266765696 and max residual about 1.57e-15. Named in-memory I/O, not original /tmp or portable planner lifecycle.",
+          "started": true,
+          "science_pass": true
         },
         "independent_same_id": {
-          "state": "unknown",
-          "scope": "No current v73 independently retrieved immutable same-ID result established; no dispatch or inferred identifier.",
-          "same_id_verified": null
+          "state": "reported_verified_scoped",
+          "scope": "Independent authenticated same-ID terminal/result readback verified exact saved identity and scientific/format evidence; archived-retention manifest observed. Immediate readback may be hot; archive-only retrieval after hot TTL not separately observed.",
+          "same_id_verified": true
         }
       },
       "local_evidence": {
@@ -4270,8 +4270,8 @@
     "version": 73,
     "previous_version": 72,
     "state": "reported_verified_scoped",
-    "scope": "Existing owner-only Site release succeeded; no new external/group/editor access. Four immutable assets, 46 unique chunks, 182,379,833 bytes, native finish identities exact. Independent official local helper archive: 110 files/9 directories, 109 exact leaves; hosting semantic normalization only. Provider-reported archive digest differs from local expanded TAR, body equivalence unknown. All 23 capability keys preserved; 22 values exact and expected runtime_build sole changed value. No actual browser-delivered bytes or guest execution established."
+    "scope": "Existing owner-only Site release succeeded; no new external/group/editor access. Four immutable assets, 46 unique chunks, 182,379,833 bytes, native finish identities exact. Independent official local helper archive: 110 files/9 directories, 109 exact leaves; hosting semantic normalization only. Provider-reported archive digest differs from local expanded TAR, body equivalence unknown. All 23 capability keys preserved; 22 values exact and expected runtime_build sole changed value. That release operation alone did not establish guest execution. Six subsequent owner-only native original-case compatible results and independent same-ID readbacks are recorded separately; no new release or access-scope change."
   },
-  "snapshot_version": 9,
-  "snapshot_parent_commit": "d9e70f9709b6ae254c359ea95b88f7be27e57b6f"
+  "snapshot_version": 10,
+  "snapshot_parent_commit": "0a346262e1c611df3bc4d842abe7e4aa5a7fd6fb"
 }
