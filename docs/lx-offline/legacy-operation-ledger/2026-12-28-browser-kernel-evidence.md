@@ -12,8 +12,9 @@ CI workflow change is implied.
 Reference: legacy commit `eb36f74e482edd41fbb5911754a28160037a12a3`,
 `recovery/linux-cpu/verify_science_plus.py`, original Zarr case (line 20).
 Original fixed science creates a 3×4 int32 local store, values 0 to 11, 2×2
-chunks, then closes and reopens the files. Expected sum: 66; four edge padding
-values: zero.
+chunks, then reopens the array read-only. The new local host separately observes
+file-handle close and fresh-descriptor reopen; the original Python fixture does
+not explicitly close the writer. Expected sum: 66; four edge padding values: zero.
 
 A new fixed browser-worker-compatible V8 host path was exercised locally in
 Node 24.24.0. Prior independently reviewed bytes were reused, rather than
