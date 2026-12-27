@@ -1,0 +1,199 @@
+{
+  "schema": "lx.pandas.native-evidence-delta/v1",
+  "state": "OBSERVED_EVIDENCE_REVIEW_ONLY",
+  "base": {
+    "directory": "pandas223-khash-traced4",
+    "relation": "Existing Native13 evidence and tested recipe are unchanged. This document records a later observed evidence delta only."
+  },
+  "profile": {
+    "pandas": "2.2.3",
+    "upstreamCommit": "0691c5cf90477d3503834d983f69350f250a6ff7",
+    "cpython": "3.13.18",
+    "numpy": "2.2.6",
+    "wasiSdk": "34",
+    "target": "wasm32-wasip1",
+    "cython": "3.0.12",
+    "sourceRepository": "https://github.com/pandas-dev/pandas",
+    "sourceTag": "v2.2.3"
+  },
+  "native16": {
+    "newRoles": [
+      {
+        "role": "tslibs.nattype",
+        "rawObjectBytes": 446717,
+        "selectedEvidenceBytes": 511848,
+        "compileRC": 0,
+        "dependencyRows": 234,
+        "definedStrong": 2,
+        "undefinedRows": 157,
+        "codeBodies": 350,
+        "dataSegments": 711,
+        "relocations": 8761,
+        "init": "PyInit_nattype",
+        "independentCurrent": true
+      },
+      {
+        "role": "tslibs.np_datetime",
+        "rawObjectBytes": 266766,
+        "selectedEvidenceBytes": 330920,
+        "compileRC": 0,
+        "dependencyRows": 238,
+        "definedStrong": 2,
+        "undefinedRows": 145,
+        "codeBodies": 221,
+        "dataSegments": 511,
+        "relocations": 5280,
+        "init": "PyInit_np_datetime",
+        "independentCurrent": true
+      },
+      {
+        "role": "tslibs.timezones",
+        "rawObjectBytes": 482197,
+        "selectedEvidenceBytes": 553062,
+        "compileRC": 0,
+        "dependencyRows": 235,
+        "definedStrong": 2,
+        "undefinedRows": 188,
+        "codeBodies": 433,
+        "dataSegments": 792,
+        "relocations": 9498,
+        "init": "PyInit_timezones",
+        "independentCurrent": true
+      }
+    ],
+    "aggregate": {
+      "roles": 16,
+      "rawObjectBytes": 14620397,
+      "selectedEvidenceBytes": 15520441,
+      "strongDefinitions": 64,
+      "strongDuplicateNames": 0,
+      "undefinedRoleRows": 1805,
+      "undefinedNames": 319,
+      "undefinedReferences": 82542,
+      "dependencyRows": 3561,
+      "codeBodies": 7287,
+      "dataSegments": 11322,
+      "relocations": 301039,
+      "initSymbols": 11,
+      "selectedStrongProviderNames": 613,
+      "unmatchedAmongSelected": 0,
+      "classification": {
+        "exact-callable-candidate": {
+          "rows": 1387,
+          "refs": 46162,
+          "names": 225
+        },
+        "linker-managed": {
+          "rows": 28,
+          "refs": 22805,
+          "names": 2
+        },
+        "DATA-storage-candidate": {
+          "rows": 345,
+          "refs": 13524,
+          "names": 52
+        },
+        "internal-exact-callable": {
+          "rows": 43,
+          "refs": 49,
+          "names": 38
+        },
+        "internal-DATA-storage-candidate": {
+          "rows": 2,
+          "refs": 2,
+          "names": 2
+        }
+      }
+    },
+    "qualification": "Selected direct symbol/wire/storage candidates only. Not complete archive uniqueness, transitive link, registration, DATA layout, runtime package import, numerical parity, guest or Site certification."
+  },
+  "generatedOnly": {
+    "eager4": [
+      {
+        "role": "tslibs.dtypes",
+        "generatedCBytes": 1159972,
+        "generatedCLines": 27207,
+        "cythonDependencyRows": 11,
+        "cythonRC": 0,
+        "independentGeneratedCurrent": true,
+        "targetMRC": 0,
+        "targetMRows": 238,
+        "targetMIndependent": false,
+        "targetCompiled": false
+      },
+      {
+        "role": "tslibs.conversion",
+        "generatedCBytes": 1715361,
+        "generatedCLines": 44040,
+        "cythonDependencyRows": 23,
+        "cythonRC": 0,
+        "independentGeneratedCurrent": true,
+        "targetMRC": 0,
+        "targetMRows": 239,
+        "targetMIndependent": false,
+        "targetCompiled": false
+      },
+      {
+        "role": "tslibs.base",
+        "generatedCBytes": 420745,
+        "generatedCLines": 11146,
+        "cythonDependencyRows": 7,
+        "cythonRC": 0,
+        "independentGeneratedCurrent": true,
+        "targetMRC": 0,
+        "targetMRows": 214,
+        "targetMIndependent": false,
+        "targetCompiled": false
+      },
+      {
+        "role": "tslibs.ccalendar",
+        "generatedCBytes": 528036,
+        "generatedCLines": 13323,
+        "cythonDependencyRows": 7,
+        "cythonRC": 0,
+        "independentGeneratedCurrent": true,
+        "targetMRC": 0,
+        "targetMRows": 233,
+        "targetMIndependent": false,
+        "targetCompiled": false
+      }
+    ],
+    "conversion2": [
+      {
+        "role": "tslibs.parsing",
+        "generatedCBytes": 2106624,
+        "generatedCLines": 53347,
+        "cythonDependencyRows": 16,
+        "cythonRC": 0,
+        "independentGeneratedCurrent": true,
+        "targetMRC": null,
+        "targetMRows": null,
+        "targetMIndependent": false,
+        "targetCompiled": false
+      },
+      {
+        "role": "tslibs.tzconversion",
+        "generatedCBytes": 1681223,
+        "generatedCLines": 42763,
+        "cythonDependencyRows": 13,
+        "cythonRC": 0,
+        "independentGeneratedCurrent": true,
+        "targetMRC": null,
+        "targetMRows": null,
+        "targetMIndependent": false,
+        "targetCompiled": false
+      }
+    ]
+  },
+  "next": [
+    "Independently verify eager4 current -M stdout/receipt and dependency rows once (no re-M).",
+    "Genuine compile-only four eager4 roles from measured closure; preserve existing objects and peer current structural/MD verification.",
+    "Run parsing/tzconversion target -M with exact official date/parser headers; then respective compile-only if measured closure.",
+    "Complete remaining stock native roles and pure runtime package, provider/transitive closure, registration and strict link; guest/Site separately approved."
+  ],
+  "formalSiteIncrement": 0,
+  "localExecutionThisDraft": 0,
+  "ciExecutionThisDraft": 0,
+  "repoMutationThisDraft": 0,
+  "qualification": "No new local execution, CI, or formal Site certification for this documentation change. Target dependency rows are actual, not an inferred lexical list. Source generation is not target compile."
+}
