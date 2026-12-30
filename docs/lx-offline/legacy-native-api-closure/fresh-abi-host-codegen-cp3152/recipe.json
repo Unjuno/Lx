@@ -1,0 +1,426 @@
+{
+  "schema": "lx.fresh-abi-host-codegen-reproduction-recipe/v1",
+  "status": "REVIEW_ONLY_NOT_EXECUTED_AS_PACKAGED_RECIPE",
+  "safety": "Declarative argv records, not an executable script. No download, install, network, build or execution is performed by reading this file. An authorized future reproduction must use verified official inputs, fresh separate local output roots, bounded offline execution, preserve source/old output, fail closed on mismatch, and verify current outputs independently.",
+  "sources": {
+    "CPython": {
+      "version": "3.15.2",
+      "officialTag": "https://github.com/python/cpython/tree/v3.15.2",
+      "tagCommit": "5e58eaad7c58df58dfa8ea549c87996e01dd1077",
+      "archive": {
+        "bytes": 27960396,
+        "sha256": "8b5536d280142ecf6cdfe15d12a21ba1c65e300bbf7b28a8d0cdb849575797de"
+      }
+    },
+    "NumPy": {
+      "version": "2.5.4",
+      "officialTag": "https://github.com/numpy/numpy/tree/v2.5.4",
+      "sdist": {
+        "bytes": 20866315,
+        "sha256": "9a94cf751c9ad8ebaa835bcd3d40dacf8534ad086b88c38029b65123c7999d2a"
+      }
+    },
+    "SciPy": {
+      "version": "1.18.1",
+      "officialTag": "https://github.com/scipy/scipy/tree/v1.18.1",
+      "stockSourceCount": 4
+    },
+    "scikitLearn": {
+      "version": "1.9.1",
+      "officialTag": "https://github.com/scikit-learn/scikit-learn/tree/1.9.1",
+      "sdist": {
+        "bytes": 7786908,
+        "sha256": "629cada3e33e2b9bf376cdc7614a47a4140b8aedc1d836579e359736fbd82977",
+        "blake2b256": "d2ebeaf5e07fcc0da7149b0e084f24e54edd7441b9a89ce7e034032ae97fe3a0"
+      }
+    },
+    "Cython": {
+      "version": "3.2.5",
+      "officialTag": "https://github.com/cython/cython/tree/3.2.5",
+      "officialPyPI": "https://pypi.org/project/Cython/3.2.5/",
+      "pureWheel": {
+        "filename": "cython-3.2.5-py3-none-any.whl",
+        "bytes": 1257622,
+        "sha256": "dc1c8cebb7df5bce37f5f8dc1e5bf04313272a5973d50a55c0ec76c83812911b",
+        "blake2b256": "d45c9cd909e6a8bb178e4e0f9a2a9227c8201a2be38abe45ada4a4c3e9154277",
+        "artifactURL": "https://files.pythonhosted.org/packages/d4/5c/9cd909e6a8bb178e4e0f9a2a9227c8201a2be38abe45ada4a4c3e9154277/cython-3.2.5-py3-none-any.whl",
+        "metadataURL": "https://pypi.org/pypi/Cython/3.2.5/json"
+      }
+    }
+  },
+  "roots": "Angle-bracket placeholders denote caller-selected, canonical absolute paths, never shell expressions. Inputs are read-only, separately verified; every output must be fresh and outside all input roots. Keep original public source-relative paths. Each argv element remains one element, including '-X language_level=3'. Do not split by spaces, shell-expand literal make variables, or reinterpret placeholders as paths supplied by this recipe. Create only required output directories. Capture actual exit and logs, stop at first unmet condition.",
+  "steps": {
+    "nativeCPython": {
+      "cwd": "<HOST_BUILD>",
+      "target": "x86_64-pc-linux-gnu (native only)",
+      "configure": [
+        "<CPYTHON_STOCK>/configure",
+        "--with-ensurepip=no",
+        "--disable-test-modules",
+        "--prefix=<ABSENT_INSTALL_PREFIX>"
+      ],
+      "make": [
+        "make",
+        "--jobs",
+        "2",
+        "PYTHON_FOR_BUILD=./$(BUILDPYTHON) -E -B",
+        "PYTHON_FOR_FREEZE=./_bootstrap_python -B",
+        "all"
+      ],
+      "versionProbe": {
+        "argv": [
+          "<HOST_PYTHON>",
+          "-I",
+          "-B",
+          "-S",
+          "-c",
+          "import sys,sysconfig,struct,json;print(json.dumps({'version':list(sys.version_info[:3]),'releaselevel':sys.version_info.releaselevel,'implementation':sys.implementation.name,'pointerBytes':struct.calcsize('P'),'buildTriple':sysconfig.get_config_var('BUILD_GNU_TYPE'),'hostTriple':sysconfig.get_config_var('HOST_GNU_TYPE'),'Py_DEBUG':sysconfig.get_config_var('Py_DEBUG')},sort_keys=True,separators=(',',':')))"
+        ],
+        "expected": "CPython 3.15.2 final, native pointer=8, Py_DEBUG=0, native build/host triples on measured x86_64 Linux"
+      },
+      "qualification": "Host native build only; no install. Observed configure first argv was source-relative from the sibling host build directory; placeholder normalizes this source path. Reproduce matching toolchain and verify real RC and actual version, do not use build target as WASI. The historical make used /usr/bin/make; the caller must verify its matching native build tool.",
+      "configureQualification": "Exact flags normalized for public recipe; use a fresh out-of-tree build and an absent install prefix separate from stock. No make install."
+    },
+    "numpyFour": {
+      "cwd": "<NUMPY_OUT>",
+      "environment": {
+        "PYTHONPATH": "<NUMPY_STOCK>/numpy/_core",
+        "LC_ALL": "C.UTF-8",
+        "LANG": "C.UTF-8",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONSAFEPATH": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "HOME": "<NUMPY_PRIVATE_HOME>",
+        "TMPDIR": "<NUMPY_PRIVATE_TMP>",
+        "PATH": "/usr/bin:/bin"
+      },
+      "roles": [
+        {
+          "name": "umath",
+          "argv": [
+            "<HOST_PYTHON>",
+            "-B",
+            "-S",
+            "-P",
+            "-m",
+            "code_generators.generate_umath",
+            "-o",
+            "<NUMPY_OUT>/__umath_generated.c"
+          ]
+        },
+        {
+          "name": "umath_doc",
+          "argv": [
+            "<HOST_PYTHON>",
+            "-B",
+            "-S",
+            "-P",
+            "-m",
+            "code_generators.generate_umath_doc",
+            "-o",
+            "<NUMPY_OUT>/_umath_doc_generated.h"
+          ]
+        },
+        {
+          "name": "numpy_api",
+          "argv": [
+            "<HOST_PYTHON>",
+            "-B",
+            "-S",
+            "-P",
+            "-m",
+            "code_generators.generate_numpy_api",
+            "-o",
+            "<NUMPY_OUT>",
+            "--ignore",
+            "<NUMPY_OUT>/__umath_generated.c"
+          ]
+        },
+        {
+          "name": "ufunc_api",
+          "argv": [
+            "<HOST_PYTHON>",
+            "-B",
+            "-S",
+            "-P",
+            "-m",
+            "code_generators.generate_ufunc_api",
+            "-o",
+            "<NUMPY_OUT>"
+          ]
+        }
+      ],
+      "sourceBaseline": "numpy/_core/meson.build; code_generators dependency list; source API inputs from genapi.py; actual 54 selected inputs verified.",
+      "qualification": "Preserve stock source; do not treat this as target _numpyconfig.h, Meson target configuration, or compiled NumPy. Output and environment directories are disjoint from source; no process/network access beyond authorized offline generator; stop on unexpected output or nonzero RC."
+    },
+    "scipyLP64": {
+      "cwd": "<SCIPY_OUT>",
+      "argv": [
+        "<HOST_PYTHON>",
+        "-I",
+        "-B",
+        "-S",
+        "<SCIPY_STOCK>/scipy/linalg/_generate_pyx.py",
+        "-o",
+        "<SCIPY_OUT>"
+      ],
+      "mode": "Default LP64, no --ilp64.",
+      "acceptance": "Exactly six files from stock generator, 148 unique BLAS and 1496 unique LAPACK declarations, Cython blas_int=int and blas_bint=bint. Do not claim runtime capsule availability."
+    },
+    "cythonHostTool": {
+      "qualification": "Use only verified pure 3.2.5 wheel; safely extract regular files preserving names and verify complete RECORD, CRC, hashes and notices. Do not install. Explicitly add the verified wheel root to sys.path in an isolated native CPython -I -B -S import test; verify version, five required module origins and all loaded Cython file-backed modules confined to that root. No target import.",
+      "requiredModules": [
+        "Cython",
+        "Cython.Build.SharedModule",
+        "Cython.Compiler.CmdLine",
+        "Cython.Compiler.Main",
+        "Cython.Compiler.Options"
+      ],
+      "requiredVersion": "3.2.5",
+      "measuredNativeVersion": "3.15.2"
+    },
+    "sklearnSourceGeneration": {
+      "sourceRoster": "evidence.json contains selected 23 public stock members (22 exact upstream Git blobs; PKG-INFO is sdist metadata). Keep source and all outputs separate; use distinct three cohort roots; source roles and exact options below are the measured host profile, not complete scikit-learn package build.",
+      "cohorts": [
+        {
+          "name": "SHARED_OUT",
+          "cwd": "<SHARED_OUT>",
+          "roles": [
+            {
+              "name": "shared",
+              "argv": [
+                "<HOST_PYTHON>",
+                "-I",
+                "-B",
+                "-S",
+                "<CYTHON_ROOT>/cython.py",
+                "-3",
+                "--fast-fail",
+                "-Xfreethreading_compatible=True",
+                "--generate-shared=<SHARED_OUT>/sklearn/_cyutility.c"
+              ]
+            },
+            {
+              "name": "common",
+              "argv": [
+                "<HOST_PYTHON>",
+                "-I",
+                "-B",
+                "-S",
+                "<CYTHON_ROOT>/cython.py",
+                "--depfile",
+                "-X language_level=3",
+                "-X boundscheck=False",
+                "-X wraparound=False",
+                "-X initializedcheck=False",
+                "-X nonecheck=False",
+                "-X cdivision=True",
+                "-X profile=False",
+                "--include-dir",
+                "<SHARED_OUT>",
+                "-Xfreethreading_compatible=True",
+                "--shared=sklearn._cyutility",
+                "<SKLEARN_STOCK>/sklearn/cluster/_k_means_common.pyx",
+                "--output-file",
+                "<SHARED_OUT>/sklearn/cluster/_k_means_common.c"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "CLUSTER_OUT",
+          "cwd": "<CLUSTER_OUT>",
+          "roles": [
+            {
+              "name": "lloyd",
+              "argv": [
+                "<HOST_PYTHON>",
+                "-I",
+                "-B",
+                "-S",
+                "<CYTHON_ROOT>/cython.py",
+                "--depfile",
+                "-X language_level=3",
+                "-X boundscheck=False",
+                "-X wraparound=False",
+                "-X initializedcheck=False",
+                "-X nonecheck=False",
+                "-X cdivision=True",
+                "-X profile=False",
+                "--include-dir",
+                "<CLUSTER_OUT>",
+                "-Xfreethreading_compatible=True",
+                "--shared=sklearn._cyutility",
+                "<SKLEARN_STOCK>/sklearn/cluster/_k_means_lloyd.pyx",
+                "--output-file",
+                "<CLUSTER_OUT>/sklearn/cluster/_k_means_lloyd.c"
+              ]
+            },
+            {
+              "name": "elkan",
+              "argv": [
+                "<HOST_PYTHON>",
+                "-I",
+                "-B",
+                "-S",
+                "<CYTHON_ROOT>/cython.py",
+                "--depfile",
+                "-X language_level=3",
+                "-X boundscheck=False",
+                "-X wraparound=False",
+                "-X initializedcheck=False",
+                "-X nonecheck=False",
+                "-X cdivision=True",
+                "-X profile=False",
+                "--include-dir",
+                "<CLUSTER_OUT>",
+                "-Xfreethreading_compatible=True",
+                "--shared=sklearn._cyutility",
+                "<SKLEARN_STOCK>/sklearn/cluster/_k_means_elkan.pyx",
+                "--output-file",
+                "<CLUSTER_OUT>/sklearn/cluster/_k_means_elkan.c"
+              ]
+            },
+            {
+              "name": "minibatch",
+              "argv": [
+                "<HOST_PYTHON>",
+                "-I",
+                "-B",
+                "-S",
+                "<CYTHON_ROOT>/cython.py",
+                "--depfile",
+                "-X language_level=3",
+                "-X boundscheck=False",
+                "-X wraparound=False",
+                "-X initializedcheck=False",
+                "-X nonecheck=False",
+                "-X cdivision=True",
+                "-X profile=False",
+                "--include-dir",
+                "<CLUSTER_OUT>",
+                "-Xfreethreading_compatible=True",
+                "--shared=sklearn._cyutility",
+                "<SKLEARN_STOCK>/sklearn/cluster/_k_means_minibatch.pyx",
+                "--output-file",
+                "<CLUSTER_OUT>/sklearn/cluster/_k_means_minibatch.c"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "BLAS_OUT",
+          "cwd": "<BLAS_OUT>",
+          "roles": [
+            {
+              "name": "probe",
+              "argv": [
+                "<HOST_PYTHON>",
+                "-I",
+                "-B",
+                "-S",
+                "<CYTHON_ROOT>/cython.py",
+                "--include-dir",
+                "<BLAS_OUT>",
+                "<BLAS_OUT>/probe.pyx",
+                "--output-file",
+                "<BLAS_OUT>/probe.c"
+              ],
+              "gate": "Verified staged SciPy declaration + exact probe source, before template generation."
+            },
+            {
+              "name": "blas",
+              "argv": [
+                "<HOST_PYTHON>",
+                "-I",
+                "-B",
+                "-S",
+                "<CYTHON_ROOT>/cython.py",
+                "--depfile",
+                "-X language_level=3",
+                "-X boundscheck=False",
+                "-X wraparound=False",
+                "-X initializedcheck=False",
+                "-X nonecheck=False",
+                "-X cdivision=True",
+                "-X profile=False",
+                "--include-dir",
+                "<BLAS_OUT>",
+                "-Xfreethreading_compatible=True",
+                "--shared=sklearn._cyutility",
+                "<SKLEARN_STOCK>/sklearn/utils/_cython_blas.pyx",
+                "--output-file",
+                "<BLAS_OUT>/sklearn/utils/_cython_blas.c"
+              ],
+              "gate": "Only following probe RC0 and author same-FD exact true-template write/readback; independent current check after cohort."
+            }
+          ]
+        }
+      ],
+      "blasConditional": {
+        "beforeProbe": [
+          "Copy only verified <SCIPY_OUT>/cython_blas.pxd to <BLAS_OUT>/scipy/linalg/cython_blas.pxd, 15639 bytes, expected matching generated source SHA in evidence.json.",
+          "Write probe.pyx with exactly one LF-terminated line: from scipy.linalg.cython_blas cimport blas_int (47 bytes; SHA-256 in evidence.json)."
+        ],
+        "probeCondition": "Only RC0 on the exact Cython command above permits the observed true branch. A failure is not proof that the fallback branch is ABI-compatible; stop in this recipe and diagnose.",
+        "template": "<SKLEARN_STOCK>/sklearn/utils/_blas_int.pxi.in",
+        "exactStockSubstitution": {
+          "token": "@BLAS_INT_DEF@",
+          "replaceWith": "from scipy.linalg.cython_blas cimport blas_int",
+          "output": "<BLAS_OUT>/sklearn/utils/_blas_int.pxi",
+          "expectedBytes": 222,
+          "expectedSHA256": "5aafa8c0c7e9288f17b60482fac1a610932551e704b9b1ce04d12851d59d211a"
+        },
+        "afterProbe": "Only after successful probe, verify one token and unchanged surrounding stock template, perform author same-FD exact write/readback, then run _cython_blas C generation. Independent current result confirmation follows the cohort. Keep probe C distinct and do not compile it as a provider.",
+        "templateRule": "The template must be 190-byte exact stock input and contain exactly one @BLAS_INT_DEF@. Expected true-branch replacement is 222 bytes; preserve all stock remaining bytes."
+      },
+      "environment": {
+        "LC_ALL": "C.UTF-8",
+        "LANG": "C.UTF-8",
+        "HOME": "<COHORT_PRIVATE_HOME>",
+        "TMPDIR": "<COHORT_PRIVATE_TMP>",
+        "PATH": "/usr/bin:/bin"
+      }
+    },
+    "candidateABIProbe": {
+      "status": "Evidence-only; separate previous actual static measurement, not part of host codegen sequence and not a standalone replay recipe",
+      "sdk": "34",
+      "target": "wasm32-wasip1",
+      "preprocessorArgv": [
+        "<SDK34>/bin/clang",
+        "--target=wasm32-wasip1",
+        "--sysroot=<SDK34>/share/wasi-sysroot",
+        "-std=c11",
+        "-dM",
+        "-E",
+        "-x",
+        "c",
+        "-"
+      ],
+      "compileArgv": [
+        "<SDK34>/bin/clang",
+        "--target=wasm32-wasip1",
+        "--sysroot=<SDK34>/share/wasi-sysroot",
+        "-std=c11",
+        "-O0",
+        "-g0",
+        "-fdata-sections",
+        "-Werror",
+        "-c",
+        "foo.c",
+        "-o",
+        "foo.o"
+      ],
+      "input": {
+        "name": "foo.c",
+        "bytes": 108,
+        "sha256": "01606aaaebb0ba773c85422b1f7e3cb7093056745ebaabf27e9f2d9714c33e8e"
+      },
+      "qualification": "Input body not distributed in this group; this record preserves measured flags and candidate-only evidence, not a complete replay. Any future exact source reconstruction and compile require separate authorization. No inference of configured target CPython, target NumPy or Site ABI."
+    }
+  },
+  "futureValidation": [
+    "Run the reproduction recipe in a new explicitly authorized environment; exact version and official source pins first, no implicit download/install. Check outputs, per-role real RC, dependency target and source-relative paths, complete current source digest readback, no source mutations. Generated dependency lengths and C output digests can vary with caller paths or environment; do not silently normalize byte mismatches.",
+    "Target needs genuine CPython WASI configure and runner, correct target headers, native NumPy provider and matching SciPy capsule ABI, OpenMP/BLAS and all direct and transitive typed dependencies, real target static link/registration, run the original KMeans numerical case and independently verify archived result. This recipe does not perform them."
+  ]
+}
