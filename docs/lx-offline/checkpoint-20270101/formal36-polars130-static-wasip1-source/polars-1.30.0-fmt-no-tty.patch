@@ -1,0 +1,5 @@
+--- a/crates/polars-python/Cargo.toml
++++ b/crates/polars-python/Cargo.toml
+@@ -76,1 +76,1 @@
+-  "fmt",
++  "fmt_no_tty",

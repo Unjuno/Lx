@@ -1,0 +1,74 @@
+{
+  "schema": "lx-public-polars130-static-wasip1-narrow-source-addendum-v1",
+  "upstream": {
+    "repo": "https://github.com/pola-rs/polars",
+    "tag": "py-1.30.0",
+    "commit": "ee0903b7d8cf4ddfa2a2f342d9ab44dea6e67399",
+    "license": "LICENSE.polars",
+    "materialAuthority": "Use the exact publisher PyPI sdist and source lock in the existing base recovery. The tag/commit identify upstream source attribution, not whole-tree or sdist byte equivalence."
+  },
+  "baseSourceRecovery": {
+    "readme": "README.md",
+    "lock": "source-lock.json",
+    "derivedCargoLock": {
+      "path": "Cargo.lock.wasi-static-derived",
+      "bytes": 109912,
+      "sha256": "538e24afaa1895eeb5f05f9a7df5c46035d20fcefb8dbd2c8a448154a139baea"
+    },
+    "staticlibPatch": {
+      "path": "polars-1.30.0-staticlib.patch",
+      "bytes": 123,
+      "sha256": "15c9adc7f1f4665e7f22b5cd528cc63032832f85aa676c04c9419daa413eefb9"
+    }
+  },
+  "narrowPatches": [
+    {
+      "path": "polars-1.30.0-fmt-no-tty.patch",
+      "bytes": 121,
+      "sha256": "b365ebe9c523504571936c5954fd51a631bacb92fb7951b4d8346f9e5cc84217",
+      "target": "crates/polars-python/Cargo.toml",
+      "before": {
+        "bytes": 6516,
+        "sha256": "b62991150811bf395d59f0064f8b96f8fa3fdc95302f25700270ea7340b66920"
+      },
+      "after": {
+        "bytes": 6523,
+        "sha256": "7075b806d96e169b08ed33c585523f1cb6576d7710dc9f9b25c499c42e95a3d7"
+      },
+      "scope": "Stock fmt_no_tty instead of fmt; keep formatting and remove optional terminal integration. Other manifest fields unchanged."
+    },
+    {
+      "path": "polars-1.30.0-known-timezones-equivalent.patch",
+      "bytes": 410,
+      "sha256": "b7a9064a83a97cdb7a1c96b8cf83a2a686b6618c759bc1c35f0a5d71e687c0a2",
+      "target": "crates/polars-python/src/datatypes.rs",
+      "before": {
+        "bytes": 4505,
+        "sha256": "cf89ef482898b6f0cd3f9daff4a9ec8be0e705a88af5684bdcb86e8053b999e7"
+      },
+      "after": {
+        "bytes": 4470,
+        "sha256": "6fc47f14de0dbbdba474d730d44f571d319f716c93db47c0d8cd7a7d041ebaa7"
+      },
+      "stockHelper": {
+        "path": "crates/polars-time/src/utils.rs",
+        "bytes": 1840,
+        "sha256": "2da2c9179a991ac290e59a7b1629e14c46b87a97d372a989ece6d21628fcbf1a"
+      },
+      "scope": "Return the same ordered chrono_tz::TZ_VARIANTS names as the stock known_timezones helper, using the existing direct chrono-tz dependency; no broad timezone feature claim."
+    }
+  ],
+  "additiveStockFeatures": {
+    "appendToBaseExplicitFeatures": [
+      "object",
+      "polars-python/string_normalize",
+      "polars-python/serde_json"
+    ],
+    "defaultFeatures": false,
+    "broadTimezonesFeature": false,
+    "lockedChronoTzVersion": "0.10.3",
+    "preserveBaseFeatureList": true,
+    "baseDerivedCargoLockUnchanged": true
+  },
+  "boundary": "Source-only inert recovery. No native archive, final link, guest execution, deployment, or formal workload result is represented here."
+}

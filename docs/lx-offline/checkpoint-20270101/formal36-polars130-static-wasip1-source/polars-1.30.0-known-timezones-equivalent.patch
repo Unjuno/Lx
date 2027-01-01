@@ -1,0 +1,13 @@
+--- a/crates/polars-python/src/datatypes.rs
++++ b/crates/polars-python/src/datatypes.rs
+@@ -139,8 +139,7 @@
+ #[pyfunction]
+ pub fn _known_timezones() -> PyResult<Vec<String>> {
+-    use polars_time::prelude::known_timezones;
+-    Ok(known_timezones()
++    Ok(chrono_tz::TZ_VARIANTS
+         .iter()
+-        .map(|tz| tz.to_string())
++        .map(|tz| tz.name().to_string())
+         .collect::<Vec<_>>())
+ }
