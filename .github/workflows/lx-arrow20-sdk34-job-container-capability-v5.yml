@@ -1,0 +1,508 @@
+name: LX Arrow20 official Python contained SDK34 tool capability V5
+on:
+  push:
+    branches:
+      - lx/arrow20-sdk34-job-container-capability-v5
+permissions: {}
+jobs:
+  capability-and-tool-metadata:
+    if: ${{ github.run_attempt == 1 && github.event_name == 'push' && github.ref == 'refs/heads/lx/arrow20-sdk34-job-container-capability-v5' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    container:
+      image: docker.io/library/python@sha256:b22e52bebdec5808415a214c52d9d46018095cdd48f998fb547ff481e5c8bbba
+      options: --memory=2147483648 --memory-swap=2147483648 --pids-limit=16 --cpus=1 --user=1001:1001 --cap-drop=ALL --security-opt=no-new-privileges=true
+    steps:
+      - name: Verify capacity then acquire exact public tools only
+        shell: bash
+        run: |
+          set -euo pipefail
+          PATH=/usr/bin:/bin
+          export PATH
+          hold() { printf '{"stage":"container-capability-result","status":"H","code":"%s","noRetry":true,"actualArrowOrDependencySourceAcquisitionBytes":0,"actualCmakeConfigureStarts":0,"actualNativeCompileStarts":0}\n' "$1"; exit 2; }
+          [[ ${GITHUB_RUN_ATTEMPT:-} == 1 && ${GITHUB_EVENT_NAME:-} == push && ${GITHUB_REF:-} == refs/heads/lx/arrow20-sdk34-job-container-capability-v5 ]] || hold first-run-push-scope
+          [[ -r /sys/fs/cgroup/memory.max && -r /sys/fs/cgroup/memory.swap.max && -r /sys/fs/cgroup/pids.max && -r /sys/fs/cgroup/cpu.max ]] || hold cgroup-files-missing
+          IFS= read -r memory_max < /sys/fs/cgroup/memory.max || hold cgroup-read
+          IFS= read -r swap_max < /sys/fs/cgroup/memory.swap.max || hold cgroup-read
+          IFS= read -r pids_max < /sys/fs/cgroup/pids.max || hold cgroup-read
+          read -r quota period extra < /sys/fs/cgroup/cpu.max || hold cgroup-read
+          safe_num() { if [[ $1 =~ ^(0|[1-9][0-9]{0,17})$ ]]; then printf '%s' "$1"; else printf null; fi; }
+          printf '{"stage":"container-capability-shell","memoryMax":%s,"memorySwapMax":%s,"pidsMax":%s,"cpuQuota":%s,"cpuPeriod":%s}\n' "$(safe_num "$memory_max")" "$(safe_num "$swap_max")" "$(safe_num "$pids_max")" "$(safe_num "$quota")" "$(safe_num "$period")"
+          [[ $memory_max == 2147483648 && $swap_max == 0 && $pids_max == 16 && $quota == 100000 && $period == 100000 && -z $extra ]] || hold cgroup-hard-profile
+          py=/usr/local/bin/python3
+          label=official-image-python
+          [[ -x $py && -n ${GITHUB_WORKSPACE:-} && -n ${RUNNER_TEMP:-} ]] || hold controller-prerequisite
+          printf '{"stage":"container-capability-controller-origin","origin":"official-image-python","executablePresent":true}\n'
+          set +e
+          /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 TZ=UTC HOME=/tmp CAP_PY_SOURCE="$label" CAP_WORKSPACE="$GITHUB_WORKSPACE" CAP_TEMP="$RUNNER_TEMP" "$py" -I -B - <<'PYTHON' 2>/dev/null
+          import ctypes,hashlib,json,os,posixpath,re,resource,select,shutil,signal,stat,subprocess,sys,tempfile,time,ssl,urllib.request,urllib.parse,tarfile,zipfile,bz2,lzma,gzip
+          from pathlib import Path,PurePosixPath
+          M=1<<20
+          G=1<<30
+          CG=Path("/sys/fs/cgroup")
+          SDK=None
+          RAM=8069840896
+          CAP=8192
+          DEAD=3_000_000_000
+          C_PIN=(118616,"061f88b9f4c48f3742434c2513d5038ab7fa4dc27abff5cb13b5eaedcb51d6ea")
+          T_PIN=(1426,"6c99aa92231dbe32c0cba01974e3f4c8814454f13c5bc2dd5a7f5b7439cd5237")
+          OBS={"metadataStarts":0,"metadataKnownReleases":0,"metadataLaunchHUnknown":False,"toolArchiveStarts":0,"toolArchiveVerified":0,"toolArchiveBytes":0,"networkPolicyInstalled":False}
+          class Hold(Exception): pass
+          def need(x,code):
+              if not x: raise Hold(code)
+          def emit(stage,**d):
+              print(json.dumps({"stage":stage,**d},sort_keys=True,separators=(",",":")),flush=True)
+          def small(p,cap=65536):
+              with open(p,"rb") as f: b=f.read(cap+1)
+              need(len(b)<=cap,"read-cap")
+              return b.decode("ascii","strict")
+          def uint(s):
+              need(re.fullmatch(r"0|[1-9][0-9]{0,17}",s) is not None,"numeric-shape")
+              return int(s)
+          def fields(p):
+              d={}
+              for l in small(p).splitlines():
+                  a=l.split(); need(len(a)==2 and a[0] not in d,"field-shape")
+                  d[a[0]]=uint(a[1])
+              return d
+          def pin(p,cap):
+              q=p.resolve(strict=True); need(q.is_relative_to(SDK) and q.is_file(),"sdk-file")
+              with open(q,"rb") as f:
+                  a=os.fstat(f.fileno()); need(stat.S_ISREG(a.st_mode) and 0<a.st_size<=cap,"sdk-file-cap")
+                  b=f.read(cap+1); z=os.fstat(f.fileno())
+              identity=lambda x:(x.st_dev,x.st_ino,x.st_mode,x.st_size,x.st_mtime_ns,x.st_ctime_ns)
+              need(len(b)==a.st_size and identity(a)==identity(z)==identity(os.stat(q)),"sdk-file-rejoin")
+              return (len(b),hashlib.sha256(b).hexdigest()),b
+          def meminfo():
+              d={}
+              for l in small("/proc/meminfo").splitlines():
+                  if l.startswith(("MemTotal:","MemAvailable:")):
+                      a=l.split(); need(len(a)==3 and a[2]=="kB" and a[0] not in d,"meminfo-shape")
+                      d[a[0]]=uint(a[1])*1024
+              need(set(d)=={"MemTotal:","MemAvailable:"} and 0<d["MemAvailable:"]<=d["MemTotal:"],"meminfo-shape")
+              return d["MemTotal:"],d["MemAvailable:"]
+          def roster():
+              ids=[uint(x) for x in small(CG/"cgroup.procs",4096).splitlines()]
+              need(1<=len(ids)<=16 and len(set(ids))==len(ids) and os.getpid() in ids,"cgroup-process-roster")
+              result={}
+              for pid in ids:
+                  raw=small("/proc/%d/stat"%pid,4096); k=raw.rfind(")"); need(k>0,"process-stat")
+                  a=raw[k+2:].split(); need(len(a)>=20,"process-stat"); result[pid]=uint(a[19])
+              return result
+          def guard(show=True):
+              total,available=meminfo()
+              mem=uint(small(CG/"memory.max",64).strip()); swap=uint(small(CG/"memory.swap.max",64).strip())
+              pids=uint(small(CG/"pids.max",64).strip()); cpu=small(CG/"cpu.max",64).split()
+              need(len(cpu)==2,"cpu-quota-shape"); quota,period=map(uint,cpu)
+              current=uint(small(CG/"memory.current",64).strip()); pc=uint(small(CG/"pids.current",64).strip())
+              ev=fields(CG/"memory.events"); pe=fields(CG/"pids.events")
+              need({"max","oom","oom_kill"}<=ev.keys() and "max" in pe,"event-shape")
+              row={"hostMemTotal":total,"hostMemAvailable":available,"memoryMax":mem,"memorySwapMax":swap,
+                   "pidsMax":pids,"cpuQuota":quota,"cpuPeriod":period,"memoryCurrent":current,"pidsCurrent":pc,
+                   "memoryEvents":{k:ev[k] for k in ("max","oom","oom_kill")},"pidsEventsMax":pe["max"]}
+              if show: emit("container-capability-resource",**row)
+              need(mem==2*G and swap==0 and pids==16 and quota==period==100000,"cgroup-hard-profile")
+              need(0<current<=mem and 1<=pc<=pids and all(v==0 for v in row["memoryEvents"].values()) and pe["max"]==0,"cgroup-budget-or-event")
+              need(available>=RAM and total>=RAM,"host-protected-reserve")
+              return row
+          def privileges():
+              need(os.getuid()==os.geteuid()==1001 and os.getgid()==os.getegid()==1001 and set(os.getgroups())<={1001},"nonroot-identity")
+              status={}
+              for l in small("/proc/self/status").splitlines():
+                  if l.startswith(("CapEff:","CapPrm:","NoNewPrivs:","Seccomp:","Seccomp_filters:")):
+                      k,v=l.split(":",1); need(k not in status,"privilege-shape"); status[k]=v.strip()
+              need(status.get("CapEff")=="0000000000000000" and status.get("CapPrm")=="0000000000000000" and status.get("NoNewPrivs")=="1" and status.get("Seccomp")=="2","privilege-profile")
+              need(small("/proc/self/cgroup",4096)=="0::/\n","cgroup-namespace")
+              matches=[]; proc=[]; proc_meminfo_mount=False
+              for l in small("/proc/self/mountinfo",262144).splitlines():
+                  a=l.split(); i=a.index("-")
+                  if a[i+1]=="cgroup2": matches.append(a)
+                  if a[4]=="/proc" and a[i+1]=="proc": proc.append(a)
+                  if a[4]=="/proc/meminfo": proc_meminfo_mount=True
+              need(len(proc)==1 and proc[0][3]=="/" and not proc_meminfo_mount,"host-proc-meminfo-mount")
+              need(len(matches)==1 and matches[0][3:5]==["/","/sys/fs/cgroup"] and "ro" in matches[0][5].split(","),"cgroup2-root-readonly")
+              for name in ("cgroup.procs","cgroup.subtree_control","memory.max","memory.swap.max","pids.max","cpu.max"):
+                  need(not os.access(CG/name,os.W_OK),"cgroup-control-writable")
+              sockets=[]
+              for p in ("/var/run/docker.sock","/run/docker.sock"):
+                  try: s=os.stat(p)
+                  except FileNotFoundError: sockets.append(False); continue
+                  need(stat.S_ISSOCK(s.st_mode) and not os.access(p,os.W_OK,effective_ids=True),"docker-socket-writable-or-unknown")
+                  sockets.append(True)
+              emit("container-capability-unprivileged",uid=1001,gid=1001,supplementaryGroups=sorted(os.getgroups()),
+                   capEffZero=True,capPrmZero=True,noNewPrivs=True,seccompMode=2,cgroupRootReadOnly=True,
+                   dockerSocketPresent=any(sockets),dockerSocketWritable=False)
+          TOOLS=(
+              ("sdk","https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-34/wasi-sdk-34.0-x86_64-linux.tar.gz",192383077,"b761e3a0721dbae9c09a0059e5fdb2bf917d1b4a8a7b430fb3b5aafb0984b2c4","wasi-sdk-34.0-x86_64-linux",2048*M,100000),
+              ("cmake","https://github.com/Kitware/CMake/releases/download/v3.31.10/cmake-3.31.10-linux-x86_64.tar.gz",55010952,"3cb3dd247b6a1de2d0f4b20c6fd4326c9024e894cebc9dc8699758887e566ca7","cmake-3.31.10-linux-x86_64",512*M,20000),
+              ("ninja","https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-linux.zip",134040,"5749cbc4e668273514150a80e387a957f933c6ed3f5f11e03fb30955e2bbead6","ninja",4*M,1),
+          )
+          HOSTS={"github.com","release-assets.githubusercontent.com","objects.githubusercontent.com"}
+          def public_url(url):
+              u=urllib.parse.urlsplit(url)
+              need(u.scheme=="https" and u.hostname in HOSTS and not u.username and not u.password and u.port in (None,443),"public-tool-url")
+          class Redirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):
+                  public_url(newurl)
+                  return super().redirect_request(req,fp,code,msg,headers,newurl)
+          def archive_identity(p):
+              s=p.stat()
+              need(stat.S_ISREG(s.st_mode) and not p.is_symlink(),"tool-archive-file")
+              return (s.st_dev,s.st_ino,s.st_mode,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
+          def timecheck(deadline):
+              need(time.monotonic_ns()<=deadline,"tool-acquisition-deadline")
+          def download(row,dst,deadline):
+              role,url,nwant,digest,root,expanded,count=row
+              need(row in TOOLS and sum(r[2] for r in TOOLS)==247528069,"tool-roster")
+              public_url(url); guard(); timecheck(deadline)
+              OBS["toolArchiveStarts"]+=1; h=hashlib.sha256(); n=0
+              op=urllib.request.build_opener(urllib.request.ProxyHandler({}),Redirect())
+              with op.open(url,timeout=5) as r,dst.open("xb") as f:
+                  public_url(r.geturl())
+                  need(r.headers.get("Content-Length") is not None and uint(r.headers["Content-Length"])==nwant and r.headers.get("Transfer-Encoding") is None,"tool-content-length")
+                  while n<nwant:
+                      timecheck(deadline); b=r.read(min(M,nwant-n))
+                      need(bool(b),"tool-download-short")
+                      n+=len(b); OBS["toolArchiveBytes"]+=len(b)
+                      need(n<=nwant and OBS["toolArchiveBytes"]<=247528069,"tool-download-cap")
+                      h.update(b); f.write(b); guard(False)
+              need(n==nwant and h.hexdigest()==digest,"tool-archive-pin")
+              need(dst.stat().st_size==n,"tool-archive-stat")
+              OBS["toolArchiveVerified"]+=1
+              emit("contained-tool-archive-verified",role=role,bytes=n,sha256=digest)
+              return archive_identity(dst)
+          def member(name,root,directory=False):
+              q=PurePosixPath(name)
+              need(not q.is_absolute() and q.parts and q.parts[0]==root and ".." not in q.parts and "." not in q.parts
+                   and "\\" not in name and "\x00" not in name and (name==str(q) or (directory and name==str(q)+"/")),"tool-tar-member-path")
+              return q
+          def extract_tar(row,archive,identity,dest,deadline):
+              role,url,nwant,digest,root,expanded,count=row
+              need(role in ("sdk","cmake") and archive_identity(archive)==identity,"tool-tar-pin-rejoin")
+              records={}; total=0; n=0
+              with tarfile.open(archive,"r:gz") as tf:
+                  for m in tf:
+                      timecheck(deadline); n+=1
+                      need(n<=count and 0<=m.size<=512*M,"tool-tar-entry-cap")
+                      q=member(m.name,root,m.isdir())
+                      need(str(q) not in records and (m.isdir() or m.isreg() or m.issym() or m.islnk()),"tool-tar-kind-or-duplicate")
+                      if m.issym() or m.islnk():
+                          need(not PurePosixPath(m.linkname).is_absolute(),"tool-tar-absolute-link")
+                          target=posixpath.normpath(posixpath.join(posixpath.dirname(m.name),m.linkname) if m.issym() else m.linkname)
+                          member(target,root)
+                      if len(q.parts)>1: need((dest/m.name).parent.resolve().is_relative_to(dest/root),"tool-tar-parent")
+                      total+=m.size; need(total<=expanded,"tool-tar-expanded-cap")
+                      filtered=tarfile.data_filter(m,str(dest)); need(filtered is not None,"tool-tar-filter")
+                      tf.extract(filtered,path=dest,filter="data")
+                      records[str(q)]=(m.issym() or m.islnk(),m.isreg(),m.size)
+                      if m.isreg():
+                          p=dest/m.name; need(p.is_file() and not p.is_symlink() and p.stat().st_size==m.size,"tool-tar-file-size")
+                      if n%128==0 or m.size>=4*M: guard(False)
+              base=dest/root; need(base.is_dir() and not base.is_symlink(),"tool-tar-root")
+              for name,(link,regular,size) in records.items():
+                  if link: need((dest/name).resolve(strict=True).is_relative_to(base),"tool-tar-link-target")
+              need(archive_identity(archive)==identity,"tool-tar-pin-rejoin")
+              timecheck(deadline); guard()
+              emit("contained-tool-archive-extracted",role=role,entries=n,expandedBytes=total,safePaths=True)
+              return base
+          def extract_ninja(row,archive,identity,dest,deadline):
+              need(row[0]=="ninja" and archive_identity(archive)==identity,"tool-ninja-pin-rejoin")
+              with zipfile.ZipFile(archive,"r") as z:
+                  infos=z.infolist(); need(len(infos)==1,"tool-ninja-entry-count")
+                  i=infos[0]; mode=i.external_attr>>16
+                  need(i.filename=="ninja" and not i.is_dir() and stat.S_IFMT(mode) in (0,stat.S_IFREG) and 0<i.file_size<=row[5],"tool-ninja-entry")
+                  p=dest/"ninja"; n=0
+                  with z.open(i,"r") as src,p.open("xb") as out:
+                      while True:
+                          timecheck(deadline); b=src.read(65536)
+                          if not b: break
+                          n+=len(b); need(n<=i.file_size,"tool-ninja-size"); out.write(b)
+                  need(n==i.file_size and p.stat().st_size==n,"tool-ninja-size")
+                  p.chmod(0o755)
+              need(archive_identity(archive)==identity,"tool-ninja-pin-rejoin"); guard()
+              emit("contained-tool-archive-extracted",role="ninja",entries=1,expandedBytes=n,safePaths=True)
+              return dest
+          def no_socket_fds():
+              n=0
+              with os.scandir("/proc/self/fd") as entries:
+                  for entry in entries:
+                      n+=1; need(n<=32 and entry.name.isascii() and entry.name.isdigit(),"controller-fd-shape")
+                      target=os.readlink(entry.path)
+                      need(not target.startswith("socket:["),"controller-socket-fd-retained")
+              return n
+          
+          def acquire(work):
+              guard(); deadline=time.monotonic_ns()+180_000_000_000
+              def timed(signum,frame): raise Hold("tool-acquisition-deadline")
+              previous=signal.signal(signal.SIGALRM,timed); signal.setitimer(signal.ITIMER_REAL,180)
+              roots={}
+              try:
+                  for row in TOOLS:
+                      timecheck(deadline); role=row[0]; archive=work/(role+".archive")
+                      identity=download(row,archive,deadline)
+                      dest=work/(role+"-expanded"); dest.mkdir(mode=0o700)
+                      roots[role]=extract_ninja(row,archive,identity,dest,deadline) if role=="ninja" else extract_tar(row,archive,identity,dest,deadline)
+                      need(shutil.disk_usage(work).free>=4*G,"post-tool-acquisition-disk")
+              finally:
+                  signal.setitimer(signal.ITIMER_REAL,0); signal.signal(signal.SIGALRM,previous)
+              need(OBS["toolArchiveStarts"]==OBS["toolArchiveVerified"]==3 and OBS["toolArchiveBytes"]==247528069,"tool-acquisition-completion")
+              timecheck(deadline); guard()
+              return roots
+          def install_policy(deny_process):
+              # Public Linux x86_64 policy, fail closed. Parent stages deny network
+              # and io_uring; actual compiler and typed proof additionally deny clone.
+              need(os.uname().machine=="x86_64","policy-architecture")
+              class Filter(ctypes.Structure):
+                  _fields_=[("code",ctypes.c_ushort),("jt",ctypes.c_ubyte),
+                            ("jf",ctypes.c_ubyte),("k",ctypes.c_uint32)]
+              class Program(ctypes.Structure):
+                  _fields_=[("len",ctypes.c_ushort),("filter",ctypes.POINTER(Filter))]
+              KILL=0x80000000; ALLOW=0x7fff0000; ERRNO=0x00050001
+              denied=(41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,
+                      288,299,307,425,426,427)
+              if deny_process:
+                  denied+=(56,57,58,435)
+              rows=[(0x20,0,0,4),(0x15,1,0,0xc000003e),(0x06,0,0,KILL),
+                    (0x20,0,0,0),(0x35,0,1,0x40000000),(0x06,0,0,KILL)]
+              for n in denied:
+                  rows.extend([(0x15,0,1,n),(0x06,0,0,ERRNO)])
+              rows.append((0x06,0,0,ALLOW))
+              filt=(Filter*len(rows))(*(Filter(*x) for x in rows))
+              prog=Program(len(rows),filt)
+              libc=ctypes.CDLL(None,use_errno=True)
+              need(libc.prctl(38,1,0,0,0)==0 and libc.prctl(22,2,ctypes.byref(prog),0,0)==0,
+                   "linux-policy")
+              status=dict(line.split(":",1) for line in Path("/proc/self/status").read_text().splitlines() if ":" in line)
+              need(status.get("Seccomp","").strip()=="2" and status.get("NoNewPrivs","").strip()=="1",
+                   "policy-readback")
+          
+          def executable(p,root,role=None):
+              p=Path(p)
+              q=p.resolve(strict=True); need(q.is_relative_to(root) and q.is_file() and os.access(q,os.X_OK),"tool-path")
+              if role=="wasm-ld":
+                  # Stock LLVM Linux installs wasm-ld as a relative alias of lld;
+                  # lld selects its driver from lexical argv[0], not the resolved target.
+                  need(p==root/"bin/wasm-ld" and p.parent.resolve(strict=True)==root/"bin"
+                       and p.is_symlink() and os.readlink(p)=="lld"
+                       and q==root/"bin/lld" and not q.is_symlink(),"tool-wasm-ld-invocation")
+                  return str(p)
+              return str(q)
+          def wasm_ld_failure_class(err):
+              # Diagnostic only after known release. Never expose raw bytes or paths.
+              try:
+                  a=os.fstat(err.fileno())
+                  if not stat.S_ISREG(a.st_mode) or not 0<a.st_size<=CAP: return "unknown"
+                  err.seek(0); b=err.read(CAP+1); c=os.fstat(err.fileno())
+                  if (a.st_dev,a.st_ino,a.st_size,a.st_mtime_ns,a.st_ctime_ns)!=(c.st_dev,c.st_ino,c.st_size,c.st_mtime_ns,c.st_ctime_ns) or len(b)!=a.st_size:
+                      return "unknown"
+                  if b==b"lld is a generic driver.\nInvoke ld.lld (Unix), ld64.lld (macOS), lld-link (Windows), wasm-ld (WebAssembly) instead\n":
+                      return "generic-driver-invocation"
+              except Exception:
+                  pass
+              return "unknown"
+          TOOL_REQUIRED=(
+              ("cmake","cmake","bin/cmake"),
+              ("ninja","ninja","ninja"),
+              ("clang","sdk","bin/clang"),
+              ("wasm-ld","sdk","bin/wasm-ld"),
+              ("clangxx","sdk","bin/clang++"),
+              ("llvm-ar","sdk","bin/llvm-ar"),
+              ("llvm-ranlib","sdk","bin/llvm-ranlib"),
+              ("llvm-nm","sdk","bin/llvm-nm"),
+          )
+          PREMETA_PHASES=frozenset("tool-"+r[0] for r in TOOL_REQUIRED)|frozenset((
+              "sdk-compiler-pin","sdk-toolchain-pin","sdk-version-file-pin","sdk-version-decode","sdk-version-shape","sdk-projection"))
+          PREMETA_CLASSES=frozenset(("Hold","FileNotFoundError","PermissionError","NotADirectoryError","IsADirectoryError",
+              "UnicodeDecodeError","OSError","RuntimeError","ValueError","TypeError","AttributeError","NameError",
+              "KeyError","IndexError","MemoryError","BrokenPipeError"))
+          def premeta(phase,action):
+              need(phase in PREMETA_PHASES,"pre-metadata-phase")
+              try:
+                  return action()
+              except Exception as e:
+                  label=type(e).__name__
+                  emit("contained-tool-pre-metadata-H",phase=phase,exceptionClass=label if label in PREMETA_CLASSES else "other",noRetry=True)
+                  if isinstance(e,Hold): raise
+                  raise Hold("pre-metadata-exception") from None
+          SDK_VERSION_LINES=(
+              "34.0",
+              "wasi-libc: 2e6fb9d8ee0c",
+              "llvm: 895aa2c896ad",
+              "llvm-version: 23.1.0",
+              "config: f992bcc08219",
+          )
+          SDK_VERSION_BYTES=("\n".join(SDK_VERSION_LINES)+"\n").encode("ascii")
+          LLVM_PUBLIC_REV="895aa2c896ada719451be2e3673c83da8ddf1141"
+          LLVM_PUBLIC_REPOS=("https://github.com/llvm/llvm-project","https://github.com/llvm/llvm-project.git")
+          TOOL_PUBLIC_VERSIONS={"cmake":"3.31.10","ninja":"1.13.2","clang":"23.1.0-wasi-sdk","wasm-ld":"23.1.0"}
+          def check_sdk_version(vraw,v,compiler,tc,versionPin):
+              match=[i<len(v) and v[i]==expected for i,expected in enumerate(SDK_VERSION_LINES)]
+              exact=vraw==SDK_VERSION_BYTES
+              emit("contained-sdk-version-check",lineCount=len(v),sdkReleaseMatch=match[0],wasiLibcGitlinkMatch=match[1],
+                   llvmGitlinkMatch=match[2],llvmNumericVersionMatch=match[3],configGitlinkMatch=match[4],exactVersionBytes=exact,
+                   compilerAnchorMatch=compiler==C_PIN,toolchainAnchorMatch=tc==T_PIN,versionFilePin=list(versionPin))
+              need(len(v)==5 and all(match) and exact,"sdk-version")
+          def clang_version_lines():
+              # Version.cpp emits the known Clang repo/revision clause if present, plus
+              # an LLVM revision clause only when that revision differs from Clang's.
+              # All accepted values are the exact pinned public monorepo and revision,
+              # not a wildcard suffix. The SDK toolchain sets -wasi-sdk on this target.
+              allowed=set()
+              for path in ("",)+LLVM_PUBLIC_REPOS:
+                  for rev in ("",LLVM_PUBLIC_REV):
+                      for llvm_path in ("",)+LLVM_PUBLIC_REPOS:
+                          for llvm_rev in ("",LLVM_PUBLIC_REV):
+                              repo="("+(" ".join(x for x in (path,rev) if x))+")" if path or rev else ""
+                              if llvm_rev and llvm_rev!=rev:
+                                  repo+=" ("+(" ".join(x for x in (llvm_path,llvm_rev) if x))+")"
+                              allowed.add("clang version "+TOOL_PUBLIC_VERSIONS["clang"]+(" "+repo if repo else ""))
+              return allowed
+          def tool_version_line(role,data):
+              need(role in TOOL_PUBLIC_VERSIONS,"tool-version-role")
+              expected=TOOL_PUBLIC_VERSIONS[role]
+              first=data.splitlines()[0] if data.splitlines() else ""
+              if role=="cmake": allowed={"cmake version "+expected}
+              elif role=="ninja": allowed={expected}
+              elif role=="clang": allowed=clang_version_lines()
+              else:
+                  # LLD CMake extracts numeric-only LLD_VERSION from PACKAGE_VERSION;
+                  # Version.cpp emits the repository/revision clause only if both exist.
+                  allowed={"LLD "+expected}|{"LLD "+expected+" ("+p+" "+LLVM_PUBLIC_REV+")" for p in LLVM_PUBLIC_REPOS}
+              match=first in allowed
+              emit("contained-tool-version-check",role=role,expectedPublicVersion=expected,exactKnownGrammarMatch=match)
+              need(match,"tool-version-shape")
+              return expected
+          def required_tools(roots):
+              tools={}
+              for role,key,relative in TOOL_REQUIRED:
+                  p=premeta("tool-"+role,lambda key=key,relative=relative,role=role: executable(roots[key]/relative,roots[key],role))
+                  if role in ("cmake","ninja","clang","wasm-ld"): tools[role]=p
+              return tools
+          def version(argv,work,role,cpu,baseline):
+              need(roster()==baseline,"pre-tool-roster"); guard(); start=time.monotonic_ns()
+              def limits():
+                  resource.setrlimit(resource.RLIMIT_CPU,(2,2))
+                  resource.setrlimit(resource.RLIMIT_FSIZE,(CAP,CAP))
+                  resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+                  os.sched_setaffinity(0,{cpu})
+                  install_policy(True)
+              with tempfile.TemporaryFile(dir=work) as out,tempfile.TemporaryFile(dir=work) as err:
+                  p=None; fd=None; released=False; launch_returned=False
+                  try:
+                      OBS["metadataLaunchHUnknown"]=True
+                      p=subprocess.Popen(argv,stdin=subprocess.DEVNULL,stdout=out,stderr=err,cwd=work,
+                         env={"PATH":"/usr/local/bin:/usr/bin:/bin","LANG":"C.UTF-8","LC_ALL":"C.UTF-8","HOME":work,"TZ":"UTC"},
+                         close_fds=True,start_new_session=True,preexec_fn=limits)
+                      launch_returned=True; OBS["metadataStarts"]+=1; OBS["metadataLaunchHUnknown"]=False
+                      fd=os.pidfd_open(p.pid,0); po=select.poll(); po.register(fd,select.POLLIN)
+                      remain=max(0,(start+DEAD-time.monotonic_ns())//1000000)
+                      need(po.poll(remain)==[(fd,select.POLLIN)],"metadata-pidfd-ready")
+                      left=(start+DEAD-time.monotonic_ns())/1e9; need(left>0,"metadata-deadline")
+                      rc=p.wait(timeout=left); need(time.monotonic_ns()<=start+DEAD and rc==0,"metadata-rc-or-deadline")
+                      try: os.killpg(p.pid,0)
+                      except ProcessLookupError: pass
+                      else: raise Hold("metadata-group-not-empty")
+                      need(roster()==baseline,"post-tool-roster")
+                      released=True; OBS["metadataKnownReleases"]+=1
+                      need(os.fstat(out.fileno()).st_size<=CAP and os.fstat(err.fileno()).st_size==0,"metadata-output")
+                      out.seek(0); data=out.read(CAP+1); need(0<len(data)<=CAP,"metadata-output"); guard()
+                      need(time.monotonic_ns()<=start+DEAD,"metadata-final-deadline")
+                      emit("container-capability-tool-release",role=role,starts=1,rc=0,pidfdReady=True,directOwnedWait=True,
+                           groupEmpty=True,outputBytes=len(data),wallNs=time.monotonic_ns()-start,metadataChildHardAS=128*M)
+                      return data.decode("ascii","strict")
+                  finally:
+                      if p is not None and p.returncode is None:
+                          try:
+                              if os.getpgid(p.pid)==p.pid: os.killpg(p.pid,signal.SIGKILL)
+                          except ProcessLookupError: pass
+                          try: p.wait(timeout=3)
+                          except subprocess.TimeoutExpired: raise Hold("metadata-cleanup-unknown")
+                      if fd is not None: os.close(fd)
+                      if launch_returned and not released:
+                          known=False
+                          if p.returncode is not None:
+                              try:
+                                  os.killpg(p.pid,0)
+                              except ProcessLookupError:
+                                  try: known=roster()==baseline
+                                  except BaseException: pass
+                          if known: OBS["metadataKnownReleases"]+=1
+                          emit("container-capability-tool-H-release",role=role,starts=1,rc=p.returncode,
+                               directOwnedWait=p.returncode is not None,groupAndRosterKnownEmpty=known,noRetry=True)
+                          if role=="wasm-ld" and known and p.returncode==1:
+                              emit("contained-tool-H-diagnostic",role=role,diagnosticClass=wasm_ld_failure_class(err),rawDiagnosticEmitted=False)
+          def main():
+              need(sys.platform=="linux" and os.uname().machine=="x86_64","platform")
+              need(sys.version_info[:3]==(3,12,16),"python-version")
+              label=os.environ.get("CAP_PY_SOURCE")
+              need(label=="official-image-python" and Path(sys.executable).resolve()==Path("/usr/local/bin/python3.12"),"python-source")
+              resource.setrlimit(resource.RLIMIT_AS,(128*M,128*M))
+              privileges(); guard()
+              cpus=sorted(os.sched_getaffinity(0)); need(len(cpus)>=4,"cpu-affinity")
+              os.sched_setaffinity(0,{cpus[0]}); need(os.sched_getaffinity(0)=={cpus[0]},"monitor-affinity")
+              work=Path(os.environ["CAP_WORKSPACE"]).resolve(strict=True); tmp=Path(os.environ["CAP_TEMP"]).resolve(strict=True)
+              for p in (work,tmp): need(p.is_dir() and os.access(p,os.R_OK|os.W_OK|os.X_OK) and shutil.disk_usage(p).free>=8*G,"checkout-or-disk")
+              cert=ssl.get_default_verify_paths().cafile
+              need(cert is not None and os.path.isfile(cert) and os.access(cert,os.R_OK),"python-tls-trust-prerequisite")
+              emit("container-capability-controller",pythonTLSArchiveModulesAvailable=True,pythonVersion=list(sys.version_info[:3]),pythonSource=label,workspaceRWX=True,
+                   tempRWX=True,workspaceFree=shutil.disk_usage(work).free,tempFree=shutil.disk_usage(tmp).free,
+                   allowedCPUCount=len(cpus),monitorCPU=cpus[0],familyCPU=cpus[1],controllerHardAS=128*M)
+              git=Path("/usr/bin/git").is_file() and os.access("/usr/bin/git",os.X_OK)
+              curl=Path("/usr/bin/curl").is_file() and os.access("/usr/bin/curl",os.X_OK)
+              emit("container-capability-pre-acquisition",gitAvailable=git,curlAvailable=curl,hostAndJobGuardPassed=True)
+              need(git and curl,"official-image-tools-prerequisite")
+              global SDK
+              versions={}
+              with tempfile.TemporaryDirectory(dir=tmp) as td:
+                  root=Path(td).resolve(strict=True)
+                  roots=acquire(root); SDK=roots["sdk"]
+                  # Exact existing unprivileged x86_64 public policy, no privileged changes.
+                  socket_fd_count=no_socket_fds()
+                  filters_before=uint(next(l.split(":",1)[1].strip() for l in small("/proc/self/status").splitlines() if l.startswith("Seccomp_filters:")))
+                  install_policy(False)
+                  filters_after=uint(next(l.split(":",1)[1].strip() for l in small("/proc/self/status").splitlines() if l.startswith("Seccomp_filters:")))
+                  need(filters_after==filters_before+1,"network-policy-filter-count")
+                  need(no_socket_fds()<=32,"controller-fd-shape")
+                  OBS["networkPolicyInstalled"]=True
+                  emit("contained-tool-network-closed",seccompFiltersBefore=filters_before,seccompFiltersAfter=filters_after,networkDenied=True,retainedSocketFds=0,controllerFdCountBeforePolicy=socket_fd_count)
+                  tools=required_tools(roots)
+                  compiler,_=premeta("sdk-compiler-pin",lambda:pin(SDK/"bin/clang",M))
+                  tc,_=premeta("sdk-toolchain-pin",lambda:pin(SDK/"share/cmake/wasi-sdk-p1.cmake",65536))
+                  versionPin,vraw=premeta("sdk-version-file-pin",lambda:pin(SDK/"VERSION",4096))
+                  v=premeta("sdk-version-decode",lambda:vraw.decode("ascii","strict").splitlines())
+                  premeta("sdk-version-shape",lambda:check_sdk_version(vraw,v,compiler,tc,versionPin))
+                  premeta("sdk-projection",lambda:emit("container-capability-sdk",sdkVersion="34.0",llvmVersion=v[3].split()[1],compilerPin=list(compiler),
+                       publicTarCompilerAnchorMatch=compiler==C_PIN,toolchainPin=list(tc),publicP1ToolchainAnchorMatch=tc==T_PIN,
+                       versionFilePin=list(versionPin),gitAvailable=git,curlAvailable=curl,wholeInstalledSDKByteIdentity=False,
+                       requiredToolCount=len(TOOL_REQUIRED),llvmReadobjRequiredForCapability=False))
+                  need(compiler==C_PIN and tc==T_PIN,"sdk-public-selected-pin")
+                  baseline=roster()
+                  for role in ("cmake","ninja","clang","wasm-ld"):
+                      if role=="wasm-ld":
+                          need(executable(SDK/"bin/wasm-ld",SDK,role)==tools[role],"tool-wasm-ld-invocation")
+                          emit("contained-tool-invocation-check",role=role,lexicalDriverNameExact=True,relativeLinkTargetExact=True,canonicalTargetOwnedExecutable=True)
+                      data=version([tools[role],"--version"],td,role,cpus[1],baseline)
+                      versions[role]=tool_version_line(role,data)
+                  guard(); need(roster()==baseline,"final-roster")
+                  need(OBS["metadataStarts"]==OBS["metadataKnownReleases"]==4 and not OBS["metadataLaunchHUnknown"],"metadata-release-count")
+                  need(shutil.disk_usage(root).free>=4*G,"post-tool-metadata-disk")
+              guard()
+              emit("container-capability-result",status="GO-capability-and-exact-tool-metadata-only",toolVersions=versions,**OBS,
+                   gitAvailable=git,gitCheckoutPrerequisiteSatisfied=git,actualGitCheckoutStarts=0,actualArrowOrDependencySourceAcquisitionBytes=0,actualCmakeConfigureStarts=0,
+                   actualNativeCompileStarts=0,actualLinkStarts=0,actualGuestStarts=0,hardJobAggregateCgroupObserved=True,
+                   hostReserveObserved=True,familyMonitorStillRequired=True,wholeInstalledSDKByteIdentity=False)
+          try:
+              main()
+          except Hold as e:
+              emit("container-capability-result",status="H",code=str(e),noRetry=True,**OBS,actualArrowOrDependencySourceAcquisitionBytes=0,actualCmakeConfigureStarts=0,actualNativeCompileStarts=0)
+              sys.exit(2)
+          except BaseException:
+              emit("container-capability-result",status="H",code="unknown-capability-failure",noRetry=True,**OBS,actualArrowOrDependencySourceAcquisitionBytes=0,actualCmakeConfigureStarts=0,actualNativeCompileStarts=0)
+              sys.exit(2)
+          PYTHON
+          rc=$?
+          set -e
+          if ((rc==0)); then exit 0; fi
+          printf '{"stage":"container-capability-controller-exit","rc":%d,"noRetry":true}\n' "$rc"
+          if ((rc==2)); then exit 2; fi
+          hold controller-launch-or-exit
