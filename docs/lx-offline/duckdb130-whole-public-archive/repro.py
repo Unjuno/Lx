@@ -8,7 +8,7 @@ HERE=Path(__file__).resolve().parent
 BASE_V6=REPO/"docs/lx-offline/arrow-float16-public-repro/repro.py"
 BASE_V6_BLOB="76d558b1f5d85a8abccda009a203c9b10d82d0fb"
 BASE=HERE/"monitor-v5.py"
-BASE_BLOB="1a7670714f225012a354732921e0fff455878a30"
+BASE_BLOB="a4326f27d2dad334766ca9581f2cd5739adc69a5"
 INVENTORY=HERE/"owned-inventory-v5.py"
 INVENTORY_BLOB="f28b9b16199c10b2c0a1a0e1d92264634d11b4da"
 PR=REPO/"sites/l1/gpt-sites-runtime/recipes/duckdb"
@@ -21,7 +21,7 @@ PUBLIC_BLOBS={
  "target_candidate.py":"c778be3fc9839f56dfb539c5f813a140de622aa8",
 }
 DUCK_URL="https://files.pythonhosted.org/packages/source/d/duckdb/duckdb-1.3.0.tar.gz"
-ROOT="lx-duckdb130-whole-public-archive-v8"
+ROOT="lx-duckdb130-whole-public-archive-v9"
 M=1024**2; G=1024**3
 ARCHIVE_CAP=2*G; MODULE_CAP=256*M; TOTAL_CAP=6*G
 UNIT_CAP=32*M; LOG_CAP=M; PLAN_CAP=16*M
@@ -456,6 +456,46 @@ def start_clock():
 def stage_reservation(groupcap):
     need(groupcap in (UNIT_CAP,ARCHIVE_CAP+32*M,MODULE_CAP+32*M),"aggregate")
     return groupcap+2*LOG_CAP
+def bounded_exit_settlement(h):
+    x=h.get("exitSettlementObservation")
+    keys={"method","priorValidSamples","incompleteAttemptIndex","attemptStartOffsetNs","deadlineOffsetNs",
+          "pollStartOffsetNs","pollEndOffsetNs","pollTimeoutNs","pollAttempted","returnedWithinDeadline",
+          "eventShape","pollReturn","sameSelectedFdEvent","eventMask","errnoCode"}
+    if type(x) is not dict or set(x)!=keys or x["method"]!="ppoll-ns":return None
+    n=x["priorValidSamples"];a=x["incompleteAttemptIndex"]
+    if not (type(n) is int and 1<=n<=6000 and type(a) is int and a==n+1):return None
+    def number(v):return type(v) is int and 0<=v<2**63
+    def nullable(v):return v is None or number(v)
+    if not (number(x["attemptStartOffsetNs"]) and number(x["deadlineOffsetNs"]) and
+            all(nullable(x[k]) for k in ("pollStartOffsetNs","pollEndOffsetNs","pollTimeoutNs")) and
+            type(x["pollAttempted"]) is bool and type(x["sameSelectedFdEvent"]) is bool and
+            (x["returnedWithinDeadline"] is None or type(x["returnedWithinDeadline"]) is bool) and
+            (x["pollReturn"] is None or type(x["pollReturn"]) is int and x["pollReturn"] in (-1,0,1)) and
+            (x["eventMask"] is None or type(x["eventMask"]) is int and 0<=x["eventMask"]<=65535) and
+            (x["errnoCode"] is None or type(x["errnoCode"]) is int and x["errnoCode"] in (1,2,3,4,5,9,11,12,13,16,22,24,28,38,110))):return None
+    shape=x["eventShape"];st=x["pollStartOffsetNs"];en=x["pollEndOffsetNs"];tn=x["pollTimeoutNs"]
+    rc=x["pollReturn"];mask=x["eventMask"];same=x["sameSelectedFdEvent"]
+    if not x["pollAttempted"]:
+        if shape!="not-started" or any(x[k] is not None for k in ("pollEndOffsetNs","pollTimeoutNs","returnedWithinDeadline","pollReturn","eventMask","errnoCode")) or same:return None
+    else:
+        if st is None or tn is None or not 0<=tn<=100000000 or tn!=x["deadlineOffsetNs"]-st:return None
+        if shape=="not-returned":
+            if en is not None or any(x[k] is not None for k in ("returnedWithinDeadline","pollReturn","eventMask","errnoCode")) or same:return None
+        else:
+            if en is None or x["returnedWithinDeadline"] is not (st<=en<=x["deadlineOffsetNs"]):return None
+            if shape=="exact-pollin":
+                if not (rc==1 and same and mask==1 and x["errnoCode"] is None):return None
+            elif shape=="empty":
+                if not (rc==0 and not same and mask is None and x["errnoCode"] is None):return None
+            elif shape=="wrong-fd":
+                if not (rc==1 and not same and mask is None):return None
+            elif shape=="other-mask":
+                if not (rc==1 and same and mask is not None and mask!=1):return None
+            elif shape=="syscall-error":
+                if rc!=-1:return None
+            elif shape!="invalid-shape":return None
+    return {k:x[k] for k in sorted(keys)}
+
 def bounded_failure_rows(records,role,index):
     safe=[]
     for x in records:
@@ -484,6 +524,8 @@ def bounded_failure_rows(records,role,index):
                     "secondaryFailure","cleanupFailure","validSamples","sampleAttempts","waitObservations",
                     "directOwnedWaitKnown","pidfdReadyObserved","releaseRC","exitTransition") if k in x})
             safe[-1].update(bounded_h_numbers(x))
+            settlement=bounded_exit_settlement(x)
+            if settlement is not None:safe[-1]["exitSettlementObservation"]=settlement
     return safe
 def run_stage(root,argv,label,seconds,begin,groupcap,role=None,index=None):
     if role is not None:
@@ -1162,6 +1204,24 @@ def selftest():
     ok("peakRSS" not in bounded_h_numbers({**h,"peakRSS":"arbitrary"}))
     bad(lambda:public_role_path("/unselected/absolute.cpp"))
     bad(lambda:public_role_path("duckdb_build/../secret.cpp"))
+    # Only fixed selected-PIDFD settlement shape/timing can reach public H.
+    obs={"method":"ppoll-ns","priorValidSamples":95,"incompleteAttemptIndex":96,
+         "attemptStartOffsetNs":100,"deadlineOffsetNs":1000000,"pollStartOffsetNs":250000,
+         "pollEndOffsetNs":1000000,"pollTimeoutNs":750000,"pollAttempted":True,
+         "returnedWithinDeadline":True,"eventShape":"empty","pollReturn":0,
+         "sameSelectedFdEvent":False,"eventMask":None,"errnoCode":None}
+    o={"exitSettlementObservation":obs}
+    ok(bounded_exit_settlement(o)==obs)
+    ok(bounded_failure_rows([{"status":"HOLD","stage":"native",**o}],None,None)[0]["exitSettlementObservation"]==obs)
+    for invalid in ({**obs,"raw":"private-synthetic"}, {**obs,"eventShape":"raw-synthetic"},
+         {**obs,"priorValidSamples":0}, {**obs,"pollTimeoutNs":750001},
+         {**obs,"returnedWithinDeadline":False}, {**obs,"eventMask":1},
+         {**obs,"pollReturn":1}, {**obs,"errnoCode":999}, {**obs,"sameSelectedFdEvent":True}):
+        ok(bounded_exit_settlement({"exitSettlementObservation":invalid}) is None)
+    late={**obs,"pollEndOffsetNs":1000001,"returnedWithinDeadline":False}
+    ok(bounded_exit_settlement({"exitSettlementObservation":late})==late)
+    err={**obs,"eventShape":"syscall-error","pollReturn":-1,"errnoCode":4}
+    ok(bounded_exit_settlement({"exitSettlementObservation":err})==err)
     # Exact supervisory control path with synthetic Popen only. The active
     # generated tree can grow; a changed immutable group must stop and release
     # the artificial controller without claiming its descendant release.

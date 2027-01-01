@@ -71,20 +71,21 @@ class InitialZombie(Hold):
 # Fixed public diagnostic vocabulary only. Never serialize exception text,
 # traceback, filename, args of foreign exceptions, stderr, or argv.
 PHASES=frozenset(["entry","unknown","prepare-entry","probe-entry","compile-entry","prove-entry","probe-preflight","native-preflight","child-preflight","child-marker","compiler-anchor-preflight","compiler-anchor-prestart","exit-anchor-rejoin","exit-settlement-window","exit-pidfd-settle","child-spawn","parent-hard-limit","pidfd-open","pidfd-poll-register","initial-child-identity","monitor-live","sample-initial-identity","sample-fdinfo-affinity","sample-zombie-fdinfo-affinity","sample-executable","sample-process-executable","sample-compiler-executable","sample-status","sample-statm","sample-prlimit","sample-guard","sample-output-cap","sample-second-identity","sample-acquisition","sample-exit-readiness","sample-commit","absolute-wait","exit-gap-wall","child-wait","post-guard","post-output-cap","post-validation","release-wait","release-pidfd","release-close","release-verify","release-control-save","metadata-expansion","metadata-control-save","native-output-check","native-control-save"])
-SAFE_HOLD_CODES=frozenset(["exit-transition-final-stop","exit-transition-owned-wait","test-exit-transition-final-order","compiler-anchor-identity","compiler-anchor-changed","exit-transition-ineligible","exit-transition-context","exit-transition-deadline","exit-transition-not-ready","exit-transition-pidfd","test-exit-transition","test-exit-transition-negative","absolute-wait-bound","acquisition-disk","actor-outer-timeout","actor-wall","actual-code-body","actual-code-extent","archive-absolute-link","archive-expanded-cap","archive-filter","archive-kind-or-duplicate","archive-length","archive-link","archive-link-target","archive-member-cap","archive-parent","archive-path","archive-pin","archive-root","bounded-read","cc1-no-plugin","cc1-operand","cgroup-membership","cgroup-memory-floor","cgroup-path","child-ancestry","child-release-unknown","child-wall","cli","cli-stage","controlled-root","defined-code","dependency-count","dependency-outside-public-archives","dependency-path","dependency-pin","dependency-source","dependency-syntax","dependency-target","disk-floor","download-time","expansion-quote","expansion-size","file-change","file-limit","fresh-log","fresh-root","import-kind","linking-bounds","linking-version","linux-policy","live-decline","manifest-shape","memory-dynamic","memory-fields","memory-floor","metadata-fresh","metadata-produced-native","metadata-rejoin","metadata-start-count","missing-output","monitor-affinity","monitor-affinity-live","monitor-deadline","monitor-gap","native-fresh","native-start-count","negative-test-accepted","no-sample-or-exit-gap","official-role","one-cc1-object","one-expansion","one-start","output-file","output-file-count","output-name","output-total","parent-death-policy","parent-hard-limit","pidfd-affinity","policy-architecture","policy-readback","poll-clock","post-decline","process-executable","process-file-cap","inventory-wrapper-required","inventory-root","inventory-directory","inventory-name","inventory-entry","inventory-unknown-disappearance","inventory-fixed-change","inventory-unstable","inventory-cap","inventory-deadline","inventory-type","inventory-close","process-identity","process-identity-mismatch","process-identity-zombie","test-zombie-transition","process-memory","process-policy","public-compiler","public-recipe-blob","public-recipe-shape","public-url","read-change","regular-file-limit","runner-cpu","sample-acquisition","sample-row-cap","selected-child-nonzero","strong-code-wire","symbol-flags-rejoin","symbol-kind","test-child-wall","test-count","test-disk","test-one-expansion","test-output-cap","test-schedule","test-strong","test-typed","test-typed-disk","test-diagnostic-classes","test-original-sticky","test-diagnostic-bound","test-safe-hold","typed-affinity","typed-decline","typed-decline-final","typed-resource","typed-resource-final","unexpected-bounded-stage-failure","unique-strong-before-filter"])
+SAFE_HOLD_CODES=frozenset(["exit-ppoll-abi","exit-ppoll-syscall","test-precise-pidfd-poll","exit-transition-final-stop","exit-transition-owned-wait","test-exit-transition-final-order","compiler-anchor-identity","compiler-anchor-changed","exit-transition-ineligible","exit-transition-context","exit-transition-deadline","exit-transition-not-ready","exit-transition-pidfd","test-exit-transition","test-exit-transition-negative","absolute-wait-bound","acquisition-disk","actor-outer-timeout","actor-wall","actual-code-body","actual-code-extent","archive-absolute-link","archive-expanded-cap","archive-filter","archive-kind-or-duplicate","archive-length","archive-link","archive-link-target","archive-member-cap","archive-parent","archive-path","archive-pin","archive-root","bounded-read","cc1-no-plugin","cc1-operand","cgroup-membership","cgroup-memory-floor","cgroup-path","child-ancestry","child-release-unknown","child-wall","cli","cli-stage","controlled-root","defined-code","dependency-count","dependency-outside-public-archives","dependency-path","dependency-pin","dependency-source","dependency-syntax","dependency-target","disk-floor","download-time","expansion-quote","expansion-size","file-change","file-limit","fresh-log","fresh-root","import-kind","linking-bounds","linking-version","linux-policy","live-decline","manifest-shape","memory-dynamic","memory-fields","memory-floor","metadata-fresh","metadata-produced-native","metadata-rejoin","metadata-start-count","missing-output","monitor-affinity","monitor-affinity-live","monitor-deadline","monitor-gap","native-fresh","native-start-count","negative-test-accepted","no-sample-or-exit-gap","official-role","one-cc1-object","one-expansion","one-start","output-file","output-file-count","output-name","output-total","parent-death-policy","parent-hard-limit","pidfd-affinity","policy-architecture","policy-readback","poll-clock","post-decline","process-executable","process-file-cap","inventory-wrapper-required","inventory-root","inventory-directory","inventory-name","inventory-entry","inventory-unknown-disappearance","inventory-fixed-change","inventory-unstable","inventory-cap","inventory-deadline","inventory-type","inventory-close","process-identity","process-identity-mismatch","process-identity-zombie","test-zombie-transition","process-memory","process-policy","public-compiler","public-recipe-blob","public-recipe-shape","public-url","read-change","regular-file-limit","runner-cpu","sample-acquisition","sample-row-cap","selected-child-nonzero","strong-code-wire","symbol-flags-rejoin","symbol-kind","test-child-wall","test-count","test-disk","test-one-expansion","test-output-cap","test-schedule","test-strong","test-typed","test-typed-disk","test-diagnostic-classes","test-original-sticky","test-diagnostic-bound","test-safe-hold","typed-affinity","typed-decline","typed-decline-final","typed-resource","typed-resource-final","unexpected-bounded-stage-failure","unique-strong-before-filter"])
 SAFE_ERRNO=frozenset((1,2,3,4,5,9,11,12,13,16,22,24,28,38,110))
 CURRENT_PHASE="entry"
 ORIGINAL_FAILURE=None
 SECONDARY_FAILURE=None
 LAST_CHILD_SUMMARY=None
+EXIT_SETTLEMENT_OBSERVATION=None
 
 def set_phase(name):
     global CURRENT_PHASE
     CURRENT_PHASE=name if name in PHASES else "unknown"
 
 def reset_child_diagnostics():
-    global ORIGINAL_FAILURE,SECONDARY_FAILURE,LAST_CHILD_SUMMARY
-    ORIGINAL_FAILURE=SECONDARY_FAILURE=LAST_CHILD_SUMMARY=None
+    global ORIGINAL_FAILURE,SECONDARY_FAILURE,LAST_CHILD_SUMMARY,EXIT_SETTLEMENT_OBSERVATION
+    ORIGINAL_FAILURE=SECONDARY_FAILURE=LAST_CHILD_SUMMARY=EXIT_SETTLEMENT_OBSERVATION=None
     set_phase("child-preflight")
 
 def safe_hold_code(e):
@@ -558,34 +559,96 @@ def exit_transition_deadline(begin,last,completed,attempt,due,interval,valid,att
          due==min(next_tick(begin,completed),begin+120*10**9),"exit-transition-context")
     return min(due+interval,last+MAX_GAP,attempt+MAX_GAP,begin+120*10**9)
 
+def prepare_pidfd_ppoll(fd):
+    # Same one already selected PIDFD, one Linux x86_64 ppoll. Prepare the
+    # ABI/objects before observing the remaining absolute settlement window.
+    need(type(fd) is int and 0<=fd<=2147483647 and os.uname().machine=="x86_64" and
+         ctypes.sizeof(ctypes.c_int)==4 and ctypes.sizeof(ctypes.c_short)==2 and
+         ctypes.sizeof(ctypes.c_long)==8 and ctypes.sizeof(ctypes.c_ulong)==8,"exit-ppoll-abi")
+    class PollFD(ctypes.Structure):
+        _fields_=[("fd",ctypes.c_int),("events",ctypes.c_short),("revents",ctypes.c_short)]
+    class TimeSpec(ctypes.Structure):
+        _fields_=[("tv_sec",ctypes.c_long),("tv_nsec",ctypes.c_long)]
+    need(ctypes.sizeof(PollFD)==8 and PollFD.fd.offset==0 and PollFD.events.offset==4 and
+         PollFD.revents.offset==6 and ctypes.sizeof(TimeSpec)==16 and
+         TimeSpec.tv_sec.offset==0 and TimeSpec.tv_nsec.offset==8,"exit-ppoll-abi")
+    libc=ctypes.CDLL(None,use_errno=True)
+    try:fn=libc.ppoll
+    except AttributeError:raise Hold("exit-ppoll-abi")
+    fn.argtypes=[ctypes.POINTER(PollFD),ctypes.c_ulong,ctypes.POINTER(TimeSpec),ctypes.c_void_p]
+    fn.restype=ctypes.c_int
+    watched=PollFD(fd,select.POLLIN,0);timeout=TimeSpec(0,0);used=False
+    def invoke(ns):
+        nonlocal used
+        need(not used and type(ns) is int and 0<=ns<=MAX_GAP,"exit-transition-deadline")
+        used=True
+        timeout.tv_sec,timeout.tv_nsec=divmod(ns,1000000000)
+        ctypes.set_errno(0)
+        rc=fn(ctypes.byref(watched),1,ctypes.byref(timeout),None)
+        err=ctypes.get_errno() if rc<0 else None
+        events=[(int(watched.fd),int(watched.revents))] if rc==1 or watched.revents else []
+        return rc,events,err
+    return invoke
+
+def settlement_event_record(fd,rc,events,err):
+    # Never emit the actual descriptor or an arbitrary exception/path.
+    mask=None
+    same=False
+    one=(type(events) is list and len(events)==1 and type(events[0]) is tuple and
+         len(events[0])==2 and type(events[0][0]) is int and type(events[0][1]) is int)
+    if one:
+        same=events[0][0]==fd
+        if same and 0<=events[0][1]<=65535:mask=events[0][1]
+    if type(rc) is not int:shape="invalid-shape"
+    elif rc==-1:shape="syscall-error"
+    elif rc==0 and type(events) is list and not events:shape="empty"
+    elif rc==1 and one and same and mask==select.POLLIN:shape="exact-pollin"
+    elif rc==1 and one and not same:shape="wrong-fd"
+    elif rc==1 and one and same and mask is not None:shape="other-mask"
+    else:shape="invalid-shape"
+    return {"eventShape":shape,"pollReturn":rc if type(rc) is int and rc in (-1,0,1) else None,
+            "sameSelectedFdEvent":same,"eventMask":mask,
+            "errnoCode":err if type(err) is int and err in SAFE_ERRNO else None}
+
 def settle_exit_transition(root,poller,fd,anchor,origin,error,valid,attempts,
                            begin,last,completed,attempt,due,interval):
-    # Both narrow methods have completed exact identity/fdinfo/affinity.
-    # The old selected process-exe ENOENT or newly exact initial literal Z
-    # may settle here; a live mismatch or parser/read failure never qualifies.
+    global EXIT_SETTLEMENT_OBSERVATION
+    # Same two narrow eligible origins and exact original absolute deadline.
     need(exit_transition_eligible(origin,error),"exit-transition-ineligible")
     need(type(fd) is int and fd>=0,"exit-transition-pidfd")
     set_phase("exit-settlement-window")
     deadline=exit_transition_deadline(begin,last,completed,attempt,due,interval,valid,attempts)
     set_phase("exit-anchor-rejoin")
     need(compiler_anchor(root)==anchor,"compiler-anchor-changed")
-    # One wait on the same registered PIDFD. Floor timeout rather than extending
-    # the scheduled window; no re-observation or retry if the event is absent.
     set_phase("exit-pidfd-settle")
-    start=time.monotonic_ns()
+    obs={"method":"ppoll-ns","priorValidSamples":valid,"incompleteAttemptIndex":attempts,
+         "attemptStartOffsetNs":attempt-begin,"deadlineOffsetNs":deadline-begin,
+         "pollStartOffsetNs":None,"pollEndOffsetNs":None,"pollTimeoutNs":None,
+         "pollAttempted":False,"returnedWithinDeadline":None,"eventShape":"not-started",
+         "pollReturn":None,"sameSelectedFdEvent":False,"eventMask":None,"errnoCode":None}
+    EXIT_SETTLEMENT_OBSERVATION=obs
+    invoke=prepare_pidfd_ppoll(fd)
+    start=time.monotonic_ns();obs["pollStartOffsetNs"]=start-begin
     need(attempt<=start<=deadline,"exit-transition-deadline")
-    timeout_ms=(deadline-start)//1000000
-    events=poller.poll(timeout_ms)
-    end=time.monotonic_ns()
-    need(start<=end<=deadline,"exit-transition-deadline")
-    need(events==[(fd,select.POLLIN)],"exit-transition-not-ready")
+    timeout_ns=deadline-start
+    obs["pollTimeoutNs"]=timeout_ns;obs["pollAttempted"]=True;obs["eventShape"]="not-returned"
+    # Exactly one call, remaining nanoseconds (not integer-ms floor), no
+    # retry on EINTR/empty/other status, no additional or extended deadline.
+    rc,events,err=invoke(timeout_ns)
+    end=time.monotonic_ns();obs["pollEndOffsetNs"]=end-begin
+    obs["returnedWithinDeadline"]=start<=end<=deadline
+    obs.update(settlement_event_record(fd,rc,events,err))
+    need(obs["returnedWithinDeadline"],"exit-transition-deadline")
+    need(rc!=-1,"exit-ppoll-syscall")
+    need(type(rc) is int and rc==1 and err is None and obs["eventShape"]=="exact-pollin" and
+         events==[(fd,select.POLLIN)],"exit-transition-not-ready")
     result={"trigger":diagnostic(error,origin),"priorValidSamples":valid,
             "incompleteAttemptIndex":attempts,"incompleteAttemptNotCounted":True,
             "lastValidStartOffsetNs":last-begin,"lastValidCompletionOffsetNs":completed-begin,
             "scheduledDueOffsetNs":due-begin,"sameScheduledIntervalNs":interval,
             "attemptStartOffsetNs":attempt-begin,"deadlineOffsetNs":deadline-begin,
             "readyObservedOffsetNs":end-begin,"settlementWaitNs":end-start,
-            "pollTimeoutMs":timeout_ms,"sameSelectedPidfd":True,
+            "pollTimeoutNs":timeout_ns,"pollMethod":"ppoll-ns","sameSelectedPidfd":True,
             "eventMask":select.POLLIN,"compilerAnchorRejoined":True}
     if type(error) is InitialZombie:
         result["terminalIdentityObservation"]={"state":"Z","exactFullIdentityRejoined":True,
@@ -781,6 +844,7 @@ def run_once(root, argv, label, anchor):
                       "cleanupFailure":cleanup_failure,
                       "validSamples":samples,"sampleAttempts":sample_attempts,
                       "waitObservations":wait_observations,"exitTransition":exit_transition,
+                      "exitSettlementObservation":EXIT_SETTLEMENT_OBSERVATION,
                       "initialAvailable":available,
                       "peakRSS":peakrss if samples else None,"peakVSZ":peakvs if samples else None,
                       "minObservedAvailableIncludingInitial":minglobal,"postAvailable":post,
@@ -1052,8 +1116,8 @@ def fixture(flags=4, duplicate=None, wire=0x7d, body=b"\x00\x43\x00\x00\x00\x00\
             section(0,nm("linking")+b"\x02\x08"+u(len(sym))+sym))
 
 def test_exit_transition():
-    global compiler_anchor
-    old_anchor=compiler_anchor
+    global compiler_anchor,prepare_pidfd_ppoll
+    old_anchor=compiler_anchor;old_prepare=prepare_pidfd_ppoll
     old_clock=time.monotonic_ns
     root=Path("/public-fixture/lx-arrow-float16-public-repro-v6")
     anchor=(Path("/public-fixture/clang-23"),(1,2,3,4,5,6,7,8,9))
@@ -1073,7 +1137,7 @@ def test_exit_transition():
               valid=184, attempts=185, b=begin, l=last, c=completed,
               a=attempt, d=due, i=interval, use_fd=fd, unavailable=False, calls=None):
         nonlocal positive,negative
-        global compiler_anchor
+        global compiler_anchor,prepare_pidfd_ppoll
         p=FakePoll([(fd,select.POLLIN)] if events is None else events)
         clock=iter((a+100000,a+200000) if times is None else times)
         time.monotonic_ns=lambda:next(clock)
@@ -1081,6 +1145,12 @@ def test_exit_transition():
             if unavailable: raise FileNotFoundError(2,"synthetic-not-publishable")
             return anchor if expected is None else expected
         compiler_anchor=fake_anchor
+        def fake_prepare(selected):
+            need(selected==use_fd,"test-exit-transition")
+            def invoke(ns):
+                events=p.poll(ns);return len(events),events,None
+            return invoke
+        prepare_pidfd_ppoll=fake_prepare
         try:
             result=settle_exit_transition(root,p,use_fd,anchor,phase,error,valid,attempts,b,l,c,a,d,i)
         except (Hold,FileNotFoundError):
@@ -1161,15 +1231,15 @@ def test_exit_transition():
             blocked.append("owned-wait")
         need(not blocked,"test-exit-transition-final-order")
     finally:
-        compiler_anchor=old_anchor
+        compiler_anchor=old_anchor;prepare_pidfd_ppoll=old_prepare
         time.monotonic_ns=old_clock
     return positive,negative
 
 def test_initial_zombie_transition():
     # Actual monitor functions with synthetic process/PIDFD/stat inputs only.
     # V3's literal subpredicate remains unobserved; this is a distinct method.
-    global proc_identity,compiler_anchor
-    old_identity=proc_identity;old_anchor=compiler_anchor
+    global proc_identity,compiler_anchor,prepare_pidfd_ppoll
+    old_identity=proc_identity;old_anchor=compiler_anchor;old_prepare=prepare_pidfd_ppoll
     old_clock=time.monotonic_ns;old_affinity=os.sched_getaffinity
     old_read=Path.read_text;old_resolve=Path.resolve
     pid=123;fd=11;cpu=2;identity=(987654,100,pid,pid)
@@ -1231,17 +1301,23 @@ def test_initial_zombie_transition():
     def settle(expect,error,*,phase="sample-initial-identity",valid=373,attempts=374,
                events=None,times=None,expected_anchor=anchor,d=due,i=interval,actual_fd=fd):
         nonlocal positive,negative
-        global compiler_anchor
+        global compiler_anchor,prepare_pidfd_ppoll
         poll=FakePoll([(fd,select.POLLIN)] if events is None else events)
         deadline=min(d+i,last+MAX_GAP,attempt+MAX_GAP,begin+120*10**9)
         clock=iter((attempt,deadline) if times is None else times)
         time.monotonic_ns=lambda:next(clock)
         compiler_anchor=lambda rp:expected_anchor
+        def fake_prepare(selected):
+            need(selected==actual_fd,"test-zombie-transition")
+            def invoke(ns):
+                events=poll.poll(ns);return len(events),events,None
+            return invoke
+        prepare_pidfd_ppoll=fake_prepare
         try:r=settle_exit_transition(root,poll,actual_fd,anchor,phase,error,valid,attempts,
                                     begin,last,completed,attempt,d,i)
         except (Hold,FileNotFoundError):
             need(not expect,"test-zombie-transition");negative+=1;return
-        need(expect and poll.calls==[(deadline-attempt)//1000000] and
+        need(expect and poll.calls==[deadline-attempt] and
              r["terminalIdentityObservation"]=={"state":"Z","exactFullIdentityRejoined":True,
                   "samePidfdPidRejoined":True,"sameChildAffinityRejoined":True} and
              r["priorValidSamples"]==373 and r["incompleteAttemptIndex"]==374 and
@@ -1291,10 +1367,88 @@ def test_initial_zombie_transition():
         settle(False,z,actual_fd=-1)
         need(positive==3 and negative==32,"test-zombie-transition")
     finally:
-        proc_identity=old_identity;compiler_anchor=old_anchor
+        proc_identity=old_identity;compiler_anchor=old_anchor;prepare_pidfd_ppoll=old_prepare
         time.monotonic_ns=old_clock;os.sched_getaffinity=old_affinity
         Path.read_text=old_read;Path.resolve=old_resolve
     return positive,negative
+
+def test_precise_pidfd_poll():
+    # Exact ABI call with a fabricated libc function, never real pidfd/process.
+    global compiler_anchor,prepare_pidfd_ppoll
+    from unittest.mock import patch
+    from types import SimpleNamespace
+    positives=negative=0
+    def ok(test):
+        nonlocal positives
+        need(test,"test-precise-pidfd-poll");positives+=1
+    def bad(fn,code):
+        nonlocal negative
+        try:fn()
+        except Hold as e:need(e.args==(code,),"test-precise-pidfd-poll");negative+=1
+        else:raise Hold("test-precise-pidfd-poll")
+    fd=11;calls=[]
+    class FakeLibcPPoll:
+        def __init__(self,mode="threshold"):self.mode=mode
+        def __call__(self,watched,count,timespec,mask):
+            p=watched._obj;t=timespec._obj
+            ns=int(t.tv_sec)*1000000000+int(t.tv_nsec)
+            calls.append((int(p.fd),int(p.events),count,ns,mask is None))
+            if self.mode=="error":ctypes.set_errno(4);return -1
+            if self.mode=="empty" or ns<500000:return 0
+            p.revents=select.POLLIN if self.mode=="threshold" else select.POLLIN|select.POLLHUP
+            return 1
+    with patch("ctypes.CDLL",return_value=SimpleNamespace(ppoll=FakeLibcPPoll())):
+        invoke=prepare_pidfd_ppoll(fd)
+        rc,ev,err=invoke(750000)
+        # Old floor to 0ms cannot observe a synthetic event at +500us.
+        ok(750000//1000000==0 and 0<500000<=750000 and rc==1 and ev==[(fd,select.POLLIN)] and err is None)
+        ok(calls==[(fd,select.POLLIN,1,750000,True)])
+        bad(lambda:invoke(750000),"exit-transition-deadline")
+        ok(len(calls)==1)
+    for mode,shape in (("empty","empty"),("other","other-mask"),("error","syscall-error")):
+        with patch("ctypes.CDLL",return_value=SimpleNamespace(ppoll=FakeLibcPPoll(mode))):
+            rc,ev,err=prepare_pidfd_ppoll(fd)(750000)
+        rr=settlement_event_record(fd,rc,ev,err)
+        ok(rr["eventShape"]==shape and rr["errnoCode"]==(4 if mode=="error" else None))
+    ok(settlement_event_record(fd,1,[(fd+1,select.POLLIN)],None)["eventShape"]=="wrong-fd")
+    ok(settlement_event_record(fd,2,[(fd,select.POLLIN),(fd+1,select.POLLIN)],None)["eventShape"]=="invalid-shape")
+    bad(lambda:prepare_pidfd_ppoll(-1),"exit-ppoll-abi")
+    with patch("ctypes.CDLL",return_value=SimpleNamespace()):
+        bad(lambda:prepare_pidfd_ppoll(fd),"exit-ppoll-abi")
+    # Exact V8 95/96 count shape with synthetic clocks, same original D.
+    old_anchor=compiler_anchor;old_prepare=prepare_pidfd_ppoll;old_clock=time.monotonic_ns
+    begin=0;last=100000000;completed=100500000;due=next_tick(begin,completed);attempt=due+100000
+    deadline=exit_transition_deadline(begin,last,completed,attempt,due,FAST,95,96)
+    start=deadline-750000;root=Path("/public-fixture");anchor=(root/"clang",(1,2,3,4,5,6,7,8,9))
+    error=FileNotFoundError(2,"synthetic-not-publishable")
+    selected=[]
+    def test_settle(result,end):
+        nonlocal selected
+        global compiler_anchor,prepare_pidfd_ppoll
+        selected=[];clock=iter((start,end));time.monotonic_ns=lambda:next(clock)
+        compiler_anchor=lambda r:anchor
+        def fake_prepare(selected_fd):
+            need(selected_fd==fd,"test-precise-pidfd-poll")
+            def call(ns):selected.append(ns);return result
+            return call
+        prepare_pidfd_ppoll=fake_prepare
+        return settle_exit_transition(root,None,fd,anchor,"sample-process-executable",error,95,96,
+                           begin,last,completed,attempt,due,FAST)
+    try:
+        rr=test_settle((1,[(fd,select.POLLIN)],None),start+500000)
+        ok(selected==[750000] and rr["pollTimeoutNs"]==750000 and rr["deadlineOffsetNs"]==deadline and rr["incompleteAttemptNotCounted"])
+        ok(EXIT_SETTLEMENT_OBSERVATION["eventShape"]=="exact-pollin" and EXIT_SETTLEMENT_OBSERVATION["returnedWithinDeadline"])
+        bad(lambda:test_settle((0,[],None),deadline),"exit-transition-not-ready")
+        ok(selected==[750000] and EXIT_SETTLEMENT_OBSERVATION["eventShape"]=="empty" and EXIT_SETTLEMENT_OBSERVATION["pollTimeoutNs"]==750000)
+        bad(lambda:test_settle((-1,[],4),start+250000),"exit-ppoll-syscall")
+        ok(selected==[750000] and EXIT_SETTLEMENT_OBSERVATION["eventShape"]=="syscall-error" and EXIT_SETTLEMENT_OBSERVATION["errnoCode"]==4)
+        bad(lambda:test_settle((1,[(fd,select.POLLIN)],None),deadline+1),"exit-transition-deadline")
+        ok(selected==[750000] and EXIT_SETTLEMENT_OBSERVATION["returnedWithinDeadline"] is False)
+        bad(lambda:test_settle((1,[(fd,select.POLLIN|select.POLLHUP)],None),start+500000),"exit-transition-not-ready")
+        bad(lambda:test_settle((1,[(fd,select.POLLIN)],4),start+500000),"exit-transition-not-ready")
+    finally:
+        compiler_anchor=old_anchor;prepare_pidfd_ppoll=old_prepare;time.monotonic_ns=old_clock
+    return positives,negative
 
 def selftest():
     public_inputs()
@@ -1380,11 +1534,13 @@ def selftest():
          safe_hold_code(Hold("child-wall"))=="child-wall","test-safe-hold")
     reset_child_diagnostics()
     exit_positive,exit_negative=test_exit_transition()
+    precise_positive,precise_negative=test_precise_pidfd_poll()
     zombie_positive,zombie_negative=test_initial_zombie_transition()
     reset_child_diagnostics()
     print(json.dumps({"stage":"source-only-selftest","syntheticNegative":negatives,
                       "syntheticDistinctFailureLabels":3,
                       "syntheticExitTransitionPositive":exit_positive,
+                      "syntheticPrecisePidfdPollPositive":precise_positive,"syntheticPrecisePidfdPollNegative":precise_negative,
                       "syntheticExitTransitionNegative":exit_negative,
                       "syntheticInitialZombiePositive":zombie_positive,
                       "syntheticInitialZombieNegative":zombie_negative,

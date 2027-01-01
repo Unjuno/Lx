@@ -134,6 +134,22 @@ compiler, resource, timeout, output, PIDFD, archive or strict-link behavior is
 changed. The earlier actual V6 failure and 65-unit V4 measurement are not
 reclassified by this source test correction.
 
+V8 accepted 68 native units, with all prior 65 object/dependency pins identical
+and one measured bounded role inventory re-enumeration. Unit 68 stopped on
+selected process-executable ENOENT and same-deadline PIDFD settlement not
+ready; later cleanup owned wait was RC0, but no original readiness, first
+owned wait or postguard was proven. The prior event shape and remaining
+window were not captured. V9 tests a distinct precision-only hypothesis:
+prepare the Linux x86_64 ppoll ABI before the settlement timing observation,
+and make one nanosecond-resolution wait on the same selected PIDFD within
+exactly the original absolute deadline, not a longer grace. Empty, other
+mask/FD, syscall error, late readiness, late stop or late first owned wait
+still HOLD; incomplete attempts receive no sample credit. Fixed bounded
+settlement event shape/timing may now survive a failed attempt. This source
+change does not prove the V8 cause (including the former integer-ms floor),
+and does not change compiler arguments, role/aggregate limits, memory reserve,
+ordinary sampling cadence, child wall, postguard or cleanup requirements.
+
 The deterministic regular archive has a distinct 2 GiB output cap and a single guarded archive
 actor, with unique object basenames and exact member-byte/index verification.
 The archive and link actors keep their separately scoped resource profiles:
