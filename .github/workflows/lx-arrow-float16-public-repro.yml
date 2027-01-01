@@ -1,0 +1,38 @@
+name: LX Arrow Float16 public reconstruction
+on:
+  push:
+    branches: [lx/float16-public-repro-v4]
+    paths:
+      - '.github/workflows/lx-arrow-float16-public-repro.yml'
+      - 'docs/lx-offline/arrow-float16-public-repro/**'
+permissions:
+  contents: read
+concurrency:
+  group: lx-arrow-float16-public-repro-v4
+  cancel-in-progress: false
+jobs:
+  public-reconstruction:
+    if: github.repository == 'Unjuno/Lx' && github.ref == 'refs/heads/lx/float16-public-repro-v4' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Check out the selected public revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Validate and reconstruct one public object
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          script=docs/lx-offline/arrow-float16-public-repro/repro.py
+          root="$RUNNER_TEMP/lx-arrow-float16-public-repro-v4"
+          test ! -e "$root"
+          clean=(env -i PATH=/usr/bin:/bin LANG=C LC_ALL=C TZ=UTC HOME="$RUNNER_TEMP")
+          "${clean[@]}" python3 -IB "$script" selftest
+          "${clean[@]}" python3 -IB "$script" prepare "$root"
+          "${clean[@]}" timeout --foreground --kill-after=5s 150s python3 -IB "$script" probe "$root"
+          "${clean[@]}" timeout --foreground --kill-after=5s 150s python3 -IB "$script" compile "$root"
+          "${clean[@]}" timeout --foreground --kill-after=3s 30s python3 -IB "$script" prove "$root"
