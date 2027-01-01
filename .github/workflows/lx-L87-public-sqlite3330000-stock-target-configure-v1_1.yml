@@ -1,0 +1,639 @@
+name: LX L87 public SQLite 3.33.0 stock target configure only
+on:
+  push:
+    branches: [lx/L87-public-sqlite3330000-stock-target-configure-v1_1]
+permissions: {}
+concurrency:
+  group: lx-L87-public-sqlite3330000-stock-target-configure-v1_1
+  cancel-in-progress: false
+jobs:
+  stock-sqlite-configure:
+    if: ${{ github.repository == 'Unjuno/Lx' && github.event_name == 'push' && github.ref == 'refs/heads/lx/L87-public-sqlite3330000-stock-target-configure-v1_1' && github.event.created == true && github.run_attempt == '1' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    container:
+      image: docker.io/library/python@sha256:b22e52bebdec5808415a214c52d9d46018095cdd48f998fb547ff481e5c8bbba
+      options: --memory=2147483648 --memory-swap=2147483648 --pids-limit=16 --cpus=1 --user=1001:1001 --cap-drop=ALL --security-opt=no-new-privileges=true
+    steps:
+      - name: Acquire exact two public sources and one stock target configure family
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          [[ ${GITHUB_REPOSITORY:-} == Unjuno/Lx && ${GITHUB_REF:-} == refs/heads/lx/L87-public-sqlite3330000-stock-target-configure-v1_1 && ${GITHUB_EVENT_NAME:-} == push && ${GITHUB_RUN_ATTEMPT:-} == 1 ]]
+          env -i PATH=/usr/local/bin:/usr/bin:/bin LANG=C LC_ALL=C TZ=UTC HOME=/tmp /usr/bin/timeout --signal=TERM --kill-after=5s 600s /usr/local/bin/python3.12 -IB - <<'PYCODE'
+          import ctypes,hashlib,json,os,posixpath,re,resource,select,shlex,shutil,signal,stat,sys,tarfile,time,types,urllib.request,urllib.parse
+          from pathlib import Path,PurePosixPath
+          FAMILY_TEXT=(
+            '"""Shared exact fixed-profile public CMake process-family guard; source only.\nAdapter must pin executable/argv/sources and provide the actual V5 hard job guard.\nNo source acquisition, CMake setup, library build, link, or guest in this module.\n"""\nimport ctypes, errno, os, re, resource, select, signal, stat, subprocess, time\nfrom pathlib import Path\nM=1024*1024\nG=1024*M\nPARENT=128*M\nCHILD=384*M\nEXT_HOST=8069840896\nMEMCAP=2*G\nPIDCAP=16\nCPU_SECONDS=120\nWALL=180_000_000_000\nFAST=2_000_000\nFIRST=1_000_000_000\nSLOW=25_000_000\nGAP=100_000_000\nFILECAP=16*M\nOUTCAP=256*M\nENTCAP=20000\nFDCAP=256\nseen_max=4096\nCG=Path("/sys/fs/cgroup")\nCODES=frozenset(("family-preflight","family-parent-limit","family-affinity","family-root-policy","family-proc-shape",\n "family-roster-shape","family-baseline-change","family-live-identity","family-root-identity","family-root-initial-z",\n "family-pidfd-identity","family-pidfd-event","family-resource","family-peak","family-cpu-stat","family-deadline",\n "family-gap","family-output","family-cap","family-no-valid-sample","family-root-rc","family-release","family-launch",\n "family-cleanup-unknown","family-inventory-root","family-inventory-directory","family-inventory-name","family-inventory-entry",\n "family-inventory-unknown-disappearance","family-inventory-fixed-change","family-inventory-unstable","family-inventory-cap",\n "family-inventory-deadline","family-inventory-type","family-inventory-close","family-unknown"))\nclass FamilyHold(Exception): pass\ndef need(v,c):\n    if not v: raise FamilyHold(c if c in CODES else "family-unknown")\ndef code(e):\n    if type(e) is FamilyHold and len(e.args)==1 and e.args[0] in CODES: return e.args[0]\n    if type(e).__name__=="InventoryHold" and len(e.args)==1 and ("family-"+str(e.args[0])) in CODES:\n        return "family-"+str(e.args[0])\n    return "family-unknown"\ndef uint(s):\n    need(re.fullmatch(r"0|[1-9][0-9]{0,19}",s) is not None,"family-proc-shape")\n    return int(s)\ndef small(path,cap=65536):\n    with open(path,"rb") as f: b=f.read(cap+1)\n    need(len(b)<=cap,"family-proc-shape")\n    return b.decode("ascii","strict")\ndef fields(path):\n    d={}\n    for l in small(path).splitlines():\n        a=l.split(); need(len(a)==2 and a[0] not in d,"family-cpu-stat")\n        d[a[0]]=uint(a[1])\n    return d\ndef parse_proc(raw,pid):\n    k=raw.rfind(")")\n    need(k>0 and raw.startswith(str(pid)+" (") and raw[k+1:k+2]==" ","family-proc-shape")\n    a=raw[k+2:].split()\n    need(len(a)>=22 and len(a[0])==1 and a[0] in "RSDZTtXxKWPI","family-proc-shape")\n    start,ppid,grp,sid=map(uint,(a[19],a[1],a[2],a[3]))\n    need(start>0 and grp>0 and sid>0,"family-proc-shape")\n    return (start,ppid,grp,sid,a[0])\ndef proc(pid):\n    return parse_proc(small("/proc/%d/stat"%pid,4096),pid)\ndef ids():\n    x=[uint(z) for z in small(CG/"cgroup.procs",4096).splitlines()]\n    need(1<=len(x)<=PIDCAP and len(x)==len(set(x)) and os.getpid() in x and all(z>0 for z in x),"family-roster-shape")\n    return set(x)\ndef baseline():\n    a=ids(); rows={p:proc(p)[0] for p in a}; need(ids()==a,"family-baseline-change")\n    return rows\ndef check_pidfd(fd,pid):\n    row=[x for x in small("/proc/self/fdinfo/%d"%fd,4096).splitlines() if x.startswith("Pid:")]\n    need(len(row)==1 and row[0].split()==["Pid:",str(pid)],"family-pidfd-identity")\ndef ready_exact(poll,fd,ms=0):\n    q=poll.poll(ms)\n    if not q: return False\n    need(q==[(fd,select.POLLIN)],"family-pidfd-event")\n    return True\ndef check_root(p,anchor,fd):\n    check_pidfd(fd,p)\n    row=proc(p)\n    need(row[:4]==anchor,"family-root-identity")\n    return row[4]\ndef baseline_match(b,rs,final):\n    need(set(b)<=final and all(p in rs and rs[p][0]==start for p,start in b.items()),"family-baseline-change")\ndef snapshot_model(b,root,anchor,first,rows,last,aff,cpu,allow_root_absence=False):\n    """Pure ownership logic. Missing transient rows receive no credit, live unknown H."""\n    need(set(rows)<=first and len(last)<=PIDCAP,"family-roster-shape")\n    baseline_match(b,rows,last)\n '
+            '   need(last<=set(rows),"family-live-identity")\n    if not allow_root_absence:\n        need(root in last and root in rows and rows[root][:4]==anchor,"family-root-identity")\n        need(rows[root][4]!="Z","family-root-initial-z")\n    elif root in rows:\n        need(rows[root][:4]==anchor and rows[root][4]=="Z","family-root-identity")\n    selected=set(rows)-set(b)\n    for p in selected:\n        need(rows[p][2:4]==(root,root),"family-live-identity")\n        if rows[p][4]!="Z": need(aff.get(p)=={cpu},"family-affinity")\n    if allow_root_absence:\n        need(last-set(b)<={root},"family-release")\n    complete=first==last==set(rows)\n    return complete,{(p,rows[p][0]) for p in selected if p!=root}\ndef sample_roster(b,root,anchor,cpu,allow_root_absence=False):\n    # One bounded re-enumeration only. No success for a still-live unknown PID.\n    for at in range(2):\n        a=ids(); row={}; aff={}\n        for p in a:\n            try:\n                r=proc(p)\n                if p not in b and r[4]!="Z":\n                    aff[p]=os.sched_getaffinity(p)\n                row[p]=r\n            except (FileNotFoundError,ProcessLookupError):\n                pass\n        c=ids()\n        if a==c==set(row) or at==1:\n            return snapshot_model(b,root,anchor,a,row,c,aff,cpu,allow_root_absence)\n    raise FamilyHold("family-live-identity")\ndef status(pid):\n    d={}\n    for l in small("/proc/%d/status"%pid).splitlines():\n        if l.startswith(("CapEff:","CapPrm:","NoNewPrivs:","Seccomp:","Seccomp_filters:")):\n            k,v=l.split(":",1); need(k not in d,"family-root-policy"); d[k]=v.strip()\n    return d\ndef check_root_policy(pid,parent_filters,cpu):\n    d=status(pid)\n    need(d.get("CapEff")==d.get("CapPrm")=="0000000000000000" and d.get("NoNewPrivs")=="1"\n         and d.get("Seccomp")=="2" and uint(d.get("Seccomp_filters",""))==parent_filters+1\n         and os.sched_getaffinity(pid)=={cpu},"family-root-policy")\n    limits=small("/proc/%d/limits"%pid)\n    wanted={"Max cpu time":(CPU_SECONDS,CPU_SECONDS,"seconds"),"Max file size":(FILECAP,FILECAP,"bytes"),\n            "Max core file size":(0,0,"bytes"),"Max address space":(CHILD,CHILD,"bytes")}\n    found={}\n    for l in limits.splitlines():\n        for k,v in wanted.items():\n            if l.startswith(k+" "):\n                a=l[len(k):].split(); need(len(a)==3 and k not in found,"family-root-policy")\n                found[k]=(uint(a[0]),uint(a[1]),a[2])\n    need(found==wanted,"family-root-policy")\n# Exact additional child-ownership policy. Existing V5 parent no-network seccomp\n# remains inherited. x86_64 legacy clone flags are args[0] at offset 16.\n# clone3 returns ENOSYS, preserving normal libc legacy fallback; no new namespaces.\ndef policy_rows():\n    KILL=0x80000000; ALLOW=0x7fff0000; EPERM=0x00050001; ENOSYS=0x00050026\n    r=[(0x20,0,0,4),(0x15,1,0,0xc000003e),(0x06,0,0,KILL),\n       (0x20,0,0,0),(0x35,0,1,0x40000000),(0x06,0,0,KILL),\n       (0x15,0,1,435),(0x06,0,0,ENOSYS),\n       (0x15,0,4,56),(0x20,0,0,16),(0x45,0,1,0x7e020080),(0x06,0,0,EPERM),(0x06,0,0,ALLOW)]\n    for n in (109,112,203,272,308):\n        r.extend([(0x15,0,1,n),(0x06,0,0,EPERM)])\n    return r+[(0x06,0,0,ALLOW)]\ndef install_family_policy():\n    need(os.uname().machine=="x86_64","family-root-policy")\n    class Filter(ctypes.Structure):\n        _fields_=[("code",ctypes.c_ushort),("jt",ctypes.c_ubyte),("jf",ctypes.c_ubyte),("k",ctypes.c_uint32)]\n    class Program(ctypes.Structure):\n        _fields_=[("len",ctypes.c_ushort),("filter",ctypes.POINTER(Filter))]\n    rows=policy_rows(); a=(Filter*len(rows))(*(Filter(*x) for x in rows)); p=Program(len(rows),a)\n    libc=ctypes.CDLL(None,use_errno=True)\n    need(libc.prctl(38,1,0,0,0)==0 and libc.prctl(22,2,ctypes.byref(p),0,0)==0,"family-root-policy")\ndef child_limits(cpu):\n    need(os.getpid()==os.getpgrp()==os.getsid(0),"family-root-policy")\n    resource.setrlimit(resource.RLIMIT_AS,(CHILD,CHILD))\n    resource.setrlimit(resource.RLIMIT_CPU,(CPU_SECONDS,CPU_SECONDS))\n    res'
+            'ource.setrlimit(resource.RLIMIT_FSIZE,(FILECAP,FILECAP))\n    resource.setrlimit(resource.RLIMIT_CORE,(0,0))\n    os.sched_setaffinity(0,{cpu}); need(os.sched_getaffinity(0)=={cpu},"family-affinity")\n    install_family_policy()\ndef resource_model(row,peak,cpu,prior):\n    need(type(peak) is int and 0<row["memoryCurrent"]<=peak<=MEMCAP,"family-peak")\n    need(row["memoryMax"]==MEMCAP and row["memorySwapMax"]==0 and row["pidsMax"]==PIDCAP\n         and row["cpuQuota"]==row["cpuPeriod"]==100000 and 1<=row["pidsCurrent"]<=PIDCAP\n         and row["hostMemAvailable"]>=EXT_HOST\n         and all(row["memoryEvents"].get(k)==0 for k in ("max","oom","oom_kill")) and row["pidsEventsMax"]==0,"family-resource")\n    keys=("usage_usec","user_usec","system_usec","nr_periods","nr_throttled","throttled_usec")\n    need(all(k in cpu and type(cpu[k]) is int and cpu[k]>=0 and (prior is None or cpu[k]>=prior[k]) for k in keys),"family-cpu-stat")\n    return {k:cpu[k] for k in keys}\ndef resource_row(guard,prior):\n    # Exact V5 fresh guard is kept throughout (stricter than active 5 GiB reserve).\n    row=guard(False); peak=uint(small(CG/"memory.peak",64).strip())\n    cpu=resource_model(row,peak,fields(CG/"cpu.stat"),prior)\n    return row,peak,cpu\ndef next_due(begin,completed,deadline):\n    return min(completed+(FAST if completed-begin<FIRST else SLOW),deadline)\ndef wait_due(poller,fd,due):\n    while True:\n        now=time.monotonic_ns()\n        if now>=due: return False\n        if ready_exact(poller,fd,(due-now+999999)//1000000): return True\ndef group_empty(pid):\n    try: os.killpg(pid,0)\n    except ProcessLookupError: return True\n    return False\ndef terminal_model(rc,valid,root_ready,waited,empty,restored,guarded,within,cap,unknown):\n    return (rc==0 and valid>=1 and root_ready and waited and empty and restored and guarded and within and cap and not unknown)\ndef run_family(argv,cwd,env,generated_root,inventory_class,guard,monitor_cpu,family_cpu):\n    """One adapter-pinned direct CMake root and normal inherited children.\n    Caller must apply exact V5 parent gate/network policy and bind role/argv/inputs.\n    Return only fixed counters/booleans/codes; no PID/path/raw output publication.\n    """\n    # Output root and directories are exclusively created by caller, no nested input.\n    p=None; fd=None; anchor=None; inv=None; b=None; out=None; err=None\n    begin=None; root_ready=False; waited=False; empty=False; restored=False\n    guarded=False; hard_observed=False; root_policy_verified=False; parent_after_verified=False; unknown=False; captured=False; started=0; phase="family-preflight"; h=None\n    valid=attempts=incomplete=exit_transition=0; maxgap=max_observed_gap=max_output=0;max_current=max_peak=max_pids=min_host=None\n    seen=set();valid_seen=set(); cpu0=cpu_last=None; completed=None; actor_stop=None; rb=None\n    measures={"completeSnapshots":0,"boundedReenumerations":0,"maxRetainedRegularFDs":0,"maxAccountedBytes":0,\n              "retainedFDLimit":FDCAP,"snapshotPassLimit":2,"observedCapBreachSticky":False,"continuousKernelQuotaClaim":False}\n    def record(row,peak):\n        nonlocal max_current,max_peak,max_pids,min_host\n        max_current=row["memoryCurrent"] if max_current is None else max(max_current,row["memoryCurrent"])\n        max_peak=peak if max_peak is None else max(max_peak,peak)\n        max_pids=row["pidsCurrent"] if max_pids is None else max(max_pids,row["pidsCurrent"])\n        min_host=row["hostMemAvailable"] if min_host is None else min(min_host,row["hostMemAvailable"])\n    try:\n        need(type(argv) is list and 2<=len(argv)<=96 and all(type(x) is str and 0<len(x)<=16384 and "\\0" not in x for x in argv)\n             and Path(argv[0]).is_absolute() and Path(argv[0]).is_file() and os.access(argv[0],os.X_OK),"family-preflight")\n        need(isinstance(generated_root,Path) and generated_root.is_absolute() and generated_root.resolve(strict=True)==generated_root\n             and Path(cwd).resolve(strict=True)==generated_root and type(env) i'
+            's dict and len(env)<=32\n             and all(type(k) is str and type(v) is str and "\\0" not in v for k,v in env.items()),"family-preflight")\n        for d in ("out","tmp","control"):\n            q=generated_root/d\n            need(q.is_dir() and not q.is_symlink() and q.resolve(strict=True)==q,"family-preflight")\n        need(os.sched_getaffinity(0)=={monitor_cpu} and monitor_cpu!=family_cpu\n             and len(os.listdir("/proc/self/task"))==1,"family-affinity")\n        need(resource.getrlimit(resource.RLIMIT_AS)==(PARENT,CHILD),"family-parent-limit")\n        parent_filters=uint(status(os.getpid()).get("Seccomp_filters",""))\n        phase="family-resource"; rr,pk,cpu0=resource_row(guard,None);cpu_last=cpu0;hard_observed=True;record(rr,pk)\n        b=baseline()\n        phase="family-output"\n        inv=inventory_class(generated_root,{"out":"tree","tmp":"tree","control":"flat"},(),(),OUTCAP,ENTCAP,\n              (("out",),("tmp",),("control","configure.stdout"),("control","configure.stderr")),file_cap=FILECAP,log_cap=FILECAP)\n        for name in ("configure.stdout","configure.stderr"):\n            q=generated_root/"control"/name\n            f=os.fdopen(os.open(q,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW|os.O_CLOEXEC,0o600),"wb",buffering=0)\n            if name.endswith("stdout"): out=f\n            else: err=f\n        need(inv.snapshot(time.monotonic_ns()+GAP)==0,"family-output")\n        phase="family-resource"; rr,pk,cpu_last=resource_row(guard,cpu_last);record(rr,pk)\n        need(baseline()==b,"family-baseline-change")\n        begin=time.monotonic_ns(); deadline=begin+WALL\n        phase="family-launch"; unknown=True\n        try:\n            p=subprocess.Popen(argv,stdin=subprocess.DEVNULL,stdout=out,stderr=err,cwd=cwd,env=env,\n                               close_fds=True,start_new_session=True,preexec_fn=lambda:child_limits(family_cpu))\n            started=1\n        finally:\n            resource.setrlimit(resource.RLIMIT_AS,(PARENT,PARENT))\n            parent_after_verified=resource.getrlimit(resource.RLIMIT_AS)==(PARENT,PARENT)\n            need(parent_after_verified,"family-parent-limit")\n        phase="family-root-identity"\n        fd=os.pidfd_open(p.pid,0); check_pidfd(fd,p.pid)\n        r=proc(p.pid); anchor=r[:4]\n        need(anchor[1:]==(os.getpid(),p.pid,p.pid) and r[4]!="Z","family-root-initial-z")\n        captured=True; unknown=False\n        poll=select.poll();poll.register(fd,select.POLLIN)\n        check_root_policy(p.pid,parent_filters,family_cpu);root_policy_verified=True\n        completed=begin; last_valid=begin\n        while True:\n            phase="family-deadline"; now=time.monotonic_ns()\n            max_observed_gap=max(max_observed_gap,now-last_valid)\n            need(now<=deadline,"family-deadline");need(now-last_valid<=GAP,"family-gap")\n            if ready_exact(poll,fd): root_ready=True;break\n            attempts+=1\n            phase="family-root-identity"; state=check_root(p.pid,anchor,fd)\n            if state=="Z":\n                # Only exact already-anchored Z and direct PIDFD event; no new valid credit.\n                need(valid>=1 and ready_exact(poll,fd),"family-root-initial-z")\n                root_ready=True;exit_transition=1;break\n            phase="family-resource"; rr,pk,cpu_last=resource_row(guard,cpu_last)\n            record(rr,pk)\n            phase="family-live-identity"\n            try: complete,children=sample_roster(b,p.pid,anchor,family_cpu)\n            except FamilyHold as e:\n                if code(e) not in ("family-root-identity","family-root-initial-z"): raise\n                need(valid>=1 and check_root(p.pid,anchor,fd)=="Z" and ready_exact(poll,fd)\n                     and time.monotonic_ns()<=min(deadline,last_valid+GAP),"family-root-initial-z")\n                root_ready=True;exit_transition=1;break\n            seen.update(children); need(len(seen)<=seen_max,"family-cap")\n            phase="family-output"; amount=inv.snapshot(min(deadline,last_valid+GAP))\n            max_'
+            'output=max(max_output,amount)\n            phase="family-root-identity"; state=check_root(p.pid,anchor,fd);completed=time.monotonic_ns()\n            max_observed_gap=max(max_observed_gap,completed-last_valid)\n            need(completed<=deadline,"family-deadline");need(completed-last_valid<=GAP,"family-gap")\n            if state=="Z":\n                need(valid>=1 and ready_exact(poll,fd),"family-root-initial-z");root_ready=True;exit_transition=1;break\n            if complete:\n                maxgap=max(maxgap,completed-last_valid);last_valid=completed;valid+=1;valid_seen.update(children)\n            else: incomplete+=1\n            due=next_due(begin,completed,deadline)\n            if wait_due(poll,fd,due): root_ready=True;break\n        phase="family-release"; actor_stop=time.monotonic_ns()\n        max_observed_gap=max(max_observed_gap,actor_stop-last_valid)\n        need(root_ready and valid>=1,"family-no-valid-sample")\n        need(actor_stop<=deadline,"family-deadline");need(actor_stop-last_valid<=GAP,"family-gap")\n        need(check_root(p.pid,anchor,fd)=="Z","family-root-identity")\n        complete,_=sample_roster(b,p.pid,anchor,family_cpu,True)\n        need(complete,"family-release")\n        rc=p.wait(timeout=max(0,(deadline-time.monotonic_ns())/1e9));waited=True\n        need(time.monotonic_ns()<=deadline,"family-deadline")\n        empty=group_empty(p.pid); restored=baseline()==b\n        need(empty and restored,"family-release")\n        phase="family-output";amount=inv.snapshot(deadline);max_output=max(max_output,amount);measures=inv.metrics()\n        phase="family-resource"; rr,pk,cpu_last=resource_row(guard,cpu_last)\n        record(rr,pk);guarded=True\n        need(terminal_model(rc,valid,root_ready,waited,empty,restored,guarded,time.monotonic_ns()<=deadline,\n             max_output<=OUTCAP and not measures["observedCapBreachSticky"],unknown),"family-root-rc")\n    except BaseException as e:\n        h=code(e)\n        if h=="family-unknown" and phase in CODES: h=phase\n        if p is not None and not waited:\n            # Only a still-unreaped exactly anchored group may be signalled.\n            try:\n                need(captured and anchor is not None and fd is not None,"family-cleanup-unknown")\n                check_root(p.pid,anchor,fd)\n                cleanup_deadline=time.monotonic_ns()+3_000_000_000\n                try: os.killpg(p.pid,signal.SIGKILL)\n                except ProcessLookupError: pass\n                po=select.poll();po.register(fd,select.POLLIN)\n                need(ready_exact(po,fd,max(0,(cleanup_deadline-time.monotonic_ns())//1000000)),"family-cleanup-unknown")\n                root_ready=True\n                p.wait(timeout=max(0,(cleanup_deadline-time.monotonic_ns())/1e9));waited=True\n                empty=group_empty(p.pid);restored=baseline()==b\n                need(empty and restored,"family-cleanup-unknown")\n            except BaseException:\n                unknown=True\n        elif p is not None and waited:\n            try: empty=group_empty(p.pid); restored=baseline()==b\n            except BaseException: unknown=True\n        if p is None and begin is not None: unknown=True\n    finally:\n        if inv is not None:\n            try: measures=inv.metrics();inv.close()\n            except BaseException: h=h or "family-inventory-close";unknown=True\n        if fd is not None:\n            try: os.close(fd)\n            except OSError: h=h or "family-release";unknown=True\n        for f in (out,err):\n            if f is not None:\n                try: f.close()\n                except OSError: h=h or "family-release";unknown=True\n    rc=None if p is None else p.returncode\n    go=h is None and terminal_model(rc,valid,root_ready,waited,empty,restored,guarded,\n         begin is not None and time.monotonic_ns()-begin<=WALL,max_output<=OUTCAP and not measures["observedCapBreachSticky"],unknown)\n    return {"status":"GO" if go else "H","code":None if go else (h or "family-deadline"),"rootStarts":started,\n         '
+            '   "rootRC":rc,"rootPIDFDReady":root_ready,"rootDirectOwnedWait":waited,"groupEmpty":empty,"baselineRestored":restored,\n            "unknownRelease":unknown,"actualKernelHardCgroupObserved":hard_observed,"validSamples":valid,"attempts":attempts,\n            "incompleteSamples":incomplete,"exitTransitionNoCredit":bool(exit_transition),"observedDescendantIdentities":len(seen),"validSampleDescendantIdentities":len(valid_seen),"allTransientChildrenSampled":False,\n            "maxValidGapNs":maxgap,"maxObservedGapNs":max_observed_gap,"maxEmittedMemoryCurrent":max_current,"actualWholeJobMemoryPeak":max_peak,\n            "maxPidsCurrent":max_pids,"minHostMemAvailable":min_host,\n            "wholeJobCpuStatDelta":None if cpu0 is None or cpu_last is None else {k:cpu_last[k]-cpu0[k] for k in cpu0},\n            "actorWallNs":None if begin is None or actor_stop is None else actor_stop-begin,\n            "totalActorControlWallNs":None if begin is None else time.monotonic_ns()-begin,\n            "maxAccountedGeneratedBytes":max_output,"inventory":measures,"parentHardAS":PARENT,"parentHardAfterSpawnVerified":parent_after_verified,"childHardAS":CHILD,"rootPolicyAndLimitsVerified":root_policy_verified,\n            "wallDeadlineNs":WALL,"outputCapBytes":OUTCAP,"outputFileCapBytes":FILECAP,"outputEntryCap":ENTCAP,\n            "retainedFDLimit":FDCAP,"noRetry":not go}\n'
+          )
+          FAMILY_PIN=(21371, '56ccf0f3ea6fc452ed948ba250412c0228244b225761b14c9eab60e8756b03a8')
+          INVENTORY_TEXT=(
+            '#!/usr/bin/env python3\n"""Bounded descriptor-anchored generated-output accounting, no file bodies."""\nimport os, stat, time\nfrom pathlib import Path\n\nCODES=frozenset(("inventory-root","inventory-directory","inventory-name","inventory-entry",\n                 "inventory-unknown-disappearance","inventory-fixed-change","inventory-unstable",\n                 "inventory-cap","inventory-deadline","inventory-type","inventory-close"))\nclass InventoryHold(Exception):pass\ndef need(ok,code):\n    if not ok:raise InventoryHold(code if code in CODES else "inventory-entry")\ndef ident(s):return (s.st_dev,s.st_ino,stat.S_IFMT(s.st_mode))\ndef stat9(s):\n    return (s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid,s.st_nlink,s.st_size,s.st_mtime_ns,s.st_ctime_ns)\ndef directory_id(s):return (s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid)\ndef generation(s):return (directory_id(s),s.st_mtime_ns,s.st_ctime_ns,s.st_nlink)\ndef safe_name(n):\n    need(type(n) is str and 0<len(n.encode("utf8"))<=255 and n not in (".","..") and\n         "/" not in n and "\\\\" not in n and "\\0" not in n,"inventory-name")\n    return n\ndef starts(path,prefix):\n    return len(path)>=len(prefix) and path[:len(prefix)]==prefix\ndef volatile_path(path):\n    # Fixed marker, logs, control receipts and directories can never vanish.\n    return (len(path)>=2 and ("out" in path[:-1] or "tmp" in path[:-1]) and\n            not path[-1].endswith((".started",".stdout",".stderr")))\n\nclass OwnedInventory:\n    """One owned generated tree. Persistent handles only for selected mutable role."""\n    def __init__(self,root,groups,controls,ignored,cap,maxfiles,tracked_prefixes=(),\n                 file_cap=None,log_cap=None,role_limits=False):\n        need(hasattr(os,"O_PATH") and isinstance(root,Path) and root.is_absolute() and\n             type(cap) is int and cap>0 and type(maxfiles) is int and maxfiles>0,"inventory-root")\n        self.root=root;self.groups=dict(groups);self.controls=set(controls);self.ignored=set(ignored)\n        need(not (set(groups)&self.controls or set(groups)&self.ignored or self.controls&self.ignored),\n             "inventory-root")\n        self.cap=cap;self.maxfiles=maxfiles;self.file_cap=file_cap;self.log_cap=log_cap\n        self.role_limits=role_limits;self.maxdirs=128 if role_limits else 4096\n        self.tracked_prefixes=tuple(tuple(p) for p in tracked_prefixes)\n        self.handles={};self.fixed={};self.dirs={};self.immutable_baseline=None\n        self.pending={};self.snapshots=0;self.rejoined=0;self.closed=False\n        self.max_accounted=0;self.max_handles=0;self.cap_breached=False\n        self.rootfd=os.open(root,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC)\n        try:\n            st=os.fstat(self.rootfd);self.root_id=directory_id(st);self.dev=st.st_dev\n            self.check_root()\n        except Exception:\n            os.close(self.rootfd);raise\n    def tracked(self,path):\n        return any(starts(path,p) for p in self.tracked_prefixes)\n    def volatile(self,path):return self.tracked(path) and volatile_path(path)\n    def check_root(self):\n        need(not self.closed,"inventory-root")\n        try:s=os.stat(self.root,follow_symlinks=False)\n        except FileNotFoundError:raise InventoryHold("inventory-root")\n        need(directory_id(s)==self.root_id==directory_id(os.fstat(self.rootfd)) and stat.S_ISDIR(s.st_mode),\n             "inventory-root")\n    def close(self):\n        if self.closed:return\n        self.closed=True;err=False\n        for h in self.handles.values():\n            try:os.close(h["fd"])\n            except OSError:err=True\n        self.handles.clear()\n        try:os.close(self.rootfd)\n        except OSError:err=True\n        need(not err,"inventory-close")\n    def __enter__(self):return self\n    def __exit__(self,t,e,tb):\n        try:self.close()\n        except InventoryHold:\n            if e is None:raise\n        return False\n    def tick(self,deadline):\n        need(type(deadline) is int and time.monotonic_ns()<=deadline,"inventory-deadlin'
+            'e")\n    def listing(self,fd,deadline):\n        self.tick(deadline)\n        names={}\n        with os.scandir(fd) as rows:\n            for entry in rows:\n                n=safe_name(entry.name);ino=entry.inode()\n                need(type(ino) is int and ino>0 and n not in names and len(names)<self.maxfiles+self.maxdirs,\n                     "inventory-entry")\n                names[n]=ino\n        self.tick(deadline)\n        return names\n    def size_check(self,h,s):\n        need(ident(s)==h["id"] and stat.S_ISREG(s.st_mode) and s.st_size>=0,"inventory-entry")\n        limit=self.file_cap\n        if h["log"] and self.log_cap is not None:\n            limit=self.log_cap if limit is None else min(limit,self.log_cap)\n        need(limit is None or s.st_size<=limit,"inventory-cap")\n        h["max"]=max(h["max"],s.st_size)\n    def known(self,ino,path,cur,unstable=True):\n        key=(self.dev,ino,stat.S_IFREG)\n        need(self.volatile(path),"inventory-fixed-change")\n        need(key in self.handles,"inventory-unknown-disappearance")\n        h=self.handles[key];self.size_check(h,os.fstat(h["fd"]))\n        h["categories"].add(path[0])\n        cur["observed"].add((path,key));cur["unstable"]=cur["unstable"] or unstable\n        return key\n    def add_file(self,path,fd,s,cur):\n        key=ident(s)\n        need(stat.S_ISREG(s.st_mode) and s.st_dev==self.dev and s.st_size>=0 and s.st_nlink>=1,\n             "inventory-type")\n        log=path[-1].endswith((".stdout",".stderr"))\n        if self.tracked(path):\n            if not self.volatile(path):\n                need(self.fixed.get(path,key)==key,"inventory-fixed-change")\n                self.fixed[path]=key\n            h=self.handles.get(key);retain=h is None\n            if retain:\n                need(len(self.handles)<min(self.maxfiles,256),"inventory-cap")\n                h={"fd":fd,"id":key,"max":0,"aliases":0,"categories":set(),"log":log}\n            else:h["log"]=h["log"] or log\n            h["categories"].add(path[0])\n            self.size_check(h,s)\n            if retain:\n                self.handles[key]=h\n                self.max_handles=max(self.max_handles,len(self.handles))\n            try:\n                cur["observed"].add((path,key));cur["seen_fixed"].add(path)\n            except Exception:\n                if retain:del self.handles[key]\n                raise\n            return retain\n        need(path not in cur["immutable"],"inventory-entry")\n        if self.file_cap is not None:need(s.st_size<=self.file_cap,"inventory-cap")\n        cur["immutable"][path]=stat9(s)\n        return False\n    def check_dir_path(self,parent,name,expected):\n        try:s=os.stat(name,dir_fd=parent,follow_symlinks=False)\n        except FileNotFoundError:raise InventoryHold("inventory-directory")\n        need(directory_id(s)==expected and stat.S_ISDIR(s.st_mode),"inventory-directory")\n    def classify_changes(self,path,before,after,old_gen,new_gen,cur):\n        if before==after and old_gen==new_gen:return\n        # A change with identical observed names may conceal unseen data.\n        need(before!=after,"inventory-unstable")\n        for n,ino in before.items():\n            if after.get(n)!=ino:self.known(ino,path+(n,),cur)\n        for n,ino in after.items():\n            if before.get(n)!=ino:\n                p=path+(n,)\n                # A newly observed fixed control may be created only within\n                # the selected tracked group; a root/group change is H.\n                need(self.tracked(p) and (self.volatile(p) or\n                     (len(p)==1 and p[0] in self.controls) or\n                     p[-1].endswith((".started",".stdout",".stderr")) or\n                     p[-1] in ("argv.json","metadata.json","native.json","typed.json","metadata-H.json","native-H.json","archive.json")),\n                     "inventory-fixed-change")\n                cur["pending"][(p,ino)]=True\n        cur["unstable"]=True\n    def scan_dir(self,fd,path,cur,deadline,flat=False,root=False):\n        self.tick(dead'
+            'line)\n        need(len(path)<=16,"inventory-directory")\n        st=os.fstat(fd);di=directory_id(st)\n        need(stat.S_ISDIR(st.st_mode) and st.st_dev==self.dev and\n             self.dirs.get(path,di)==di,"inventory-directory")\n        self.dirs[path]=di;cur["dirs"].add(path);before=self.listing(fd,deadline)\n        if self.role_limits and path==("out",):need(len(before)<=16,"inventory-cap")\n        # The stable snapshot interval starts after the initial enumeration;\n        # every listed entry must then be pinned and the second listing/generation agree.\n        captured=os.fstat(fd);need(directory_id(captured)==di,"inventory-directory")\n        need(len(self.dirs)<=self.maxdirs+1,"inventory-cap")\n        for n,ino in before.items():\n            self.tick(deadline);p=path+(n,)\n            cur["seen_hints"].add((p,ino))\n            cur["entries"]+=1;need(cur["entries"]<=self.maxfiles+self.maxdirs,"inventory-cap")\n            if root:need(n in self.groups or n in self.controls or n in self.ignored,"inventory-root")\n            try:f=os.open(n,os.O_PATH|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=fd)\n            except FileNotFoundError:\n                self.known(ino,p,cur);continue\n            try:\n                fs=os.fstat(f)\n                need(fs.st_dev==self.dev,"inventory-type")\n                if fs.st_ino!=ino:\n                    self.known(ino,p,cur)\n                    cur["seen_hints"].add((p,fs.st_ino))\n                if stat.S_ISDIR(fs.st_mode):\n                    need(not flat and (not root or n in self.groups or n in self.ignored) and fs.st_ino==ino,\n                         "inventory-directory")\n                    if root and n in self.ignored:\n                        self.check_dir_path(fd,n,directory_id(fs));continue\n                    try:c=os.open(n,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=fd)\n                    except FileNotFoundError:raise InventoryHold("inventory-directory")\n                    try:\n                        need(directory_id(os.fstat(c))==directory_id(fs),"inventory-directory")\n                        self.scan_dir(c,p,cur,deadline,flat=(root and self.groups.get(n)=="flat"))\n                        self.check_dir_path(fd,n,directory_id(fs))\n                    finally:os.close(c)\n                else:\n                    need(not root or n in self.controls,"inventory-type")\n                    # Transfer ownership only after successful insertion.\n                    if self.add_file(p,f,fs,cur):f=None\n            finally:\n                if f is not None:os.close(f)\n        after=self.listing(fd,deadline)\n        if self.role_limits and path==("out",):need(len(after)<=16,"inventory-cap")\n        end=os.fstat(fd)\n        need(directory_id(end)==di,"inventory-directory")\n        self.classify_changes(path,before,after,generation(captured),generation(end),cur)\n    def charge(self,cur):\n        aliases={}\n        for _,key in cur["observed"]:aliases[key]=aliases.get(key,0)+1\n        for key,h in self.handles.items():\n            self.size_check(h,os.fstat(h["fd"]))\n            h["aliases"]=max(h["aliases"],aliases.get(key,0))\n        total=sum(h["max"]*h["aliases"] for h in self.handles.values())\n        logical=sum(h["aliases"] for h in self.handles.values())\n        total+=sum(s[6] for s in cur["immutable"].values());logical+=len(cur["immutable"])\n        if self.role_limits:\n            out=sum(h["aliases"] for h in self.handles.values() if "out" in h["categories"])\n            tmp=sum(h["aliases"] for h in self.handles.values() if "tmp" in h["categories"] or "archive.json" in h["categories"])\n            need(out<=16 and tmp<=128,"inventory-cap")\n        self.max_accounted=max(self.max_accounted,total)\n        need(total<=self.cap and logical<=self.maxfiles,"inventory-cap")\n        return total\n    def metrics(self):\n        return {"completeSnapshots":self.snapshots,"boundedReenumerations":self.rejoined,\n                "maxRetainedRegularFDs":self.max_handles,"maxAc'
+            'countedBytes":self.max_accounted,\n                "retainedFDLimit":min(self.maxfiles,256),"snapshotPassLimit":2,\n                "observedCapBreachSticky":self.cap_breached,"continuousKernelQuotaClaim":False}\n    def snapshot(self,deadline):\n        need(not self.cap_breached,"inventory-cap")\n        try:return self._snapshot(deadline)\n        except InventoryHold as e:\n            if e.args==("inventory-cap",):self.cap_breached=True\n            raise\n    def _snapshot(self,deadline):\n        self.tick(deadline);self.check_root()\n        for attempt in range(2):\n            cur={"observed":set(),"seen_fixed":set(),"immutable":{},"seen_hints":set(),\n                 "dirs":set(),"pending":{},"entries":0,"unstable":False}\n            self.scan_dir(self.rootfd,(),cur,deadline,root=True)\n            # Previously observed but not yet pinned new entries cannot be\n            # silently dropped. Already held O_PATH exact identity may ghost.\n            for p,ino in self.pending:\n                if (p,ino) not in cur["seen_hints"]:self.known(ino,p,cur,unstable=False)\n            self.pending=cur["pending"]\n            need(set(self.fixed)<=cur["seen_fixed"],"inventory-fixed-change")\n            need(set(self.dirs)<=cur["dirs"],"inventory-directory")\n            if self.immutable_baseline is not None:\n                need(cur["immutable"]==self.immutable_baseline,"inventory-fixed-change")\n            total=self.charge(cur);self.tick(deadline);self.check_root();self.tick(deadline)\n            if not cur["unstable"] and not self.pending:\n                if self.immutable_baseline is None:self.immutable_baseline=cur["immutable"]\n                self.snapshots+=1\n                return total\n            need(attempt==0,"inventory-unstable")\n            self.rejoined+=1\n        raise InventoryHold("inventory-unstable")\n\ndef selftest():\n    import tempfile\n    from unittest.mock import patch\n    positives=negatives=0\n    def ok(v):\n        nonlocal positives\n        need(v,"inventory-entry");positives+=1\n    def bad(fn,code):\n        nonlocal negatives\n        try:fn()\n        except InventoryHold as e:need(e.args==(code,),"inventory-entry");negatives+=1\n        else:raise InventoryHold("inventory-entry")\n    # Combined root-membership and directory-identity violation: either\n    # exact rejection is legitimate, but unknown codes and any GO are not.\n    def directory_fixture_rejected(fn,expected=None):\n        allowed=("inventory-root","inventory-directory")\n        if expected is not None and expected not in allowed:return False\n        try:fn()\n        except InventoryHold as e:\n            return e.args in tuple((c,) for c in (allowed if expected is None else (expected,)))\n        return False\n    def directory_bad(fn,expected=None):\n        nonlocal negatives\n        need(directory_fixture_rejected(fn,expected),"inventory-entry");negatives+=1\n    def synthetic_directory_hold(code):\n        raise InventoryHold(code)\n    def deadline():return time.monotonic_ns()+100000000\n    def role(root,cap=100):\n        root.mkdir();(root/"out").mkdir();(root/"tmp").mkdir()\n        return OwnedInventory(root,{"out":"flat","tmp":"tree"},\n            ("argv.json","metadata.json","native.json","archive.json"),(),cap,152,\n            ((),),file_cap=100,log_cap=100,role_limits=True)\n    raw_open=os.open\n    with tempfile.TemporaryDirectory(prefix="public-inventory-synthetic-") as d:\n        top=Path(d)\n        def path(n):return top/n\n        with role(path("rename")) as inv:\n            (inv.root/"out"/"temp.o").write_bytes(b"12345")\n            ok(inv.snapshot(deadline())==5)\n            called=[]\n            def rename(n,flags,*a,**kw):\n                if n=="temp.o" and flags&os.O_PATH and not called:\n                    called.append(n)\n                    os.rename("temp.o","final.o",src_dir_fd=kw["dir_fd"],dst_dir_fd=kw["dir_fd"])\n                return raw_open(n,flags,*a,**kw)\n            with patch("os.open",side_effect=rename):\n                o'
+            'k(inv.snapshot(deadline())==5 and inv.rejoined==1 and len(inv.handles)==1)\n            os.link(inv.root/"out"/"final.o",inv.root/"out"/"alias.o")\n            ok(inv.snapshot(deadline())==10 and len(inv.handles)==1)\n            (inv.root/"out"/"alias.o").unlink()\n            ok(inv.snapshot(deadline())==10)\n            held=[h["fd"] for h in inv.handles.values()]+[inv.rootfd]\n        for fd in held:\n            try:os.fstat(fd)\n            except OSError:positives+=1\n            else:raise InventoryHold("inventory-entry")\n        # Independent V5 counterexample: a first out listing of 17 known\n        # regular files is overcap even if all would disappear during open.\n        with role(path("cross-category-list"),cap=500) as inv:\n            for i in range(17):(inv.root/"tmp"/f"x{i:02}").write_bytes(b"x")\n            ok(inv.snapshot(deadline())==17)\n            for i in range(17):os.rename(inv.root/"tmp"/f"x{i:02}",inv.root/"out"/f"x{i:02}")\n            moved=[]\n            def cross_back(n,flags,*a,**kw):\n                if n.startswith("x") and flags&os.O_PATH:\n                    moved.append(n);os.rename(n,inv.root/"tmp"/n,src_dir_fd=kw["dir_fd"])\n                return raw_open(n,flags,*a,**kw)\n            with patch("os.open",side_effect=cross_back):\n                bad(lambda:inv.snapshot(deadline()),"inventory-cap")\n            ok(not moved and inv.cap_breached)\n            for i in range(17):os.rename(inv.root/"out"/f"x{i:02}",inv.root/"tmp"/f"x{i:02}")\n            bad(lambda:inv.snapshot(deadline()),"inventory-cap")\n        # Independently exercise category union, not just list length:\n        # every visible out listing is at most 16, but the formerly tmp\n        # identity is observed there as a pinned ghost. The old 16 out\n        # identities retain their conservative category charge.\n        with role(path("cross-category-union"),cap=500) as inv:\n            for i in range(16):(inv.root/"out"/f"x{i:02}").write_bytes(b"x")\n            (inv.root/"tmp"/"new").write_bytes(b"x")\n            ok(inv.snapshot(deadline())==17)\n            new_id=ident((inv.root/"tmp"/"new").stat())\n            os.rename(inv.root/"out"/"x00",inv.root/"tmp"/"x00")\n            os.rename(inv.root/"tmp"/"new",inv.root/"out"/"new")\n            moved=[]\n            def known_back(n,flags,*a,**kw):\n                if n=="new" and flags&os.O_PATH and not moved:\n                    moved.append(n);os.rename(n,inv.root/"tmp"/n,src_dir_fd=kw["dir_fd"])\n                return raw_open(n,flags,*a,**kw)\n            with patch("os.open",side_effect=known_back):\n                bad(lambda:inv.snapshot(deadline()),"inventory-cap")\n            ok(moved==["new"] and inv.handles[new_id]["categories"]=={"out","tmp"} and inv.cap_breached)\n        # The second listing has the same exact count ceiling, before a\n        # changed generation or new entry could trigger re-enumeration.\n        with role(path("second-list-overcap"),cap=500) as inv:\n            for i in range(16):(inv.root/"out"/f"x{i:02}").write_bytes(b"x")\n            ok(inv.snapshot(deadline())==16)\n            raw_listing=inv.listing;out_id=directory_id((inv.root/"out").stat());seen=[]\n            def late_list(fd,due):\n                if directory_id(os.fstat(fd))==out_id:\n                    seen.append(1)\n                    if len(seen)==2:(inv.root/"out"/"extra").write_bytes(b"x")\n                return raw_listing(fd,due)\n            with patch.object(inv,"listing",side_effect=late_list):\n                bad(lambda:inv.snapshot(deadline()),"inventory-cap")\n            ok(len(seen)==2 and inv.cap_breached)\n            (inv.root/"out"/"extra").unlink()\n            bad(lambda:inv.snapshot(deadline()),"inventory-cap")\n        # Last root rejoin must complete at or before the same deadline.\n        for suffix,end in (("exact",100),("late-one-ns",101)):\n            with role(path("final-tick-"+suffix)) as inv:\n                clock=[10];checks=[];raw_check=inv.check_root\n                def timed_r'
+            'oot():\n                    raw_check();checks.append(1)\n                    if len(checks)==2:clock[0]=end\n                with patch.object(inv,"check_root",side_effect=timed_root),patch("time.monotonic_ns",side_effect=lambda:clock[0]):\n                    if end==100:ok(inv.snapshot(100)==0 and inv.snapshots==1)\n                    else:\n                        bad(lambda:inv.snapshot(100),"inventory-deadline")\n                        ok(inv.snapshots==0)\n                ok(len(checks)==2)\n        with role(path("unknown")) as inv:\n            ok(inv.snapshot(deadline())==0)\n            (inv.root/"out"/"unseen.o").write_bytes(b"ab")\n            called=[]\n            def vanish(n,flags,*a,**kw):\n                if n=="unseen.o" and flags&os.O_PATH and not called:\n                    called.append(n);os.unlink(n,dir_fd=kw["dir_fd"])\n                return raw_open(n,flags,*a,**kw)\n            with patch("os.open",side_effect=vanish):\n                bad(lambda:inv.snapshot(deadline()),"inventory-unknown-disappearance")\n        with role(path("fixed")) as inv:\n            (inv.root/"argv.json").write_text("fixed")\n            ok(inv.snapshot(deadline())==5)\n            (inv.root/"argv.json").unlink()\n            bad(lambda:inv.snapshot(deadline()),"inventory-fixed-change")\n        with role(path("ghost"),cap=12) as inv:\n            f=inv.root/"out"/"held.o";f.write_bytes(b"123456")\n            ok(inv.snapshot(deadline())==6)\n            fd=raw_open(f,os.O_WRONLY|os.O_APPEND)\n            try:\n                f.unlink();os.write(fd,b"abcdefg")\n                bad(lambda:inv.snapshot(deadline()),"inventory-cap")\n                bad(lambda:inv.snapshot(deadline()),"inventory-cap")\n            finally:os.close(fd)\n        with role(path("repeat")) as inv:\n            (inv.root/"out"/"a.o").write_bytes(b"ab")\n            ok(inv.snapshot(deadline())==2)\n            changed=[]\n            def twice(n,flags,*a,**kw):\n                if n in ("a.o","b.o") and flags&os.O_PATH:\n                    dest="b.o" if n=="a.o" else "c.o"\n                    changed.append(n);os.rename(n,dest,src_dir_fd=kw["dir_fd"],dst_dir_fd=kw["dir_fd"])\n                return raw_open(n,flags,*a,**kw)\n            with patch("os.open",side_effect=twice):\n                bad(lambda:inv.snapshot(deadline()),"inventory-unstable")\n            ok(changed==["a.o","b.o"])\n        inv=role(path("replace"));ok(inv.snapshot(deadline())==0)\n        os.rename(inv.root,path("old"));inv.root.mkdir()\n        try:bad(lambda:inv.snapshot(deadline()),"inventory-root")\n        finally:inv.close()\n        with role(path("symlink")) as inv:\n            (top/"target").write_bytes(b"not-output")\n            (inv.root/"out"/"bad").symlink_to(top/"target")\n            bad(lambda:inv.snapshot(deadline()),"inventory-type")\n        # Both violations are simultaneous. Enumeration order is not a\n        # production contract. Natural ordering must produce one known H.\n        with role(path("directory")) as inv:\n            ok(inv.snapshot(deadline())==0)\n            os.rename(inv.root/"tmp",inv.root/"oldtmp");(inv.root/"tmp").mkdir()\n            directory_bad(lambda:inv.snapshot(deadline()))\n        # Independently force both legitimate first failing predicates.\n        # The actual production snapshot implementation is unchanged.\n        for first,expected in (("oldtmp","inventory-root"),("tmp","inventory-directory")):\n            with role(path("directory-order-"+first)) as inv:\n                ok(inv.snapshot(deadline())==0)\n                os.rename(inv.root/"tmp",inv.root/"oldtmp");(inv.root/"tmp").mkdir()\n                raw_listing=inv.listing;seen=[]\n                def ordered_listing(fd,due):\n                    names=raw_listing(fd,due)\n                    if fd==inv.rootfd:\n                        need(first in names and "oldtmp" in names and "tmp" in names,"inventory-entry")\n                        seen.append(first)\n                        return {first:names[first],**{n:i fo'
+            'r n,i in names.items() if n!=first}}\n                    return names\n                with patch.object(inv,"listing",side_effect=ordered_listing):\n                    directory_bad(lambda:inv.snapshot(deadline()),expected)\n                ok(seen==[first])\n        # Exact combined-test predicate does not treat a successful snapshot,\n        # unrelated HOLD, unexpected code or wrong single expected code as H.\n        ok(not directory_fixture_rejected(lambda:None))\n        for wrong in ("inventory-entry","inventory-cap","unrecognized-synthetic"):\n            ok(not directory_fixture_rejected(lambda wrong=wrong:synthetic_directory_hold(wrong)))\n        ok(not directory_fixture_rejected(lambda:synthetic_directory_hold("inventory-root"),"inventory-directory"))\n        ok(not directory_fixture_rejected(lambda:synthetic_directory_hold("inventory-directory"),"inventory-root"))\n        with role(path("directory-identity")) as inv:\n            ok(inv.snapshot(deadline())==0)\n            other=top/"tmp-moved";os.rename(inv.root/"tmp",other);(inv.root/"tmp").mkdir()\n            bad(lambda:inv.snapshot(deadline()),"inventory-directory")\n        with role(path("short")) as inv:\n            bad(lambda:inv.snapshot(time.monotonic_ns()-1),"inventory-deadline")\n        with role(path("filecap"),cap=500) as inv:\n            (inv.root/"out"/"large.o").write_bytes(b"x"*101)\n            bad(lambda:inv.snapshot(deadline()),"inventory-cap")\n        root=path("global");root.mkdir();(root/"units").mkdir();(root/"control").mkdir()\n        (root/"units"/"0000").mkdir();(root/"units"/"0001").mkdir()\n        prior=root/"units"/"0000"/"prior.o";prior.write_bytes(b"prior")\n        with OwnedInventory(root,{"units":"tree","control":"flat"},(),(),100,12000,\n              (("units","0001"),("control","selected.stdout"))) as inv:\n            ok(inv.snapshot(deadline())==5 and not inv.handles)\n            (root/"units"/"0001"/"now.o").write_bytes(b"now")\n            ok(inv.snapshot(deadline())==8 and len(inv.handles)==1)\n            prior.write_bytes(b"changed")\n            bad(lambda:inv.snapshot(deadline()),"inventory-fixed-change")\n    return {"positive":positives,"negative":negatives,"actualActorStarts":0,\n            "syntheticDescriptorIdentityAndBoundedRejoin":True,\n            "continuousKernelQuotaClaim":False}\n'
+          )
+          INVENTORY_PIN=(26327, 'd40e2baf162f8bf48a524435eaa23a43793da73194c7f809f4ba1c3fb0b4128d')
+          ROLE_TEXT=(
+            '#!/usr/bin/env python3\n"""Inactive public SQLite stock out-of-tree configure-only family role."""\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport re\nimport stat\nimport subprocess\nimport sys\n\nSCHEMA="lx.public.L87.sqlite3330000.stock.target.configure.only/v1"\nSOURCE_SHA="106a2c48c7f75a298a7557bcc0d5f4f454e5b43811cc738b7ca294d6956bbb15"\nSDK_PIN=(192383077,"b761e3a0721dbae9c09a0059e5fdb2bf917d1b4a8a7b430fb3b5aafb0984b2c4")\nTARGET_REQUEST="wasm32-unknown-wasip1"\nCC_TARGET="wasm32-wasip1"\nSOURCE_ROLES=("configure","config.guess","config.sub","sqlite3.c","sqlite3.h","sqlite3ext.h","Makefile.in")\nSDK_ROLES={"clang":"bin/clang","clangxx":"bin/clang++","ar":"bin/llvm-ar",\n           "ranlib":"bin/llvm-ranlib","ld":"bin/wasm-ld","nm":"bin/llvm-nm"}\nFLAGS=("--disable-readline","--disable-editline","--disable-dynamic-extensions",\n       "--enable-static","--disable-shared","--enable-threadsafe")\nHEX=re.compile(r"[0-9a-f]{64}\\Z")\nPATH_RE=re.compile(r"/[A-Za-z0-9._/+\\-]+\\Z")\nTRIPLE_RE=re.compile(r"[A-Za-z0-9_+.\\-]{1,128}\\Z")\nFILE_CAP=16*1024**2\nPLAN_CAP=65536\nclass Hold(Exception):pass\nPHASE="entry"\nQUERY_ROWS=[]\nCONFIGURE_EXEC_ATTEMPTED=False\ndef need(ok,code):\n    if not ok:raise Hold(code)\ndef pin(raw):return (len(raw),hashlib.sha256(raw).hexdigest())\ndef stat9(s):\n    return (s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid,s.st_nlink,\n            s.st_size,s.st_mtime_ns,s.st_ctime_ns)\ndef safe_abs(s):\n    need(type(s) is str and 1<len(s)<=1024 and PATH_RE.fullmatch(s) and\n         str(Path(s))==s and ".." not in Path(s).parts and "." not in Path(s).parts,\n         "absolute-path-shape")\n    return Path(s)\ndef safe_pin(v,cap):\n    need(type(v) is list and len(v)==2 and type(v[0]) is int and 0<v[0]<=cap and\n         type(v[1]) is str and HEX.fullmatch(v[1]),"file-pin-shape")\n    return tuple(v)\ndef safe_stat(v):\n    need(type(v) is list and len(v)==9 and all(type(x) is int and x>=0 for x in v) and\n         stat.S_ISREG(v[2]) and v[5]>=1 and v[6]>0,"file-stat-shape")\n    return tuple(v)\ndef row(v,lexical,anchor,cap,allow_alias):\n    need(type(v) is dict and set(v)=={"lexical","canonical","pin","stat9"},"role-row-shape")\n    p=safe_abs(v["lexical"]);q=safe_abs(v["canonical"])\n    need(p==lexical and q.is_relative_to(anchor) and (allow_alias or q==p),"role-path-binding")\n    x=safe_pin(v["pin"],cap);s=safe_stat(v["stat9"])\n    need(s[6]==x[0],"role-size-rejoin")\n    return p,q,x,s\ndef validate_plan(v):\n    need(type(v) is dict and set(v)=={"schema","sourceArchive","sdkArchive","sourceRoot","sdkRoot",\n          "generatedRoot","sysroot","sourceRows","sdkRows","shellRow"} and v["schema"]==SCHEMA,"plan-schema")\n    need(type(v["sourceArchive"]) is list and len(v["sourceArchive"])==2 and\n         type(v["sourceArchive"][0]) is int and 0<v["sourceArchive"][0]<=5*1024**2 and\n         v["sourceArchive"][1]==SOURCE_SHA and tuple(v["sdkArchive"])==SDK_PIN,"archive-authority")\n    source=safe_abs(v["sourceRoot"]);sdk=safe_abs(v["sdkRoot"]);root=safe_abs(v["generatedRoot"])\n    sysroot=safe_abs(v["sysroot"])\n    need(source.name=="sqlite-autoconf-3330000" and sdk.name=="wasi-sdk-34.0-x86_64-linux" and\n         sysroot==sdk/"share/wasi-sysroot" and root.name.startswith("lx-L87-sqlite3330000-configure-"),\n         "role-roots")\n    for a,b in ((source,sdk),(source,root),(sdk,root)):\n        need(not a.is_relative_to(b) and not b.is_relative_to(a),"role-roots-overlap")\n    need(type(v["sourceRows"]) is dict and set(v["sourceRows"])==set(SOURCE_ROLES) and\n         type(v["sdkRows"]) is dict and set(v["sdkRows"])==set(SDK_ROLES),"role-roster")\n    src={k:row(v["sourceRows"][k],source/k,source,FILE_CAP,False) for k in SOURCE_ROLES}\n    sdkrows={k:row(v["sdkRows"][k],sdk/p,sdk,512*1024**2,True) for k,p in SDK_ROLES.items()}\n    sh=row(v["shellRow"],Path("/bin/sh"),Path("/usr/bin"),FILE_CAP,True)\n    return source,sdk,root,sysroot,src,sdkrows,sh\ndef rejoin(r):\n    p,q,expected,s=r\n    need(p.resolve(strict=True)==q and q.resolve(strict=True)'
+            '==q and\n         stat9(q.lstat())==s and stat9(q.stat())==s and stat.S_ISREG(q.lstat().st_mode) and\n         expected[0]==s[6],"role-stat-rejoin")\n    return p\ndef verified_plan_file(p,sha):\n    p=safe_abs(p)\n    need(p.resolve(strict=True)==p and type(sha) is str and HEX.fullmatch(sha),"plan-pin")\n    a=p.lstat();fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC)\n    try:\n        b=os.fstat(fd)\n        need(stat.S_ISREG(b.st_mode) and stat9(a)==stat9(b) and 0<b.st_size<=PLAN_CAP,"plan-pin")\n        raw=bytearray()\n        while len(raw)<b.st_size:\n            chunk=os.read(fd,b.st_size-len(raw))\n            need(bool(chunk),"plan-short");raw.extend(chunk)\n        need(not os.read(fd,1) and stat9(os.fstat(fd))==stat9(b)==stat9(p.lstat()) and\n             p.resolve(strict=True)==p and hashlib.sha256(raw).hexdigest()==sha,"plan-pin")\n    finally:os.close(fd)\n    return json.loads(raw)\ndef base_env(root,shell):\n    # No caller CFLAGS, CPPFLAGS, LDFLAGS, CONFIG_SITE, host lib or cache.\n    return {"PATH":"/usr/local/bin:/usr/bin:/bin","HOME":str(root/"tmp"),"TMPDIR":str(root/"tmp"),\n            "LANG":"C","LC_ALL":"C","TZ":"UTC","CONFIG_SITE":"/dev/null",\n            "CONFIG_SHELL":str(shell),"SHELL":str(shell)}\ndef validate_build_triplet(v):\n    need(type(v) is str and TRIPLE_RE.fullmatch(v) and v.startswith("x86_64-") and\n         "linux" in v.split("-"),"stock-build-triplet")\n    return v\ndef configuration(source,sdk,root,sysroot,src,tools,sh,build,host):\n    validate_build_triplet(build)\n    need(host==TARGET_REQUEST,"stock-host-triplet")\n    shell=sh[0]\n    env=base_env(root,shell)\n    target=" --target="+CC_TARGET+" --sysroot="+str(sysroot)\n    # Preserve stock default CFLAGS, CXXFLAGS, CPPFLAGS, LDFLAGS and\n    # THREADSAFE detection. Explicit exact selected SDK tools, not host aliases.\n    env.update({"CC":str(tools["clang"][0])+target,"CXX":str(tools["clangxx"][0])+target,\n                "AR":str(tools["ar"][0]),"RANLIB":str(tools["ranlib"][0]),\n                "LD":str(tools["ld"][0]),"NM":str(tools["nm"][0])})\n    argv=[str(shell),str(src["configure"][0]),"--srcdir="+str(source),\n          "--build="+build,"--host="+host,"--prefix="+str(root/"out"/"target"),*FLAGS]\n    need(len(argv)==12 and len(env)<=32 and not ({"CFLAGS","CPPFLAGS","LDFLAGS","ac_cv_func_pthread_create",\n         "ac_cv_func_dlopen","SQLITE_THREADSAFE"}&set(env)),"configure-exact-scope")\n    return argv,env\ndef query(shell,script,args,root,tag,env):\n    need(tag in ("config-guess","config-sub") and type(args) is list and\n         (args==[] if tag=="config-guess" else args==[TARGET_REQUEST]),"query-scope")\n    out=root/"out";p=out/(tag+".stdout");e=out/(tag+".stderr")\n    record={"role":tag,"selectedAttempted":False,"popenReturned":False,"directWaitKnown":False,\n            "rc":None,"stdoutBytes":None,"stderrBytes":None}\n    QUERY_ROWS.append(record)\n    fd=os.open(p,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW|os.O_CLOEXEC,0o600)\n    try:\n        ed=os.open(e,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW|os.O_CLOEXEC,0o600)\n        try:\n            record["selectedAttempted"]=True\n            proc=subprocess.Popen([str(shell),str(script),*args],cwd=out,env=env,\n                                  stdin=subprocess.DEVNULL,stdout=fd,stderr=ed,close_fds=True)\n            record["popenReturned"]=True\n            try:code=proc.wait(timeout=10)\n            except subprocess.TimeoutExpired:\n                proc.kill()\n                code=proc.wait(timeout=5)\n                record["directWaitKnown"]=proc.returncode==code\n                record["rc"]=code\n                raise Hold("stock-query-timeout")\n            record["directWaitKnown"]=proc.returncode==code\n            record["rc"]=code\n            need(record["directWaitKnown"] and code==0,"stock-query-nonzero")\n        finally:os.close(ed)\n    finally:os.close(fd)\n    def small(q):\n        st=q.lstat()\n        need(stat.S_ISREG(st.st_mode) and 0<=st.st_size<=4096,"stock-query-output")\n        wit'
+            'h q.open("rb") as f:\n            a=os.fstat(f.fileno());b=f.read(4097);c=os.fstat(f.fileno())\n        need(stat9(st)==stat9(a)==stat9(c)==stat9(q.lstat()) and len(b)==st.st_size,"stock-query-output")\n        return b\n    data=small(p);err=small(e)\n    record["stdoutBytes"]=len(data);record["stderrBytes"]=len(err)\n    need(not err and data.endswith(b"\\n") and data.count(b"\\n")==1,"stock-query-output")\n    result=data[:-1].decode("ascii")\n    need(TRIPLE_RE.fullmatch(result),"stock-query-output")\n    return result\ndef actual(plan):\n    global PHASE,CONFIGURE_EXEC_ATTEMPTED\n    PHASE="plan-validation"\n    source,sdk,root,sysroot,src,tools,sh=validate_plan(plan)\n    need(Path.cwd()==root and all(q.resolve(strict=True)==q and q.is_dir() for q in\n         (source,sdk,root,sysroot,root/"out",root/"tmp",root/"control")),"role-actual-root")\n    # The family guard started with an empty generated root. Source archive\n    # and SDK are separately authenticated inputs; all stock writable paths\n    # must stay in out/tmp/control. No unaccounted CWD or copied cache.\n    need(not any((root/"out").iterdir()) and not any((root/"tmp").iterdir()),"role-generated-fresh")\n    for r in (*src.values(),*tools.values(),sh):rejoin(r)\n    for k in SDK_ROLES:\n        need(os.access(tools[k][0],os.X_OK),"sdk-tool-executable")\n    need(os.access(sh[0],os.X_OK),"host-shell-executable")\n    shell=sh[0];env=base_env(root,shell)\n    PHASE="stock-config-guess"\n    build=query(shell,src["config.guess"][0],[],root,"config-guess",env)\n    validate_build_triplet(build)\n    PHASE="stock-config-sub"\n    host=query(shell,src["config.sub"][0],[TARGET_REQUEST],root,"config-sub",env)\n    need(host==TARGET_REQUEST,"stock-host-triplet")\n    PHASE="stock-configure-exec"\n    for r in (*src.values(),*tools.values(),sh):rejoin(r)\n    argv,env=configuration(source,sdk,root,sysroot,src,tools,sh,build,host)\n    # Exec the genuine selected stock configure as the same family root PID,\n    # with cwd inside accounted out. No new session, arbitrary shell string,\n    # source patch, cache, fake result, build, install, or alternate target.\n    os.chdir(root/"out")\n    CONFIGURE_EXEC_ATTEMPTED=True\n    os.execve(shell,argv,env)\ndef main():\n    global PHASE\n    PHASE="plan-pin"\n    need(len(sys.argv)==5 and sys.argv[1]=="--role-plan" and sys.argv[3]=="--plan-sha256","role-cli")\n    actual(verified_plan_file(sys.argv[2],sys.argv[4]))\n    raise Hold("configure-exec-returned")\nif __name__=="__main__":\n    try:main()\n    except Exception as exc:\n        # Fixed phase/codes only, no raw stdout/stderr, source paths, argv,\n        # environment or arbitrary exception text. Outer family guard remains\n        # authoritative for actual root/descendant release.\n        known=frozenset(("absolute-path-shape","file-pin-shape","file-stat-shape","role-row-shape",\n            "role-path-binding","role-size-rejoin","plan-schema","archive-authority","role-roots",\n            "role-roots-overlap","role-roster","role-stat-rejoin","plan-pin","plan-short",\n            "stock-build-triplet","stock-host-triplet","configure-exact-scope","query-scope",\n            "stock-query-timeout","stock-query-nonzero","stock-query-output","role-actual-root",\n            "role-generated-fresh","sdk-tool-executable","host-shell-executable","role-cli","configure-exec-returned"))\n        code=exc.args[0] if isinstance(exc,Hold) and len(exc.args)==1 and exc.args[0] in known else "bounded-exception"\n        print(json.dumps({"stage":"sqlite-stock-target-configure-role","status":"HOLD","phase":PHASE,\n            "code":code,"stockQueries":QUERY_ROWS,"configureExecAttempted":CONFIGURE_EXEC_ATTEMPTED,\n            "noRetry":True},sort_keys=True),flush=True)\n        raise SystemExit(2)\n'
+          )
+          ROLE_PIN=(11747, '4f9ed702f4619ccda2d3e2bed9db81dfa569050ddeb38cdaad1281722bd06eb9')
+          M=1024**2
+          G=1024**3
+          RAM=8069840896
+          CG=Path("/sys/fs/cgroup")
+          BODY_CAP=16*M
+          SDK_CAP=192383077
+          SQLITE_CAP=5*M
+          SRC_BYTE_CAP=SDK_CAP+SQLITE_CAP
+          SOURCE_ROWS=(
+              ("sdk","https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-34/wasi-sdk-34.0-x86_64-linux.tar.gz",True,SDK_CAP,"b761e3a0721dbae9c09a0059e5fdb2bf917d1b4a8a7b430fb3b5aafb0984b2c4","wasi-sdk-34.0-x86_64-linux.tar.gz","wasi-sdk-34.0-x86_64-linux",2048*M,100000,("github.com","release-assets.githubusercontent.com","objects.githubusercontent.com")),
+              ("sqlite","https://www.sqlite.org/2020/sqlite-autoconf-3330000.tar.gz",False,SQLITE_CAP,"106a2c48c7f75a298a7557bcc0d5f4f454e5b43811cc738b7ca294d6956bbb15","sqlite-autoconf-3330000.tar.gz","sqlite-autoconf-3330000",64*M,10000,("www.sqlite.org","sqlite.org")),
+          )
+          C_PIN=(118616,"061f88b9f4c48f3742434c2513d5038ab7fa4dc27abff5cb13b5eaedcb51d6ea")
+          T_PIN=(1426,"6c99aa92231dbe32c0cba01974e3f4c8814454f13c5bc2dd5a7f5b7439cd5237")
+          SDK_VERSION=b"34.0\nwasi-libc: 2e6fb9d8ee0c\nllvm: 895aa2c896ad\nllvm-version: 23.1.0\nconfig: f992bcc08219\n"
+          WORK=Path("/tmp/lx-public-L87-sqlite-target-configure-v1_1")
+          TARGET_REQUEST="wasm32-unknown-wasip1"
+          SCHEMA="lx.public.L87.sqlite3330000.stock.target.configure.only/v1"
+          SOURCE_ROLES=("configure","config.guess","config.sub","sqlite3.c","sqlite3.h","sqlite3ext.h","Makefile.in")
+          SDK_ROLES={"clang":"bin/clang","clangxx":"bin/clang++","ar":"bin/llvm-ar","ranlib":"bin/llvm-ranlib","ld":"bin/wasm-ld","nm":"bin/llvm-nm"}
+          OBS={"sourceStarts":0,"sourceVerified":0,"sourceBytes":0,"networkPolicyInstalled":False,"familyStarted":False,"familyLaunchKnown":True,"familyReleaseKnown":None}
+          PHASE="entry"
+          class Hold(Exception):pass
+          class ConfigureHold(Hold):pass
+          def need(ok,code):
+              if not ok:raise Hold(code)
+          def pin(b):return (len(b),hashlib.sha256(b).hexdigest())
+          def emit(stage,**d):
+              print(json.dumps({"stage":stage,**d},sort_keys=True,separators=(",",":")),flush=True)
+          def small(p,cap=65536):
+              with open(p,"rb") as f: b=f.read(cap+1)
+              need(len(b)<=cap,"read-cap")
+              return b.decode("ascii","strict")
+          def uint(s):
+              need(re.fullmatch(r"0|[1-9][0-9]{0,17}",s) is not None,"numeric-shape")
+              return int(s)
+          def fields(p):
+              d={}
+              for l in small(p).splitlines():
+                  a=l.split(); need(len(a)==2 and a[0] not in d,"field-shape")
+                  d[a[0]]=uint(a[1])
+              return d
+          def meminfo():
+              d={}
+              for l in small("/proc/meminfo").splitlines():
+                  if l.startswith(("MemTotal:","MemAvailable:")):
+                      a=l.split(); need(len(a)==3 and a[2]=="kB" and a[0] not in d,"meminfo-shape")
+                      d[a[0]]=uint(a[1])*1024
+              need(set(d)=={"MemTotal:","MemAvailable:"} and 0<d["MemAvailable:"]<=d["MemTotal:"],"meminfo-shape")
+              return d["MemTotal:"],d["MemAvailable:"]
+          def guard(show=True):
+              total,available=meminfo()
+              mem=uint(small(CG/"memory.max",64).strip()); swap=uint(small(CG/"memory.swap.max",64).strip())
+              pids=uint(small(CG/"pids.max",64).strip()); cpu=small(CG/"cpu.max",64).split()
+              need(len(cpu)==2,"cpu-quota-shape"); quota,period=map(uint,cpu)
+              current=uint(small(CG/"memory.current",64).strip()); pc=uint(small(CG/"pids.current",64).strip())
+              ev=fields(CG/"memory.events"); pe=fields(CG/"pids.events")
+              need({"max","oom","oom_kill"}<=ev.keys() and "max" in pe,"event-shape")
+              row={"hostMemTotal":total,"hostMemAvailable":available,"memoryMax":mem,"memorySwapMax":swap,
+                   "pidsMax":pids,"cpuQuota":quota,"cpuPeriod":period,"memoryCurrent":current,"pidsCurrent":pc,
+                   "memoryEvents":{k:ev[k] for k in ("max","oom","oom_kill")},"pidsEventsMax":pe["max"]}
+              if show: emit("container-capability-resource",**row)
+              need(mem==2*G and swap==0 and pids==16 and quota==period==100000,"cgroup-hard-profile")
+              need(0<current<=mem and 1<=pc<=pids and all(v==0 for v in row["memoryEvents"].values()) and pe["max"]==0,"cgroup-budget-or-event")
+              need(available>=RAM and total>=RAM,"host-protected-reserve")
+              return row
+          def privileges():
+              need(os.getuid()==os.geteuid()==1001 and os.getgid()==os.getegid()==1001 and set(os.getgroups())<={1001},"nonroot-identity")
+              status={}
+              for l in small("/proc/self/status").splitlines():
+                  if l.startswith(("CapEff:","CapPrm:","NoNewPrivs:","Seccomp:","Seccomp_filters:")):
+                      k,v=l.split(":",1); need(k not in status,"privilege-shape"); status[k]=v.strip()
+              need(status.get("CapEff")=="0000000000000000" and status.get("CapPrm")=="0000000000000000" and status.get("NoNewPrivs")=="1" and status.get("Seccomp")=="2","privilege-profile")
+              need(small("/proc/self/cgroup",4096)=="0::/\n","cgroup-namespace")
+              matches=[]; proc=[]; proc_meminfo_mount=False
+              for l in small("/proc/self/mountinfo",262144).splitlines():
+                  a=l.split(); i=a.index("-")
+                  if a[i+1]=="cgroup2": matches.append(a)
+                  if a[4]=="/proc" and a[i+1]=="proc": proc.append(a)
+                  if a[4]=="/proc/meminfo": proc_meminfo_mount=True
+              need(len(proc)==1 and proc[0][3]=="/" and not proc_meminfo_mount,"host-proc-meminfo-mount")
+              need(len(matches)==1 and matches[0][3:5]==["/","/sys/fs/cgroup"] and "ro" in matches[0][5].split(","),"cgroup2-root-readonly")
+              for name in ("cgroup.procs","cgroup.subtree_control","memory.max","memory.swap.max","pids.max","cpu.max"):
+                  need(not os.access(CG/name,os.W_OK),"cgroup-control-writable")
+              sockets=[]
+              for p in ("/var/run/docker.sock","/run/docker.sock"):
+                  try: s=os.stat(p)
+                  except FileNotFoundError: sockets.append(False); continue
+                  need(stat.S_ISSOCK(s.st_mode) and not os.access(p,os.W_OK,effective_ids=True),"docker-socket-writable-or-unknown")
+                  sockets.append(True)
+              emit("container-capability-unprivileged",uid=1001,gid=1001,supplementaryGroups=sorted(os.getgroups()),
+                   capEffZero=True,capPrmZero=True,noNewPrivs=True,seccompMode=2,cgroupRootReadOnly=True,
+                   dockerSocketPresent=any(sockets),dockerSocketWritable=False)
+          def member(name,root,directory=False):
+              q=PurePosixPath(name)
+              need(not q.is_absolute() and q.parts and q.parts[0]==root and ".." not in q.parts and "." not in q.parts
+                   and "\\" not in name and "\x00" not in name and (name==str(q) or (directory and name==str(q)+"/")),"tool-tar-member-path")
+              return q
+          def no_socket_fds():
+              n=0
+              with os.scandir("/proc/self/fd") as entries:
+                  for entry in entries:
+                      n+=1; need(n<=32 and entry.name.isascii() and entry.name.isdigit(),"controller-fd-shape")
+                      target=os.readlink(entry.path)
+                      need(not target.startswith("socket:["),"controller-socket-fd-retained")
+              return n
+          def install_policy(deny_process):
+              # Public Linux x86_64 policy, fail closed. Parent stages deny network
+              # and io_uring; actual compiler and typed proof additionally deny clone.
+              need(os.uname().machine=="x86_64","policy-architecture")
+              class Filter(ctypes.Structure):
+                  _fields_=[("code",ctypes.c_ushort),("jt",ctypes.c_ubyte),
+                            ("jf",ctypes.c_ubyte),("k",ctypes.c_uint32)]
+              class Program(ctypes.Structure):
+                  _fields_=[("len",ctypes.c_ushort),("filter",ctypes.POINTER(Filter))]
+              KILL=0x80000000; ALLOW=0x7fff0000; ERRNO=0x00050001
+              denied=(41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,
+                      288,299,307,425,426,427)
+              if deny_process:
+                  denied+=(56,57,58,435)
+              rows=[(0x20,0,0,4),(0x15,1,0,0xc000003e),(0x06,0,0,KILL),
+                    (0x20,0,0,0),(0x35,0,1,0x40000000),(0x06,0,0,KILL)]
+              for n in denied:
+                  rows.extend([(0x15,0,1,n),(0x06,0,0,ERRNO)])
+              rows.append((0x06,0,0,ALLOW))
+              filt=(Filter*len(rows))(*(Filter(*x) for x in rows))
+              prog=Program(len(rows),filt)
+              libc=ctypes.CDLL(None,use_errno=True)
+              need(libc.prctl(38,1,0,0,0)==0 and libc.prctl(22,2,ctypes.byref(prog),0,0)==0,
+                   "linux-policy")
+              status=dict(line.split(":",1) for line in Path("/proc/self/status").read_text().splitlines() if ":" in line)
+              need(status.get("Seccomp","").strip()=="2" and status.get("NoNewPrivs","").strip()=="1",
+                   "policy-readback")
+          def stat9(s):return (s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid,s.st_nlink,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
+          def file_read(root,p,cap=BODY_CAP):
+              need(root.is_absolute() and root.resolve(strict=True)==root and p.is_absolute()
+                   and p.is_relative_to(root) and p.resolve(strict=True)==p,"configure-path")
+              st=p.lstat();need(stat.S_ISREG(st.st_mode) and not p.is_symlink() and 0<st.st_size<=cap,"configure-output-cap")
+              fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC)
+              with os.fdopen(fd,"rb") as f:
+                  a=os.fstat(f.fileno());need(stat9(st)==stat9(a),"configure-output-pin")
+                  b=f.read(cap+1);z=os.fstat(f.fileno())
+              need(len(b)==st.st_size and stat9(a)==stat9(z)==stat9(p.lstat()),"configure-output-pin")
+              return b,stat9(a)
+          def identity(p):
+              s=p.lstat();need(stat.S_ISREG(s.st_mode) and not p.is_symlink(),"source-archive-stat")
+              return stat9(s)
+          def source_url(url,hosts):
+              p=urllib.parse.urlsplit(url)
+              need(p.scheme=="https" and p.hostname in hosts and not p.username and not p.password and p.port in (None,443),"source-url")
+          def timecheck(deadline):need(time.monotonic_ns()<=deadline,"source-deadline")
+          def source_header(headers,exact,cap):
+              cl=headers.get_all("Content-Length") or [];te=headers.get_all("Transfer-Encoding") or []
+              ce=headers.get_all("Content-Encoding") or []
+              need(len(cl)<=1 and len(te)<=1 and len(ce)<=1 and not(cl and te),"source-content-length")
+              if te:need(te[0].lower().strip()=="chunked","source-content-length")
+              if ce:need(ce[0].lower().strip()=="identity","source-content-type")
+              ct=headers.get_all("Content-Type") or []
+              need(len(ct)<=1 and (not ct or ct[0].split(";",1)[0].strip().lower() not in ("text/html","application/json")),"source-content-type")
+              declared=None
+              if cl:
+                  need(re.fullmatch(r"[1-9][0-9]{0,17}",cl[0]) is not None,"source-content-length")
+                  declared=int(cl[0]);need(declared<=cap and (not exact or declared==cap),"source-content-length")
+              return declared
+          def bounded_source_stream(r,f,cap,declared,h,obs,guard,deadline):
+              n=0;limit=cap if declared is None else declared
+              need(0<limit<=cap,"source-content-length")
+              while n<limit:
+                  timecheck(deadline);take=min(M,limit-n)
+                  b=r.read(take);need(type(b) is bytes and len(b)<=take,"source-download-cap")
+                  if not b:break
+                  n+=len(b);obs["sourceBytes"]+=len(b)
+                  need(n<=cap and obs["sourceBytes"]<=SRC_BYTE_CAP,"source-download-cap")
+                  h.update(b);need(f.write(b)==len(b),"source-download-short");guard(False)
+              # No extra byte is ever fetched above the approved cap. H if an
+              # unknown-length stream fills the cap before an observable EOF.
+              need(declared is not None or n<cap,"source-download-cap")
+              return n
+          def sealed_identity(before,after):
+              # Permission sealing intentionally changes only writable mode bits and ctime.
+              return (before[:2]==after[:2] and after[2]==(before[2]&~0o222)
+                      and before[3:8]==after[3:8])
+          def input_tree(root,guard,seal=False):
+              """Bounded metadata only over exact owned extracted input tree.
+              Remove write mode bits during prep; verify stable no-change stat digest later.
+              Same UID can chmod, so this is not a kernel read-only mount or runtime quota.
+              """
+              need(root.is_absolute() and root.resolve(strict=True)==root,"source-variant-rejoin")
+              deadline=time.monotonic_ns()+30_000_000_000;h=hashlib.sha256();count=0;dirs=0
+              def tick():
+                  nonlocal count
+                  count+=1;need(count<=100001 and time.monotonic_ns()<=deadline,"source-acquisition")
+                  if count%128==0:guard(False)
+              def charge(rel,st,link=None):
+                  h.update((json.dumps([rel,stat9(st),link],ensure_ascii=True,separators=(",",":"))+"\n").encode("utf8"))
+              def listing(fd):
+                  with os.scandir(fd) as entries:
+                      names=[]
+                      for e in entries:
+                          n=e.name
+                          need(n not in (".","..") and 0<len(n.encode("utf8"))<=255 and "/" not in n and "\\" not in n and "\0" not in n,"source-variant-path")
+                          names.append(n);need(len(names)<=100000,"source-acquisition")
+                  return sorted(names)
+              def walk(fd,rel):
+                  nonlocal dirs
+                  tick();dirs+=1
+                  need(dirs<=20000 and len(rel)<=64,"source-acquisition")
+                  a=os.fstat(fd);need(stat.S_ISDIR(a.st_mode) and not (a.st_mode&0o7000),"source-variant-file")
+                  names=listing(fd)
+                  for name in names:
+                      path=rel+(name,);st=os.stat(name,dir_fd=fd,follow_symlinks=False)
+                      if stat.S_ISDIR(st.st_mode):
+                          q=os.open(name,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=fd)
+                          try:
+                              need(stat9(st)==stat9(os.fstat(q)),"source-variant-rejoin")
+                              walk(q,path)
+                              need(stat9(os.fstat(q))==stat9(os.stat(name,dir_fd=fd,follow_symlinks=False)),"source-variant-rejoin")
+                          finally:os.close(q)
+                      elif stat.S_ISREG(st.st_mode):
+                          tick();need(not (st.st_mode&0o7000),"source-variant-file")
+                          q=os.open(name,os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=fd)
+                          try:
+                              need(stat9(st)==stat9(os.fstat(q)),"source-variant-rejoin")
+                              if seal and st.st_mode&0o222:os.fchmod(q,stat.S_IMODE(st.st_mode)&~0o222)
+                              z=os.fstat(q)
+                              need(not z.st_mode&0o222 and (sealed_identity(stat9(st),stat9(z)) if seal else stat9(st)==stat9(z))
+                                   and stat9(z)==stat9(os.stat(name,dir_fd=fd,follow_symlinks=False)),"source-variant-rejoin")
+                              charge(path,z)
+                          finally:os.close(q)
+                      elif stat.S_ISLNK(st.st_mode):
+                          tick();ln=os.readlink(name,dir_fd=fd)
+                          need(not Path(ln).is_absolute() and (root.joinpath(*path)).resolve(strict=True).is_relative_to(root)
+                               and stat9(st)==stat9(os.stat(name,dir_fd=fd,follow_symlinks=False)),"source-variant-rejoin")
+                          charge(path,st,ln)
+                      else:raise ConfigureHold("source-variant-file")
+                  need(listing(fd)==names,"source-variant-rejoin")
+                  z=os.fstat(fd);need(stat9(a)==stat9(z),"source-variant-rejoin")
+                  if seal and z.st_mode&0o222:os.fchmod(fd,stat.S_IMODE(z.st_mode)&~0o222)
+                  end=os.fstat(fd)
+                  need(not end.st_mode&0o222 and (sealed_identity(stat9(z),stat9(end)) if seal else stat9(z)==stat9(end)),"source-variant-rejoin")
+                  charge(rel,end)
+              q=os.open(root,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC)
+              try:
+                  walk(q,())
+                  need(stat9(os.fstat(q))==stat9(root.lstat()),"source-variant-rejoin")
+              finally:os.close(q)
+              guard();need(time.monotonic_ns()<=deadline,"source-acquisition")
+              return {"entries":count,"directories":dirs,"statDigest":h.hexdigest(),"modeReadOnly":True,"kernelReadOnlyMountClaim":False}
+          def archive_identity(p):return identity(p)
+          def extract_tar(row,archive,identity,dest,deadline):
+              role,url,nwant,digest,root,expanded,count=row
+              need(role in ("sdk","sqlite") and archive_identity(archive)==identity,"tool-tar-pin-rejoin")
+              records={}; total=0; n=0
+              with tarfile.open(archive,"r:gz") as tf:
+                  for m in tf:
+                      timecheck(deadline); n+=1
+                      need(n<=count and 0<=m.size<=512*M,"tool-tar-entry-cap")
+                      q=member(m.name,root,m.isdir())
+                      need(str(q) not in records and (m.isdir() or m.isreg() or m.issym() or m.islnk()),"tool-tar-kind-or-duplicate")
+                      if m.issym() or m.islnk():
+                          need(role=="sdk","sqlite-source-link-unexpected")
+                          need(not PurePosixPath(m.linkname).is_absolute(),"tool-tar-absolute-link")
+                          target=posixpath.normpath(posixpath.join(posixpath.dirname(m.name),m.linkname) if m.issym() else m.linkname)
+                          member(target,root)
+                      if len(q.parts)>1: need((dest/m.name).parent.resolve().is_relative_to(dest/root),"tool-tar-parent")
+                      total+=m.size; need(total<=expanded,"tool-tar-expanded-cap")
+                      filtered=tarfile.data_filter(m,str(dest)); need(filtered is not None,"tool-tar-filter")
+                      tf.extract(filtered,path=dest,filter="data")
+                      records[str(q)]=(m.issym() or m.islnk(),m.isreg(),m.size)
+                      if m.isreg():
+                          p=dest/m.name; need(p.is_file() and not p.is_symlink() and p.stat().st_size==m.size,"tool-tar-file-size")
+                      if n%128==0 or m.size>=4*M: guard(False)
+              base=dest/root; need(base.is_dir() and not base.is_symlink(),"tool-tar-root")
+              for name,(link,regular,size) in records.items():
+                  if link: need((dest/name).resolve(strict=True).is_relative_to(base),"tool-tar-link-target")
+              need(archive_identity(archive)==identity,"tool-tar-pin-rejoin")
+              timecheck(deadline); guard()
+              emit("contained-tool-archive-extracted",role=role,entries=n,expandedBytes=total,safePaths=True)
+              return base
+          def source_download(row,dst,deadline):
+              role,url,exact,cap,digest,name,root,expanded,count,hosts=row
+              need(row in SOURCE_ROWS and dst.name==name and not dst.exists() and
+                   tuple(x[0] for x in SOURCE_ROWS)==("sdk","sqlite") and sum(x[3] for x in SOURCE_ROWS)==SRC_BYTE_CAP,"source-roster")
+              source_url(url,hosts);guard();timecheck(deadline)
+              OBS["sourceStarts"]+=1;h=hashlib.sha256()
+              class Redirect(urllib.request.HTTPRedirectHandler):
+                  def redirect_request(self,req,fp,code,msg,headers,newurl):
+                      source_url(newurl,hosts)
+                      return super().redirect_request(req,fp,code,msg,headers,newurl)
+              op=urllib.request.build_opener(urllib.request.ProxyHandler({}),Redirect())
+              req=urllib.request.Request(url,headers={"Accept-Encoding":"identity"})
+              with op.open(req,timeout=5) as r,dst.open("xb") as f:
+                  source_url(r.geturl(),hosts)
+                  declared=source_header(r.headers,exact,cap)
+                  n=bounded_source_stream(r,f,cap,declared,h,OBS,guard,deadline)
+              need(n>0 and (not exact or n==cap) and (declared is None or n==declared) and h.hexdigest()==digest,"source-archive-pin")
+              ident=identity(dst);need(ident[6]==n,"source-archive-stat")
+              OBS["sourceVerified"]+=1
+              emit("sqlite-public-source-archive-verified",role=role,bytes=n,sha256=digest,exactLengthRequired=exact)
+              return ident
+          def acquire(base):
+              guard();need(shutil.disk_usage(base).free>=4*G,"acquisition-disk")
+              deadline=time.monotonic_ns()+180_000_000_000;roots={};archives={};expanded_roots={}
+              old=signal.signal(signal.SIGALRM,lambda *_:need(False,"source-deadline"))
+              signal.setitimer(signal.ITIMER_REAL,180)
+              try:
+                  for row in SOURCE_ROWS:
+                      timecheck(deadline)
+                      role,url,exact,cap,digest,name,tarroot,expanded,count,hosts=row
+                      a=base/name;ident=source_download(row,a,deadline)
+                      dest=base/(role+"-expanded");dest.mkdir(mode=0o700)
+                      # Exact SDK safe extractor, selected SQLite regular/directory-only
+                      # scope. Input tar stream source identity bracket retained.
+                      roots[role]=extract_tar((role,url,ident[6],digest,tarroot,expanded,count),a,ident,dest,deadline)
+                      archives[role]=(a,ident);expanded_roots[role]=dest
+                      need(shutil.disk_usage(base).free>=4*G,"acquisition-disk")
+              finally:
+                  signal.setitimer(signal.ITIMER_REAL,0);signal.signal(signal.SIGALRM,old)
+              need(OBS["sourceStarts"]==OBS["sourceVerified"]==2 and
+                   SDK_CAP<OBS["sourceBytes"]<=SRC_BYTE_CAP,"source-acquisition")
+              timecheck(deadline);guard()
+              return roots,archives,expanded_roots
+          def file_row(lexical,anchor,cap,alias):
+              need(lexical.is_absolute(),"role-source-pin")
+              canonical=lexical.resolve(strict=True)
+              need(canonical.is_relative_to(anchor) and canonical.resolve(strict=True)==canonical and
+                   (alias or canonical==lexical),"role-source-pin")
+              a=canonical.lstat()
+              need(stat.S_ISREG(a.st_mode) and 0<a.st_size<=cap,"role-source-pin")
+              fd=os.open(canonical,os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC)
+              h=hashlib.sha256();n=0;deadline=time.monotonic_ns()+30_000_000_000
+              try:
+                  need(stat9(os.fstat(fd))==stat9(a),"role-source-pin")
+                  while n<a.st_size:
+                      timecheck(deadline)
+                      b=os.read(fd,min(M,a.st_size-n));need(bool(b),"role-source-pin")
+                      n+=len(b);h.update(b);guard(False)
+                  need(not os.read(fd,1) and stat9(os.fstat(fd))==stat9(a)==stat9(canonical.lstat()) and
+                       lexical.resolve(strict=True)==canonical,"role-source-pin")
+              finally:os.close(fd)
+              return {"lexical":str(lexical),"canonical":str(canonical),"pin":[n,h.hexdigest()],"stat9":list(stat9(a))}
+          def materialize(p,text,expected):
+              b=text.encode();need(pin(b)==expected,"public-embedded-pin")
+              fd=os.open(p,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW|os.O_CLOEXEC,0o600)
+              try:
+                  with os.fdopen(fd,"wb",closefd=False) as f:need(f.write(b)==len(b),"public-embedded-pin")
+                  a=os.fstat(fd);need(stat.S_ISREG(a.st_mode) and a.st_size==len(b) and stat9(a)==stat9(p.lstat()),"public-embedded-pin")
+              finally:os.close(fd)
+              return b
+          def module_exact(path,text,expected,name):
+              raw=materialize(path,text,expected)
+              m=types.ModuleType(name);m.__file__=str(path);sys.modules[name]=m
+              exec(compile(raw,str(path),"exec",dont_inherit=True),m.__dict__);return m
+          def small_token(root,p):
+              raw,s=file_read(root,p,4096)
+              need(raw.endswith(b"\n") and raw.count(b"\n")==1,"configure-tuple")
+              v=raw[:-1].decode("ascii")
+              need(re.fullmatch(r"[A-Za-z0-9_+.\-]{1,128}",v) is not None,"configure-tuple")
+              return v
+          def stock_am_cflags(s):
+              # Exact public SQLite 3.33.0 autoconf/configure.ac BUILD_CFLAGS:
+              # selected stock default flags append only these direct definitions;
+              # zlib is conditional on the genuine stock header+link probe. No
+              # unselected FTS3/session/debug profile, forwarding, variable, response,
+              # bare --, undef or arbitrary token can qualify this generated proof.
+              need(type(s) is str and len(s)<=65536 and "\0" not in s,"configure-stock-macros")
+              tokens=shlex.split(s,posix=True)
+              required={"-D_REENTRANT=1","-DSQLITE_THREADSAFE=1","-DSQLITE_OMIT_LOAD_EXTENSION=1",
+                        "-DSQLITE_ENABLE_FTS4","-DSQLITE_ENABLE_FTS5","-DSQLITE_ENABLE_JSON1",
+                        "-DSQLITE_ENABLE_RTREE","-DSQLITE_ENABLE_GEOPOLY"}
+              optional={"-DSQLITE_HAVE_ZLIB"}
+              return (len(tokens)==len(set(tokens)) and required<=set(tokens)<=required|optional)
+          
+          def output_acceptance(root,plan):
+              out=root/"out"
+              build=small_token(out,out/"config-guess.stdout");host=small_token(out,out/"config-sub.stdout")
+              need(build.startswith("x86_64-") and "linux" in build.split("-") and host==TARGET_REQUEST,"configure-tuple")
+              # Exact stock generated files, no configure re-exec, no raw output.
+              observed={}
+              for name,cap in (("Makefile",4*M),("config.log",4*M),("config.status",4*M)):
+                  raw,st=file_read(out,out/name,cap);observed[name]=(raw,st,pin(raw))
+              mf=observed["Makefile"][0].decode("utf8","strict");log=observed["config.log"][0].decode("utf8","strict")
+              args={};wanted={"CC","CXX","AR","RANLIB","LD","NM","AM_CFLAGS"}
+              for line in mf.splitlines():
+                  m=re.fullmatch(r"([A-Za-z_][A-Za-z0-9_]*)[ \t]*=[ \t]*(.*)",line)
+                  if m and m[1] in wanted:
+                      need(m[1] not in args,"configure-output-duplicate");args[m[1]]=m[2].strip()
+              sdk=plan["sdkRows"];target=" --target=wasm32-wasip1 --sysroot="+plan["sysroot"]
+              expected={"CC":sdk["clang"]["lexical"]+target,"CXX":sdk["clangxx"]["lexical"]+target,
+                        "AR":sdk["ar"]["lexical"],"RANLIB":sdk["ranlib"]["lexical"],"LD":sdk["ld"]["lexical"],"NM":sdk["nm"]["lexical"]}
+              observed_tools=set(args)-{"AM_CFLAGS"}
+              required={"CC","AR","RANLIB"};optional={"CXX","LD","NM"}
+              need(required<=observed_tools and observed_tools<=required|optional and
+                   all(args[k]==expected[k] for k in observed_tools),"configure-target-tools")
+              need("AM_CFLAGS" in args and stock_am_cflags(args["AM_CFLAGS"]),"configure-stock-macros")
+              need(all(x in log for x in ("--host="+host,"--build="+build,"--enable-threadsafe","--disable-dynamic-extensions","--disable-readline","--disable-editline","--enable-static","--disable-shared")),"configure-stock-argv")
+              # Stock configure.ac selected options generate these exact BUILD_CFLAGS,
+              # consumed by stock Makefile.am AM_CFLAGS; no pthread runtime claim.
+              return {"actualStockConfigureOutputPins":{k:list(v[2]) for k,v in observed.items()},
+                      "requiredStockTargetToolsExact":True,"actualObservedExactTargetToolRoles":sorted(observed_tools),
+                      "unobservedOptionalTargetToolRoles":sorted(optional-observed_tools),
+                      "stockTargetTriple":host,"actualBuildTripleX86Linux":True,
+                      "stockConfigureFlagsObserved":True,"stockAM_CFLAGSRequiredDefinitionsVerified":True,
+                      "stockAM_CFLAGSExactSelectedDefaultDirectDefinitions":True,
+                      "stockConditionalZlibDefinitionObserved":"-DSQLITE_HAVE_ZLIB" in shlex.split(args["AM_CFLAGS"],posix=True),
+                      "stockReentrantMacroOne":True,"stockThreadsafeMacroOne":True,"stockLoadExtensionOmitMacroOne":True,
+                      "pthreadRuntimeProved":False,"targetBuildAdmission":False,"targetStaticArchiveProduced":False,
+                      "hostSQLiteCLIProved":False}
+          def role_h_projection(x):
+              if type(x) is not dict or set(x)!={"stage","status","phase","code","stockQueries","configureExecAttempted","noRetry"}:
+                  return None
+              phases=("entry","plan-pin","plan-validation","stock-config-guess","stock-config-sub","stock-configure-exec")
+              codes=("absolute-path-shape","file-pin-shape","file-stat-shape","role-row-shape","role-path-binding",
+                  "role-size-rejoin","plan-schema","archive-authority","role-roots","role-roots-overlap","role-roster",
+                  "role-stat-rejoin","plan-pin","plan-short","stock-build-triplet","stock-host-triplet","configure-exact-scope",
+                  "query-scope","stock-query-timeout","stock-query-nonzero","stock-query-output","role-actual-root",
+                  "role-generated-fresh","sdk-tool-executable","host-shell-executable","role-cli","configure-exec-returned","bounded-exception")
+              if (x["stage"]!="sqlite-stock-target-configure-role" or x["status"]!="HOLD" or x["phase"] not in phases or
+                  x["code"] not in codes or x["noRetry"] is not True or type(x["configureExecAttempted"]) is not bool or
+                  type(x["stockQueries"]) is not list or len(x["stockQueries"])>2):
+                  return None
+              roles=[]
+              for q in x["stockQueries"]:
+                  if (type(q) is not dict or set(q)!={"role","selectedAttempted","popenReturned","directWaitKnown","rc","stdoutBytes","stderrBytes"} or
+                      q["role"] not in ("config-guess","config-sub") or q["role"] in roles or
+                      not all(type(q[k]) is bool for k in ("selectedAttempted","popenReturned","directWaitKnown")) or
+                      (q["rc"] is not None and (type(q["rc"]) is not int or not -64<=q["rc"]<=255)) or
+                      any(q[k] is not None and (type(q[k]) is not int or not 0<=q[k]<=4096) for k in ("stdoutBytes","stderrBytes"))):
+                      return None
+                  roles.append(q["role"])
+              return x if roles==["config-guess","config-sub"][:len(roles)] else None
+          def read_fixed_role_h(gen,result):
+              # No selected stdout read unless exact whole family direct release known.
+              if not (result.get("rootDirectOwnedWait") and result.get("rootPIDFDReady") and
+                      result.get("baselineRestored") and result.get("groupEmpty") and not result.get("unknownRelease")):
+                  return {"diagnosticStatus":"release-unconfirmed"}
+              path=gen/"control"/"configure.stdout"
+              try:
+                  st=path.lstat()
+                  if not stat.S_ISREG(st.st_mode) or not 0<st.st_size<=256*1024:return {"diagnosticStatus":"unavailable-or-over-bound-not-read"}
+                  raw,_=file_read(gen,path,256*1024)
+                  rows=[]
+                  for line in raw.splitlines():
+                      if not line.startswith(b"{") or len(line)>4096:continue
+                      try:q=role_h_projection(json.loads(line))
+                      except Exception:continue
+                      if q is not None:rows.append(q)
+                  return {"diagnosticStatus":"exact-fixed-role-H","record":rows[0]} if len(rows)==1 else {"diagnosticStatus":"no-unique-fixed-role-H"}
+              except Exception:return {"diagnosticStatus":"bounded-read-H"}
+          def parent_snapshot(base,fd,expected):
+              need(base.resolve(strict=True)==base and type(expected) is frozenset and len(expected)==6,"source-root")
+              a=os.fstat(fd)
+              need(stat.S_ISDIR(a.st_mode) and stat9(a)==stat9(base.lstat()),"source-root-roster")
+              def listing():
+                  names=set()
+                  with os.scandir(fd) as entries:
+                      for e in entries:
+                          n=e.name
+                          need(n in expected and n not in names and len(names)<6,"source-root-roster")
+                          names.add(n)
+                  need(names==expected,"source-root-roster");return sorted(names)
+              before=listing();rows=[]
+              for name in before:
+                  p=base/name;st=os.stat(name,dir_fd=fd,follow_symlinks=False)
+                  need(p.resolve(strict=True)==p and (stat.S_ISREG(st.st_mode) or stat.S_ISDIR(st.st_mode)) and
+                       stat9(st)==stat9(p.lstat()),"source-root-roster")
+                  rows.append((name,stat9(st)))
+              need(listing()==before and stat9(a)==stat9(os.fstat(fd))==stat9(base.lstat()),"source-root-roster")
+              return stat9(a),rows
+          def parent_rejoin(base,fd,expected,anchor):
+              need(parent_snapshot(base,fd,expected)==anchor,"source-root-generation-rejoin")
+          def family_truth(result):
+              need(type(result) is dict and type(result.get("rootStarts")) is int and result["rootStarts"] in (0,1) and
+                   all(type(result.get(k)) is bool for k in ("unknownRelease","rootPIDFDReady","rootDirectOwnedWait","groupEmpty","baselineRestored")),
+                   "family-return-shape")
+              started=result["rootStarts"]==1
+              rc=result.get("rootRC")
+              need(rc is None or (type(rc) is int and -64<=rc<=255),"family-return-shape")
+              if started:
+                  release=not result["unknownRelease"] and all(result[k] for k in
+                      ("rootPIDFDReady","rootDirectOwnedWait","groupEmpty","baselineRestored"))
+                  need(not release or type(rc) is int,"family-return-shape")
+                  OBS["familyStarted"]=True;OBS["familyLaunchKnown"]=True;OBS["familyReleaseKnown"]=release
+              elif not result["unknownRelease"]:
+                  need(rc is None and not any(result[k] for k in
+                      ("rootPIDFDReady","rootDirectOwnedWait","groupEmpty","baselineRestored")),"family-return-shape")
+                  OBS["familyStarted"]=False;OBS["familyLaunchKnown"]=True;OBS["familyReleaseKnown"]=None
+              else:
+                  OBS["familyStarted"]=None;OBS["familyLaunchKnown"]=False;OBS["familyReleaseKnown"]=None
+          def main():
+              global PHASE
+              PHASE="preactive"
+              need(sys.version_info[:3]==(3,12,16) and os.uname().machine=="x86_64","public-python")
+              privileges();guard();cpus=sorted(os.sched_getaffinity(0))
+              need(len(cpus)>=2 and WORK.parent.resolve(strict=True)==WORK.parent and not WORK.exists() and not WORK.is_symlink(),"source-root")
+              need(shutil.disk_usage(WORK.parent).free>=4*G,"acquisition-disk")
+              WORK.mkdir(mode=0o700)
+              PHASE="public-acquisition"
+              roots,archives,expanded=acquire(WORK)
+              source=roots["sqlite"];sdk=roots["sdk"]
+              PHASE="network-close"
+              before=uint(next(l.split(":",1)[1].strip() for l in small("/proc/self/status").splitlines() if l.startswith("Seccomp_filters:")))
+              no_socket_fds();install_policy(False)
+              after=uint(next(l.split(":",1)[1].strip() for l in small("/proc/self/status").splitlines() if l.startswith("Seccomp_filters:")))
+              need(after==before+1 and no_socket_fds()<=32,"network-policy-filter-count")
+              OBS["networkPolicyInstalled"]=True;emit("sqlite-public-network-closed",networkDenied=True,retainedSocketFds=0)
+              PHASE="seal-inputs"
+              # Archive bytes remain authenticated and retained; only write-mode bits
+              # change before the selected family. This is not a kernel readonly mount.
+              for k,(p,a) in tuple(archives.items()):
+                  need(identity(p)==a,"source-archive-stat")
+                  fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC)
+                  try:
+                      need(stat9(os.fstat(fd))==a,"source-archive-stat")
+                      os.fchmod(fd,stat.S_IMODE(a[2])&~0o222)
+                      z=stat9(os.fstat(fd))
+                      need(sealed_identity(a,z) and identity(p)==z,"source-archive-stat")
+                  finally:os.close(fd)
+                  archives[k]=(p,z)
+              sealed={k:input_tree(v,guard,True) for k,v in expanded.items()}
+              for k,v in expanded.items():need(input_tree(v,guard)==sealed[k],"source-tree-rejoin")
+              compiler=file_row(sdk/"bin/clang",sdk,M,True);tc=file_row(sdk/"share/cmake/wasi-sdk-p1.cmake",sdk,65536,False)
+              version,_=file_read(sdk,sdk/"VERSION",4096)
+              need(tuple(compiler["pin"])==C_PIN and tuple(tc["pin"])==T_PIN and version==SDK_VERSION,"sdk-public-selected-pin")
+              gen=WORK/"lx-L87-sqlite3330000-configure-v1_1";gen.mkdir(mode=0o700)
+              for d in ("out","tmp","control"):(gen/d).mkdir(mode=0o700)
+              ctrl=WORK/"controller-source";ctrl.mkdir(mode=0o700)
+              F=module_exact(ctrl/"family.py",FAMILY_TEXT,FAMILY_PIN,"lx_l87_exact_family")
+              I=module_exact(ctrl/"inventory.py",INVENTORY_TEXT,INVENTORY_PIN,"lx_l87_exact_inventory")
+              rolefile=ctrl/"sqlite-role.py";rolebytes=materialize(rolefile,ROLE_TEXT,ROLE_PIN)
+              sources={k:file_row(source/k,source,16*M,False) for k in SOURCE_ROLES}
+              tools={k:file_row(sdk/v,sdk,512*M,True) for k,v in SDK_ROLES.items()}
+              host_shell=file_row(Path("/bin/sh"),Path("/usr/bin"),16*M,True)
+              python=Path(sys.executable).resolve(strict=True)
+              interpreter=file_row(python,python.parent,16*M,False)
+              sysroot=sdk/"share/wasi-sysroot";need(sysroot.resolve(strict=True)==sysroot and sysroot.is_dir(),"sdk-target-root")
+              plan={"schema":SCHEMA,"sourceArchive":[archives["sqlite"][1][6],SOURCE_ROWS[1][4]],
+                    "sdkArchive":[SDK_CAP,SOURCE_ROWS[0][4]],"sourceRoot":str(source),"sdkRoot":str(sdk),
+                    "generatedRoot":str(gen),"sysroot":str(sysroot),"sourceRows":sources,"sdkRows":tools,"shellRow":host_shell}
+              planraw=(json.dumps(plan,sort_keys=True,separators=(",",":"))+"\n").encode()
+              need(len(planraw)<=65536,"role-plan")
+              planpath=ctrl/"role-plan.json"
+              with planpath.open("xb") as p:need(p.write(planraw)==len(planraw),"role-plan")
+              ctrlsealed=input_tree(ctrl,guard,True)
+              need(input_tree(ctrl,guard)==ctrlsealed,"source-tree-rejoin")
+              expected_siblings=frozenset((archives["sdk"][0].name,archives["sqlite"][0].name,
+                                            expanded["sdk"].name,expanded["sqlite"].name,ctrl.name,gen.name))
+              parent_fd=os.open(WORK,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC)
+              try:
+                  parent_anchor=parent_snapshot(WORK,parent_fd,expected_siblings)
+                  guard();emit("sqlite-stock-configure-selected-source",sourceArchiveBytes=archives["sqlite"][1][6],sdkCompilerPin=compiler["pin"],
+                              sdkVersionExact=True,sourceInputTree=sealed["sqlite"],sdkInputTree=sealed["sdk"],planPin=list(pin(planraw)),
+                              roleSourcePin=list(ROLE_PIN),interpreterPin=interpreter["pin"],target=TARGET_REQUEST,configureOnly=True)
+                  PHASE="one-family"
+                  os.sched_setaffinity(0,{cpus[0]});need(os.sched_getaffinity(0)=={cpus[0]},"family-affinity")
+                  resource.setrlimit(resource.RLIMIT_AS,(128*M,384*M));resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+                  argv=[str(python),"-IB",str(rolefile),"--role-plan",str(planpath),"--plan-sha256",pin(planraw)[1]]
+                  env={"PATH":"/usr/local/bin:/usr/bin:/bin","HOME":str(gen/"tmp"),"TMPDIR":str(gen/"tmp"),"LANG":"C","LC_ALL":"C","TZ":"UTC"}
+                  # A call unwind is not evidence of no launch or known release.
+                  OBS["familyStarted"]=None;OBS["familyLaunchKnown"]=False;OBS["familyReleaseKnown"]=None
+                  result=F.run_family(argv,gen,env,gen,I.OwnedInventory,guard,cpus[0],cpus[1])
+                  family_truth(result)
+                  emit("sqlite-stock-configure-family-terminal",family=result)
+                  if result["status"]!="GO":
+                      emit("sqlite-stock-configure-fixed-role-diagnostic",**read_fixed_role_h(gen,result))
+                  need(result["status"]=="GO" and result["rootStarts"]==1 and result["rootRC"]==0 and
+                       result["rootPIDFDReady"] and result["rootDirectOwnedWait"] and result["baselineRestored"] and
+                       result["groupEmpty"] and not result["unknownRelease"] and OBS["familyReleaseKnown"] is True,"family-H")
+                  PHASE="post-release-inputs"
+                  parent_rejoin(WORK,parent_fd,expected_siblings,parent_anchor)
+                  need(all(identity(a)==st for a,st in archives.values()) and input_tree(ctrl,guard)==ctrlsealed and
+                       all(input_tree(v,guard)==sealed[k] for k,v in expanded.items()),"source-tree-rejoin")
+                  PHASE="post-release-configure-output"
+                  accepted=output_acceptance(gen,plan)
+                  parent_rejoin(WORK,parent_fd,expected_siblings,parent_anchor)
+                  guard()
+              finally:
+                  os.close(parent_fd)
+              emit("sqlite-stock-target-configure-final",status="GO",actualStockConfigureFamilyStarts=1,
+                           actualStockLibraryBuildStarts=0,actualArchiveStarts=0,actualLinkStarts=0,actualGuestStarts=0,
+                           actualSourceTreesExactStatRejoined=True,actualOwnedParentFDGenerationRosterRejoinedAndClosed=True,**accepted)
+          if __name__=="__main__":
+              try:main()
+              except Exception as e:
+                  label=e.args[0] if isinstance(e,Hold) and len(e.args)==1 and type(e.args[0]) is str and re.fullmatch(r"[a-zA-Z0-9.-]{1,80}",e.args[0]) else "bounded-exception"
+                  emit("sqlite-stock-target-configure-final",status="HOLD",phase=PHASE,code=label,noRetry=True,**OBS)
+                  raise SystemExit(2)
+          PYCODE
