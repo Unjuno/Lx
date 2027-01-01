@@ -119,6 +119,21 @@ has also completed inside the same deadline, and an inventory-close failure
 forces a nonzero controller exit even if the fixed diagnostic cannot be
 written. The earlier V4 actual failure and its unknown cause are unchanged.
 
+The V6 hosted execution stopped before acquisition at the pure wrapper test.
+A separate V7 pure-only diagnostic reproduced a fixed inventory Hold at the
+combined directory replacement fixture (public source line 406), on Ubuntu
+24.04 / Python 3.12.3. Its inner first rejection code was not captured.
+The fixture both introduced an unlisted root entry and replaced the existing
+scratch directory, so either exact root-membership or directory-identity
+rejection is correct depending on directory enumeration order. Local pure
+V6 completed on Debian/Python 3.13.5. V8 changes only the synthetic fixture
+expectation: it accepts precisely those two HOLD codes, tests both explicit
+first-entry orders independently, rejects unknown HOLD and successful return,
+and retains the separate exact directory-identity test. No live inventory,
+compiler, resource, timeout, output, PIDFD, archive or strict-link behavior is
+changed. The earlier actual V6 failure and 65-unit V4 measurement are not
+reclassified by this source test correction.
+
 The deterministic regular archive has a distinct 2 GiB output cap and a single guarded archive
 actor, with unique object basenames and exact member-byte/index verification.
 The archive and link actors keep their separately scoped resource profiles:

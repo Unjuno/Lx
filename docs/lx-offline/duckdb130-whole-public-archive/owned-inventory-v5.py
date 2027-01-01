@@ -262,6 +262,20 @@ def selftest():
         try:fn()
         except InventoryHold as e:need(e.args==(code,),"inventory-entry");negatives+=1
         else:raise InventoryHold("inventory-entry")
+    # Combined root-membership and directory-identity violation: either
+    # exact rejection is legitimate, but unknown codes and any GO are not.
+    def directory_fixture_rejected(fn,expected=None):
+        allowed=("inventory-root","inventory-directory")
+        if expected is not None and expected not in allowed:return False
+        try:fn()
+        except InventoryHold as e:
+            return e.args in tuple((c,) for c in (allowed if expected is None else (expected,)))
+        return False
+    def directory_bad(fn,expected=None):
+        nonlocal negatives
+        need(directory_fixture_rejected(fn,expected),"inventory-entry");negatives+=1
+    def synthetic_directory_hold(code):
+        raise InventoryHold(code)
     def deadline():return time.monotonic_ns()+100000000
     def role(root,cap=100):
         root.mkdir();(root/"out").mkdir();(root/"tmp").mkdir()
@@ -400,10 +414,36 @@ def selftest():
             (top/"target").write_bytes(b"not-output")
             (inv.root/"out"/"bad").symlink_to(top/"target")
             bad(lambda:inv.snapshot(deadline()),"inventory-type")
+        # Both violations are simultaneous. Enumeration order is not a
+        # production contract. Natural ordering must produce one known H.
         with role(path("directory")) as inv:
             ok(inv.snapshot(deadline())==0)
             os.rename(inv.root/"tmp",inv.root/"oldtmp");(inv.root/"tmp").mkdir()
-            bad(lambda:inv.snapshot(deadline()),"inventory-directory")
+            directory_bad(lambda:inv.snapshot(deadline()))
+        # Independently force both legitimate first failing predicates.
+        # The actual production snapshot implementation is unchanged.
+        for first,expected in (("oldtmp","inventory-root"),("tmp","inventory-directory")):
+            with role(path("directory-order-"+first)) as inv:
+                ok(inv.snapshot(deadline())==0)
+                os.rename(inv.root/"tmp",inv.root/"oldtmp");(inv.root/"tmp").mkdir()
+                raw_listing=inv.listing;seen=[]
+                def ordered_listing(fd,due):
+                    names=raw_listing(fd,due)
+                    if fd==inv.rootfd:
+                        need(first in names and "oldtmp" in names and "tmp" in names,"inventory-entry")
+                        seen.append(first)
+                        return {first:names[first],**{n:i for n,i in names.items() if n!=first}}
+                    return names
+                with patch.object(inv,"listing",side_effect=ordered_listing):
+                    directory_bad(lambda:inv.snapshot(deadline()),expected)
+                ok(seen==[first])
+        # Exact combined-test predicate does not treat a successful snapshot,
+        # unrelated HOLD, unexpected code or wrong single expected code as H.
+        ok(not directory_fixture_rejected(lambda:None))
+        for wrong in ("inventory-entry","inventory-cap","unrecognized-synthetic"):
+            ok(not directory_fixture_rejected(lambda wrong=wrong:synthetic_directory_hold(wrong)))
+        ok(not directory_fixture_rejected(lambda:synthetic_directory_hold("inventory-root"),"inventory-directory"))
+        ok(not directory_fixture_rejected(lambda:synthetic_directory_hold("inventory-directory"),"inventory-root"))
         with role(path("directory-identity")) as inv:
             ok(inv.snapshot(deadline())==0)
             other=top/"tmp-moved";os.rename(inv.root/"tmp",other);(inv.root/"tmp").mkdir()

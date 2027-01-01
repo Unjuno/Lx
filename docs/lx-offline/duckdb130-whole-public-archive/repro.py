@@ -10,7 +10,7 @@ BASE_V6_BLOB="76d558b1f5d85a8abccda009a203c9b10d82d0fb"
 BASE=HERE/"monitor-v5.py"
 BASE_BLOB="1a7670714f225012a354732921e0fff455878a30"
 INVENTORY=HERE/"owned-inventory-v5.py"
-INVENTORY_BLOB="365b287fa517e829107497eb1cb6681e59b2304d"
+INVENTORY_BLOB="f28b9b16199c10b2c0a1a0e1d92264634d11b4da"
 PR=REPO/"sites/l1/gpt-sites-runtime/recipes/duckdb"
 PUBLIC_BLOBS={
  "source.lock.json":"50e8ad7927be4e10a10fe448fac69f9220a3770e",
@@ -21,7 +21,7 @@ PUBLIC_BLOBS={
  "target_candidate.py":"c778be3fc9839f56dfb539c5f813a140de622aa8",
 }
 DUCK_URL="https://files.pythonhosted.org/packages/source/d/duckdb/duckdb-1.3.0.tar.gz"
-ROOT="lx-duckdb130-whole-public-archive-v6"
+ROOT="lx-duckdb130-whole-public-archive-v8"
 M=1024**2; G=1024**3
 ARCHIVE_CAP=2*G; MODULE_CAP=256*M; TOTAL_CAP=6*G
 UNIT_CAP=32*M; LOG_CAP=M; PLAN_CAP=16*M

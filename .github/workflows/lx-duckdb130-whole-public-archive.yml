@@ -1,18 +1,18 @@
 name: LX DuckDB130 public whole native archive
 on:
   push:
-    branches: [lx/duckdb130-whole-public-archive-v6]
+    branches: [lx/duckdb130-whole-public-archive-v8]
     paths:
       - '.github/workflows/lx-duckdb130-whole-public-archive.yml'
       - 'docs/lx-offline/duckdb130-whole-public-archive/**'
 permissions:
   contents: read
 concurrency:
-  group: lx-duckdb130-whole-public-archive-v6
+  group: lx-duckdb130-whole-public-archive-v8
   cancel-in-progress: false
 jobs:
   stock-archive:
-    if: github.repository == 'Unjuno/Lx' && github.ref == 'refs/heads/lx/duckdb130-whole-public-archive-v6' && github.run_attempt == 1
+    if: github.repository == 'Unjuno/Lx' && github.ref == 'refs/heads/lx/duckdb130-whole-public-archive-v8' && github.run_attempt == 1
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     steps:
@@ -28,7 +28,7 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           script=docs/lx-offline/duckdb130-whole-public-archive/repro.py
-          root="$RUNNER_TEMP/lx-duckdb130-whole-public-archive-v6"
+          root="$RUNNER_TEMP/lx-duckdb130-whole-public-archive-v8"
           test ! -e "$root"
           clean=(env -i PATH=/usr/bin:/bin LANG=C LC_ALL=C TZ=UTC HOME="$RUNNER_TEMP")
           "${clean[@]}" python3 -IB "$script" selftest
