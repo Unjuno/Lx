@@ -1,0 +1,1540 @@
+name: LX official Python contained benign quiescent family diagnostic V1.2
+on:
+  push:
+    branches:
+      - lx/arrow20-sdk34-contained-family-quiescent-diagnostic-v1-2
+permissions: {}
+jobs:
+  contained-family-guard:
+    if: ${{ github.repository == 'Unjuno/Lx' && github.event.created == true && github.run_attempt == 1 && github.event_name == 'push' && github.ref == 'refs/heads/lx/arrow20-sdk34-contained-family-quiescent-diagnostic-v1-2' }}
+    concurrency:
+      group: lx-arrow20-sdk34-contained-family-quiescent-diagnostic-v1-2
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    container:
+      image: docker.io/library/python@sha256:b22e52bebdec5808415a214c52d9d46018095cdd48f998fb547ff481e5c8bbba
+      options: --memory=2147483648 --memory-swap=2147483648 --pids-limit=16 --cpus=1 --user=1001:1001 --cap-drop=ALL --security-opt=no-new-privileges=true
+    steps:
+      - name: Verify exact capability and one benign quiescent owned process family with bounded diagnostic
+        shell: bash
+        run: |
+          set -euo pipefail
+          PATH=/usr/bin:/bin
+          export PATH
+          hold() { printf '{"stage":"container-capability-result","status":"H","code":"%s","noRetry":true,"actualArrowOrDependencySourceAcquisitionBytes":0,"actualCmakeConfigureStarts":0,"actualNativeCompileStarts":0}\n' "$1"; exit 2; }
+          [[ ${GITHUB_REPOSITORY:-} == Unjuno/Lx && ${GITHUB_RUN_ATTEMPT:-} == 1 && ${GITHUB_EVENT_NAME:-} == push && ${GITHUB_REF:-} == refs/heads/lx/arrow20-sdk34-contained-family-quiescent-diagnostic-v1-2 ]] || hold first-run-push-scope
+          [[ -r /sys/fs/cgroup/memory.max && -r /sys/fs/cgroup/memory.swap.max && -r /sys/fs/cgroup/pids.max && -r /sys/fs/cgroup/cpu.max ]] || hold cgroup-files-missing
+          IFS= read -r memory_max < /sys/fs/cgroup/memory.max || hold cgroup-read
+          IFS= read -r swap_max < /sys/fs/cgroup/memory.swap.max || hold cgroup-read
+          IFS= read -r pids_max < /sys/fs/cgroup/pids.max || hold cgroup-read
+          read -r quota period extra < /sys/fs/cgroup/cpu.max || hold cgroup-read
+          safe_num() { if [[ $1 =~ ^(0|[1-9][0-9]{0,17})$ ]]; then printf '%s' "$1"; else printf null; fi; }
+          printf '{"stage":"container-capability-shell","memoryMax":%s,"memorySwapMax":%s,"pidsMax":%s,"cpuQuota":%s,"cpuPeriod":%s}\n' "$(safe_num "$memory_max")" "$(safe_num "$swap_max")" "$(safe_num "$pids_max")" "$(safe_num "$quota")" "$(safe_num "$period")"
+          [[ $memory_max == 2147483648 && $swap_max == 0 && $pids_max == 16 && $quota == 100000 && $period == 100000 && -z $extra ]] || hold cgroup-hard-profile
+          py=/usr/local/bin/python3
+          label=official-image-python
+          [[ -x $py && -n ${GITHUB_WORKSPACE:-} && -n ${RUNNER_TEMP:-} && -r ${GITHUB_EVENT_PATH:-} && ${GITHUB_SHA:-} =~ ^[0-9a-f]{40}$ ]] || hold controller-prerequisite
+          printf '{"stage":"container-capability-controller-origin","origin":"official-image-python","executablePresent":true}\n'
+          set +e
+          /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 TZ=UTC HOME=/tmp CAP_PY_SOURCE="$label" CAP_WORKSPACE="$GITHUB_WORKSPACE" CAP_TEMP="$RUNNER_TEMP" CAP_EVENT="$GITHUB_EVENT_PATH" CAP_REPO="$GITHUB_REPOSITORY" CAP_REF="$GITHUB_REF" CAP_SHA="$GITHUB_SHA" "$py" -I -B - <<'PYTHON' 2>/dev/null
+          import ctypes,hashlib,json,os,re,resource,select,shutil,signal,stat,subprocess,sys,tempfile,time
+          from pathlib import Path
+          M=1<<20
+          G=1<<30
+          CG=Path("/sys/fs/cgroup")
+          RAM=8069840896
+          class Hold(Exception): pass
+          def need(x,code):
+              if not x: raise Hold(code)
+          def emit(stage,**d):
+              print(json.dumps({"stage":stage,**d},sort_keys=True,separators=(",",":")),flush=True)
+          def small(p,cap=65536):
+              with open(p,"rb") as f: b=f.read(cap+1)
+              need(len(b)<=cap,"read-cap")
+              return b.decode("ascii","strict")
+          def uint(s):
+              need(re.fullmatch(r"0|[1-9][0-9]{0,17}",s) is not None,"numeric-shape")
+              return int(s)
+          def fields(p):
+              d={}
+              for l in small(p).splitlines():
+                  a=l.split(); need(len(a)==2 and a[0] not in d,"field-shape")
+                  d[a[0]]=uint(a[1])
+              return d
+          def meminfo():
+              d={}
+              for l in small("/proc/meminfo").splitlines():
+                  if l.startswith(("MemTotal:","MemAvailable:")):
+                      a=l.split(); need(len(a)==3 and a[2]=="kB" and a[0] not in d,"meminfo-shape")
+                      d[a[0]]=uint(a[1])*1024
+              need(set(d)=={"MemTotal:","MemAvailable:"} and 0<d["MemAvailable:"]<=d["MemTotal:"],"meminfo-shape")
+              return d["MemTotal:"],d["MemAvailable:"]
+          def guard(show=True):
+              total,available=meminfo()
+              mem=uint(small(CG/"memory.max",64).strip()); swap=uint(small(CG/"memory.swap.max",64).strip())
+              pids=uint(small(CG/"pids.max",64).strip()); cpu=small(CG/"cpu.max",64).split()
+              need(len(cpu)==2,"cpu-quota-shape"); quota,period=map(uint,cpu)
+              current=uint(small(CG/"memory.current",64).strip()); pc=uint(small(CG/"pids.current",64).strip())
+              ev=fields(CG/"memory.events"); pe=fields(CG/"pids.events")
+              need({"max","oom","oom_kill"}<=ev.keys() and "max" in pe,"event-shape")
+              row={"hostMemTotal":total,"hostMemAvailable":available,"memoryMax":mem,"memorySwapMax":swap,
+                   "pidsMax":pids,"cpuQuota":quota,"cpuPeriod":period,"memoryCurrent":current,"pidsCurrent":pc,
+                   "memoryEvents":{k:ev[k] for k in ("max","oom","oom_kill")},"pidsEventsMax":pe["max"]}
+              if show: emit("container-capability-resource",**row)
+              need(mem==2*G and swap==0 and pids==16 and quota==period==100000,"cgroup-hard-profile")
+              need(0<current<=mem and 1<=pc<=pids and all(v==0 for v in row["memoryEvents"].values()) and pe["max"]==0,"cgroup-budget-or-event")
+              need(available>=RAM and total>=RAM,"host-protected-reserve")
+              return row
+          def privileges():
+              need(os.getuid()==os.geteuid()==1001 and os.getgid()==os.getegid()==1001 and set(os.getgroups())<={1001},"nonroot-identity")
+              status={}
+              for l in small("/proc/self/status").splitlines():
+                  if l.startswith(("CapEff:","CapPrm:","NoNewPrivs:","Seccomp:","Seccomp_filters:")):
+                      k,v=l.split(":",1); need(k not in status,"privilege-shape"); status[k]=v.strip()
+              need(status.get("CapEff")=="0000000000000000" and status.get("CapPrm")=="0000000000000000" and status.get("NoNewPrivs")=="1" and status.get("Seccomp")=="2","privilege-profile")
+              need(small("/proc/self/cgroup",4096)=="0::/\n","cgroup-namespace")
+              matches=[]; proc=[]; proc_meminfo_mount=False
+              for l in small("/proc/self/mountinfo",262144).splitlines():
+                  a=l.split(); i=a.index("-")
+                  if a[i+1]=="cgroup2": matches.append(a)
+                  if a[4]=="/proc" and a[i+1]=="proc": proc.append(a)
+                  if a[4]=="/proc/meminfo": proc_meminfo_mount=True
+              need(len(proc)==1 and proc[0][3]=="/" and not proc_meminfo_mount,"host-proc-meminfo-mount")
+              need(len(matches)==1 and matches[0][3:5]==["/","/sys/fs/cgroup"] and "ro" in matches[0][5].split(","),"cgroup2-root-readonly")
+              for name in ("cgroup.procs","cgroup.subtree_control","memory.max","memory.swap.max","pids.max","cpu.max"):
+                  need(not os.access(CG/name,os.W_OK),"cgroup-control-writable")
+              sockets=[]
+              for p in ("/var/run/docker.sock","/run/docker.sock"):
+                  try: s=os.stat(p)
+                  except FileNotFoundError: sockets.append(False); continue
+                  need(stat.S_ISSOCK(s.st_mode) and not os.access(p,os.W_OK,effective_ids=True),"docker-socket-writable-or-unknown")
+                  sockets.append(True)
+              emit("container-capability-unprivileged",uid=1001,gid=1001,supplementaryGroups=sorted(os.getgroups()),
+                   capEffZero=True,capPrmZero=True,noNewPrivs=True,seccompMode=2,cgroupRootReadOnly=True,
+                   dockerSocketPresent=any(sockets),dockerSocketWritable=False)
+          def no_socket_fds():
+              n=0
+              with os.scandir("/proc/self/fd") as entries:
+                  for entry in entries:
+                      n+=1; need(n<=32 and entry.name.isascii() and entry.name.isdigit(),"controller-fd-shape")
+                      target=os.readlink(entry.path)
+                      need(not target.startswith("socket:["),"controller-socket-fd-retained")
+              return n
+          
+          def install_policy(deny_process):
+              # Public Linux x86_64 policy, fail closed. Parent stages deny network
+              # and io_uring; actual compiler and typed proof additionally deny clone.
+              need(os.uname().machine=="x86_64","policy-architecture")
+              class Filter(ctypes.Structure):
+                  _fields_=[("code",ctypes.c_ushort),("jt",ctypes.c_ubyte),
+                            ("jf",ctypes.c_ubyte),("k",ctypes.c_uint32)]
+              class Program(ctypes.Structure):
+                  _fields_=[("len",ctypes.c_ushort),("filter",ctypes.POINTER(Filter))]
+              KILL=0x80000000; ALLOW=0x7fff0000; ERRNO=0x00050001
+              denied=(41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,
+                      288,299,307,425,426,427)
+              if deny_process:
+                  denied+=(56,57,58,435)
+              rows=[(0x20,0,0,4),(0x15,1,0,0xc000003e),(0x06,0,0,KILL),
+                    (0x20,0,0,0),(0x35,0,1,0x40000000),(0x06,0,0,KILL)]
+              for n in denied:
+                  rows.extend([(0x15,0,1,n),(0x06,0,0,ERRNO)])
+              rows.append((0x06,0,0,ALLOW))
+              filt=(Filter*len(rows))(*(Filter(*x) for x in rows))
+              prog=Program(len(rows),filt)
+              libc=ctypes.CDLL(None,use_errno=True)
+              need(libc.prctl(38,1,0,0,0)==0 and libc.prctl(22,2,ctypes.byref(prog),0,0)==0,
+                   "linux-policy")
+              status=dict(line.split(":",1) for line in Path("/proc/self/status").read_text().splitlines() if ":" in line)
+              need(status.get("Seccomp","").strip()=="2" and status.get("NoNewPrivs","").strip()=="1",
+                   "policy-readback")
+          
+          
+          FAMILY_SOURCE=r'''"""Shared exact fixed-profile public CMake process-family guard; source only.
+          Adapter must pin executable/argv/sources and provide the actual V5 hard job guard.
+          No source acquisition, CMake setup, library build, link, or guest in this module.
+          """
+          import ctypes, errno, os, re, resource, select, signal, stat, subprocess, time
+          from pathlib import Path
+          M=1024*1024
+          G=1024*M
+          PARENT=128*M
+          CHILD=384*M
+          EXT_HOST=8069840896
+          MEMCAP=2*G
+          PIDCAP=16
+          CPU_SECONDS=120
+          WALL=180_000_000_000
+          FAST=2_000_000
+          FIRST=1_000_000_000
+          SLOW=25_000_000
+          GAP=100_000_000
+          FILECAP=16*M
+          OUTCAP=256*M
+          ENTCAP=20000
+          FDCAP=256
+          seen_max=4096
+          CG=Path("/sys/fs/cgroup")
+          CODES=frozenset(("family-preflight","family-parent-limit","family-affinity","family-root-policy","family-proc-shape",
+           "family-roster-shape","family-baseline-change","family-live-identity","family-root-identity","family-root-initial-z",
+           "family-pidfd-identity","family-pidfd-event","family-resource","family-peak","family-cpu-stat","family-deadline",
+           "family-gap","family-output","family-cap","family-no-valid-sample","family-root-rc","family-release","family-launch",
+           "family-cleanup-unknown","family-inventory-root","family-inventory-directory","family-inventory-name","family-inventory-entry",
+           "family-inventory-unknown-disappearance","family-inventory-fixed-change","family-inventory-unstable","family-inventory-cap",
+           "family-inventory-deadline","family-inventory-type","family-inventory-close","family-unknown",
+           "family-pause-deadline","family-pause-roster","family-pause-task","family-pause-identity","family-pause-baseline",
+           "family-pause-prestopped","family-pause-stop","family-pause-signal","family-pause-resume","family-pause-close"))
+          class FamilyHold(Exception): pass
+          def need(v,c):
+              if not v: raise FamilyHold(c if c in CODES else "family-unknown")
+          def code(e):
+              if type(e) is FamilyHold and len(e.args)==1 and e.args[0] in CODES: return e.args[0]
+              if type(e).__name__=="InventoryHold" and len(e.args)==1 and ("family-"+str(e.args[0])) in CODES:
+                  return "family-"+str(e.args[0])
+              return "family-unknown"
+          def uint(s):
+              need(re.fullmatch(r"0|[1-9][0-9]{0,19}",s) is not None,"family-proc-shape")
+              return int(s)
+          def small(path,cap=65536):
+              with open(path,"rb") as f: b=f.read(cap+1)
+              need(len(b)<=cap,"family-proc-shape")
+              return b.decode("ascii","strict")
+          def fields(path):
+              d={}
+              for l in small(path).splitlines():
+                  a=l.split(); need(len(a)==2 and a[0] not in d,"family-cpu-stat")
+                  d[a[0]]=uint(a[1])
+              return d
+          def parse_proc(raw,pid):
+              k=raw.rfind(")")
+              need(k>0 and raw.startswith(str(pid)+" (") and raw[k+1:k+2]==" ","family-proc-shape")
+              a=raw[k+2:].split()
+              need(len(a)>=22 and len(a[0])==1 and a[0] in "RSDZTtXxKWPI","family-proc-shape")
+              start,ppid,grp,sid=map(uint,(a[19],a[1],a[2],a[3]))
+              need(start>0 and grp>0 and sid>0,"family-proc-shape")
+              return (start,ppid,grp,sid,a[0])
+          def proc(pid):
+              return parse_proc(small("/proc/%d/stat"%pid,4096),pid)
+          def ids():
+              x=[uint(z) for z in small(CG/"cgroup.procs",4096).splitlines()]
+              need(1<=len(x)<=PIDCAP and len(x)==len(set(x)) and os.getpid() in x and all(z>0 for z in x),"family-roster-shape")
+              return set(x)
+          def baseline():
+              a=ids(); rows={p:proc(p)[0] for p in a}; need(ids()==a,"family-baseline-change")
+              return rows
+          def check_pidfd(fd,pid):
+              row=[x for x in small("/proc/self/fdinfo/%d"%fd,4096).splitlines() if x.startswith("Pid:")]
+              need(len(row)==1 and row[0].split()==["Pid:",str(pid)],"family-pidfd-identity")
+          def ready_exact(poll,fd,ms=0):
+              q=poll.poll(ms)
+              if not q: return False
+              need(q==[(fd,select.POLLIN)],"family-pidfd-event")
+              return True
+          def check_root(p,anchor,fd):
+              check_pidfd(fd,p)
+              row=proc(p)
+              need(row[:4]==anchor,"family-root-identity")
+              return row[4]
+          def baseline_match(b,rs,final):
+              need(set(b)<=final and all(p in rs and rs[p][0]==start for p,start in b.items()),"family-baseline-change")
+          def snapshot_model(b,root,anchor,first,rows,last,aff,cpu,allow_root_absence=False):
+              """Pure ownership logic. Missing transient rows receive no credit, live unknown H."""
+              need(set(rows)<=first and len(last)<=PIDCAP,"family-roster-shape")
+              baseline_match(b,rows,last)
+              need(last<=set(rows),"family-live-identity")
+              if not allow_root_absence:
+                  need(root in last and root in rows and rows[root][:4]==anchor,"family-root-identity")
+                  need(rows[root][4]!="Z","family-root-initial-z")
+              elif root in rows:
+                  need(rows[root][:4]==anchor and rows[root][4]=="Z","family-root-identity")
+              selected=set(rows)-set(b)
+              for p in selected:
+                  need(rows[p][2:4]==(root,root),"family-live-identity")
+                  if rows[p][4]!="Z": need(aff.get(p)=={cpu},"family-affinity")
+              if allow_root_absence:
+                  need(last-set(b)<={root},"family-release")
+              complete=first==last==set(rows)
+              return complete,{(p,rows[p][0]) for p in selected if p!=root}
+          def sample_roster(b,root,anchor,cpu,allow_root_absence=False):
+              # One bounded re-enumeration only. No success for a still-live unknown PID.
+              for at in range(2):
+                  a=ids(); row={}; aff={}
+                  for p in a:
+                      try:
+                          r=proc(p)
+                          if p not in b and r[4]!="Z":
+                              aff[p]=os.sched_getaffinity(p)
+                          row[p]=r
+                      except (FileNotFoundError,ProcessLookupError):
+                          pass
+                  c=ids()
+                  if a==c==set(row) or at==1:
+                      return snapshot_model(b,root,anchor,a,row,c,aff,cpu,allow_root_absence)
+              raise FamilyHold("family-live-identity")
+          def status(pid):
+              d={}
+              for l in small("/proc/%d/status"%pid).splitlines():
+                  if l.startswith(("CapEff:","CapPrm:","NoNewPrivs:","Seccomp:","Seccomp_filters:")):
+                      k,v=l.split(":",1); need(k not in d,"family-root-policy"); d[k]=v.strip()
+              return d
+          def check_root_policy(pid,parent_filters,cpu):
+              d=status(pid)
+              need(d.get("CapEff")==d.get("CapPrm")=="0000000000000000" and d.get("NoNewPrivs")=="1"
+                   and d.get("Seccomp")=="2" and uint(d.get("Seccomp_filters",""))==parent_filters+1
+                   and os.sched_getaffinity(pid)=={cpu},"family-root-policy")
+              limits=small("/proc/%d/limits"%pid)
+              wanted={"Max cpu time":(CPU_SECONDS,CPU_SECONDS,"seconds"),"Max file size":(FILECAP,FILECAP,"bytes"),
+                      "Max core file size":(0,0,"bytes"),"Max address space":(CHILD,CHILD,"bytes")}
+              found={}
+              for l in limits.splitlines():
+                  for k,v in wanted.items():
+                      if l.startswith(k+" "):
+                          a=l[len(k):].split(); need(len(a)==3 and k not in found,"family-root-policy")
+                          found[k]=(uint(a[0]),uint(a[1]),a[2])
+              need(found==wanted,"family-root-policy")
+          # Exact additional child-ownership policy. Existing V5 parent no-network seccomp
+          # remains inherited. x86_64 legacy clone flags are args[0] at offset 16.
+          # clone3 returns ENOSYS, preserving normal libc legacy fallback; no new namespaces.
+          def policy_rows():
+              KILL=0x80000000; ALLOW=0x7fff0000; EPERM=0x00050001; ENOSYS=0x00050026
+              r=[(0x20,0,0,4),(0x15,1,0,0xc000003e),(0x06,0,0,KILL),
+                 (0x20,0,0,0),(0x35,0,1,0x40000000),(0x06,0,0,KILL),
+                 (0x15,0,1,435),(0x06,0,0,ENOSYS),
+                 (0x15,0,4,56),(0x20,0,0,16),(0x45,0,1,0x7e020080),(0x06,0,0,EPERM),(0x06,0,0,ALLOW)]
+              for n in (109,112,203,272,308):
+                  r.extend([(0x15,0,1,n),(0x06,0,0,EPERM)])
+              return r+[(0x06,0,0,ALLOW)]
+          def install_family_policy():
+              need(os.uname().machine=="x86_64","family-root-policy")
+              class Filter(ctypes.Structure):
+                  _fields_=[("code",ctypes.c_ushort),("jt",ctypes.c_ubyte),("jf",ctypes.c_ubyte),("k",ctypes.c_uint32)]
+              class Program(ctypes.Structure):
+                  _fields_=[("len",ctypes.c_ushort),("filter",ctypes.POINTER(Filter))]
+              rows=policy_rows(); a=(Filter*len(rows))(*(Filter(*x) for x in rows)); p=Program(len(rows),a)
+              libc=ctypes.CDLL(None,use_errno=True)
+              need(libc.prctl(38,1,0,0,0)==0 and libc.prctl(22,2,ctypes.byref(p),0,0)==0,"family-root-policy")
+          def child_limits(cpu):
+              need(os.getpid()==os.getpgrp()==os.getsid(0),"family-root-policy")
+              resource.setrlimit(resource.RLIMIT_AS,(CHILD,CHILD))
+              resource.setrlimit(resource.RLIMIT_CPU,(CPU_SECONDS,CPU_SECONDS))
+              resource.setrlimit(resource.RLIMIT_FSIZE,(FILECAP,FILECAP))
+              resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+              os.sched_setaffinity(0,{cpu}); need(os.sched_getaffinity(0)=={cpu},"family-affinity")
+              install_family_policy()
+          def resource_model(row,peak,cpu,prior):
+              need(type(peak) is int and 0<row["memoryCurrent"]<=peak<=MEMCAP,"family-peak")
+              need(row["memoryMax"]==MEMCAP and row["memorySwapMax"]==0 and row["pidsMax"]==PIDCAP
+                   and row["cpuQuota"]==row["cpuPeriod"]==100000 and 1<=row["pidsCurrent"]<=PIDCAP
+                   and row["hostMemAvailable"]>=EXT_HOST
+                   and all(row["memoryEvents"].get(k)==0 for k in ("max","oom","oom_kill")) and row["pidsEventsMax"]==0,"family-resource")
+              keys=("usage_usec","user_usec","system_usec","nr_periods","nr_throttled","throttled_usec")
+              need(all(k in cpu and type(cpu[k]) is int and cpu[k]>=0 and (prior is None or cpu[k]>=prior[k]) for k in keys),"family-cpu-stat")
+              return {k:cpu[k] for k in keys}
+          def resource_row(guard,prior):
+              # Exact V5 fresh guard is kept throughout (stricter than active 5 GiB reserve).
+              row=guard(False); peak=uint(small(CG/"memory.peak",64).strip())
+              cpu=resource_model(row,peak,fields(CG/"cpu.stat"),prior)
+              return row,peak,cpu
+          def next_due(begin,completed,deadline):
+              return min(completed+(FAST if completed-begin<FIRST else SLOW),deadline)
+          def wait_due(poller,fd,due):
+              while True:
+                  now=time.monotonic_ns()
+                  if now>=due: return False
+                  if ready_exact(poller,fd,(due-now+999999)//1000000): return True
+          def group_empty(pid):
+              try: os.killpg(pid,0)
+              except ProcessLookupError: return True
+              return False
+          def terminal_model(rc,valid,root_ready,waited,empty,restored,guarded,within,cap,unknown):
+              return (rc==0 and valid>=1 and root_ready and waited and empty and restored and guarded and within and cap and not unknown)
+          
+          # Quiescent inventory frame: exact owned process/thread roster, PIDFD signals only.
+          # The old descriptor inventory and cumulative logical charges are unchanged.
+          PAUSE_RESERVE=16
+          PAUSE_CHECKS=16
+          PAUSE_STEP=2_000_000
+          def pause_deadline(d):
+              need(type(d) is int and time.monotonic_ns()<=d,"family-pause-deadline")
+          def pause_wait(d):
+              pause_deadline(d);remain=d-time.monotonic_ns()
+              if remain>0:time.sleep(min(PAUSE_STEP,remain)/1e9)
+              pause_deadline(d)
+          def pause_intset(path):
+              a=[uint(x) for x in small(path,4096).splitlines()]
+              need(1<=len(a)<=PIDCAP and len(a)==len(set(a)) and all(v>0 for v in a),"family-pause-roster")
+              return set(a)
+          def pause_task_names(pid):
+              a=os.listdir("/proc/%d/task"%pid)
+              need(1<=len(a)<=PIDCAP and all(re.fullmatch(r"[1-9][0-9]{0,9}",x) for x in a),"family-pause-roster")
+              a=[int(x) for x in a];need(len(a)==len(set(a)) and pid in a,"family-pause-roster")
+              return set(a)
+          def pause_status(path):
+              out={}
+              for l in small(path,65536).splitlines():
+                  if l.startswith(("Tgid:","Uid:","Gid:","SigCgt:")):
+                      k,v=l.split(":",1);need(k not in out,"family-pause-task")
+                      out[k]=v.strip()
+              need(set(out)=={"Tgid","Uid","Gid","SigCgt"},"family-pause-task")
+              return out
+          def pause_mark(diag,phase=None,predicate=None):
+              if diag is not None:
+                  if phase is not None:diag["subphase"]=phase
+                  if predicate is not None:diag["predicate"]=predicate
+          def pause_exception_class(e):
+              # Fixed categories only, never exception text, errno, PID, path or traceback.
+              if type(e) is FamilyHold:return "family-hold"
+              if type(e).__name__=="InventoryHold" and code(e)!="family-unknown":return "inventory-hold"
+              if isinstance(e,FileNotFoundError):return "file-not-found"
+              if isinstance(e,ProcessLookupError):return "process-lookup"
+              if isinstance(e,PermissionError):return "permission"
+              if isinstance(e,OSError):return "os-error"
+              if isinstance(e,UnicodeError):return "unicode"
+              if isinstance(e,ValueError):return "value"
+              if isinstance(e,TypeError):return "type"
+              if isinstance(e,MemoryError):return "memory"
+              if isinstance(e,OverflowError):return "overflow"
+              return "other"
+          def pause_fixed_diagnostic(diag,e):
+              # All fields assigned from literal coordinates; no raw exception or proc data.
+              phase=diag["subphase"];predicate=diag["predicate"];ordinal=diag.get("preRosterAttempt")
+              cls=diag.get("translatedClass") or pause_exception_class(e)
+              need(phase in ("pre-roster","held-acquire","post-acquire-roster","stop-send","stop-convergence","stable-stopped-roster","inventory","post-inventory-roster","resume-send","resume-convergence","frame-return","frame-close"),"family-unknown")
+              need(predicate in ("all-stopped","bounded-wait","cgroup-descendants","cgroup-process-initial","cgroup-process-rejoin","cgroup-thread-initial","cgroup-thread-rejoin","cgroup-type","descriptor-snapshot","exact-identities","frame-entry","frame-final-deadline","held-pidfd","held-pidfd-close","held-pidfd-rejoin","held-signal","initial-live","leader-task-rejoin","missing-known-pidfd","pids-current-rejoin","pre-reenumeration-deadline","process-loop-deadline","process-stat-initial","process-stat-rejoin","raw-final-deadline","raw-roster","raw-start-deadline","resource-guard","resume-deadline","resume-state","root-pidfd-ready","selected-roster","stable-stopped","stop-state","task-affinity","task-cgroup","task-identity","task-list-initial","task-list-rejoin","task-loop-deadline","task-sigcgt","task-stat-initial","task-stat-rejoin","task-status","task-tgid","thread-initial-union","thread-unique"),"family-unknown")
+              need((ordinal is None or type(ordinal) is int and ordinal in (1,2)) and cls in ("family-hold","inventory-hold","file-not-found","process-lookup","permission","os-error","unicode","value","type","memory","overflow","other"),"family-unknown")
+              return {"subphase":phase,"predicate":predicate,"preRosterAttempt":ordinal,"exceptionClass":cls,
+                      "knownInnerCode":None if code(e)=="family-unknown" else code(e)}
+          def pause_raw_roster(d,diag=None):
+              pause_mark(diag,predicate="raw-start-deadline");pause_deadline(d)
+              pause_mark(diag,predicate="cgroup-type");need(small(CG/"cgroup.type",64).strip()=="domain","family-pause-roster")
+              pause_mark(diag,predicate="cgroup-descendants");need(fields(CG/"cgroup.stat").get("nr_descendants")==0,"family-pause-roster")
+              pause_mark(diag,predicate="cgroup-process-initial");ps=ids()
+              pause_mark(diag,predicate="cgroup-thread-initial");ts=pause_intset(CG/"cgroup.threads");rows={}
+              for pid in sorted(ps):
+                  pause_mark(diag,predicate="process-loop-deadline");pause_deadline(d)
+                  pause_mark(diag,predicate="process-stat-initial");pr=proc(pid)
+                  pause_mark(diag,predicate="task-list-initial");tids=pause_task_names(pid);tasks={}
+                  for tid in sorted(tids):
+                      pause_mark(diag,predicate="task-loop-deadline");pause_deadline(d);base="/proc/%d/task/%d"%(pid,tid)
+                      pause_mark(diag,predicate="task-stat-initial");tr=parse_proc(small(base+"/stat",4096),tid)
+                      pause_mark(diag,predicate="task-status");st=pause_status(base+"/status")
+                      pause_mark(diag,predicate="task-tgid");need(uint(st["Tgid"])==pid,"family-pause-task")
+                      pause_mark(diag,predicate="task-cgroup");need(small(base+"/cgroup",4096)=="0::/\n","family-pause-task")
+                      pause_mark(diag,predicate="task-affinity");a=os.sched_getaffinity(tid)
+                      pause_mark(diag,predicate="task-stat-rejoin");tr2=parse_proc(small(base+"/stat",4096),tid)
+                      pause_mark(diag,predicate="task-identity");need(tr[:4]==tr2[:4],"family-pause-identity")
+                      pause_mark(diag,predicate="task-sigcgt");need(re.fullmatch(r"[0-9a-fA-F]{16}",st["SigCgt"]) is not None,"family-pause-task")
+                      tasks[tid]={"id":tr2[:4],"state":tr2[4],"aff":a,"uid":st["Uid"].split(),"gid":st["Gid"].split(),"caught":int(st["SigCgt"],16)}
+                  pause_mark(diag,predicate="task-list-rejoin");need(pause_task_names(pid)==tids,"family-pause-roster")
+                  pause_mark(diag,predicate="process-stat-rejoin");need(proc(pid)[:4]==pr[:4],"family-pause-roster")
+                  pause_mark(diag,predicate="leader-task-rejoin");need(tasks[pid]["id"]==pr[:4],"family-pause-roster")
+                  rows[pid]={"id":pr[:4],"tasks":tasks}
+              seen=[tid for q in rows.values() for tid in q["tasks"]]
+              pause_mark(diag,predicate="thread-unique");need(len(seen)==len(set(seen)),"family-pause-roster")
+              pause_mark(diag,predicate="thread-initial-union");need(set(seen)==ts,"family-pause-roster")
+              pause_mark(diag,predicate="cgroup-process-rejoin");need(ids()==ps,"family-pause-roster")
+              pause_mark(diag,predicate="cgroup-thread-rejoin");need(pause_intset(CG/"cgroup.threads")==ts,"family-pause-roster")
+              pause_mark(diag,predicate="pids-current-rejoin");need(uint(small(CG/"pids.current",64).strip())==len(ts),"family-pause-roster")
+              pause_mark(diag,predicate="raw-final-deadline");pause_deadline(d);return rows
+          def pause_pre_roster(d,diag=None):
+              # At most one fresh complete pre-signal re-enumeration for roster churn.
+              for attempt in range(2):
+                  if diag is not None:diag["preRosterAttempt"]=attempt+1;diag["translatedClass"]=None
+                  try:return pause_raw_roster(d,diag)
+                  except (FileNotFoundError,ProcessLookupError) as e:
+                      if attempt:
+                          if diag is not None:diag["translatedClass"]=pause_exception_class(e)
+                          raise FamilyHold("family-pause-roster")
+                  except FamilyHold as e:
+                      if attempt or code(e)!="family-pause-roster":raise
+                  pause_mark(diag,predicate="pre-reenumeration-deadline");pause_deadline(d)
+              raise FamilyHold("family-pause-roster")
+          def pause_identity(q):
+              return q["id"],{t:v["id"] for t,v in q["tasks"].items()}
+          def pause_baseline(rows,b):
+              need(set(rows)==set(b) and all(rows[p]["id"][0]==b[p] for p in b),"family-pause-baseline")
+              return {p:pause_identity(rows[p]) for p in b}
+          def pause_selected(rows,b,bt,root,anchor,cpu):
+              need(set(b)<=set(rows) and all(pause_identity(rows[p])==bt[p] for p in b),"family-pause-baseline")
+              sel={p:q for p,q in rows.items() if p not in b}
+              need(root in sel and sel[root]["id"]==anchor and 1<=len(sel)<=PAUSE_RESERVE,"family-pause-identity")
+              uid=[str(os.getuid())]*4;gid=[str(os.getgid())]*4;depth={}
+              for p,q in sel.items():
+                  need(q["id"][2:4]==(root,root),"family-pause-identity")
+                  chain=set();x=p
+                  while x!=root:
+                      need(x in sel and x not in chain,"family-pause-identity")
+                      chain.add(x);x=sel[x]["id"][1]
+                  depth[p]=len(chain)
+                  for t in q["tasks"].values():
+                      need(t["id"][2:4]==(root,root) and t["aff"]=={cpu}
+                           and t["uid"]==uid and t["gid"]==gid
+                           and not (t["caught"]&(1<<(signal.SIGCONT-1))),"family-pause-task")
+              return sel,depth
+          def pause_exact_identities(a,b):
+              return set(a)==set(b) and all(pause_identity(a[p])==pause_identity(b[p]) for p in a)
+          def pause_initial_live(sel):
+              need(all(t["state"] in ("R","S","D","I") for q in sel.values() for t in q["tasks"].values()),"family-pause-prestopped")
+          def pause_all_stopped(sel):
+              return all(t["state"]=="T" for q in sel.values() for t in q["tasks"].values())
+          def pause_rejoin_held(sel,handles,stopped,d):
+              # Rejoin the same originally held TGID PIDFD to each complete roster.
+              # No new PIDFD acquisition or signal, and never extend the sample lease.
+              need(set(sel)==set(handles),"family-pause-identity")
+              allowed=("T",) if stopped else ("R","S","D","I")
+              for p in sorted(sel):
+                  pause_deadline(d);fd=handles[p];check_pidfd(fd,p)
+                  current=proc(p)
+                  need(current[:4]==sel[p]["id"] and current[4] in allowed,"family-pause-identity")
+                  check_pidfd(fd,p);pause_deadline(d)
+          def pause_live_signal(q,pid,fd,sig,d):
+              pause_deadline(d);check_pidfd(fd,pid)
+              r=proc(pid);need(r[:4]==q["id"],"family-pause-identity")
+              need((sig==signal.SIGSTOP and r[4] in ("R","S","D","I")) or (sig==signal.SIGCONT and r[4]=="T"),"family-pause-signal")
+              signal.pidfd_send_signal(fd,sig,None,0);pause_deadline(d)
+          def pause_close(handles,root):
+              # Existing root PIDFD remains owned by run_family; no post-reap signal.
+              failed=False
+              for p,fd in list(handles.items()):
+                  try:
+                      if p!=root:os.close(fd)
+                  except OSError:failed=True
+                  finally:del handles[p]
+              need(not failed,"family-pause-close")
+          def pause_acquire(sel,handles,root,rootfd,d):
+              for p in sorted(sel):
+                  if p not in handles:
+                      pause_deadline(d)
+                      fd=rootfd if p==root else os.pidfd_open(p,0)
+                      handles[p]=fd;check_pidfd(fd,p)
+                      need(proc(p)[:4]==sel[p]["id"],"family-pause-identity")
+              need(len(handles)<=PAUSE_RESERVE,"family-cap")
+          def pause_frame(b,bt,root,anchor,rootfd,cpu,inv,d,observed,guard,observation):
+              handles={};sent=set();stopped=None;started=time.monotonic_ns();stop_checks=resume_checks=0;primary=False
+              diag={"subphase":"pre-roster","predicate":"frame-entry","preRosterAttempt":None,"translatedClass":None}
+              try:
+                  rows=pause_pre_roster(d,diag);pause_mark(diag,predicate="selected-roster")
+                  sel,depth=pause_selected(rows,b,bt,root,anchor,cpu)
+                  pause_mark(diag,predicate="initial-live");pause_initial_live(sel)
+                  pause_mark(diag,"held-acquire","held-pidfd");pause_acquire(sel,handles,root,rootfd,d)
+                  pause_mark(diag,"post-acquire-roster","raw-roster");rows=pause_raw_roster(d,diag)
+                  pause_mark(diag,predicate="selected-roster");current,dep=pause_selected(rows,b,bt,root,anchor,cpu)
+                  pause_mark(diag,predicate="exact-identities");need(pause_exact_identities(sel,current),"family-pause-identity")
+                  pause_mark(diag,predicate="initial-live");pause_initial_live(current)
+                  pause_mark(diag,"stop-send","held-signal")
+                  for p in sorted(sel,key=lambda p:(depth[p],p)):
+                      pause_live_signal(sel[p],p,handles[p],signal.SIGSTOP,d);sent.add(p)
+                  # Bounded feedback while selected groups reach a group stop. No vanished
+                  # known group/task or replacement generation is accepted during convergence.
+                  for check in range(PAUSE_CHECKS):
+                      stop_checks+=1
+                      pause_mark(diag,"stop-convergence","raw-roster");rows=pause_raw_roster(d,diag)
+                      pause_mark(diag,predicate="selected-roster");cur,dep=pause_selected(rows,b,bt,root,anchor,cpu)
+                      pause_mark(diag,predicate="exact-identities");need(pause_exact_identities(sel,cur) and set(sent)==set(cur),"family-pause-identity")
+                      pause_mark(diag,predicate="stop-state");need(all(t["state"] in ("R","S","D","I","T") for q in cur.values() for t in q["tasks"].values()),"family-pause-stop")
+                      if pause_all_stopped(cur):stopped=cur;break
+                      pause_mark(diag,predicate="bounded-wait");pause_wait(d)
+                  pause_mark(diag,predicate="all-stopped");need(stopped is not None,"family-pause-stop")
+                  pause_mark(diag,predicate="held-pidfd-rejoin");pause_rejoin_held(stopped,handles,True,d)
+                  pause_mark(diag,"stable-stopped-roster","raw-roster");rows=pause_raw_roster(d,diag)
+                  pause_mark(diag,predicate="selected-roster");stable,_=pause_selected(rows,b,bt,root,anchor,cpu)
+                  pause_mark(diag,predicate="stable-stopped");need(pause_exact_identities(stopped,stable) and pause_all_stopped(stable),"family-pause-stop")
+                  pause_mark(diag,predicate="resource-guard");guard(False);pause_deadline(d)
+                  pause_mark(diag,predicate="held-pidfd-rejoin");pause_rejoin_held(stable,handles,True,d)
+                  pause_mark(diag,"inventory","descriptor-snapshot")
+                  amount=inv.snapshot(d)  # no changed descriptor/retained logical inventory acceptance
+                  pause_mark(diag,"post-inventory-roster","raw-roster");rows=pause_raw_roster(d,diag)
+                  pause_mark(diag,predicate="selected-roster");after,_=pause_selected(rows,b,bt,root,anchor,cpu)
+                  pause_mark(diag,predicate="stable-stopped");need(pause_exact_identities(stable,after) and pause_all_stopped(after),"family-pause-stop")
+                  pause_mark(diag,predicate="held-pidfd-rejoin");pause_rejoin_held(after,handles,True,d)
+                  pause_mark(diag,"resume-send","held-signal")
+                  for p in sorted(after,key=lambda p:(depth[p],p),reverse=True):
+                      pause_live_signal(after[p],p,handles[p],signal.SIGCONT,d)
+                  # Resume signal alone is not proof. A known missing descendant never
+                  # earns a new valid sample. Exact root exit is handled by original caller.
+                  complete=False;root_exit=False
+                  for check in range(PAUSE_CHECKS):
+                      resume_checks+=1
+                      pause_mark(diag,"resume-convergence","resume-deadline");pause_deadline(d)
+                      pause_mark(diag,predicate="root-pidfd-ready")
+                      if ready_exact(observed,rootfd):
+                          root_exit=True;break
+                      pause_mark(diag,predicate="raw-roster");rows=pause_raw_roster(d,diag)
+                      pause_mark(diag,predicate="selected-roster");live,_=pause_selected(rows,b,bt,root,anchor,cpu)
+                      pause_mark(diag,predicate="missing-known-pidfd");missing=set(after)-set(live)
+                      for p in missing:
+                          need(p!=root,"family-pause-resume")
+                          po=select.poll();po.register(handles[p],select.POLLIN)
+                          need(ready_exact(po,handles[p]),"family-pause-resume")
+                      pause_mark(diag,predicate="exact-identities")
+                      for p in set(after)&set(live):
+                          need(after[p]["id"]==live[p]["id"],"family-pause-identity")
+                      pause_mark(diag,predicate="resume-state")
+                      if all(t["state"] in ("R","S","D","I") for q in live.values() for t in q["tasks"].values()):
+                          complete=pause_exact_identities(after,live)
+                          if complete:
+                              pause_mark(diag,predicate="held-pidfd-rejoin");pause_rejoin_held(live,handles,False,d)
+                          break
+                      pause_mark(diag,predicate="bounded-wait");pause_wait(d)
+                  else:raise FamilyHold("family-pause-resume")
+                  pause_mark(diag,"frame-return","frame-final-deadline");pause_deadline(d)
+                  children={(p,q["id"][0]) for p,q in after.items() if p!=root}
+                  return amount,complete,children,root_exit,{"groups":len(after),"threads":sum(len(q["tasks"]) for q in after.values()),
+                       "stopSignals":len(after),"resumeSignals":len(after),"stopChecks":stop_checks,"resumeChecks":resume_checks,
+                       "frameWallNs":time.monotonic_ns()-started}
+              except BaseException as e:
+                  primary=True
+                  # Fixed diagnostic from already observed source state, even if release is unknown.
+                  # Diagnostic failure cannot replace the original error or change acceptance.
+                  try:observation["diagnostic"]=pause_fixed_diagnostic(diag,e)
+                  except BaseException:pass
+                  raise
+              finally:
+                  # Any exception is H and original still-unreaped exact root cleanup.
+                  # Never resume a partially known forest after a failed invariant.
+                  try:pause_close(handles,root)
+                  except BaseException as e:
+                      observation["fdCloseFailure"]=True
+                      if not primary:
+                          try:
+                              pause_mark(diag,"frame-close","held-pidfd-close")
+                              observation["diagnostic"]=pause_fixed_diagnostic(diag,e)
+                          except BaseException:pass
+                          raise
+          
+          def passive_cleanup_settlement(pid,b,deadline,observation):
+              # Called only after the exact held root PIDFD ready and direct owned reap
+              # in the old exception cleanup path. No new deadline or post-reap signal.
+              start=time.monotonic_ns();observation["attempted"]=True;first_absent=False
+              def tick():
+                  need(time.monotonic_ns()<=deadline,"family-cleanup-unknown")
+              def exact_baseline():
+                  tick();need(baseline()==b,"family-cleanup-unknown")
+                  observation["baselineRejoins"]+=1;tick()
+              try:
+                  for _ in range(1502):
+                      exact_baseline()
+                      empty=group_empty(pid)  # existing killpg(pid,0) only
+                      observation["checks"]+=1
+                      if observation["checks"]==1:observation["firstGroupEmpty"]=empty
+                      observation["lastGroupEmpty"]=empty
+                      exact_baseline()
+                      # A group observed present after an absent check is unknown/reuse;
+                      # do not reset or accept a later disappearance.
+                      need(not first_absent or empty,"family-cleanup-unknown")
+                      if empty and first_absent:
+                          observation["settled"]=True;return True
+                      if empty:first_absent=True
+                      remain=deadline-time.monotonic_ns();need(remain>0,"family-cleanup-unknown")
+                      time.sleep(min(PAUSE_STEP,remain)/1e9);tick()
+                  raise FamilyHold("family-cleanup-unknown")
+              finally:
+                  end=time.monotonic_ns();observation["elapsedNs"]=end-start
+                  if observation["settled"] and end>deadline:
+                      observation["settled"]=False
+                      raise FamilyHold("family-cleanup-unknown")
+          def run_family(argv,cwd,env,generated_root,inventory_class,guard,monitor_cpu,family_cpu):
+              """One adapter-pinned direct CMake root and normal inherited children.
+              Caller must apply exact V5 parent gate/network policy and bind role/argv/inputs.
+              Return only fixed counters/booleans/codes; no PID/path/raw output publication.
+              """
+              # Output root and directories are exclusively created by caller, no nested input.
+              p=None; fd=None; anchor=None; inv=None; b=None; out=None; err=None
+              begin=None; root_ready=False; waited=False; empty=False; restored=False
+              guarded=False; hard_observed=False; root_policy_verified=False; parent_after_verified=False; unknown=False; captured=False; started=0; phase="family-preflight"; h=None
+              valid=attempts=incomplete=exit_transition=0; maxgap=max_observed_gap=max_output=0;max_current=max_peak=max_pids=min_host=None
+              seen=set();valid_seen=set(); cpu0=cpu_last=None; completed=None; actor_stop=None; rb=None
+              pause_attempts=pause_frames=pause_stops=pause_resumes=max_pause_groups=max_pause_threads=max_pause_wall=max_stop_checks=max_resume_checks=0
+              pause_pending=False;pause_observation={"fdCloseFailure":False,"diagnostic":None}
+              release_observation={"attempted":False,"firstGroupEmpty":None,"lastGroupEmpty":None,"checks":0,"baselineRejoins":0,"elapsedNs":None,"settled":False,"priorOverallUnknown":None}
+              measures={"completeSnapshots":0,"boundedReenumerations":0,"maxRetainedRegularFDs":0,"maxAccountedBytes":0,
+                        "retainedFDLimit":FDCAP,"snapshotPassLimit":2,"observedCapBreachSticky":False,"continuousKernelQuotaClaim":False}
+              def record(row,peak):
+                  nonlocal max_current,max_peak,max_pids,min_host
+                  max_current=row["memoryCurrent"] if max_current is None else max(max_current,row["memoryCurrent"])
+                  max_peak=peak if max_peak is None else max(max_peak,peak)
+                  max_pids=row["pidsCurrent"] if max_pids is None else max(max_pids,row["pidsCurrent"])
+                  min_host=row["hostMemAvailable"] if min_host is None else min(min_host,row["hostMemAvailable"])
+              try:
+                  need(type(argv) is list and 2<=len(argv)<=96 and all(type(x) is str and 0<len(x)<=16384 and "\0" not in x for x in argv)
+                       and Path(argv[0]).is_absolute() and Path(argv[0]).is_file() and os.access(argv[0],os.X_OK),"family-preflight")
+                  need(isinstance(generated_root,Path) and generated_root.is_absolute() and generated_root.resolve(strict=True)==generated_root
+                       and Path(cwd).resolve(strict=True)==generated_root and type(env) is dict and len(env)<=32
+                       and all(type(k) is str and type(v) is str and "\0" not in v for k,v in env.items()),"family-preflight")
+                  for d in ("out","tmp","control"):
+                      q=generated_root/d
+                      need(q.is_dir() and not q.is_symlink() and q.resolve(strict=True)==q,"family-preflight")
+                  need(os.sched_getaffinity(0)=={monitor_cpu} and monitor_cpu!=family_cpu
+                       and len(os.listdir("/proc/self/task"))==1,"family-affinity")
+                  need(resource.getrlimit(resource.RLIMIT_AS)==(PARENT,CHILD),"family-parent-limit")
+                  parent_filters=uint(status(os.getpid()).get("Seccomp_filters",""))
+                  phase="family-resource"; rr,pk,cpu0=resource_row(guard,None);cpu_last=cpu0;hard_observed=True;record(rr,pk)
+                  b=baseline()
+                  need(hasattr(signal,"pidfd_send_signal"),"family-preflight")
+                  bt=pause_baseline(pause_raw_roster(time.monotonic_ns()+GAP),b)
+                  phase="family-output"
+                  inv=inventory_class(generated_root,{"out":"tree","tmp":"tree","control":"flat"},(),(),OUTCAP,ENTCAP,
+                        (("out",),("tmp",),("control","configure.stdout"),("control","configure.stderr")),file_cap=FILECAP,log_cap=FILECAP,external_reserve=PAUSE_RESERVE)
+                  for name in ("configure.stdout","configure.stderr"):
+                      q=generated_root/"control"/name
+                      f=os.fdopen(os.open(q,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW|os.O_CLOEXEC,0o600),"wb",buffering=0)
+                      if name.endswith("stdout"): out=f
+                      else: err=f
+                  need(inv.snapshot(time.monotonic_ns()+GAP)==0,"family-output")
+                  phase="family-resource"; rr,pk,cpu_last=resource_row(guard,cpu_last);record(rr,pk)
+                  need(baseline()==b,"family-baseline-change")
+                  begin=time.monotonic_ns(); deadline=begin+WALL
+                  phase="family-launch"; unknown=True
+                  try:
+                      p=subprocess.Popen(argv,stdin=subprocess.DEVNULL,stdout=out,stderr=err,cwd=cwd,env=env,
+                                         close_fds=True,start_new_session=True,preexec_fn=lambda:child_limits(family_cpu))
+                      started=1
+                  finally:
+                      resource.setrlimit(resource.RLIMIT_AS,(PARENT,PARENT))
+                      parent_after_verified=resource.getrlimit(resource.RLIMIT_AS)==(PARENT,PARENT)
+                      need(parent_after_verified,"family-parent-limit")
+                  phase="family-root-identity"
+                  fd=os.pidfd_open(p.pid,0); check_pidfd(fd,p.pid)
+                  r=proc(p.pid); anchor=r[:4]
+                  need(anchor[1:]==(os.getpid(),p.pid,p.pid) and r[4]!="Z","family-root-initial-z")
+                  captured=True; unknown=False
+                  poll=select.poll();poll.register(fd,select.POLLIN)
+                  check_root_policy(p.pid,parent_filters,family_cpu);root_policy_verified=True
+                  completed=begin; last_valid=begin
+                  while True:
+                      phase="family-deadline"; now=time.monotonic_ns()
+                      max_observed_gap=max(max_observed_gap,now-last_valid)
+                      need(now<=deadline,"family-deadline");need(now-last_valid<=GAP,"family-gap")
+                      if ready_exact(poll,fd): root_ready=True;break
+                      attempts+=1
+                      phase="family-root-identity"; state=check_root(p.pid,anchor,fd)
+                      if state=="Z":
+                          # Only exact already-anchored Z and direct PIDFD event; no new valid credit.
+                          need(valid>=1 and ready_exact(poll,fd),"family-root-initial-z")
+                          root_ready=True;exit_transition=1;break
+                      phase="family-resource"; rr,pk,cpu_last=resource_row(guard,cpu_last)
+                      record(rr,pk)
+                      phase="family-pause-roster";pause_attempts+=1;pause_pending=True
+                      amount,complete,children,early_exit,pause_metrics=pause_frame(
+                          b,bt,p.pid,anchor,fd,family_cpu,inv,min(deadline,last_valid+GAP),poll,guard,pause_observation)
+                      pause_pending=False;pause_frames+=1
+                      pause_stops+=pause_metrics["stopSignals"];pause_resumes+=pause_metrics["resumeSignals"]
+                      max_pause_groups=max(max_pause_groups,pause_metrics["groups"]);max_pause_threads=max(max_pause_threads,pause_metrics["threads"])
+                      max_pause_wall=max(max_pause_wall,pause_metrics["frameWallNs"])
+                      max_stop_checks=max(max_stop_checks,pause_metrics["stopChecks"]);max_resume_checks=max(max_resume_checks,pause_metrics["resumeChecks"])
+                      seen.update(children);need(len(seen)<=seen_max,"family-cap")
+                      max_output=max(max_output,amount)
+                      phase="family-resource";rr,pk,cpu_last=resource_row(guard,cpu_last);record(rr,pk)
+                      phase="family-root-identity";state=check_root(p.pid,anchor,fd);completed=time.monotonic_ns()
+                      max_observed_gap=max(max_observed_gap,completed-last_valid)
+                      need(completed<=deadline,"family-deadline");need(completed-last_valid<=GAP,"family-gap")
+                      if early_exit or state=="Z":
+                          need(valid>=1 and state=="Z" and ready_exact(poll,fd),"family-root-initial-z")
+                          root_ready=True;exit_transition=1;break
+                      if complete:
+                          maxgap=max(maxgap,completed-last_valid);last_valid=completed;valid+=1;valid_seen.update(children)
+                      else:incomplete+=1
+                      due=next_due(begin,completed,deadline)
+                      if wait_due(poll,fd,due): root_ready=True;break
+                  phase="family-release"; actor_stop=time.monotonic_ns()
+                  max_observed_gap=max(max_observed_gap,actor_stop-last_valid)
+                  need(root_ready and valid>=1,"family-no-valid-sample")
+                  need(actor_stop<=deadline,"family-deadline");need(actor_stop-last_valid<=GAP,"family-gap")
+                  need(check_root(p.pid,anchor,fd)=="Z","family-root-identity")
+                  complete,_=sample_roster(b,p.pid,anchor,family_cpu,True)
+                  need(complete,"family-release")
+                  rc=p.wait(timeout=max(0,(deadline-time.monotonic_ns())/1e9));waited=True
+                  need(time.monotonic_ns()<=deadline,"family-deadline")
+                  empty=group_empty(p.pid); restored=baseline()==b
+                  need(empty and restored,"family-release")
+                  phase="family-output";amount=inv.snapshot(deadline);max_output=max(max_output,amount);measures=inv.metrics()
+                  phase="family-resource"; rr,pk,cpu_last=resource_row(guard,cpu_last)
+                  record(rr,pk);guarded=True
+                  need(terminal_model(rc,valid,root_ready,waited,empty,restored,guarded,time.monotonic_ns()<=deadline,
+                       max_output<=OUTCAP and not measures["observedCapBreachSticky"],unknown),"family-root-rc")
+              except BaseException as e:
+                  h=code(e)
+                  if pause_observation["fdCloseFailure"]:unknown=True
+                  if h=="family-unknown" and phase in CODES: h=phase
+                  if p is not None and not waited:
+                      # Only a still-unreaped exactly anchored group may be signalled.
+                      try:
+                          need(captured and anchor is not None and fd is not None,"family-cleanup-unknown")
+                          check_root(p.pid,anchor,fd)
+                          cleanup_deadline=time.monotonic_ns()+3_000_000_000
+                          try: os.killpg(p.pid,signal.SIGKILL)
+                          except ProcessLookupError: pass
+                          po=select.poll();po.register(fd,select.POLLIN)
+                          need(ready_exact(po,fd,max(0,(cleanup_deadline-time.monotonic_ns())//1000000)),"family-cleanup-unknown")
+                          root_ready=True
+                          p.wait(timeout=max(0,(cleanup_deadline-time.monotonic_ns())/1e9));waited=True
+                          release_observation["priorOverallUnknown"]=unknown
+                          empty=passive_cleanup_settlement(p.pid,b,cleanup_deadline,release_observation)
+                          restored=True  # two absent checks each rejoined exact original process baseline
+                          need(empty and restored,"family-cleanup-unknown")
+                      except BaseException:
+                          unknown=True
+                  elif p is not None and waited:
+                      try: empty=group_empty(p.pid); restored=baseline()==b
+                      except BaseException: unknown=True
+                  if p is None and begin is not None: unknown=True
+              finally:
+                  if inv is not None:
+                      try: measures=inv.metrics();inv.close()
+                      except BaseException: h=h or "family-inventory-close";unknown=True
+                  if fd is not None:
+                      try: os.close(fd)
+                      except OSError: h=h or "family-release";unknown=True
+                  for f in (out,err):
+                      if f is not None:
+                          try: f.close()
+                          except OSError: h=h or "family-release";unknown=True
+              rc=None if p is None else p.returncode
+              go=h is None and terminal_model(rc,valid,root_ready,waited,empty,restored,guarded,
+                   begin is not None and time.monotonic_ns()-begin<=WALL,max_output<=OUTCAP and not measures["observedCapBreachSticky"],unknown)
+              return {"status":"GO" if go else "H","code":None if go else (h or "family-deadline"),"rootStarts":started,
+                      "rootRC":rc,"rootPIDFDReady":root_ready,"rootDirectOwnedWait":waited,"groupEmpty":empty,"baselineRestored":restored,
+                      "unknownRelease":unknown,"actualKernelHardCgroupObserved":hard_observed,"validSamples":valid,"attempts":attempts,
+                      "incompleteSamples":incomplete,"exitTransitionNoCredit":bool(exit_transition),"observedDescendantIdentities":len(seen),"validSampleDescendantIdentities":len(valid_seen),"allTransientChildrenSampled":False,
+                      "maxValidGapNs":maxgap,"maxObservedGapNs":max_observed_gap,"maxEmittedMemoryCurrent":max_current,"actualWholeJobMemoryPeak":max_peak,
+                      "maxPidsCurrent":max_pids,"minHostMemAvailable":min_host,
+                      "wholeJobCpuStatDelta":None if cpu0 is None or cpu_last is None else {k:cpu_last[k]-cpu0[k] for k in cpu0},
+                      "actorWallNs":None if begin is None or actor_stop is None else actor_stop-begin,
+                      "totalActorControlWallNs":None if begin is None else time.monotonic_ns()-begin,
+                      "maxAccountedGeneratedBytes":max_output,"inventory":measures,"parentHardAS":PARENT,"parentHardAfterSpawnVerified":parent_after_verified,"childHardAS":CHILD,"rootPolicyAndLimitsVerified":root_policy_verified,
+                      "wallDeadlineNs":WALL,"outputCapBytes":OUTCAP,"outputFileCapBytes":FILECAP,"outputEntryCap":ENTCAP,
+                      "retainedFDLimit":FDCAP,"pausePidfdReserve":PAUSE_RESERVE,"inventoryEffectiveRetainedFDLimit":FDCAP-PAUSE_RESERVE,
+                      "pauseFrameAttempts":pause_attempts,"pauseFramesReturned":pause_frames,"pauseFramePartialUnknown":pause_pending,"pauseFdCloseFailure":pause_observation["fdCloseFailure"],
+                      "pauseReturnedStopSignals":pause_stops,"pauseReturnedResumeSignals":pause_resumes,
+                      "pauseMaxStoppedGroups":max_pause_groups,"pauseMaxStoppedThreads":max_pause_threads,
+                      "pauseMaxFrameWallNs":max_pause_wall,"pauseMaxStopChecks":max_stop_checks,"pauseMaxResumeChecks":max_resume_checks,
+                      "pauseAllSystemWritersClaim":False,"finalBaselineThreadProof":False,"noRetry":not go,
+                      "pauseFixedFailureDiagnostic":pause_observation["diagnostic"],"passiveCleanupSettlement":release_observation}
+          '''
+          INVENTORY_SOURCE=r'''#!/usr/bin/env python3
+          """Bounded descriptor-anchored generated-output accounting, no file bodies."""
+          import os, re, stat, time
+          from pathlib import Path
+          
+          CODES=frozenset(("inventory-root","inventory-directory","inventory-name","inventory-entry",
+                           "inventory-unknown-disappearance","inventory-fixed-change","inventory-unstable",
+                           "inventory-cap","inventory-deadline","inventory-type","inventory-close"))
+          class InventoryHold(Exception):pass
+          def need(ok,code):
+              if not ok:raise InventoryHold(code if code in CODES else "inventory-entry")
+          def ident(s):return (s.st_dev,s.st_ino,stat.S_IFMT(s.st_mode))
+          def stat9(s):
+              return (s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid,s.st_nlink,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
+          def directory_id(s):return (s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid)
+          def generation(s):return (directory_id(s),s.st_mtime_ns,s.st_ctime_ns,s.st_nlink)
+          def safe_name(n):
+              need(type(n) is str and 0<len(n.encode("utf8"))<=255 and n not in (".","..") and
+                   "/" not in n and "\\" not in n and "\0" not in n,"inventory-name")
+              return n
+          def starts(path,prefix):
+              return len(path)>=len(prefix) and path[:len(prefix)]==prefix
+          def volatile_path(path):
+              # Fixed marker, logs, control receipts and directories can never vanish.
+              return (len(path)>=2 and ("out" in path[:-1] or "tmp" in path[:-1]) and
+                      not path[-1].endswith((".started",".stdout",".stderr")))
+          
+          def cmake_scratch_path(path):
+              return (len(path)>=4 and path[:3]==("out","CMakeFiles","CMakeScratch") and
+                      re.fullmatch(r"TryCompile-[A-Za-z0-9]{6}",path[3]) is not None)
+          
+          class OwnedInventory:
+              """One owned generated tree. Persistent handles only for selected mutable role."""
+              def __init__(self,root,groups,controls,ignored,cap,maxfiles,tracked_prefixes=(),
+                           file_cap=None,log_cap=None,role_limits=False,external_reserve=0):
+                  need(hasattr(os,"O_PATH") and isinstance(root,Path) and root.is_absolute() and
+                       type(cap) is int and cap>0 and type(maxfiles) is int and maxfiles>0,"inventory-root")
+                  self.root=root;self.groups=dict(groups);self.controls=set(controls);self.ignored=set(ignored)
+                  need(not (set(groups)&self.controls or set(groups)&self.ignored or self.controls&self.ignored),
+                       "inventory-root")
+                  need(type(external_reserve) is int and 0<=external_reserve<=16,"inventory-cap")
+                  self.external_reserve=external_reserve
+                  self.cap=cap;self.maxfiles=maxfiles;self.file_cap=file_cap;self.log_cap=log_cap
+                  self.role_limits=role_limits;self.maxdirs=128 if role_limits else 4096
+                  self.tracked_prefixes=tuple(tuple(p) for p in tracked_prefixes)
+                  self.handles={};self.fixed={};self.dirs={};self.immutable_baseline=None
+                  self.scratch_dirs={};self.retired_scratch=set();self.scratch_files={}
+                  self.max_scratch_dirs=0;self.max_combined_fds=0
+                  self.pending={};self.snapshots=0;self.rejoined=0;self.closed=False
+                  self.max_accounted=0;self.max_handles=0;self.cap_breached=False
+                  self.rootfd=os.open(root,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC)
+                  try:
+                      st=os.fstat(self.rootfd);self.root_id=directory_id(st);self.dev=st.st_dev
+                      self.check_root()
+                  except Exception:
+                      os.close(self.rootfd);raise
+              def tracked(self,path):
+                  return any(starts(path,p) for p in self.tracked_prefixes)
+              def volatile(self,path):return self.tracked(path) and (volatile_path(path) or cmake_scratch_path(path))
+              def check_root(self):
+                  need(not self.closed,"inventory-root")
+                  try:s=os.stat(self.root,follow_symlinks=False)
+                  except FileNotFoundError:raise InventoryHold("inventory-root")
+                  need(directory_id(s)==self.root_id==directory_id(os.fstat(self.rootfd)) and stat.S_ISDIR(s.st_mode),
+                       "inventory-root")
+              def close(self):
+                  if self.closed:return
+                  self.closed=True;err=False
+                  for h in self.handles.values():
+                      try:os.close(h["fd"])
+                      except OSError:err=True
+                  self.handles.clear()
+                  for h in self.scratch_dirs.values():
+                      try:os.close(h["fd"])
+                      except OSError:err=True
+                  self.scratch_dirs.clear()
+                  try:os.close(self.rootfd)
+                  except OSError:err=True
+                  need(not err,"inventory-close")
+              def __enter__(self):return self
+              def __exit__(self,t,e,tb):
+                  try:self.close()
+                  except InventoryHold:
+                      if e is None:raise
+                  return False
+              def tick(self,deadline):
+                  need(type(deadline) is int and time.monotonic_ns()<=deadline,"inventory-deadline")
+              def listing(self,fd,deadline):
+                  self.tick(deadline)
+                  names={}
+                  with os.scandir(fd) as rows:
+                      for entry in rows:
+                          n=safe_name(entry.name);ino=entry.inode()
+                          need(type(ino) is int and ino>0 and n not in names and len(names)<self.maxfiles+self.maxdirs,
+                               "inventory-entry")
+                          names[n]=ino
+                  self.tick(deadline)
+                  return names
+              def size_check(self,h,s):
+                  need(ident(s)==h["id"] and stat.S_ISREG(s.st_mode) and s.st_size>=0,"inventory-entry")
+                  limit=self.file_cap
+                  if h["log"] and self.log_cap is not None:
+                      limit=self.log_cap if limit is None else min(limit,self.log_cap)
+                  need(limit is None or s.st_size<=limit,"inventory-cap")
+                  h["max"]=max(h["max"],s.st_size)
+              def known(self,ino,path,cur,unstable=True):
+                  key=(self.dev,ino,stat.S_IFREG)
+                  need(self.volatile(path),"inventory-fixed-change")
+                  need(key in self.handles,"inventory-unknown-disappearance")
+                  h=self.handles[key];self.size_check(h,os.fstat(h["fd"]))
+                  h["categories"].add(path[0])
+                  cur["observed"].add((path,key));cur["unstable"]=cur["unstable"] or unstable
+                  return key
+              def fd_capacity(self):
+                  need(len(self.handles)+len(self.scratch_dirs)+self.external_reserve<min(self.maxfiles,256),"inventory-cap")
+              def fd_charge(self):
+                  self.max_scratch_dirs=max(self.max_scratch_dirs,len(self.scratch_dirs))
+                  self.max_combined_fds=max(self.max_combined_fds,len(self.handles)+len(self.scratch_dirs))
+                  need(self.max_combined_fds+self.external_reserve<=min(self.maxfiles,256),"inventory-cap")
+              def remember_scratch_dir(self,path,fd,di):
+                  if not cmake_scratch_path(path):return
+                  need(path not in self.retired_scratch,"inventory-directory")
+                  old=self.scratch_dirs.get(path)
+                  if old is not None:
+                      need(old["id"]==di==directory_id(os.fstat(old["fd"])) and os.fstat(old["fd"]).st_nlink>0,"inventory-directory")
+                      return
+                  self.fd_capacity()
+                  q=os.dup(fd)
+                  try:
+                      os.set_inheritable(q,False)
+                      st=os.fstat(q)
+                      need(directory_id(st)==di and stat.S_ISDIR(st.st_mode) and st.st_nlink>0,"inventory-directory")
+                      self.scratch_dirs[path]={"fd":q,"id":di}
+                      self.fd_charge()
+                  except BaseException:
+                      self.scratch_dirs.pop(path,None)
+                      os.close(q);raise
+              def known_directory(self,ino,path,cur,unstable=True):
+                  need(cmake_scratch_path(path) and path in self.scratch_dirs,"inventory-directory")
+                  h=self.scratch_dirs[path];st=os.fstat(h["fd"])
+                  need(directory_id(st)==h["id"] and stat.S_ISDIR(st.st_mode) and st.st_ino==ino
+                       and st.st_dev==self.dev and st.st_nlink==0,"inventory-directory")
+                  self.retired_scratch.add(path);cur["unstable"]=cur["unstable"] or unstable
+              def known_entry(self,ino,path,cur,unstable=True):
+                  if path in self.scratch_dirs:
+                      self.known_directory(ino,path,cur,unstable)
+                      return
+                  self.known(ino,path,cur,unstable)
+              def retired_scratch_files(self,cur):
+                  for p,keys in self.scratch_files.items():
+                      if not any(starts(p,d) for d in self.retired_scratch):continue
+                      for key in keys:
+                          h=self.handles[key];st=os.fstat(h["fd"]);self.size_check(h,st)
+                          # Only exact detached retained inodes are accepted. A positive
+                          # link count may denote an outside or moved file; no stale path
+                          # observation may stand in for current ownership.
+                          need(st.st_nlink==0,"inventory-directory")
+              def add_file(self,path,fd,s,cur):
+                  key=ident(s)
+                  need(stat.S_ISREG(s.st_mode) and s.st_dev==self.dev and s.st_size>=0 and s.st_nlink>=1,
+                       "inventory-type")
+                  log=path[-1].endswith((".stdout",".stderr"))
+                  if self.tracked(path):
+                      if not self.volatile(path):
+                          need(self.fixed.get(path,key)==key,"inventory-fixed-change")
+                          self.fixed[path]=key
+                      h=self.handles.get(key);retain=h is None
+                      if retain:
+                          self.fd_capacity()
+                          h={"fd":fd,"id":key,"max":0,"aliases":0,"categories":set(),"log":log}
+                      else:h["log"]=h["log"] or log
+                      h["categories"].add(path[0])
+                      self.size_check(h,s)
+                      if retain:
+                          self.handles[key]=h
+                          self.max_handles=max(self.max_handles,len(self.handles));self.fd_charge()
+                      try:
+                          cur["observed"].add((path,key));cur["seen_fixed"].add(path)
+                          if cmake_scratch_path(path):
+                              self.scratch_files.setdefault(path,set()).add(key)
+                              need(sum(len(v) for v in self.scratch_files.values())<=self.maxfiles,"inventory-cap")
+                      except Exception:
+                          if retain:del self.handles[key]
+                          raise
+                      return retain
+                  need(path not in cur["immutable"],"inventory-entry")
+                  if self.file_cap is not None:need(s.st_size<=self.file_cap,"inventory-cap")
+                  cur["immutable"][path]=stat9(s)
+                  return False
+              def check_dir_path(self,parent,name,expected,path=None,cur=None):
+                  try:s=os.stat(name,dir_fd=parent,follow_symlinks=False)
+                  except FileNotFoundError:
+                      need(path is not None and cur is not None and cmake_scratch_path(path),"inventory-directory")
+                      self.known_directory(expected[1],path,cur)
+                      return
+                  need(directory_id(s)==expected and stat.S_ISDIR(s.st_mode),"inventory-directory")
+              def classify_changes(self,path,before,after,old_gen,new_gen,cur):
+                  if before==after and old_gen==new_gen:return
+                  # A change with identical observed names may conceal unseen data.
+                  need(before!=after,"inventory-unstable")
+                  for n,ino in before.items():
+                      if after.get(n)!=ino:self.known_entry(ino,path+(n,),cur)
+                  for n,ino in after.items():
+                      if before.get(n)!=ino:
+                          p=path+(n,)
+                          # A newly observed fixed control may be created only within
+                          # the selected tracked group; a root/group change is H.
+                          need(self.tracked(p) and (self.volatile(p) or
+                               (len(p)==1 and p[0] in self.controls) or
+                               p[-1].endswith((".started",".stdout",".stderr")) or
+                               p[-1] in ("argv.json","metadata.json","native.json","typed.json","metadata-H.json","native-H.json","archive.json")),
+                               "inventory-fixed-change")
+                          cur["pending"][(p,ino)]=True
+                  cur["unstable"]=True
+              def scan_dir(self,fd,path,cur,deadline,flat=False,root=False):
+                  self.tick(deadline)
+                  need(len(path)<=16,"inventory-directory")
+                  st=os.fstat(fd);di=directory_id(st)
+                  need(stat.S_ISDIR(st.st_mode) and st.st_dev==self.dev and
+                       self.dirs.get(path,di)==di,"inventory-directory")
+                  self.dirs[path]=di;cur["dirs"].add(path);self.remember_scratch_dir(path,fd,di);before=self.listing(fd,deadline)
+                  if self.role_limits and path==("out",):need(len(before)<=16,"inventory-cap")
+                  # The stable snapshot interval starts after the initial enumeration;
+                  # every listed entry must then be pinned and the second listing/generation agree.
+                  captured=os.fstat(fd);need(directory_id(captured)==di,"inventory-directory")
+                  need(len(self.dirs)<=self.maxdirs+1,"inventory-cap")
+                  for n,ino in before.items():
+                      self.tick(deadline);p=path+(n,)
+                      cur["seen_hints"].add((p,ino))
+                      cur["entries"]+=1;need(cur["entries"]<=self.maxfiles+self.maxdirs,"inventory-cap")
+                      if root:need(n in self.groups or n in self.controls or n in self.ignored,"inventory-root")
+                      try:f=os.open(n,os.O_PATH|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=fd)
+                      except FileNotFoundError:
+                          self.known_entry(ino,p,cur);continue
+                      try:
+                          fs=os.fstat(f)
+                          need(fs.st_dev==self.dev,"inventory-type")
+                          if fs.st_ino!=ino:
+                              self.known_entry(ino,p,cur)
+                              cur["seen_hints"].add((p,fs.st_ino))
+                          if stat.S_ISDIR(fs.st_mode):
+                              need(not flat and (not root or n in self.groups or n in self.ignored) and fs.st_ino==ino,
+                                   "inventory-directory")
+                              if root and n in self.ignored:
+                                  self.check_dir_path(fd,n,directory_id(fs));continue
+                              try:c=os.open(n,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=fd)
+                              except FileNotFoundError:
+                                  self.known_directory(ino,p,cur);continue
+                              try:
+                                  need(directory_id(os.fstat(c))==directory_id(fs),"inventory-directory")
+                                  self.scan_dir(c,p,cur,deadline,flat=(root and self.groups.get(n)=="flat"))
+                                  self.check_dir_path(fd,n,directory_id(fs),p,cur)
+                              finally:os.close(c)
+                          else:
+                              need(not root or n in self.controls,"inventory-type")
+                              # Transfer ownership only after successful insertion.
+                              if self.add_file(p,f,fs,cur):f=None
+                      finally:
+                          if f is not None:os.close(f)
+                  after=self.listing(fd,deadline)
+                  if self.role_limits and path==("out",):need(len(after)<=16,"inventory-cap")
+                  end=os.fstat(fd)
+                  need(directory_id(end)==di,"inventory-directory")
+                  self.classify_changes(path,before,after,generation(captured),generation(end),cur)
+              def charge(self,cur):
+                  aliases={}
+                  for _,key in cur["observed"]:aliases[key]=aliases.get(key,0)+1
+                  for key,h in self.handles.items():
+                      self.size_check(h,os.fstat(h["fd"]))
+                      h["aliases"]=max(h["aliases"],aliases.get(key,0))
+                  total=sum(h["max"]*h["aliases"] for h in self.handles.values())
+                  logical=sum(h["aliases"] for h in self.handles.values())
+                  total+=sum(s[6] for s in cur["immutable"].values());logical+=len(cur["immutable"])
+                  if self.role_limits:
+                      out=sum(h["aliases"] for h in self.handles.values() if "out" in h["categories"])
+                      tmp=sum(h["aliases"] for h in self.handles.values() if "tmp" in h["categories"] or "archive.json" in h["categories"])
+                      need(out<=16 and tmp<=128,"inventory-cap")
+                  self.max_accounted=max(self.max_accounted,total)
+                  need(total<=self.cap and logical<=self.maxfiles,"inventory-cap")
+                  return total
+              def metrics(self):
+                  return {"completeSnapshots":self.snapshots,"boundedReenumerations":self.rejoined,
+                          "maxRetainedRegularFDs":self.max_handles,"maxAccountedBytes":self.max_accounted,
+                          "retainedFDLimit":min(self.maxfiles,256),"externalPidfdReserve":self.external_reserve,
+                          "inventoryEffectiveRetainedFDLimit":min(self.maxfiles,256)-self.external_reserve,"snapshotPassLimit":2,
+                          "maxRetainedScratchDirectoryFDs":self.max_scratch_dirs,"maxRetainedCombinedFDs":self.max_combined_fds,
+                          "exactDetachedScratchDirectoryCount":len(self.retired_scratch),
+                          "observedCapBreachSticky":self.cap_breached,"continuousKernelQuotaClaim":False}
+              def snapshot(self,deadline):
+                  need(not self.cap_breached,"inventory-cap")
+                  try:return self._snapshot(deadline)
+                  except InventoryHold as e:
+                      if e.args==("inventory-cap",):self.cap_breached=True
+                      try:observe_fixed_inventory_H(self,e)
+                      except BaseException:pass
+                      raise
+              def _snapshot(self,deadline):
+                  self.tick(deadline);self.check_root()
+                  for attempt in range(2):
+                      cur={"observed":set(),"seen_fixed":set(),"immutable":{},"seen_hints":set(),
+                           "dirs":set(),"pending":{},"entries":0,"unstable":False}
+                      self.scan_dir(self.rootfd,(),cur,deadline,root=True)
+                      # Previously observed but not yet pinned new entries cannot be
+                      # silently dropped. Already held O_PATH exact identity may ghost.
+                      for p,ino in self.pending:
+                          if (p,ino) not in cur["seen_hints"]:self.known_entry(ino,p,cur,unstable=False)
+                      self.pending=cur["pending"]
+                      need(set(self.fixed)<=cur["seen_fixed"],"inventory-fixed-change")
+                      for p in set(self.dirs)-cur["dirs"]:
+                          need(p in self.scratch_dirs,"inventory-directory")
+                          self.known_directory(self.scratch_dirs[p]["id"][1],p,cur,unstable=False)
+                      if self.immutable_baseline is not None:
+                          need(cur["immutable"]==self.immutable_baseline,"inventory-fixed-change")
+                      # Stable owned enumeration and exact detached ancestor evidence before
+                      # permitting a retained scratch inode to disappear from the tree.
+                      if not cur["unstable"] and not self.pending:self.retired_scratch_files(cur)
+                      total=self.charge(cur);self.tick(deadline);self.check_root();self.tick(deadline)
+                      if not cur["unstable"] and not self.pending:
+                          if self.immutable_baseline is None:self.immutable_baseline=cur["immutable"]
+                          self.snapshots+=1
+                          return total
+                      need(attempt==0,"inventory-unstable")
+                      self.rejoined+=1
+                  raise InventoryHold("inventory-unstable")
+          
+          def selftest():
+              import tempfile
+              from unittest.mock import patch
+              positives=negatives=0
+              def ok(v):
+                  nonlocal positives
+                  need(v,"inventory-entry");positives+=1
+              def bad(fn,code):
+                  nonlocal negatives
+                  try:fn()
+                  except InventoryHold as e:need(e.args==(code,),"inventory-entry");negatives+=1
+                  else:raise InventoryHold("inventory-entry")
+              # Combined root-membership and directory-identity violation: either
+              # exact rejection is legitimate, but unknown codes and any GO are not.
+              def directory_fixture_rejected(fn,expected=None):
+                  allowed=("inventory-root","inventory-directory")
+                  if expected is not None and expected not in allowed:return False
+                  try:fn()
+                  except InventoryHold as e:
+                      return e.args in tuple((c,) for c in (allowed if expected is None else (expected,)))
+                  return False
+              def directory_bad(fn,expected=None):
+                  nonlocal negatives
+                  need(directory_fixture_rejected(fn,expected),"inventory-entry");negatives+=1
+              def synthetic_directory_hold(code):
+                  raise InventoryHold(code)
+              def deadline():return time.monotonic_ns()+100000000
+              def role(root,cap=100):
+                  root.mkdir();(root/"out").mkdir();(root/"tmp").mkdir()
+                  return OwnedInventory(root,{"out":"flat","tmp":"tree"},
+                      ("argv.json","metadata.json","native.json","archive.json"),(),cap,152,
+                      ((),),file_cap=100,log_cap=100,role_limits=True)
+              raw_open=os.open
+              with tempfile.TemporaryDirectory(prefix="public-inventory-synthetic-") as d:
+                  top=Path(d)
+                  def path(n):return top/n
+                  with role(path("rename")) as inv:
+                      (inv.root/"out"/"temp.o").write_bytes(b"12345")
+                      ok(inv.snapshot(deadline())==5)
+                      called=[]
+                      def rename(n,flags,*a,**kw):
+                          if n=="temp.o" and flags&os.O_PATH and not called:
+                              called.append(n)
+                              os.rename("temp.o","final.o",src_dir_fd=kw["dir_fd"],dst_dir_fd=kw["dir_fd"])
+                          return raw_open(n,flags,*a,**kw)
+                      with patch("os.open",side_effect=rename):
+                          ok(inv.snapshot(deadline())==5 and inv.rejoined==1 and len(inv.handles)==1)
+                      os.link(inv.root/"out"/"final.o",inv.root/"out"/"alias.o")
+                      ok(inv.snapshot(deadline())==10 and len(inv.handles)==1)
+                      (inv.root/"out"/"alias.o").unlink()
+                      ok(inv.snapshot(deadline())==10)
+                      held=[h["fd"] for h in inv.handles.values()]+[inv.rootfd]
+                  for fd in held:
+                      try:os.fstat(fd)
+                      except OSError:positives+=1
+                      else:raise InventoryHold("inventory-entry")
+                  # Independent V5 counterexample: a first out listing of 17 known
+                  # regular files is overcap even if all would disappear during open.
+                  with role(path("cross-category-list"),cap=500) as inv:
+                      for i in range(17):(inv.root/"tmp"/f"x{i:02}").write_bytes(b"x")
+                      ok(inv.snapshot(deadline())==17)
+                      for i in range(17):os.rename(inv.root/"tmp"/f"x{i:02}",inv.root/"out"/f"x{i:02}")
+                      moved=[]
+                      def cross_back(n,flags,*a,**kw):
+                          if n.startswith("x") and flags&os.O_PATH:
+                              moved.append(n);os.rename(n,inv.root/"tmp"/n,src_dir_fd=kw["dir_fd"])
+                          return raw_open(n,flags,*a,**kw)
+                      with patch("os.open",side_effect=cross_back):
+                          bad(lambda:inv.snapshot(deadline()),"inventory-cap")
+                      ok(not moved and inv.cap_breached)
+                      for i in range(17):os.rename(inv.root/"out"/f"x{i:02}",inv.root/"tmp"/f"x{i:02}")
+                      bad(lambda:inv.snapshot(deadline()),"inventory-cap")
+                  # Independently exercise category union, not just list length:
+                  # every visible out listing is at most 16, but the formerly tmp
+                  # identity is observed there as a pinned ghost. The old 16 out
+                  # identities retain their conservative category charge.
+                  with role(path("cross-category-union"),cap=500) as inv:
+                      for i in range(16):(inv.root/"out"/f"x{i:02}").write_bytes(b"x")
+                      (inv.root/"tmp"/"new").write_bytes(b"x")
+                      ok(inv.snapshot(deadline())==17)
+                      new_id=ident((inv.root/"tmp"/"new").stat())
+                      os.rename(inv.root/"out"/"x00",inv.root/"tmp"/"x00")
+                      os.rename(inv.root/"tmp"/"new",inv.root/"out"/"new")
+                      moved=[]
+                      def known_back(n,flags,*a,**kw):
+                          if n=="new" and flags&os.O_PATH and not moved:
+                              moved.append(n);os.rename(n,inv.root/"tmp"/n,src_dir_fd=kw["dir_fd"])
+                          return raw_open(n,flags,*a,**kw)
+                      with patch("os.open",side_effect=known_back):
+                          bad(lambda:inv.snapshot(deadline()),"inventory-cap")
+                      ok(moved==["new"] and inv.handles[new_id]["categories"]=={"out","tmp"} and inv.cap_breached)
+                  # The second listing has the same exact count ceiling, before a
+                  # changed generation or new entry could trigger re-enumeration.
+                  with role(path("second-list-overcap"),cap=500) as inv:
+                      for i in range(16):(inv.root/"out"/f"x{i:02}").write_bytes(b"x")
+                      ok(inv.snapshot(deadline())==16)
+                      raw_listing=inv.listing;out_id=directory_id((inv.root/"out").stat());seen=[]
+                      def late_list(fd,due):
+                          if directory_id(os.fstat(fd))==out_id:
+                              seen.append(1)
+                              if len(seen)==2:(inv.root/"out"/"extra").write_bytes(b"x")
+                          return raw_listing(fd,due)
+                      with patch.object(inv,"listing",side_effect=late_list):
+                          bad(lambda:inv.snapshot(deadline()),"inventory-cap")
+                      ok(len(seen)==2 and inv.cap_breached)
+                      (inv.root/"out"/"extra").unlink()
+                      bad(lambda:inv.snapshot(deadline()),"inventory-cap")
+                  # Last root rejoin must complete at or before the same deadline.
+                  for suffix,end in (("exact",100),("late-one-ns",101)):
+                      with role(path("final-tick-"+suffix)) as inv:
+                          clock=[10];checks=[];raw_check=inv.check_root
+                          def timed_root():
+                              raw_check();checks.append(1)
+                              if len(checks)==2:clock[0]=end
+                          with patch.object(inv,"check_root",side_effect=timed_root),patch("time.monotonic_ns",side_effect=lambda:clock[0]):
+                              if end==100:ok(inv.snapshot(100)==0 and inv.snapshots==1)
+                              else:
+                                  bad(lambda:inv.snapshot(100),"inventory-deadline")
+                                  ok(inv.snapshots==0)
+                          ok(len(checks)==2)
+                  with role(path("unknown")) as inv:
+                      ok(inv.snapshot(deadline())==0)
+                      (inv.root/"out"/"unseen.o").write_bytes(b"ab")
+                      called=[]
+                      def vanish(n,flags,*a,**kw):
+                          if n=="unseen.o" and flags&os.O_PATH and not called:
+                              called.append(n);os.unlink(n,dir_fd=kw["dir_fd"])
+                          return raw_open(n,flags,*a,**kw)
+                      with patch("os.open",side_effect=vanish):
+                          bad(lambda:inv.snapshot(deadline()),"inventory-unknown-disappearance")
+                  with role(path("fixed")) as inv:
+                      (inv.root/"argv.json").write_text("fixed")
+                      ok(inv.snapshot(deadline())==5)
+                      (inv.root/"argv.json").unlink()
+                      bad(lambda:inv.snapshot(deadline()),"inventory-fixed-change")
+                  with role(path("ghost"),cap=12) as inv:
+                      f=inv.root/"out"/"held.o";f.write_bytes(b"123456")
+                      ok(inv.snapshot(deadline())==6)
+                      fd=raw_open(f,os.O_WRONLY|os.O_APPEND)
+                      try:
+                          f.unlink();os.write(fd,b"abcdefg")
+                          bad(lambda:inv.snapshot(deadline()),"inventory-cap")
+                          bad(lambda:inv.snapshot(deadline()),"inventory-cap")
+                      finally:os.close(fd)
+                  with role(path("repeat")) as inv:
+                      (inv.root/"out"/"a.o").write_bytes(b"ab")
+                      ok(inv.snapshot(deadline())==2)
+                      changed=[]
+                      def twice(n,flags,*a,**kw):
+                          if n in ("a.o","b.o") and flags&os.O_PATH:
+                              dest="b.o" if n=="a.o" else "c.o"
+                              changed.append(n);os.rename(n,dest,src_dir_fd=kw["dir_fd"],dst_dir_fd=kw["dir_fd"])
+                          return raw_open(n,flags,*a,**kw)
+                      with patch("os.open",side_effect=twice):
+                          bad(lambda:inv.snapshot(deadline()),"inventory-unstable")
+                      ok(changed==["a.o","b.o"])
+                  inv=role(path("replace"));ok(inv.snapshot(deadline())==0)
+                  os.rename(inv.root,path("old"));inv.root.mkdir()
+                  try:bad(lambda:inv.snapshot(deadline()),"inventory-root")
+                  finally:inv.close()
+                  with role(path("symlink")) as inv:
+                      (top/"target").write_bytes(b"not-output")
+                      (inv.root/"out"/"bad").symlink_to(top/"target")
+                      bad(lambda:inv.snapshot(deadline()),"inventory-type")
+                  # Both violations are simultaneous. Enumeration order is not a
+                  # production contract. Natural ordering must produce one known H.
+                  with role(path("directory")) as inv:
+                      ok(inv.snapshot(deadline())==0)
+                      os.rename(inv.root/"tmp",inv.root/"oldtmp");(inv.root/"tmp").mkdir()
+                      directory_bad(lambda:inv.snapshot(deadline()))
+                  # Independently force both legitimate first failing predicates.
+                  # The actual production snapshot implementation is unchanged.
+                  for first,expected in (("oldtmp","inventory-root"),("tmp","inventory-directory")):
+                      with role(path("directory-order-"+first)) as inv:
+                          ok(inv.snapshot(deadline())==0)
+                          os.rename(inv.root/"tmp",inv.root/"oldtmp");(inv.root/"tmp").mkdir()
+                          raw_listing=inv.listing;seen=[]
+                          def ordered_listing(fd,due):
+                              names=raw_listing(fd,due)
+                              if fd==inv.rootfd:
+                                  need(first in names and "oldtmp" in names and "tmp" in names,"inventory-entry")
+                                  seen.append(first)
+                                  return {first:names[first],**{n:i for n,i in names.items() if n!=first}}
+                              return names
+                          with patch.object(inv,"listing",side_effect=ordered_listing):
+                              directory_bad(lambda:inv.snapshot(deadline()),expected)
+                          ok(seen==[first])
+                  # Exact combined-test predicate does not treat a successful snapshot,
+                  # unrelated HOLD, unexpected code or wrong single expected code as H.
+                  ok(not directory_fixture_rejected(lambda:None))
+                  for wrong in ("inventory-entry","inventory-cap","unrecognized-synthetic"):
+                      ok(not directory_fixture_rejected(lambda wrong=wrong:synthetic_directory_hold(wrong)))
+                  ok(not directory_fixture_rejected(lambda:synthetic_directory_hold("inventory-root"),"inventory-directory"))
+                  ok(not directory_fixture_rejected(lambda:synthetic_directory_hold("inventory-directory"),"inventory-root"))
+                  with role(path("directory-identity")) as inv:
+                      ok(inv.snapshot(deadline())==0)
+                      other=top/"tmp-moved";os.rename(inv.root/"tmp",other);(inv.root/"tmp").mkdir()
+                      bad(lambda:inv.snapshot(deadline()),"inventory-directory")
+                  with role(path("short")) as inv:
+                      bad(lambda:inv.snapshot(time.monotonic_ns()-1),"inventory-deadline")
+                  with role(path("filecap"),cap=500) as inv:
+                      (inv.root/"out"/"large.o").write_bytes(b"x"*101)
+                      bad(lambda:inv.snapshot(deadline()),"inventory-cap")
+                  root=path("global");root.mkdir();(root/"units").mkdir();(root/"control").mkdir()
+                  (root/"units"/"0000").mkdir();(root/"units"/"0001").mkdir()
+                  prior=root/"units"/"0000"/"prior.o";prior.write_bytes(b"prior")
+                  with OwnedInventory(root,{"units":"tree","control":"flat"},(),(),100,12000,
+                        (("units","0001"),("control","selected.stdout"))) as inv:
+                      ok(inv.snapshot(deadline())==5 and not inv.handles)
+                      (root/"units"/"0001"/"now.o").write_bytes(b"now")
+                      ok(inv.snapshot(deadline())==8 and len(inv.handles)==1)
+                      prior.write_bytes(b"changed")
+                      bad(lambda:inv.snapshot(deadline()),"inventory-fixed-change")
+              return {"positive":positives,"negative":negatives,"actualActorStarts":0,
+                      "syntheticDescriptorIdentityAndBoundedRejoin":True,
+                      "continuousKernelQuotaClaim":False}
+          
+          # Fixed diagnostic only. No additional filesystem observation, no new acceptance, no raw paths.
+          FIRST_FIXED_INVENTORY_H=None
+          FIXED_INVENTORY_COORDINATES={
+              ("remember_scratch_dir",122):("retired-path-reuse","path",None,122),
+              ("remember_scratch_dir",125):("retained-directory-identity","path",None,125),
+              ("remember_scratch_dir",132):("retain-directory-identity","path","st",132),
+              ("known_directory",139):("unqualified-or-unretained-directory","path",None,139),
+              ("known_directory",141):("not-exact-detached-directory","path","st",141),
+              ("known_directory",142):("not-exact-detached-directory","path","st",141),
+              ("retired_scratch_files",157):("surviving-descendant-link","p","st",157),
+              ("check_dir_path",193):("directory-path-missing-unqualified","path",None,193),
+              ("check_dir_path",196):("directory-path-replaced","path","s",196),
+              ("scan_dir",217):("directory-depth","path",None,217),
+              ("scan_dir",219):("directory-root-or-prior-identity","path","st",219),
+              ("scan_dir",220):("directory-root-or-prior-identity","path","st",219),
+              ("scan_dir",225):("directory-initial-identity","path","captured",225),
+              ("scan_dir",242):("directory-entry-shape","p","fs",242),
+              ("scan_dir",243):("directory-entry-shape","p","fs",242),
+              ("scan_dir",250):("directory-open-identity","p","fs",250),
+              ("scan_dir",263):("directory-final-identity","path","end",263),
+              ("_snapshot",310):("previous-directory-missing","p",None,310),
+          }
+          def diagnostic_path_class(path):
+              if type(path) is not tuple or not all(type(x) is str for x in path):return "unknown"
+              if not path:return "root"
+              if path[:3]==("out","CMakeFiles","CMakeScratch"):
+                  if len(path)==3:return "cmake-scratch-parent"
+                  if cmake_scratch_path(path):return "cmake-scratch-root" if len(path)==4 else "cmake-scratch-descendant"
+                  return "cmake-scratch-unmatched"
+              if path[:3]==("out","CMakeFiles","CMakeTmp"):
+                  return "cmake-legacy-tmp-root" if len(path)==3 else "cmake-legacy-tmp-descendant"
+              if path[:3]==("out","CMakeFiles","3.31.10"):
+                  if len(path)==3:return "cmake-platform-info-root"
+                  classes={"CompilerIdC":"cmake-compiler-id-c","CompilerIdCXX":"cmake-compiler-id-cxx","CompilerIdASM":"cmake-compiler-id-asm"}
+                  q=classes.get(path[3])
+                  if q is not None:return q+("-root" if len(path)==4 else "-descendant")
+                  return "cmake-platform-info-other"
+              if path[:2]==("out","CMakeFiles"):return "cmake-files-other"
+              return path[0] if path[0] in ("out","tmp","control") else "other"
+          def fixed_inventory_H_unknown():
+              return {"code":"inventory-directory","predicate":"unknown","sourceCoordinate":None,"pathClass":"unknown","entryKind":"unknown",
+                      "alreadyRetainedScratch":None,"completeSnapshots":None,"boundedReenumerations":None,
+                      "retainedScratchDirectoryCount":None,"observedCapBreachSticky":None}
+          def observe_fixed_inventory_H(inv,e):
+              global FIRST_FIXED_INVENTORY_H
+              if FIRST_FIXED_INVENTORY_H is not None or type(e) is not InventoryHold or e.args!=("inventory-directory",):return
+              try:
+                  result=fixed_inventory_H_unknown()
+                  result.update(completeSnapshots=inv.snapshots,boundedReenumerations=inv.rejoined,
+                                retainedScratchDirectoryCount=len(inv.scratch_dirs),observedCapBreachSticky=bool(inv.cap_breached))
+                  tb=e.__traceback__;count=0
+                  while tb is not None and count<64:
+                      count+=1;f=tb.tb_frame
+                      key=(f.f_code.co_name,tb.tb_lineno)
+                      if f.f_globals is globals() and key in FIXED_INVENTORY_COORDINATES:
+                          label,pname,sname,line=FIXED_INVENTORY_COORDINATES[key]
+                          path=f.f_locals.get(pname);result["predicate"]=label;result["sourceCoordinate"]=line
+                          result["pathClass"]=diagnostic_path_class(path)
+                          result["alreadyRetainedScratch"]=path in inv.scratch_dirs if type(path) is tuple else None
+                          st=f.f_locals.get(sname) if sname is not None else None
+                          if type(st) is os.stat_result:
+                              result["entryKind"]="symlink" if stat.S_ISLNK(st.st_mode) else ("regular" if stat.S_ISREG(st.st_mode) else ("directory" if stat.S_ISDIR(st.st_mode) else "other"))
+                      tb=tb.tb_next
+                  FIRST_FIXED_INVENTORY_H=result
+              except BaseException:
+                  FIRST_FIXED_INVENTORY_H=fixed_inventory_H_unknown()
+          def public_fixed_inventory_H():
+              # Only the fixed observation captured before the original raise, never inspect paths here.
+              return dict(FIRST_FIXED_INVENTORY_H) if FIRST_FIXED_INVENTORY_H is not None else fixed_inventory_H_unknown()
+          '''
+          ROOT_CODE="import subprocess,sys,time\nchild=subprocess.Popen([sys.executable,\"-I\",\"-B\",\"-c\",\"import subprocess,sys,time\\ngrand=subprocess.Popen([sys.executable,\\\"-I\\\",\\\"-B\\\",\\\"-c\\\",\\\"from pathlib import Path\\\\nimport sys,threading,time\\\\ndone=[]\\\\ndef writer():\\\\n    time.sleep(0.20)\\\\n    q=Path(\\\\\\\"out/CMakeFiles/CMakeScratch/TryCompile-Ab12Cd\\\\\\\")\\\\n    q.mkdir(mode=0o700);d=q/\\\\\\\"sub\\\\\\\";d.mkdir(mode=0o700)\\\\n    p=d/\\\\\\\"probe.bin\\\\\\\";p.write_bytes(b\\\\\\\"x\\\\\\\"*4096)\\\\n    time.sleep(0.55)\\\\n    p.unlink();d.rmdir();q.rmdir()\\\\n    time.sleep(0.25)\\\\n    done.append(True)\\\\nworker=threading.Thread(target=writer)\\\\nworker.start();worker.join()\\\\nsys.exit(0 if done==[True] else 2)\\\\n\\\"],stdin=subprocess.DEVNULL,close_fds=True)\\nrc=grand.wait()\\ntime.sleep(0.18)\\nsys.exit(rc)\\n\"],stdin=subprocess.DEVNULL,close_fds=True)\nrc=child.wait()\ntime.sleep(0.18)\nsys.exit(rc)\n"
+          FAMILY_PIN=[42582,"dc528c119ba8747d3707f292eb71fc6582216cfb04ac4f91616655d9911d702c"]
+          INVENTORY_PIN=[35331,"80dda8c80fc41a983f1ce219c5499a774d6ef670ebebb1371903beb9b0c6564f"]
+          def source_pin(s): return [len(s.encode("utf8")),hashlib.sha256(s.encode("utf8")).hexdigest()]
+          EXPECTED_REPO="Unjuno/Lx"
+          EXPECTED_REF="refs/heads/lx/arrow20-sdk34-contained-family-quiescent-diagnostic-v1-2"
+          def exact_created_event(event,repo,ref,sha):
+              return (type(event) is dict and repo==EXPECTED_REPO and ref==EXPECTED_REF
+                      and type(sha) is str and re.fullmatch(r"[0-9a-f]{40}",sha) is not None
+                      and event.get("created") is True and event.get("deleted") is False and event.get("forced") is False
+                      and event.get("ref")==ref and event.get("before")=="0"*40 and event.get("after")==sha
+                      and type(event.get("repository")) is dict and event["repository"].get("full_name")==repo)
+          def check_created_event():
+              ep=Path(os.environ["CAP_EVENT"])
+              need(ep.is_absolute() and ep.resolve(strict=True)==ep,"initial-created-event")
+              st=ep.lstat();need(stat.S_ISREG(st.st_mode) and 0<st.st_size<=M,"initial-created-event")
+              fd=os.open(ep,os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC)
+              with os.fdopen(fd,"rb") as f:
+                  a=os.fstat(f.fileno());raw=f.read(M+1);z=os.fstat(f.fileno())
+              same=lambda x:(x.st_dev,x.st_ino,x.st_mode,x.st_size,x.st_mtime_ns,x.st_ctime_ns)
+              need(same(st)==same(a)==same(z)==same(ep.lstat()) and len(raw)==st.st_size,"initial-created-event")
+              def pairs(xs):
+                  d={}
+                  for key,val in xs:
+                      need(key not in d,"initial-created-event");d[key]=val
+                  return d
+              e=json.loads(raw.decode("utf8","strict"),object_pairs_hook=pairs)
+              need(exact_created_event(e,os.environ["CAP_REPO"],os.environ["CAP_REF"],os.environ["CAP_SHA"]),"initial-created-event")
+              emit("container-family-scope",exactPublicRepo=True,exactDedicatedBranch=True,initialCreatedPush=True,exactHeadRejoin=True,firstAttempt=True)
+          def benign_proof(result):
+              inv=result["inventory"]
+              return (result["status"]=="GO" and result["rootStarts"]==1 and result["rootRC"]==0
+                   and result["observedDescendantIdentities"]==2 and result["validSampleDescendantIdentities"]==2
+                   and result["rootPIDFDReady"] and result["rootDirectOwnedWait"] and result["groupEmpty"] and result["baselineRestored"]
+                   and result["finalBaselineThreadProof"] is False and result["pauseAllSystemWritersClaim"] is False
+                   and result["parentHardAfterSpawnVerified"] and result["rootPolicyAndLimitsVerified"] and result["actualKernelHardCgroupObserved"]
+                   and not result["unknownRelease"] and not result["pauseFramePartialUnknown"] and not result["pauseFdCloseFailure"]
+                   and 0<result["validSamples"]<=result["pauseFramesReturned"]==result["pauseFrameAttempts"]<=result["attempts"]
+                   and (result["attempts"]==result["pauseFramesReturned"] or (result["exitTransitionNoCredit"] and result["attempts"]==result["pauseFramesReturned"]+1))
+                   and result["pauseMaxStoppedGroups"]==3 and result["pauseMaxStoppedThreads"]==4
+                   and result["pauseReturnedStopSignals"]==result["pauseReturnedResumeSignals"]>=3
+                   and result["maxValidGapNs"]<=100000000 and result["maxObservedGapNs"]<=100000000
+                   and result["pauseMaxFrameWallNs"]<=100000000 and result["pauseMaxStopChecks"]<=16 and result["pauseMaxResumeChecks"]<=16
+                   and result["pausePidfdReserve"]==inv["externalPidfdReserve"]==16
+                   and result["retainedFDLimit"]==inv["retainedFDLimit"]==256
+                   and result["inventoryEffectiveRetainedFDLimit"]==inv["inventoryEffectiveRetainedFDLimit"]==240
+                   and inv["maxRetainedCombinedFDs"]<=240 and inv["exactDetachedScratchDirectoryCount"]==2
+                   and 4096<=inv["maxAccountedBytes"]<=256*M and not inv["observedCapBreachSticky"]
+                   and inv["continuousKernelQuotaClaim"] is False)
+          def main():
+              need(sys.platform=="linux" and os.uname().machine=="x86_64","platform")
+              need(sys.version_info[:3]==(3,12,16),"python-version")
+              label=os.environ.get("CAP_PY_SOURCE")
+              need(label=="official-image-python" and Path(sys.executable).resolve()==Path("/usr/local/bin/python3.12"),"python-source")
+              check_created_event()
+              resource.setrlimit(resource.RLIMIT_AS,(128*M,384*M))
+              privileges();guard()
+              cpus=sorted(os.sched_getaffinity(0));need(len(cpus)>=4,"cpu-affinity")
+              os.sched_setaffinity(0,{cpus[0]});need(os.sched_getaffinity(0)=={cpus[0]},"monitor-affinity")
+              work=Path(os.environ["CAP_WORKSPACE"]).resolve(strict=True);tmp=Path(os.environ["CAP_TEMP"]).resolve(strict=True)
+              for p in (work,tmp): need(p.is_dir() and os.access(p,os.R_OK|os.W_OK|os.X_OK) and shutil.disk_usage(p).free>=8*G,"checkout-or-disk")
+              emit("container-family-controller",pythonVersion=list(sys.version_info[:3]),pythonSource=label,allowedCPUCount=len(cpus),
+                   monitorCPU=cpus[0],familyCPU=cpus[1],parentInitialSoftAS=128*M,parentInitialHardAS=384*M,
+                   workspaceFree=shutil.disk_usage(work).free,tempFree=shutil.disk_usage(tmp).free)
+              need(source_pin(FAMILY_SOURCE)==FAMILY_PIN and source_pin(INVENTORY_SOURCE)==INVENTORY_PIN,"family-source-pin")
+              family={"__name__":"lx_family_guard"};inventory={"__name__":"lx_family_inventory"}
+              exec(compile(FAMILY_SOURCE,"<fixed public family guard>","exec"),family)
+              exec(compile(INVENTORY_SOURCE,"<fixed public family inventory>","exec"),inventory)
+              emit("container-family-source",familySourcePin=FAMILY_PIN,inventorySourcePin=INVENTORY_PIN,publicOnly=True)
+              # Keep the newly owned generated tree until the hosted container stops.
+              # On any unknown release, do not delete or touch its contents.
+              td=tempfile.mkdtemp(dir=tmp)
+              generated=Path(td).resolve(strict=True)/"generated";generated.mkdir(mode=0o700)
+              for n in ("out","tmp","control"): (generated/n).mkdir(mode=0o700)
+              (generated/"out/CMakeFiles/CMakeScratch").mkdir(parents=True,mode=0o700)
+              before=no_socket_fds()
+              fb=uint(next(l.split(":",1)[1].strip() for l in small("/proc/self/status").splitlines() if l.startswith("Seccomp_filters:")))
+              install_policy(False)
+              fa=uint(next(l.split(":",1)[1].strip() for l in small("/proc/self/status").splitlines() if l.startswith("Seccomp_filters:")))
+              need(fa==fb+1,"network-policy-filter-count")
+              need(no_socket_fds()<=32,"controller-fd-shape")
+              emit("container-family-network-closed",seccompFiltersBefore=fb,seccompFiltersAfter=fa,networkDenied=True,
+                   retainedSocketFds=0,controllerFdCountBeforePolicy=before)
+              env={"PATH":"/usr/local/bin:/usr/bin:/bin","LANG":"C.UTF-8","LC_ALL":"C.UTF-8","HOME":str(generated/"tmp"),
+                   "TMPDIR":str(generated/"tmp"),"TZ":"UTC"}
+              guard()
+              result=family["run_family"]([sys.executable,"-I","-B","-c",ROOT_CODE],str(generated),env,generated,
+                                          inventory["OwnedInventory"],guard,cpus[0],cpus[1])
+              emit("container-family-actor-result",**result)
+              need(benign_proof(result),"family-benign-proof-H")
+              need(shutil.disk_usage(generated).free>=4*G,"post-family-disk")
+              guard()
+              emit("container-family-result",status="GO-benign-quiescent-owned-family-only",actualToolArchiveStarts=0,
+                   actualArrowOrDependencySourceAcquisitionBytes=0,actualCmakeConfigureStarts=0,actualNativeCompileStarts=0,
+                   actualLinkStarts=0,actualGuestStarts=0,actualFamilyRootStarts=1,actualExpectedDescendantObserved=2,actualExpectedValidSampleDescendantObserved=2,
+                   actualExpectedMaxStoppedGroups=3,actualExpectedMaxStoppedThreads=4,
+                   actualNoCmakeAdmissionClaim=True)
+          try:
+              main()
+          except Hold as e:
+              emit("container-family-result",status="H",code=str(e),noRetry=True,actualToolArchiveStarts=0,
+                   actualArrowOrDependencySourceAcquisitionBytes=0,actualCmakeConfigureStarts=0,actualNativeCompileStarts=0,actualLinkStarts=0,actualGuestStarts=0)
+              sys.exit(2)
+          except BaseException:
+              emit("container-family-result",status="H",code="unknown-family-capability-failure",noRetry=True,actualToolArchiveStarts=0,
+                   actualArrowOrDependencySourceAcquisitionBytes=0,actualCmakeConfigureStarts=0,actualNativeCompileStarts=0,actualLinkStarts=0,actualGuestStarts=0)
+              sys.exit(2)
+          PYTHON
+          rc=$?
+          set -e
+          if ((rc==0)); then exit 0; fi
+          printf '{"stage":"container-capability-controller-exit","rc":%d,"noRetry":true}\n' "$rc"
+          if ((rc==2)); then exit 2; fi
+          hold controller-launch-or-exit
