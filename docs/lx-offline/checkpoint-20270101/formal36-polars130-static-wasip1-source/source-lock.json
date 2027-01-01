@@ -1,0 +1,147 @@
+{
+  "schema": "lx.formal36.polars-static-wasip1-source-recovery/v1",
+  "scope": "Inert public source checkpoint. No native binaries, private path, CI workflow, execution result, authorization, or formal completion claim.",
+  "originalCompound": {
+    "repository": "https://github.com/Unjuno/Lx",
+    "commit": "eb36f74e482edd41fbb5911754a28160037a12a3",
+    "fixturePath": "recovery/linux-cpu/verify_linux_cpu.py",
+    "body": {
+      "bytes": 484,
+      "sha256": "13b506d9600a0bd9a37ceebac2273166a2d1590510e56cad0db3cd70a9dd5017"
+    },
+    "execution": {
+      "bytes": 525,
+      "sha256": "562821ab15c4461c41691b26896574cdc7dc98f855de50a1a63a9021d885fc2a"
+    },
+    "requiredOriginalVersions": {
+      "pyarrow": "20.0.0",
+      "polars": "1.30.0",
+      "duckdb": "1.3.0"
+    }
+  },
+  "polars": {
+    "version": "1.30.0",
+    "rustWorkspaceVersion": "0.48.1",
+    "repository": "https://github.com/pola-rs/polars",
+    "tag": "py-1.30.0",
+    "publisherCommit": "ee0903b7d8cf4ddfa2a2f342d9ab44dea6e67399",
+    "sourceDistribution": {
+      "filename": "polars-1.30.0.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/82/b6/8dbdf626c0705a57f052708c9fc0860ffc2aa97955930d5faaf6a66fcfd3/polars-1.30.0.tar.gz",
+      "bytes": 4668318,
+      "sha256": "dfe94ae84a5efd9ba74e616e3e125b24ca155494a931890a8f17480737c4db45",
+      "metadata": "https://pypi.org/pypi/polars/1.30.0/json"
+    },
+    "publishedSourceManifests": {
+      "Cargo.toml": [
+        6220,
+        "cb488af16960b03939b82c5cb541c5e899860b0d39498f659ac62daf6e632b15"
+      ],
+      "Cargo.lock": [
+        139508,
+        "d2ab08651d34c33ff2f4c2b7b8dde5a5d6e2af82e516067e55e5ac6392360126"
+      ],
+      "py-polars/Cargo.toml": [
+        3951,
+        "e35a976da432337c0c5be86da5515a85ef2e420d4385bf50036f920f837379de"
+      ],
+      "crates/polars-python/Cargo.toml": [
+        6516,
+        "b62991150811bf395d59f0064f8b96f8fa3fdc95302f25700270ea7340b66920"
+      ],
+      "crates/polars-arrow/Cargo.toml": [
+        3707,
+        "4f9005d6028a732a9c7880a1d0cce76e5a8fd0eb90e897d367fb2f13218f4324"
+      ],
+      "rust-toolchain.toml": [
+        43,
+        "eb624fcc9973a59b1cbf6448497536591aa5c2e7448a2106aeeaa198a5a924bf"
+      ]
+    },
+    "publishedVersusGitTag": "The official source distribution omits the docs workspace member and has no crates/polars-dylib or crates/polars-testing source members; it adds only README metadata to the polars-python manifest. Preserve the published workspace as published. The source distribution is not claimed byte-identical to the entire Git repository.",
+    "staticlibAdaptation": {
+      "file": "py-polars/Cargo.toml",
+      "onlyChange": "crate-type = [\"cdylib\"] -> crate-type = [\"staticlib\"]",
+      "result": [
+        3954,
+        "3f79f43951db15da2ef6eacea406025b6121e5bc5813d9ad29da776c2065ab76"
+      ],
+      "patch": "polars-1.30.0-staticlib.patch"
+    },
+    "derivedLock": {
+      "file": "Cargo.lock.wasi-static-derived",
+      "bytes": 109912,
+      "sha256": "538e24afaa1895eeb5f05f9a7df5c46035d20fcefb8dbd2c8a448154a139baea",
+      "scope": "Exact derived lock for the selected published-source workspace. Original source lock retained separately; no added or upgraded source/checksum identity. Omitted local workspace members and unneeded locked graph are removed. Do not use as a universal Polars lock."
+    }
+  },
+  "rust": {
+    "toolchain": "nightly-2025-04-19",
+    "rustcCommit": "191df20fcad9331d3a948aa8e8556775ec3fe69d",
+    "target": "wasm32-wasip1",
+    "manifest": {
+      "url": "https://static.rust-lang.org/dist/2025-04-19/channel-rust-nightly.toml",
+      "bytes": 901480,
+      "sha256": "d157a059425eddfa8b928fa0593d3b70f2d9b37cb4a0dd4d400edb2837831b42"
+    },
+    "archives": [
+      {
+        "filename": "rustc-nightly-x86_64-unknown-linux-gnu.tar.xz",
+        "url": "https://static.rust-lang.org/dist/2025-04-19/rustc-nightly-x86_64-unknown-linux-gnu.tar.xz",
+        "bytes": 79548480,
+        "sha256": "d77acf4137a6e9b8c55614fdbc600aed22fe958db8102a7b00d75904e32e173b"
+      },
+      {
+        "filename": "rust-std-nightly-x86_64-unknown-linux-gnu.tar.xz",
+        "url": "https://static.rust-lang.org/dist/2025-04-19/rust-std-nightly-x86_64-unknown-linux-gnu.tar.xz",
+        "bytes": 30838144,
+        "sha256": "229a21661e1d0e02e87f73a32d18fb8743d515d5d20945df02c203d9e3a49ce8"
+      },
+      {
+        "filename": "cargo-nightly-x86_64-unknown-linux-gnu.tar.xz",
+        "url": "https://static.rust-lang.org/dist/2025-04-19/cargo-nightly-x86_64-unknown-linux-gnu.tar.xz",
+        "bytes": 9972632,
+        "sha256": "1e2d3b4fd1d4049359845b4aa042e49608e1039ebaee72c058d6bc36d41022f3"
+      },
+      {
+        "filename": "rust-std-nightly-wasm32-wasip1.tar.xz",
+        "url": "https://static.rust-lang.org/dist/2025-04-19/rust-std-nightly-wasm32-wasip1.tar.xz",
+        "bytes": 21888652,
+        "sha256": "537f949c97f35a0528cebf3cbcea1a5537fb65a30ca566a538026f6adcd86b94"
+      }
+    ]
+  },
+  "dependencies": {
+    "pyo3": {
+      "version": "0.24.2",
+      "repository": "https://github.com/pola-rs/pyo3",
+      "branch": "build_config_0.24.2",
+      "commit": "4106d8ffb993bf3da30aa79197f6fe454f46357f"
+    },
+    "rayon": {
+      "version": "1.10.0",
+      "checksum": "b418a60154510ca1a002a752ca9714984e21e4241e804d32555251faf8b78ffa"
+    },
+    "rayonCore": {
+      "version": "1.12.1",
+      "checksum": "1465873a3dfdaa8ae7cb14b4383657caab0b3e8a0aa9ae8e04b044854c8dfce2"
+    },
+    "jemallocatorLockedButNotSelectedForTarget": {
+      "repository": "https://github.com/pola-rs/jemallocator",
+      "commit": "c7991e5bb6b3e9f79db6b0f48dcda67c5c3d2936"
+    }
+  },
+  "candidateTargetConfig": {
+    "defaultFeatures": false,
+    "rustflags": [
+      "--cfg",
+      "allocator=\"default\""
+    ],
+    "requireActualNoAtomicsTargetFeature": true,
+    "nativeModuleName": "polars.polars",
+    "requiredPhysicalInitSymbol": "PyInit_polars",
+    "requiredSameGuestCPython": "3.15.2",
+    "note": "Real CP315 target configuration, headers, static runtime, Arrow C Data pointers and Rust native archive/link/guest verification remain mandatory. No dynamic native loading or standalone substitute."
+  },
+  "license": "LICENSE.polars (MIT from the official source distribution)"
+}

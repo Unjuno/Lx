@@ -1,0 +1,5 @@
+--- a/py-polars/Cargo.toml
++++ b/py-polars/Cargo.toml
+@@ -8,1 +8,1 @@
+-crate-type = ["cdylib"]
++crate-type = ["staticlib"]
