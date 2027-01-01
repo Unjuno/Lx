@@ -1,0 +1,39 @@
+name: LX Arrow20 WASI SDK34 platform metadata gate
+on:
+  push:
+    branches: [lx/arrow20-sdk34-platform-gate-v2]
+    paths:
+      - '.github/workflows/lx-arrow20-sdk34-platform-gate.yml'
+      - 'docs/lx-offline/arrow20-sdk34-platform-gate/**'
+permissions:
+  contents: read
+concurrency:
+  group: lx-arrow20-sdk34-platform-gate-v2
+  cancel-in-progress: false
+jobs:
+  sdk-platform:
+    if: github.repository == 'Unjuno/Lx' && github.ref == 'refs/heads/lx/arrow20-sdk34-platform-gate-v2' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout exact public revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify public inputs and bounded SDK declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          script=docs/lx-offline/arrow20-sdk34-platform-gate/repro.py
+          root="$RUNNER_TEMP/lx-arrow20-sdk34-platform-gate-v2"
+          test ! -e "$root"
+          clean=(env -i PATH=/usr/bin:/bin LANG=C LC_ALL=C TZ=UTC HOME="$RUNNER_TEMP")
+          "${clean[@]}" python3 -IB "$script" selftest
+          "${clean[@]}" timeout --foreground --kill-after=5s 600s python3 -IB "$script" prepare "$root"
+          for role in macro pthread dlfcn libc; do
+            "${clean[@]}" timeout --foreground --kill-after=10s 60s python3 -IB "$script" probe "$root" "$role"
+          done
+          "${clean[@]}" python3 -IB "$script" summary "$root"
