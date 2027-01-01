@@ -1,0 +1,32 @@
+name: LX DuckDB130 V6 pure selftest diagnostic
+on:
+  push:
+    branches: [lx/duckdb130-whole-public-archive-v7-pure-diagnostic]
+    paths:
+      - '.github/workflows/lx-duckdb130-public-pure-diagnostic.yml'
+      - 'docs/lx-offline/duckdb130-whole-public-archive/pure-diagnostic-v7.py'
+permissions:
+  contents: read
+concurrency:
+  group: lx-duckdb130-whole-public-archive-v7-pure-diagnostic
+  cancel-in-progress: false
+jobs:
+  pure-diagnostic:
+    if: github.repository == 'Unjuno/Lx' && github.ref == 'refs/heads/lx/duckdb130-whole-public-archive-v7-pure-diagnostic' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact public revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Diagnose only the exact V6 public pure selftests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          script=docs/lx-offline/duckdb130-whole-public-archive/pure-diagnostic-v7.py
+          clean=(env -i PATH=/usr/bin:/bin LANG=C LC_ALL=C TZ=UTC HOME="$RUNNER_TEMP")
+          "${clean[@]}" timeout --foreground --kill-after=3s 60s python3 -IB "$script"
