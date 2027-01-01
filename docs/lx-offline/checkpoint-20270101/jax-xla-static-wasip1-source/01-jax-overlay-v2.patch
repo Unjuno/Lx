@@ -1,0 +1,367 @@
+diff --git a/jax/_src/compiler.py b/jax/_src/compiler.py
+--- a/jax/_src/compiler.py
++++ b/jax/_src/compiler.py
+@@ -150,6 +150,23 @@
+       be wise to log compilation information?
+     backend: the client, if available.
+   """
++  # The static p1 reference target keeps the genuine ordinary stock options
++  # builder below. This guard rejects unsupported nonlocal capabilities only.
++  if getattr(lib.xla_extension, "lx_static_wasip1_reference", False):
++    if backend is None or backend.platform != "lx_stablehlo_p1":
++      raise RuntimeError("static p1 reference backend required")
++    if (num_replicas != 1 or num_partitions != 1 or
++        use_auto_spmd_partitioning or use_shardy_partitioner or
++        fdo_profile is not None or env_options_overrides or
++        config.enable_pgle.value or config.compilation_cache_expect_pgle.value or
++        config.jax_xla_profile_version.value != 0 or
++        config.exec_time_optimization_effort.value != 0.0 or
++        config.memory_fitting_effort.value != 0.0 or
++        config.optimization_level.value != "UNKNOWN" or
++        config.memory_fitting_level.value != "UNKNOWN" or
++        lib.cuda_path is not None or
++        compilation_cache.is_persistent_cache_enabled()):
++      raise NotImplementedError("static p1 reference compile capability")
+   compile_options = xc.CompileOptions()
+   compile_options.num_replicas = num_replicas
+   compile_options.num_partitions = num_partitions
+diff --git a/jax/_src/xla_bridge.py b/jax/_src/xla_bridge.py
+--- a/jax/_src/xla_bridge.py
++++ b/jax/_src/xla_bridge.py
+@@ -48,13 +48,17 @@
+ logger = logging.getLogger(__name__)
+ 
+ jax_plugins: Any | None
+-try:
+-  import jax_plugins  # pytype: disable=import-error
+-except ModuleNotFoundError:
+-  jax_plugins = None
+-except ImportError as e:
+-  logger.error("Failed to import jax_plugins: %s", e)
++_LX_STATIC_P1_REFERENCE = bool(getattr(xla_extension, "lx_static_wasip1_reference", False))
++if _LX_STATIC_P1_REFERENCE:
+   jax_plugins = None
++else:
++  try:
++    import jax_plugins  # pytype: disable=import-error
++  except ModuleNotFoundError:
++    jax_plugins = None
++  except ImportError as e:
++    logger.error("Failed to import jax_plugins: %s", e)
++    jax_plugins = None
+ 
+ traceback_util.register_exclusion(__file__)
+ 
+@@ -274,9 +278,10 @@
+   )
+ 
+ 
+-register_backend_factory(
+-    "cpu", make_cpu_client, priority=0, fail_quietly=False
+-)
++if not _LX_STATIC_P1_REFERENCE:
++  register_backend_factory(
++      "cpu", make_cpu_client, priority=0, fail_quietly=False
++  )
+ 
+ 
+ def _check_cuda_compute_capability(devices_to_check):
+@@ -478,7 +483,7 @@
+   )
+ 
+ 
+-if hasattr(xla_client, "make_gpu_client"):
++if not _LX_STATIC_P1_REFERENCE and hasattr(xla_client, "make_gpu_client"):
+   register_backend_factory(
+       "cuda",
+       partial(
+@@ -501,7 +506,7 @@
+   )
+ 
+ 
+-if hasattr(xla_client, "make_tpu_client"):
++if not _LX_STATIC_P1_REFERENCE and hasattr(xla_client, "make_tpu_client"):
+   # TODO(phawkins,skyewm): switch TPU plugin to use the PJRT plugin mechanism,
+   # and then fail loudly on initialization failure.
+   register_backend_factory(
+@@ -773,11 +778,17 @@
+     if not _plugins_registered:
+       # Plugins in the namespace package `jax_plugins` or have an entry-point
+       # under the `jax_plugins` group will be imported.
+-      discover_pjrt_plugins()
+-      # Registers plugins names and paths set in env var
+-      # PJRT_NAMES_AND_LIBRARY_PATHS, in the format of 'name1:path1,name2:path2'
+-      # ('name1;path1,name2;path2' for windows).
+-      register_pjrt_plugin_factories_from_env()
++      if _LX_STATIC_P1_REFERENCE:
++        if os.getenv("PJRT_NAMES_AND_LIBRARY_PATHS", ""):
++          raise NotImplementedError("dynamic plugins unavailable in static p1 reference target")
++        from jaxlib import _lx_static_pjrt
++        register_plugin("lx_stablehlo_p1", priority=400, c_api=_lx_static_pjrt.c_api())
++      else:
++        discover_pjrt_plugins()
++        # Registers plugins names and paths set in env var
++        # PJRT_NAMES_AND_LIBRARY_PATHS, in the format of 'name1:path1,name2:path2'
++        # ('name1;path1,name2;path2' for windows).
++        register_pjrt_plugin_factories_from_env()
+       with _plugin_callback_lock:
+         for factory in _backend_factories.values():
+           if factory.c_api is not None:
+@@ -885,7 +896,7 @@
+       return _backends
+ 
+     # os.register_at_fork only exists on Unix.
+-    if not _at_fork_handler_installed and hasattr(os, "register_at_fork"):
++    if not _LX_STATIC_P1_REFERENCE and not _at_fork_handler_installed and hasattr(os, "register_at_fork"):
+       os.register_at_fork(before=_at_fork)
+       _at_fork_handler_installed = True
+ 
+diff --git a/jax/_src/distributed.py b/jax/_src/distributed.py
+--- a/jax/_src/distributed.py
++++ b/jax/_src/distributed.py
+@@ -54,6 +54,8 @@
+                  service_max_missing_heartbeats: int = 10,
+                  client_heartbeat_interval_seconds: int = 10,
+                  client_max_missing_heartbeats: int = 10):
++    if getattr(xla_extension, "lx_static_wasip1_reference", False):
++      raise NotImplementedError("distributed runtime unavailable in static p1 reference target")
+     coordinator_address = (coordinator_address or
+                            os.environ.get('JAX_COORDINATOR_ADDRESS'))
+     if isinstance(local_device_ids, int):
+diff --git a/jax/_src/profiler.py b/jax/_src/profiler.py
+--- a/jax/_src/profiler.py
++++ b/jax/_src/profiler.py
+@@ -18,12 +18,28 @@
+ from contextlib import contextmanager
+ from functools import wraps
+ import gzip
+-import http.server
++import sys
++# The generated pure marker is only available in the explicitly selected
++# staged WASIp1 package. Preserve ordinary HTTP/socket import order.
++_LX_EARLY_STATIC_P1_REFERENCE = False
++if sys.platform == "wasi":
++  try:
++    import jaxlib._lx_static_build_feature as _lx_early_feature
++  except ModuleNotFoundError as _lx_early_absent:
++    if _lx_early_absent.name != "jaxlib._lx_static_build_feature":
++      raise
++  else:
++    if _lx_early_feature.STATIC_P1_REFERENCE is not True:
++      raise RuntimeError("invalid static p1 build marker")
++    _LX_EARLY_STATIC_P1_REFERENCE = True
++if not _LX_EARLY_STATIC_P1_REFERENCE:
++  import http.server
+ import json
+ import logging
+ import os
+ import pathlib
+-import socketserver
++if not _LX_EARLY_STATIC_P1_REFERENCE:
++  import socketserver
+ import threading
+ from typing import Any
+ import warnings
+@@ -34,6 +50,10 @@
+ from jax._src import xla_bridge
+ from jax._src.lib import xla_client
+ 
++_LX_STATIC_P1_REFERENCE = bool(getattr(xla_client._xla, "lx_static_wasip1_reference", False))
++if _LX_STATIC_P1_REFERENCE != _LX_EARLY_STATIC_P1_REFERENCE:
++  raise RuntimeError("static p1 profiler marker/native capability mismatch")
++
+ _profiler_server: xla_client.profiler.ProfilerServer | None = None
+ 
+ logger = logging.getLogger(__name__)
+@@ -47,6 +67,8 @@
+   connect to the profiler server and sample execution traces that show CPU,
+   GPU, and/or TPU device activity.
+   """
++  if _LX_STATIC_P1_REFERENCE:
++    raise NotImplementedError("network profiler server unavailable in static p1")
+   global _profiler_server
+   if _profiler_server is not None:
+     raise ValueError("Only one profiler server can be active at a time.")
+@@ -157,21 +179,24 @@
+     fp.write(json.dumps(trace).encode("utf-8"))
+   return perfetto_trace
+ 
+-class _PerfettoServer(http.server.SimpleHTTPRequestHandler):
+-  """Handles requests from `ui.perfetto.dev` for the `trace.json`"""
++if not _LX_STATIC_P1_REFERENCE:
++  class _PerfettoServer(http.server.SimpleHTTPRequestHandler):
++    """Handles requests from `ui.perfetto.dev` for the `trace.json`"""
+ 
+-  def end_headers(self):
+-    self.send_header('Access-Control-Allow-Origin', '*')
+-    return super().end_headers()
++    def end_headers(self):
++      self.send_header('Access-Control-Allow-Origin', '*')
++      return super().end_headers()
+ 
+-  def do_GET(self):
+-    self.server.last_request = self.path
+-    return super().do_GET()
++    def do_GET(self):
++      self.server.last_request = self.path
++      return super().do_GET()
+ 
+-  def do_POST(self):
+-    self.send_error(404, "File not found")
++    def do_POST(self):
++      self.send_error(404, "File not found")
+ 
+ def _host_perfetto_trace_file(path: os.PathLike | str):
++  if _LX_STATIC_P1_REFERENCE:
++    raise NotImplementedError("network Perfetto trace serving unavailable in static p1")
+   # ui.perfetto.dev looks for files hosted on `127.0.0.1:9001`. We set up a
+   # TCP server that is hosting the `perfetto_trace.json.gz` file.
+   port = 9001
+diff --git a/jax/_src/lib/__init__.py b/jax/_src/lib/__init__.py
+--- a/jax/_src/lib/__init__.py
++++ b/jax/_src/lib/__init__.py
+@@ -88,6 +88,15 @@
+ import jaxlib.lapack as lapack  # noqa: F401
+ 
+ xla_extension = xla_client._xla
++try:
++  import jaxlib._lx_static_build_feature as _lx_build_feature
++except ModuleNotFoundError as _lx_absent:
++  if _lx_absent.name != "jaxlib._lx_static_build_feature":
++    raise
++  _lx_build_feature = None
++_lx_requested = _lx_build_feature is not None and _lx_build_feature.STATIC_P1_REFERENCE is True
++if bool(getattr(xla_extension, "lx_static_wasip1_reference", False)) != _lx_requested:
++  raise RuntimeError("static p1 build marker/native capability mismatch")
+ pytree = xla_client._xla.pytree
+ jax_jit = xla_client._xla.jax_jit
+ pmap_lib = xla_client._xla.pmap_lib
+@@ -120,8 +129,9 @@
+ import jaxlib.gpu_rnn as gpu_rnn  # pytype: disable=import-error  # noqa: F401
+ import jaxlib.gpu_triton as gpu_triton # pytype: disable=import-error  # noqa: F401
+ 
+-import jaxlib.mosaic.python.mosaic_gpu as mosaic_gpu_dialect  # pytype: disable=import-error  # noqa: F401
+-import jaxlib.mosaic.python.tpu as tpu  # pytype: disable=import-error  # noqa: F401
++if not getattr(xla_extension, "lx_static_wasip1_reference", False):
++  import jaxlib.mosaic.python.mosaic_gpu as mosaic_gpu_dialect  # pytype: disable=import-error  # noqa: F401
++  import jaxlib.mosaic.python.tpu as tpu  # pytype: disable=import-error  # noqa: F401
+ 
+ # Version number for MLIR:Python APIs, provided by jaxlib.
+ mlir_api_version = xla_client.mlir_api_version
+diff --git a/jaxlib/plugin_support.py b/jaxlib/plugin_support.py
+--- a/jaxlib/plugin_support.py
++++ b/jaxlib/plugin_support.py
+@@ -15,6 +15,7 @@
+ from collections.abc import Sequence
+ import importlib
+ import re
++import sys
+ from types import ModuleType
+ import warnings
+ 
+@@ -46,6 +47,10 @@
+   """
+   if plugin_name not in _PLUGIN_MODULE_NAME:
+     raise ValueError(f"Unknown plugin: {plugin_name}")
++  # During the stock JAX import, the actual native extension is already loaded.
++  # Hardware plugin absence is the existing documented None result, not a stub.
++  if getattr(sys.modules.get("jaxlib.xla_extension"), "lx_static_wasip1_reference", False):
++    return None
+   return maybe_import_plugin_submodule(
+       [f".{plugin_name}", _PLUGIN_MODULE_NAME[plugin_name]],
+       submodule_name,
+diff --git a/jax/_src/cloud_tpu_init.py b/jax/_src/cloud_tpu_init.py
+--- a/jax/_src/cloud_tpu_init.py
++++ b/jax/_src/cloud_tpu_init.py
+@@ -14,6 +14,7 @@
+ 
+ import datetime
+ import os
++import sys
+ import re
+ import warnings
+ from jax import version
+@@ -37,7 +38,25 @@
+     return libtpu
+ 
+ 
++def _static_p1_build_selected() -> bool:
++  # This pure build marker is staged only by the actual dedicated static
++  # target; the real native marker is independently rejoined during lib import.
++  try:
++    import jaxlib._lx_static_build_feature as _lx_static_build_feature
++  except ModuleNotFoundError as absent:
++    if absent.name != "jaxlib._lx_static_build_feature":
++      raise
++    return False
++  if _lx_static_build_feature.STATIC_P1_REFERENCE is not True or sys.platform != "wasi":
++    raise RuntimeError("static p1 package/target mismatch")
++  if os.getenv("TPU_LIBRARY_PATH") or "JAX_FORCE_TPU_INIT" in os.environ:
++    raise NotImplementedError("TPU unavailable in static p1 reference target")
++  return True
++
++
+ def get_tpu_library_path() -> str | None:
++  if _static_p1_build_selected():
++    return None
+   path_from_env = os.getenv("TPU_LIBRARY_PATH")
+   if path_from_env is not None and os.path.isfile(path_from_env):
+     return path_from_env
+@@ -70,6 +89,8 @@
+   set.
+   """
+   global running_in_cloud_tpu_vm
++  if _static_p1_build_selected():
++    return
+ 
+   # Exit early if we're not running on a Cloud TPU VM or libtpu isn't installed.
+   libtpu_path = get_tpu_library_path()
+diff --git a/jaxlib/BUILD b/jaxlib/BUILD
+--- a/jaxlib/BUILD
++++ b/jaxlib/BUILD
+@@ -29,6 +29,25 @@
+     default_visibility = ["//jax:internal"],
+ )
+ 
++# The template is not a Python import module in an ordinary checkout.
++# Only the explicit target configuration generates the real marker output.
++config_setting(
++    name = "lx_static_wasip1_reference",
++    define_values = {"lx_static_wasip1_reference": "true"},
++)
++
++genrule(
++    name = "lx_static_p1_feature_marker",
++    srcs = ["_lx_static_build_feature.py.in"],
++    outs = ["_lx_static_build_feature.py"],
++    cmd = "cat $(location _lx_static_build_feature.py.in) > $@",
++    target_compatible_with = select({
++        ":lx_static_wasip1_reference": [],
++        "//conditions:default": ["@platforms//:incompatible"],
++    }),
++    visibility = ["//visibility:public"],
++)
++
+ # This makes xla_extension module accessible from jax._src.lib.
+ genrule(
+     name = "xla_extension_py",
+@@ -53,7 +72,10 @@
+         ":version",
+         ":xla_client",
+         ":xla_extension_py",
+-    ],
++    ] + select({
++        ":lx_static_wasip1_reference": [":lx_static_p1_feature_marker"],
++        "//conditions:default": [],
++    }),
+     data = [":ffi_headers"],
+     lib_rule = pytype_library,
+     deps = [
+diff --git a/jaxlib/_lx_static_build_feature.py.in b/jaxlib/_lx_static_build_feature.py.in
+new file mode 100644
+--- /dev/null
++++ b/jaxlib/_lx_static_build_feature.py.in
+@@ -0,0 +1,3 @@
++# Template for the generated module, staged only for the verified static reference target.
++# A real native compile-time WASIp1 marker is rejoined during JAX lib import.
++STATIC_P1_REFERENCE = True

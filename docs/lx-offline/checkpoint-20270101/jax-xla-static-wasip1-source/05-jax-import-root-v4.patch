@@ -1,0 +1,255 @@
+diff --git a/jaxlib/lapack.py b/jaxlib/lapack.py
+--- a/jaxlib/lapack.py
++++ b/jaxlib/lapack.py
+@@ -13,19 +13,48 @@
+ # limitations under the License.
+ 
+ from typing import Any
++import sys
+ 
+ import numpy as np
+ 
+-from .cpu import _lapack
+-from .cpu._lapack import eig
+-from .cpu._lapack import schur
++# The explicitly staged build marker is only an early request. The actual
++# selected native extension must independently confirm the capability.
++_LX_STATIC_P1_REFERENCE = False
++if sys.platform == "wasi":
++  try:
++    import jaxlib._lx_static_build_feature as _lx_build_feature
++  except ModuleNotFoundError as absent:
++    if absent.name != "jaxlib._lx_static_build_feature":
++      raise
++  else:
++    if _lx_build_feature.STATIC_P1_REFERENCE is not True:
++      raise RuntimeError("invalid static p1 build marker")
++    from . import xla_client as _lx_native
++    if getattr(_lx_native._xla, "lx_static_wasip1_reference", False) is not True:
++      raise RuntimeError("static p1 LAPACK marker/native capability mismatch")
++    _LX_STATIC_P1_REFERENCE = True
+ 
++if not _LX_STATIC_P1_REFERENCE:
++  from .cpu import _lapack
++  from .cpu._lapack import eig
++  from .cpu._lapack import schur
+ 
+-EigComputationMode = eig.ComputationMode
+-SchurComputationMode = schur.ComputationMode
+-SchurSort = schur.Sort
+ 
++  EigComputationMode = eig.ComputationMode
++  SchurComputationMode = schur.ComputationMode
++  SchurSort = schur.Sort
++# The reference capability deliberately has no native LAPACK FFI provider.
++# Do not create substitute enum types or pretend a native registration exists.
++if _LX_STATIC_P1_REFERENCE:
++  def __getattr__(name):
++    if name in ("eig", "schur", "EigComputationMode",
++                "SchurComputationMode", "SchurSort", "_lapack"):
++      raise AttributeError("native LAPACK attributes unavailable in static p1")
++    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+ 
++
++
++
+ LAPACK_DTYPE_PREFIX = {
+     np.float32: "s",
+     np.float64: "d",
+@@ -35,6 +64,8 @@
+ 
+ 
+ def registrations() -> dict[str, list[tuple[str, Any, int]]]:
++  if _LX_STATIC_P1_REFERENCE:
++    raise NotImplementedError("LAPACK FFI registration unavailable in static p1")
+   return {"cpu": [
+       (name, value, int(name.endswith("_ffi")))
+       for name, value in _lapack.registrations().items()
+@@ -42,17 +73,23 @@
+ 
+ 
+ def batch_partitionable_targets() -> list[str]:
++  if _LX_STATIC_P1_REFERENCE:
++    raise NotImplementedError("LAPACK FFI partitioning unavailable in static p1")
+   return [name for name in _lapack.registrations() if name.endswith("_ffi")]
+ 
+ 
+ def prepare_lapack_call(fn_base, dtype):
+   """Initializes the LAPACK library and returns the LAPACK target name."""
++  if _LX_STATIC_P1_REFERENCE:
++    raise NotImplementedError("LAPACK execution unavailable in static p1")
+   _lapack.initialize()
+   return build_lapack_fn_target(fn_base, dtype)
+ 
+ 
+ def build_lapack_fn_target(fn_base: str, dtype) -> str:
+   """Builds the target name for a LAPACK function custom call."""
++  if _LX_STATIC_P1_REFERENCE:
++    raise NotImplementedError("LAPACK custom calls unavailable in static p1")
+   try:
+     prefix = (
+         LAPACK_DTYPE_PREFIX.get(dtype, None) or LAPACK_DTYPE_PREFIX[dtype.type]
+diff --git a/jax/_src/lax/linalg.py b/jax/_src/lax/linalg.py
+--- a/jax/_src/lax/linalg.py
++++ b/jax/_src/lax/linalg.py
+@@ -48,6 +48,7 @@
+ from jax._src.lib import gpu_solver
+ from jax._src.lib import gpu_sparse
+ from jax._src.lib import lapack
++from jax._src.lib import xla_extension
+ from jax._src.lib import version as jaxlib_version
+ from jax._src.lib.mlir import ir
+ from jax._src.lib.mlir.dialects import chlo
+@@ -71,7 +72,8 @@
+ register_module_custom_calls(gpu_linalg)
+ register_module_custom_calls(gpu_solver)
+ register_module_custom_calls(gpu_sparse)
+-register_module_custom_calls(lapack)
++if not getattr(xla_extension, "lx_static_wasip1_reference", False):
++  register_module_custom_calls(lapack)
+ 
+ 
+ # Top-level functions in alphabetical order.
+diff --git a/jax/_src/custom_partitioning.py b/jax/_src/custom_partitioning.py
+--- a/jax/_src/custom_partitioning.py
++++ b/jax/_src/custom_partitioning.py
+@@ -528,6 +528,8 @@
+                                        decode_shardings,
+                                        sharding_rule,
+                                        static_args):
++  if getattr(xc._xla, "lx_static_wasip1_reference", False):
++    raise NotImplementedError("custom partitioning unavailable in static p1")
+   axis_context = ctx.module_context.axis_context
+   if (isinstance(axis_context, sharding_impls.SPMDAxisContext) and
+       set(axis_context.manual_axes) == set(axis_context.mesh.axis_names)):
+@@ -600,20 +602,21 @@
+ mlir.register_lowering(custom_partitioning_p,
+                        _custom_partitioning_lowering_rule)
+ 
+-xc.register_custom_call_partitioner(
+-    _CUSTOM_PARTITIONING_CALL_NAME,
+-    _custom_partitioning_propagate_user_sharding,
+-    _custom_partitioning_partition,
+-    _custom_partitioning_infer_sharding_from_operands,
+-    can_side_effecting_have_replicated_sharding=True,
+-)
+-xb.register_plugin_callbacks(
+-    partial(
+-        xc.register_custom_call_partitioner,
+-        name=_CUSTOM_PARTITIONING_CALL_NAME,
+-        prop_user_sharding=_custom_partitioning_propagate_user_sharding,
+-        partition=_custom_partitioning_partition,
+-        infer_sharding_from_operands=_custom_partitioning_infer_sharding_from_operands,
+-        can_side_effecting_have_replicated_sharding=True,
+-    )
+-)
++if not getattr(xc._xla, "lx_static_wasip1_reference", False):
++  xc.register_custom_call_partitioner(
++      _CUSTOM_PARTITIONING_CALL_NAME,
++      _custom_partitioning_propagate_user_sharding,
++      _custom_partitioning_partition,
++      _custom_partitioning_infer_sharding_from_operands,
++      can_side_effecting_have_replicated_sharding=True,
++  )
++  xb.register_plugin_callbacks(
++      partial(
++          xc.register_custom_call_partitioner,
++          name=_CUSTOM_PARTITIONING_CALL_NAME,
++          prop_user_sharding=_custom_partitioning_propagate_user_sharding,
++          partition=_custom_partitioning_partition,
++          infer_sharding_from_operands=_custom_partitioning_infer_sharding_from_operands,
++          can_side_effecting_have_replicated_sharding=True,
++      )
++  )
+diff --git a/jaxlib/BUILD b/jaxlib/BUILD
+--- a/jaxlib/BUILD
++++ b/jaxlib/BUILD
+@@ -78,33 +78,61 @@
+     }),
+     data = [":ffi_headers"],
+     lib_rule = pytype_library,
+-    deps = [
+-        ":cpu_feature_guard",
+-        ":utils",
+-        "//jaxlib/cpu:_lapack",
+-        "//jaxlib/mlir",
+-        "//jaxlib/mlir:arithmetic_dialect",
+-        "//jaxlib/mlir:builtin_dialect",
+-        "//jaxlib/mlir:chlo_dialect",
+-        "//jaxlib/mlir:func_dialect",
+-        "//jaxlib/mlir:gpu_dialect",
+-        "//jaxlib/mlir:ir",
+-        "//jaxlib/mlir:llvm_dialect",
+-        "//jaxlib/mlir:math_dialect",
+-        "//jaxlib/mlir:memref_dialect",
+-        "//jaxlib/mlir:mhlo_dialect",
+-        "//jaxlib/mlir:nvgpu_dialect",
+-        "//jaxlib/mlir:nvvm_dialect",
+-        "//jaxlib/mlir:pass_manager",
+-        "//jaxlib/mlir:scf_dialect",
+-        "//jaxlib/mlir:sdy_dialect",
+-        "//jaxlib/mlir:sparse_tensor_dialect",
+-        "//jaxlib/mlir:stablehlo_dialect",
+-        "//jaxlib/mlir:vector_dialect",
+-        "//jaxlib/mosaic",
+-        "//jaxlib/triton",
+-        "@xla//xla/python:xla_extension",
+-    ],
++    deps = select({
++        ":lx_static_wasip1_reference": [
++            ":cpu_feature_guard",
++            ":utils",
++            "//jaxlib/mlir",
++            "//jaxlib/mlir:arithmetic_dialect",
++            "//jaxlib/mlir:builtin_dialect",
++            "//jaxlib/mlir:chlo_dialect",
++            "//jaxlib/mlir:func_dialect",
++            "//jaxlib/mlir:gpu_dialect",
++            "//jaxlib/mlir:ir",
++            "//jaxlib/mlir:llvm_dialect",
++            "//jaxlib/mlir:math_dialect",
++            "//jaxlib/mlir:memref_dialect",
++            "//jaxlib/mlir:mhlo_dialect",
++            "//jaxlib/mlir:nvgpu_dialect",
++            "//jaxlib/mlir:nvvm_dialect",
++            "//jaxlib/mlir:pass_manager",
++            "//jaxlib/mlir:scf_dialect",
++            "//jaxlib/mlir:sdy_dialect",
++            "//jaxlib/mlir:sparse_tensor_dialect",
++            "//jaxlib/mlir:stablehlo_dialect",
++            "//jaxlib/mlir:vector_dialect",
++            "//jaxlib/mosaic",
++            "//jaxlib/triton",
++            "@xla//xla/python:xla_extension",
++        ],
++        "//conditions:default": [
++            ":cpu_feature_guard",
++            ":utils",
++            "//jaxlib/cpu:_lapack",
++            "//jaxlib/mlir",
++            "//jaxlib/mlir:arithmetic_dialect",
++            "//jaxlib/mlir:builtin_dialect",
++            "//jaxlib/mlir:chlo_dialect",
++            "//jaxlib/mlir:func_dialect",
++            "//jaxlib/mlir:gpu_dialect",
++            "//jaxlib/mlir:ir",
++            "//jaxlib/mlir:llvm_dialect",
++            "//jaxlib/mlir:math_dialect",
++            "//jaxlib/mlir:memref_dialect",
++            "//jaxlib/mlir:mhlo_dialect",
++            "//jaxlib/mlir:nvgpu_dialect",
++            "//jaxlib/mlir:nvvm_dialect",
++            "//jaxlib/mlir:pass_manager",
++            "//jaxlib/mlir:scf_dialect",
++            "//jaxlib/mlir:sdy_dialect",
++            "//jaxlib/mlir:sparse_tensor_dialect",
++            "//jaxlib/mlir:stablehlo_dialect",
++            "//jaxlib/mlir:vector_dialect",
++            "//jaxlib/mosaic",
++            "//jaxlib/triton",
++            "@xla//xla/python:xla_extension",
++        ],
++    }),
+ )
+ 
+ symlink_files(

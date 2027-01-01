@@ -1,0 +1,2081 @@
+diff --git a/xla/python/xla.cc b/xla/python/xla.cc
+--- a/xla/python/xla.cc
++++ b/xla/python/xla.cc
+@@ -46,21 +46,29 @@
+ #include "nanobind/stl/unique_ptr.h"  // IWYU pragma: keep
+ #include "nanobind/stl/variant.h"  // IWYU pragma: keep
+ #include "nanobind/stl/vector.h"  // IWYU pragma: keep
++#if !defined(LX_STATIC_WASIP1_REFERENCE_INTERPRETER)
+ #include "xla/backends/cpu/collectives/cpu_collectives.h"
++#endif
+ #include "xla/pjrt/c/pjrt_c_api.h"
++#if !defined(LX_STATIC_WASIP1_REFERENCE_INTERPRETER)
+ #include "xla/pjrt/distributed/client.h"
+ #include "xla/pjrt/distributed/distributed.h"
+ #include "xla/pjrt/distributed/protocol.pb.h"
+ #include "xla/pjrt/distributed/service.h"
++#endif
+ #include "xla/pjrt/pjrt_compiler.h"
++#if !defined(LX_STATIC_WASIP1_REFERENCE_INTERPRETER)
+ #include "xla/pjrt/plugin/xla_cpu/cpu_client_options.h"
+ #include "xla/pjrt/plugin/xla_cpu/xla_cpu_pjrt_client.h"
++#endif
+ #include "xla/pjrt/status_casters.h"
+ #include "xla/python/ifrt/array.h"
+ #include "xla/python/ifrt/device_list.h"
+ #include "xla/python/ifrt/executable.h"
+ #include "xla/python/ifrt/topology.h"
++#if !defined(LX_STATIC_WASIP1_REFERENCE_INTERPRETER)
+ #include "xla/python/ifrt_proxy/client/py_module.h"
++#endif
+ #include "xla/python/pjrt_ifrt/pjrt_attribute_map_util.h"
+ #include "xla/python/py_client.h"
+ #include "xla/python/py_program.h"
+@@ -68,6 +76,7 @@
+ #include "xla/tsl/concurrency/ref_count.h"
+ #include "xla/tsl/python/lib/core/numpy.h"  // NOLINT
+ 
++#if !defined(LX_STATIC_WASIP1_REFERENCE_INTERPRETER)
+ #if defined(__linux__)
+ #include "gloo/transport/tcp/attr.h"
+ #include "gloo/transport/tcp/device.h"
+@@ -83,6 +92,7 @@
+ #if !defined(_WIN32) && !defined(PLATFORM_GOOGLE)
+ #include "xla/backends/cpu/collectives/mpi_collectives.h"
+ #endif  // !_WIN32 && !PLATFORM_GOOGLE
++#endif
+ 
+ #include "xla/pjrt/distributed/key_value_store_interface.h"
+ #include "xla/pjrt/exceptions.h"
+@@ -122,7 +132,9 @@
+ #include "xla/python/traceback.h"
+ #include "xla/python/weakref_lru_cache.h"
+ #include "xla/python/xla_compiler.h"
++#if !defined(LX_STATIC_WASIP1_REFERENCE_INTERPRETER)
+ #include "xla/tsl/distributed_runtime/preemption/preemption_sync_manager.h"
++#endif
+ #include "xla/tsl/platform/status.h"
+ #include "tsl/platform/platform.h"
+ 
+@@ -172,6 +184,12 @@
+ }  // namespace
+ 
+ NB_MODULE(xla_extension, m) {
++#if defined(LX_STATIC_WASIP1_REFERENCE_INTERPRETER)
++#if !defined(__wasip1__) || !defined(__wasi__) || !defined(__wasm32__)
++#error "Static reference interpreter requires actual wasm32 WASIp1."
++#endif
++  m.attr("lx_static_wasip1_reference") = nb::bool_(true);
++#endif
+   // Initialize ABSL logging because code within XLA uses it.
+ #ifndef PLATFORM_GOOGLE
+   InitializeAbslLogging();
+@@ -263,6 +281,7 @@
+ 
+   jax::BuildWeakrefLRUCacheAPI(m);
+ 
++#if !defined(LX_STATIC_WASIP1_REFERENCE_INTERPRETER)
+   nb::class_<xla::cpu::CpuCollectives> cpu_collectives(m, "CpuCollectives");
+ 
+   m.def(
+@@ -368,6 +387,7 @@
+       nb::arg("collectives").none() =
+           std::shared_ptr<xla::cpu::CpuCollectives>(),
+       nb::arg("num_devices").none() = std::nullopt);
++#endif
+   m.def("pjrt_plugin_loaded", [](std::string platform_name) -> bool {
+     absl::StatusOr<const PJRT_Api*> pjrt_api = pjrt::PjrtApi(platform_name);
+     return pjrt_api.ok();
+@@ -376,11 +396,16 @@
+       "load_pjrt_plugin",
+       [](std::string platform_name, std::optional<std::string> library_path,
+          std::optional<nb::capsule> c_api) -> nb::capsule {
++#if defined(LX_STATIC_WASIP1_REFERENCE_INTERPRETER)
++        if (library_path.has_value() || !c_api.has_value())
++          throw nb::value_error("static p1 requires actual PJRT capsule");
++#else
+         if (library_path.has_value()) {
+           const PJRT_Api* api = xla::ValueOrThrow(
+               pjrt::LoadPjrtPlugin(platform_name, *library_path));
+           return nb::capsule(absl::bit_cast<void*>(api), "pjrt_c_api");
+         }
++#endif
+         if (absl::string_view(c_api->name()) != "pjrt_c_api") {
+           throw nb::value_error(
+               "c_api argument to load_pjrt_plugin is not a pjrt_c_api "
+@@ -399,10 +424,32 @@
+     return xla::ThrowIfError(pjrt::InitializePjrtPlugin(platform_name));
+   });
+ 
++#if defined(LX_STATIC_WASIP1_REFERENCE_INTERPRETER)
+   m.def(
+       "get_c_api_client",
+       [](std::string platform_name,
+          const absl::flat_hash_map<std::string, PjRtValueType>& options,
++         nb::object distributed_client) -> nb_class_ptr<PyClient> {
++        if (!distributed_client.is_none() ||
++            platform_name != "lx_stablehlo_p1")
++          throw nb::value_error("static p1 local reference provider only");
++        std::unique_ptr<ifrt::PjRtClient> ifrt_client;
++        {
++          nb::gil_scoped_release gil_release;
++          std::unique_ptr<PjRtClient> c_api_client = xla::ValueOrThrow(
++              GetCApiClient(platform_name, options, nullptr));
++          ifrt_client = ifrt::PjRtClient::Create(std::move(c_api_client));
++        }
++        return PyClient::Make(std::move(ifrt_client));
++      },
++      nb::arg("platform_name"),
++      nb::arg("options") = absl::flat_hash_map<std::string, PjRtValueType>(),
++      nb::arg("distributed_client") = nb::none());
++#else
++  m.def(
++      "get_c_api_client",
++      [](std::string platform_name,
++         const absl::flat_hash_map<std::string, PjRtValueType>& options,
+          std::shared_ptr<DistributedRuntimeClient> distributed_client)
+           -> nb_class_ptr<PyClient> {
+         std::unique_ptr<ifrt::PjRtClient> ifrt_client;
+@@ -423,6 +470,7 @@
+       nb::arg("platform_name"),
+       nb::arg("options") = absl::flat_hash_map<std::string, PjRtValueType>(),
+       nb::arg("distributed_client").none() = nullptr);
++#endif
+   // TODO(b/322357665): Delete this method after TPU plugin changes to use the
+   // standard registration.
+   m.def("get_default_c_api_topology",
+@@ -602,6 +650,7 @@
+   BuildMlirSubmodule(m);
+   BuildSdySubmodule(m);
+   BuildCustomCallShardingPybindAPI(m);
++#if !defined(LX_STATIC_WASIP1_REFERENCE_INTERPRETER)
+ #if defined(__linux__)
+   aux::RegisterTransferServerTypes(m);
+ #endif  // defined(__linux__)
+@@ -857,6 +906,7 @@
+       nb::arg("missed_heartbeat_callback").none() = std::nullopt,
+       nb::arg("shutdown_on_destruction").none() = std::nullopt,
+       nb::arg("use_compression").none() = std::nullopt);
++#endif
+ 
+   m.def("collect_garbage", []() { GlobalPyRefManager()->CollectGarbage(); });
+ 
+diff --git a/xla/pjrt/c/pjrt_c_api_wrapper_impl.cc b/xla/pjrt/c/pjrt_c_api_wrapper_impl.cc
+--- a/xla/pjrt/c/pjrt_c_api_wrapper_impl.cc
++++ b/xla/pjrt/c/pjrt_c_api_wrapper_impl.cc
+@@ -771,7 +771,11 @@
+ 
+   if (format_str == pjrt::kMlirFormat) {
+     if (!context.has_value()) {
++#if defined(LX_STATIC_WASIP1_REFERENCE_INTERPRETER)
++      context.emplace(mlir::MLIRContext::Threading::DISABLED);
++#else
+       context.emplace();
++#endif
+     }
+     TF_ASSIGN_OR_RETURN(mlir::OwningOpRef<mlir::ModuleOp> module,
+                         xla::ParseMlirModuleString(module_str, *context));
+@@ -801,11 +805,36 @@
+ }  // namespace
+ 
+ PJRT_Error* PJRT_Client_Compile(PJRT_Client_Compile_Args* args) {
++#if defined(LX_STATIC_WASIP1_REFERENCE_INTERPRETER)
++  if (args == nullptr) {
++    return new PJRT_Error{xla::InvalidArgument("static p1 compile args")};
++  }
++#endif
+   PJRT_RETURN_IF_ERROR(ActualStructSizeIsGreaterOrEqual(
+       "PJRT_Client_Compile_Args", PJRT_Client_Compile_Args_STRUCT_SIZE,
+       args->struct_size));
++#if defined(LX_STATIC_WASIP1_REFERENCE_INTERPRETER)
++  if (args->client == nullptr || args->program == nullptr ||
++      args->compile_options_size > 64 * 1024 ||
++      (args->compile_options_size != 0 && args->compile_options == nullptr)) {
++    return new PJRT_Error{xla::InvalidArgument("static p1 compile ingress")};
++  }
++#endif
+   PJRT_RETURN_IF_ERROR(ActualStructSizeIsGreaterOrEqual(
+       "PJRT_Program", PJRT_Program_STRUCT_SIZE, args->program->struct_size));
++#if defined(LX_STATIC_WASIP1_REFERENCE_INTERPRETER)
++  // Bound the original C API byte ingress before either stock parser.
++  // MLIR portable bytecode or text uses the existing kMlirFormat; HLO
++  // protobuf and unknown formats are not supported by this target.
++  if (args->program->code == nullptr || args->program->code_size == 0 ||
++      args->program->code_size > 256 * 1024 ||
++      args->program->format == nullptr ||
++      args->program->format_size != pjrt::kMlirFormat.size() ||
++      absl::string_view(args->program->format, args->program->format_size) !=
++          pjrt::kMlirFormat) {
++    return new PJRT_Error{xla::InvalidArgument("static p1 program ingress")};
++  }
++#endif
+ 
+   int64_t traceme_context_id = pjrt::GetTracemeContextId(args);
+   tsl::profiler::TraceMeConsumer consumer(
+@@ -2369,6 +2398,10 @@
+ }
+ 
+ PJRT_Error* PJRT_Compile(PJRT_Compile_Args* args) {
++#if defined(LX_STATIC_WASIP1_REFERENCE_INTERPRETER)
++  (void)args;
++  return new PJRT_Error{xla::Unimplemented("static p1 topology-only compile")};
++#else
+   PJRT_RETURN_IF_ERROR(ActualStructSizeIsGreaterOrEqual(
+       "PJRT_Compile_Args", PJRT_Compile_Args_STRUCT_SIZE, args->struct_size));
+   PJRT_RETURN_IF_ERROR(ActualStructSizeIsGreaterOrEqual(
+@@ -2396,6 +2429,7 @@
+                             module_or_hlo));
+   args->executable = new PJRT_Executable(std::move(executable));
+   return nullptr;
++#endif
+ }
+ 
+ PJRT_Error* PJRT_Layouts_MemoryLayout_Destroy(
+diff --git a/xla/pjrt/pjrt_c_api_client.cc b/xla/pjrt/pjrt_c_api_client.cc
+--- a/xla/pjrt/pjrt_c_api_client.cc
++++ b/xla/pjrt/pjrt_c_api_client.cc
+@@ -2611,7 +2611,11 @@
+     const PJRT_Api* c_api,
+     const absl::flat_hash_map<std::string, PjRtValueType>& create_options,
+     std::shared_ptr<KeyValueStoreInterface> kv_store) {
++#if defined(LX_STATIC_WASIP1_REFERENCE_INTERPRETER)
++  PJRT_Client_Create_Args init_args{};
++#else
+   PJRT_Client_Create_Args init_args;
++#endif
+   init_args.struct_size = PJRT_Client_Create_Args_STRUCT_SIZE;
+   init_args.extension_start = nullptr;
+   TF_ASSIGN_OR_RETURN(std::vector<PJRT_NamedValue> c_options,
+diff --git a/xla/python/BUILD b/xla/python/BUILD
+--- a/xla/python/BUILD
++++ b/xla/python/BUILD
+@@ -1107,36 +1107,65 @@
+         "-fno-strict-aliasing",
+     ],
+     features = ["-use_header_modules"],
+-    deps = [
+-        ":aggregate_profile",
+-        ":profiler_utils",
+-        ":xplane_to_profile_instructions",
+-        # placeholder for index annotation deps
+-        "@com_google_absl//absl/strings",
+-        "@com_google_absl//absl/types:span",
+-        "@nanobind",
+-        "//xla/backends/profiler:profiler_backends",
+-        "//xla/backends/profiler/cpu:python_tracer",
+-        "//xla/backends/profiler/plugin:plugin_tracer",
+-        "//xla/backends/profiler/plugin:profiler_c_api_hdrs",
+-        "//xla/pjrt:exceptions",
+-        "//xla/pjrt:status_casters",
+-        "//xla/pjrt/c:pjrt_c_api_hdrs",
+-        "//xla/pjrt/c:pjrt_c_api_profiler_extension_hdrs",
+-        "//xla/python/profiler:profile_data_lib",
+-        "//xla/tsl/platform:macros",
+-        "//xla/tsl/profiler/rpc:profiler_server_impl",
+-        "//xla/tsl/profiler/rpc/client:capture_profile",
+-        "//xla/tsl/profiler/rpc/client:profiler_client_impl",
+-        "@tsl//tsl/platform:protobuf",
+-        "@tsl//tsl/profiler/lib:profiler_factory",
+-        "@tsl//tsl/profiler/lib:profiler_interface",
+-        "@tsl//tsl/profiler/lib:profiler_session",
+-        "@tsl//tsl/profiler/lib:traceme",
+-        "@tsl//tsl/profiler/protobuf:profiled_instructions_proto_cc",
+-        "@tsl//tsl/profiler/protobuf:profiler_options_proto_cc",
+-        "@tsl//tsl/profiler/protobuf:xplane_proto_cc",
+-    ],
++    deps = select({
++        ":lx_static_wasip1_reference": [
++            ":aggregate_profile",
++            ":profiler_utils",
++            ":xplane_to_profile_instructions",
++            # placeholder for index annotation deps
++            "@com_google_absl//absl/strings",
++            "@com_google_absl//absl/types:span",
++            "@nanobind",
++            "//xla/backends/profiler:profiler_backends",
++            "//xla/backends/profiler/cpu:python_tracer",
++            "//xla/backends/profiler/plugin:plugin_tracer",
++            "//xla/backends/profiler/plugin:profiler_c_api_hdrs",
++            "//xla/pjrt:exceptions",
++            "//xla/pjrt:status_casters",
++            "//xla/pjrt/c:pjrt_c_api_hdrs",
++            "//xla/pjrt/c:pjrt_c_api_profiler_extension_hdrs",
++            "//xla/python/profiler:profile_data_lib",
++            "//xla/tsl/platform:macros",
++            "@tsl//tsl/platform:protobuf",
++            "@tsl//tsl/profiler/lib:profiler_factory",
++            "@tsl//tsl/profiler/lib:profiler_interface",
++            "@tsl//tsl/profiler/lib:profiler_session",
++            "@tsl//tsl/profiler/lib:traceme",
++            "@tsl//tsl/profiler/protobuf:profiled_instructions_proto_cc",
++            "@tsl//tsl/profiler/protobuf:profiler_options_proto_cc",
++            "@tsl//tsl/profiler/protobuf:xplane_proto_cc",
++        ],
++        "//conditions:default": [
++            ":aggregate_profile",
++            ":profiler_utils",
++            ":xplane_to_profile_instructions",
++            # placeholder for index annotation deps
++            "@com_google_absl//absl/strings",
++            "@com_google_absl//absl/types:span",
++            "@nanobind",
++            "//xla/backends/profiler:profiler_backends",
++            "//xla/backends/profiler/cpu:python_tracer",
++            "//xla/backends/profiler/plugin:plugin_tracer",
++            "//xla/backends/profiler/plugin:profiler_c_api_hdrs",
++            "//xla/pjrt:exceptions",
++            "//xla/pjrt:status_casters",
++            "//xla/pjrt/c:pjrt_c_api_hdrs",
++            "//xla/pjrt/c:pjrt_c_api_profiler_extension_hdrs",
++            "//xla/python/profiler:profile_data_lib",
++            "//xla/tsl/platform:macros",
++            "//xla/tsl/profiler/rpc:profiler_server_impl",
++            "//xla/tsl/profiler/rpc/client:capture_profile",
++            "//xla/tsl/profiler/rpc/client:profiler_client_impl",
++            "@tsl//tsl/platform:protobuf",
++            "@tsl//tsl/profiler/lib:profiler_factory",
++            "@tsl//tsl/profiler/lib:profiler_interface",
++            "@tsl//tsl/profiler/lib:profiler_session",
++            "@tsl//tsl/profiler/lib:traceme",
++            "@tsl//tsl/profiler/protobuf:profiled_instructions_proto_cc",
++            "@tsl//tsl/profiler/protobuf:profiler_options_proto_cc",
++            "@tsl//tsl/profiler/protobuf:xplane_proto_cc",
++        ],
++    }),
+ )
+ 
+ cc_library(
+@@ -1287,101 +1316,185 @@
+     ],
+ )
+ 
++config_setting(
++    name = "lx_static_wasip1_reference",
++    define_values = {"lx_static_wasip1_reference": "true"},
++)
++
+ tsl_pybind_extension(
+     name = "xla_extension",
+     srcs = ["xla.cc"],
+     copts = [
+         "-fexceptions",
+         "-fno-strict-aliasing",
+-    ],
++    ] + select({
++        ":lx_static_wasip1_reference": ["-DLX_STATIC_WASIP1_REFERENCE_INTERPRETER"],
++        "//conditions:default": [],
++    }),
+     features = ["-use_header_modules"],
+     pytype_deps = [
+         "//third_party/py/numpy",
+     ],
+     pytype_srcs = glob(["xla_extension/*.pyi"]),
+     visibility = ["//visibility:public"],
+-    deps = [
+-        ":config",
+-        ":custom_call_sharding",
+-        ":dlpack",
+-        ":guard_lib",
+-        ":jax_jit",
+-        ":logging",
+-        ":mlir",
+-        ":nb_absl_flat_hash_map",
+-        ":nb_absl_span",
+-        ":nb_class_ptr",
+-        ":ops",
+-        ":pjit",
+-        ":pmap_lib",
+-        ":pprof_profile_builder",
+-        ":profiler",
+-        ":py_client",
+-        ":python_ref_manager",
+-        ":pytree",
+-        ":refine_polymorphic_shapes",
+-        ":sdy",
+-        ":traceback",
+-        ":types",
+-        ":util",
+-        ":weakref_lru_cache",
+-        ":xla_compiler",
+-        # placeholder for index annotation deps
+-        "@com_google_absl//absl/base",
+-        "@com_google_absl//absl/container:flat_hash_map",
+-        "@com_google_absl//absl/hash",
+-        "@com_google_absl//absl/log:initialize",
+-        "@com_google_absl//absl/status",
+-        "@com_google_absl//absl/status:statusor",
+-        "@com_google_absl//absl/strings",
+-        "@com_google_absl//absl/strings:str_format",
+-        "@com_google_absl//absl/synchronization",
+-        "@com_google_absl//absl/time",
+-        "@com_google_absl//absl/types:span",
+-        "@llvm-project//llvm:Support",
+-        "@llvm-project//mlir:IR",
+-        "@nanobind",
+-        "@local_config_python//:python_headers",  # buildcleaner: keep
+-        "//xla:literal",
+-        "//xla:shape_util",
+-        "//xla:types",
+-        "//xla:util",
+-        "//xla/backends/cpu/collectives:cpu_collectives",
+-        "//xla/ffi:ffi_api",
+-        "//xla/pjrt:exceptions",
+-        "//xla/pjrt:mlir_to_hlo",
+-        "//xla/pjrt:pjrt_api",
+-        "//xla/pjrt:pjrt_c_api_client",
+-        "//xla/pjrt:pjrt_client",
+-        "//xla/pjrt:pjrt_common",
+-        "//xla/pjrt:pjrt_compiler",
+-        "//xla/pjrt:pjrt_executable",
+-        "//xla/pjrt:pjrt_layout",
+-        "//xla/pjrt:status_casters",
+-        "//xla/pjrt/c:pjrt_c_api_hdrs",
+-        "//xla/pjrt/distributed",
+-        "//xla/pjrt/distributed:client",
+-        "//xla/pjrt/distributed:key_value_store_interface",
+-        "//xla/pjrt/distributed:protocol_proto_cc",
+-        "//xla/pjrt/distributed:service",
+-        "//xla/pjrt/plugin/xla_cpu:cpu_client_options",
+-        "//xla/pjrt/plugin/xla_cpu:xla_cpu_pjrt_client",
+-        "//xla/python/ifrt",
+-        "//xla/python/ifrt:plugin_program",
+-        "//xla/python/ifrt:plugin_program_serdes",
+-        "//xla/python/ifrt_proxy/client:py_module",
+-        "//xla/python/pjrt_ifrt",
+-        "//xla/python/pjrt_ifrt:pjrt_attribute_map_util",
+-        "//xla/python/pjrt_ifrt:xla_ifrt",
+-        "//xla/tsl/concurrency:ref_count",
+-        "//xla/tsl/distributed_runtime/preemption:preemption_sync_manager",
+-        "//xla/tsl/platform:logging",
+-        "//xla/tsl/platform:status",
+-        "//xla/tsl/platform:statusor",
+-        "//xla/tsl/platform/cloud:gcs_file_system",
+-        "//xla/tsl/python/lib/core:numpy",
+-        "@tsl//tsl/platform",
+-    ] + select({
++    deps = select({
++        ":lx_static_wasip1_reference": [
++            ":config",
++            ":custom_call_sharding",
++            ":dlpack",
++            ":guard_lib",
++            ":jax_jit",
++            ":logging",
++            ":mlir",
++            ":nb_absl_flat_hash_map",
++            ":nb_absl_span",
++            ":nb_class_ptr",
++            ":ops",
++            ":pjit",
++            ":pmap_lib",
++            ":pprof_profile_builder",
++            ":profiler",
++            ":py_client",
++            ":python_ref_manager",
++            ":pytree",
++            ":refine_polymorphic_shapes",
++            ":sdy",
++            ":traceback",
++            ":types",
++            ":util",
++            ":weakref_lru_cache",
++            ":xla_compiler",
++            # placeholder for index annotation deps
++            "@com_google_absl//absl/base",
++            "@com_google_absl//absl/container:flat_hash_map",
++            "@com_google_absl//absl/hash",
++            "@com_google_absl//absl/log:initialize",
++            "@com_google_absl//absl/status",
++            "@com_google_absl//absl/status:statusor",
++            "@com_google_absl//absl/strings",
++            "@com_google_absl//absl/strings:str_format",
++            "@com_google_absl//absl/synchronization",
++            "@com_google_absl//absl/time",
++            "@com_google_absl//absl/types:span",
++            "@llvm-project//llvm:Support",
++            "@llvm-project//mlir:IR",
++            "@nanobind",
++            "@local_config_python//:python_headers",  # buildcleaner: keep
++            "//xla:literal",
++            "//xla:shape_util",
++            "//xla:types",
++            "//xla:util",
++            "//xla/ffi:ffi_api",
++            "//xla/pjrt:exceptions",
++            "//xla/pjrt:mlir_to_hlo",
++            "//xla/pjrt:pjrt_api",
++            "//xla/pjrt:pjrt_c_api_client",
++            "//xla/pjrt:pjrt_client",
++            "//xla/pjrt:pjrt_common",
++            "//xla/pjrt:pjrt_compiler",
++            "//xla/pjrt:pjrt_executable",
++            "//xla/pjrt:pjrt_layout",
++            "//xla/pjrt:status_casters",
++            "//xla/pjrt/c:pjrt_c_api_hdrs",
++            "//xla/pjrt/distributed:key_value_store_interface",
++            "//xla/python/ifrt",
++            "//xla/python/ifrt:plugin_program",
++            "//xla/python/ifrt:plugin_program_serdes",
++            "//xla/python/pjrt_ifrt",
++            "//xla/python/pjrt_ifrt:pjrt_attribute_map_util",
++            "//xla/python/pjrt_ifrt:xla_ifrt",
++            "//xla/tsl/concurrency:ref_count",
++            "//xla/tsl/platform:logging",
++            "//xla/tsl/platform:status",
++            "//xla/tsl/platform:statusor",
++            "//xla/tsl/python/lib/core:numpy",
++            "@tsl//tsl/platform",
++            "//xla/pjrt/plugin/lx_static_reference:client",
++        ],
++        "//conditions:default": [
++            ":config",
++            ":custom_call_sharding",
++            ":dlpack",
++            ":guard_lib",
++            ":jax_jit",
++            ":logging",
++            ":mlir",
++            ":nb_absl_flat_hash_map",
++            ":nb_absl_span",
++            ":nb_class_ptr",
++            ":ops",
++            ":pjit",
++            ":pmap_lib",
++            ":pprof_profile_builder",
++            ":profiler",
++            ":py_client",
++            ":python_ref_manager",
++            ":pytree",
++            ":refine_polymorphic_shapes",
++            ":sdy",
++            ":traceback",
++            ":types",
++            ":util",
++            ":weakref_lru_cache",
++            ":xla_compiler",
++            # placeholder for index annotation deps
++            "@com_google_absl//absl/base",
++            "@com_google_absl//absl/container:flat_hash_map",
++            "@com_google_absl//absl/hash",
++            "@com_google_absl//absl/log:initialize",
++            "@com_google_absl//absl/status",
++            "@com_google_absl//absl/status:statusor",
++            "@com_google_absl//absl/strings",
++            "@com_google_absl//absl/strings:str_format",
++            "@com_google_absl//absl/synchronization",
++            "@com_google_absl//absl/time",
++            "@com_google_absl//absl/types:span",
++            "@llvm-project//llvm:Support",
++            "@llvm-project//mlir:IR",
++            "@nanobind",
++            "@local_config_python//:python_headers",  # buildcleaner: keep
++            "//xla:literal",
++            "//xla:shape_util",
++            "//xla:types",
++            "//xla:util",
++            "//xla/backends/cpu/collectives:cpu_collectives",
++            "//xla/ffi:ffi_api",
++            "//xla/pjrt:exceptions",
++            "//xla/pjrt:mlir_to_hlo",
++            "//xla/pjrt:pjrt_api",
++            "//xla/pjrt:pjrt_c_api_client",
++            "//xla/pjrt:pjrt_client",
++            "//xla/pjrt:pjrt_common",
++            "//xla/pjrt:pjrt_compiler",
++            "//xla/pjrt:pjrt_executable",
++            "//xla/pjrt:pjrt_layout",
++            "//xla/pjrt:status_casters",
++            "//xla/pjrt/c:pjrt_c_api_hdrs",
++            "//xla/pjrt/distributed",
++            "//xla/pjrt/distributed:client",
++            "//xla/pjrt/distributed:key_value_store_interface",
++            "//xla/pjrt/distributed:protocol_proto_cc",
++            "//xla/pjrt/distributed:service",
++            "//xla/pjrt/plugin/xla_cpu:cpu_client_options",
++            "//xla/pjrt/plugin/xla_cpu:xla_cpu_pjrt_client",
++            "//xla/python/ifrt",
++            "//xla/python/ifrt:plugin_program",
++            "//xla/python/ifrt:plugin_program_serdes",
++            "//xla/python/ifrt_proxy/client:py_module",
++            "//xla/python/pjrt_ifrt",
++            "//xla/python/pjrt_ifrt:pjrt_attribute_map_util",
++            "//xla/python/pjrt_ifrt:xla_ifrt",
++            "//xla/tsl/concurrency:ref_count",
++            "//xla/tsl/distributed_runtime/preemption:preemption_sync_manager",
++            "//xla/tsl/platform:logging",
++            "//xla/tsl/platform:status",
++            "//xla/tsl/platform:statusor",
++            "//xla/tsl/platform/cloud:gcs_file_system",
++            "//xla/tsl/python/lib/core:numpy",
++            "@tsl//tsl/platform",
++        ],
++    }) + select({
++        ":lx_static_wasip1_reference": [],
+         # gloo tcp transport only builds on linux
+         "//xla/tsl:macos": [
+             "//xla/backends/cpu/collectives:gloo_collectives",
+@@ -1396,6 +1509,7 @@
+             "@gloo//:transport_tcp",
+         ],
+     }) + select({
++        ":lx_static_wasip1_reference": [],
+         # mpitrampoline does not build on windows
+         "//xla/tsl:windows": [],
+         # we support MPI collectives only in OSS builds
+diff --git a/xla/pjrt/pjrt_api.cc b/xla/pjrt/pjrt_api.cc
+--- a/xla/pjrt/pjrt_api.cc
++++ b/xla/pjrt/pjrt_api.cc
+@@ -24,9 +24,12 @@
+ #include "absl/strings/str_cat.h"
+ #include "xla/pjrt/c/pjrt_c_api.h"
+ 
+-#if !defined(PLATFORM_WINDOWS)
++#if !defined(PLATFORM_WINDOWS) && !defined(LX_STATIC_WASIP1_REFERENCE_INTERPRETER)
+ #include <dlfcn.h>
+ #endif
++#if defined(LX_STATIC_WASIP1_REFERENCE_INTERPRETER)
++extern "C" const PJRT_Api* GetLxStableHloP1PjrtApi();
++#endif
+ 
+ #include <string>
+ 
+@@ -67,6 +70,13 @@
+ }
+ 
+ absl::Status SetPjrtApi(absl::string_view device_type, const PJRT_Api* api) {
++#if defined(LX_STATIC_WASIP1_REFERENCE_INTERPRETER)
++  if (device_type != "lx_stablehlo_p1" || !api ||
++      api != GetLxStableHloP1PjrtApi() ||
++      api->pjrt_api_version.major_version != 0 ||
++      api->pjrt_api_version.minor_version != 67)
++    return absl::InvalidArgumentError("unexpected static p1 PJRT provider");
++#endif
+   std::string canonicalize_device_type = CanonicalizeDeviceType(device_type);
+   if (auto iter = pjrt_apis->find(canonicalize_device_type);
+       iter != pjrt_apis->end()) {
+@@ -82,7 +92,9 @@
+ typedef const PJRT_Api* (*PjrtApiInitFn)();
+ absl::StatusOr<const PJRT_Api*> LoadPjrtPlugin(absl::string_view device_type,
+                                                absl::string_view library_path) {
+-#ifdef PLATFORM_WINDOWS
++#if defined(LX_STATIC_WASIP1_REFERENCE_INTERPRETER)
++  return absl::UnimplementedError("dynamic PJRT libraries unavailable in static p1");
++#elif defined(PLATFORM_WINDOWS)
+   return tsl::errors::Unimplemented(
+       "LoadPjrtPlugin is not implemented on windows yet.");
+ #else
+diff --git a/xla/python/profiler.cc b/xla/python/profiler.cc
+--- a/xla/python/profiler.cc
++++ b/xla/python/profiler.cc
+@@ -37,8 +37,10 @@
+ #include "xla/python/profiler_utils.h"
+ #include "xla/python/xplane_to_profile_instructions.h"
+ #include "xla/tsl/platform/macros.h"
++#if !defined(LX_STATIC_WASIP1_REFERENCE_INTERPRETER)
+ #include "xla/tsl/profiler/rpc/client/capture_profile.h"
+ #include "xla/tsl/profiler/rpc/profiler_server.h"
++#endif
+ #include "tsl/platform/protobuf.h"  // IWYU pragma: keep
+ #include "tsl/profiler/lib/profiler_session.h"
+ #include "tsl/profiler/lib/traceme.h"
+@@ -147,6 +149,7 @@
+ void BuildProfilerSubmodule(nb::module_& m) {
+   nb::module_ profiler =
+       m.def_submodule("profiler", "TensorFlow profiler integration");
++#if !defined(LX_STATIC_WASIP1_REFERENCE_INTERPRETER)
+   nb::class_<tsl::profiler::ProfilerServer> profiler_server_class(
+       profiler, "ProfilerServer");
+   profiler.def(
+@@ -157,6 +160,7 @@
+         return server;
+       },
+       nb::arg("port"));
++#endif
+   profiler.def("register_plugin_profiler", [](nb::capsule c_api) -> void {
+     if (absl::string_view(c_api.name()) != "pjrt_c_api") {
+       throw xla::XlaRuntimeError(
+diff --git a/xla/pjrt/plugin/lx_static_reference/BUILD b/xla/pjrt/plugin/lx_static_reference/BUILD
+new file mode 100644
+--- /dev/null
++++ b/xla/pjrt/plugin/lx_static_reference/BUILD
+@@ -0,0 +1,52 @@
++# Inactive target candidate: exact upstream XLA same-67 and its locked
++# @stablehlo//:reference_api, including stock temporary.patch.
++# Build selection must globally define LX_STATIC_WASIP1_REFERENCE_INTERPRETER
++# only for verified wasm32-wasip1, and use --define lx_static_wasip1_reference=true.
++cc_library(
++    name = "client",
++    srcs = ["same67-p1-client.cc"],
++    hdrs = ["bounded-static-stablehlo-interpreter-core-v1.cc"],
++    copts = ["-fexceptions", "-fno-strict-aliasing", "-DLX_STATIC_WASIP1_REFERENCE_INTERPRETER"],
++    alwayslink = True,
++    visibility = ["//visibility:public"],
++    deps = [
++        "@stablehlo//:reference_api",
++        "@stablehlo//:reference_configuration",
++        "@llvm-project//llvm:Support",
++        "@llvm-project//mlir:FuncDialect",
++        "@llvm-project//mlir:IR",
++        "@llvm-project//mlir:Support",
++        "@com_google_absl//absl/container:flat_hash_map",
++        "@com_google_absl//absl/functional:any_invocable",
++        "@com_google_absl//absl/status",
++        "@com_google_absl//absl/status:statusor",
++        "@com_google_absl//absl/strings",
++        "@com_google_absl//absl/types:span",
++        "@tsl//tsl/platform:fingerprint",
++        "//xla:debug_options_flags",
++        "//xla:literal",
++        "//xla:shape_util",
++        "//xla/pjrt:pjrt_client",
++        "//xla/pjrt:pjrt_compiler",
++        "//xla/pjrt:pjrt_device_description",
++        "//xla/pjrt:pjrt_executable",
++        "//xla/pjrt:pjrt_future",
++        "//xla/pjrt:pjrt_layout",
++        "//xla/pjrt/c:pjrt_c_api_wrapper_impl",
++    ],
++)
++cc_library(
++    name = "cp315_capsule",
++    srcs = ["same67-p1-cp315-capsule.c"],
++    hdrs = ["same67-p1-cp315-startup.h"],
++    copts = ["-DLX_STATIC_WASIP1_REFERENCE_INTERPRETER"],
++    alwayslink = True,
++    visibility = ["//visibility:public"],
++    deps = [
++        ":client",
++        "//xla/pjrt/c:pjrt_c_api_hdrs",
++        # The actual build must bind this to the exact target CP315.2 headers
++        # and generated target pyconfig.h, not the host's Python headers.
++        "@local_config_python//:python_headers",
++    ],
++)
+diff --git a/xla/pjrt/plugin/lx_static_reference/bounded-static-stablehlo-interpreter-core-v1.cc b/xla/pjrt/plugin/lx_static_reference/bounded-static-stablehlo-interpreter-core-v1.cc
+new file mode 100644
+--- /dev/null
++++ b/xla/pjrt/plugin/lx_static_reference/bounded-static-stablehlo-interpreter-core-v1.cc
+@@ -0,0 +1,311 @@
++// Proposed bounded source-only adapter for the genuine StableHLO reference
++// interpreter at the XLA-pinned StableHLO revision. This is NOT a PJRT client,
++// compiled artifact, or completed JAX port.
++#if !defined(__wasm32__) || !defined(__wasi__) || !defined(__wasip1__)
++#error "This optional interpreter-core target requires actual WASIp1 wasm32."
++#endif
++#if !defined(__BYTE_ORDER__) || !defined(__ORDER_LITTLE_ENDIAN__) || __BYTE_ORDER__ != __ORDER_LITTLE_ENDIAN__
++#error "The initial raw f32/f64 tensor storage contract is little-endian only."
++#endif
++#include <cstddef>
++#include <cstdint>
++#include <cstring>
++#include <memory>
++#include <string>
++#include <utility>
++#include <vector>
++#include "absl/status/status.h"
++#include "absl/status/statusor.h"
++#include "llvm/ADT/ArrayRef.h"
++#include "llvm/ADT/SmallVector.h"
++#include "llvm/ADT/StringRef.h"
++#include "llvm/Support/raw_ostream.h"
++#include "mlir/Dialect/Func/IR/FuncOps.h"
++#include "mlir/IR/BuiltinAttributes.h"
++#include "mlir/IR/BuiltinOps.h"
++#include "mlir/IR/BuiltinTypes.h"
++#include "mlir/IR/Diagnostics.h"
++#include "mlir/IR/MLIRContext.h"
++#include "mlir/IR/Verifier.h"
++#include "stablehlo/reference/Api.h"
++#include "stablehlo/reference/Configuration.h"
++
++namespace lx_p1_interpreter {
++constexpr size_t kMaxText = 256 * 1024;
++constexpr size_t kMaxElements = 4096;
++constexpr size_t kMaxRank = 4;
++constexpr size_t kMaxArgs = 8;
++constexpr size_t kMaxResults = 8;
++constexpr size_t kMaxOps = 128;
++constexpr size_t kMaxLogicalTensorBytes = 4 * 1024 * 1024;
++static_assert(sizeof(float) == 4 && sizeof(double) == 8);
++
++struct TensorSpec {
++  std::vector<int64_t> shape;
++  size_t element_bytes = 0;
++  size_t bytes = 0;
++  bool operator==(const TensorSpec& other) const {
++    return shape == other.shape && element_bytes == other.element_bytes &&
++           bytes == other.bytes;
++  }
++};
++struct HostTensor {
++  TensorSpec spec;
++  std::vector<uint8_t> bytes;
++};
++struct Signature {
++  std::vector<TensorSpec> inputs, outputs;
++  bool operator==(const Signature& other) const {
++    return inputs == other.inputs && outputs == other.outputs;
++  }
++};
++
++static absl::Status Unsupported(const char* code) {
++  return absl::UnimplementedError(code);
++}
++static absl::Status Invalid(const char* code) {
++  return absl::InvalidArgumentError(code);
++}
++static absl::StatusOr<TensorSpec> Spec(mlir::Type type) {
++  auto t = mlir::dyn_cast<mlir::RankedTensorType>(type);
++  if (!t || !t.hasStaticShape() || t.getRank() > kMaxRank ||
++      t.getEncoding())
++    return Unsupported("tensor-rank-shape-encoding");
++  size_t width = t.getElementType().isF32() ? 4 :
++                 t.getElementType().isF64() ? 8 : 0;
++  if (!width) return Unsupported("tensor-element");
++  size_t count = 1;
++  TensorSpec s;
++  for (int64_t dim : t.getShape()) {
++    if (dim <= 0 || static_cast<uint64_t>(dim) > kMaxElements ||
++        count > kMaxElements / static_cast<size_t>(dim))
++      return Unsupported("tensor-element-bound");
++    count *= static_cast<size_t>(dim);
++    s.shape.push_back(dim);
++  }
++  s.element_bytes = width;
++  s.bytes = count * width;
++  return s;
++}
++
++static bool One(mlir::Attribute a) {
++  auto x = mlir::dyn_cast<mlir::IntegerAttr>(a);
++  return x && x.getValue().isOne();
++}
++static bool BoundedString(mlir::Attribute a, size_t cap = 256) {
++  auto x = mlir::dyn_cast<mlir::StringAttr>(a);
++  return x && x.getValue().size() <= cap;
++}
++static bool ModuleAttributes(mlir::ModuleOp m) {
++  for (mlir::NamedAttribute a : m->getAttrs()) {
++    auto n = a.getName().getValue();
++    if (n == "sym_name" && BoundedString(a.getValue())) continue;
++    if ((n == "mhlo.num_replicas" || n == "mhlo.num_partitions") &&
++        One(a.getValue())) continue;
++    if (n == "jax.uses_shape_polymorphism") {
++      auto x = mlir::dyn_cast<mlir::BoolAttr>(a.getValue());
++      if (x && !x.getValue()) continue;
++    }
++    return false;
++  }
++  return true;
++}
++static bool ArgResultAttrs(mlir::Attribute a, size_t expected, bool is_result) {
++  auto list = mlir::dyn_cast<mlir::ArrayAttr>(a);
++  if (!list || list.size() != expected) return false;
++  for (auto raw : list) {
++    auto dict = mlir::dyn_cast<mlir::DictionaryAttr>(raw);
++    if (!dict || dict.size() > 2) return false;
++    for (mlir::NamedAttribute v : dict) {
++      auto name = v.getName().getValue();
++      if (is_result && name == "jax.result_info" && BoundedString(v.getValue()))
++        continue;
++      if (!is_result && name == "mhlo.is_same_data_across_replicas") {
++        auto b = mlir::dyn_cast<mlir::BoolAttr>(v.getValue());
++        if (b && b.getValue()) continue; // exactly one replica.
++      }
++      return false; // donation, alias, sharding, custom layout, token, etc.
++    }
++  }
++  return true;
++}
++
++static bool FunctionAttributes(mlir::func::FuncOp f) {
++  auto ft = f.getFunctionType();
++  for (mlir::NamedAttribute a : f->getAttrs()) {
++    auto n = a.getName().getValue();
++    if (n == "sym_name" && BoundedString(a.getValue())) continue;
++    if (n == "function_type" && mlir::isa<mlir::TypeAttr>(a.getValue())) continue;
++    if (n == "sym_visibility") {
++      auto x = mlir::dyn_cast<mlir::StringAttr>(a.getValue());
++      if (x && x.getValue() == "public") continue;
++    }
++    if (n == "arg_attrs" && ArgResultAttrs(a.getValue(), ft.getNumInputs(), false)) continue;
++    if (n == "res_attrs" && ArgResultAttrs(a.getValue(), ft.getNumResults(), true)) continue;
++    return false;
++  }
++  return true;
++}
++
++static bool SupportedOperation(mlir::Operation& op) {
++  // These are ordinary stock interpreter op classes, not expressions from
++  // any particular fixture. MLIR verify validates each op's type/shape rules.
++  auto n = op.getName().getStringRef();
++  if (n == "func.return") return op.getNumResults() == 0 && op.getAttrs().empty();
++  if (n == "stablehlo.constant") {
++    if (op.getNumOperands() || op.getNumResults() != 1 || op.getAttrs().size() != 1)
++      return false;
++    auto a = op.getAttrOfType<mlir::DenseElementsAttr>("value");
++    return a && a.getType() == op.getResult(0).getType();
++  }
++  if (n == "stablehlo.broadcast_in_dim") {
++    return op.getNumOperands() == 1 && op.getNumResults() == 1 &&
++           op.getAttrs().size() == 1 && bool(op.getAttr("broadcast_dimensions"));
++  }
++  if (n == "stablehlo.add" || n == "stablehlo.multiply" ||
++      n == "stablehlo.subtract")
++    return op.getNumOperands() == 2 && op.getNumResults() == 1 &&
++           op.getAttrs().empty();
++  if (n == "stablehlo.negate" || n == "stablehlo.convert" ||
++      n == "stablehlo.reshape")
++    return op.getNumOperands() == 1 && op.getNumResults() == 1 &&
++           op.getAttrs().empty();
++  return false;
++}
++
++static absl::StatusOr<Signature> Validate(mlir::ModuleOp m) {
++  if (!m) return Invalid("missing-module");
++  if (!ModuleAttributes(m)) return Unsupported("module-attributes");
++  mlir::func::FuncOp f;
++  size_t functions = 0;
++  for (auto& op : m.getBody()->getOperations()) {
++    f = mlir::dyn_cast<mlir::func::FuncOp>(&op);
++    if (!f || ++functions != 1) return Unsupported("single-function");
++  }
++  if (!f || !f.getBody().hasOneBlock()) return Unsupported("main-single-block");
++  auto fname = f->getAttrOfType<mlir::StringAttr>("sym_name");
++  auto ftype = f->getAttrOfType<mlir::TypeAttr>("function_type");
++  if (!fname || fname.getValue() != "main" || !ftype ||
++      !mlir::isa<mlir::FunctionType>(ftype.getValue()))
++    return Unsupported("main-function-type");
++  if (!FunctionAttributes(f)) return Unsupported("function-attributes");
++  auto ft = f.getFunctionType();
++  if (ft.getNumInputs() > kMaxArgs || ft.getNumResults() == 0 ||
++      ft.getNumResults() > kMaxResults)
++    return Unsupported("arity");
++  Signature sig;
++  size_t charge = 0;
++  auto append = [&](mlir::Type t, std::vector<TensorSpec>* out) -> absl::Status {
++    auto v = Spec(t);
++    if (!v.ok()) return v.status();
++    if (v->bytes > kMaxLogicalTensorBytes - charge)
++      return Unsupported("logical-tensor-bound");
++    charge += v->bytes;
++    if (out) out->push_back(*v);
++    return absl::OkStatus();
++  };
++  for (auto t : ft.getInputs()) { auto st = append(t, &sig.inputs); if (!st.ok()) return st; }
++  for (auto t : ft.getResults()) { auto st = append(t, &sig.outputs); if (!st.ok()) return st; }
++  size_t ops = 0;
++  for (mlir::Operation& op : f.getBody().front()) {
++    if (++ops > kMaxOps || op.getNumRegions() || op.getNumSuccessors() ||
++        !SupportedOperation(op))
++      return Unsupported("operator-or-effect");
++    for (mlir::Value v : op.getResults()) { auto st = append(v.getType(), nullptr); if (!st.ok()) return st; }
++    for (mlir::Value v : op.getOperands()) { auto s = Spec(v.getType()); if (!s.ok()) return s.status(); }
++  }
++  if (!ops || !mlir::isa<mlir::func::ReturnOp>(&f.getBody().front().back()))
++    return Invalid("return");
++  // The generic MLIR verifier only receives the bounded supported op family.
++  if (mlir::failed(mlir::verify(m.getOperation()))) return Invalid("verified-module");
++  return sig;
++}
++
++class BoundedText final : public llvm::raw_ostream {
++ public:
++  BoundedText() : llvm::raw_ostream(true) {}
++  std::string text;
++  bool overflow = false;
++ private:
++  void write_impl(const char* ptr, size_t len) override {
++    if (overflow || len > kMaxText - text.size()) { overflow = true; return; }
++    text.append(ptr, len);
++  }
++  uint64_t current_pos() const override { return text.size(); }
++};
++
++class Program {
++ public:
++  // Input is the actual upgraded ModuleOp from stock PJRT wrapper. No
++  // borrowed ModuleOp, Context, Type, or Attribute escapes this method.
++  static absl::StatusOr<Program> Compile(mlir::ModuleOp actual) {
++    auto sig = Validate(actual);
++    if (!sig.ok()) return sig.status();
++    BoundedText os; actual.print(os); os.flush();
++    if (os.overflow || os.text.empty()) return Unsupported("module-text-bound");
++    mlir::MLIRContext own(mlir::MLIRContext::Threading::DISABLED);
++    mlir::ScopedDiagnosticHandler silence(&own, [](mlir::Diagnostic&) { return mlir::success(); });
++    auto parsed = mlir::stablehlo::parseStablehloModule(os.text, own);
++    if (mlir::failed(parsed)) return Invalid("module-copy-parse");
++    auto sig2 = Validate(**parsed);
++    if (!sig2.ok()) return sig2.status();
++    if (!(*sig2 == *sig)) return Invalid("module-copy-signature");
++    return Program(std::move(os.text), std::move(*sig));
++  }
++
++  const Signature& signature() const { return sig_; }
++  absl::StatusOr<std::vector<HostTensor>> Execute(
++      llvm::ArrayRef<HostTensor> actual) const {
++    if (actual.size() != sig_.inputs.size()) return Invalid("input-arity");
++    // Upstream evalModule may transform its module. Every invocation parses
++    // the same owned text into a fresh context, with actual caller values.
++    mlir::MLIRContext own(mlir::MLIRContext::Threading::DISABLED);
++    mlir::ScopedDiagnosticHandler silence(&own, [](mlir::Diagnostic&) { return mlir::success(); });
++    auto parsed = mlir::stablehlo::parseStablehloModule(text_, own);
++    if (mlir::failed(parsed)) return Invalid("execute-parse");
++    auto sig2 = Validate(**parsed);
++    if (!sig2.ok()) return sig2.status();
++    if (!(*sig2 == sig_)) return Invalid("execute-signature");
++    mlir::ModuleOp module = **parsed;
++    mlir::func::FuncOp f = *module.getOps<mlir::func::FuncOp>().begin();
++    auto ft = f.getFunctionType();
++    llvm::SmallVector<mlir::DenseElementsAttr> in;
++    for (size_t i = 0; i < actual.size(); ++i) {
++      const auto& x = actual[i];
++      if (!(x.spec == sig_.inputs[i]) || x.bytes.size() != x.spec.bytes)
++        return Invalid("host-input-shape-or-bytes");
++      auto type = mlir::cast<mlir::RankedTensorType>(ft.getInput(i));
++      auto raw = llvm::ArrayRef<char>(reinterpret_cast<const char*>(x.bytes.data()), x.bytes.size());
++      bool splat = false;
++      if (!mlir::DenseElementsAttr::isValidRawBuffer(type, raw, splat))
++        return Invalid("host-input-storage");
++      in.push_back(mlir::DenseElementsAttr::getFromRawBuffer(type, raw));
++    }
++    mlir::stablehlo::InterpreterConfiguration config; // no probe/fallback substitution
++    auto values = mlir::stablehlo::evalModule(module, in, config);
++    if (mlir::failed(values) || values->size() != sig_.outputs.size())
++      return Invalid("interpreter-result");
++    std::vector<HostTensor> out;
++    for (size_t i = 0; i < values->size(); ++i) {
++      auto attr = (*values)[i];
++      auto spec = Spec(attr.getType());
++      if (!spec.ok() || !(*spec == sig_.outputs[i])) return Invalid("result-type");
++      HostTensor x{*spec, std::vector<uint8_t>(spec->bytes)};
++      auto raw = attr.getRawData();
++      if (raw.size() == x.bytes.size()) {
++        std::memcpy(x.bytes.data(), raw.data(), raw.size());
++      } else if (attr.isSplat() && raw.size() == spec->element_bytes) {
++        for (size_t q = 0; q < x.bytes.size(); q += raw.size())
++          std::memcpy(x.bytes.data() + q, raw.data(), raw.size());
++      } else return Invalid("result-storage");
++      out.push_back(std::move(x));
++    }
++    return out;
++  }
++
++ private:
++  Program(std::string t, Signature s) : text_(std::move(t)), sig_(std::move(s)) {}
++  std::string text_;
++  Signature sig_;
++};
++} // namespace lx_p1_interpreter
+diff --git a/xla/pjrt/plugin/lx_static_reference/same67-p1-client.cc b/xla/pjrt/plugin/lx_static_reference/same67-p1-client.cc
+new file mode 100644
+--- /dev/null
++++ b/xla/pjrt/plugin/lx_static_reference/same67-p1-client.cc
+@@ -0,0 +1,337 @@
++// Inactive same-XLA-0.67 source candidate. No compilation or ABI claim.
++// The genuine bounded StableHLO Program implementation is the exact pinned
++// sibling core source; all unsupported device capabilities remain errors.
++#include "bounded-static-stablehlo-interpreter-core-v1.cc"
++#include <array>
++#include <functional>
++#include <optional>
++#include "absl/functional/any_invocable.h"
++#include "absl/strings/str_cat.h"
++#include "xla/debug_options_flags.h"
++#include "xla/layout_util.h"
++#include "xla/literal.h"
++#include "xla/pjrt/c/pjrt_c_api_wrapper_impl.h"
++#include "xla/pjrt/pjrt_client.h"
++#include "xla/pjrt/pjrt_compiler.h"
++#include "xla/pjrt/pjrt_device_description.h"
++#include "xla/shape_util.h"
++#include "tsl/platform/fingerprint.h"
++namespace lx_p1_interpreter {
++namespace xp = xla;
++constexpr size_t kClientBufferBytes=16*1024*1024;
++constexpr size_t kClientBuffers=1024;
++constexpr absl::string_view kPlatform="lx_stablehlo_p1";
++constexpr absl::string_view kVersion="StableHLO reference interpreter, synchronous wasm32-wasip1, PJRT 0.67";
++constexpr absl::string_view kMemoryKind="device";
++static xp::PrimitiveType Element(const TensorSpec& s){return s.element_bytes==4?xp::F32:xp::F64;}
++static xp::Shape ShapeOf(const TensorSpec& s){return xp::ShapeUtil::MakeShapeWithDescendingLayout(Element(s),s.shape);}
++static xp::Layout LayoutOf(const TensorSpec& s){return xp::LayoutUtil::GetDefaultLayoutForRank(s.shape.size());}
++static absl::StatusOr<TensorSpec> HostSpec(xp::PrimitiveType p, absl::Span<const int64_t> dims){
++  if((p!=xp::F32&&p!=xp::F64)||dims.size()>kMaxRank)return Unsupported("host-element-rank");
++  TensorSpec s; s.element_bytes=p==xp::F32?4:8; size_t n=1;
++  for(auto x:dims){if(x<=0||uint64_t(x)>kMaxElements||n>kMaxElements/size_t(x))return Unsupported("host-shape-bound"); n*=size_t(x);s.shape.push_back(x);}
++  s.bytes=n*s.element_bytes;return s;
++}
++static bool DenseStrides(const TensorSpec& s,std::optional<absl::Span<const int64_t>> dims){
++  if(!dims)return true;if(dims->size()!=s.shape.size())return false;
++  size_t n=s.element_bytes;for(size_t i=s.shape.size();i>0;--i){if((*dims)[i-1]!=int64_t(n))return false;n*=s.shape[i-1];}return true;
++}
++// Compare actual full stock defaults ignoring environment flags. The only
++// permitted difference is diagnostic detailed_logging; this interpreter does
++// not execute native XLA optimization flags. Any other changed field is H.
++static bool ExactStockDebugDefaults(const xp::ExecutableBuildOptions& b){
++  if(!b.has_debug_options())return true; // allowed in a standalone C++ probe, not proof of actual JAX options.
++  auto actual=b.debug_options();auto expected=xp::DefaultDebugOptionsIgnoringFlags();
++  actual.clear_xla_detailed_logging();expected.clear_xla_detailed_logging();
++  return actual.SerializeAsString()==expected.SerializeAsString();
++}
++static xp::PjRtFuture<> Ready(absl::Status st=absl::OkStatus()){
++  return xp::PjRtFuture<>(std::move(st));
++}
++class Description final:public xp::PjRtDeviceDescription{
++ public:
++  int id()const override{return 0;}
++  int process_index()const override{return 0;}
++  absl::string_view device_kind()const override{return kPlatform;}
++  absl::string_view DebugString()const override{return "LX StableHLO p1 interpreter device 0";}
++  absl::string_view ToString()const override{return "LXStableHLODevice(id=0)";}
++  const absl::flat_hash_map<std::string,xp::PjRtDeviceAttribute>& Attributes()const override{return attrs_;}
++  absl::Span<const xp::PjRtMemorySpaceDescription*const> memory_spaces()const override{return spaces_;}
++  absl::StatusOr<const xp::PjRtMemorySpaceDescription*> default_memory_space()const override{return &space_;}
++ private:
++  absl::flat_hash_map<std::string,xp::PjRtDeviceAttribute> attrs_;
++  xp::PjRtMemorySpaceDescription space_{kMemoryKind,0};
++  std::array<const xp::PjRtMemorySpaceDescription*,1> spaces_{{&space_}};
++};
++class Topology final:public xp::PjRtTopologyDescription{
++ public:
++  xp::PjRtPlatformId platform_id()const override{return tsl::Fingerprint64(kPlatform);}
++  absl::string_view platform_name()const override{return kPlatform;}
++  absl::string_view platform_version()const override{return kVersion;}
++  std::vector<std::unique_ptr<const xp::PjRtDeviceDescription>> DeviceDescriptions()const override{
++    std::vector<std::unique_ptr<const xp::PjRtDeviceDescription>> out;out.push_back(std::make_unique<Description>());return out;
++  }
++  absl::StatusOr<int> ProcessCount()const override{return 1;}
++  absl::StatusOr<int> CoreCountOfDefaultType()const override{return 1;}
++  absl::StatusOr<int> LogicalDeviceCountOfDefaultType()const override{return 1;}
++  absl::StatusOr<int> CoreCountOfDefaultTypePerProcess()const override{return 1;}
++  absl::StatusOr<std::string> Serialize()const override{return "lx_stablehlo_p1:v1:process0:device0:memory0";}
++  absl::StatusOr<xp::Layout> GetDefaultLayout(xp::PrimitiveType t,absl::Span<const int64_t>d)const override{
++    auto x=HostSpec(t,d);if(!x.ok())return x.status();return LayoutOf(*x);
++  }
++  const absl::flat_hash_map<std::string,xp::PjRtDeviceAttribute>& Attributes()const override{return attrs_;}
++ private:absl::flat_hash_map<std::string,xp::PjRtDeviceAttribute> attrs_;
++};
++class Memory final:public xp::PjRtMemorySpace{
++ public:
++  explicit Memory(xp::PjRtClient* c):client_(c){}
++  void Bind(xp::PjRtDevice* d){devices_[0]=d;}
++  xp::PjRtClient* client()const override{return client_;}
++  absl::Span<xp::PjRtDevice*const> devices()const override{return devices_;}
++  int id()const override{return 0;}
++  int kind_id()const override{return 0;}
++  absl::string_view kind()const override{return kMemoryKind;}
++  absl::string_view DebugString()const override{return "LX local linear memory 0";}
++  absl::string_view ToString()const override{return "LXMemory(id=0)";}
++ private:xp::PjRtClient*client_;std::array<xp::PjRtDevice*,1>devices_{{nullptr}};
++};
++class Device final:public xp::PjRtDevice{
++ public:
++  Device(xp::PjRtClient*c,Memory*m):client_(c),mem_{{m}}{}
++  xp::PjRtClient* client()const override{return client_;}
++  bool IsAddressable()const override{return true;}
++  const xp::PjRtDeviceDescription& description()const override{return desc_;}
++  xp::PjRtLocalHardwareId local_hardware_id()const override{return xp::PjRtLocalHardwareId(0);}
++  std::unique_ptr<xp::ScopedAsyncTrackingEvent> CreateAsyncTrackingEvent(absl::string_view)const override{return nullptr;} // documented unsupported
++  absl::Status TransferToInfeed(const xp::LiteralSlice&)override{return Unsupported("infeed");}
++  absl::Status TransferFromOutfeed(xp::MutableBorrowingLiteral)override{return Unsupported("outfeed");}
++  absl::Span<xp::PjRtMemorySpace*const> memory_spaces()const override{return mem_;}
++  absl::StatusOr<xp::PjRtMemorySpace*> default_memory_space()const override{return mem_[0];}
++  absl::StatusOr<xp::PjRtMemorySpace*> memory_space_by_kind(absl::string_view s)const override{
++    if(s!=kMemoryKind)return Unsupported("memory-kind");return mem_[0];
++  }
++ private:xp::PjRtClient*client_;std::array<xp::PjRtMemorySpace*,1>mem_;Description desc_;
++};
++struct Budget{size_t bytes=0,count=0;size_t program_bytes=0,program_count=0;};
++struct Storage{
++  Storage(std::shared_ptr<Budget>b,HostTensor t):budget(std::move(b)),tensor(std::move(t)){
++    budget->bytes+=tensor.bytes.size();++budget->count;
++  }
++  ~Storage(){const size_t n=tensor.bytes.size();std::vector<uint8_t>().swap(tensor.bytes);budget->bytes-=n;--budget->count;if(on_release_host)std::move(on_release_host)();}
++  std::shared_ptr<Budget>budget;HostTensor tensor;absl::AnyInvocable<void()&&> on_release_host;
++};
++static absl::StatusOr<std::shared_ptr<Storage>> Own(std::shared_ptr<Budget>b,HostTensor t){
++  if(t.bytes.size()!=t.spec.bytes||b->count>=kClientBuffers||t.bytes.size()>kClientBufferBytes-b->bytes)
++    return absl::ResourceExhaustedError("linear-memory-buffer-limit");
++  return std::make_shared<Storage>(std::move(b),std::move(t));
++}
++class Buffer final:public xp::PjRtBuffer{
++ public:
++  Buffer(xp::PjRtClient*c,Device*d,Memory*m,std::shared_ptr<Storage>s)
++      :client_(c),dev_(d),mem_(m),storage_(std::move(s)),shape_(ShapeOf(storage_->tensor.spec)){}
++  const xp::Shape& on_device_shape()const override{return shape_;}
++  xp::PjRtMemorySpace* memory_space()const override{return mem_;}
++  xp::PjRtDevice* device()const override{return dev_;}
++  xp::PjRtClient* client()const override{return client_;}
++  bool IsOnCpu()const override{return true;}
++  const HostTensor* Actual()const{return storage_?&storage_->tensor:nullptr;}
++  void RetainHostCallback(absl::AnyInvocable<void()&&> done){storage_->on_release_host=std::move(done);}
++  class Reference final:public ExternalReference{
++   public:explicit Reference(std::shared_ptr<Storage>x):s_(std::move(x)){data_ptr_=s_->tensor.bytes.data();}
++   private:std::shared_ptr<Storage>s_;
++  };
++  absl::StatusOr<std::unique_ptr<ExternalReference>> AcquireExternalReference()override{
++    if(!storage_)return Invalid("deleted-buffer");
++    if(reinterpret_cast<uintptr_t>(storage_->tensor.bytes.data())%storage_->tensor.spec.element_bytes)
++      return Unsupported("external-buffer-alignment");
++    return std::unique_ptr<ExternalReference>(new Reference(storage_));
++  }
++  xp::PjRtFuture<> ToLiteral(xp::MutableLiteralBase*l)override{
++    if(!storage_||!l||!xp::ShapeUtil::Equal(l->shape(),shape_)||l->size_bytes()!=int64_t(storage_->tensor.bytes.size()))
++      return Ready(Invalid("literal-shape-storage"));
++    std::memcpy(l->untyped_data(),storage_->tensor.bytes.data(),storage_->tensor.bytes.size());return Ready();
++  }
++  xp::PjRtFuture<> LazyToLiteral(absl::AnyInvocable<absl::StatusOr<xp::MutableLiteralBase*>()&&> gen)override{
++    if(!storage_||!gen)return Ready(Invalid("literal-generator"));auto l=std::move(gen)();
++    if(!l.ok())return Ready(l.status());return ToLiteral(*l);
++  }
++  absl::StatusOr<size_t> GetOnDeviceSizeInBytes()const override{
++    if(!storage_)return Invalid("deleted-buffer");return storage_->tensor.bytes.size();
++  }
++  xp::PjRtFuture<> CopyRawToHost(void*dst,int64_t offset,int64_t n)override{
++    if(!storage_||!dst||offset<0||n<0||uint64_t(offset)>storage_->tensor.bytes.size()||
++       uint64_t(n)>storage_->tensor.bytes.size()-uint64_t(offset))return Ready(Invalid("host-copy-range"));
++    std::memcpy(dst,storage_->tensor.bytes.data()+offset,size_t(n));return Ready();
++  }
++  void Delete()override{storage_.reset();}
++  bool IsDeleted()override{return !storage_;}
++  absl::StatusOr<std::unique_ptr<ExternalReference>> ReleaseDeviceMemoryOwnership(bool)override{
++    auto out=AcquireExternalReference();if(!out.ok())return out.status();storage_.reset();return out;
++  }
++  absl::StatusOr<std::unique_ptr<xp::PjRtBuffer>> CopyToMemorySpace(xp::PjRtMemorySpace*m)override{
++    if(!storage_||m!=mem_)return Unsupported("copy-memory");auto s=Own(storage_->budget,storage_->tensor);
++    if(!s.ok())return s.status();return std::unique_ptr<xp::PjRtBuffer>(new Buffer(client_,dev_,mem_,std::move(*s)));
++  }
++  void CopyToRemoteDevice(xp::PjRtFuture<std::string>,RemoteSendCallback done)override{if(done)done(Unsupported("remote-device"),false);}
++  xp::PjRtFuture<> GetReadyFuture()override{return storage_?Ready():Ready(Invalid("deleted-buffer"));}
++ private:xp::PjRtClient*client_;Device*dev_;Memory*mem_;std::shared_ptr<Storage>storage_;xp::Shape shape_;
++};
++class Executable final:public xp::PjRtLoadedExecutable{
++ public:
++  Executable(xp::PjRtClient*c,Device*d,Memory*m,std::shared_ptr<Budget>b,Program p,xp::CompileOptions opts,std::string fingerprint)
++      :client_(c),dev_(d),mem_(m),budget_(std::move(b)),prog_(std::move(p)),opts_(std::move(opts)),fingerprint_(std::move(fingerprint)),
++       assignment_(1,1),devices_{{d}}{assignment_(0,0)=0;++budget_->program_count;budget_->program_bytes+=kMaxText;}
++  ~Executable()override{--budget_->program_count;budget_->program_bytes-=kMaxText;}
++  xp::PjRtClient* client()const override{return client_;}
++  const xp::DeviceAssignment& device_assignment()const override{return assignment_;}
++  absl::Span<const LogicalDeviceIds> addressable_device_logical_ids()const override{return logical_;}
++  absl::Span<xp::PjRtDevice*const> addressable_devices()const override{return devices_;}
++  int num_replicas()const override{return 1;}int num_partitions()const override{return 1;}
++  int64_t SizeOfGeneratedCodeInBytes()const override{return 0;} // interpreted, no native code generated
++  absl::string_view name()const override{return "lx-stablehlo-p1-bounded-program";}
++  absl::StatusOr<std::vector<std::shared_ptr<xp::HloModule>>> GetHloModules()const override{return Unsupported("optimized-HLO-not-generated");}
++  absl::StatusOr<absl::flat_hash_map<std::string,xp::PjRtValueType>> GetCostAnalysis()const override{return Unsupported("cost-model");}
++  absl::StatusOr<std::vector<std::vector<absl::string_view>>> GetOutputMemoryKinds()const override{
++    return std::vector<std::vector<absl::string_view>>{std::vector<absl::string_view>(prog_.signature().outputs.size(),kMemoryKind)};
++  }
++  absl::StatusOr<std::vector<std::vector<xp::PrimitiveType>>> GetOutputElementTypes()const override{
++    std::vector<xp::PrimitiveType>x;for(auto&s:prog_.signature().outputs)x.push_back(Element(s));return std::vector<std::vector<xp::PrimitiveType>>{x};
++  }
++  absl::StatusOr<std::vector<std::vector<xp::DimensionVector>>> GetOutputDimensions()const override{
++    std::vector<xp::DimensionVector>x;for(auto&s:prog_.signature().outputs)x.emplace_back(s.shape.begin(),s.shape.end());return std::vector<std::vector<xp::DimensionVector>>{x};
++  }
++  absl::StatusOr<std::vector<xp::Shape>> GetOutputShapes()const override{
++    std::vector<xp::Shape>x;for(auto&s:prog_.signature().outputs)x.push_back(ShapeOf(s));
++    return std::vector<xp::Shape>{x.size()==1?x[0]:xp::ShapeUtil::MakeTupleShape(x)};
++  }
++  absl::StatusOr<std::vector<std::shared_ptr<const xp::PjRtLayout>>> GetParameterLayouts()const override{
++    std::vector<std::shared_ptr<const xp::PjRtLayout>>x;for(auto&s:prog_.signature().inputs)x.push_back(std::make_shared<xp::PjRtLayout>(LayoutOf(s)));return x;
++  }
++  absl::StatusOr<std::vector<std::shared_ptr<const xp::PjRtLayout>>> GetOutputLayouts()const override{
++    std::vector<std::shared_ptr<const xp::PjRtLayout>>x;for(auto&s:prog_.signature().outputs)x.push_back(std::make_shared<xp::PjRtLayout>(LayoutOf(s)));return x;
++  }
++  std::optional<std::vector<xp::OpSharding>> GetParameterShardings()const override{return std::nullopt;}
++  std::optional<std::vector<xp::OpSharding>> GetOutputShardings()const override{return std::nullopt;}
++  absl::StatusOr<xp::CompileOptions> GetCompileOptions()const override{return opts_;}
++  absl::StatusOr<std::string> FingerprintExecutable()const override{return fingerprint_;}
++  void Delete()override{deleted_=true;}
++  bool IsDeleted()override{return deleted_;}
++  absl::StatusOr<std::vector<std::unique_ptr<xp::PjRtBuffer>>> Run(absl::Span<xp::PjRtBuffer*const> a,xp::PjRtDevice*d,const xp::ExecuteOptions&o){
++    if(deleted_||d!=dev_||o.arguments_are_tupled||o.context||o.multi_slice_config||!o.send_callbacks.empty()||
++       !o.recv_callbacks.empty()||(prog_.signature().outputs.size()>1&&!o.untuple_result)||o.execution_mode==xp::ExecuteOptions::ExecutionMode::kAsynchronous||o.execution_profile)
++      return Unsupported("execute-scope");
++    if(a.size()!=prog_.signature().inputs.size())return Invalid("argument-arity");
++    std::vector<HostTensor> input;for(auto*b:a){
++      if(!b||b->client()!=client_||b->device()!=dev_||b->IsDeleted())return Invalid("argument-device-buffer");
++      // This client owns only the concrete Buffer type. No other client or borrowed wrapper is accepted.
++      auto*v=static_cast<Buffer*>(b)->Actual();if(!v)return Invalid("argument-deleted");input.push_back(*v);
++    }
++    auto values=prog_.Execute(input);if(!values.ok())return values.status();
++    std::vector<std::unique_ptr<xp::PjRtBuffer>>out;for(auto&v:*values){
++      auto s=Own(budget_,std::move(v));if(!s.ok())return s.status();
++      out.emplace_back(new Buffer(client_,dev_,mem_,std::move(*s)));
++    }return out;
++  }
++  absl::StatusOr<std::vector<std::vector<std::unique_ptr<xp::PjRtBuffer>>>> Execute(
++      absl::Span<const std::vector<xp::PjRtBuffer*>>a,const xp::ExecuteOptions&o,std::optional<std::vector<xp::PjRtFuture<>>>& f)override{
++    if(a.size()!=1)return Unsupported("one-device");auto v=Run(a[0],dev_,o);if(!v.ok())return v.status();
++    std::vector<std::vector<std::unique_ptr<xp::PjRtBuffer>>>out;out.push_back(std::move(*v));
++    if(f.has_value()){f->clear();f->push_back(Ready());}return out;
++  }
++  absl::StatusOr<std::vector<std::unique_ptr<xp::PjRtBuffer>>> ExecuteSharded(
++      absl::Span<xp::PjRtBuffer*const>a,xp::PjRtDevice*d,const xp::ExecuteOptions&o,std::optional<xp::PjRtFuture<>>&f,bool fill)override{
++    auto v=Run(a,d,o);if(v.ok()&&fill)f=Ready();return v;
++  }
++  absl::StatusOr<std::vector<std::unique_ptr<xp::PjRtBuffer>>> ExecutePortable(
++      absl::Span<xp::PjRtBuffer*const>a,xp::PjRtDevice*d,const xp::ExecuteOptions&o,std::optional<xp::PjRtFuture<>>&f,bool fill)override{
++    if(!opts_.compile_portable_executable)return Unsupported("not-portable");return ExecuteSharded(a,d,o,f,fill);
++  }
++ private:
++  xp::PjRtClient*client_;Device*dev_;Memory*mem_;std::shared_ptr<Budget>budget_;Program prog_;xp::CompileOptions opts_;std::string fingerprint_;
++  xp::DeviceAssignment assignment_;std::array<xp::PjRtDevice*,1>devices_;std::array<LogicalDeviceIds,1>logical_{{{0,0}}};bool deleted_=false;
++};
++class Client final:public xp::PjRtClient{
++ public:
++  Client():mem_(this),device_(this,&mem_),devices_{{&device_}},memories_{{&mem_}},budget_(std::make_shared<Budget>()){mem_.Bind(&device_);}
++  int process_index()const override{return 0;}int device_count()const override{return 1;}int addressable_device_count()const override{return 1;}
++  absl::Span<xp::PjRtDevice*const> devices()const override{return devices_;}
++  absl::Span<xp::PjRtDevice*const> addressable_devices()const override{return devices_;}
++  absl::Span<xp::PjRtMemorySpace*const> memory_spaces()const override{return memories_;}
++  xp::PjRtPlatformId platform_id()const override{return tsl::Fingerprint64(kPlatform);}
++  absl::string_view platform_name()const override{return kPlatform;}absl::string_view platform_version()const override{return kVersion;}
++  absl::StatusOr<xp::PjRtDevice*> LookupDevice(xp::PjRtGlobalDeviceId id)const override{if(id.value()!=0)return Invalid("device-id");return devices_[0];}
++  absl::StatusOr<xp::PjRtDevice*> LookupAddressableDevice(xp::PjRtLocalDeviceId id)const override{if(id.value()!=0)return Invalid("local-id");return devices_[0];}
++  absl::StatusOr<const xp::PjRtTopologyDescription*> GetTopologyDescription()const override{return &topology_;}
++  absl::StatusOr<xp::DeviceAssignment> GetDefaultDeviceAssignment(int r,int p)const override{
++    if(r!=1||p!=1)return Unsupported("single-device-assignment");xp::DeviceAssignment a(1,1);a(0,0)=0;return a;
++  }
++  absl::StatusOr<xp::Layout> GetDefaultLayout(xp::PrimitiveType t,absl::Span<const int64_t>d)override{
++    auto s=HostSpec(t,d);if(!s.ok())return s.status();return LayoutOf(*s);
++  }
++  absl::StatusOr<std::unique_ptr<xp::PjRtBuffer>> BufferFromHostBuffer(const void*data,xp::PrimitiveType t,absl::Span<const int64_t>d,
++      std::optional<absl::Span<const int64_t>>strides,HostBufferSemantics semantics,
++      absl::AnyInvocable<void()&&>done,xp::PjRtMemorySpace*m,const xp::Layout*layout)override{
++    auto s=HostSpec(t,d);if(!s.ok())return s.status();
++    if(!data||m!=&mem_||!DenseStrides(*s,strides)||(layout&&!(*layout==LayoutOf(*s)))||
++       (semantics!=HostBufferSemantics::kImmutableOnlyDuringCall&&semantics!=HostBufferSemantics::kImmutableUntilTransferCompletes&&semantics!=HostBufferSemantics::kImmutableZeroCopy))
++      return Unsupported("host-buffer-scope");
++    if(budget_->count>=kClientBuffers||s->bytes>kClientBufferBytes-budget_->bytes)return absl::ResourceExhaustedError("host-buffer-budget");
++    HostTensor x{*s,std::vector<uint8_t>(s->bytes)};std::memcpy(x.bytes.data(),data,x.bytes.size());
++    auto v=Own(budget_,std::move(x));if(!v.ok())return v.status();auto out=std::unique_ptr<xp::PjRtBuffer>(new Buffer(this,&device_,&mem_,std::move(*v)));
++    if(semantics==HostBufferSemantics::kImmutableZeroCopy){auto*buf=static_cast<Buffer*>(out.get());buf->RetainHostCallback(std::move(done));}
++    else if(done)std::move(done)();return out;
++  }
++  absl::StatusOr<std::unique_ptr<xp::PjRtBuffer>> BufferFromHostLiteral(const xp::LiteralSlice& l,xp::PjRtMemorySpace*m)override{
++    auto s=HostSpec(l.shape().element_type(),l.shape().dimensions());
++    if(!s.ok())return s.status();
++    if(!xp::ShapeUtil::Equal(l.shape(),ShapeOf(*s))||l.size_bytes()!=int64_t(s->bytes))
++      return Unsupported("literal-layout");
++    return BufferFromHostBuffer(l.untyped_data(),l.shape().element_type(),l.shape().dimensions(),std::nullopt,
++        HostBufferSemantics::kImmutableOnlyDuringCall,nullptr,m,nullptr);
++  }
++  absl::StatusOr<std::unique_ptr<xp::PjRtLoadedExecutable>> CompileAndLoad(mlir::ModuleOp module,xp::CompileOptions o)override{
++    auto&b=o.executable_build_options;
++    if(o.parameter_is_tupled_arguments||o.multi_slice_config||o.target_config||!o.env_option_overrides.empty()||
++       b.num_replicas()!=1||b.num_partitions()!=1||b.use_auto_spmd_partitioning()||b.device_ordinal()>0||
++       b.alias_passthrough_params()||b.run_backend_only()||b.device_allocator()!=nullptr||b.has_comp_envs()||!ExactStockDebugDefaults(b)||
++       !b.auto_spmd_partitioning_mesh_shape().empty()||!b.auto_spmd_partitioning_mesh_ids().empty()||
++       b.any_allow_spmd_sharding_propagation_to_parameters()||b.any_allow_spmd_sharding_propagation_to_output()||
++       b.use_shardy_partitioner()||!b.fdo_profile().empty()||
++       (o.profile_version!=0&&o.profile_version!=-1)||o.matrix_unit_operand_precision!=xp::PrecisionConfig::DEFAULT||
++       (o.compile_portable_executable&&b.has_device_assignment()))
++      return Unsupported("compile-scope");
++    if(b.has_device_assignment()){const auto&a=b.device_assignment();if(a.replica_count()!=1||a.computation_count()!=1||a(0,0)!=0)return Unsupported("compile-assignment");}
++    if(budget_->program_count>=64||budget_->program_bytes>16*1024*1024-kMaxText)return absl::ResourceExhaustedError("program-budget");
++    auto p=Program::Compile(module);if(!p.ok())return p.status();
++    if(o.argument_layouts){if(o.argument_layouts->size()!=p->signature().inputs.size())return Unsupported("argument-layout-count");
++      for(size_t i=0;i<o.argument_layouts->size();++i)if(!xp::ShapeUtil::Equal((*o.argument_layouts)[i],ShapeOf(p->signature().inputs[i])))return Unsupported("argument-layout");}
++    if(b.result_layout()){std::vector<xp::Shape>sh;for(const auto&s:p->signature().outputs)sh.push_back(ShapeOf(s));
++      auto expected=sh.size()==1?sh[0]:xp::ShapeUtil::MakeTupleShape(sh);if(!xp::ShapeUtil::Equal(*b.result_layout(),expected))return Unsupported("result-layout");}
++    BoundedText serialized;module.print(serialized);serialized.flush();if(serialized.overflow)return Unsupported("fingerprint-source-bound");
++    auto fp=absl::StrCat(kPlatform,":",tsl::Fingerprint64(serialized.text));
++    return std::unique_ptr<xp::PjRtLoadedExecutable>(new Executable(this,&device_,&mem_,budget_,std::move(*p),std::move(o),std::move(fp)));
++  }
++ private:Memory mem_;Device device_;Topology topology_;std::array<xp::PjRtDevice*,1>devices_;std::array<xp::PjRtMemorySpace*,1>memories_;std::shared_ptr<Budget>budget_;
++};
++static PJRT_Error* Error(absl::Status s){return new PJRT_Error{std::move(s)};}
++// REQUIRED static-p1 caller-side source correction: stock WrapClientAroundCApi
++// must value-initialize PJRT_Client_Create_Args{} before the null-KV path.
++static PJRT_Error* Create(PJRT_Client_Create_Args*a){
++  if(!a||a->struct_size<PJRT_Client_Create_Args_STRUCT_SIZE)return Error(Invalid("client-args"));
++  if(a->num_options||a->kv_get_callback||a->kv_put_callback||a->kv_try_get_callback)
++    return Error(Unsupported("create-options-or-distributed"));
++  a->client=pjrt::CreateWrapperClient(std::make_unique<Client>());return nullptr;
++}
++static PJRT_Error* NoFfiContext(PJRT_ExecuteContext_Create_Args*){return Error(Unsupported("ffi-context"));}
++static PJRT_Error* CreateTopology(PJRT_TopologyDescription_Create_Args*a){
++  if(!a||a->struct_size<PJRT_TopologyDescription_Create_Args_STRUCT_SIZE)return Error(Invalid("topology-args"));
++  if(a->num_options||a->topology_name_size)return Error(Unsupported("separate-topology-options"));
++  a->topology=pjrt::CreateWrapperDeviceTopology(std::make_unique<Topology>());return nullptr;
++}
++extern "C" const PJRT_Api* GetLxStableHloP1PjrtApi(){
++  static PJRT_Layouts_Extension layouts=pjrt::CreateLayoutsExtension();
++  static const PJRT_Api api=pjrt::CreatePjrtApi(Create,NoFfiContext,CreateTopology,
++      pjrt::PJRT_Plugin_Initialize_NoOp,reinterpret_cast<PJRT_Extension_Base*>(&layouts));
++  return &api;
++}
++} // namespace lx_p1_interpreter
+diff --git a/xla/pjrt/plugin/lx_static_reference/same67-p1-cp315-capsule.c b/xla/pjrt/plugin/lx_static_reference/same67-p1-cp315-capsule.c
+new file mode 100644
+--- /dev/null
++++ b/xla/pjrt/plugin/lx_static_reference/same67-p1-cp315-capsule.c
+@@ -0,0 +1,43 @@
++/* Source-only CP315.2 wasm32-WASIp1 static adapter to genuine XLA 0.67
++   CreatePjrtApi implementation. No dynamic loader, fake table or IREE. */
++#if !defined(LX_STATIC_WASIP1_REFERENCE_INTERPRETER) || !defined(__wasip1__) || !defined(__wasi__) || !defined(__wasm32__)
++#error "Requires selected static p1 reference target"
++#endif
++#include <Python.h>
++#include "xla/pjrt/plugin/lx_static_reference/same67-p1-cp315-startup.h"
++#include "xla/pjrt/c/pjrt_c_api.h"
++#if PY_MAJOR_VERSION != 3 || PY_MINOR_VERSION != 15 || PY_MICRO_VERSION != 2
++#error "Requires CPython 3.15.2 target"
++#endif
++extern const PJRT_Api* GetLxStableHloP1PjrtApi(void);
++static PyObject* c_api(PyObject* self, PyObject* ignored) {
++  (void)self;(void)ignored;
++  const PJRT_Api* a=GetLxStableHloP1PjrtApi();
++  if (!a || a->struct_size<PJRT_Api_STRUCT_SIZE ||
++      a->pjrt_api_version.major_version!=0 || a->pjrt_api_version.minor_version!=67 ||
++      !a->PJRT_Plugin_Initialize || !a->PJRT_Plugin_Attributes ||
++      !a->PJRT_Client_Create || !a->PJRT_Client_Destroy ||
++      !a->PJRT_Client_Compile || !a->PJRT_Client_BufferFromHostBuffer ||
++      !a->PJRT_LoadedExecutable_Execute || !a->PJRT_LoadedExecutable_Destroy ||
++      !a->PJRT_Buffer_Destroy || !a->PJRT_Buffer_ToHostBuffer ||
++      !a->PJRT_Event_Await || !a->PJRT_Event_Destroy || !a->PJRT_Event_OnReady ||
++      !a->PJRT_Error_GetCode || !a->PJRT_Error_Message || !a->PJRT_Error_Destroy) {
++    PyErr_SetString(PyExc_RuntimeError,"actual static same67 PJRT API unavailable");
++    return NULL;
++  }
++  return PyCapsule_New((void*)a,"pjrt_c_api",NULL);
++}
++static PyMethodDef methods[]={{"c_api",c_api,METH_NOARGS,"Return actual statically linked PJRT API."},{NULL,NULL,0,NULL}};
++static struct PyModuleDef module={PyModuleDef_HEAD_INIT,"jaxlib._lx_static_pjrt",NULL,-1,methods};
++PyMODINIT_FUNC PyInit__lx_static_pjrt(void){return PyModule_Create(&module);}
++
++/* Concrete selected CP315 startup hook. Must be called once by the actual
++   owner bootstrap before any Python initialization; failure prevents startup.
++   Merely linking the library is not proof that this hook was called. */
++int LxRegisterStaticP1PjrtBeforePythonInitialize(void) {
++  static int attempted = 0;
++  if (attempted || Py_IsInitialized()) return -1;
++  attempted = 1;
++  return PyImport_AppendInittab("jaxlib._lx_static_pjrt",
++                                PyInit__lx_static_pjrt);
++}
+diff --git a/xla/pjrt/plugin/lx_static_reference/same67-p1-cp315-startup.h b/xla/pjrt/plugin/lx_static_reference/same67-p1-cp315-startup.h
+new file mode 100644
+--- /dev/null
++++ b/xla/pjrt/plugin/lx_static_reference/same67-p1-cp315-startup.h
+@@ -0,0 +1,17 @@
++#ifndef XLA_PJRT_PLUGIN_LX_STATIC_REFERENCE_CP315_STARTUP_H_
++#define XLA_PJRT_PLUGIN_LX_STATIC_REFERENCE_CP315_STARTUP_H_
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++/* Call exactly once in cold startup before any Python initialization.
++   A negative result must prevent startup. The owner entrypoint must really
++   call this linked function; the declaration alone supplies no built-in. */
++int LxRegisterStaticP1PjrtBeforePythonInitialize(void);
++
++#ifdef __cplusplus
++}
++#endif
++
++#endif
+diff --git a/third_party/stablehlo/workspace.bzl b/third_party/stablehlo/workspace.bzl
+--- a/third_party/stablehlo/workspace.bzl
++++ b/third_party/stablehlo/workspace.bzl
+@@ -15,5 +15,6 @@
+         urls = tf_mirror_urls("https://github.com/openxla/stablehlo/archive/{commit}.zip".format(commit = STABLEHLO_COMMIT)),
+         patch_file = [
+             "//third_party/stablehlo:temporary.patch",  # Autogenerated, don't remove.
++            "//third_party/stablehlo:lx_static_wasip1_reference.patch",
+         ],
+     )
+diff --git a/third_party/stablehlo/lx_static_wasip1_reference.patch b/third_party/stablehlo/lx_static_wasip1_reference.patch
+new file mode 100644
+--- /dev/null
++++ b/third_party/stablehlo/lx_static_wasip1_reference.patch
+@@ -0,0 +1,585 @@
++diff --git a/BUILD.bazel b/BUILD.bazel
++--- a/BUILD.bazel
+++++ b/BUILD.bazel
++@@ -568,35 +568,59 @@
++     ],
++ )
++ 
+++config_setting(
+++    name = "lx_static_wasip1_reference",
+++    define_values = {"lx_static_wasip1_reference": "true"},
+++)
+++
++ cc_library(
++     name = "reference_api",
++-    srcs = [
++-        "stablehlo/reference/Api.cpp",
++-    ],
+++    srcs = select({
+++        ":lx_static_wasip1_reference": ["stablehlo/reference/SingleDeviceApi.cpp"],
+++        "//conditions:default": ["stablehlo/reference/Api.cpp"],
+++    }),
++     hdrs = [
++         "stablehlo/reference/Api.h",
++     ],
++     strip_include_prefix = ".",
++-    deps = [
++-        ":interpreter_ops",
++-        ":reference_configuration",
++-        ":reference_errors",
++-        ":reference_numpy",
++-        ":reference_ops",
++-        ":reference_process",
++-        ":reference_scope",
++-        ":reference_tensor",
++-        ":reference_value",
++-        ":register",
++-        ":stablehlo_passes",
++-        "@llvm-project//llvm:Support",
++-        "@llvm-project//mlir:FuncDialect",
++-        "@llvm-project//mlir:IR",
++-        "@llvm-project//mlir:Parser",
++-        "@llvm-project//mlir:Pass",
++-        "@llvm-project//mlir:QuantOps",
++-        "@llvm-project//mlir:Support",
++-    ],
+++    deps = select({
+++        ":lx_static_wasip1_reference": [
+++            ":reference_axes",
+++            ":reference_configuration",
+++            ":reference_element",
+++            ":reference_index",
+++            ":reference_scope",
+++            ":reference_tensor",
+++            ":reference_value",
+++            ":register",
+++            ":stablehlo_ops",
+++            "@llvm-project//llvm:Support",
+++            "@llvm-project//mlir:FuncDialect",
+++            "@llvm-project//mlir:IR",
+++            "@llvm-project//mlir:Parser",
+++            "@llvm-project//mlir:Support",
+++        ],
+++        "//conditions:default": [
+++            ":interpreter_ops",
+++            ":reference_configuration",
+++            ":reference_errors",
+++            ":reference_numpy",
+++            ":reference_ops",
+++            ":reference_process",
+++            ":reference_scope",
+++            ":reference_tensor",
+++            ":reference_value",
+++            ":register",
+++            ":stablehlo_passes",
+++            "@llvm-project//llvm:Support",
+++            "@llvm-project//mlir:FuncDialect",
+++            "@llvm-project//mlir:IR",
+++            "@llvm-project//mlir:Parser",
+++            "@llvm-project//mlir:Pass",
+++            "@llvm-project//mlir:QuantOps",
+++            "@llvm-project//mlir:Support",
+++        ],
+++    }),
++ )
++ 
++ cc_library(
++@@ -624,14 +648,30 @@
++         "stablehlo/reference/Configuration.h",
++     ],
++     strip_include_prefix = ".",
++-    deps = [
++-        ":reference_errors",
++-        ":reference_process",
++-        ":reference_scope",
++-        "@llvm-project//llvm:Support",
++-        "@llvm-project//mlir:IR",
++-        "@llvm-project//mlir:Support",
++-    ],
+++    defines = select({
+++        ":lx_static_wasip1_reference": [
+++            "LX_STATIC_WASIP1_REFERENCE_INTERPRETER",
+++            "LX_STABLEHLO_SINGLE_DEVICE_REFERENCE_SELECTED",
+++        ],
+++        "//conditions:default": [],
+++    }),
+++    deps = select({
+++        ":lx_static_wasip1_reference": [
+++            ":reference_errors",
+++            ":reference_scope",
+++            "@llvm-project//llvm:Support",
+++            "@llvm-project//mlir:IR",
+++            "@llvm-project//mlir:Support",
+++        ],
+++        "//conditions:default": [
+++            ":reference_errors",
+++            ":reference_process",
+++            ":reference_scope",
+++            "@llvm-project//llvm:Support",
+++            "@llvm-project//mlir:IR",
+++            "@llvm-project//mlir:Support",
+++        ],
+++    }),
++ )
++ 
++ cc_library(
++diff --git a/stablehlo/reference/Configuration.h b/stablehlo/reference/Configuration.h
++--- a/stablehlo/reference/Configuration.h
+++++ b/stablehlo/reference/Configuration.h
++@@ -17,11 +17,25 @@
++ #define STABLEHLO_REFERENCE_CONFIGURATION_H
++ 
++ #include "llvm/Support/Error.h"
+++#if defined(LX_STATIC_WASIP1_REFERENCE_INTERPRETER) && !defined(LX_STABLEHLO_SINGLE_DEVICE_REFERENCE_SELECTED)
+++#error "Select StableHLO's real single-device reference target with the global feature"
+++#endif
+++#if defined(LX_STABLEHLO_SINGLE_DEVICE_REFERENCE_SELECTED)
+++#if !defined(LX_STATIC_WASIP1_REFERENCE_INTERPRETER) || !defined(__wasm32__) || !defined(__wasi__) || !defined(__wasip1__)
+++#error "The selected single-device reference target requires actual WASIp1"
+++#endif
+++#include <memory>
+++#include <string>
+++#else
++ #include "stablehlo/reference/Process.h"
+++#endif
++ #include "stablehlo/reference/Scope.h"
++ 
++ namespace mlir {
++ namespace stablehlo {
+++#if defined(LX_STABLEHLO_SINGLE_DEVICE_REFERENCE_SELECTED)
+++class Process;
+++#endif
++ 
++ /// Base interpreter fallback callback functor to run when no registered kernels
++ /// are found for a given StableHLO operation. See InterpreterApi for default
++diff --git a/stablehlo/reference/Configuration.cpp b/stablehlo/reference/Configuration.cpp
++--- a/stablehlo/reference/Configuration.cpp
+++++ b/stablehlo/reference/Configuration.cpp
++@@ -19,7 +19,9 @@
++ #include "mlir/IR/Operation.h"
++ #include "mlir/Support/DebugStringHelper.h"
++ #include "stablehlo/reference/Errors.h"
+++#if !defined(LX_STABLEHLO_SINGLE_DEVICE_REFERENCE_SELECTED)
++ #include "stablehlo/reference/Process.h"
+++#endif
++ #include "stablehlo/reference/Scope.h"
++ 
++ namespace mlir {
++diff --git a/stablehlo/reference/SingleDeviceApi.cpp b/stablehlo/reference/SingleDeviceApi.cpp
++new file mode 100644
++--- /dev/null
+++++ b/stablehlo/reference/SingleDeviceApi.cpp
++@@ -0,0 +1,413 @@
+++/* Copyright 2023 The StableHLO Authors.
+++
+++Licensed under the Apache License, Version 2.0 (the "License");
+++you may not use this file except in compliance with the License.
+++You may obtain a copy of the License at
+++
+++    http://www.apache.org/licenses/LICENSE-2.0
+++
+++Unless required by applicable law or agreed to in writing, software
+++distributed under the License is distributed on an "AS IS" BASIS,
+++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+++See the License for the specific language governing permissions and
+++limitations under the License.
+++==============================================================================*/
+++
+++// Optional single-device WASIp1 slice. Operation kernels and selected dispatch
+++// statements below are copied unchanged from this exact revision's Ops.cpp.
+++// Only the bounded, verified static tensor operation family is admitted here.
+++// No interpreter fallback, communication, process grid, or thread is invoked.
+++#if !defined(LX_STABLEHLO_SINGLE_DEVICE_REFERENCE_SELECTED) || !defined(LX_STATIC_WASIP1_REFERENCE_INTERPRETER) || !defined(__wasm32__) || !defined(__wasi__) || !defined(__wasip1__)
+++#error "SingleDeviceApi requires the explicitly selected actual WASIp1 target"
+++#endif
+++
+++#include "stablehlo/reference/Api.h"
+++
+++#include <cstddef>
+++#include <cstdint>
+++#include <string>
+++#include <utility>
+++
+++#include "llvm/ADT/SmallVector.h"
+++#include "llvm/ADT/SmallVectorExtras.h"
+++#include "llvm/Support/Casting.h"
+++#include "llvm/Support/MemoryBuffer.h"
+++#include "llvm/Support/SourceMgr.h"
+++#include "mlir/Dialect/Func/IR/FuncOps.h"
+++#include "mlir/IR/BuiltinAttributes.h"
+++#include "mlir/IR/BuiltinOps.h"
+++#include "mlir/IR/BuiltinTypes.h"
+++#include "mlir/IR/Diagnostics.h"
+++#include "mlir/IR/DialectRegistry.h"
+++#include "mlir/IR/MLIRContext.h"
+++#include "mlir/IR/Operation.h"
+++#include "mlir/IR/Verifier.h"
+++#include "mlir/Parser/Parser.h"
+++#include "mlir/Support/LLVM.h"
+++#include "mlir/Support/LogicalResult.h"
+++#include "stablehlo/dialect/Register.h"
+++#include "stablehlo/dialect/StablehloOps.h"
+++#include "stablehlo/reference/Axes.h"
+++#include "stablehlo/reference/Configuration.h"
+++#include "stablehlo/reference/Element.h"
+++#include "stablehlo/reference/Index.h"
+++#include "stablehlo/reference/Scope.h"
+++#include "stablehlo/reference/Tensor.h"
+++#include "stablehlo/reference/Value.h"
+++
+++namespace mlir {
+++namespace stablehlo {
+++namespace {
+++
+++constexpr size_t kMaxText = 256 * 1024;
+++constexpr size_t kMaxRank = 4;
+++constexpr size_t kMaxElements = 4096;
+++constexpr size_t kMaxArgs = 8;
+++constexpr size_t kMaxResults = 8;
+++constexpr size_t kMaxOps = 128;
+++constexpr size_t kMaxLogicalTensorBytes = 4 * 1024 * 1024;
+++
+++static bool BoundedType(Type type, size_t* charge = nullptr) {
+++  auto t = dyn_cast<RankedTensorType>(type);
+++  if (!t || !t.hasStaticShape() || t.getRank() > kMaxRank || t.getEncoding())
+++    return false;
+++  size_t width = t.getElementType().isF32() ? 4 :
+++                 t.getElementType().isF64() ? 8 : 0;
+++  if (!width) return false;
+++  size_t count = 1;
+++  for (int64_t dim : t.getShape()) {
+++    if (dim <= 0 || static_cast<uint64_t>(dim) > kMaxElements ||
+++        count > kMaxElements / static_cast<size_t>(dim))
+++      return false;
+++    count *= static_cast<size_t>(dim);
+++  }
+++  if (charge) {
+++    size_t bytes = count * width;
+++    if (bytes > kMaxLogicalTensorBytes - *charge) return false;
+++    *charge += bytes;
+++  }
+++  return true;
+++}
+++
+++static bool One(mlir::Attribute a) {
+++  auto x = mlir::dyn_cast<mlir::IntegerAttr>(a);
+++  return x && x.getValue().isOne();
+++}
+++static bool BoundedString(mlir::Attribute a, size_t cap = 256) {
+++  auto x = mlir::dyn_cast<mlir::StringAttr>(a);
+++  return x && x.getValue().size() <= cap;
+++}
+++static bool ModuleAttributes(mlir::ModuleOp m) {
+++  for (mlir::NamedAttribute a : m->getAttrs()) {
+++    auto n = a.getName().getValue();
+++    if (n == "sym_name" && BoundedString(a.getValue())) continue;
+++    if ((n == "mhlo.num_replicas" || n == "mhlo.num_partitions") &&
+++        One(a.getValue())) continue;
+++    if (n == "jax.uses_shape_polymorphism") {
+++      auto x = mlir::dyn_cast<mlir::BoolAttr>(a.getValue());
+++      if (x && !x.getValue()) continue;
+++    }
+++    return false;
+++  }
+++  return true;
+++}
+++static bool ArgResultAttrs(mlir::Attribute a, size_t expected, bool is_result) {
+++  auto list = mlir::dyn_cast<mlir::ArrayAttr>(a);
+++  if (!list || list.size() != expected) return false;
+++  for (auto raw : list) {
+++    auto dict = mlir::dyn_cast<mlir::DictionaryAttr>(raw);
+++    if (!dict || dict.size() > 2) return false;
+++    for (mlir::NamedAttribute v : dict) {
+++      auto name = v.getName().getValue();
+++      if (is_result && name == "jax.result_info" && BoundedString(v.getValue()))
+++        continue;
+++      if (!is_result && name == "mhlo.is_same_data_across_replicas") {
+++        auto b = mlir::dyn_cast<mlir::BoolAttr>(v.getValue());
+++        if (b && b.getValue()) continue; // exactly one replica.
+++      }
+++      return false; // donation, alias, sharding, custom layout, token, etc.
+++    }
+++  }
+++  return true;
+++}
+++
+++static bool FunctionAttributes(mlir::func::FuncOp f) {
+++  auto ft = f.getFunctionType();
+++  for (mlir::NamedAttribute a : f->getAttrs()) {
+++    auto n = a.getName().getValue();
+++    if (n == "sym_name" && BoundedString(a.getValue())) continue;
+++    if (n == "function_type" && mlir::isa<mlir::TypeAttr>(a.getValue())) continue;
+++    if (n == "sym_visibility") {
+++      auto x = mlir::dyn_cast<mlir::StringAttr>(a.getValue());
+++      if (x && x.getValue() == "public") continue;
+++    }
+++    if (n == "arg_attrs" && ArgResultAttrs(a.getValue(), ft.getNumInputs(), false)) continue;
+++    if (n == "res_attrs" && ArgResultAttrs(a.getValue(), ft.getNumResults(), true)) continue;
+++    return false;
+++  }
+++  return true;
+++}
+++
+++static bool SupportedOperation(mlir::Operation& op) {
+++  // These are ordinary stock interpreter op classes, not expressions from
+++  // any particular fixture. MLIR verify validates each op's type/shape rules.
+++  auto n = op.getName().getStringRef();
+++  if (n == "func.return") return op.getNumResults() == 0 && op.getAttrs().empty();
+++  if (n == "stablehlo.constant") {
+++    if (op.getNumOperands() || op.getNumResults() != 1 || op.getAttrs().size() != 1)
+++      return false;
+++    auto a = op.getAttrOfType<mlir::DenseElementsAttr>("value");
+++    return a && a.getType() == op.getResult(0).getType();
+++  }
+++  if (n == "stablehlo.broadcast_in_dim") {
+++    return op.getNumOperands() == 1 && op.getNumResults() == 1 &&
+++           op.getAttrs().size() == 1 && bool(op.getAttr("broadcast_dimensions"));
+++  }
+++  if (n == "stablehlo.add" || n == "stablehlo.multiply" ||
+++      n == "stablehlo.subtract")
+++    return op.getNumOperands() == 2 && op.getNumResults() == 1 &&
+++           op.getAttrs().empty();
+++  if (n == "stablehlo.negate" || n == "stablehlo.convert" ||
+++      n == "stablehlo.reshape")
+++    return op.getNumOperands() == 1 && op.getNumResults() == 1 &&
+++           op.getAttrs().empty();
+++  return false;
+++}
+++
+++static FailureOr<func::FuncOp> CheckedMain(
+++    ModuleOp module, const InterpreterConfiguration &config) {
+++  if (!module || module.getContext()->isMultithreadingEnabled() ||
+++      config.mainFunction != "main" || !config.probeInstrumentationDir.empty() ||
+++      !ModuleAttributes(module))
+++    return failure();
+++
+++  func::FuncOp main;
+++  for (Operation& op : module.getBody()->getOperations()) {
+++    if (main) return failure();
+++    main = dyn_cast<func::FuncOp>(&op);
+++    if (!main) return failure();
+++  }
+++  if (!main || !main.getBody().hasOneBlock()) return failure();
+++  auto name = main->getAttrOfType<StringAttr>("sym_name");
+++  auto type = main->getAttrOfType<TypeAttr>("function_type");
+++  if (!name || name.getValue() != "main" || !type ||
+++      !isa<FunctionType>(type.getValue()) || !FunctionAttributes(main))
+++    return failure();
+++  auto ft = main.getFunctionType();
+++  if (ft.getNumInputs() > kMaxArgs || !ft.getNumResults() ||
+++      ft.getNumResults() > kMaxResults)
+++    return failure();
+++  size_t charge = 0;
+++  for (auto t : ft.getInputs())
+++    if (!BoundedType(t, &charge)) return failure();
+++  for (auto t : ft.getResults())
+++    if (!BoundedType(t, &charge)) return failure();
+++
+++  Block& body = main.getBody().front();
+++  size_t count = 0;
+++  for (Operation& op : body) {
+++    if (++count > kMaxOps || op.getNumRegions() || op.getNumSuccessors() ||
+++        !SupportedOperation(op))
+++      return failure();
+++    for (Value v : op.getResults())
+++      if (!BoundedType(v.getType(), &charge)) return failure();
+++    for (Value v : op.getOperands())
+++      if (!BoundedType(v.getType())) return failure();
+++  }
+++  if (!count || !isa<func::ReturnOp>(&body.back()) ||
+++      body.getNumArguments() != ft.getNumInputs())
+++    return failure();
+++  // The verifier only receives the already-bounded operation family and
+++  // checks the exact stock type, shape, dominance and terminator invariants.
+++  if (failed(verify(module.getOperation()))) return failure();
+++  return main;
+++}
+++
+++// Begin exact copied stock tensor kernels.
+++Tensor addOp(const Tensor &lhs, const Tensor &rhs, ShapedType resultType) {
+++  Tensor result(resultType);
+++  for (auto it = result.index_begin(); it != result.index_end(); ++it)
+++    result.set(*it, lhs.get(*it) + rhs.get(*it));
+++  return result;
+++}
+++
+++Tensor broadcastInDimOp(const Tensor &operand, const Axes &broadcastDimensions,
+++                        ShapedType resultType) {
+++  Tensor result(resultType);
+++  for (auto resultIt = result.index_begin(); resultIt != result.index_end();
+++       ++resultIt) {
+++    auto resultIndex = *resultIt;
+++    Index operandIndex(operand.getRank(), 0);
+++    for (auto d = 0; d < operand.getRank(); ++d) {
+++      if (operand.getShape()[d] == 1) continue;
+++      operandIndex[d] = resultIndex[broadcastDimensions[d]];
+++    }
+++    result.set(resultIndex, operand.get(operandIndex));
+++  }
+++  return result;
+++}
+++
+++Tensor constantOp(ElementsAttr value) {
+++  return makeTensor(cast<DenseElementsAttr>(value));
+++}
+++
+++Tensor convertOp(const Tensor &operand, ShapedType resultType) {
+++  Tensor result(resultType);
+++  for (auto it = result.index_begin(); it != result.index_end(); ++it)
+++    result.set(*it, convert(result.getElementType(), operand.get(*it)));
+++  return result;
+++}
+++
+++Tensor multiplyOp(const Tensor &lhs, const Tensor &rhs, ShapedType resultType) {
+++  Tensor result(resultType);
+++  for (auto it = result.index_begin(); it != result.index_end(); ++it)
+++    result.set(*it, lhs.get(*it) * rhs.get(*it));
+++  return result;
+++}
+++
+++Tensor negOp(const Tensor &operand, ShapedType resultType) {
+++  Tensor result(resultType);
+++  for (auto it = result.index_begin(); it != result.index_end(); ++it)
+++    result.set(*it, -operand.get(*it));
+++  return result;
+++}
+++
+++Tensor reshapeOp(const Tensor &operand, ShapedType resultType) {
+++  Tensor result(resultType);
+++  for (auto resultIt = result.index_begin(), operandIt = operand.index_begin();
+++       resultIt != result.index_end(); ++resultIt, ++operandIt) {
+++    auto resultIndex = *resultIt;
+++    auto operandIndex = *operandIt;
+++    result.set(resultIndex, operand.get(operandIndex));
+++  }
+++  return result;
+++}
+++
+++Tensor subtractOp(const Tensor &lhs, const Tensor &rhs, ShapedType resultType) {
+++  Tensor result(resultType);
+++  for (auto it = result.index_begin(); it != result.index_end(); ++it)
+++    result.set(*it, lhs.get(*it) - rhs.get(*it));
+++  return result;
+++}
+++// End exact copied stock tensor kernels.
+++
+++static FailureOr<SmallVector<InterpreterValue>> EvalChecked(
+++    func::FuncOp main, ArrayRef<InterpreterValue> inputs) {
+++  auto ft = main.getFunctionType();
+++  if (inputs.size() != ft.getNumInputs()) return failure();
+++  for (size_t i = 0; i < inputs.size(); ++i) {
+++    if (!inputs[i].isTensor()) return failure();
+++    auto tensor = inputs[i].getTensor();
+++    if (!tensor || tensor.getType() != ft.getInput(i)) return failure();
+++  }
+++  Scope scope(nullptr);
+++  Block& body = main.getBody().front();
+++  scope.add(body.getArguments(), inputs);
+++  // Exact stock dispatch statements for the selected operation family.
+++  for (Operation& operation : body) {
+++    if (auto op = dyn_cast<AddOp>(operation)) {
+++      auto lhs = scope.findTensor(op.getLhs());
+++      auto rhs = scope.findTensor(op.getRhs());
+++      auto result = addOp(lhs, rhs, op.getType());
+++      scope.add(op.getResult(), result);
+++    } else if (auto op = dyn_cast<BroadcastInDimOp>(operation)) {
+++      auto operand = scope.findTensor(op.getOperand());
+++      auto broadcastDimensions = Axes(op.getBroadcastDimensions());
+++      auto result =
+++          broadcastInDimOp(operand, broadcastDimensions, op.getType());
+++      scope.add(op.getResult(), result);
+++    } else if (auto op = dyn_cast<ConstantOp>(operation)) {
+++      auto result = constantOp(op.getValue());
+++      scope.add(op.getResult(), result);
+++    } else if (auto op = dyn_cast<ConvertOp>(operation)) {
+++      auto operand = scope.findTensor(op.getOperand());
+++      auto result = convertOp(operand, op.getType());
+++      scope.add(op.getResult(), result);
+++    } else if (auto op = dyn_cast<MulOp>(operation)) {
+++      auto lhs = scope.findTensor(op.getLhs());
+++      auto rhs = scope.findTensor(op.getRhs());
+++      auto result = multiplyOp(lhs, rhs, op.getType());
+++      scope.add(op.getResult(), result);
+++    } else if (auto op = dyn_cast<NegOp>(operation)) {
+++      auto operand = scope.findTensor(op.getOperand());
+++      auto result = negOp(operand, op.getType());
+++      scope.add(op.getResult(), result);
+++    } else if (auto op = dyn_cast<ReshapeOp>(operation)) {
+++      auto operand = scope.findTensor(op.getOperand());
+++      auto result = reshapeOp(operand, op.getType());
+++      scope.add(op.getResult(), result);
+++    } else if (auto op = dyn_cast<func::ReturnOp>(operation)) {
+++      return scope.find(op.getOperands());
+++    } else if (auto op = dyn_cast<SubtractOp>(operation)) {
+++      auto lhs = scope.findTensor(op.getLhs());
+++      auto rhs = scope.findTensor(op.getRhs());
+++      auto result = subtractOp(lhs, rhs, op.getType());
+++      scope.add(op.getResult(), result);
+++    } else {
+++      return failure();
+++    }
+++  }
+++  return failure();
+++}
+++
+++}  // namespace
+++
+++FailureOr<SmallVector<InterpreterValue>> evalModule(
+++    ModuleOp module, ArrayRef<InterpreterValue> inputs,
+++    const InterpreterConfiguration &config) {
+++  // Stock valid Tensor storage is a caller precondition for this overload.
+++  // The DenseElementsAttr overload below constructs real checked storage.
+++  auto main = CheckedMain(module, config);
+++  if (failed(main)) return failure();
+++  return EvalChecked(*main, inputs);
+++}
+++
+++FailureOr<SmallVector<DenseElementsAttr>> evalModule(
+++    ModuleOp module, ArrayRef<DenseElementsAttr> inputs,
+++    const InterpreterConfiguration &config) {
+++  auto main = CheckedMain(module, config);
+++  if (failed(main)) return failure();
+++  auto ft = main->getFunctionType();
+++  if (inputs.size() != ft.getNumInputs()) return failure();
+++  SmallVector<InterpreterValue> valueInputs;
+++  for (size_t i = 0; i < inputs.size(); ++i) {
+++    DenseElementsAttr attr = inputs[i];
+++    if (!attr || attr.getType() != ft.getInput(i) ||
+++        !BoundedType(attr.getType()))
+++      return failure();
+++    valueInputs.push_back(InterpreterValue(makeTensor(attr)));
+++  }
+++  auto values = EvalChecked(*main, valueInputs);
+++  if (failed(values)) return failure();
+++  SmallVector<DenseElementsAttr> results;
+++  for (auto val : *values) {
+++    if (!val.isTensor() || !val.getTensor()) return failure();
+++    results.push_back(makeDenseElementsAttr(val.getTensor()));
+++  }
+++  if (results.size() != ft.getNumResults()) return failure();
+++  for (size_t i = 0; i < results.size(); ++i)
+++    if (results[i].getType() != ft.getResult(i)) return failure();
+++  return results;
+++}
+++
+++FailureOr<OwningOpRef<ModuleOp>> parseStablehloModule(
+++    const std::string &mlir, MLIRContext &context) {
+++  if (mlir.empty() || mlir.size() > kMaxText ||
+++      context.isMultithreadingEnabled())
+++    return failure();
+++  llvm::SourceMgr source_mgr;
+++  source_mgr.AddNewSourceBuffer(llvm::MemoryBuffer::getMemBuffer(mlir),
+++                                llvm::SMLoc());
+++  mlir::DialectRegistry registry;
+++  mlir::stablehlo::registerAllDialects(registry);
+++  // Do NOT load the optional InterpreterDialect (run_parallel/probe/print).
+++  context.appendDialectRegistry(registry);
+++  mlir::OwningOpRef<mlir::ModuleOp> module(
+++      mlir::parseSourceFile<mlir::ModuleOp>(source_mgr, &context));
+++  if (!module)
+++    return emitError(UnknownLoc::get(&context), "unable to parse module");
+++  return module;
+++}
+++
+++}  // namespace stablehlo
+++}  // namespace mlir

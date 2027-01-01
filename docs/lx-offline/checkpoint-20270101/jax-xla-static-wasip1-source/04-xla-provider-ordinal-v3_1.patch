@@ -1,0 +1,12 @@
+diff --git a/xla/pjrt/plugin/lx_static_reference/same67-p1-client.cc b/xla/pjrt/plugin/lx_static_reference/same67-p1-client.cc
+--- a/xla/pjrt/plugin/lx_static_reference/same67-p1-client.cc
++++ b/xla/pjrt/plugin/lx_static_reference/same67-p1-client.cc
+@@ -292,7 +292,7 @@
+   absl::StatusOr<std::unique_ptr<xp::PjRtLoadedExecutable>> CompileAndLoad(mlir::ModuleOp module,xp::CompileOptions o)override{
+     auto&b=o.executable_build_options;
+     if(o.parameter_is_tupled_arguments||o.multi_slice_config||o.target_config||!o.env_option_overrides.empty()||
+-       b.num_replicas()!=1||b.num_partitions()!=1||b.use_auto_spmd_partitioning()||b.device_ordinal()>0||
++       b.num_replicas()!=1||b.num_partitions()!=1||b.use_auto_spmd_partitioning()||b.device_ordinal()<-1||b.device_ordinal()>0||
+        b.alias_passthrough_params()||b.run_backend_only()||b.device_allocator()!=nullptr||b.has_comp_envs()||!ExactStockDebugDefaults(b)||
+        !b.auto_spmd_partitioning_mesh_shape().empty()||!b.auto_spmd_partitioning_mesh_ids().empty()||
+        b.any_allow_spmd_sharding_propagation_to_parameters()||b.any_allow_spmd_sharding_propagation_to_output()||

@@ -1,0 +1,343 @@
+diff --git a/xla/pjrt/plugin/lx_static_reference/BUILD b/xla/pjrt/plugin/lx_static_reference/BUILD
+--- a/xla/pjrt/plugin/lx_static_reference/BUILD
++++ b/xla/pjrt/plugin/lx_static_reference/BUILD
+@@ -45,9 +45,9 @@
+     deps = [
+         ":client",
+         "//xla/pjrt/c:pjrt_c_api_hdrs",
+-        # The actual build must bind this to the exact target CP315.2 headers
+-        # and generated target pyconfig.h, not the host's Python headers.
+-        "@local_config_python//:python_headers",
++        # Exact generated CP315.2 target headers, from the separate selected
++        # repository. Never substitute the host code-generation Python.
++        "@lx_cp315_wasip1//:python_headers",
+     ],
+ )
+ 
+@@ -70,3 +70,44 @@
+         "@llvm-project//mlir:Support",
+     ],
+ )
++
++# This isolated real provider+CP315 smoke is explicitly not a JAX full import.
++config_setting(
++    name = "lx_static_wasip1_reference",
++    define_values = {"lx_static_wasip1_reference": "true"},
++)
++
++cc_binary(
++    name = "aggregate_smoke",
++    srcs = ["aggregate_smoke.cc"],
++    copts = ["-DLX_STATIC_WASIP1_REFERENCE_INTERPRETER"],
++    linkstatic = True,
++    target_compatible_with = select({
++        ":lx_static_wasip1_reference": [
++            "@platforms//cpu:wasm32",
++            "@platforms//os:wasi",
++        ],
++        "//conditions:default": ["@platforms//:incompatible"],
++    }),
++    visibility = ["//visibility:public"],
++    deps = [
++        ":client",
++        ":cp315_capsule",
++        ":native_wire_codec",
++        "@lx_cp315_wasip1//:python_headers",
++        "@lx_cp315_wasip1//:python_static",
++        "@com_google_absl//absl/status",
++        "@com_google_absl//absl/status:statusor",
++        "@com_google_absl//absl/types:span",
++        "@llvm-project//mlir:IR",
++        "@llvm-project//mlir:Support",
++        "@stablehlo//:reference_api",
++        "//xla:debug_options_flags",
++        "//xla:literal",
++        "//xla:shape_util",
++        "//xla/pjrt:pjrt_api",
++        "//xla/pjrt:pjrt_c_api_client",
++        "//xla/pjrt:pjrt_client",
++        "//xla/pjrt/c:pjrt_c_api_hdrs",
++    ],
++)
+diff --git a/xla/pjrt/plugin/lx_static_reference/aggregate_smoke.cc b/xla/pjrt/plugin/lx_static_reference/aggregate_smoke.cc
+new file mode 100644
+--- /dev/null
++++ b/xla/pjrt/plugin/lx_static_reference/aggregate_smoke.cc
+@@ -0,0 +1,277 @@
++/* LX source-only smallest genuine aggregate smoke.
++   Requires real selected same67 provider, exact CP315.2 WASIp1 static Python,
++   actual target headers and standard Wasm exception support. This is not
++   a full JAX import, a formal guest, or a substitute for the original base. */
++#if !defined(LX_STATIC_WASIP1_REFERENCE_INTERPRETER) || !defined(__wasm32__) || !defined(__wasi__) || !defined(__wasip1__) || !defined(__cpp_exceptions)
++#error "Real selected WASIp1 target with actual C++ exceptions required"
++#endif
++#include <Python.h>
++#if PY_MAJOR_VERSION != 3 || PY_MINOR_VERSION != 15 || PY_MICRO_VERSION != 2
++#error "Requires exact target CPython 3.15.2"
++#endif
++#include <array>
++#include <cstdint>
++#include <cstdio>
++#include <memory>
++#include <optional>
++#include <string>
++#include <utility>
++#include <vector>
++
++#include "absl/status/status.h"
++#include "absl/status/statusor.h"
++#include "absl/types/span.h"
++#include "mlir/IR/BuiltinOps.h"
++#include "mlir/IR/MLIRContext.h"
++#include "stablehlo/reference/Api.h"
++#include "xla/debug_options_flags.h"
++#include "xla/literal.h"
++#include "xla/pjrt/c/pjrt_c_api.h"
++#include "xla/pjrt/pjrt_api.h"
++#include "xla/pjrt/pjrt_c_api_client.h"
++#include "xla/pjrt/pjrt_client.h"
++#include "xla/pjrt/plugin/lx_static_reference/native-wire-codec.h"
++#include "xla/pjrt/plugin/lx_static_reference/same67-p1-cp315-startup.h"
++#include "xla/shape_util.h"
++
++extern "C" const PJRT_Api* GetLxStableHloP1PjrtApi();
++
++namespace {
++constexpr char kVectorProgram[] = R"MLIR(module @vector attributes {mhlo.num_replicas = 1 : i32, mhlo.num_partitions = 1 : i32} {
++  func.func public @main(%x: tensor<3xf32>, %y: tensor<3xf32>) -> tensor<3xf32> {
++    %m = stablehlo.multiply %x, %y : tensor<3xf32>
++    %r = stablehlo.add %m, %x : tensor<3xf32>
++    return %r : tensor<3xf32>
++  }
++})MLIR";
++constexpr char kMatrixProgram[] = R"MLIR(module @matrix attributes {mhlo.num_replicas = 1 : i32, mhlo.num_partitions = 1 : i32} {
++  func.func public @main(%x: tensor<2x2xf64>, %s: tensor<f64>) -> tensor<4xf64> {
++    %n = stablehlo.negate %x : tensor<2x2xf64>
++    %b = stablehlo.broadcast_in_dim %s, dims = [] : (tensor<f64>) -> tensor<2x2xf64>
++    %d = stablehlo.subtract %n, %b : tensor<2x2xf64>
++    %r = stablehlo.reshape %d : (tensor<2x2xf64>) -> tensor<4xf64>
++    return %r : tensor<4xf64>
++  }
++})MLIR";
++
++// This real throw/catch must also be present as standard EH in the measured
++// linked module and accepted by the actual runner. Never replace it by fake
++// exception-free code or infer runtime support from compiler success.
++[[gnu::noinline]] void ThrowProbe(int n) { throw n; }
++bool ExceptionProbe() {
++  volatile int n = 17;
++  try {
++    ThrowProbe(n);
++  } catch (const int& e) {
++    return e == 17;
++  }
++  return false;
++}
++
++int Hold(const char* fixed_code) {
++  std::printf("{\"stage\":\"aggregate-smoke\",\"status\":\"H\",\"code\":\"%s\"}\n",
++              fixed_code);
++  return 2;
++}
++
++bool UnicodeIs(PyObject* value, const char* wanted) {
++  return value && PyUnicode_Check(value) &&
++         PyUnicode_CompareWithASCIIString(value, wanted) == 0;
++}
++
++bool CheckRuntimePython() {
++  PyObject* version = PySys_GetObject("version_info");  // borrowed
++  PyObject* platform = PySys_GetObject("platform");    // borrowed
++  return version && PyTuple_Check(version) && PyTuple_Size(version) >= 3 &&
++         PyLong_Check(PyTuple_GetItem(version, 0)) &&
++         PyLong_Check(PyTuple_GetItem(version, 1)) &&
++         PyLong_Check(PyTuple_GetItem(version, 2)) &&
++         PyLong_AsLong(PyTuple_GetItem(version, 0)) == 3 &&
++         PyLong_AsLong(PyTuple_GetItem(version, 1)) == 15 &&
++         PyLong_AsLong(PyTuple_GetItem(version, 2)) == 2 &&
++         UnicodeIs(platform, "wasi");
++}
++
++const PJRT_Api* ImportRealCapsule() {
++  // The stage contains the exact public jaxlib init.py copied as __init__.py,
++  // its stock release-stamped version.py, and the actual Bazel-generated
++  // selected build marker. No fake Python package or user data is staged.
++  PyObject* pkg = PyImport_ImportModule("jaxlib");
++  if (!pkg) return nullptr;
++  PyObject* version = PyObject_GetAttrString(pkg, "__version__");
++  bool version_ok = UnicodeIs(version, "0.5.3");
++  Py_XDECREF(version);
++  Py_DECREF(pkg);
++  if (!version_ok) return nullptr;
++
++  PyObject* marker = PyImport_ImportModule("jaxlib._lx_static_build_feature");
++  if (!marker) return nullptr;
++  PyObject* selected = PyObject_GetAttrString(marker, "STATIC_P1_REFERENCE");
++  bool marker_ok = selected == Py_True;
++  Py_XDECREF(selected);
++  Py_DECREF(marker);
++  if (!marker_ok) return nullptr;
++
++  PyObject* module = PyImport_ImportModule("jaxlib._lx_static_pjrt");
++  if (!module) return nullptr;
++  PyObject* capsule = PyObject_CallMethod(module, "c_api", nullptr);
++  const PJRT_Api* actual = nullptr;
++  if (capsule != nullptr && PyCapsule_IsValid(capsule, "pjrt_c_api"))
++    actual = static_cast<const PJRT_Api*>(PyCapsule_GetPointer(capsule, "pjrt_c_api"));
++  Py_XDECREF(capsule);
++  Py_DECREF(module);
++  if (!actual || actual != GetLxStableHloP1PjrtApi() ||
++      actual->pjrt_api_version.major_version != 0 ||
++      actual->pjrt_api_version.minor_version != 67)
++    return nullptr;
++  return actual;
++}
++
++struct Input {
++  const void* data;
++  xla::PrimitiveType dtype;
++  std::vector<int64_t> dims;
++};
++
++template <typename T, size_t N>
++bool ExecuteOne(xla::PjRtClient& client, xla::PjRtLoadedExecutable& executable,
++                const std::vector<Input>& inputs,
++                const std::array<T,N>& expected, xla::PrimitiveType dtype) {
++  auto ds = client.addressable_devices();
++  if (ds.size() != 1) return false;
++  auto memory = ds.front()->default_memory_space();
++  if (!memory.ok() || *memory == nullptr) return false;
++  std::vector<std::unique_ptr<xla::PjRtBuffer>> buffers;
++  std::vector<std::vector<xla::PjRtBuffer*>> args(1);
++  for (const auto& input : inputs) {
++    auto buffer = client.BufferFromHostBuffer(
++        input.data, input.dtype, input.dims, std::nullopt,
++        xla::PjRtClient::HostBufferSemantics::kImmutableOnlyDuringCall,
++        nullptr, *memory, nullptr);
++    if (!buffer.ok() || !*buffer ||
++        !(*buffer)->GetReadyFuture().Await().ok())
++      return false;
++    buffers.push_back(std::move(*buffer));
++    args.front().push_back(buffers.back().get());
++  }
++  xla::ExecuteOptions execute_options;
++  execute_options.untuple_result = true;
++  execute_options.execution_mode = xla::ExecuteOptions::ExecutionMode::kSynchronous;
++  auto outputs = executable.Execute(args, execute_options);
++  if (!outputs.ok() || outputs->size() != 1 || outputs->front().size() != 1 ||
++      !outputs->front().front())
++    return false;
++  auto& output = outputs->front().front();
++  if (!output->GetReadyFuture().Await().ok()) return false;
++  auto actual = output->ToLiteralSync();
++  if (!actual.ok() || !*actual ||
++      !xla::ShapeUtil::Equal((*actual)->shape(),
++                            xla::ShapeUtil::MakeShape(dtype, {static_cast<int64_t>(N)})))
++    return false;
++  for (size_t i = 0; i < N; ++i)
++    if ((*actual)->template GetLinear<T>(i) != expected[i]) return false;
++  return true;
++}
++
++absl::StatusOr<std::unique_ptr<xla::PjRtLoadedExecutable>> CompileOne(
++    xla::PjRtClient& client, const std::string& source, int ordinal = 0) {
++  mlir::MLIRContext lower_context(mlir::MLIRContext::Threading::DISABLED);
++  auto module = mlir::stablehlo::parseStablehloModule(source, lower_context);
++  if (mlir::failed(module))
++    return absl::InvalidArgumentError("smoke real source parser");
++  auto bytes = lx_p1_interpreter::SerializeSelectedNativeMlir(**module);
++  if (!bytes.ok()) return bytes.status();
++  mlir::MLIRContext wire_context(mlir::MLIRContext::Threading::DISABLED);
++  auto parsed = lx_p1_interpreter::ParseSelectedNativeMlir(*bytes, wire_context);
++  if (!parsed.ok()) return parsed.status();
++  xla::CompileOptions options;
++  auto& build = options.executable_build_options;
++  build.set_num_replicas(1);
++  build.set_num_partitions(1);
++  build.set_device_ordinal(ordinal);
++  *build.mutable_debug_options() = xla::DefaultDebugOptionsIgnoringFlags();
++  options.profile_version = -1;
++  // This invokes the real pointer-equal C API client and native wire path;
++  // the actual ordinary JAX compiler/options capture remains a later test.
++  return client.CompileAndLoad(**parsed, options);
++}
++
++bool RunActualProvider(const PJRT_Api* api) {
++  if (!pjrt::SetPjrtApi("lx_stablehlo_p1", api).ok() ||
++      !pjrt::InitializePjrtPlugin("lx_stablehlo_p1").ok()) return false;
++  auto client = xla::GetCApiClient("lx_stablehlo_p1", {}, nullptr);
++  if (!client.ok() || !*client ||
++      (*client)->platform_name() != "lx_stablehlo_p1") return false;
++
++  // One real loaded executable per independent program. Each receives two
++  // changed dynamic inputs. Oracle values are only used after evaluation.
++  auto vector_exec = CompileOne(**client, kVectorProgram);
++  if (!vector_exec.ok() || !*vector_exec) return false;
++  const std::array<float,3> x1{2,-1,4},y1{3,2,0.5f},x2{0,5,-2},y2{-7,0,4};
++  if (!ExecuteOne(**client, **vector_exec,
++                  {{x1.data(),xla::F32,{3}},{y1.data(),xla::F32,{3}}},
++                  std::array<float,3>{8,-3,6},xla::F32) ||
++      !ExecuteOne(**client, **vector_exec,
++                  {{x2.data(),xla::F32,{3}},{y2.data(),xla::F32,{3}}},
++                  std::array<float,3>{0,5,-10},xla::F32)) return false;
++
++  auto matrix_exec = CompileOne(**client, kMatrixProgram);
++  if (!matrix_exec.ok() || !*matrix_exec) return false;
++  const std::array<double,4> m1{1,-2,3,0},m2{-4,8,2,-1};
++  const double s1=2,s2=-3;
++  if (!ExecuteOne(**client, **matrix_exec,
++                  {{m1.data(),xla::F64,{2,2}},{&s1,xla::F64,{}}},
++                  std::array<double,4>{-3,0,-5,-2},xla::F64) ||
++      !ExecuteOne(**client, **matrix_exec,
++                  {{m2.data(),xla::F64,{2,2}},{&s2,xla::F64,{}}},
++                  std::array<double,4>{7,-5,1,4},xla::F64)) return false;
++  // Real negative controls: direct provider ordinal outside -1/0 must fail;
++  // unsupported integer tensor must not reach the actual evaluator.
++  if (CompileOne(**client, kVectorProgram, -2).ok()) return false;
++  constexpr char kUnsupported[] = R"MLIR(module {
++    func.func public @main(%x: tensor<i32>) -> tensor<i32> {
++      return %x : tensor<i32>
++    }
++  })MLIR";
++  if (CompileOne(**client, kUnsupported).ok()) return false;
++  return true;
++}
++
++}  // namespace
++
++int main() {
++  if (!ExceptionProbe()) return Hold("standard-exception-runtime");
++  if (LxRegisterStaticP1PjrtBeforePythonInitialize() != 0)
++    return Hold("cold-builtin-registration");
++  PyConfig config;
++  PyConfig_InitIsolatedConfig(&config);
++  config.site_import = 0;
++  config.parse_argv = 0;
++  config.use_environment = 0;
++  config.module_search_paths_set = 1;
++  PyStatus status = PyConfig_SetString(&config, &config.program_name,
++                                        L"lx-aggregate-smoke");
++  if (!PyStatus_Exception(status))
++    status = PyWideStringList_Append(&config.argv, L"lx-aggregate-smoke");
++  if (!PyStatus_Exception(status))
++    status = PyWideStringList_Append(&config.module_search_paths, L"/Lib");
++  if (!PyStatus_Exception(status))
++    status = PyWideStringList_Append(&config.module_search_paths, L"/stage");
++  if (!PyStatus_Exception(status)) status = Py_InitializeFromConfig(&config);
++  PyConfig_Clear(&config);
++  if (PyStatus_Exception(status) || !Py_IsInitialized())
++    return Hold("actual-cp315-startup");
++  const PJRT_Api* api = CheckRuntimePython() ? ImportRealCapsule() : nullptr;
++  bool ok = false;
++  try {
++    ok = api && RunActualProvider(api);
++  } catch (...) {
++    // Preserve the actual failure as a fixed H; never print exception data.
++    ok = false;
++  }
++  if (PyErr_Occurred()) PyErr_Clear();
++  if (Py_FinalizeEx() != 0) return Hold("actual-cp315-finalize");
++  if (!ok) return Hold("actual-import-or-dynamic-provider");
++  std::puts("{\"stage\":\"aggregate-smoke\",\"status\":\"GO\",\"actualCP315CapsuleImport\":true,\"actualProgramsCompiled\":2,\"actualDynamicExecutions\":4,\"actualNegativeControls\":2,\"fullJaxImport\":false,\"formal\":false}");
++  return 0;
++}
