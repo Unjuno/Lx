@@ -1,0 +1,252 @@
+name: LX Arrow20 SDK34 unprivileged contained capability
+on:
+  push:
+    branches:
+      - lx/arrow20-sdk34-job-container-capability-v1
+permissions: {}
+jobs:
+  capability:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    container:
+      image: ghcr.io/webassembly/wasi-sdk@sha256:9515a0625f6ac6002aa2c285fd718cba0575b507bfaa3687ba41fea822a2bfa5
+      options: --memory=2147483648 --memory-swap=2147483648 --pids-limit=16 --cpus=1 --user=1001:1001 --cap-drop=ALL --security-opt=no-new-privileges:true
+    steps:
+      - name: Read exact contained public capability only
+        shell: bash
+        run: |
+          set -euo pipefail
+          PATH=/usr/bin:/bin
+          export PATH
+          hold() { printf '{"stage":"container-capability-result","status":"H","code":"%s","noRetry":true,"actualSourceAcquisitionBytes":0,"actualCmakeConfigureStarts":0,"actualNativeCompileStarts":0}\n' "$1"; exit 2; }
+          [[ -r /sys/fs/cgroup/memory.max && -r /sys/fs/cgroup/memory.swap.max && -r /sys/fs/cgroup/pids.max && -r /sys/fs/cgroup/cpu.max ]] || hold cgroup-files-missing
+          IFS= read -r memory_max < /sys/fs/cgroup/memory.max || hold cgroup-read
+          IFS= read -r swap_max < /sys/fs/cgroup/memory.swap.max || hold cgroup-read
+          IFS= read -r pids_max < /sys/fs/cgroup/pids.max || hold cgroup-read
+          read -r quota period extra < /sys/fs/cgroup/cpu.max || hold cgroup-read
+          safe_num() { if [[ $1 =~ ^(0|[1-9][0-9]{0,17})$ ]]; then printf '%s' "$1"; else printf null; fi; }
+          printf '{"stage":"container-capability-shell","memoryMax":%s,"memorySwapMax":%s,"pidsMax":%s,"cpuQuota":%s,"cpuPeriod":%s}\n' "$(safe_num "$memory_max")" "$(safe_num "$swap_max")" "$(safe_num "$pids_max")" "$(safe_num "$quota")" "$(safe_num "$period")"
+          [[ $memory_max == 2147483648 && $swap_max == 0 && $pids_max == 16 && $quota == 100000 && $period == 100000 && -z $extra ]] || hold cgroup-hard-profile
+          py=; label=
+          if [[ -x /usr/bin/python3 ]]; then py=/usr/bin/python3; label=image-python
+          else
+            shopt -s nullglob
+            best=-1
+            for f in /__t/Python/3.12.*/x64/bin/python3; do
+              [[ $f =~ ^/__t/Python/3\.12\.(0|[1-9][0-9]{0,2})/x64/bin/python3$ ]] || continue
+              patch=$((10#${BASH_REMATCH[1]}))
+              [[ -f ${f%/bin/python3}.complete && -x $f ]] || continue
+              if ((patch>best)); then py=$f; label=mounted-python; best=$patch; fi
+            done
+          fi
+          [[ -n $py && -n ${GITHUB_WORKSPACE:-} && -n ${RUNNER_TEMP:-} ]] || hold controller-prerequisite
+          set +e
+          /usr/bin/env -i PATH=/usr/bin:/bin:/opt/wasi-sdk/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 TZ=UTC HOME=/tmp CAP_PY_SOURCE="$label" CAP_WORKSPACE="$GITHUB_WORKSPACE" CAP_TEMP="$RUNNER_TEMP" "$py" -I -B - <<'PYTHON' 2>/dev/null
+          import hashlib,json,os,re,resource,select,shutil,signal,stat,subprocess,sys,tempfile,time,ssl,urllib.request,tarfile,zipfile,bz2,lzma,gzip
+          from pathlib import Path
+          M=1<<20
+          G=1<<30
+          CG=Path("/sys/fs/cgroup")
+          SDK=Path("/opt/wasi-sdk")
+          RAM=8069840896
+          CAP=8192
+          DEAD=3_000_000_000
+          C_PIN=(118616,"061f88b9f4c48f3742434c2513d5038ab7fa4dc27abff5cb13b5eaedcb51d6ea")
+          T_PIN=(1426,"6c99aa92231dbe32c0cba01974e3f4c8814454f13c5bc2dd5a7f5b7439cd5237")
+          OBS={"metadataStarts":0,"metadataKnownReleases":0,"metadataLaunchHUnknown":False}
+          class Hold(Exception): pass
+          def need(x,code):
+              if not x: raise Hold(code)
+          def emit(stage,**d):
+              print(json.dumps({"stage":stage,**d},sort_keys=True,separators=(",",":")),flush=True)
+          def small(p,cap=65536):
+              with open(p,"rb") as f: b=f.read(cap+1)
+              need(len(b)<=cap,"read-cap")
+              return b.decode("ascii","strict")
+          def uint(s):
+              need(re.fullmatch(r"0|[1-9][0-9]{0,17}",s) is not None,"numeric-shape")
+              return int(s)
+          def fields(p):
+              d={}
+              for l in small(p).splitlines():
+                  a=l.split(); need(len(a)==2 and a[0] not in d,"field-shape")
+                  d[a[0]]=uint(a[1])
+              return d
+          def pin(p,cap):
+              q=p.resolve(strict=True); need(q.is_relative_to(SDK) and q.is_file(),"sdk-file")
+              with open(q,"rb") as f:
+                  a=os.fstat(f.fileno()); need(stat.S_ISREG(a.st_mode) and 0<a.st_size<=cap,"sdk-file-cap")
+                  b=f.read(cap+1); z=os.fstat(f.fileno())
+              identity=lambda x:(x.st_dev,x.st_ino,x.st_mode,x.st_size,x.st_mtime_ns,x.st_ctime_ns)
+              need(len(b)==a.st_size and identity(a)==identity(z)==identity(os.stat(q)),"sdk-file-rejoin")
+              return (len(b),hashlib.sha256(b).hexdigest()),b
+          def meminfo():
+              d={}
+              for l in small("/proc/meminfo").splitlines():
+                  if l.startswith(("MemTotal:","MemAvailable:")):
+                      a=l.split(); need(len(a)==3 and a[2]=="kB" and a[0] not in d,"meminfo-shape")
+                      d[a[0]]=uint(a[1])*1024
+              need(set(d)=={"MemTotal:","MemAvailable:"} and 0<d["MemAvailable:"]<=d["MemTotal:"],"meminfo-shape")
+              return d["MemTotal:"],d["MemAvailable:"]
+          def roster():
+              ids=[uint(x) for x in small(CG/"cgroup.procs",4096).splitlines()]
+              need(1<=len(ids)<=16 and len(set(ids))==len(ids) and os.getpid() in ids,"cgroup-process-roster")
+              result={}
+              for pid in ids:
+                  raw=small("/proc/%d/stat"%pid,4096); k=raw.rfind(")"); need(k>0,"process-stat")
+                  a=raw[k+2:].split(); need(len(a)>=20,"process-stat"); result[pid]=uint(a[19])
+              return result
+          def guard():
+              total,available=meminfo()
+              mem=uint(small(CG/"memory.max",64).strip()); swap=uint(small(CG/"memory.swap.max",64).strip())
+              pids=uint(small(CG/"pids.max",64).strip()); cpu=small(CG/"cpu.max",64).split()
+              need(len(cpu)==2,"cpu-quota-shape"); quota,period=map(uint,cpu)
+              current=uint(small(CG/"memory.current",64).strip()); pc=uint(small(CG/"pids.current",64).strip())
+              ev=fields(CG/"memory.events"); pe=fields(CG/"pids.events")
+              need({"max","oom","oom_kill"}<=ev.keys() and "max" in pe,"event-shape")
+              row={"hostMemTotal":total,"hostMemAvailable":available,"memoryMax":mem,"memorySwapMax":swap,
+                   "pidsMax":pids,"cpuQuota":quota,"cpuPeriod":period,"memoryCurrent":current,"pidsCurrent":pc,
+                   "memoryEvents":{k:ev[k] for k in ("max","oom","oom_kill")},"pidsEventsMax":pe["max"]}
+              emit("container-capability-resource",**row)
+              need(mem==2*G and swap==0 and pids==16 and quota==period==100000,"cgroup-hard-profile")
+              need(0<current<=mem and 1<=pc<=pids and all(v==0 for v in row["memoryEvents"].values()) and pe["max"]==0,"cgroup-budget-or-event")
+              need(available>=RAM and total>=RAM,"host-protected-reserve")
+              return row
+          def privileges():
+              need(os.getuid()==os.geteuid()==1001 and os.getgid()==os.getegid()==1001 and set(os.getgroups())<={1001},"nonroot-identity")
+              status={}
+              for l in small("/proc/self/status").splitlines():
+                  if l.startswith(("CapEff:","CapPrm:","NoNewPrivs:","Seccomp:")):
+                      k,v=l.split(":",1); need(k not in status,"privilege-shape"); status[k]=v.strip()
+              need(status.get("CapEff")=="0000000000000000" and status.get("CapPrm")=="0000000000000000" and status.get("NoNewPrivs")=="1" and status.get("Seccomp")=="2","privilege-profile")
+              need(small("/proc/self/cgroup",4096)=="0::/\n","cgroup-namespace")
+              matches=[]; proc=[]; proc_meminfo_mount=False
+              for l in small("/proc/self/mountinfo",262144).splitlines():
+                  a=l.split(); i=a.index("-")
+                  if a[i+1]=="cgroup2": matches.append(a)
+                  if a[4]=="/proc" and a[i+1]=="proc": proc.append(a)
+                  if a[4]=="/proc/meminfo": proc_meminfo_mount=True
+              need(len(proc)==1 and proc[0][3]=="/" and not proc_meminfo_mount,"host-proc-meminfo-mount")
+              need(len(matches)==1 and matches[0][3:5]==["/","/sys/fs/cgroup"] and "ro" in matches[0][5].split(","),"cgroup2-root-readonly")
+              for name in ("cgroup.procs","cgroup.subtree_control","memory.max","memory.swap.max","pids.max","cpu.max"):
+                  need(not os.access(CG/name,os.W_OK),"cgroup-control-writable")
+              sockets=[]
+              for p in ("/var/run/docker.sock","/run/docker.sock"):
+                  try: s=os.stat(p)
+                  except FileNotFoundError: sockets.append(False); continue
+                  need(stat.S_ISSOCK(s.st_mode) and not os.access(p,os.W_OK,effective_ids=True),"docker-socket-writable-or-unknown")
+                  sockets.append(True)
+              emit("container-capability-unprivileged",uid=1001,gid=1001,supplementaryGroups=sorted(os.getgroups()),
+                   capEffZero=True,capPrmZero=True,noNewPrivs=True,seccompMode=2,cgroupRootReadOnly=True,
+                   dockerSocketPresent=any(sockets),dockerSocketWritable=False)
+          def executable(p,root):
+              q=Path(p).resolve(strict=True); need(q.is_relative_to(root) and q.is_file() and os.access(q,os.X_OK),"tool-path")
+              return str(q)
+          def version(argv,work,role,cpu,baseline):
+              need(roster()==baseline,"pre-tool-roster"); guard(); start=time.monotonic_ns()
+              def limits():
+                  resource.setrlimit(resource.RLIMIT_CPU,(2,2))
+                  resource.setrlimit(resource.RLIMIT_FSIZE,(CAP,CAP))
+                  resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+                  os.sched_setaffinity(0,{cpu})
+              with tempfile.TemporaryFile(dir=work) as out,tempfile.TemporaryFile(dir=work) as err:
+                  p=None; fd=None; released=False; launch_returned=False
+                  try:
+                      OBS["metadataLaunchHUnknown"]=True
+                      p=subprocess.Popen(argv,stdin=subprocess.DEVNULL,stdout=out,stderr=err,cwd=work,
+                         env={"PATH":"/usr/bin:/bin:/opt/wasi-sdk/bin","LANG":"C.UTF-8","LC_ALL":"C.UTF-8","HOME":work,"TZ":"UTC"},
+                         close_fds=True,start_new_session=True,preexec_fn=limits)
+                      launch_returned=True; OBS["metadataStarts"]+=1; OBS["metadataLaunchHUnknown"]=False
+                      fd=os.pidfd_open(p.pid,0); po=select.poll(); po.register(fd,select.POLLIN)
+                      remain=max(0,(start+DEAD-time.monotonic_ns())//1000000)
+                      need(po.poll(remain)==[(fd,select.POLLIN)],"metadata-pidfd-ready")
+                      left=(start+DEAD-time.monotonic_ns())/1e9; need(left>0,"metadata-deadline")
+                      rc=p.wait(timeout=left); need(time.monotonic_ns()<=start+DEAD and rc==0,"metadata-rc-or-deadline")
+                      try: os.killpg(p.pid,0)
+                      except ProcessLookupError: pass
+                      else: raise Hold("metadata-group-not-empty")
+                      need(roster()==baseline,"post-tool-roster")
+                      released=True; OBS["metadataKnownReleases"]+=1
+                      need(os.fstat(out.fileno()).st_size<=CAP and os.fstat(err.fileno()).st_size==0,"metadata-output")
+                      out.seek(0); data=out.read(CAP+1); need(0<len(data)<=CAP,"metadata-output"); guard()
+                      need(time.monotonic_ns()<=start+DEAD,"metadata-final-deadline")
+                      emit("container-capability-tool-release",role=role,starts=1,rc=0,pidfdReady=True,directOwnedWait=True,
+                           groupEmpty=True,outputBytes=len(data),wallNs=time.monotonic_ns()-start,metadataChildHardAS=128*M)
+                      return data.decode("ascii","strict")
+                  finally:
+                      if p is not None and p.returncode is None:
+                          try:
+                              if os.getpgid(p.pid)==p.pid: os.killpg(p.pid,signal.SIGKILL)
+                          except ProcessLookupError: pass
+                          try: p.wait(timeout=3)
+                          except subprocess.TimeoutExpired: raise Hold("metadata-cleanup-unknown")
+                      if fd is not None: os.close(fd)
+                      if launch_returned and not released:
+                          known=False
+                          if p.returncode is not None:
+                              try:
+                                  os.killpg(p.pid,0)
+                              except ProcessLookupError:
+                                  try: known=roster()==baseline
+                                  except BaseException: pass
+                          if known: OBS["metadataKnownReleases"]+=1
+                          emit("container-capability-tool-H-release",role=role,starts=1,rc=p.returncode,
+                               directOwnedWait=p.returncode is not None,groupAndRosterKnownEmpty=known,noRetry=True)
+          def main():
+              need(sys.platform=="linux" and os.uname().machine=="x86_64","platform")
+              need(sys.version_info[:2]==(3,12),"python-version")
+              label=os.environ.get("CAP_PY_SOURCE")
+              need(label in ("image-python","mounted-python"),"python-source")
+              need((label=="image-python" and Path(sys.executable).resolve().is_relative_to("/usr/bin")) or
+                   (label=="mounted-python" and Path(sys.executable).resolve().is_relative_to("/__t/Python")),"python-path")
+              resource.setrlimit(resource.RLIMIT_AS,(128*M,128*M))
+              privileges(); guard()
+              cpus=sorted(os.sched_getaffinity(0)); need(len(cpus)>=4,"cpu-affinity")
+              os.sched_setaffinity(0,{cpus[0]}); need(os.sched_getaffinity(0)=={cpus[0]},"monitor-affinity")
+              work=Path(os.environ["CAP_WORKSPACE"]).resolve(strict=True); tmp=Path(os.environ["CAP_TEMP"]).resolve(strict=True)
+              for p in (work,tmp): need(p.is_dir() and os.access(p,os.R_OK|os.W_OK|os.X_OK) and shutil.disk_usage(p).free>=8*G,"checkout-or-disk")
+              cert=ssl.get_default_verify_paths().cafile
+              need(cert is not None and os.path.isfile(cert) and os.access(cert,os.R_OK),"python-tls-trust-prerequisite")
+              emit("container-capability-controller",pythonTLSArchiveModulesAvailable=True,pythonVersion=list(sys.version_info[:3]),pythonSource=label,workspaceRWX=True,
+                   tempRWX=True,workspaceFree=shutil.disk_usage(work).free,tempFree=shutil.disk_usage(tmp).free,
+                   allowedCPUCount=len(cpus),monitorCPU=cpus[0],familyCPU=cpus[1],controllerHardAS=128*M)
+              git=Path("/usr/bin/git").is_file() and os.access("/usr/bin/git",os.X_OK)
+              tools={"cmake":executable("/usr/bin/cmake",Path("/usr")),"ninja":executable("/usr/bin/ninja",Path("/usr")),
+                     "clang":executable(SDK/"bin/clang",SDK),"wasm-ld":executable(SDK/"bin/wasm-ld",SDK)}
+              for n in ("clang++","llvm-ar","llvm-ranlib","llvm-nm","llvm-readobj"): executable(SDK/"bin"/n,SDK)
+              compiler,_=pin(SDK/"bin/clang",M); tc,_=pin(SDK/"share/cmake/wasi-sdk-p1.cmake",65536)
+              versionPin,vraw=pin(SDK/"VERSION",4096); v=vraw.decode("ascii","strict").splitlines()
+              need(len(v)==5 and v[0]=="34.0" and v[1]=="wasi-libc: f3e872871c6f" and v[2]=="llvm: 895aa2c896ad"
+                   and re.fullmatch(r"llvm-version: 23\.[0-9]+\.[0-9]+",v[3]) and re.fullmatch(r"config: [0-9a-f]{12}",v[4]),"sdk-version")
+              emit("container-capability-sdk",sdkVersion="34.0",llvmVersion=v[3].split()[1],compilerPin=list(compiler),
+                   publicTarCompilerAnchorMatch=compiler==C_PIN,toolchainPin=list(tc),publicP1ToolchainAnchorMatch=tc==T_PIN,
+                   versionFilePin=list(versionPin),gitAvailable=git,wholeInstalledSDKByteIdentity=False)
+              need(compiler==C_PIN and tc==T_PIN,"sdk-public-selected-pin")
+              baseline=roster(); versions={}
+              with tempfile.TemporaryDirectory(dir=tmp) as td:
+                  for role,pattern in (("cmake",r"cmake version ([0-9]+\.[0-9]+\.[0-9]+)"),
+                                       ("ninja",r"([0-9]+\.[0-9]+\.[0-9]+)"),
+                                       ("clang",r"clang version (23\.[0-9]+\.[0-9]+)(?:git)?(?: .*)?"),
+                                       ("wasm-ld",r"LLD (23\.[0-9]+\.[0-9]+)(?:git)?(?: .*)?")):
+                      data=version([tools[role],"--version"],td,role,cpus[1],baseline)
+                      m=re.fullmatch(pattern,data.splitlines()[0]); need(m is not None,"tool-version-shape"); versions[role]=m.group(1)
+              guard(); need(roster()==baseline,"final-roster")
+              emit("container-capability-result",status="GO-capability-only",toolVersions=versions,**OBS,
+                   gitAvailable=git,gitCheckoutPrerequisiteSatisfied=git,actualGitCheckoutStarts=0,actualSourceAcquisitionBytes=0,actualCmakeConfigureStarts=0,
+                   actualNativeCompileStarts=0,actualLinkStarts=0,actualGuestStarts=0,hardJobAggregateCgroupObserved=True,
+                   hostReserveObserved=True,familyMonitorAndNetworkIsolationStillRequired=True,wholeInstalledSDKByteIdentity=False)
+          try:
+              main()
+          except Hold as e:
+              emit("container-capability-result",status="H",code=str(e),noRetry=True,**OBS,actualSourceAcquisitionBytes=0,actualCmakeConfigureStarts=0,actualNativeCompileStarts=0)
+              sys.exit(2)
+          except BaseException:
+              emit("container-capability-result",status="H",code="unknown-capability-failure",noRetry=True,**OBS,actualSourceAcquisitionBytes=0,actualCmakeConfigureStarts=0,actualNativeCompileStarts=0)
+              sys.exit(2)
+          PYTHON
+          rc=$?
+          set -e
+          if ((rc==0)); then exit 0; fi
+          printf '{"stage":"container-capability-controller-exit","rc":%d,"noRetry":true}\n' "$rc"
+          if ((rc==2)); then exit 2; fi
+          hold controller-launch-or-exit
