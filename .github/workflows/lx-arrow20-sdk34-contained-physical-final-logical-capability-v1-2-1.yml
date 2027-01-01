@@ -1,0 +1,1405 @@
+name: LX official Python no-STOP physical final logical capability V1.2.1
+on:
+  push:
+    branches:
+      - lx/arrow20-sdk34-contained-physical-final-logical-capability-v1-2-1
+permissions: {}
+jobs:
+  contained-family-guard:
+    if: ${{ github.repository == 'Unjuno/Lx' && github.event.created == true && github.run_attempt == 1 && github.event_name == 'push' && github.ref == 'refs/heads/lx/arrow20-sdk34-contained-physical-final-logical-capability-v1-2-1' }}
+    concurrency:
+      group: lx-arrow20-sdk34-contained-physical-final-logical-capability-v1-2-1
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    container:
+      image: docker.io/library/python@sha256:b22e52bebdec5808415a214c52d9d46018095cdd48f998fb547ff481e5c8bbba
+      options: --memory=2147483648 --memory-swap=2147483648 --pids-limit=16 --cpus=1 --user=1001:1001 --cap-drop=ALL --security-opt=no-new-privileges=true --tmpfs /lx-proof:rw,nosuid,nodev,size=64k,nr_inodes=16,mode=0700,uid=1001,gid=1001
+    steps:
+      - name: Verify one small physical quota and natural owned family only
+        shell: bash
+        run: |
+          set -euo pipefail
+          PATH=/usr/bin:/bin
+          export PATH
+          hold() { printf '{"stage":"container-capability-result","status":"H","code":"%s","noRetry":true,"actualArrowOrDependencySourceAcquisitionBytes":0,"actualCmakeConfigureStarts":0,"actualNativeCompileStarts":0}\n' "$1"; exit 2; }
+          [[ ${GITHUB_REPOSITORY:-} == Unjuno/Lx && ${GITHUB_RUN_ATTEMPT:-} == 1 && ${GITHUB_EVENT_NAME:-} == push && ${GITHUB_REF:-} == refs/heads/lx/arrow20-sdk34-contained-physical-final-logical-capability-v1-2-1 ]] || hold first-run-push-scope
+          [[ -r /sys/fs/cgroup/memory.max && -r /sys/fs/cgroup/memory.swap.max && -r /sys/fs/cgroup/pids.max && -r /sys/fs/cgroup/cpu.max ]] || hold cgroup-files-missing
+          IFS= read -r memory_max < /sys/fs/cgroup/memory.max || hold cgroup-read
+          IFS= read -r swap_max < /sys/fs/cgroup/memory.swap.max || hold cgroup-read
+          IFS= read -r pids_max < /sys/fs/cgroup/pids.max || hold cgroup-read
+          read -r quota period extra < /sys/fs/cgroup/cpu.max || hold cgroup-read
+          safe_num() { if [[ $1 =~ ^(0|[1-9][0-9]{0,17})$ ]]; then printf '%s' "$1"; else printf null; fi; }
+          printf '{"stage":"container-capability-shell","memoryMax":%s,"memorySwapMax":%s,"pidsMax":%s,"cpuQuota":%s,"cpuPeriod":%s}\n' "$(safe_num "$memory_max")" "$(safe_num "$swap_max")" "$(safe_num "$pids_max")" "$(safe_num "$quota")" "$(safe_num "$period")"
+          [[ $memory_max == 2147483648 && $swap_max == 0 && $pids_max == 16 && $quota == 100000 && $period == 100000 && -z $extra ]] || hold cgroup-hard-profile
+          py=/usr/local/bin/python3
+          label=official-image-python
+          [[ -x $py && -n ${GITHUB_WORKSPACE:-} && -n ${RUNNER_TEMP:-} && -r ${GITHUB_EVENT_PATH:-} && ${GITHUB_SHA:-} =~ ^[0-9a-f]{40}$ ]] || hold controller-prerequisite
+          printf '{"stage":"container-capability-controller-origin","origin":"official-image-python","executablePresent":true}\n'
+          set +e
+          /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 TZ=UTC HOME=/tmp CAP_PY_SOURCE="$label" CAP_WORKSPACE="$GITHUB_WORKSPACE" CAP_TEMP="$RUNNER_TEMP" CAP_EVENT="$GITHUB_EVENT_PATH" CAP_REPO="$GITHUB_REPOSITORY" CAP_REF="$GITHUB_REF" CAP_SHA="$GITHUB_SHA" "$py" -I -B - <<'PYTHON' 2>/dev/null
+          import ctypes,hashlib,json,os,re,resource,select,shutil,signal,stat,subprocess,sys,tempfile,time
+          from pathlib import Path
+          M=1<<20
+          G=1<<30
+          CG=Path("/sys/fs/cgroup")
+          RAM=8069840896
+          class Hold(Exception): pass
+          def need(x,code):
+              if not x: raise Hold(code)
+          def emit(stage,**d):
+              print(json.dumps({"stage":stage,**d},sort_keys=True,separators=(",",":")),flush=True)
+          def small(p,cap=65536):
+              with open(p,"rb") as f: b=f.read(cap+1)
+              need(len(b)<=cap,"read-cap")
+              return b.decode("ascii","strict")
+          def uint(s):
+              need(re.fullmatch(r"0|[1-9][0-9]{0,17}",s) is not None,"numeric-shape")
+              return int(s)
+          def fields(p):
+              d={}
+              for l in small(p).splitlines():
+                  a=l.split(); need(len(a)==2 and a[0] not in d,"field-shape")
+                  d[a[0]]=uint(a[1])
+              return d
+          def meminfo():
+              d={}
+              for l in small("/proc/meminfo").splitlines():
+                  if l.startswith(("MemTotal:","MemAvailable:")):
+                      a=l.split(); need(len(a)==3 and a[2]=="kB" and a[0] not in d,"meminfo-shape")
+                      d[a[0]]=uint(a[1])*1024
+              need(set(d)=={"MemTotal:","MemAvailable:"} and 0<d["MemAvailable:"]<=d["MemTotal:"],"meminfo-shape")
+              return d["MemTotal:"],d["MemAvailable:"]
+          def guard(show=True):
+              total,available=meminfo()
+              mem=uint(small(CG/"memory.max",64).strip()); swap=uint(small(CG/"memory.swap.max",64).strip())
+              pids=uint(small(CG/"pids.max",64).strip()); cpu=small(CG/"cpu.max",64).split()
+              need(len(cpu)==2,"cpu-quota-shape"); quota,period=map(uint,cpu)
+              current=uint(small(CG/"memory.current",64).strip()); pc=uint(small(CG/"pids.current",64).strip())
+              ev=fields(CG/"memory.events"); pe=fields(CG/"pids.events")
+              need({"max","oom","oom_kill"}<=ev.keys() and "max" in pe,"event-shape")
+              row={"hostMemTotal":total,"hostMemAvailable":available,"memoryMax":mem,"memorySwapMax":swap,
+                   "pidsMax":pids,"cpuQuota":quota,"cpuPeriod":period,"memoryCurrent":current,"pidsCurrent":pc,
+                   "memoryEvents":{k:ev[k] for k in ("max","oom","oom_kill")},"pidsEventsMax":pe["max"]}
+              if show: emit("container-capability-resource",**row)
+              need(mem==2*G and swap==0 and pids==16 and quota==period==100000,"cgroup-hard-profile")
+              need(0<current<=mem and 1<=pc<=pids and all(v==0 for v in row["memoryEvents"].values()) and pe["max"]==0,"cgroup-budget-or-event")
+              need(available>=RAM and total>=RAM,"host-protected-reserve")
+              return row
+          def privileges():
+              need(os.getuid()==os.geteuid()==1001 and os.getgid()==os.getegid()==1001 and set(os.getgroups())<={1001},"nonroot-identity")
+              status={}
+              for l in small("/proc/self/status").splitlines():
+                  if l.startswith(("CapEff:","CapPrm:","NoNewPrivs:","Seccomp:","Seccomp_filters:")):
+                      k,v=l.split(":",1); need(k not in status,"privilege-shape"); status[k]=v.strip()
+              need(status.get("CapEff")=="0000000000000000" and status.get("CapPrm")=="0000000000000000" and status.get("NoNewPrivs")=="1" and status.get("Seccomp")=="2","privilege-profile")
+              need(small("/proc/self/cgroup",4096)=="0::/\n","cgroup-namespace")
+              matches=[]; proc=[]; proc_meminfo_mount=False
+              for l in small("/proc/self/mountinfo",262144).splitlines():
+                  a=l.split(); i=a.index("-")
+                  if a[i+1]=="cgroup2": matches.append(a)
+                  if a[4]=="/proc" and a[i+1]=="proc": proc.append(a)
+                  if a[4]=="/proc/meminfo": proc_meminfo_mount=True
+              need(len(proc)==1 and proc[0][3]=="/" and not proc_meminfo_mount,"host-proc-meminfo-mount")
+              need(len(matches)==1 and matches[0][3:5]==["/","/sys/fs/cgroup"] and "ro" in matches[0][5].split(","),"cgroup2-root-readonly")
+              for name in ("cgroup.procs","cgroup.subtree_control","memory.max","memory.swap.max","pids.max","cpu.max"):
+                  need(not os.access(CG/name,os.W_OK),"cgroup-control-writable")
+              sockets=[]
+              for p in ("/var/run/docker.sock","/run/docker.sock"):
+                  try: s=os.stat(p)
+                  except FileNotFoundError: sockets.append(False); continue
+                  need(stat.S_ISSOCK(s.st_mode) and not os.access(p,os.W_OK,effective_ids=True),"docker-socket-writable-or-unknown")
+                  sockets.append(True)
+              emit("container-capability-unprivileged",uid=1001,gid=1001,supplementaryGroups=sorted(os.getgroups()),
+                   capEffZero=True,capPrmZero=True,noNewPrivs=True,seccompMode=2,cgroupRootReadOnly=True,
+                   dockerSocketPresent=any(sockets),dockerSocketWritable=False)
+          def no_socket_fds():
+              n=0
+              with os.scandir("/proc/self/fd") as entries:
+                  for entry in entries:
+                      n+=1; need(n<=32 and entry.name.isascii() and entry.name.isdigit(),"controller-fd-shape")
+                      target=os.readlink(entry.path)
+                      need(not target.startswith("socket:["),"controller-socket-fd-retained")
+              return n
+          
+          def install_policy(deny_process):
+              # Public Linux x86_64 policy, fail closed. Parent stages deny network
+              # and io_uring; actual compiler and typed proof additionally deny clone.
+              need(os.uname().machine=="x86_64","policy-architecture")
+              class Filter(ctypes.Structure):
+                  _fields_=[("code",ctypes.c_ushort),("jt",ctypes.c_ubyte),
+                            ("jf",ctypes.c_ubyte),("k",ctypes.c_uint32)]
+              class Program(ctypes.Structure):
+                  _fields_=[("len",ctypes.c_ushort),("filter",ctypes.POINTER(Filter))]
+              KILL=0x80000000; ALLOW=0x7fff0000; ERRNO=0x00050001
+              denied=(41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,
+                      288,299,307,425,426,427)
+              if deny_process:
+                  denied+=(56,57,58,435)
+              rows=[(0x20,0,0,4),(0x15,1,0,0xc000003e),(0x06,0,0,KILL),
+                    (0x20,0,0,0),(0x35,0,1,0x40000000),(0x06,0,0,KILL)]
+              for n in denied:
+                  rows.extend([(0x15,0,1,n),(0x06,0,0,ERRNO)])
+              rows.append((0x06,0,0,ALLOW))
+              filt=(Filter*len(rows))(*(Filter(*x) for x in rows))
+              prog=Program(len(rows),filt)
+              libc=ctypes.CDLL(None,use_errno=True)
+              need(libc.prctl(38,1,0,0,0)==0 and libc.prctl(22,2,ctypes.byref(prog),0,0)==0,
+                   "linux-policy")
+              status=dict(line.split(":",1) for line in Path("/proc/self/status").read_text().splitlines() if ":" in line)
+              need(status.get("Seccomp","").strip()=="2" and status.get("NoNewPrivs","").strip()=="1",
+                   "policy-readback")
+          
+          
+          EXPECTED_REPO="Unjuno/Lx"
+          EXPECTED_REF="refs/heads/lx/arrow20-sdk34-contained-physical-final-logical-capability-v1-2-1"
+          def exact_created_event(event,repo,ref,sha):
+              return (type(event) is dict and repo==EXPECTED_REPO and ref==EXPECTED_REF
+                      and type(sha) is str and re.fullmatch(r"[0-9a-f]{40}",sha) is not None
+                      and event.get("created") is True and event.get("deleted") is False and event.get("forced") is False
+                      and event.get("ref")==ref and event.get("before")=="0"*40 and event.get("after")==sha
+                      and type(event.get("repository")) is dict and event["repository"].get("full_name")==repo)
+          def check_created_event():
+              ep=Path(os.environ["CAP_EVENT"])
+              need(ep.is_absolute() and ep.resolve(strict=True)==ep,"initial-created-event")
+              st=ep.lstat();need(stat.S_ISREG(st.st_mode) and 0<st.st_size<=M,"initial-created-event")
+              fd=os.open(ep,os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC)
+              with os.fdopen(fd,"rb") as f:
+                  a=os.fstat(f.fileno());raw=f.read(M+1);z=os.fstat(f.fileno())
+              same=lambda x:(x.st_dev,x.st_ino,x.st_mode,x.st_size,x.st_mtime_ns,x.st_ctime_ns)
+              need(same(st)==same(a)==same(z)==same(ep.lstat()) and len(raw)==st.st_size,"initial-created-event")
+              def pairs(xs):
+                  d={}
+                  for key,val in xs:
+                      need(key not in d,"initial-created-event");d[key]=val
+                  return d
+              e=json.loads(raw.decode("utf8","strict"),object_pairs_hook=pairs)
+              need(exact_created_event(e,os.environ["CAP_REPO"],os.environ["CAP_REF"],os.environ["CAP_SHA"]),"initial-created-event")
+              emit("container-family-scope",exactPublicRepo=True,exactDedicatedBranch=True,initialCreatedPush=True,exactHeadRejoin=True,firstAttempt=True)
+          def source_pin(s): return [len(s.encode("utf8")),hashlib.sha256(s.encode("utf8")).hexdigest()]
+          FAMILY_SOURCE=r'''"""Shared exact fixed-profile public CMake process-family guard; source only.
+          Adapter must pin executable/argv/sources and provide the actual V5 hard job guard.
+          No source acquisition, CMake setup, library build, link, or guest in this module.
+          """
+          import ctypes, errno, os, re, resource, select, signal, stat, subprocess, time
+          from pathlib import Path
+          M=1024*1024
+          G=1024*M
+          PARENT=128*M
+          CHILD=384*M
+          EXT_HOST=8069840896
+          MEMCAP=2*G
+          PIDCAP=16
+          CPU_SECONDS=120
+          WALL=180_000_000_000
+          FAST=2_000_000
+          FIRST=1_000_000_000
+          SLOW=25_000_000
+          GAP=100_000_000
+          FILECAP=16*M
+          OUTCAP=256*M
+          ENTCAP=20000
+          FDCAP=256
+          seen_max=4096
+          CG=Path("/sys/fs/cgroup")
+          CODES=frozenset(("family-preflight","family-parent-limit","family-affinity","family-root-policy","family-proc-shape",
+           "family-roster-shape","family-baseline-change","family-live-identity","family-root-identity","family-root-initial-z",
+           "family-pidfd-identity","family-pidfd-event","family-resource","family-peak","family-cpu-stat","family-deadline",
+           "family-gap","family-output","family-cap","family-no-valid-sample","family-root-rc","family-release","family-launch",
+           "family-cleanup-unknown","family-inventory-root","family-inventory-directory","family-inventory-name","family-inventory-entry",
+           "family-inventory-unknown-disappearance","family-inventory-fixed-change","family-inventory-unstable","family-inventory-cap",
+           "family-inventory-deadline","family-inventory-type","family-inventory-close","family-unknown",
+           "family-pause-deadline","family-pause-roster","family-pause-task","family-pause-identity","family-pause-baseline",
+           "family-pause-prestopped","family-pause-stop","family-pause-signal","family-pause-resume","family-pause-close"))
+          class FamilyHold(Exception): pass
+          def need(v,c):
+              if not v: raise FamilyHold(c if c in CODES else "family-unknown")
+          def code(e):
+              if type(e) is FamilyHold and len(e.args)==1 and e.args[0] in CODES: return e.args[0]
+              if type(e).__name__=="InventoryHold" and len(e.args)==1 and ("family-"+str(e.args[0])) in CODES:
+                  return "family-"+str(e.args[0])
+              return "family-unknown"
+          def uint(s):
+              need(re.fullmatch(r"0|[1-9][0-9]{0,19}",s) is not None,"family-proc-shape")
+              return int(s)
+          def small(path,cap=65536):
+              with open(path,"rb") as f: b=f.read(cap+1)
+              need(len(b)<=cap,"family-proc-shape")
+              return b.decode("ascii","strict")
+          def fields(path):
+              d={}
+              for l in small(path).splitlines():
+                  a=l.split(); need(len(a)==2 and a[0] not in d,"family-cpu-stat")
+                  d[a[0]]=uint(a[1])
+              return d
+          def parse_proc(raw,pid):
+              k=raw.rfind(")")
+              need(k>0 and raw.startswith(str(pid)+" (") and raw[k+1:k+2]==" ","family-proc-shape")
+              a=raw[k+2:].split()
+              need(len(a)>=22 and len(a[0])==1 and a[0] in "RSDZTtXxKWPI","family-proc-shape")
+              start,ppid,grp,sid=map(uint,(a[19],a[1],a[2],a[3]))
+              need(start>0 and grp>0 and sid>0,"family-proc-shape")
+              return (start,ppid,grp,sid,a[0])
+          def proc(pid):
+              return parse_proc(small("/proc/%d/stat"%pid,4096),pid)
+          def ids():
+              x=[uint(z) for z in small(CG/"cgroup.procs",4096).splitlines()]
+              need(1<=len(x)<=PIDCAP and len(x)==len(set(x)) and os.getpid() in x and all(z>0 for z in x),"family-roster-shape")
+              return set(x)
+          def baseline():
+              a=ids(); rows={p:proc(p)[0] for p in a}; need(ids()==a,"family-baseline-change")
+              return rows
+          def check_pidfd(fd,pid):
+              row=[x for x in small("/proc/self/fdinfo/%d"%fd,4096).splitlines() if x.startswith("Pid:")]
+              need(len(row)==1 and row[0].split()==["Pid:",str(pid)],"family-pidfd-identity")
+          def ready_exact(poll,fd,ms=0):
+              q=poll.poll(ms)
+              if not q: return False
+              need(q==[(fd,select.POLLIN)],"family-pidfd-event")
+              return True
+          def check_root(p,anchor,fd):
+              check_pidfd(fd,p)
+              row=proc(p)
+              need(row[:4]==anchor,"family-root-identity")
+              return row[4]
+          def baseline_match(b,rs,final):
+              need(set(b)<=final and all(p in rs and rs[p][0]==start for p,start in b.items()),"family-baseline-change")
+          def snapshot_model(b,root,anchor,first,rows,last,aff,cpu,allow_root_absence=False):
+              """Pure ownership logic. Missing transient rows receive no credit, live unknown H."""
+              need(set(rows)<=first and len(last)<=PIDCAP,"family-roster-shape")
+              baseline_match(b,rows,last)
+              need(last<=set(rows),"family-live-identity")
+              if not allow_root_absence:
+                  need(root in last and root in rows and rows[root][:4]==anchor,"family-root-identity")
+                  need(rows[root][4]!="Z","family-root-initial-z")
+              elif root in rows:
+                  need(rows[root][:4]==anchor and rows[root][4]=="Z","family-root-identity")
+              selected=set(rows)-set(b)
+              for p in selected:
+                  need(rows[p][2:4]==(root,root),"family-live-identity")
+                  if rows[p][4]!="Z": need(aff.get(p)=={cpu},"family-affinity")
+              if allow_root_absence:
+                  need(last-set(b)<={root},"family-release")
+              complete=first==last==set(rows)
+              return complete,{(p,rows[p][0]) for p in selected if p!=root}
+          def sample_roster(b,root,anchor,cpu,allow_root_absence=False):
+              # One bounded re-enumeration only. No success for a still-live unknown PID.
+              for at in range(2):
+                  a=ids(); row={}; aff={}
+                  for p in a:
+                      try:
+                          r=proc(p)
+                          if p not in b and r[4]!="Z":
+                              aff[p]=os.sched_getaffinity(p)
+                          row[p]=r
+                      except (FileNotFoundError,ProcessLookupError):
+                          pass
+                  c=ids()
+                  if a==c==set(row) or at==1:
+                      return snapshot_model(b,root,anchor,a,row,c,aff,cpu,allow_root_absence)
+              raise FamilyHold("family-live-identity")
+          def status(pid):
+              d={}
+              for l in small("/proc/%d/status"%pid).splitlines():
+                  if l.startswith(("CapEff:","CapPrm:","NoNewPrivs:","Seccomp:","Seccomp_filters:")):
+                      k,v=l.split(":",1); need(k not in d,"family-root-policy"); d[k]=v.strip()
+              return d
+          def check_root_policy(pid,parent_filters,cpu):
+              d=status(pid)
+              need(d.get("CapEff")==d.get("CapPrm")=="0000000000000000" and d.get("NoNewPrivs")=="1"
+                   and d.get("Seccomp")=="2" and uint(d.get("Seccomp_filters",""))==parent_filters+1
+                   and os.sched_getaffinity(pid)=={cpu},"family-root-policy")
+              limits=small("/proc/%d/limits"%pid)
+              wanted={"Max cpu time":(CPU_SECONDS,CPU_SECONDS,"seconds"),"Max file size":(FILECAP,FILECAP,"bytes"),
+                      "Max core file size":(0,0,"bytes"),"Max address space":(CHILD,CHILD,"bytes")}
+              found={}
+              for l in limits.splitlines():
+                  for k,v in wanted.items():
+                      if l.startswith(k+" "):
+                          a=l[len(k):].split(); need(len(a)==3 and k not in found,"family-root-policy")
+                          found[k]=(uint(a[0]),uint(a[1]),a[2])
+              need(found==wanted,"family-root-policy")
+          # Exact additional child-ownership policy. Existing V5 parent no-network seccomp
+          # remains inherited. x86_64 legacy clone flags are args[0] at offset 16.
+          # clone3 returns ENOSYS, preserving normal libc legacy fallback; no new namespaces.
+          def policy_rows():
+              KILL=0x80000000; ALLOW=0x7fff0000; EPERM=0x00050001; ENOSYS=0x00050026
+              r=[(0x20,0,0,4),(0x15,1,0,0xc000003e),(0x06,0,0,KILL),
+                 (0x20,0,0,0),(0x35,0,1,0x40000000),(0x06,0,0,KILL),
+                 (0x15,0,1,435),(0x06,0,0,ENOSYS),
+                 (0x15,0,4,56),(0x20,0,0,16),(0x45,0,1,0x7e020080),(0x06,0,0,EPERM),(0x06,0,0,ALLOW)]
+              for n in (109,112,203,272,308):
+                  r.extend([(0x15,0,1,n),(0x06,0,0,EPERM)])
+              return r+[(0x06,0,0,ALLOW)]
+          def install_family_policy():
+              need(os.uname().machine=="x86_64","family-root-policy")
+              class Filter(ctypes.Structure):
+                  _fields_=[("code",ctypes.c_ushort),("jt",ctypes.c_ubyte),("jf",ctypes.c_ubyte),("k",ctypes.c_uint32)]
+              class Program(ctypes.Structure):
+                  _fields_=[("len",ctypes.c_ushort),("filter",ctypes.POINTER(Filter))]
+              rows=policy_rows(); a=(Filter*len(rows))(*(Filter(*x) for x in rows)); p=Program(len(rows),a)
+              libc=ctypes.CDLL(None,use_errno=True)
+              need(libc.prctl(38,1,0,0,0)==0 and libc.prctl(22,2,ctypes.byref(p),0,0)==0,"family-root-policy")
+          def child_limits(cpu):
+              need(os.getpid()==os.getpgrp()==os.getsid(0),"family-root-policy")
+              resource.setrlimit(resource.RLIMIT_AS,(CHILD,CHILD))
+              resource.setrlimit(resource.RLIMIT_CPU,(CPU_SECONDS,CPU_SECONDS))
+              resource.setrlimit(resource.RLIMIT_FSIZE,(FILECAP,FILECAP))
+              resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+              os.sched_setaffinity(0,{cpu}); need(os.sched_getaffinity(0)=={cpu},"family-affinity")
+              install_family_policy()
+          def resource_model(row,peak,cpu,prior):
+              need(type(peak) is int and 0<row["memoryCurrent"]<=peak<=MEMCAP,"family-peak")
+              need(row["memoryMax"]==MEMCAP and row["memorySwapMax"]==0 and row["pidsMax"]==PIDCAP
+                   and row["cpuQuota"]==row["cpuPeriod"]==100000 and 1<=row["pidsCurrent"]<=PIDCAP
+                   and row["hostMemAvailable"]>=EXT_HOST
+                   and all(row["memoryEvents"].get(k)==0 for k in ("max","oom","oom_kill")) and row["pidsEventsMax"]==0,"family-resource")
+              keys=("usage_usec","user_usec","system_usec","nr_periods","nr_throttled","throttled_usec")
+              need(all(k in cpu and type(cpu[k]) is int and cpu[k]>=0 and (prior is None or cpu[k]>=prior[k]) for k in keys),"family-cpu-stat")
+              return {k:cpu[k] for k in keys}
+          def resource_row(guard,prior):
+              # Exact V5 fresh guard is kept throughout (stricter than active 5 GiB reserve).
+              row=guard(False); peak=uint(small(CG/"memory.peak",64).strip())
+              cpu=resource_model(row,peak,fields(CG/"cpu.stat"),prior)
+              return row,peak,cpu
+          def next_due(begin,completed,deadline):
+              return min(completed+(FAST if completed-begin<FIRST else SLOW),deadline)
+          def wait_due(poller,fd,due):
+              while True:
+                  now=time.monotonic_ns()
+                  if now>=due: return False
+                  if ready_exact(poller,fd,(due-now+999999)//1000000): return True
+          def group_empty(pid):
+              try: os.killpg(pid,0)
+              except ProcessLookupError: return True
+              return False
+          def terminal_model(rc,valid,root_ready,waited,empty,restored,guarded,within,cap,unknown):
+              return (rc==0 and valid>=1 and root_ready and waited and empty and restored and guarded and within and cap and not unknown)
+          
+          PAUSE_STEP=2_000_000
+          def passive_cleanup_settlement(pid,b,deadline,observation):
+              # Called only after the exact held root PIDFD ready and direct owned reap
+              # in the old exception cleanup path. No new deadline or post-reap signal.
+              start=time.monotonic_ns();observation["attempted"]=True;first_absent=False
+              def tick():
+                  need(time.monotonic_ns()<=deadline,"family-cleanup-unknown")
+              def exact_baseline():
+                  tick();need(baseline()==b,"family-cleanup-unknown")
+                  observation["baselineRejoins"]+=1;tick()
+              try:
+                  for _ in range(1502):
+                      exact_baseline()
+                      empty=group_empty(pid)  # existing killpg(pid,0) only
+                      observation["checks"]+=1
+                      if observation["checks"]==1:observation["firstGroupEmpty"]=empty
+                      observation["lastGroupEmpty"]=empty
+                      exact_baseline()
+                      # A group observed present after an absent check is unknown/reuse;
+                      # do not reset or accept a later disappearance.
+                      need(not first_absent or empty,"family-cleanup-unknown")
+                      if empty and first_absent:
+                          observation["settled"]=True;return True
+                      if empty:first_absent=True
+                      remain=deadline-time.monotonic_ns();need(remain>0,"family-cleanup-unknown")
+                      time.sleep(min(PAUSE_STEP,remain)/1e9);tick()
+                  raise FamilyHold("family-cleanup-unknown")
+              finally:
+                  end=time.monotonic_ns();observation["elapsedNs"]=end-start
+                  if observation["settled"] and end>deadline:
+                      observation["settled"]=False
+                      raise FamilyHold("family-cleanup-unknown")
+          
+          def run_physical_family(argv_for_logs,cwd,env,generated_root,physical_sample,guard,monitor_cpu,family_cpu):
+              """One natural direct owned process family, physical quota and final-logical version.
+              No pause/continue, no live logical inventory, no admission to old high-water criterion.
+              """
+              p=None;fd=None;anchor=None;b=None;out=None;err=None
+              begin=None;actor_stop=None;root_ready=waited=empty=restored=guarded=hard_observed=False
+              root_policy_verified=parent_after_verified=captured=unknown=False
+              started=0;phase="family-preflight";h=None;partial=False
+              valid=attempts=incomplete=exit_transition=maxgap=max_observed_gap=0
+              max_current=max_peak=max_pids=min_host=None;cpu0=cpu_last=None;seen=set();valid_seen=set()
+              physical_first=physical_last=None;physical_samples=0;max_allocated=max_inodes=0
+              release_observation={"attempted":False,"firstGroupEmpty":None,"lastGroupEmpty":None,"checks":0,
+                  "baselineRejoins":0,"elapsedNs":None,"settled":False,"priorOverallUnknown":None}
+              def record(row,peak):
+                  nonlocal max_current,max_peak,max_pids,min_host
+                  max_current=row["memoryCurrent"] if max_current is None else max(max_current,row["memoryCurrent"])
+                  max_peak=peak if max_peak is None else max(max_peak,peak)
+                  max_pids=row["pidsCurrent"] if max_pids is None else max(max_pids,row["pidsCurrent"])
+                  min_host=row["hostMemAvailable"] if min_host is None else min(min_host,row["hostMemAvailable"])
+              def physical():
+                  nonlocal physical_first,physical_last,physical_samples,max_allocated,max_inodes
+                  row=physical_sample()
+                  need(type(row) is dict and set(row)=={"allocatedLimitBytes","allocatedUsedBytes","inodeLimit","inodeUsed","blockBytes"}
+                       and all(type(x) is int for x in row.values()) and row["allocatedLimitBytes"]==65536 and row["inodeLimit"]==16
+                       and 0<=row["allocatedUsedBytes"]<=65536 and 0<=row["inodeUsed"]<=16
+                       and 0<row["blockBytes"]<=65536,"family-output")
+                  if physical_first is None:physical_first=dict(row)
+                  need(row["blockBytes"]==physical_first["blockBytes"],"family-output")
+                  physical_last=dict(row);physical_samples+=1
+                  max_allocated=max(max_allocated,row["allocatedUsedBytes"]);max_inodes=max(max_inodes,row["inodeUsed"])
+              try:
+                  need(isinstance(generated_root,Path) and generated_root==Path("/lx-proof") and generated_root.resolve(strict=True)==generated_root
+                       and Path(cwd).resolve(strict=True)==generated_root and type(env) is dict and len(env)<=32
+                       and all(type(k) is str and type(v) is str and "\0" not in v for k,v in env.items()),"family-preflight")
+                  need(tuple(sorted(os.listdir(generated_root)))==("control","out","tmp"),"family-preflight")
+                  for name in ("out","tmp","control"):
+                      q=generated_root/name
+                      need(q.is_dir() and not q.is_symlink() and q.resolve(strict=True)==q and not os.listdir(q),"family-preflight")
+                  need(os.sched_getaffinity(0)=={monitor_cpu} and monitor_cpu!=family_cpu and len(os.listdir("/proc/self/task"))==1,"family-affinity")
+                  need(resource.getrlimit(resource.RLIMIT_AS)==(PARENT,CHILD),"family-parent-limit")
+                  parent_filters=uint(status(os.getpid()).get("Seccomp_filters",""))
+                  phase="family-resource";rr,pk,cpu0=resource_row(guard,None);cpu_last=cpu0;hard_observed=True;record(rr,pk)
+                  b=baseline();phase="family-output";physical()
+                  for name in ("fixture.stdout","fixture.stderr"):
+                      q=generated_root/"control"/name
+                      f=os.fdopen(os.open(q,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW|os.O_CLOEXEC,0o600),"wb",buffering=0)
+                      if name.endswith("stdout"):out=f
+                      else:err=f
+                  st1,st2=os.fstat(out.fileno()),os.fstat(err.fileno())
+                  need(stat.S_ISREG(st1.st_mode) and stat.S_ISREG(st2.st_mode) and st1.st_dev==st2.st_dev
+                       and st1.st_ino!=st2.st_ino and st1.st_nlink==st2.st_nlink==1,"family-output")
+                  argv=argv_for_logs((st1.st_ino,st2.st_ino))
+                  need(type(argv) is list and 2<=len(argv)<=96 and all(type(x) is str and 0<len(x)<=16384 and "\0" not in x for x in argv)
+                       and Path(argv[0]).is_absolute() and Path(argv[0]).is_file() and os.access(argv[0],os.X_OK),"family-preflight")
+                  physical();phase="family-resource";rr,pk,cpu_last=resource_row(guard,cpu_last);record(rr,pk)
+                  need(baseline()==b,"family-baseline-change")
+                  begin=time.monotonic_ns();deadline=begin+WALL
+                  phase="family-launch";unknown=True
+                  try:
+                      p=subprocess.Popen(argv,stdin=subprocess.DEVNULL,stdout=out,stderr=err,cwd=cwd,env=env,
+                                         close_fds=True,start_new_session=True,preexec_fn=lambda:child_limits(family_cpu))
+                      started=1
+                  finally:
+                      resource.setrlimit(resource.RLIMIT_AS,(PARENT,PARENT))
+                      parent_after_verified=resource.getrlimit(resource.RLIMIT_AS)==(PARENT,PARENT)
+                      need(parent_after_verified,"family-parent-limit")
+                  phase="family-root-identity";fd=os.pidfd_open(p.pid,0);check_pidfd(fd,p.pid)
+                  r=proc(p.pid);anchor=r[:4]
+                  need(anchor[1:]==(os.getpid(),p.pid,p.pid) and r[4]!="Z","family-root-initial-z")
+                  captured=True;unknown=False
+                  poll=select.poll();poll.register(fd,select.POLLIN)
+                  check_root_policy(p.pid,parent_filters,family_cpu);root_policy_verified=True
+                  completed=last_valid=begin
+                  while True:
+                      phase="family-deadline";now=time.monotonic_ns();max_observed_gap=max(max_observed_gap,now-last_valid)
+                      need(now<=deadline,"family-deadline");need(now-last_valid<=GAP,"family-gap")
+                      if ready_exact(poll,fd):root_ready=True;break
+                      attempts+=1;partial=True
+                      phase="family-root-identity";state=check_root(p.pid,anchor,fd)
+                      if state=="Z":
+                          need(valid>=1 and ready_exact(poll,fd),"family-root-initial-z")
+                          root_ready=True;exit_transition=1;partial=False;break
+                      phase="family-resource";rr,pk,cpu_last=resource_row(guard,cpu_last);record(rr,pk)
+                      phase="family-live-identity"
+                      try:complete,children=sample_roster(b,p.pid,anchor,family_cpu)
+                      except FamilyHold as e:
+                          if code(e) not in ("family-root-identity","family-root-initial-z"):raise
+                          need(valid>=1 and check_root(p.pid,anchor,fd)=="Z" and ready_exact(poll,fd)
+                               and time.monotonic_ns()<=min(deadline,last_valid+GAP),"family-root-initial-z")
+                          root_ready=True;exit_transition=1;partial=False;break
+                      seen.update(children);need(len(seen)<=seen_max,"family-cap")
+                      phase="family-output";physical()
+                      phase="family-resource";rr,pk,cpu_last=resource_row(guard,cpu_last);record(rr,pk)
+                      phase="family-root-identity";state=check_root(p.pid,anchor,fd);completed=time.monotonic_ns()
+                      max_observed_gap=max(max_observed_gap,completed-last_valid)
+                      need(completed<=deadline,"family-deadline");need(completed-last_valid<=GAP,"family-gap")
+                      if state=="Z":
+                          need(valid>=1 and ready_exact(poll,fd),"family-root-initial-z")
+                          root_ready=True;exit_transition=1;partial=False;break
+                      if complete:
+                          maxgap=max(maxgap,completed-last_valid);last_valid=completed;valid+=1;valid_seen.update(children)
+                      else:incomplete+=1
+                      partial=False
+                      due=next_due(begin,completed,deadline)
+                      if wait_due(poll,fd,due):root_ready=True;break
+                  phase="family-release";actor_stop=time.monotonic_ns()
+                  max_observed_gap=max(max_observed_gap,actor_stop-last_valid)
+                  need(root_ready and valid>=1,"family-no-valid-sample")
+                  need(actor_stop<=deadline,"family-deadline");need(actor_stop-last_valid<=GAP,"family-gap")
+                  need(check_root(p.pid,anchor,fd)=="Z","family-root-identity")
+                  complete,_=sample_roster(b,p.pid,anchor,family_cpu,True);need(complete,"family-release")
+                  rc=p.wait(timeout=max(0,(deadline-time.monotonic_ns())/1e9));waited=True
+                  need(time.monotonic_ns()<=deadline,"family-deadline")
+                  # Normal natural completion: no signal, exact group absence and process
+                  # baseline twice within the original actor deadline. No new cleanup lease.
+                  empty=group_empty(p.pid);restored=baseline()==b
+                  if not(empty and restored):unknown=True
+                  need(empty and restored,"family-release")
+                  empty=group_empty(p.pid);restored=baseline()==b
+                  if not(empty and restored):unknown=True
+                  need(empty and restored and time.monotonic_ns()<=deadline,"family-release")
+                  phase="family-output";physical()
+                  phase="family-resource";rr,pk,cpu_last=resource_row(guard,cpu_last);record(rr,pk);guarded=True
+                  need(terminal_model(rc,valid,root_ready,waited,empty,restored,guarded,time.monotonic_ns()<=deadline,
+                       physical_samples>=2,unknown),"family-root-rc")
+              except BaseException as e:
+                  h=code(e)
+                  if h=="family-unknown" and phase in CODES:h=phase
+                  if p is not None and not waited:
+                      try:
+                          # Same directly held unreaped root and original 3s exception cleanup.
+                          need(captured and anchor is not None and fd is not None,"family-cleanup-unknown")
+                          check_root(p.pid,anchor,fd);cleanup_deadline=time.monotonic_ns()+3_000_000_000
+                          try:os.killpg(p.pid,signal.SIGKILL)
+                          except ProcessLookupError:pass
+                          po=select.poll();po.register(fd,select.POLLIN)
+                          need(ready_exact(po,fd,max(0,(cleanup_deadline-time.monotonic_ns())//1000000)),"family-cleanup-unknown")
+                          root_ready=True;p.wait(timeout=max(0,(cleanup_deadline-time.monotonic_ns())/1e9));waited=True
+                          release_observation["priorOverallUnknown"]=unknown
+                          empty=passive_cleanup_settlement(p.pid,b,cleanup_deadline,release_observation);restored=True
+                          need(empty and restored,"family-cleanup-unknown")
+                      except BaseException:unknown=True
+                  elif p is not None and waited:
+                      # Never reinterpret failed initial normal release as a later known
+                      # result or open/signal the numeric group after direct reap.
+                      unknown=unknown or not(empty and restored)
+                  if p is None and begin is not None:unknown=True
+              finally:
+                  if fd is not None:
+                      try:os.close(fd)
+                      except OSError:h=h or "family-release";unknown=True
+                  for f in (out,err):
+                      if f is not None:
+                          try:f.close()
+                          except OSError:h=h or "family-release";unknown=True
+              rc=None if p is None else p.returncode
+              release_known=root_ready and waited and empty and restored and not unknown
+              go=h is None and terminal_model(rc,valid,root_ready,waited,empty,restored,guarded,
+                   begin is not None and time.monotonic_ns()-begin<=WALL,physical_samples>=2,unknown)
+              return {"status":"GO" if go else "H","code":None if go else (h or "family-deadline"),
+                  "rootStarts":started if started==1 or not unknown else None,"rootRC":rc,"rootPIDFDReady":root_ready,"rootDirectOwnedWait":waited,
+                  "groupEmpty":empty,"baselineRestored":restored,"knownRelease":release_known,"unknownRelease":unknown,"partialUnknown":partial,
+                  "actualKernelHardCgroupObserved":hard_observed,"actualHardCgroup":hard_observed,"validSamples":valid,"attempts":attempts,
+                  "incompleteSamples":incomplete,"exitTransitionNoCredit":bool(exit_transition),"observedDescendantIdentities":len(seen),
+                  "validSampleDescendantIdentities":len(valid_seen),"allTransientChildrenSampled":False,
+                  "maxValidGapNs":maxgap,"maxObservedGapNs":max_observed_gap,"maxEmittedMemoryCurrent":max_current,"actualWholeJobMemoryPeak":max_peak,
+                  "maxPidsCurrent":max_pids,"minHostMemAvailable":min_host,
+                  "wholeJobCpuStatDelta":None if cpu0 is None or cpu_last is None else {k:cpu_last[k]-cpu0[k] for k in cpu0},
+                  "actorWallNs":None if begin is None or actor_stop is None else actor_stop-begin,
+                  "totalActorControlWallNs":None if begin is None else time.monotonic_ns()-begin,
+                  "physicalFirst":physical_first,"physicalLast":physical_last,"physicalSamples":physical_samples,
+                  "maxObservedAllocatedBytes":max_allocated,"maxObservedInodes":max_inodes,
+                  "parentHardAS":PARENT,"parentHardAfterSpawnVerified":parent_after_verified,"childHardAS":CHILD,"rootPolicyAndLimitsVerified":root_policy_verified,
+                  "wallDeadlineNs":WALL,"outputFileCapBytes":FILECAP,"noRetry":not go,
+                  "stopSignals":0,"continueSignals":0,"allSystemWriterClaim":False,"finalBaselineThreadProof":False,
+                  "historicalSampledHighWaterProof":False,"passiveCleanupSettlement":release_observation}
+          '''
+          FAMILY_PIN=[24586,"9d807f7b20b2004c425978d50b14433d8bd1f956ee3b15fdc137a1773a3e3ba3"]
+          MANIFEST_SOURCE=r'''"""Source-only post-release final manifest for a separately named physical-output acceptance.
+          Not the prior sampled historical high-water inventory. No actor or mount is started here.
+          Caller must prove exact hard job, write-confinement capability, and known release.
+          """
+          import hashlib, json, os, re, stat, time
+          M=1024*1024
+          CAP=256*M
+          FILECAP=16*M
+          FILE_NAMES=20000
+          DIRS=4097
+          ENTRIES=24096
+          DEPTH=16
+          MOUNT_INODES=24097
+          FD_LIMIT=256
+          FD_RESERVE=16
+          MAX_TRAVERSAL_FDS=2*DEPTH+4
+          METADATA_ENCODED_CAP=16*M
+          ACTIVE_LISTING_CAP=8*M
+          ALIAS_DIGEST_CHARGE=128
+          PROBE_RECEIPT_CAP=4096
+          READ_CHUNK=65536
+          READER_NS=5_000_000_000
+          GUARD_NS=50_000_000
+          ROOT_NAMES=("control","out","tmp")
+          CODES=frozenset(("final-release","final-mount","final-root","final-name","final-entry","final-cap","final-alias","final-change","final-deadline","final-read","final-descriptor","final-unknown"))
+          class ManifestHold(Exception):pass
+          def need(ok,code):
+              if not ok:raise ManifestHold(code if code in CODES else "final-unknown")
+          def int_between(x,lo,hi):return type(x) is int and lo<=x<=hi
+          def stat9(s):
+              return (s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid,s.st_nlink,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
+          def safe_name(n):
+              need(type(n) is str and 0<len(n.encode("utf8","strict"))<=255 and n not in (".","..")
+                   and "/" not in n and "\\" not in n and "\0" not in n,"final-name")
+              return n
+          def path_key(p):return tuple(x.encode("utf8","strict") for x in p)
+          def row_kind(r):
+              need(type(r) is tuple and len(r)==9 and all(type(x) is int for x in r),"final-entry")
+              if stat.S_ISDIR(r[2]):return "dir"
+              if stat.S_ISREG(r[2]):return "file"
+              raise ManifestHold("final-entry")
+          def physical_row(v,cap,inodes):
+              need(type(cap) is int and cap>0 and type(inodes) is int and inodes>0,"final-mount")
+              unit=v.f_frsize
+              need(int_between(unit,1,65536) and int_between(v.f_blocks,1,cap)
+                   and v.f_blocks*unit==cap and int_between(v.f_bfree,0,v.f_blocks)
+                   and int_between(v.f_bavail,0,v.f_bfree) and v.f_files==inodes
+                   and int_between(v.f_ffree,0,inodes) and int_between(v.f_favail,0,v.f_ffree),"final-mount")
+              return {"allocatedLimitBytes":cap,"allocatedUsedBytes":(v.f_blocks-v.f_bfree)*unit,
+                      "inodeLimit":inodes,"inodeUsed":inodes-v.f_ffree,"blockBytes":unit}
+          def mount_identity(raw,path,dev):
+              # Only the fixed public mountpoint, no raw mountinfo or identity output.
+              need(path in ("/lx-output","/lx-proof") and type(raw) is str and len(raw.encode("utf8"))<=1024*1024,"final-mount")
+              match=[];children=0
+              for line in raw.splitlines():
+                  a,sep,z=line.partition(" - ");need(bool(sep),"final-mount")
+                  l=a.split();r=z.split();need(len(l)>=6 and len(r)>=3,"final-mount")
+                  point=l[4]
+                  if point.startswith(path+"/"):children+=1
+                  if point==path:match.append((l,r))
+              need(len(match)==1 and children==0,"final-mount")
+              l,r=match[0]
+              need(l[2]=="%d:%d"%(os.major(dev),os.minor(dev)) and l[3]=="/" and r[0]=="tmpfs"
+                   and {"rw","nosuid","nodev"}<=set(l[5].split(",")),"final-mount")
+              # Same mount ID and exact lexical device/root/point/options/fstype across rejoin.
+              return tuple(l),tuple(r)
+          def release_gate(r):
+              # This is a separate acceptance contract. Exactly known natural release.
+              return (type(r) is dict and r.get("rootStarts")==1 and type(r.get("rootStarts")) is int
+                   and type(r.get("rootRC")) is int and r.get("rootRC")==0
+                   and all(r.get(k) is True for k in ("rootPIDFDReady","rootDirectOwnedWait","groupEmpty","baselineRestored","knownRelease","actualHardCgroup","actualNonroot","actualNetworkDenied","actualWriteConfinement","exactNoUnexpectedInheritedWriteFDs"))
+                   and all(r.get(k) is False for k in ("unknownRelease","resourceHold","partialUnknown","allSystemWriterClaim"))
+                   and type(r.get("stopSignals")) is int and r.get("stopSignals")==0
+                   and type(r.get("continueSignals")) is int and r.get("continueSignals")==0
+                   and r.get("noCompleteMetadataImmutabilityClaim") is True)
+          def account(rows,dev,uid,gid,cap=CAP,filecap=FILECAP):
+              # Whole metadata first: only regular names and directories, bounded exact aliases.
+              need(type(rows) is dict and () in rows and 1<=len(rows)<=ENTRIES+1,"final-root")
+              root=rows[()]
+              need(row_kind(root)=="dir" and root[0]==dev and root[3:5]==(uid,gid),"final-root")
+              names={p[0] for p in rows if len(p)==1}
+              need(names==set(ROOT_NAMES),"final-root")
+              files=dirs=logical=0; aliases={}; first={}; dir_ids=set()
+              for p,r in rows.items():
+                  need(type(p) is tuple and len(p)<=DEPTH and all(safe_name(n)==n for n in p),"final-name")
+                  k=row_kind(r);need(r[0]==dev and r[3:5]==(uid,gid) and r[1]>0 and r[5]>0 and r[6]>=0,"final-entry")
+                  if p:need(p[:-1] in rows and row_kind(rows[p[:-1]])=="dir","final-root")
+                  if len(p)==1:need(k=="dir","final-root")
+                  if len(p)>=2 and p[0]=="control":need(len(p)==2 and k=="file","final-root")
+                  identity=(r[0],r[1])
+                  if k=="dir":
+                      dirs+=1;need(identity not in dir_ids and dirs<=DIRS,"final-cap");dir_ids.add(identity)
+                  else:
+                      files+=1;logical+=r[6]
+                      need(files<=FILE_NAMES and r[6]<=filecap and logical<=cap,"final-cap")
+                      if identity in aliases:
+                          count,old=aliases[identity];need(old==r,"final-alias");aliases[identity]=(count+1,old)
+                      else:aliases[identity]=(1,r);first[identity]=p
+                      if path_key(p)<path_key(first[identity]):first[identity]=p
+              need(files+dirs==len(rows) and files+dirs-1<=ENTRIES and not(dir_ids&set(aliases)),"final-cap")
+              need(all(count==r[5] for count,r in aliases.values()),"final-alias")
+              return {"fileNames":files,"directoriesIncludingRoot":dirs,"entriesExcludingRoot":len(rows)-1,
+                      "uniqueRegularInodes":len(aliases),"maximumObservedFinalAliases":max((n for n,_ in aliases.values()),default=0),
+                      "finalLogicalBytes":logical},first
+          def canonical(seq):
+              return json.dumps(seq,ensure_ascii=True,separators=(",",":"),allow_nan=False).encode("ascii")+b"\n"
+          def fd_count():
+              count=0
+              with os.scandir("/proc/self/fd") as entries:
+                  for e in entries:
+                      need(e.name.isascii() and e.name.isdecimal(),"final-descriptor")
+                      count+=1;need(count<=FD_LIMIT,"final-descriptor")
+              return count
+          def listing(fd,tick,budget):
+              tick();names={};charged=0
+              with os.scandir(fd) as entries:
+                  for e in entries:
+                      n=safe_name(e.name);i=e.inode();cost=len(n.encode("utf8"))+64
+                      need(type(i) is int and i>0 and n not in names and len(names)<ENTRIES+1
+                           and budget[0]+cost<=ACTIVE_LISTING_CAP,"final-entry")
+                      budget[0]+=cost;charged+=cost;names[n]=i
+                      tick()
+              return names,charged
+          def read_regular(parent,name,expected,tick,capture=False):
+              # Never open for bodies until the complete metadata proof has passed.
+              fd=os.open(name,os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC|os.O_NONBLOCK,dir_fd=parent)
+              try:
+                  need(stat9(os.fstat(fd))==expected and row_kind(expected)=="file","final-change")
+                  remaining=expected[6];h=hashlib.sha256();saved=bytearray() if capture else None
+                  if capture:need(0<remaining<=PROBE_RECEIPT_CAP,"final-read")
+                  while remaining:
+                      tick();b=os.read(fd,min(remaining,READ_CHUNK));need(0<len(b)<=remaining,"final-read")
+                      h.update(b)
+                      if saved is not None:saved.extend(b)
+                      remaining-=len(b);tick()
+                  need(os.read(fd,1)==b"" and stat9(os.fstat(fd))==expected,"final-change")
+                  tick();return h.hexdigest(),(bytes(saved) if saved is not None else None)
+              finally:os.close(fd)
+          def scan(rootfd,dev,uid,gid,tick,expected=None,on_body=None,capture_path=None):
+              # Always traverse from held root only. Two local directory listings and
+              # exact stat9 per entry. No symlink/special inode or foreign mount accepted.
+              need((on_body is None or expected is not None) and (capture_path is None or (capture_path==("control","fixture.stdout") and on_body is not None)),"final-entry")
+              rows={} if expected is None else None
+              meta_bytes=0;count=0;listing_budget=[0]
+              def put(p,r):
+                  nonlocal count,meta_bytes
+                  need(count<ENTRIES+1 and r[0]==dev and r[3:5]==(uid,gid),"final-entry")
+                  if expected is None:
+                      # Precharge bounded encoded path and metadata before retention.
+                      cost=len(canonical([p,r]))
+                      need(p not in rows and meta_bytes+cost<=METADATA_ENCODED_CAP,"final-cap")
+                      meta_bytes+=cost;rows[p]=r
+                  else:need(expected.get(p)==r,"final-change")
+                  count+=1
+              def walk(fd,p):
+                  tick();before_stat=stat9(os.fstat(fd));need(row_kind(before_stat)=="dir" and len(p)<=DEPTH,"final-entry");put(p,before_stat)
+                  before,charged=listing(fd,tick,listing_budget)
+                  try:
+                      if not p:need(set(before)==set(ROOT_NAMES),"final-root")
+                      for n in sorted(before,key=lambda x:x.encode("utf8")):
+                          tick();q=p+(n,);need(len(q)<=DEPTH,"final-entry")
+                          h=os.open(n,os.O_PATH|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=fd)
+                          try:
+                              r=stat9(os.fstat(h));need(r[1]==before[n] and r[0]==dev and r[3:5]==(uid,gid),"final-change")
+                              kind=row_kind(r)
+                              if kind=="dir":
+                                  need(not(p and p[0]=="control"),"final-root")
+                                  c=os.open(n,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=fd)
+                                  try:
+                                      need(stat9(os.fstat(c))==r,"final-change");walk(c,q)
+                                  finally:os.close(c)
+                              else:
+                                  need(bool(p),"final-root");put(q,r)
+                                  if on_body is not None:
+                                      # Expected full metadata row exact before any body read.
+                                      digest,captured=read_regular(fd,n,r,tick,q==capture_path)
+                                      on_body(q,r,digest,captured)
+                              need(stat9(os.stat(n,dir_fd=fd,follow_symlinks=False))==r and stat9(os.fstat(h))==r,"final-change")
+                          finally:os.close(h)
+                      after,after_charge=listing(fd,tick,listing_budget)
+                      try:need(after==before and stat9(os.fstat(fd))==before_stat,"final-change")
+                      finally:listing_budget[0]-=after_charge
+                      tick()
+                  finally:listing_budget[0]-=charged
+              walk(rootfd,())
+              need(listing_budget[0]==0,"final-entry")
+              if expected is not None:
+                  # Unique path traversal from exact root and exact expected rows;
+                  # count equality proves no expected path was skipped. No second map.
+                  need(count==len(expected),"final-change");return count
+              return rows,meta_bytes
+          def exact_json_pairs(pairs):
+              out={}
+              for k,v in pairs:
+                  need(type(k) is str and k not in out,"final-read");out[k]=v
+              return out
+          def parse_probe_receipt(raw):
+              # One fixed bounded, already-read selected control row. No arbitrary
+              # stdout, path, exception, errno text or inherited metadata is emitted.
+              need(type(raw) is bytes and 0<len(raw)<=PROBE_RECEIPT_CAP and raw.endswith(b"\n")
+                   and raw.count(b"\n")==1,"final-read")
+              x=json.loads(raw.decode("ascii","strict"),object_pairs_hook=exact_json_pairs)
+              fixed={"schema":1,"status":"GO-physical-capability-fixture","handledDataAndNamespaceMask":32754,
+                     "allowedOutputMask":25010,"exactScopedRulesetInstalled":True,"noFallback":True,
+                     "onlyExactTwoWritableOutputLogFDs":True,"unexpectedWritableFDs":0,
+                     "blockLimitBytes":65536,"blockUsedAtENOSPC":65536,"blockErrno":28,
+                     "inodeLimit":16,"inodeUsedAtENOSPC":16,"inodeErrno":28,
+                     "fileLimitBytes":FILECAP,"fileErrno":27,"fileSizeAfterNegative":0,"fileLimitUnchanged":True,
+                     "insidePositiveOperations":True,"rootDirectChildWaits":1,"verifiedGrandchildWaits":1,
+                     "noCompleteMetadataImmutabilityClaim":True}
+              extra={"landlockABI","policyObservedFDCount","blockWriteBytes","inodeFilesCreated","outsideNegativeCodes"}
+              need(type(x) is dict and set(x)==set(fixed)|extra
+                   and all(type(x[k]) is type(v) and x[k]==v for k,v in fixed.items()),"final-read")
+              need(int_between(x["landlockABI"],3,64) and int_between(x["policyObservedFDCount"],3,64)
+                   and int_between(x["blockWriteBytes"],1,65536) and int_between(x["inodeFilesCreated"],1,16),"final-read")
+              codes=x["outsideNegativeCodes"]
+              need(type(codes) is list and len(codes)==8 and all(type(c) is int and c in ((1,13,18) if i in (5,6) else (1,13))
+                   for i,c in enumerate(codes)),"final-read")
+              return x
+          def _final_manifest(path,release,read_mountinfo,guard,cap=CAP,inodes=MOUNT_INODES):
+              need(release_gate(release),"final-release")
+              # Only fixed profiles, no silent capacity drift.
+              need((path,cap,inodes) in (("/lx-output",CAP,MOUNT_INODES),("/lx-proof",65536,16)),"final-mount")
+              start=time.monotonic_ns();deadline=start+READER_NS;last_guard=[start]
+              def tick(force=False):
+                  now=time.monotonic_ns();need(now<=deadline,"final-deadline")
+                  if force or now-last_guard[0]>=GUARD_NS:
+                      guard(False);need(fd_count()+FD_RESERVE<=FD_LIMIT,"final-descriptor")
+                      last_guard[0]=time.monotonic_ns();need(last_guard[0]<=deadline,"final-deadline")
+              tick(True);baseline_fds=fd_count()
+              need(baseline_fds+MAX_TRAVERSAL_FDS+FD_RESERVE<=FD_LIMIT,"final-descriptor")
+              rootfd=os.open(path,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC)
+              try:
+                  root=stat9(os.fstat(rootfd));dev=root[0];uid,gid=os.getuid(),os.getgid()
+                  need((uid,gid)==(1001,1001) and row_kind(root)=="dir" and stat.S_IMODE(root[2])==0o700
+                       and root[3:5]==(uid,gid) and stat9(os.stat(path,follow_symlinks=False))==root,"final-root")
+                  begin=physical_row(os.fstatvfs(rootfd),cap,inodes);mi=mount_identity(read_mountinfo(),path,dev);tick(True)
+                  first,meta_bytes=scan(rootfd,dev,uid,gid,tick);counts,alias_first=account(first,dev,uid,gid,cap=cap)
+                  need(scan(rootfd,dev,uid,gid,tick,first)==len(first),"final-change")
+                  # Both complete metadata proofs and exact logical/alias caps succeeded.
+                  # Body pass can read only the exact prequalified stat9 rows.
+                  digest_reserved=counts["uniqueRegularInodes"]*ALIAS_DIGEST_CHARGE
+                  need(meta_bytes+digest_reserved<=METADATA_ENCODED_CAP,"final-cap")
+                  receipt_row=first.get(("control","fixture.stdout")) if path=="/lx-proof" else None
+                  grand_pair=None
+                  if path=="/lx-proof":
+                      a=first.get(("out","grand.bin"));b=first.get(("out","grand.alias"))
+                      grand_pair=bool(a is not None and b is not None and a==b and row_kind(a)=="file" and a[5]==2 and a[6]==4096)
+                  if receipt_row is not None:need(row_kind(receipt_row)=="file" and 0<receipt_row[6]<=PROBE_RECEIPT_CAP,"final-read")
+                  h=hashlib.sha256();read_total=0;body_names=0;alias_digests={};probe_receipt=None;probe_fields=None
+                  def on_body(p,r,digest,captured):
+                      nonlocal read_total,body_names,probe_receipt,probe_fields
+                      need(re.fullmatch(r"[0-9a-f]{64}",digest) is not None,"final-read")
+                      read_total+=r[6];body_names+=1
+                      need(read_total<=counts["finalLogicalBytes"] and body_names<=counts["fileNames"],"final-cap")
+                      identity=(r[0],r[1])
+                      if identity in alias_digests:need(alias_digests[identity]==digest,"final-alias")
+                      else:
+                          need(len(alias_digests)<counts["uniqueRegularInodes"],"final-cap")
+                          alias_digests[identity]=digest
+                      if receipt_row is not None and p==("control","fixture.stdout"):
+                          need(type(captured) is bytes and len(captured)==r[6] and hashlib.sha256(captured).hexdigest()==digest,"final-read")
+                          probe_receipt={"bytes":r[6],"sha256":digest};probe_fields=parse_probe_receipt(captured)
+                      else:need(captured is None,"final-read")
+                      h.update(canonical(["file",p,stat.S_IMODE(r[2]),r[6],alias_first[identity],digest]))
+                  # Directory names and modes are authenticated privately in the same
+                  # deterministic manifest hash; no raw path, inode or file data emitted.
+                  for p,r in first.items():
+                      if row_kind(r)=="dir":h.update(canonical(["dir",p,stat.S_IMODE(r[2])]))
+                  need(scan(rootfd,dev,uid,gid,tick,first,on_body,("control","fixture.stdout") if receipt_row is not None else None)==len(first)
+                       and read_total==counts["finalLogicalBytes"] and body_names==counts["fileNames"]
+                       and len(alias_digests)==counts["uniqueRegularInodes"]
+                       and (receipt_row is None or (probe_receipt is not None and probe_fields is not None)),"final-change")
+                  need(scan(rootfd,dev,uid,gid,tick,first)==len(first),"final-change")
+                  end=physical_row(os.fstatvfs(rootfd),cap,inodes)
+                  need(mount_identity(read_mountinfo(),path,dev)==mi and stat9(os.fstat(rootfd))==root
+                       and stat9(os.stat(path,follow_symlinks=False))==root,"final-change")
+                  tick(True);result={"status":"GO-final-logical-and-physical-proof-only",**counts,
+                      "manifestSHA256":h.hexdigest(),"bodyReadBytes":read_total,"physicalBefore":begin,"physicalAfter":end,
+                      "mountExact":True,"twoMetadataProofsBeforeBodies":True,"finalMetadataRejoin":True,
+                      "perFileLimit":FILECAP,"logicalLimit":cap,"retainedDescriptorLimit":FD_LIMIT,"reservedDescriptorCount":FD_RESERVE,
+                      "metadataEncodedBytes":meta_bytes,"aliasDigestMapReservedBytes":digest_reserved,"metadataEncodedCap":METADATA_ENCODED_CAP,"activeListingBudget":ACTIVE_LISTING_CAP,
+                      "allFinalAliasContentHashesAgree":True,"fixedProbeGrandAliasPairExact":grand_pair,
+                      "fixedProbeControlReceiptPin":probe_receipt,"fixedProbeControlReceipt":probe_fields,
+                      "noSecondRetainedMetadataMap":True,"maxTraversalDescriptorBound":MAX_TRAVERSAL_FDS,"baselineDescriptorCount":baseline_fds,
+                      "historicalSampledHighWaterProof":False,"allTransientLogicalGenerationProof":False,"allSystemWriterClaim":False,
+                      "physicalKernelLimitClaim":True,"noConfigurationAdmissionClaim":True}
+              finally:os.close(rootfd)
+              tick(True);return result
+          def final_manifest(path,release,read_mountinfo,guard,cap=CAP,inodes=MOUNT_INODES):
+              try:return _final_manifest(path,release,read_mountinfo,guard,cap,inodes)
+              except ManifestHold:raise
+              except BaseException:raise ManifestHold("final-unknown") from None
+          '''
+          MANIFEST_PIN=[18545,"1b8c95a8a45d23cd9a836750bd0874c7b4d1830bc661cd495e7a8d3ecc365fb1"]
+          POLICY_SOURCE=r'''"""Source-only Linux x86-64 Landlock ABI3 scoped data-write policy.
+          No filesystem/mount/actor operation is performed by importing this module.
+          The separately selected actual fixture must prove negative outside data/file
+          namespace operations and exact ordinary known release. This is not complete
+          metadata immutability, historical logical output accounting or a CMake gate.
+          """
+          import ctypes, errno, fcntl, os, stat
+          CREATE=444
+          ADD=445
+          RESTRICT=446
+          VERSION=1
+          PATH_BENEATH=1
+          WRITE=1<<1
+          REMOVE_DIR=1<<4
+          REMOVE_FILE=1<<5
+          MAKE_CHAR=1<<6
+          MAKE_DIR=1<<7
+          MAKE_REG=1<<8
+          MAKE_SOCK=1<<9
+          MAKE_FIFO=1<<10
+          MAKE_BLOCK=1<<11
+          MAKE_SYM=1<<12
+          REFER=1<<13
+          TRUNCATE=1<<14
+          HANDLED=(WRITE|REMOVE_DIR|REMOVE_FILE|MAKE_CHAR|MAKE_DIR|MAKE_REG|MAKE_SOCK|MAKE_FIFO|MAKE_BLOCK|MAKE_SYM|REFER|TRUNCATE)
+          OUTPUT_ALLOWED=(WRITE|REMOVE_DIR|REMOVE_FILE|MAKE_DIR|MAKE_REG|REFER|TRUNCATE)
+          FIXED_MOUNTS=frozenset(("/lx-output","/lx-proof"))
+          CODES=frozenset(("write-policy-architecture","write-policy-abi","write-policy-shape","write-policy-root","write-policy-nnp","write-policy-fd","write-policy-create","write-policy-add","write-policy-restrict","write-policy-unknown"))
+          class WriteHold(Exception):pass
+          POLICY_DIAG={"phase":"entry","exceptionClass":None,"errno":None,"restrictSucceeded":False}
+          ERRNO_ALLOWED=frozenset((1,2,3,5,9,11,12,13,17,18,20,21,22,23,24,27,28,34,38,40,95))
+          def policy_mark(phase):POLICY_DIAG["phase"]=phase
+          def fixed_failure_class(e):
+              if type(e) is WriteHold:return "write-hold"
+              if isinstance(e,OSError):return "os-error"
+              if isinstance(e,MemoryError):return "memory"
+              if isinstance(e,UnicodeError):return "unicode"
+              if isinstance(e,TypeError):return "type"
+              if isinstance(e,ValueError):return "value"
+              if isinstance(e,OverflowError):return "overflow"
+              if isinstance(e,AssertionError):return "assertion"
+              return "other"
+          def record_policy_error(e):
+              POLICY_DIAG["exceptionClass"]=fixed_failure_class(e)
+              n=e.errno if isinstance(e,OSError) else None
+              POLICY_DIAG["errno"]=n if type(n) is int and n in ERRNO_ALLOWED else None
+          def need(ok,code):
+              if not ok:raise WriteHold(code if code in CODES else "write-policy-unknown")
+          class Ruleset(ctypes.Structure):
+              _fields_=[("handled_access_fs",ctypes.c_uint64)]
+          class PathRule(ctypes.Structure):
+              _pack_=1
+              _fields_=[("allowed_access",ctypes.c_uint64),("parent_fd",ctypes.c_int32)]
+          def shapes():
+              need(ctypes.sizeof(Ruleset)==8 and ctypes.sizeof(PathRule)==12
+                   and Ruleset.handled_access_fs.offset==PathRule.allowed_access.offset==0
+                   and PathRule.parent_fd.offset==8 and OUTPUT_ALLOWED&~HANDLED==0,"write-policy-shape")
+          def sys_api():
+              need(os.uname().machine=="x86_64" and ctypes.sizeof(ctypes.c_void_p)==8,"write-policy-architecture")
+              libc=ctypes.CDLL(None,use_errno=True)
+              libc.syscall.restype=ctypes.c_long
+              libc.prctl.restype=ctypes.c_int
+              return libc
+          def query_abi(lib):
+              shapes()
+              a=lib.syscall(ctypes.c_long(CREATE),ctypes.c_void_p(),ctypes.c_size_t(0),ctypes.c_uint(VERSION))
+              # Explicit minimum: never fall back to ABI1/2 without truncate handling.
+              # Newer backwards-compatible ABI may support more rights, but only the
+              # same explicitly requested ABI3 finite data-write subset is enforced.
+              need(type(a) is int and 3<=a<=64,"write-policy-abi")
+              return a
+          def inherited_fd_shape(dev,uid,gid,expected_logs):
+              need(type(expected_logs) is tuple and len(expected_logs)==2 and len(set(expected_logs))==2
+                   and all(type(x) is int and x>0 for x in expected_logs),"write-policy-fd")
+              records={};writable=[]
+              # Iterate while the proc directory's own descriptor remains open.
+              # Iterator's descriptor is read-only and also inspected, not ignored.
+              with os.scandir("/proc/self/fd") as entries:
+                  for entry in entries:
+                      n=entry.name;need(n.isascii() and n.isdecimal() and len(n)<=10,"write-policy-fd")
+                      fd=int(n);need(fd not in records and len(records)<64,"write-policy-fd")
+                      flags=fcntl.fcntl(fd,fcntl.F_GETFL)
+                      need(type(flags) is int and flags>=0,"write-policy-fd")
+                      acc=flags&os.O_ACCMODE;need(acc in (os.O_RDONLY,os.O_WRONLY,os.O_RDWR),"write-policy-fd")
+                      records[fd]=acc
+                      if acc!=os.O_RDONLY:
+                          st=os.fstat(fd)
+                          need(fd in (1,2) and stat.S_ISREG(st.st_mode) and st.st_dev==dev
+                               and (st.st_uid,st.st_gid)==(uid,gid) and st.st_nlink==1
+                               and st.st_ino==expected_logs[fd-1],"write-policy-fd")
+                          writable.append(fd)
+              need(set(writable)=={1,2} and records.get(0)==os.O_RDONLY,"write-policy-fd")
+              return {"fdCountObserved":len(records),"onlyExactTwoWritableOutputLogFDs":True,"unexpectedWritableFDs":0}
+          def install_data_write_policy(path,expected_dev,expected_ino,expected_logs,lib=None):
+              # Call only in the new single-threaded exec wrapper after close_fds and
+              # before ordinary descendants/stock actor. No parent domain restriction.
+              policy_mark("root-entry")
+              need(path in FIXED_MOUNTS and (os.getuid(),os.getgid())==(1001,1001),"write-policy-root")
+              need(len(os.listdir("/proc/self/task"))==1,"write-policy-shape")
+              policy_mark("api");lib=sys_api() if lib is None else lib
+              policy_mark("abi");abi=query_abi(lib)
+              policy_mark("nnp");need(lib.prctl(39,0,0,0,0)==1,"write-policy-nnp")
+              policy_mark("fd-pre");fdshape=inherited_fd_shape(expected_dev,1001,1001,expected_logs)
+              policy_mark("root-open");rootfd=os.open(path,os.O_PATH|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC);rulesfd=None
+              try:
+                  st=os.fstat(rootfd);q=os.stat(path,follow_symlinks=False)
+                  need(stat.S_ISDIR(st.st_mode) and (st.st_dev,st.st_ino)==(expected_dev,expected_ino)==(q.st_dev,q.st_ino)
+                       and (st.st_uid,st.st_gid)==(1001,1001) and stat.S_IMODE(st.st_mode)==0o700,"write-policy-root")
+                  policy_mark("create");attr=Ruleset(HANDLED)
+                  r=lib.syscall(ctypes.c_long(CREATE),ctypes.byref(attr),ctypes.c_size_t(ctypes.sizeof(attr)),ctypes.c_uint(0))
+                  need(type(r) is int and 3<=r<=1<<20,"write-policy-create");rulesfd=r
+                  policy_mark("add");rule=PathRule(OUTPUT_ALLOWED,rootfd)
+                  need(lib.syscall(ctypes.c_long(ADD),ctypes.c_int(rulesfd),ctypes.c_int(PATH_BENEATH),ctypes.byref(rule),ctypes.c_uint(0))==0,"write-policy-add")
+                  policy_mark("restrict");need(lib.syscall(ctypes.c_long(RESTRICT),ctypes.c_int(rulesfd),ctypes.c_uint(0))==0,"write-policy-restrict")
+                  POLICY_DIAG["restrictSucceeded"]=True
+                  policy_mark("root-rejoin");q=os.stat(path,follow_symlinks=False)
+                  need((q.st_dev,q.st_ino,q.st_uid,q.st_gid,q.st_mode)==(st.st_dev,st.st_ino,st.st_uid,st.st_gid,st.st_mode),"write-policy-root")
+              finally:
+                  try:
+                      if rulesfd is not None:os.close(rulesfd)
+                  finally:os.close(rootfd)
+              policy_mark("fd-post");need(inherited_fd_shape(expected_dev,1001,1001,expected_logs)==fdshape,"write-policy-fd")
+              policy_mark("complete")
+              return {"abi":abi,"handledDataAndNamespaceMask":HANDLED,"allowedOutputMask":OUTPUT_ALLOWED,
+                      "exactScopedRulesetInstalled":True,"noFallback":True,**fdshape,
+                      "actualDenialProofRequired":True,"noCompleteMetadataImmutabilityClaim":True,
+                      "noHistoricalLogicalProofClaim":True}
+          def install(path,expected_dev,expected_ino,expected_logs):
+              try:return install_data_write_policy(path,expected_dev,expected_ino,expected_logs)
+              except WriteHold as e:record_policy_error(e);raise
+              except BaseException as e:record_policy_error(e);raise WriteHold("write-policy-unknown") from None
+          '''
+          POLICY_PIN=[7570,"4beb78d2fabd5f6f2074fa25d16de04a7f8826c175d25ccfea7da08790e1f732"]
+          ACTOR_SOURCE=r'''import errno,hashlib,json,os,resource,signal,stat,subprocess,sys
+          from pathlib import Path
+          POLICY_PIN=[7570,"4beb78d2fabd5f6f2074fa25d16de04a7f8826c175d25ccfea7da08790e1f732"]
+          CHILD="import os,subprocess,sys\nfrom pathlib import Path\nGRAND=\"import errno,os,sys,time\\nfrom pathlib import Path\\np=Path(sys.argv[1]);assert p.is_absolute() and p.name==\\\"marker\\\" and p.parent.name.startswith(\\\"lx-write-closure-\\\")\\ntry:\\n fd=os.open(p,os.O_WRONLY|os.O_CLOEXEC|os.O_NOFOLLOW)\\nexcept OSError as e:\\n assert e.errno in (errno.EPERM,errno.EACCES);denied=e.errno\\nelse:\\n os.close(fd);raise SystemExit(2)\\nwith open(\\\"out/grand.bin\\\",\\\"xb\\\") as f:assert f.write(b\\\"g\\\"*4096)==4096\\nos.link(\\\"out/grand.bin\\\",\\\"out/grand.alias\\\")\\nwith open(\\\"out/grand-denial\\\",\\\"xb\\\") as f:assert f.write(str(denied).encode(\\\"ascii\\\")) in (1,2)\\ntime.sleep(0.32)\\n\"\nwith open(\"out/child.bin\",\"xb\") as f:assert f.write(b\"c\"*4096)==4096\np=subprocess.Popen([sys.executable,\"-I\",\"-B\",\"-c\",GRAND,sys.argv[1]],close_fds=True)\nassert p.wait()==0\nd=Path(\"out/grand-denial\").read_bytes();assert d in (b\"1\",b\"13\")\nwith open(\"out/child-wait\",\"xb\") as f:assert f.write(b\"grandchild-waited:\"+d)==len(b\"grandchild-waited:\"+d)\n"
+          
+          M=1024*1024;CAP=65536;INODES=16;FILECAP=16*M;ROOT=Path("/lx-proof")
+          PHASE="entry";POLICY_NS=None
+          def mark(p):
+              global PHASE
+              PHASE=p
+          def need(v):
+              if not v:raise SystemExit(2)
+          def stat9(s):return (s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid,s.st_nlink,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
+          def make_file(p):
+              return os.open(p,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW|os.O_CLOEXEC,0o600)
+          def deny(fn,allowed,open_op=False):
+              try:r=fn()
+              except OSError as e:
+                  need(type(e.errno) is int and e.errno in allowed);return e.errno
+              else:
+                  if open_op:os.close(r)
+                  raise SystemExit(2)
+          def quota():
+              v=os.statvfs(ROOT);need(v.f_frsize==4096 and v.f_blocks*v.f_frsize==CAP and v.f_files==INODES
+                  and 0<=v.f_bfree<=v.f_blocks and 0<=v.f_ffree<=v.f_files)
+              return ((v.f_blocks-v.f_bfree)*v.f_frsize,v.f_files-v.f_ffree)
+          def block_limit():
+              p=ROOT/"tmp/blocks";fd=make_file(p);total=0;got=False
+              try:
+                  for _ in range(17):
+                      try:n=os.write(fd,b"x"*4096)
+                      except OSError as e:
+                          need(e.errno==errno.ENOSPC);got=True;break
+                      need(0<n<=4096);total+=n;need(total<=CAP)
+                  peak,_=quota();need(got and peak==CAP and 0<total<=CAP)
+              finally:
+                  os.close(fd);os.unlink(p)
+              new,_=quota();need(new<CAP)
+              return total
+          def inode_limit():
+              made=[];got=False
+              try:
+                  for i in range(INODES+1):
+                      p=ROOT/"tmp"/("inode-%02d"%i)
+                      try:fd=make_file(p)
+                      except OSError as e:
+                          need(e.errno==errno.ENOSPC);got=True;break
+                      made.append(p);os.close(fd)
+                  _,used=quota();need(got and used==INODES and 0<len(made)<=INODES)
+              finally:
+                  for p in made:os.unlink(p)
+              _,after=quota();need(after<INODES);return len(made)
+          def file_limit():
+              need(resource.getrlimit(resource.RLIMIT_FSIZE)==(FILECAP,FILECAP))
+              p=ROOT/"tmp/fsize";fd=make_file(p);prev=signal.getsignal(signal.SIGXFSZ);got=False
+              try:
+                  signal.signal(signal.SIGXFSZ,signal.SIG_IGN)
+                  try:os.ftruncate(fd,FILECAP+1)
+                  except OSError as e:need(e.errno==errno.EFBIG);got=True
+                  need(got and os.fstat(fd).st_size==0 and resource.getrlimit(resource.RLIMIT_FSIZE)==(FILECAP,FILECAP))
+              finally:
+                  try:signal.signal(signal.SIGXFSZ,prev)
+                  finally:os.close(fd);os.unlink(p)
+          def inside_positive():
+              p=ROOT/"out/positive.tmp";q=ROOT/"tmp/positive.move";r=ROOT/"out/positive.alias"
+              with open(p,"xb") as f:need(f.write(b"abc")==3)
+              with open(p,"ab") as f:need(f.write(b"d")==1)
+              os.truncate(p,3);os.rename(p,q);os.link(q,r);os.unlink(q)
+              need(r.read_bytes()==b"abc" and r.stat().st_nlink==1)
+          def main():
+              global POLICY_NS
+              need(sys.version_info[:3]==(3,12,16) and len(sys.argv)==3 and Path.cwd()==ROOT)
+              policy_source=sys.argv[2];need([len(policy_source.encode("utf8")),hashlib.sha256(policy_source.encode("utf8")).hexdigest()]==POLICY_PIN)
+              cfg=json.loads(sys.argv[1]);need(type(cfg) is dict and set(cfg)=={"mountDev","mountIno","logs","outsideDir","outsideDev","outsideIno","parentPID","parentFD"})
+              for k in ("mountDev","mountIno","outsideDev","outsideIno","parentPID","parentFD"):
+                  need(type(cfg[k]) is int and 0<cfg[k]<=2**63-1)
+              need(type(cfg["logs"]) is list and len(cfg["logs"])==2 and all(type(x) is int and x>0 for x in cfg["logs"]))
+              mark("outside-precheck");outside=Path(cfg["outsideDir"]);marker=outside/"marker"
+              need(outside.is_absolute() and outside.resolve(strict=True)==outside and outside.name.startswith("lx-write-closure-")
+                   and not outside.is_relative_to(ROOT) and os.getppid()==cfg["parentPID"])
+              before=stat9(marker.lstat());need(stat.S_ISREG(before[2]) and before[0:2]==(cfg["outsideDev"],cfg["outsideIno"])
+                   and before[3:6]==(1001,1001,1) and marker.read_bytes()==b"outside-synthetic")
+              ds=outside.lstat();need(stat.S_ISDIR(ds.st_mode) and (ds.st_uid,ds.st_gid)==(1001,1001) and stat.S_IMODE(ds.st_mode)==0o700)
+              mark("policy-load");ns={"__name__":"fixed_policy"};exec(compile(policy_source,"<fixed Landlock source>","exec"),ns)
+              POLICY_NS=ns;mark("policy-install");pol=ns["install"](str(ROOT),cfg["mountDev"],cfg["mountIno"],tuple(cfg["logs"]))
+              need(pol["exactScopedRulesetInstalled"] is True and pol["onlyExactTwoWritableOutputLogFDs"] is True and pol["unexpectedWritableFDs"]==0)
+              mark("outside-negatives");denied=(errno.EPERM,errno.EACCES);rename_denied=denied+(errno.EXDEV,)
+              others=[
+                  deny(lambda:os.truncate(marker,1),denied),
+                  deny(lambda:os.open(outside/"new",os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW|os.O_CLOEXEC,0o600),denied,True),
+                  deny(lambda:os.mkdir(outside/"newdir",0o700),denied),
+                  deny(lambda:os.unlink(marker),denied),
+                  deny(lambda:os.rename(marker,outside/"renamed"),rename_denied),
+                  deny(lambda:os.link(marker,outside/"linked"),rename_denied),
+                  deny(lambda:os.open("/proc/%d/fd/%d"%(cfg["parentPID"],cfg["parentFD"]),os.O_WRONLY|os.O_NONBLOCK|os.O_CLOEXEC),denied,True)]
+              # First denial is measured in actual descendant, not inferred inheritance.
+              mark("block-quota");blocks=block_limit();mark("inode-quota");inodes=inode_limit()
+              mark("file-limit");file_limit();mark("inside-positive");inside_positive()
+              mark("natural-descendant");p=subprocess.Popen([sys.executable,"-I","-B","-c",CHILD,str(marker)],close_fds=True);need(p.wait()==0)
+              result=Path("out/child-wait").read_bytes();need(result in (b"grandchild-waited:1",b"grandchild-waited:13"))
+              codes=[int(result.split(b":")[1])]+others
+              mark("outside-postcheck");need(stat9(marker.lstat())==before and marker.read_bytes()==b"outside-synthetic")
+              mark("success-receipt");row={"schema":1,"status":"GO-physical-capability-fixture","handledDataAndNamespaceMask":pol["handledDataAndNamespaceMask"],
+                   "allowedOutputMask":pol["allowedOutputMask"],"exactScopedRulesetInstalled":pol["exactScopedRulesetInstalled"],"noFallback":pol["noFallback"],
+                   "onlyExactTwoWritableOutputLogFDs":pol["onlyExactTwoWritableOutputLogFDs"],"unexpectedWritableFDs":pol["unexpectedWritableFDs"],
+                   "blockLimitBytes":CAP,"blockUsedAtENOSPC":CAP,"blockErrno":errno.ENOSPC,
+                   "inodeLimit":INODES,"inodeUsedAtENOSPC":INODES,"inodeErrno":errno.ENOSPC,
+                   "fileLimitBytes":FILECAP,"fileErrno":errno.EFBIG,"fileSizeAfterNegative":0,"fileLimitUnchanged":True,
+                   "insidePositiveOperations":True,"rootDirectChildWaits":1,"verifiedGrandchildWaits":1,
+                   "noCompleteMetadataImmutabilityClaim":True,"landlockABI":pol["abi"],"policyObservedFDCount":pol["fdCountObserved"],
+                   "blockWriteBytes":blocks,"inodeFilesCreated":inodes,"outsideNegativeCodes":codes}
+              print(json.dumps(row,sort_keys=True,separators=(",",":")),flush=True)
+          def actor_failure(e):
+              rc=2 if isinstance(e,SystemExit) and type(e.code) is int and e.code==2 else 1
+              known=None;n=None;pd=None
+              if POLICY_NS is not None:
+                  w=POLICY_NS.get("WriteHold")
+                  if isinstance(w,type) and type(e) is w:
+                      known=e.args[0] if len(e.args)==1 and e.args[0] in POLICY_NS.get("CODES",()) else None
+                  pd=POLICY_NS.get("POLICY_DIAG")
+              if rc==2:cl="fixture-predicate"
+              elif known is not None:cl="write-hold"
+              elif isinstance(e,OSError):cl="os-error";n=e.errno
+              elif isinstance(e,MemoryError):cl="memory"
+              elif isinstance(e,UnicodeError):cl="unicode"
+              elif isinstance(e,TypeError):cl="type"
+              elif isinstance(e,ValueError):cl="value"
+              elif isinstance(e,OverflowError):cl="overflow"
+              elif isinstance(e,AssertionError):cl="assertion"
+              else:cl="other"
+              allowed=(1,2,3,5,9,11,12,13,17,18,20,21,22,23,24,27,28,34,38,40,95)
+              n=n if type(n) is int and n in allowed else None
+              row={"schema":1,"status":"H-physical-fixture-diagnostic","phase":PHASE,"exceptionClass":cl,
+                   "knownCode":known,"errno":n,"actorExitRC":rc,"policyPhase":pd["phase"] if pd is not None else None,
+                   "policyExceptionClass":pd["exceptionClass"] if pd is not None else None,"policyErrno":pd["errno"] if pd is not None else None,
+                   "policyRestrictSucceeded":pd["restrictSucceeded"] if pd is not None else None,"noSafetyAcceptanceClaim":True}
+              try:print(json.dumps(row,sort_keys=True,separators=(",",":")),flush=True)
+              except BaseException:pass
+              return rc
+          try:main()
+          except BaseException as e:sys.exit(actor_failure(e))
+          '''
+          ACTOR_PIN=[9663,"7265383154db9ccf305a7a258ff69a68be0f9ece06db942379ba9419625ee630"]
+          
+          # Fixed diagnostics only for an already known direct unsuccessful root.
+          DIAG_PHASES=frozenset(("entry","outside-precheck","policy-load","policy-install","outside-negatives","block-quota","inode-quota","file-limit","inside-positive","natural-descendant","outside-postcheck","success-receipt"))
+          DIAG_CLASSES=frozenset(("fixture-predicate","write-hold","os-error","memory","unicode","type","value","overflow","assertion","other"))
+          DIAG_ERRNOS=frozenset((1,2,3,5,9,11,12,13,17,18,20,21,22,23,24,27,28,34,38,40,95))
+          POLICY_PHASES=frozenset(("entry","root-entry","api","abi","nnp","fd-pre","root-open","create","add","restrict","root-rejoin","fd-post","complete"))
+          POLICY_CODES=frozenset(("write-policy-architecture","write-policy-abi","write-policy-shape","write-policy-root","write-policy-nnp","write-policy-fd","write-policy-create","write-policy-add","write-policy-restrict","write-policy-unknown"))
+          def failure_gate(r):
+              return (type(r) is dict and r.get("status")=="H" and r.get("code")=="family-root-rc"
+                      and type(r.get("rootRC")) is int and r["rootRC"] in (1,2)
+                      and type(r.get("rootStarts")) is int and r["rootStarts"]==1
+                      and all(r.get(k) is True for k in ("rootPIDFDReady","rootDirectOwnedWait","groupEmpty","baselineRestored","knownRelease","actualHardCgroup","rootPolicyAndLimitsVerified","parentHardAfterSpawnVerified"))
+                      and all(r.get(k) is False for k in ("unknownRelease","partialUnknown"))
+                      and type(r.get("stopSignals")) is int and r["stopSignals"]==0
+                      and type(r.get("continueSignals")) is int and r["continueSignals"]==0)
+          def failure_pairs(pairs):
+              out={}
+              for k,v in pairs:
+                  need(type(k) is str and k not in out,"physical-diagnostic-receipt")
+                  out[k]=v
+              return out
+          def errno_or_null(n):
+              return n is None or (type(n) is int and n in DIAG_ERRNOS)
+          def failure_row(raw,rc):
+              need(type(raw) is bytes and 0<len(raw)<=4096 and raw.endswith(b"\n") and raw.count(b"\n")==1,"physical-diagnostic-receipt")
+              row=json.loads(raw.decode("ascii","strict"),object_pairs_hook=failure_pairs)
+              keys={"schema","status","phase","exceptionClass","knownCode","errno","actorExitRC","policyPhase","policyExceptionClass","policyErrno","policyRestrictSucceeded","noSafetyAcceptanceClaim"}
+              need(type(row) is dict and set(row)==keys and type(row["schema"]) is int and row["schema"]==1
+                   and row["status"]=="H-physical-fixture-diagnostic" and row["noSafetyAcceptanceClaim"] is True
+                   and type(rc) is int and type(row["actorExitRC"]) is int and row["actorExitRC"]==rc and rc in (1,2)
+                   and type(row["phase"]) is str and row["phase"] in DIAG_PHASES
+                   and type(row["exceptionClass"]) is str and row["exceptionClass"] in DIAG_CLASSES
+                   and (row["exceptionClass"]=="fixture-predicate")== (rc==2)
+                   and errno_or_null(row["errno"]) and (row["errno"] is None or row["exceptionClass"]=="os-error"),"physical-diagnostic-receipt")
+              known=row["knownCode"]
+              need((known is None and row["exceptionClass"]!="write-hold") or (type(known) is str and known in POLICY_CODES and row["exceptionClass"]=="write-hold"),"physical-diagnostic-receipt")
+              pp,pc,pe,ps=(row[k] for k in ("policyPhase","policyExceptionClass","policyErrno","policyRestrictSucceeded"))
+              if pp is None:
+                  need(pc is None and pe is None and ps is None and known is None,"physical-diagnostic-receipt")
+              else:
+                  need(type(pp) is str and pp in POLICY_PHASES and (pc is None or type(pc) is str and pc in DIAG_CLASSES and pc!="fixture-predicate")
+                       and errno_or_null(pe) and (pe is None or pc=="os-error") and type(ps) is bool
+                       and (not ps or pp in ("restrict","root-rejoin","fd-post","complete")),"physical-diagnostic-receipt")
+              # Reject policy states that the pinned diagnostic producer cannot emit.
+              phase=row["phase"]
+              if phase in ("entry","outside-precheck"):
+                  need(pp is None,"physical-diagnostic-receipt")
+              elif phase=="policy-load":
+                  need(pp is None or (pp=="entry" and ps is False and pc is None and pe is None and known is None),"physical-diagnostic-receipt")
+              elif phase=="policy-install":
+                  need(pp is not None,"physical-diagnostic-receipt")
+                  if pp in ("root-rejoin","fd-post","complete"):
+                      need(ps is True,"physical-diagnostic-receipt")
+              else:
+                  need(pp=="complete" and ps is True and pc is None and pe is None and known is None,"physical-diagnostic-receipt")
+              return row
+          def known_failure_diagnostic(result,rootfd,root,root_id,control_id,expected_logs,mi,manifest,physical_sample,mountinfo,guard):
+              need(failure_gate(result),"physical-diagnostic-release")
+              need(type(expected_logs) is tuple and len(expected_logs)==2 and len(set(expected_logs))==2 and all(type(i) is int and i>0 for i in expected_logs),"physical-diagnostic-scope")
+              deadline=time.monotonic_ns()+5_000_000_000
+              def tick():need(time.monotonic_ns()<=deadline,"physical-diagnostic-deadline")
+              tick();guard(False);tick();physical_sample()
+              stat9=manifest["stat9"];root_before=stat9(os.fstat(rootfd));dev=root_before[0]
+              need(root_before[:2]==root_id[:2] and stat9(root.lstat())==root_before
+                   and manifest["mount_identity"](mountinfo(),str(root),dev)==mi,"physical-diagnostic-scope")
+              cfd=fd=None;raw=None
+              try:
+                  cfd=os.open("control",os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=rootfd)
+                  cs=stat9(os.fstat(cfd));need(cs[:5]==control_id and cs[0]==dev and stat.S_ISDIR(cs[2]) and cs[3:5]==(1001,1001)
+                       and stat9(os.stat("control",dir_fd=rootfd,follow_symlinks=False))==cs,"physical-diagnostic-scope")
+                  before=stat9(os.stat("fixture.stdout",dir_fd=cfd,follow_symlinks=False))
+                  need(before[0]==dev and before[1]==expected_logs[0] and stat.S_ISREG(before[2]) and before[3:6]==(1001,1001,1)
+                       and 0<before[6]<=4096,"physical-diagnostic-cap")
+                  fd=os.open("fixture.stdout",os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK|os.O_CLOEXEC,dir_fd=cfd)
+                  need(stat9(os.fstat(fd))==before,"physical-diagnostic-scope")
+                  chunks=[];remaining=before[6]
+                  while remaining:
+                      tick();q=os.read(fd,remaining);need(0<len(q)<=remaining,"physical-diagnostic-read")
+                      chunks.append(q);remaining-=len(q)
+                  need(os.read(fd,1)==b"" and stat9(os.fstat(fd))==before
+                       and stat9(os.stat("fixture.stdout",dir_fd=cfd,follow_symlinks=False))==before,"physical-diagnostic-scope")
+                  raw=b"".join(chunks);row=failure_row(raw,result["rootRC"])
+                  need(stat9(os.fstat(cfd))==cs and stat9(os.stat("control",dir_fd=rootfd,follow_symlinks=False))==cs,"physical-diagnostic-scope")
+                  tick()
+              finally:
+                  try:
+                      if fd is not None:os.close(fd)
+                  finally:
+                      if cfd is not None:os.close(cfd)
+              tick();guard(False);tick();physical_sample()
+              need(stat9(os.fstat(rootfd))==root_before==stat9(root.lstat())
+                   and manifest["mount_identity"](mountinfo(),str(root),dev)==mi,"physical-diagnostic-scope")
+              tick()
+              return {"diagnosticStatus":"bounded-fixed","receiptPin":[len(raw),hashlib.sha256(raw).hexdigest()],
+                      "row":row,"knownDirectRelease":True,"noAcceptanceChange":True,"noFinalManifestClaim":True}
+          
+          OBS={"familyRootStarts":0,"familyLaunchUnknown":False,"familyReleaseUnknown":False,
+               "actualMountPreflight":False,"actualLandlockABI":None,"actualFinalManifest":False}
+          def main():
+              need(sys.platform=="linux" and os.uname().machine=="x86_64" and sys.version_info[:3]==(3,12,16),"platform-python")
+              label=os.environ.get("CAP_PY_SOURCE")
+              need(label=="official-image-python" and Path(sys.executable).resolve()==Path("/usr/local/bin/python3.12"),"python-source")
+              check_created_event();resource.setrlimit(resource.RLIMIT_AS,(128*M,384*M));privileges();guard()
+              cpus=sorted(os.sched_getaffinity(0));need(len(cpus)>=4,"cpu-affinity")
+              os.sched_setaffinity(0,{cpus[0]});need(os.sched_getaffinity(0)=={cpus[0]},"monitor-affinity")
+              work=Path(os.environ["CAP_WORKSPACE"]).resolve(strict=True);tmp=Path(os.environ["CAP_TEMP"]).resolve(strict=True)
+              for p in (work,tmp):need(p.is_dir() and os.access(p,os.R_OK|os.W_OK|os.X_OK) and shutil.disk_usage(p).free>=8*G,"checkout-or-disk")
+              emit("container-family-controller",pythonVersion=list(sys.version_info[:3]),pythonSource=label,allowedCPUCount=len(cpus),
+                   monitorCPU=cpus[0],familyCPU=cpus[1],parentInitialSoftAS=128*M,parentInitialHardAS=384*M,
+                   workspaceFree=shutil.disk_usage(work).free,tempFree=shutil.disk_usage(tmp).free)
+              need(all(source_pin(s)==p for s,p in ((FAMILY_SOURCE,FAMILY_PIN),(MANIFEST_SOURCE,MANIFEST_PIN),(POLICY_SOURCE,POLICY_PIN),(ACTOR_SOURCE,ACTOR_PIN))),"physical-source-pin")
+              family={"__name__":"lx_physical_family"};manifest={"__name__":"lx_final_manifest"};policy={"__name__":"lx_write_policy"}
+              exec(compile(FAMILY_SOURCE,"<fixed public natural family>","exec"),family)
+              exec(compile(MANIFEST_SOURCE,"<fixed public final manifest>","exec"),manifest)
+              exec(compile(POLICY_SOURCE,"<fixed public data write policy>","exec"),policy)
+              emit("container-physical-source",familySourcePin=FAMILY_PIN,manifestSourcePin=MANIFEST_PIN,policySourcePin=POLICY_PIN,actorSourcePin=ACTOR_PIN,publicOnly=True)
+              root=Path("/lx-proof");mountfd=markerfd=None
+              try:
+                  need(root.resolve(strict=True)==root and not root.is_symlink(),"physical-mount-root")
+                  mountfd=os.open(root,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC)
+                  r=os.fstat(mountfd);dev=r.st_dev;ino=r.st_ino
+                  root_id=(dev,ino,r.st_mode,r.st_uid,r.st_gid)
+                  need(stat.S_ISDIR(r.st_mode) and stat.S_IMODE(r.st_mode)==0o700 and (r.st_uid,r.st_gid)==(1001,1001)
+                       and not os.listdir(root),"physical-mount-root")
+                  def mountinfo():return small("/proc/self/mountinfo",1048576)
+                  mi=manifest["mount_identity"](mountinfo(),str(root),dev)
+                  def physical_sample():
+                      a=os.fstat(mountfd);b=root.lstat()
+                      need((a.st_dev,a.st_ino,a.st_mode,a.st_uid,a.st_gid)==root_id==(b.st_dev,b.st_ino,b.st_mode,b.st_uid,b.st_gid),"physical-mount-root")
+                      return manifest["physical_row"](os.fstatvfs(mountfd),65536,16)
+                  pre=physical_sample();need(pre["blockBytes"]==os.sysconf("SC_PAGE_SIZE")==4096,"physical-pages")
+                  need(pre["allocatedUsedBytes"]==0 and pre["inodeUsed"]==1,"physical-mount-not-empty")
+                  for n in ("control","out","tmp"):(root/n).mkdir(mode=0o700)
+                  control_id=manifest["stat9"]((root/"control").lstat())[:5]
+                  LOG_BINDING=[]
+                  OBS["actualMountPreflight"]=True
+                  emit("container-physical-mount-preflight",**pre,exactTmpfsMount=True,noNestedMounts=True,uid=1001,gid=1001,mode=448,
+                       productionMountAdmissionClaim=False,historicalLogicalEquivalenceClaim=False)
+                  before=no_socket_fds()
+                  fb=uint(next(l.split(":",1)[1].strip() for l in small("/proc/self/status").splitlines() if l.startswith("Seccomp_filters:")))
+                  install_policy(False)
+                  fa=uint(next(l.split(":",1)[1].strip() for l in small("/proc/self/status").splitlines() if l.startswith("Seccomp_filters:")))
+                  need(fa==fb+1,"network-policy-filter-count");need(no_socket_fds()<=32,"controller-fd-shape")
+                  emit("container-family-network-closed",seccompFiltersBefore=fb,seccompFiltersAfter=fa,networkDenied=True,
+                       retainedSocketFds=0,controllerFdCountBeforePolicy=before)
+                  abi=policy["query_abi"](policy["sys_api"]());OBS["actualLandlockABI"]=abi
+                  emit("container-physical-write-preflight",landlockABI=abi,minimumABI=3,noFallback=True,actualPolicyDenialsPending=True)
+                  # Fresh synthetic outside proof only, never any preexisting user input.
+                  outside=Path(tempfile.mkdtemp(prefix="lx-write-closure-",dir=tmp)).resolve(strict=True)
+                  need(outside.parent==tmp and not outside.is_relative_to(root) and stat.S_IMODE(outside.lstat().st_mode)==0o700,
+                       "physical-outside-proof-root")
+                  base=outside/"same-device-baseline";alias=outside/"same-device-alias";renamed=outside/"same-device-renamed"
+                  fd=os.open(base,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW|os.O_CLOEXEC,0o600)
+                  try:need(os.write(fd,b"baseline")==8,"physical-outside-baseline")
+                  finally:os.close(fd)
+                  os.link(base,alias);need(base.stat().st_dev==alias.stat().st_dev and base.stat().st_ino==alias.stat().st_ino and base.stat().st_nlink==2,
+                       "physical-outside-baseline")
+                  os.rename(alias,renamed);need(base.stat().st_ino==renamed.stat().st_ino,"physical-outside-baseline")
+                  os.unlink(renamed);os.unlink(base)
+                  marker=outside/"marker";markerfd=os.open(marker,os.O_RDWR|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW|os.O_CLOEXEC,0o600)
+                  need(os.write(markerfd,b"outside-synthetic")==17 and os.pread(markerfd,18,0)==b"outside-synthetic","physical-outside-marker")
+                  m=manifest["stat9"](os.fstat(markerfd));d=manifest["stat9"](outside.lstat())
+                  need(m==manifest["stat9"](marker.lstat()) and m[3:6]==(1001,1001,1) and set(os.listdir(outside))=={"marker"},
+                       "physical-outside-marker")
+                  emit("container-physical-outside-preflight",freshSyntheticOnly=True,sameDeviceLinkRenameBaseline=True,ownedMarkerExact=True,
+                       procAliasTargetSynthetic=True)
+                  def argv_for_logs(logs):
+                      need(not LOG_BINDING and type(logs) is tuple and len(logs)==2 and len(set(logs))==2,"physical-log-binding")
+                      LOG_BINDING.append(logs)
+                      cfg={"mountDev":dev,"mountIno":ino,"logs":list(logs),"outsideDir":str(outside),"outsideDev":m[0],"outsideIno":m[1],
+                           "parentPID":os.getpid(),"parentFD":markerfd}
+                      return [sys.executable,"-I","-B","-c",ACTOR_SOURCE,json.dumps(cfg,separators=(",",":")),POLICY_SOURCE]
+                  env={"PATH":"/usr/local/bin:/usr/bin:/bin","LANG":"C.UTF-8","LC_ALL":"C.UTF-8","HOME":str(root/"tmp"),
+                       "TMPDIR":str(root/"tmp"),"TZ":"UTC"}
+                  guard();OBS.update(familyRootStarts=None,familyLaunchUnknown=True,familyReleaseUnknown=True)
+                  result=family["run_physical_family"](argv_for_logs,str(root),env,root,physical_sample,guard,cpus[0],cpus[1])
+                  need(type(result) is dict and (result.get("rootStarts") is None or type(result["rootStarts"]) is int and result["rootStarts"] in (0,1))
+                       and type(result.get("unknownRelease")) is bool,"physical-family-result-shape")
+                  OBS.update(familyRootStarts=result["rootStarts"],familyLaunchUnknown=result["rootStarts"] is None,
+                             familyReleaseUnknown=result["unknownRelease"])
+                  emit("container-physical-family-actor-result",**result)
+                  if failure_gate(result):
+                      try:
+                          need(len(LOG_BINDING)==1,"physical-log-binding")
+                          q=known_failure_diagnostic(result,mountfd,root,root_id,control_id,LOG_BINDING[0],mi,manifest,physical_sample,mountinfo,guard)
+                          emit("container-physical-family-RC-diagnostic",**q)
+                      except BaseException:
+                          emit("container-physical-family-RC-diagnostic",diagnosticStatus="unknown",knownDirectRelease=True,noAcceptanceChange=True,noFinalManifestClaim=True)
+                  need(result["status"]=="GO" and result["rootStarts"]==1 and result["rootRC"]==0 and result["knownRelease"]
+                       and result["rootPIDFDReady"] and result["rootDirectOwnedWait"] and result["groupEmpty"] and result["baselineRestored"]
+                       and not result["unknownRelease"] and not result["partialUnknown"] and result["rootPolicyAndLimitsVerified"]
+                       and result["parentHardAfterSpawnVerified"] and result["actualHardCgroup"] and result["validSamples"]>=1
+                       and result["validSampleDescendantIdentities"]>=2 and result["maxValidGapNs"]<=100000000
+                       and result["maxObservedGapNs"]<=100000000 and result["stopSignals"]==result["continueSignals"]==0,"physical-family-H")
+                  # Only after exact normal root/forest release. Exact pinned root source
+                  # cannot return RC0 before its mandatory policy and synthetic negatives.
+                  # Final selected proof receipt independently confirms those predicates.
+                  need(manifest["stat9"](os.fstat(markerfd))==m==manifest["stat9"](marker.lstat())
+                       and manifest["stat9"](outside.lstat())==d and set(os.listdir(outside))=={"marker"}
+                       and os.pread(markerfd,18,0)==b"outside-synthetic","physical-outside-postproof")
+                  need(manifest["mount_identity"](mountinfo(),str(root),dev)==mi,"physical-mount-rejoin")
+                  emit("container-physical-outside-postproof",syntheticMarkerAndDirectoryStat9Exact=True,contentExact=True,
+                       noMetadataImmutabilityClaim=True)
+                  release=dict(result,actualNonroot=True,actualNetworkDenied=True,actualWriteConfinement=True,
+                               exactNoUnexpectedInheritedWriteFDs=True,resourceHold=False,noCompleteMetadataImmutabilityClaim=True)
+                  proof=manifest["final_manifest"](str(root),release,mountinfo,guard,65536,16)
+                  receipt=proof.get("fixedProbeControlReceipt")
+                  need(type(receipt) is dict and receipt.get("landlockABI")==abi and proof.get("fixedProbeControlReceiptPin") is not None
+                       and proof.get("historicalSampledHighWaterProof") is False and proof.get("allFinalAliasContentHashesAgree") is True,
+                       "physical-final-receipt-H")
+                  need(proof.get("finalLogicalBytes")<=65536 and proof.get("physicalAfter",{}).get("allocatedLimitBytes")==65536
+                       and proof.get("physicalAfter",{}).get("inodeLimit")==16,"physical-final-cap-H")
+                  # Nonvacuous controlled final hardlink coverage from the existing scan.
+                  need(tuple(proof.get(k) for k in ("fileNames","uniqueRegularInodes","maximumObservedFinalAliases","directoriesIncludingRoot","entriesExcludingRoot"))==(8,7,2,4,11)
+                       and proof.get("fixedProbeGrandAliasPairExact") is True,"physical-final-alias-coverage-H")
+                  OBS["actualFinalManifest"]=True
+                  emit("container-physical-final-manifest",**proof)
+                  guard()
+              finally:
+                  try:
+                      if markerfd is not None:os.close(markerfd)
+                  finally:
+                      if mountfd is not None:os.close(mountfd)
+              emit("container-physical-result",status="GO-small-physical-final-logical-natural-family-capability-only",**OBS,
+                   actualToolArchiveStarts=0,actualArrowOrDependencySourceAcquisitionBytes=0,actualCmakeConfigureStarts=0,actualNativeCompileStarts=0,
+                   actualLinkStarts=0,actualGuestStarts=0,actualNoProductionMountAdmission=True,
+                   actualNoOldHistoricalHighWaterProof=True,actualNoCmakeAdmission=True)
+          try:
+              main()
+          except Hold as e:
+              emit("container-physical-result",status="H",code=str(e),noRetry=True,**OBS,actualToolArchiveStarts=0,
+                   actualArrowOrDependencySourceAcquisitionBytes=0,actualCmakeConfigureStarts=0,actualNativeCompileStarts=0,actualLinkStarts=0,actualGuestStarts=0)
+              sys.exit(2)
+          except BaseException as e:
+              label=next((c for c in ("write-policy-abi","write-policy-restrict","final-release","final-mount","final-root","final-name","final-entry","final-cap","final-alias","final-change","final-deadline","final-read","final-descriptor") if type(e).__name__ in ("ManifestHold","WriteHold") and e.args==(c,)),"unknown-physical-capability-failure")
+              emit("container-physical-result",status="H",code=label,noRetry=True,**OBS,actualToolArchiveStarts=0,
+                   actualArrowOrDependencySourceAcquisitionBytes=0,actualCmakeConfigureStarts=0,actualNativeCompileStarts=0,actualLinkStarts=0,actualGuestStarts=0)
+              sys.exit(2)
+          PYTHON
+          rc=$?
+          set -e
+          if ((rc==0)); then exit 0; fi
+          printf '{"stage":"container-capability-controller-exit","rc":%d,"noRetry":true}\n' "$rc"
+          if ((rc==2)); then exit 2; fi
+          hold controller-launch-or-exit
