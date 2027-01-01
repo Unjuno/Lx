@@ -1,0 +1,81 @@
+# INERT REVIEW TEMPLATE; do not install/trigger without separate root selection.
+name: LX stock Bazel741 same-run host prerequisite bootstrap-only verified STORE2 v6
+on:
+  push:
+    branches:
+      - lx/bazel741-stock-bootstrap-verified-store2-v6
+permissions:
+  contents: read
+concurrency:
+  group: lx-bazel741-stock-bootstrap-verified-store2-v6
+  cancel-in-progress: false
+jobs:
+  stock-host-prerequisite:
+    if: ${{ github.repository == 'Unjuno/Lx' && github.run_attempt == 1 && github.event_name == 'push' && github.event.created == true && github.event.before == '0000000000000000000000000000000000000000' && github.event.after == github.sha && github.ref == 'refs/heads/lx/bazel741-stock-bootstrap-verified-store2-v6' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    container:
+      image: docker.io/library/python@sha256:b22e52bebdec5808415a214c52d9d46018095cdd48f998fb547ff481e5c8bbba
+      options: --memory=2147483648 --memory-swap=2147483648 --pids-limit=64 --cpus=1 --user=1001:1001 --cap-drop=ALL --security-opt=no-new-privileges=true
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: One exact official Bazel stock bootstrap-only verified STORE2 precharge
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "${GITHUB_REPOSITORY:-}" == Unjuno/Lx && "${GITHUB_RUN_ATTEMPT:-}" == 1 && "${GITHUB_EVENT_NAME:-}" == push && "${GITHUB_REF:-}" == refs/heads/lx/bazel741-stock-bootstrap-verified-store2-v6 ]]
+          [[ "${GITHUB_RUN_ID:-}" =~ ^[0-9]{1,20}$ ]]
+          py=/usr/local/bin/python3.12
+          src="$(realpath "${GITHUB_WORKSPACE}/docs/lx-offline/bazel741-stock-bootstrap-verified-store2-v6")"
+          script="$src/same-run-controller.py"
+          work="$(realpath "${RUNNER_TEMP}")/lx-bazel741-host-${GITHUB_RUN_ID}"
+          conf="$(realpath "${RUNNER_TEMP}")/lx-bazel741-contract-${GITHUB_RUN_ID}.json"
+          [[ -x "$py" && -f "$script" && ! -e "$work" && ! -L "$work" && ! -e "$conf" && ! -L "$conf" ]]
+          p=$(/usr/bin/env -i PATH=/usr/local/bin:/usr/bin LANG=C LC_ALL=C HOME=/tmp "$py" -I -B - "$conf" "${GITHUB_RUN_ID}" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          q={"schema":"lx-stock-same-run-source-v1","runIdentity":sys.argv[2],"route":"stock-bootstrap-only-diagnostic",
+             "actualControllerSourcePin":[62717,"ba725657ce332e0329843d6d524ca572feb9b8852f9be2149ee03d7aa86cf8eb"],"actualProfileSourcePin":[77305,"03298d1b59802f21c1a2bc9d50676acb27157ee22e70042a71a1557e7406c633"],
+             "actualHostLogSourcePin":[14911,"b59f3b5b7d5e25114556cc9b9f308ff4a352fcb0593b0c8bab7ac3d04306ffbc"],
+             "actualRootSelectedScope":True}
+          b=json.dumps(q,sort_keys=True,separators=(",",":"),ensure_ascii=True,allow_nan=False).encode("ascii")
+          fd=os.open(Path(sys.argv[1]),os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+          with os.fdopen(fd,"wb") as f:
+              assert f.write(b)==len(b)
+          print(len(b),hashlib.sha256(b).hexdigest())
+          PY
+          )
+          read -r n sha <<< "$p"
+          [[ "$n" =~ ^[0-9]+$ && "$sha" =~ ^[0-9a-f]{64}$ ]]
+          loader=$(cat <<'PY'
+          import hashlib,os,re,stat,sys
+          from pathlib import Path
+          def ident(s):
+              return (s.st_dev,s.st_ino,s.st_mode,s.st_nlink,s.st_uid,s.st_gid,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
+          try:
+              p=Path(sys.argv[1]);n=int(sys.argv[2]);sha=sys.argv[3]
+              if not (p.is_absolute() and p.resolve(strict=True)==p and 0<n<=262144 and re.fullmatch(r"[0-9a-f]{64}",sha)):
+                  raise ValueError()
+              a=p.lstat()
+              if not (stat.S_ISREG(a.st_mode) and a.st_nlink==1 and a.st_size==n):
+                  raise ValueError()
+              fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC)
+              with os.fdopen(fd,"rb") as f:
+                  if ident(os.fstat(f.fileno()))!=ident(a):
+                      raise ValueError()
+                  b=f.read(n+1)
+                  if not (len(b)==n and hashlib.sha256(b).hexdigest()==sha and ident(os.fstat(f.fileno()))==ident(p.lstat())==ident(a) and p.resolve(strict=True)==p):
+                      raise ValueError()
+              code=compile(b,str(p),"exec")
+          except Exception:
+              print('{"stage":"same-run-terminal","status":"H","code":"controller-preexec-source-pin","noRetry":true}',flush=True)
+              raise SystemExit(2)
+          sys.argv=[str(p)]+sys.argv[4:]
+          g={"__name__":"__main__","__file__":str(p),"__package__":None,"__cached__":None}
+          exec(code,g)
+          PY
+          )
+          /usr/bin/env -i PATH=/usr/local/bin:/usr/bin LANG=C LC_ALL=C TZ=UTC HOME=/tmp "$py" -I -B -c "$loader" "$script" "62717" "ba725657ce332e0329843d6d524ca572feb9b8852f9be2149ee03d7aa86cf8eb" supervisor "$work" "$src" "$conf" "$n" "$sha"
