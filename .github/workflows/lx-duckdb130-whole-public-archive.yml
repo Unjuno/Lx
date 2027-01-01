@@ -1,0 +1,36 @@
+name: LX DuckDB130 public whole native archive
+on:
+  push:
+    branches: [lx/duckdb130-whole-public-archive-v3]
+    paths:
+      - '.github/workflows/lx-duckdb130-whole-public-archive.yml'
+      - 'docs/lx-offline/duckdb130-whole-public-archive/**'
+permissions:
+  contents: read
+concurrency:
+  group: lx-duckdb130-whole-public-archive-v3
+  cancel-in-progress: false
+jobs:
+  stock-archive:
+    if: github.repository == 'Unjuno/Lx' && github.ref == 'refs/heads/lx/duckdb130-whole-public-archive-v3' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - name: Checkout exact public revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify public roster, complete archive and strict stock link
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          script=docs/lx-offline/duckdb130-whole-public-archive/repro.py
+          root="$RUNNER_TEMP/lx-duckdb130-whole-public-archive-v3"
+          test ! -e "$root"
+          clean=(env -i PATH=/usr/bin:/bin LANG=C LC_ALL=C TZ=UTC HOME="$RUNNER_TEMP")
+          "${clean[@]}" python3 -IB "$script" selftest
+          "${clean[@]}" timeout --foreground --kill-after=5s 900s python3 -IB "$script" prepare "$root"
+          "${clean[@]}" timeout --foreground --kill-after=10s 19800s python3 -IB "$script" batch "$root"
