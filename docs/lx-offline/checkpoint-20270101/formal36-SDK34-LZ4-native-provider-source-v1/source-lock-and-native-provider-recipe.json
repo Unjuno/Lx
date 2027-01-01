@@ -1,0 +1,903 @@
+{
+  "schema": "lx.formal36.native-provider-repair-source-recipe.v1",
+  "scope": "Inert source recovery recipe for separately actual-compiled and ABI-verified native providers only. Final strict module, runtime imports, capacity, original Arrow–Polars–DuckDB fixture and formal completion are not established by these components.",
+  "placeholders": {
+    "SDK": "Verified extracted official SDK34 root (contains bin/clang and share/wasi-sysroot).",
+    "WASI_LIBC_SRC": "Verified fresh read-only stock source tree from exact commit; preserve relative paths.",
+    "PAGE_OVERRIDE": "New private directory containing only the exact transformed __macro_PAGESIZE.h.",
+    "SDK_OBJECTS": "New private output directory for four compiled SDK34 members.",
+    "SDK_OVERLAY": "New private directory containing only the derived libc.a.",
+    "LZ4_CRATE": "New exact staged, locked crate root using the existing profile and source stager.",
+    "LZ4_OBJECTS": "New private output directory for four native LZ4 objects."
+  },
+  "existingSourceReferences": {
+    "cp315PolarsRecipe": "../formal36-CP315-Polars-native-material-source-v1/source-lock-and-stock-target-recipe.json",
+    "polarsLock": "../formal36-polars130-static-wasip1-source/source-lock-narrow-wasip1-addendum.json",
+    "sdkAcquisitionMap": "../sdk34-physical-map/README.md",
+    "lz4Profile": {
+      "path": "../../../../sites/l1/gpt-sites-runtime/recipes/polars/lz4-wasip1-profile.json",
+      "pin": [
+        44881,
+        "b2568cf2f2d64e712abef0710e74c0b6415a24386db4233ea4f7e690a50025ac"
+      ],
+      "git": "1958d327c0105c4b2ea6ae440e6a72c627923ac7"
+    },
+    "lz4Stager": {
+      "path": "../../../../sites/l1/gpt-sites-runtime/recipes/polars/stage-lz4-wasip1-profile.py",
+      "pin": [
+        16658,
+        "e0e5baae30df74ceb68c68b9c9e5751ef8f55a115842796e9f3bd50feecc91ac"
+      ],
+      "git": "47c49133a1665044f13a8d286f0a7407101f68e8"
+    }
+  },
+  "originalSDK": {
+    "release": "https://github.com/WebAssembly/wasi-sdk/releases/tag/wasi-sdk-34",
+    "asset": "https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-34/wasi-sdk-34.0-x86_64-linux.deb",
+    "assetPin": [
+      133920502,
+      "09f37a478107bf30381e0d8922ac678ebe998de59e574f96830f08e520908d4a"
+    ],
+    "commit": "5a0bf653a1a06e1c18867567c5937006d3394a69",
+    "tree": "f7a82a8dca45bd644de95e2a418c172ec8a05304",
+    "clangVersion": "23.1.0",
+    "llvmCommit": "895aa2c896ada719451be2e3673c83da8ddf1141",
+    "stockNativeLibc": "share/wasi-sysroot/lib/wasm32-wasip1/libc.a",
+    "stockNativeLibcPin": [
+      3245870,
+      "a9aff53312240258085fd94da05e18545f4c98b2f6a91ce4985b519eb8159fb9"
+    ],
+    "stockClangDriverPin": [
+      118616,
+      "061f88b9f4c48f3742434c2513d5038ab7fa4dc27abff5cb13b5eaedcb51d6ea"
+    ],
+    "stockNmPin": [
+      110840,
+      "54cfa94e7cbf1e4c13b7be58c4df63c7d1981f69898187f9e289e44ce8f135f0"
+    ],
+    "stockBuildSources": [
+      {
+        "path": "cmake/wasi-sdk-sysroot.cmake",
+        "pin": [
+          20247,
+          "189dab62a2243e09216fadc48e50a6f91d206ac4e499d9ce065ca414bb5d18f8"
+        ],
+        "git": "cbd9f311e6302f65b3096be4a3746839f2872cab"
+      },
+      {
+        "path": "cmake/wasi-sdk-toolchain.cmake",
+        "pin": [
+          11910,
+          "6342ac67b8004e4d1aa95c351b8f6c065de6f15488c0a2f4e1b56b2b24dec2fb"
+        ],
+        "git": "7c98f7f5d3b3920df8f59e95c80f86e317985c5c"
+      },
+      {
+        "path": "CMakeLists.txt",
+        "pin": [
+          1443,
+          "2d93c1f025eb0e3baa4949b14870ee896b5e02e2b88d75190a7a291f47c66f2c"
+        ],
+        "git": "8e448bbed0fae62278df9c75d42f586cf12ebcd5"
+      },
+      {
+        "path": "wasi-sdk-p1.cmake",
+        "pin": [
+          1426,
+          "6c99aa92231dbe32c0cba01974e3f4c8814454f13c5bc2dd5a7f5b7439cd5237"
+        ],
+        "git": "d44077b6cd8850f487c69ad0d09267dd940c0ca3"
+      },
+      {
+        "path": "ci/build.sh",
+        "pin": [
+          1603,
+          "518de7b53cee94036368c4013efbd3ad44fe08daa3e0af1fb7104a60d163581b"
+        ],
+        "git": "f44c068736cf27de5eb748c37280cd3fe350e2c3"
+      },
+      {
+        "path": ".github/workflows/main.yml",
+        "pin": [
+          10909,
+          "d6a5a784dc595ae3e01aa0f72aea7ecff597f686aeb9b79c12f0a7bd6d88ff22"
+        ],
+        "git": "419d72093f1a5334f791b643352f1e3f5d1fda97"
+      }
+    ]
+  },
+  "fixedPageProfile": {
+    "sourceRepository": "https://github.com/WebAssembly/wasi-libc",
+    "commit": "2e6fb9d8ee0cdf9e431fbcabe8af3115de000a13",
+    "tree": "942952969dcc0188dfd28f342cb5176047c02a8c",
+    "target": "wasm32-wasip1",
+    "standardLinearMemoryPageBytes": 65536,
+    "rationale": "The SDK34 LLVM23 stock linker defines a synthetic data address equal to the selected page size. The Rust LLVM20.1.2 stock linker instead uses a fixed 65,536-byte standard Wasm page; it lacks that synthetic symbol. The same SDK34 libc source already chooses a fixed 0x10000 fallback for older Clang or PIC. Activate exactly that fallback for the four measured non-PIC replacement TUs, not through a guessed numeric symbol or compiler-version spoof.",
+    "officialLinkerSources": [
+      {
+        "repository": "https://github.com/llvm/llvm-project",
+        "commit": "895aa2c896ada719451be2e3673c83da8ddf1141",
+        "path": "lld/wasm/Driver.cpp",
+        "pin": [
+          56085,
+          "b3496c5f79ce39996c4fdc073a3c9accdf635ed0560a3cb60245e781cf9f64b2"
+        ],
+        "git": "0a41f2bd2fefbc3540a0e62b54e4d5101cdbe000"
+      },
+      {
+        "repository": "https://github.com/rust-lang/llvm-project",
+        "commit": "a9865ceca08101071e25f3bba97bba8bf0ea9719",
+        "path": "lld/wasm/Driver.cpp",
+        "pin": [
+          54278,
+          "225faeebaf2bfea169946b3cd951412c3f459c9959237828a5b5bd0b00980ff3"
+        ],
+        "git": "c3a74dde6480eded559008d41479759f6541da53"
+      },
+      {
+        "repository": "https://github.com/rust-lang/llvm-project",
+        "commit": "a9865ceca08101071e25f3bba97bba8bf0ea9719",
+        "path": "lld/wasm/Writer.cpp",
+        "pin": [
+          66158,
+          "fe01beaae276b29daaacf2bae0fabd7193612ad25d829fd2015558070023e918"
+        ],
+        "git": "76e38f548157c4d867280d31c166a00cb839310d"
+      },
+      {
+        "repository": "https://github.com/rust-lang/llvm-project",
+        "commit": "a9865ceca08101071e25f3bba97bba8bf0ea9719",
+        "path": "llvm/include/llvm/BinaryFormat/Wasm.h",
+        "pin": [
+          15719,
+          "98017879e2e34c8a7440b37853421d66b86179ad51cdd7e46af4a0bbc1e151e6"
+        ],
+        "git": "ede2d692a59491603a51fffd703dd1764ebb71ee"
+      },
+      {
+        "repository": "https://github.com/rust-lang/llvm-project",
+        "commit": "a9865ceca08101071e25f3bba97bba8bf0ea9719",
+        "path": "lld/wasm/Options.td",
+        "pin": [
+          13014,
+          "1b7f68536a4c54721a7125f07bb1c9e367ee2a8ba40767f7f995219a856d0ca7"
+        ],
+        "git": "1316dc5c70d936a83579d2bd9fbdff4b3fdeafc3"
+      }
+    ],
+    "stockSourceSelection": {
+      "initial": {
+        "exactPaths": [
+          "CMakeLists.txt",
+          "libc-bottom-half/CMakeLists.txt",
+          "libc-top-half/CMakeLists.txt",
+          "dlmalloc/CMakeLists.txt",
+          "libc-bottom-half/sources/sbrk.c",
+          "libc-top-half/musl/src/legacy/getpagesize.c",
+          "libc-top-half/musl/src/conf/sysconf.c",
+          "libc-bottom-half/headers/public/__macro_PAGESIZE.h"
+        ],
+        "recursiveDirectoryPrefixes": [
+          "dlmalloc/src/",
+          "dlmalloc/include/",
+          "libc-bottom-half/cloudlibc/src/",
+          "libc-bottom-half/headers/private/",
+          "libc-top-half/musl/src/include/",
+          "libc-top-half/musl/src/internal/",
+          "libc-top-half/musl/arch/wasm32/",
+          "libc-top-half/musl/arch/generic/",
+          "libc-top-half/headers/private/"
+        ],
+        "regularFiles": 184,
+        "logicalBytes": 578961
+      },
+      "transitiveAdded": {
+        "recursiveDirectoryPrefixes": [
+          "libc-top-half/musl/include/"
+        ],
+        "regularFiles": 185,
+        "logicalBytes": 446727
+      },
+      "final": {
+        "regularFiles": 369,
+        "logicalBytes": 1025688
+      },
+      "verification": "Resolve the exact commit and tree. Select all matching regular Git blobs only; verify every materialized raw Git body against the exact tree entry's mode, size and Git blob SHA-1 before use. Preserve relative paths. Do not run source-tree hooks or workflows. No claim that a different revision or subset is byte-equivalent."
+    },
+    "stockKeySourcePins": [
+      {
+        "path": "libc-bottom-half/sources/sbrk.c",
+        "pin": [
+          771,
+          "580894b643447c8b3ae76868cfca50d160bb5ee07f84ec03abe87ae080bb6b65"
+        ],
+        "git": "76fa4473ca60263660600183ad7df6108061043f"
+      },
+      {
+        "path": "libc-top-half/musl/src/legacy/getpagesize.c",
+        "pin": [
+          104,
+          "afc641eacb6080ffca8c953d9a0ded5be0f7b7b6f9eae3972d2a182d2ec8a6ff"
+        ],
+        "git": "0fc29ffcdf0f807431be882bbf7694c3ea97e6fc"
+      },
+      {
+        "path": "libc-top-half/musl/src/conf/sysconf.c",
+        "pin": [
+          8914,
+          "9741b7329165dcffe3207165c8f0219e7926ae6770a6ef998c9599eee409e87d"
+        ],
+        "git": "41f8b35f4a79d5d3a6d4b400eb365e0aacc94025"
+      },
+      {
+        "path": "dlmalloc/src/dlmalloc.c",
+        "pin": [
+          3120,
+          "f1f2d23b9c4a5fc611573e4c23b62ce8f7deb76e800d3d846d865d443722e00f"
+        ],
+        "git": "331536b44fef0c9285369f2df9126ce95136d10d"
+      },
+      {
+        "path": "CMakeLists.txt",
+        "pin": [
+          15793,
+          "9789aa14ab4c1fc63ec4a5dafd09afa70c7591933989ef9160ad3651505c58c9"
+        ],
+        "git": "e3dcfd96a61d0434d08b5914afb50c355eb3cd01"
+      },
+      {
+        "path": "libc-bottom-half/CMakeLists.txt",
+        "pin": [
+          9773,
+          "2270846e3ec313021c9d929a472bcaadebbbbb3c78e70fb42db503d9ec4717eb"
+        ],
+        "git": "118a6b280c058f4ce060599ab00d19f43ca0141a"
+      },
+      {
+        "path": "libc-top-half/CMakeLists.txt",
+        "pin": [
+          18861,
+          "76cdc12dd12021d9b965d15973eb693b75fa4c8ec03d7930a01a008a468a9ac8"
+        ],
+        "git": "39c175b517b068c5e645ed76ef687935566b35de"
+      },
+      {
+        "path": "dlmalloc/CMakeLists.txt",
+        "pin": [
+          285,
+          "de2e29ce09284c079529786eec8cd974a603c2fd38f1c02be9660f826b8d6c80"
+        ],
+        "git": "b7c18069eaa69fe638ca40e08f366617922afe54"
+      },
+      {
+        "path": "libc-bottom-half/headers/public/__macro_PAGESIZE.h",
+        "pin": [
+          939,
+          "06fb86f22763a6b4fc6d3dee09cfef54275f622706b74b3c204fad0ee3470e36"
+        ],
+        "git": "2101a3ec1d2d43f43f2092801bfd83512447a91a"
+      },
+      {
+        "path": "dlmalloc/src/malloc.c",
+        "pin": [
+          224221,
+          "9e7ce51d813331ae87ef235f6ca2d5ce2167692e30bb51a173513e3754a67f8f"
+        ],
+        "git": "cce5cf1c93cc1f3500e52a17c85fc38760c97cc4"
+      },
+      {
+        "path": "dlmalloc/include/unistd.h",
+        "pin": [
+          242,
+          "4e3acd4163e7d99e593c935f8fc9baa91d3016698dd4cd5fdfc50f248efcb5bc"
+        ],
+        "git": "7c4f1faa90dee7e7a50217fc027e7b19d6062d9d"
+      },
+      {
+        "path": "libc-top-half/musl/src/internal/libc.h",
+        "pin": [
+          1711,
+          "363d501153486e52334c790fe1ecd30c30b4ab9f6ba1ae217dee87cf1f501225"
+        ],
+        "git": "b02945eed42f6583913d96ab138179afdb62fd55"
+      }
+    ],
+    "patch": {
+      "file": "wasi-libc-fixed-standard-page.patch",
+      "old": [
+        939,
+        "06fb86f22763a6b4fc6d3dee09cfef54275f622706b74b3c204fad0ee3470e36"
+      ],
+      "new": [
+        977,
+        "0b8e39b0ce82ca8212e6441a5bbcd4931153d89325d9f4217647b90b3b684593"
+      ],
+      "patch": [
+        531,
+        "1200ce6fa197a1c3b90e84993cc06560bfa5ef8c4e5b2e27ddbebf00f1c047da"
+      ],
+      "onlyDefine": "LX_WASI_LLVM20_FIXED_PAGE=1",
+      "defaultUnchanged": true,
+      "installedOriginalHeaderMustRejoinStock": true
+    },
+    "compileProfile": "These four path-parameterized argv arrays are from the successful source-derived stock-role compile, not an assertion of the original SDK release's literal historical argv. Exact current SDK compiler and installed public source headers required. Do not substitute guessed flags, compiler macros or host headers. Only these four ordinary, non-LTO, non-PIC objects; confirm actual dependency file names exact selected override and permitted target/stock source headers.",
+    "affected": [
+      {
+        "index": 82,
+        "archiveMember": "sbrk.c.obj",
+        "source": "libc-bottom-half/sources/sbrk.c",
+        "originalBodyPin": [
+          1835,
+          "b2a8c13c310efcbaf3f766e69c06b615a172a3e33c0ac3ac0d74c46890ea2d95"
+        ],
+        "compileArgvTemplate": [
+          "${SDK}/bin/clang",
+          "--target=wasm32-wasip1",
+          "--sysroot=${SDK}/share/wasi-sysroot",
+          "-mcpu=lime1",
+          "-mthread-model",
+          "single",
+          "-O2",
+          "-g",
+          "-DNDEBUG",
+          "-fno-trapping-math",
+          "-Wall",
+          "-Wextra",
+          "-fdefer-ts",
+          "-DLX_WASI_LLVM20_FIXED_PAGE=1",
+          "-I${PAGE_OVERRIDE}",
+          "-I${WASI_LIBC_SRC}/libc-bottom-half/cloudlibc/src",
+          "-I${WASI_LIBC_SRC}/libc-bottom-half/cloudlibc/src/include",
+          "-I${WASI_LIBC_SRC}/libc-bottom-half/headers/private",
+          "-I${WASI_LIBC_SRC}/libc-top-half/musl/src/include",
+          "-I${WASI_LIBC_SRC}/libc-top-half/musl/src/internal",
+          "-I${WASI_LIBC_SRC}/libc-top-half/musl/arch/wasm32",
+          "-I${WASI_LIBC_SRC}/libc-top-half/musl/arch/generic",
+          "-I${WASI_LIBC_SRC}/libc-top-half/headers/private",
+          "-isystem",
+          "${SDK}/share/wasi-sysroot/include/wasm32-wasip1",
+          "-MD",
+          "-MF",
+          "${SDK_OBJECTS}/sbrk.c.obj.d",
+          "-MT",
+          "${SDK_OBJECTS}/sbrk.c.obj",
+          "-c",
+          "${WASI_LIBC_SRC}/libc-bottom-half/sources/sbrk.c",
+          "-o",
+          "${SDK_OBJECTS}/sbrk.c.obj"
+        ],
+        "observedDerivedObjectBytes": 1758,
+        "observedDependencyCount": 32
+      },
+      {
+        "index": 116,
+        "archiveMember": "getpagesize.c.obj",
+        "source": "libc-top-half/musl/src/legacy/getpagesize.c",
+        "originalBodyPin": [
+          1238,
+          "8380da90b8a67db0c472cbfb87c060ce019e559f93962187ae5a1a9bec3e9dfc"
+        ],
+        "compileArgvTemplate": [
+          "${SDK}/bin/clang",
+          "--target=wasm32-wasip1",
+          "--sysroot=${SDK}/share/wasi-sysroot",
+          "-mcpu=lime1",
+          "-mthread-model",
+          "single",
+          "-O2",
+          "-g",
+          "-DNDEBUG",
+          "-fno-trapping-math",
+          "-Wall",
+          "-Wextra",
+          "-fdefer-ts",
+          "-DLX_WASI_LLVM20_FIXED_PAGE=1",
+          "-I${PAGE_OVERRIDE}",
+          "-I${WASI_LIBC_SRC}/libc-bottom-half/cloudlibc/src",
+          "-I${WASI_LIBC_SRC}/libc-top-half/musl/src/include",
+          "-I${WASI_LIBC_SRC}/libc-top-half/musl/src/internal",
+          "-I${WASI_LIBC_SRC}/libc-top-half/musl/arch/wasm32",
+          "-I${WASI_LIBC_SRC}/libc-top-half/musl/arch/generic",
+          "-I${WASI_LIBC_SRC}/libc-top-half/headers/private",
+          "-Wno-bitwise-op-parentheses",
+          "-Wno-dangling-else",
+          "-Wno-ignored-attributes",
+          "-Wno-ignored-pragmas",
+          "-Wno-logical-op-parentheses",
+          "-Wno-missing-braces",
+          "-Wno-parentheses",
+          "-Wno-shift-op-parentheses",
+          "-Wno-sign-compare",
+          "-Wno-string-plus-int",
+          "-Wno-unknown-pragmas",
+          "-Wno-unused-but-set-variable",
+          "-Wno-unused-function",
+          "-Wno-unused-parameter",
+          "-Wno-unused-variable",
+          "-isystem",
+          "${SDK}/share/wasi-sysroot/include/wasm32-wasip1",
+          "-MD",
+          "-MF",
+          "${SDK_OBJECTS}/getpagesize.c.obj.d",
+          "-MT",
+          "${SDK_OBJECTS}/getpagesize.c.obj",
+          "-c",
+          "${WASI_LIBC_SRC}/libc-top-half/musl/src/legacy/getpagesize.c",
+          "-o",
+          "${SDK_OBJECTS}/getpagesize.c.obj"
+        ],
+        "observedDerivedObjectBytes": 1168,
+        "observedDependencyCount": 34
+      },
+      {
+        "index": 331,
+        "archiveMember": "sysconf.c.obj",
+        "source": "libc-top-half/musl/src/conf/sysconf.c",
+        "originalBodyPin": [
+          2353,
+          "f7e4b5e2d072272f717c664d36696e60be70f2919b5bbc1edd71310ff95a92b7"
+        ],
+        "compileArgvTemplate": [
+          "${SDK}/bin/clang",
+          "--target=wasm32-wasip1",
+          "--sysroot=${SDK}/share/wasi-sysroot",
+          "-mcpu=lime1",
+          "-mthread-model",
+          "single",
+          "-O2",
+          "-g",
+          "-DNDEBUG",
+          "-fno-trapping-math",
+          "-Wall",
+          "-Wextra",
+          "-fdefer-ts",
+          "-DLX_WASI_LLVM20_FIXED_PAGE=1",
+          "-I${PAGE_OVERRIDE}",
+          "-I${WASI_LIBC_SRC}/libc-bottom-half/cloudlibc/src",
+          "-I${WASI_LIBC_SRC}/libc-top-half/musl/src/include",
+          "-I${WASI_LIBC_SRC}/libc-top-half/musl/src/internal",
+          "-I${WASI_LIBC_SRC}/libc-top-half/musl/arch/wasm32",
+          "-I${WASI_LIBC_SRC}/libc-top-half/musl/arch/generic",
+          "-I${WASI_LIBC_SRC}/libc-top-half/headers/private",
+          "-Wno-bitwise-op-parentheses",
+          "-Wno-dangling-else",
+          "-Wno-ignored-attributes",
+          "-Wno-ignored-pragmas",
+          "-Wno-logical-op-parentheses",
+          "-Wno-missing-braces",
+          "-Wno-parentheses",
+          "-Wno-shift-op-parentheses",
+          "-Wno-sign-compare",
+          "-Wno-string-plus-int",
+          "-Wno-unknown-pragmas",
+          "-Wno-unused-but-set-variable",
+          "-Wno-unused-function",
+          "-Wno-unused-parameter",
+          "-Wno-unused-variable",
+          "-isystem",
+          "${SDK}/share/wasi-sysroot/include/wasm32-wasip1",
+          "-MD",
+          "-MF",
+          "${SDK_OBJECTS}/sysconf.c.obj.d",
+          "-MT",
+          "${SDK_OBJECTS}/sysconf.c.obj",
+          "-c",
+          "${WASI_LIBC_SRC}/libc-top-half/musl/src/conf/sysconf.c",
+          "-o",
+          "${SDK_OBJECTS}/sysconf.c.obj"
+        ],
+        "observedDerivedObjectBytes": 2335,
+        "observedDependencyCount": 39
+      },
+      {
+        "index": 857,
+        "archiveMember": "dlmalloc.c.obj",
+        "source": "dlmalloc/src/dlmalloc.c",
+        "originalBodyPin": [
+          59891,
+          "ff4713d967e07b384dc13f5b378e650a79ec04cb98d208fdab81e70dc197bd79"
+        ],
+        "compileArgvTemplate": [
+          "${SDK}/bin/clang",
+          "--target=wasm32-wasip1",
+          "--sysroot=${SDK}/share/wasi-sysroot",
+          "-mcpu=lime1",
+          "-mthread-model",
+          "single",
+          "-O2",
+          "-g",
+          "-DNDEBUG",
+          "-fno-trapping-math",
+          "-Wall",
+          "-Wextra",
+          "-fdefer-ts",
+          "-DLX_WASI_LLVM20_FIXED_PAGE=1",
+          "-I${PAGE_OVERRIDE}",
+          "-I${WASI_LIBC_SRC}/libc-bottom-half/cloudlibc/src",
+          "-I${WASI_LIBC_SRC}/dlmalloc/include",
+          "-Wno-null-pointer-arithmetic",
+          "-Wno-unused-but-set-variable",
+          "-isystem",
+          "${SDK}/share/wasi-sysroot/include/wasm32-wasip1",
+          "-MD",
+          "-MF",
+          "${SDK_OBJECTS}/dlmalloc.c.obj.d",
+          "-MT",
+          "${SDK_OBJECTS}/dlmalloc.c.obj",
+          "-c",
+          "${WASI_LIBC_SRC}/dlmalloc/src/dlmalloc.c",
+          "-o",
+          "${SDK_OBJECTS}/dlmalloc.c.obj"
+        ],
+        "observedDerivedObjectBytes": 59710,
+        "observedDependencyCount": 42
+      }
+    ],
+    "archiveAssembly": {
+      "copyOriginal": "${SDK}/share/wasi-sysroot/lib/wasm32-wasip1/libc.a",
+      "destination": "${SDK_OVERLAY}/libc.a",
+      "replaceArgv": [
+        "${SDK}/bin/llvm-ar",
+        "rcs",
+        "${SDK_OVERLAY}/libc.a",
+        "${SDK_OBJECTS}/sbrk.c.obj",
+        "${SDK_OBJECTS}/getpagesize.c.obj",
+        "${SDK_OBJECTS}/sysconf.c.obj",
+        "${SDK_OBJECTS}/dlmalloc.c.obj"
+      ],
+      "postCheckArgv": [
+        "${SDK}/bin/llvm-nm",
+        "--undefined-only",
+        "${SDK_OVERLAY}/libc.a"
+      ],
+      "validation": "Compare original and derived archive member sequence by ordinal and full body, not by filename map: 862 total, 861 unique names, four changed names and 858 unchanged bodies. Verify exact new object bodies at the four original indices. Require SDK original archive and header unchanged, overlay only libc.a, no undefined __wasm_first_page_end in the complete derived archive. Compare each old/new member's complete external definition/undefined roster, physical typed Wasm symbols, flags, alias groups and target feature records; remove only intended undefined page symbol. No fake data reference, no ordinary allocated data symbol."
+    },
+    "observedActual": {
+      "sourceFileCount": 369,
+      "compiledMemberCount": 4,
+      "oldNewStrongFunctionCount": 13,
+      "aliasGroupCount": 3,
+      "archiveMemberCount": 862,
+      "unchangedMembers": 858,
+      "derivedArchiveBytes": 3245522,
+      "oldArchiveBytes": 3245870,
+      "undefinedPageSymbolGone": true,
+      "originalStockUnchanged": true,
+      "actualStrictLink": false,
+      "guest": false,
+      "scope": "Actual independently checked native provider only. Private build paths/debug metadata can change output bytes in another valid reproduction; source pins and actual typed ABI checks are admission, not a promised bit-identical derivative."
+    },
+    "license": {
+      "notice": "wasi-libc-LICENSE",
+      "noticePin": [
+        910,
+        "2711a8b5a5cdfef0e639f96c1aca12ae23d7d64a02d0507f1bdf14d2b27bbc3a"
+      ],
+      "selectedHeaderLicense": "MIT option of the upstream multi-license; full MIT text already retained at exact repository path.",
+      "mit": "../../../../fixtures/site-wasi/shim/LICENSE-MIT",
+      "mitPin": [
+        1023,
+        "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+      ],
+      "officialLicenseRoot": "https://github.com/WebAssembly/wasi-libc/blob/2e6fb9d8ee0cdf9e431fbcabe8af3115de000a13/LICENSE",
+      "thirdParty": "No allocator or musl implementation copied in this checkpoint. When separately materializing stock source, preserve upstream source notices and applicable dlmalloc CC0, musl MIT, cloudlibc BSD-2-Clause and all other licenses as applicable."
+    }
+  },
+  "lz4Profile": {
+    "package": "lz4-sys 1.11.1+lz4-1.10.0",
+    "registryArchive": {
+      "size": 391317,
+      "sha256": "6bd8c0d6c6ed0cd30b3652886bb8711dc4bb01d637a68105a3d5158039b418e6",
+      "url": "https://static.crates.io/crates/lz4-sys/lz4-sys-1.11.1+lz4-1.10.0.crate",
+      "tarRoot": "lz4-sys-1.11.1+lz4-1.10.0"
+    },
+    "checksum": "6bd8c0d6c6ed0cd30b3652886bb8711dc4bb01d637a68105a3d5158039b418e6",
+    "upstreamPublishedVcs": "5f52707d2e9b3c7f6a1a3e95180c00e7a6204d21",
+    "bundledLz4Gitlink": "ebb370ca83af193212df4dcbadcc5d87bc0de2f0",
+    "attribution": "Registry archive is the material lock; Git VCS attribution and bundled gitlink describe publisher source and do not assert whole Git checkout/crate byte equality.",
+    "sourceStage": {
+      "target": "wasm32-wasip1",
+      "existingProfileAndStager": "Use exact existing source profile/stager references, no second source profile or patch. Stock 219 files with exact per-file pins; only build.rs changes target gate as existing profile describes. Do not use shadow wasm-shim includes on wasm32-wasip1.",
+      "actualStockSourceLogicalBytes": 1705616,
+      "actualSelectedSourceLogicalBytes": 1705647,
+      "actualFiles": 219,
+      "actualDirs": 45,
+      "buildRsOldPin": [
+        2934,
+        "1592aae45eff1403059337a9e81eedd5e7d48114b4e296936db011441cf90382"
+      ],
+      "buildRsNewPin": [
+        2965,
+        "14786aca19481351aaef125dd63a38a007ba8a5f128c453b5a81dc867c47565a"
+      ]
+    },
+    "stockSourcePins": [
+      {
+        "path": "liblz4/lib/lz4.c",
+        "pin": [
+          118145,
+          "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539"
+        ],
+        "git": "a2f7abee19fb9a5c768f2a6c266acf5b571f0855"
+      },
+      {
+        "path": "liblz4/lib/lz4frame.c",
+        "pin": [
+          91373,
+          "44f421bea199c7f11da263c717f063228cd2c8c05a8384d327b49cc81ccfbac4"
+        ],
+        "git": "f89c05579951884cddaba4325b48636478986366"
+      },
+      {
+        "path": "liblz4/lib/lz4hc.c",
+        "pin": [
+          93376,
+          "126cafafdb91767e6e55238298a910903851b35b2cee27ce80ae2280469ee232"
+        ],
+        "git": "4d8c36a6978fcae09e4c4a936572b4b271513466"
+      },
+      {
+        "path": "liblz4/lib/xxhash.c",
+        "pin": [
+          34122,
+          "b667033dc735fb5ea5648e0a61a2e065e5ef5bbda53669730063bd856c643c48"
+        ],
+        "git": "e1326196bfe5056aff435b0a75d61a529ee3096e"
+      }
+    ],
+    "actualArgvTemplates": [
+      {
+        "role": "lz4-driver",
+        "argv": [
+          "${SDK}/bin/clang",
+          "-###",
+          "--target=wasm32-wasip1",
+          "--sysroot=${SDK}/share/wasi-sysroot",
+          "-O3",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-MD",
+          "-MF",
+          "${LZ4_OBJECTS}/lz4.d",
+          "-c",
+          "${LZ4_CRATE}/liblz4/lib/lz4.c",
+          "-o",
+          "${LZ4_OBJECTS}/lz4.o"
+        ]
+      },
+      {
+        "role": "lz4frame-driver",
+        "argv": [
+          "${SDK}/bin/clang",
+          "-###",
+          "--target=wasm32-wasip1",
+          "--sysroot=${SDK}/share/wasi-sysroot",
+          "-O3",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-MD",
+          "-MF",
+          "${LZ4_OBJECTS}/lz4frame.d",
+          "-c",
+          "${LZ4_CRATE}/liblz4/lib/lz4frame.c",
+          "-o",
+          "${LZ4_OBJECTS}/lz4frame.o"
+        ]
+      },
+      {
+        "role": "lz4hc-driver",
+        "argv": [
+          "${SDK}/bin/clang",
+          "-###",
+          "--target=wasm32-wasip1",
+          "--sysroot=${SDK}/share/wasi-sysroot",
+          "-O3",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-MD",
+          "-MF",
+          "${LZ4_OBJECTS}/lz4hc.d",
+          "-c",
+          "${LZ4_CRATE}/liblz4/lib/lz4hc.c",
+          "-o",
+          "${LZ4_OBJECTS}/lz4hc.o"
+        ]
+      },
+      {
+        "role": "xxhash-driver",
+        "argv": [
+          "${SDK}/bin/clang",
+          "-###",
+          "--target=wasm32-wasip1",
+          "--sysroot=${SDK}/share/wasi-sysroot",
+          "-O3",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-MD",
+          "-MF",
+          "${LZ4_OBJECTS}/xxhash.d",
+          "-c",
+          "${LZ4_CRATE}/liblz4/lib/xxhash.c",
+          "-o",
+          "${LZ4_OBJECTS}/xxhash.o"
+        ]
+      },
+      {
+        "role": "lz4-compile",
+        "argv": [
+          "${SDK}/bin/clang",
+          "--target=wasm32-wasip1",
+          "--sysroot=${SDK}/share/wasi-sysroot",
+          "-O3",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-MD",
+          "-MF",
+          "${LZ4_OBJECTS}/lz4.d",
+          "-c",
+          "${LZ4_CRATE}/liblz4/lib/lz4.c",
+          "-o",
+          "${LZ4_OBJECTS}/lz4.o"
+        ]
+      },
+      {
+        "role": "lz4frame-compile",
+        "argv": [
+          "${SDK}/bin/clang",
+          "--target=wasm32-wasip1",
+          "--sysroot=${SDK}/share/wasi-sysroot",
+          "-O3",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-MD",
+          "-MF",
+          "${LZ4_OBJECTS}/lz4frame.d",
+          "-c",
+          "${LZ4_CRATE}/liblz4/lib/lz4frame.c",
+          "-o",
+          "${LZ4_OBJECTS}/lz4frame.o"
+        ]
+      },
+      {
+        "role": "lz4hc-compile",
+        "argv": [
+          "${SDK}/bin/clang",
+          "--target=wasm32-wasip1",
+          "--sysroot=${SDK}/share/wasi-sysroot",
+          "-O3",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-MD",
+          "-MF",
+          "${LZ4_OBJECTS}/lz4hc.d",
+          "-c",
+          "${LZ4_CRATE}/liblz4/lib/lz4hc.c",
+          "-o",
+          "${LZ4_OBJECTS}/lz4hc.o"
+        ]
+      },
+      {
+        "role": "xxhash-compile",
+        "argv": [
+          "${SDK}/bin/clang",
+          "--target=wasm32-wasip1",
+          "--sysroot=${SDK}/share/wasi-sysroot",
+          "-O3",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-MD",
+          "-MF",
+          "${LZ4_OBJECTS}/xxhash.d",
+          "-c",
+          "${LZ4_CRATE}/liblz4/lib/xxhash.c",
+          "-o",
+          "${LZ4_OBJECTS}/xxhash.o"
+        ]
+      }
+    ],
+    "actualCompileProfile": "Exact actual path-parameterized four stock C TU previews and four compiler runs, selected crate C bodies identical to published stock. Normal WASIp1 target/sysroot, -O3, function/data sections, no shim include or fake allocator; not historical Cargo cc argv equality.",
+    "validation": "Check each actual dependency against staged official crate, exact SDK target/system headers, and compiler resource headers, without host or wasm-shim headers. Compare old and new physical callable strong symbols and types/flags, measured CODE body counts, and data-extent counts/lengths (not byte content equality); reject missing/extra/duplicate definitions and unresolved shim aliases. Real normal allocator names malloc, calloc, free must have their same-index WebAssembly callable types. Keep old rlib unchanged and lazy; source compile and ABI success do not establish final link selection.",
+    "observedActual": {
+      "nativeCObjects": 4,
+      "driverMetadata": 4,
+      "allKnownDirectRelease": true,
+      "newLogicalBytes": 135662,
+      "strongDefinitions": 137,
+      "perMember": [
+        {
+          "source": "lz4.c",
+          "observedObjectBytes": 56182,
+          "strongFunctions": 50,
+          "codeBodies": 53,
+          "dataExtents": 3,
+          "dependencyCount": 33
+        },
+        {
+          "source": "lz4frame.c",
+          "observedObjectBytes": 17634,
+          "strongFunctions": 33,
+          "codeBodies": 40,
+          "dataExtents": 30,
+          "dependencyCount": 36
+        },
+        {
+          "source": "lz4hc.c",
+          "observedObjectBytes": 54123,
+          "strongFunctions": 35,
+          "codeBodies": 42,
+          "dataExtents": 1,
+          "dependencyCount": 35
+        },
+        {
+          "source": "xxhash.c",
+          "observedObjectBytes": 7723,
+          "strongFunctions": 19,
+          "codeBodies": 21,
+          "dataExtents": 0,
+          "dependencyCount": 30
+        }
+      ],
+      "oldShimMemberRows": {
+        "rust_lz4_wasm_shim_calloc": 3,
+        "rust_lz4_wasm_shim_free": 4,
+        "rust_lz4_wasm_shim_malloc": 4
+      },
+      "newShimUndefined": 0,
+      "normalAllocatorTypes": {
+        "malloc": [
+          "func",
+          [
+            "i32"
+          ],
+          [
+            "i32"
+          ]
+        ],
+        "calloc": [
+          "func",
+          [
+            "i32",
+            "i32"
+          ],
+          [
+            "i32"
+          ]
+        ],
+        "free": [
+          "func",
+          [
+            "i32"
+          ],
+          []
+        ]
+      },
+      "meaning": "Actual physical typed ABI verified, no data content or binary code equality or final link claimed.",
+      "actualStrictLink": false,
+      "guest": false,
+      "actualDataExtentByteLengths": [
+        71,
+        767,
+        156,
+        0
+      ]
+    },
+    "downstreamIntegration": "Only after independent physical and dependency validation insert all four direct objects before the unchanged old lazy lz4-sys Rust archive. Stock strict unresolved reporting and warnings mandatory; actual extraction proof must exclude old four lazy members and select the intended sole same-version libc. This checkpoint does not run that link.",
+    "license": {
+      "wrapper": {
+        "path": "LICENSE",
+        "pin": [
+          1087,
+          "77633124ac69bf094e06cf9f3157c54d6e51d6b58a38d4f28141947815ecadfa"
+        ],
+        "git": "24d81f8a979f31a4a3bdcf97bb11b3c1cb329e02",
+        "scope": "MIT wrapper source; vendored third-party and downstream distribution obligations separate."
+      },
+      "noticePaths": [
+        "LICENSE",
+        "liblz4/LICENSE",
+        "liblz4/lib/LICENSE"
+      ],
+      "attribution": "No C library or Rust wrapper implementation copied here. Existing locked crate material and existing profile include exact license context; retain applicable upstream LZ4/xxHash notices and wrapper MIT license in any materialized source/distribution."
+    }
+  }
+}
