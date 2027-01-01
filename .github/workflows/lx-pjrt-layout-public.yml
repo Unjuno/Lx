@@ -1,0 +1,41 @@
+name: LX public two-header PJRT layout
+on:
+  push:
+    branches: [lx/pjrt-layout-public-v1]
+    paths:
+      - '.github/workflows/lx-pjrt-layout-public.yml'
+      - 'docs/lx-offline/pjrt-layout-public/**'
+permissions:
+  contents: read
+concurrency:
+  group: lx-pjrt-layout-public-v1
+  cancel-in-progress: false
+jobs:
+  layout:
+    if: github.repository == 'Unjuno/Lx' && github.ref == 'refs/heads/lx/pjrt-layout-public-v1' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout exact public revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Observe exactly two public stock C layout objects
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          script=docs/lx-offline/pjrt-layout-public/repro.py
+          root="$RUNNER_TEMP/lx-public-pjrt-layout-v1"
+          test ! -e "$root"
+          clean=(env -i PATH=/usr/bin:/bin LANG=C LC_ALL=C TZ=UTC HOME="$RUNNER_TEMP")
+          "${clean[@]}" timeout --foreground --kill-after=3s 60s python3 -IB "$script" selftest
+          "${clean[@]}" timeout --foreground --kill-after=5s 300s python3 -IB "$script" prepare "$root"
+          for role in xla67 iree68; do
+            "${clean[@]}" timeout --foreground --kill-after=5s 150s python3 -IB "$script" metadata "$root" "$role"
+            "${clean[@]}" timeout --foreground --kill-after=5s 150s python3 -IB "$script" native "$root" "$role"
+            "${clean[@]}" timeout --foreground --kill-after=3s 30s python3 -IB "$script" prove "$root" "$role"
+          done
+          "${clean[@]}" timeout --foreground --kill-after=3s 30s python3 -IB "$script" summary "$root"
