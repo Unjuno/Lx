@@ -1,0 +1,307 @@
+name: L87 SQLite 3.33.0 official source coordinate authority
+on:
+  push:
+    branches:
+      - lx/L87-public-sqlite3330000-coordinate-authority-v1_1
+permissions:
+  contents: read
+concurrency:
+  group: lx-L87-public-sqlite3330000-coordinate-authority-v1_1
+  cancel-in-progress: false
+jobs:
+  sqlite-coordinate-authority:
+    if: ${{ github.repository == 'Unjuno/Lx' && github.event_name == 'push' && github.ref == 'refs/heads/lx/L87-public-sqlite3330000-coordinate-authority-v1_1' && github.run_attempt == '1' && github.event.created == true }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    container:
+      image: docker.io/library/python@sha256:b22e52bebdec5808415a214c52d9d46018095cdd48f998fb547ff481e5c8bbba
+      options: --memory=10737418240 --memory-swap=10737418240 --pids-limit=16 --cpus=4 --user=1001:1001 --cap-drop=ALL --security-opt=no-new-privileges=true
+    steps:
+      - name: One exact official source archive and fixed coordinates only
+        shell: bash
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          umask 077
+          if [ "${GITHUB_REPOSITORY:-}" != "Unjuno/Lx" ] || [ "${GITHUB_REF:-}" != "refs/heads/lx/L87-public-sqlite3330000-coordinate-authority-v1_1" ] || [ "${GITHUB_EVENT_NAME:-}" != "push" ] || [ "${GITHUB_RUN_ATTEMPT:-}" != "1" ]; then
+            printf '%s\n' '{"stage":"sqlite-official-coordinate-authority","status":"HOLD","code":"exact-first-branch-push","noRetry":true}'
+            exit 2
+          fi
+          env -i PATH=/usr/local/bin:/usr/bin:/bin LANG=C LC_ALL=C HOME=/nonexistent /usr/bin/timeout --signal=TERM --kill-after=5s 90s /usr/local/bin/python3.12 -IB - <<'PYCODE'
+          import hashlib,json,os,shutil,stat,sys,time,urllib.parse,urllib.request
+          from pathlib import Path,PurePosixPath
+          G=1024**3
+          M=1024**2
+          CGMEM=10*G
+          CGPIDS=16
+          CGCPU=(400000,100000)
+          PROTECTED=5*G
+          CHILDHARD=2*G
+          ENVELOPE=3*G
+          FRESH=PROTECTED+ENVELOPE+16*M
+          INTERNAL=PROTECTED+ENVELOPE
+          CG=Path("/sys/fs/cgroup")
+          OBS={"hardChecks":0,"memoryReads":0,"maxObservedCgroupCurrent":0,
+               "maxObservedCgroupPids":0,"minObservedHostAvailable":None,
+               "minObservedCgroupAvailable":None,"firstGateFailureCode":None,"firstEventFailure":None}
+          class GateHold(Exception):pass
+          def need(ok,code):
+              if not ok:
+                  if OBS["firstGateFailureCode"] is None:
+                      OBS["firstGateFailureCode"]=code
+                  raise GateHold(code)
+          def uint_text(s,code):
+              need(type(s) is str and 0<len(s)<=32 and s.isascii() and s.isdecimal(),code)
+              return int(s)
+          def control(name):
+              need(name in ("memory.max","memory.swap.max","pids.max","cpu.max","memory.current",
+                            "pids.current","memory.events","pids.events"),"cgroup-control")
+              return (CG/name).read_text().strip()
+          EVENT_KEYS={"memory.events":("low","high","max","oom","oom_kill","oom_group_kill","sock_throttled"),
+                      "pids.events":("max",)}
+          EVENT_REQUIRED={"memory.events":frozenset(("max","oom","oom_kill")),"pids.events":frozenset(("max",))}
+          EVENT_REASONS=frozenset(("read-failure","invalid-file","size-or-type","row-shape","unknown-key",
+                                   "duplicate-key","numeric-shape","nonzero-known","missing-required"))
+          def event_hold(file,reason,ordinal,parsed_count,known_mask):
+              if OBS["firstEventFailure"] is None:
+                  OBS["firstEventFailure"]={"file":file if file in EVENT_KEYS else "unknown",
+                       "reason":reason if reason in EVENT_REASONS else "unknown",
+                       "ordinal":ordinal if type(ordinal) is int and 1<=ordinal<=1024 else None,
+                       "parsedKnownCount":parsed_count if type(parsed_count) is int and 0<=parsed_count<=7 else None,
+                       "knownMask":known_mask if type(known_mask) is int and 0<=known_mask<128 else None}
+              need(False,"cgroup-events")
+          def event_rows(s,file):
+              if file not in EVENT_KEYS:event_hold(file,"invalid-file",None,0,0)
+              allowed=EVENT_KEYS[file];required=EVENT_REQUIRED[file]
+              if type(s) is not str or len(s)>1024:event_hold(file,"size-or-type",None,0,0)
+              rows={};mask=0
+              for ordinal,line in enumerate(s.splitlines(),1):
+                  x=line.split()
+                  if len(x)!=2:event_hold(file,"row-shape",ordinal,len(rows),mask)
+                  key,value=x
+                  if key not in allowed:event_hold(file,"unknown-key",ordinal,len(rows),mask)
+                  if key in rows:event_hold(file,"duplicate-key",ordinal,len(rows),mask)
+                  if not (type(value) is str and 0<len(value)<=32 and value.isascii() and value.isdecimal()):
+                      event_hold(file,"numeric-shape",ordinal,len(rows),mask)
+                  rows[key]=int(value);mask|=1<<allowed.index(key)
+                  if rows[key]!=0:event_hold(file,"nonzero-known",ordinal,len(rows),mask)
+              if not required<=rows.keys():event_hold(file,"missing-required",None,len(rows),mask)
+              return rows,mask
+          def observe_events(file):
+              try:s=control(file)
+              except Exception:event_hold(file,"read-failure",None,0,0)
+              return event_rows(s,file)
+          def hard_controls():
+              # Nonprivileged immutable cgroup namespace and exact job hard controls.
+              need(CG.resolve(strict=True)==CG and (Path("/proc/self/cgroup").read_text().strip()=="0::/") and
+                   bool(os.statvfs(CG).f_flag&os.ST_RDONLY),"cgroup-identity")
+              status=dict(line.split(":",1) for line in Path("/proc/self/status").read_text().splitlines() if ":" in line)
+              need(os.getuid()==os.getgid()==1001 and os.getgroups()==[1001] and
+                   int(status.get("CapEff","1").strip(),16)==int(status.get("CapPrm","1").strip(),16)==0 and
+                   status.get("NoNewPrivs","").strip()=="1" and status.get("Seccomp","").strip()=="2" and
+                   not os.access("/var/run/docker.sock",os.W_OK),"container-privilege")
+              memmax=uint_text(control("memory.max"),"cgroup-memory")
+              swapmax=uint_text(control("memory.swap.max"),"cgroup-memory")
+              pidsmax=uint_text(control("pids.max"),"cgroup-pids")
+              cp=control("cpu.max").split()
+              need(len(cp)==2 and tuple(uint_text(x,"cgroup-cpu") for x in cp)==CGCPU,"cgroup-cpu")
+              need(memmax==CGMEM and swapmax==0 and pidsmax==CGPIDS,"cgroup-hard")
+              current=uint_text(control("memory.current"),"cgroup-memory")
+              pids=uint_text(control("pids.current"),"cgroup-pids")
+              need(0<current<=CGMEM and 0<pids<=CGPIDS,"cgroup-current")
+              memevents,memmask=observe_events("memory.events")
+              pidsevents,pidsmask=observe_events("pids.events")
+              OBS["hardChecks"]+=1
+              OBS["maxObservedCgroupCurrent"]=max(OBS["maxObservedCgroupCurrent"],current)
+              OBS["maxObservedCgroupPids"]=max(OBS["maxObservedCgroupPids"],pids)
+              return {"memoryMax":memmax,"memorySwapMax":swapmax,"pidsMax":pidsmax,"cpuMax":list(CGCPU),
+                      "memoryCurrent":current,"pidsCurrent":pids,"memoryEventsZero":True,"pidsEventsZero":True,
+                      "memoryEventKnownMask":memmask,"pidsEventKnownMask":pidsmask,
+                      "documentedMemorySockThrottledPresent":"sock_throttled" in memevents}
+          import io,re,tarfile
+          BASE=Path("/tmp/lx-L87-sqlite3330000-coordinate-authority-v1_1")
+          URL="https://www.sqlite.org/2020/sqlite-autoconf-3330000.tar.gz"
+          ARCHIVE_BYTES=2913759
+          ARCHIVE_SHA256="106a2c48c7f75a298a7557bcc0d5f4f454e5b43811cc738b7ca294d6956bbb15"
+          SRC_BYTE_CAP=ARCHIVE_BYTES+1
+          TAR_ROOT="sqlite-autoconf-3330000"
+          TAR_EXPANDED=11444667
+          TAR_COUNT=45
+          MEMBER=TAR_ROOT+"/sqlite3.c"
+          MEMBER_BYTES=8138599
+          MEMBER_SHA256="9bd1c1ddb3b02a18f6f42dd1a1bd0e3061e1fb312c5f5474fa7afe189c1a4870"
+          COORDS=((34030,42),(34037,42),(34044,42),(34051,42),(34133,22),(34142,22),(34169,20),
+                  (34186,16),(34190,14),(38311,36),(38311,48),(38311,58),(38312,13),(38314,19))
+          CONTEXT_RANGES=((34022,34054),(34125,34146),(34162,34194),(38300,38319))
+          GUARD_RANGES=((33950,34025),(34054,34124),(38250,38300),(38315,38350))
+          OBS.update(sourceBytes=0,sourceStarts=0,sourceVerified=0)
+          PHASE="preactive"
+          def gate():
+              hard=hard_controls()
+              fields={}
+              for line in Path("/proc/meminfo").read_text().splitlines():
+                  if line.startswith(("MemTotal:","MemAvailable:")):
+                      a=line.split();need(len(a)==3 and a[2]=="kB" and a[0] not in fields,"host-memory")
+                      fields[a[0]]=uint_text(a[1],"host-memory")*1024
+              need(set(fields)=={"MemTotal:","MemAvailable:"},"host-memory")
+              total,available=fields["MemTotal:"],fields["MemAvailable:"]
+              need(0<available<=total and available>=FRESH and available>=total-2*G and
+                   CGMEM-hard["memoryCurrent"]>=FRESH and len(os.sched_getaffinity(0))>=4 and
+                   os.uname().machine=="x86_64" and shutil.disk_usage(BASE.parent).free>=1569*M,"public-source-fresh")
+              return hard
+          def timecheck(deadline):
+              need(time.monotonic_ns()<=deadline,"public-source-deadline")
+          def guard(show=False):return gate()
+          def source_header(headers,exact,cap):
+              cl=headers.get_all("Content-Length") or [];te=headers.get_all("Transfer-Encoding") or []
+              ce=headers.get_all("Content-Encoding") or []
+              need(len(cl)<=1 and len(te)<=1 and len(ce)<=1 and not(cl and te),"source-content-length")
+              if te:need(te[0].lower().strip()=="chunked","source-content-length")
+              if ce:need(ce[0].lower().strip()=="identity","source-content-type")
+              ct=headers.get_all("Content-Type") or []
+              need(len(ct)<=1 and (not ct or ct[0].split(";",1)[0].strip().lower() not in ("text/html","application/json")),"source-content-type")
+              declared=None
+              if cl:
+                  need(re.fullmatch(r"[1-9][0-9]{0,17}",cl[0]) is not None,"source-content-length")
+                  declared=int(cl[0]);need(declared<=cap and (not exact or declared==cap),"source-content-length")
+              return declared
+          def bounded_source_stream(r,f,cap,declared,h,obs,guard,deadline):
+              n=0;limit=cap if declared is None else declared
+              need(0<limit<=cap,"source-content-length")
+              while n<limit:
+                  timecheck(deadline);take=min(M,limit-n)
+                  b=r.read(take);need(type(b) is bytes and len(b)<=take,"source-download-cap")
+                  if not b:break
+                  n+=len(b);obs["sourceBytes"]+=len(b)
+                  need(n<=cap and obs["sourceBytes"]<=SRC_BYTE_CAP,"source-download-cap")
+                  h.update(b);need(f.write(b)==len(b),"source-download-short");guard(False)
+              # No extra byte is ever fetched above the approved cap. H if an
+              # unknown-length stream fills the cap before an observable EOF.
+              need(declared is not None or n<cap,"source-download-cap")
+              return n
+          def member(name,root,directory=False):
+              q=PurePosixPath(name)
+              need(not q.is_absolute() and q.parts and q.parts[0]==root and ".." not in q.parts and "." not in q.parts
+                   and "\\" not in name and "\x00" not in name and (name==str(q) or (directory and name==str(q)+"/")),"tool-tar-member-path")
+              return q
+          def no_socket_fds():
+              n=0
+              with os.scandir("/proc/self/fd") as entries:
+                  for entry in entries:
+                      n+=1; need(n<=32 and entry.name.isascii() and entry.name.isdigit(),"controller-fd-shape")
+                      target=os.readlink(entry.path)
+                      need(not target.startswith("socket:["),"controller-socket-fd-retained")
+              return n
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):
+                  need(False,"source-redirect")
+          def audit_archive(raw,root,count,expanded,selected,expected_bytes,expected_sha,deadline):
+              # Input archive already exact published compressed size+SHA; no
+              # filesystem extraction or script execution. Inspect every tar member.
+              seen=set();n=0;total=0;target=None
+              with tarfile.open(fileobj=io.BytesIO(raw),mode="r:gz") as tf:
+                  for m in tf:
+                      timecheck(deadline);n+=1
+                      need(n<=count and type(m.size) is int and 0<=m.size<=16*M,"archive-entry")
+                      q=member(m.name,root,m.isdir())
+                      need(str(q) not in seen and (m.isdir() or m.isreg()),"archive-kind-or-duplicate")
+                      seen.add(str(q));total+=m.size
+                      need(total<=expanded,"archive-expanded")
+                      if str(q)==selected:
+                          need(target is None and m.isreg() and m.size==expected_bytes,"archive-selected-member")
+                          with tf.extractfile(m) as f:
+                              target=f.read(expected_bytes+1)
+                          need(len(target)==expected_bytes and hashlib.sha256(target).hexdigest()==expected_sha,"archive-selected-member")
+                  need(n==count and total==expanded and type(target) is bytes and root in seen,"archive-roster")
+              timecheck(deadline)
+              return target
+          def bounded_source_coordinates(raw,coords,contexts,guards):
+              need(type(raw) is bytes and 0<len(raw)<=16*M and type(coords) is tuple and 0<len(coords)<=16,"coordinate-cap")
+              # Physical source line identity is LF bytes only. Do not turn VT,
+              # FF, NEL, Unicode line separators or arbitrary CR into line breaks.
+              final_lf=raw.endswith(b"\n");parts=raw.split(b"\n")
+              if final_lf:need(parts.pop()==b"","coordinate-line-break")
+              need(0<len(parts)<=500000,"coordinate-cap")
+              rawlines=[];lines=[];crlf=0
+              for i,b in enumerate(parts):
+                  if b.endswith(b"\r"):
+                      need(final_lf or i<len(parts)-1,"coordinate-line-break")
+                      b=b[:-1];crlf+=1
+                  need(b"\r" not in b,"coordinate-line-break")
+                  rawlines.append(b);lines.append(b.decode("utf-8","strict"))
+              positions=[]
+              for l,c in coords:
+                  need(type(l) is int and type(c) is int and 1<=l<=len(lines) and 1<=c<=8192 and len(rawlines[l-1])<=4096,"coordinate-range")
+                  ln=lines[l-1];b=rawlines[l-1]
+                  # Exact source line remains available even if the compiler's
+                  # display/byte column cannot safely be mapped to a lexical token.
+                  ascii_prefix=c<=len(b) and all(32<=v<=126 for v in b[:c])
+                  tokens=([m.group().decode("ascii") for m in re.finditer(rb"[A-Za-z_][A-Za-z_0-9]*",b) if m.start()<=c-1<m.end()]
+                          if ascii_prefix else [])
+                  need(len(tokens)<=1,"coordinate-token")
+                  positions.append({"line":l,"column":c,"sourceLine":ln,"actualAsciiPrintablePrefixAtColumn":ascii_prefix,
+                                    "publicLexicalTokenAtColumn":tokens[0] if tokens else None})
+              chosen=set();guard_lines=set()
+              for ranges,selected,conditional in ((contexts,chosen,False),(guards,guard_lines,True)):
+                  need(type(ranges) is tuple and len(ranges)<=8,"coordinate-range")
+                  for lo,hi in ranges:
+                      need(type(lo) is int and type(hi) is int and 1<=lo<=hi<=len(lines) and hi-lo<=128,"coordinate-range")
+                      for i in range(lo,hi+1):
+                          ln=lines[i-1]
+                          if not conditional or re.match(r"^\s*#\s*(?:if|ifdef|ifndef|elif|else|endif|define)\b",ln):
+                              need(len(rawlines[i-1])<=4096,"coordinate-line-bound");selected.add(i)
+              need(len(chosen)<=128 and len(guard_lines)<=64 and all(l in chosen for l,c in coords),"coordinate-row-cap")
+              last=max(hi for lo,hi in contexts)
+              directives=[i for i,ln in enumerate(lines[:last],1) if re.match(r"^\s*#\s*(?:line\b|[0-9]+\s+\")",ln)]
+              need(len(directives)<=512,"coordinate-directive-cap")
+              result={"lineCount":len(lines),"actualPhysicalLFLineCount":len(lines),"actualFinalLFPresent":final_lf,
+                  "actualCRLFTerminatedLineCount":crlf,"actualPhysicalCoordinateCount":len(positions),"actualUnjoinedPriorDiagnosticCount":1,
+                  "positions":positions,"contextRows":[{"line":i,"text":lines[i-1]} for i in sorted(chosen)],
+                  "adjacentPreprocessorRows":[{"line":i,"text":lines[i-1]} for i in sorted(guard_lines)],
+                  "lineDirectivesBeforeFinalCoordinate":directives,
+                  "actualNoExplicitLineDirectivesBeforeFinalCoordinate":not bool(directives),
+                  "physicalLogicalLineEquivalenceClaim":False}
+              need(len(json.dumps(result,sort_keys=True))<=64*1024,"coordinate-output-cap")
+              return result
+          def main():
+              global PHASE
+              need(sys.version_info[:3]==(3,12,16) and BASE.parent.resolve(strict=True)==BASE.parent and
+                   not BASE.exists() and not BASE.is_symlink(),"source-root")
+              initial=gate()
+              deadline=time.monotonic_ns()+60_000_000_000
+              PHASE="official-archive-fetch"
+              parsed=urllib.parse.urlsplit(URL)
+              need(parsed.scheme=="https" and parsed.hostname=="www.sqlite.org" and parsed.path=="/2020/sqlite-autoconf-3330000.tar.gz" and
+                   not parsed.username and not parsed.password and not parsed.query and not parsed.fragment and parsed.port in (None,443),"source-url")
+              req=urllib.request.Request(URL,headers={"Accept-Encoding":"identity"});op=urllib.request.build_opener(urllib.request.ProxyHandler({}),NoRedirect())
+              OBS["sourceStarts"]+=1
+              h=hashlib.sha256();sink=io.BytesIO()
+              with op.open(req,timeout=5) as r:
+                  need(r.geturl()==URL and r.status==200,"source-url")
+                  declared=source_header(r.headers,False,SRC_BYTE_CAP)
+                  need(declared is None or declared==ARCHIVE_BYTES,"source-content-length")
+                  n=bounded_source_stream(r,sink,SRC_BYTE_CAP,declared,h,OBS,guard,deadline)
+              raw=sink.getvalue()
+              need(n==len(raw)==ARCHIVE_BYTES and h.hexdigest()==ARCHIVE_SHA256 and OBS["sourceStarts"]==1,"source-archive-pin")
+              OBS["sourceVerified"]+=1;no_socket_fds();gate()
+              PHASE="official-archive-member"
+              data=audit_archive(raw,TAR_ROOT,TAR_COUNT,TAR_EXPANDED,MEMBER,MEMBER_BYTES,MEMBER_SHA256,deadline)
+              PHASE="fixed-public-source-coordinates"
+              result=bounded_source_coordinates(data,COORDS,CONTEXT_RANGES,GUARD_RANGES)
+              final=gate();timecheck(deadline);no_socket_fds()
+              need(OBS["firstGateFailureCode"] is None and OBS["sourceVerified"]==1,"source-archive-pin")
+              print(json.dumps({"stage":"sqlite-official-coordinate-authority","status":"GO","actualArchiveBytes":ARCHIVE_BYTES,
+                  "actualArchiveSHA256":ARCHIVE_SHA256,"actualArchiveMembers":TAR_COUNT,"actualExpandedBytes":TAR_EXPANDED,
+                  "actualSQLiteSourceMemberBytes":MEMBER_BYTES,"actualSQLiteSourceMemberSHA256":MEMBER_SHA256,
+                  "actualSourceRequests":OBS["sourceStarts"],"actualObservedSourceBytes":OBS["sourceBytes"],
+                  "actualDeclaredContentLength":declared,"actualResponseFraming":"declared-length" if declared is not None else "unknown-length-eof-sentinel",
+                  "actualRetainedSockets":0,"initialHard":initial,"finalHard":final,"result":result,
+                  "actualSDKStarts":0,"actualCompilerStarts":0,"actualScriptExecutions":0,"actualGuestStarts":0,"noRetry":True},sort_keys=True),flush=True)
+          if __name__=="__main__":
+              try:main()
+              except Exception:
+                  print(json.dumps({"stage":"sqlite-official-coordinate-authority","status":"HOLD","phase":PHASE,
+                      "firstFixedCode":OBS["firstGateFailureCode"],"sourceRequests":OBS["sourceStarts"],"sourceVerified":OBS["sourceVerified"],
+                      "observedBytes":OBS["sourceBytes"],"actualCompilerStarts":0,"actualGuestStarts":0,"noRetry":True},sort_keys=True),flush=True)
+                  raise SystemExit(2)
+          PYCODE
