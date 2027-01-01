@@ -1,0 +1,287 @@
+name: LX DuckDB130 role71 exact public source materialization and paused native v16.1
+on:
+  push:
+    branches: [lx/duckdb130-public-role71-paused-native-v16_1]
+permissions: {}
+concurrency:
+  group: lx-duckdb130-public-role71-paused-native-v16_1
+  cancel-in-progress: false
+jobs:
+  stock-role71:
+    if: ${{ github.repository == 'Unjuno/Lx' && github.ref == 'refs/heads/lx/duckdb130-public-role71-paused-native-v16_1' && github.event_name == 'push' && github.event.created == true && github.run_attempt == '1' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    container:
+      image: docker.io/library/python@sha256:b22e52bebdec5808415a214c52d9d46018095cdd48f998fb547ff481e5c8bbba
+      options: --memory=10737418240 --memory-swap=10737418240 --pids-limit=16 --cpus=4 --user=1001:1001 --cap-drop=ALL --security-opt=no-new-privileges=true
+    steps:
+      - name: One exact public source fetch process without checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          [[ ${GITHUB_REPOSITORY:-} == Unjuno/Lx && ${GITHUB_REF:-} == refs/heads/lx/duckdb130-public-role71-paused-native-v16_1 && ${GITHUB_EVENT_NAME:-} == push && ${GITHUB_RUN_ATTEMPT:-} == 1 ]]
+          env -i PATH=/usr/local/bin:/usr/bin:/bin LANG=C LC_ALL=C TZ=UTC HOME=/tmp /usr/bin/timeout --signal=TERM --kill-after=5s 65s /usr/local/bin/python3.12 -IB - <<'PYCODE'
+          import hashlib,json,os,shutil,stat,sys,time,urllib.parse,urllib.request
+          from pathlib import Path,PurePosixPath
+          G=1024**3
+          M=1024**2
+          CGMEM=10*G
+          CGPIDS=16
+          CGCPU=(400000,100000)
+          PROTECTED=5*G
+          CHILDHARD=2*G
+          ENVELOPE=3*G
+          FRESH=PROTECTED+ENVELOPE+16*M
+          INTERNAL=PROTECTED+ENVELOPE
+          CG=Path("/sys/fs/cgroup")
+          OBS={"hardChecks":0,"memoryReads":0,"maxObservedCgroupCurrent":0,
+               "maxObservedCgroupPids":0,"minObservedHostAvailable":None,
+               "minObservedCgroupAvailable":None,"firstGateFailureCode":None,"firstEventFailure":None}
+          class GateHold(Exception):pass
+          def need(ok,code):
+              if not ok:
+                  if OBS["firstGateFailureCode"] is None:
+                      OBS["firstGateFailureCode"]=code
+                  raise GateHold(code)
+          def uint_text(s,code):
+              need(type(s) is str and 0<len(s)<=32 and s.isascii() and s.isdecimal(),code)
+              return int(s)
+          def control(name):
+              need(name in ("memory.max","memory.swap.max","pids.max","cpu.max","memory.current",
+                            "pids.current","memory.events","pids.events"),"cgroup-control")
+              return (CG/name).read_text().strip()
+          EVENT_KEYS={"memory.events":("low","high","max","oom","oom_kill","oom_group_kill","sock_throttled"),
+                      "pids.events":("max",)}
+          EVENT_REQUIRED={"memory.events":frozenset(("max","oom","oom_kill")),"pids.events":frozenset(("max",))}
+          EVENT_REASONS=frozenset(("read-failure","invalid-file","size-or-type","row-shape","unknown-key",
+                                   "duplicate-key","numeric-shape","nonzero-known","missing-required"))
+          def event_hold(file,reason,ordinal,parsed_count,known_mask):
+              if OBS["firstEventFailure"] is None:
+                  OBS["firstEventFailure"]={"file":file if file in EVENT_KEYS else "unknown",
+                       "reason":reason if reason in EVENT_REASONS else "unknown",
+                       "ordinal":ordinal if type(ordinal) is int and 1<=ordinal<=1024 else None,
+                       "parsedKnownCount":parsed_count if type(parsed_count) is int and 0<=parsed_count<=7 else None,
+                       "knownMask":known_mask if type(known_mask) is int and 0<=known_mask<128 else None}
+              need(False,"cgroup-events")
+          def event_rows(s,file):
+              if file not in EVENT_KEYS:event_hold(file,"invalid-file",None,0,0)
+              allowed=EVENT_KEYS[file];required=EVENT_REQUIRED[file]
+              if type(s) is not str or len(s)>1024:event_hold(file,"size-or-type",None,0,0)
+              rows={};mask=0
+              for ordinal,line in enumerate(s.splitlines(),1):
+                  x=line.split()
+                  if len(x)!=2:event_hold(file,"row-shape",ordinal,len(rows),mask)
+                  key,value=x
+                  if key not in allowed:event_hold(file,"unknown-key",ordinal,len(rows),mask)
+                  if key in rows:event_hold(file,"duplicate-key",ordinal,len(rows),mask)
+                  if not (type(value) is str and 0<len(value)<=32 and value.isascii() and value.isdecimal()):
+                      event_hold(file,"numeric-shape",ordinal,len(rows),mask)
+                  rows[key]=int(value);mask|=1<<allowed.index(key)
+                  if rows[key]!=0:event_hold(file,"nonzero-known",ordinal,len(rows),mask)
+              if not required<=rows.keys():event_hold(file,"missing-required",None,len(rows),mask)
+              return rows,mask
+          def observe_events(file):
+              try:s=control(file)
+              except Exception:event_hold(file,"read-failure",None,0,0)
+              return event_rows(s,file)
+          def hard_controls():
+              # Nonprivileged immutable cgroup namespace and exact job hard controls.
+              need(CG.resolve(strict=True)==CG and (Path("/proc/self/cgroup").read_text().strip()=="0::/") and
+                   bool(os.statvfs(CG).f_flag&os.ST_RDONLY),"cgroup-identity")
+              status=dict(line.split(":",1) for line in Path("/proc/self/status").read_text().splitlines() if ":" in line)
+              need(os.getuid()==os.getgid()==1001 and os.getgroups()==[1001] and
+                   int(status.get("CapEff","1").strip(),16)==int(status.get("CapPrm","1").strip(),16)==0 and
+                   status.get("NoNewPrivs","").strip()=="1" and status.get("Seccomp","").strip()=="2" and
+                   not os.access("/var/run/docker.sock",os.W_OK),"container-privilege")
+              memmax=uint_text(control("memory.max"),"cgroup-memory")
+              swapmax=uint_text(control("memory.swap.max"),"cgroup-memory")
+              pidsmax=uint_text(control("pids.max"),"cgroup-pids")
+              cp=control("cpu.max").split()
+              need(len(cp)==2 and tuple(uint_text(x,"cgroup-cpu") for x in cp)==CGCPU,"cgroup-cpu")
+              need(memmax==CGMEM and swapmax==0 and pidsmax==CGPIDS,"cgroup-hard")
+              current=uint_text(control("memory.current"),"cgroup-memory")
+              pids=uint_text(control("pids.current"),"cgroup-pids")
+              need(0<current<=CGMEM and 0<pids<=CGPIDS,"cgroup-current")
+              memevents,memmask=observe_events("memory.events")
+              pidsevents,pidsmask=observe_events("pids.events")
+              OBS["hardChecks"]+=1
+              OBS["maxObservedCgroupCurrent"]=max(OBS["maxObservedCgroupCurrent"],current)
+              OBS["maxObservedCgroupPids"]=max(OBS["maxObservedCgroupPids"],pids)
+              return {"memoryMax":memmax,"memorySwapMax":swapmax,"pidsMax":pidsmax,"cpuMax":list(CGCPU),
+                      "memoryCurrent":current,"pidsCurrent":pids,"memoryEventsZero":True,"pidsEventsZero":True,
+                      "memoryEventKnownMask":memmask,"pidsEventKnownMask":pidsmask,
+                      "documentedMemorySockThrottledPresent":"sock_throttled" in memevents}
+          ROWS=[{'path': 'docs/lx-offline/duckdb130-whole-public-archive/stock-role71-paused-v16.py', 'bytes': 17573, 'sha256': '489dc3818b63d550923bae524a3a2a07130dfb4d4f3fa3709fc85137f8a20f1c', 'gitBlob': 'b01ee472d484aaa7cc3488f5f32b44c7d645ec21'}, {'path': 'docs/lx-offline/duckdb130-whole-public-archive/monitor-paused-snapshot-v15.py', 'bytes': 96419, 'sha256': 'ff17a24df0585bbf45e3c2720fccaf3b59d6bffd7e9e0528db3a3ee0074e70a4', 'gitBlob': 'a23d0cc66c24aff720224dc863cd355faf28df27'}, {'path': 'docs/lx-offline/duckdb130-whole-public-archive/whole-archive-v13.py', 'bytes': 13458, 'sha256': '3941c51bbbe46a0bcecd3c3f85a642c2a9fe21a267d6499176bdb29ba69df350', 'gitBlob': '1a7c3b15785ef2cf6f6b61b98b7aaae47794fca2'}, {'path': 'docs/lx-offline/duckdb130-whole-public-archive/role70-alias-proof.py', 'bytes': 29378, 'sha256': '0730ccef2556584a1e5762ce4d840b28a9543036f4cf04c780aa1dd009efddd9', 'gitBlob': '956a6a9009bc0385953b91f61906dcd9eed52e09'}, {'path': 'docs/lx-offline/duckdb130-whole-public-archive/role70-normalization.py', 'bytes': 19989, 'sha256': '86467c94807ca500631ea8f97c55b74e4101d010dafab23792d22cd3f906d538', 'gitBlob': 'da3d6cfc3b5b582addb28c65e44e62c7e0c90453'}, {'path': 'docs/lx-offline/duckdb130-whole-public-archive/role70-diagnostic.py', 'bytes': 15843, 'sha256': '6d49914adf5f50b79c875bf2afbcd3c8893239d8005eb4df6231563a75f8fc5b', 'gitBlob': '13003d84974bbeb6287ba3d86263a06d9a8cbbbc'}, {'path': 'docs/lx-offline/duckdb130-whole-public-archive/repro.py', 'bytes': 76791, 'sha256': 'f071d630925acda992776ac9599bdf66e1d81888de5f4571d3786d8b076d26dd', 'gitBlob': '9cdc10f1690ed60d276d5112349d1a255f2d08af'}, {'path': 'docs/lx-offline/duckdb130-whole-public-archive/owned-inventory-v5.py', 'bytes': 26327, 'sha256': 'd40e2baf162f8bf48a524435eaa23a43793da73194c7f809f4ba1c3fb0b4128d', 'gitBlob': 'f28b9b16199c10b2c0a1a0e1d92264634d11b4da'}, {'path': 'docs/lx-offline/duckdb130-whole-public-archive/link_root.c', 'bytes': 655, 'sha256': 'ad5c49bbbb95a6c6799fe7c459c8f3a49144574be0925737c2b0ec04449cfd89', 'gitBlob': '502791fa8688ed5834c69af6ff6ad95cc6b098b0'}, {'path': 'docs/lx-offline/arrow-float16-public-repro/repro.py', 'bytes': 64175, 'sha256': 'c78121cd0378774ae1f4892a95718206494b788ee6106431b5b8e818a598073b', 'gitBlob': '76d558b1f5d85a8abccda009a203c9b10d82d0fb'}, {'path': 'sites/l1/gpt-sites-runtime/recipes/duckdb/source.lock.json', 'bytes': 3324, 'sha256': '14fdcfbaedece3778edd02a88062d0734d2626d821e598dcc23b5e3fcf8a4f14', 'gitBlob': '50e8ad7927be4e10a10fe448fac69f9220a3770e'}, {'path': 'sites/l1/gpt-sites-runtime/recipes/duckdb/stage.lock.json', 'bytes': 1390, 'sha256': '9dc829bfbc776ce7597efa5e5a51e96f7af3c274ceba6fb39c63829eb1a3546c', 'gitBlob': '794eeb2e713680818e69739fc32aaa4e4eb27259'}, {'path': 'sites/l1/gpt-sites-runtime/recipes/duckdb/target-candidate.lock.json', 'bytes': 236348, 'sha256': '38285d2a9e1ba991448a6ec7fed3ff4af6003c458c1414704530dbf0b8f83849', 'gitBlob': 'c81e6cecf0824d7e40cecc5673f7552fd4c913e8'}, {'path': 'sites/l1/gpt-sites-runtime/recipes/duckdb/stage_source.py', 'bytes': 9242, 'sha256': '44f8dc68286052e26f7991d11e4fa87982710b4d593c84aa63699729ecb611f9', 'gitBlob': 'ea4db4738a8ff850c3034e08dfd1554756f2f7a6'}, {'path': 'sites/l1/gpt-sites-runtime/recipes/duckdb/verify_source.py', 'bytes': 7329, 'sha256': '9984a9b8da64fc7d3a23ff025470082ebb72a2437d41f410f01d3e8a2e860bfd', 'gitBlob': '00014996677ecc302f026c04038d653c371501b5'}, {'path': 'sites/l1/gpt-sites-runtime/recipes/duckdb/target_candidate.py', 'bytes': 52318, 'sha256': '80e99d8f53cfd217a6fb4217953208260adf27144c5b528b1a1b2fbaad1bb6b3', 'gitBlob': 'c778be3fc9839f56dfb539c5f813a140de622aa8'}, {'path': 'sites/l1/gpt-sites-runtime/recipes/arrow-stock-builder-wasip1/recipe.json', 'bytes': 1307, 'sha256': '7ee7b5a0ffd5cd645dea82df0c4cfc42035f62ae88cb3de7e99e5123f34f3126', 'gitBlob': '6d3e43497262e07665f6d3a06a337638fe2c680c'}, {'path': 'sites/l1/gpt-sites-runtime/recipes/arrow-stock-builder-wasip1/prepare.py', 'bytes': 10001, 'sha256': '6a91fbdc3363eaf53be56a63e0de2e3b75fa5ecc4c8cb4f66cd421b6f3b65f9d', 'gitBlob': '000e610455e05fed64bf3aa47f718a96dc734748'}]
+          PUBLIC_COMMIT="abe7455a24b8b2b18024be8a820c242f38d133a6"
+          REPO="Unjuno/Lx"
+          HOST="raw.githubusercontent.com"
+          BASE=Path("/tmp/lx-duckdb-role71-public-source-v16_1")
+          TOTAL_CAP=1024**2
+          FILE_CAP=512*1024
+          SOURCE_SUM=sum(row["bytes"] for row in ROWS)
+          FETCH={"selected":0,"verified":0,"bytesObserved":0,"sourceBytesMaterialized":0}
+          PHASE="preactive"
+          def safe_path(n):
+              q=PurePosixPath(n)
+              need(type(n) is str and n and len(n)<=256 and not q.is_absolute() and
+                   all(x not in ("",".","..") for x in n.split("/")) and
+                   str(q)==n and all(c.isascii() and (c.isalnum() or c in "/._-") for c in n),"public-source-path")
+              return q
+          def exact_url(row):
+              q=safe_path(row["path"])
+              u="https://"+HOST+"/"+REPO+"/"+PUBLIC_COMMIT+"/"+str(q)
+              z=urllib.parse.urlsplit(u)
+              need(z.scheme=="https" and z.hostname==HOST and z.port in (None,443) and not z.username and not z.password and
+                   not z.query and not z.fragment and z.path=="/"+REPO+"/"+PUBLIC_COMMIT+"/"+str(q),"public-source-url")
+              return u
+          def pinned_rows():
+              need(len(ROWS)==18 and len({r["path"] for r in ROWS})==18 and
+                   0<SOURCE_SUM<=TOTAL_CAP-len(ROWS),"public-source-roster")
+              for r in ROWS:
+                  need(set(r)=={"path","bytes","sha256","gitBlob"} and type(r["bytes"]) is int and 0<r["bytes"]<=FILE_CAP and
+                       type(r["sha256"]) is str and len(r["sha256"])==64 and all(c in "0123456789abcdef" for c in r["sha256"]) and
+                       type(r["gitBlob"]) is str and len(r["gitBlob"])==40 and all(c in "0123456789abcdef" for c in r["gitBlob"]),"public-source-row")
+                  exact_url(r)
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):
+                  # No auth, no host substitution, no alternate branch or URL.
+                  need(False,"public-source-redirect")
+          def source_headers(headers,expected):
+              cl=headers.get_all("Content-Length") or [];te=headers.get_all("Transfer-Encoding") or [];ce=headers.get_all("Content-Encoding") or []
+              need(len(cl)<=1 and len(te)<=1 and len(ce)<=1 and not(cl and te),"public-source-header")
+              if cl:need(cl[0]==str(expected),"public-source-length")
+              if te:need(te[0].lower().strip()=="chunked","public-source-header")
+              if ce:need(ce[0].lower().strip()=="identity","public-source-header")
+          def timecheck(deadline):
+              need(time.monotonic_ns()<=deadline,"public-source-deadline")
+          def exact_bytes(r,expected,deadline):
+              source_headers(r.headers,expected)
+              parts=[];remaining=expected
+              while remaining:
+                  timecheck(deadline)
+                  n=min(65536,remaining)
+                  b=r.read(n)
+                  need(type(b) is bytes and 0<len(b)<=n,"public-source-short")
+                  FETCH["bytesObserved"]+=len(b);need(FETCH["bytesObserved"]<=TOTAL_CAP,"public-source-total")
+                  parts.append(b);remaining-=len(b)
+              # At most one surplus sentinel byte per selected exact path, counted
+              # inside the explicit aggregate cap and never materialized; any surplus H.
+              timecheck(deadline);extra=r.read(1)
+              need(type(extra) is bytes and len(extra)<=1,"public-source-length")
+              FETCH["bytesObserved"]+=len(extra);need(FETCH["bytesObserved"]<=TOTAL_CAP and not extra,"public-source-length")
+              return b"".join(parts)
+          def stat9(s):
+              return (s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid,s.st_nlink,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
+          def public_pin(b):
+              return {"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),
+                      "gitBlob":hashlib.sha1(b"blob "+str(len(b)).encode()+b"\x00"+b).hexdigest()}
+          def materialize(root,row,b):
+              q=safe_path(row["path"]);p=root/Path(*q.parts)
+              need(public_pin(b)=={k:row[k] for k in ("bytes","sha256","gitBlob")},"public-source-pin")
+              p.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
+              need(p.parent.resolve(strict=True)==p.parent and p.parent.is_relative_to(root) and not p.exists() and not p.is_symlink(),"public-source-owned-path")
+              fd=os.open(p,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW|os.O_CLOEXEC,0o600)
+              try:
+                  with os.fdopen(fd,"wb",closefd=False) as f:need(f.write(b)==len(b),"public-source-write")
+                  a=os.fstat(fd)
+                  need(stat.S_ISREG(a.st_mode) and a.st_size==len(b) and stat9(a)==stat9(p.lstat()),"public-source-rejoin")
+                  os.fchmod(fd,0o444);z=os.fstat(fd)
+                  need(z.st_mode&0o222==0 and z.st_dev==a.st_dev and z.st_ino==a.st_ino and
+                       z.st_size==a.st_size and stat9(z)==stat9(p.lstat()),"public-source-rejoin")
+              finally:os.close(fd)
+              FETCH["sourceBytesMaterialized"]+=len(b)
+              return stat9(z)
+          def exact_roster(root,expected):
+              # Bounded exact public tree metadata, no rescan of bodies or external paths.
+              actual={};dirs=set()
+              for base,names,files in os.walk(root,topdown=True,followlinks=False):
+                  d=Path(base);need(d.resolve(strict=True)==d and d.is_relative_to(root),"public-source-rejoin")
+                  for name in names:
+                      p=d/name;need(p.resolve(strict=True)==p and p.is_dir() and not p.is_symlink(),"public-source-rejoin")
+                      dirs.add(str(p.relative_to(root)));need(len(dirs)<=64,"public-source-roster")
+                  for name in files:
+                      p=d/name;key=str(p.relative_to(root));a=p.lstat()
+                      need(p.resolve(strict=True)==p and stat.S_ISREG(a.st_mode) and key in expected and key not in actual and
+                           stat9(a)==expected[key] and not a.st_mode&0o222,"public-source-rejoin")
+                      actual[key]=stat9(a)
+              need(actual==expected,"public-source-roster")
+              want={str(q) for path in expected for q in PurePosixPath(path).parents if str(q)!="."}
+              need(dirs==want,"public-source-roster")
+              return dirs
+          def gate():
+              hard=hard_controls()
+              fields={}
+              for line in Path("/proc/meminfo").read_text().splitlines():
+                  if line.startswith(("MemTotal:","MemAvailable:")):
+                      a=line.split();need(len(a)==3 and a[2]=="kB" and a[0] not in fields,"host-memory")
+                      fields[a[0]]=uint_text(a[1],"host-memory")*1024
+              need(set(fields)=={"MemTotal:","MemAvailable:"},"host-memory")
+              total,available=fields["MemTotal:"],fields["MemAvailable:"]
+              need(0<available<=total and available>=FRESH and available>=total-2*G and
+                   CGMEM-hard["memoryCurrent"]>=FRESH and len(os.sched_getaffinity(0))>=4 and
+                   os.uname().machine=="x86_64" and shutil.disk_usage(BASE.parent).free>=1569*M,"public-source-fresh")
+              return hard
+          def main():
+              global PHASE
+              pinned_rows();initial=gate()
+              need(sys.version_info[:3]==(3,12,16) and not BASE.exists() and not BASE.is_symlink() and BASE.parent.resolve(strict=True)==BASE.parent,"public-source-root")
+              BASE.mkdir(mode=0o700)
+              deadline=time.monotonic_ns()+60*10**9
+              opener=urllib.request.build_opener(urllib.request.ProxyHandler({}),NoRedirect())
+              expected={}
+              PHASE="public-source-materialization"
+              for row in ROWS:
+                  timecheck(deadline);gate()
+                  url=exact_url(row);request=urllib.request.Request(url,headers={"Accept-Encoding":"identity","User-Agent":"LX-public-exact-source"})
+                  FETCH["selected"]+=1
+                  with opener.open(request,timeout=5) as response:
+                      need(response.geturl()==url and response.status==200,"public-source-response")
+                      b=exact_bytes(response,row["bytes"],deadline)
+                  need(len(b)==row["bytes"] and public_pin(b)=={k:row[k] for k in ("bytes","sha256","gitBlob")},"public-source-pin")
+                  expected[row["path"]]=materialize(BASE,row,b)
+                  FETCH["verified"]+=1
+                  gate()
+              dirs=exact_roster(BASE,expected)
+              # Permission sealing is not a kernel readonly mount; exact pinned role
+              # source is read-only to the ordinary workflow and old consumers rejoin.
+              for d in sorted(dirs,key=lambda x:x.count("/"),reverse=True):(BASE/d).chmod(0o555)
+              BASE.chmod(0o555)
+              exact_roster(BASE,expected)
+              need(FETCH["selected"]==FETCH["verified"]==len(ROWS) and FETCH["sourceBytesMaterialized"]==SOURCE_SUM and
+                   FETCH["bytesObserved"]==SOURCE_SUM,"public-source-roster")
+              # Fetch process ends before ordinary exact stock two-archive acquisition;
+              # no sockets are retained, no git/Node/checkout or credential use.
+              socket_count=0
+              with os.scandir("/proc/self/fd") as entries:
+                  for e in entries:
+                      target=os.readlink(e.path)
+                      if target.startswith("socket:["):socket_count+=1
+              need(socket_count==0,"public-source-socket")
+              final=gate();timecheck(deadline)
+              print(json.dumps({"stage":"exact-immutable-public-source-materialization","status":"GO",
+                  "publicCommit":PUBLIC_COMMIT,"fileCount":len(ROWS),"aggregateCap":TOTAL_CAP,"sourceBytes":SOURCE_SUM,
+                  "actualSelectedFetches":FETCH["selected"],"actualVerifiedFetches":FETCH["verified"],
+                  "actualObservedFetchBytes":FETCH["bytesObserved"],"actualRetainedSockets":socket_count,
+                  "initialHard":initial,"finalHard":final,"noCheckoutNodeGit":True,"actualStockCompilerStarts":0},sort_keys=True),flush=True)
+          if __name__=="__main__":
+              try:main()
+              except Exception:
+                  print(json.dumps({"stage":"exact-immutable-public-source-materialization","status":"HOLD","phase":PHASE,
+                        "firstFixedGateCode":OBS["firstGateFailureCode"],"firstEventFailure":OBS["firstEventFailure"],
+                        "selected":FETCH["selected"],"verified":FETCH["verified"],"observedBytes":FETCH["bytesObserved"],
+                        "actualSourceBytesMaterialized":FETCH["sourceBytesMaterialized"],"noRetry":True},sort_keys=True),flush=True)
+                  raise SystemExit(2)
+          PYCODE
+      - name: Original exact public archive prepare and one unmeasured role71
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ ${GITHUB_REPOSITORY:-} == Unjuno/Lx && ${GITHUB_REF:-} == refs/heads/lx/duckdb130-public-role71-paused-native-v16_1 && ${GITHUB_EVENT_NAME:-} == push && ${GITHUB_RUN_ATTEMPT:-} == 1 ]]
+          script=/tmp/lx-duckdb-role71-public-source-v16_1/docs/lx-offline/duckdb130-whole-public-archive/stock-role71-paused-v16.py
+          root=/tmp/lx-duckdb130-whole-public-archive-v9
+          test ! -e "$root"
+          clean=(env -i PATH=/usr/local/bin:/usr/bin:/bin LANG=C LC_ALL=C TZ=UTC HOME=/tmp)
+          "${clean[@]}" /usr/local/bin/python3 -IB "$script" source-preflight
+          "${clean[@]}" /usr/bin/timeout --foreground --kill-after=5s 900s /usr/local/bin/python3 -IB "$script" prepare "$root"
+          "${clean[@]}" /usr/bin/timeout --foreground --kill-after=10s 330s /usr/local/bin/python3 -IB "$script" selected-role71 "$root"
