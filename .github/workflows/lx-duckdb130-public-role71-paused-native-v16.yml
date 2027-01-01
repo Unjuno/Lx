@@ -1,0 +1,55 @@
+name: LX DuckDB130 one unmeasured stock role71 under exact paused native guard
+on:
+  push:
+    branches: [lx/duckdb130-public-role71-paused-native-v16]
+permissions:
+  contents: read
+concurrency:
+  group: lx-duckdb130-public-role71-paused-native-v16
+  cancel-in-progress: false
+jobs:
+  stock-role71:
+    if: ${{ github.repository == 'Unjuno/Lx' && github.ref == 'refs/heads/lx/duckdb130-public-role71-paused-native-v16' && github.event_name == 'push' && github.event.created == true && github.run_attempt == '1' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    container:
+      image: docker.io/library/python@sha256:b22e52bebdec5808415a214c52d9d46018095cdd48f998fb547ff481e5c8bbba
+      options: --memory=10737418240 --memory-swap=10737418240 --pids-limit=16 --cpus=4 --user=1001:1001 --cap-drop=ALL --security-opt=no-new-privileges=true
+    steps:
+      - name: First branch and finite hard cgroup preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ ${GITHUB_REPOSITORY:-} == Unjuno/Lx && ${GITHUB_REF:-} == refs/heads/lx/duckdb130-public-role71-paused-native-v16 && ${GITHUB_EVENT_NAME:-} == push && ${GITHUB_RUN_ATTEMPT:-} == 1 ]]
+          IFS= read -r memory_max < /sys/fs/cgroup/memory.max
+          IFS= read -r swap_max < /sys/fs/cgroup/memory.swap.max
+          IFS= read -r pids_max < /sys/fs/cgroup/pids.max
+          read -r quota period extra < /sys/fs/cgroup/cpu.max
+          [[ $memory_max == 10737418240 && $swap_max == 0 && $pids_max == 16 && $quota == 400000 && $period == 100000 && -z $extra ]]
+          hosttotal= hostavail=
+          while read -r key value unit extra; do
+            if [[ $key == MemTotal: || $key == MemAvailable: ]]; then
+              [[ $value =~ ^[1-9][0-9]{0,12}$ && $unit == kB && -z $extra ]]
+              if [[ $key == MemTotal: ]]; then hosttotal=$((value*1024)); else hostavail=$((value*1024)); fi
+            fi
+          done < /proc/meminfo
+          [[ -n $hosttotal && -n $hostavail ]] && (( hostavail <= hosttotal && hostavail >= 8606711808 && hostavail >= hosttotal-2147483648 ))
+      - name: Checkout exact public revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify public roster and exactly one unmeasured role71
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ ${GITHUB_REPOSITORY:-} == Unjuno/Lx && ${GITHUB_REF:-} == refs/heads/lx/duckdb130-public-role71-paused-native-v16 && ${GITHUB_EVENT_NAME:-} == push && ${GITHUB_RUN_ATTEMPT:-} == 1 ]]
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          script=docs/lx-offline/duckdb130-whole-public-archive/stock-role71-paused-v16.py
+          root=/tmp/lx-duckdb130-whole-public-archive-v9
+          test ! -e "$root"
+          clean=(env -i PATH=/usr/local/bin:/usr/bin:/bin LANG=C LC_ALL=C TZ=UTC HOME=/tmp)
+          "${clean[@]}" /usr/local/bin/python3 -IB "$script" source-preflight
+          "${clean[@]}" /usr/bin/timeout --foreground --kill-after=5s 900s /usr/local/bin/python3 -IB "$script" prepare "$root"
+          "${clean[@]}" /usr/bin/timeout --foreground --kill-after=10s 330s /usr/local/bin/python3 -IB "$script" selected-role71 "$root"
