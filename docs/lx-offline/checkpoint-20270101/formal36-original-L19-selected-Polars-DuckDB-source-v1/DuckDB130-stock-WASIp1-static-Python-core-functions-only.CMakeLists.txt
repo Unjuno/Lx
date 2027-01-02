@@ -1,0 +1,299 @@
+cmake_minimum_required(VERSION 3.20)
+project(LXDuckDB130Python LANGUAGES CXX)
+
+option(LX_DUCKDB_BUILD_WASIP1_STATIC_PYTHON "Build the real DuckDB 1.3.0 Python binding archive" OFF)
+option(DUCKDB_LX_WASIP1_TABLE_C_STREAM "Use a fresh stock Arrow C stream for direct exact PyArrow Tables" OFF)
+option(LX_DUCKDB_L19_CORE_FUNCTIONS_ONLY "Fixture-selected stock core_functions-only provider closure" OFF)
+if(NOT LX_DUCKDB_BUILD_WASIP1_STATIC_PYTHON)
+  return()
+endif()
+if(NOT CMAKE_CROSSCOMPILING
+   OR NOT CMAKE_SYSTEM_NAME STREQUAL "WASI"
+   OR NOT CMAKE_SYSTEM_PROCESSOR STREQUAL "wasm32"
+   OR NOT "${CMAKE_SIZEOF_VOID_P}" STREQUAL "4"
+   OR NOT CMAKE_CXX_COMPILER_ID STREQUAL "Clang"
+   OR NOT CMAKE_CXX_COMPILER_TARGET STREQUAL "wasm32-wasip1"
+   OR NOT IS_DIRECTORY "${CMAKE_SYSROOT}")
+  message(FATAL_ERROR "Select the genuine WASIp1 SDK toolchain, not a host compiler or synthetic configure")
+endif()
+
+# Every path and provider is supplied from the separately authenticated same-job
+# source/SDK/CP315 material manifest. No package installation or host Python search.
+foreach(var LX_DUCKDB_SOURCE_DIR LX_DUCKDB_BINDING_ROLE_LIST LX_DUCKDB_CORE_ARCHIVE
+            LX_DUCKDB_CORE_ARCHIVE_SHA256 LX_CP315_TARGET_INCLUDE LX_CP315_TARGET_CONFIG_INCLUDE
+            LX_CP315_TARGET_ARCHIVE LX_CP315_TARGET_ARCHIVE_SHA256 LX_PYBIND11_TARGET_INCLUDE)
+  if(NOT DEFINED ${var} OR "${${var}}" STREQUAL "")
+    message(FATAL_ERROR "Missing actual authenticated material: ${var}")
+  endif()
+endforeach()
+
+file(REAL_PATH "${LX_DUCKDB_SOURCE_DIR}" LX_ROOT)
+foreach(p "${LX_DUCKDB_CORE_ARCHIVE}" "${LX_CP315_TARGET_ARCHIVE}" "${LX_DUCKDB_BINDING_ROLE_LIST}"
+          "${LX_ROOT}/duckdb_python.cpp" "${LX_ROOT}/includes.list"
+          "${LX_CP315_TARGET_INCLUDE}/Python.h" "${LX_CP315_TARGET_CONFIG_INCLUDE}/pyconfig.h"
+          "${LX_PYBIND11_TARGET_INCLUDE}/pybind11/pybind11.h")
+  if(NOT IS_ABSOLUTE "${p}" OR NOT EXISTS "${p}" OR IS_DIRECTORY "${p}")
+    message(FATAL_ERROR "Missing exact regular input: ${p}")
+  endif()
+endforeach()
+file(SHA256 "${LX_DUCKDB_CORE_ARCHIVE}" lx_core_sha)
+file(SHA256 "${LX_CP315_TARGET_ARCHIVE}" lx_python_sha)
+if(NOT lx_core_sha STREQUAL LX_DUCKDB_CORE_ARCHIVE_SHA256
+   OR NOT lx_python_sha STREQUAL LX_CP315_TARGET_ARCHIVE_SHA256)
+  message(FATAL_ERROR "Authenticated core/CP315 archive rejoin failed")
+endif()
+
+# Rejoin the genuine registration entry and pure Python package. Selected
+# Table C-stream mode must use all three exact patched sources, never stock
+# or a mixed patch. OFF may use exact stock or exact macro-inactive patch.
+file(SHA256 "${LX_ROOT}/duckdb_python.cpp" lx_module_source_sha)
+file(SHA256 "${LX_ROOT}/duckdb/__init__.py" lx_package_source_sha)
+if(NOT lx_module_source_sha STREQUAL "aeb4cb351dd6dac00fb40d6341020f50ab3e70ce0699f8e9179a0109c0a69995"
+   OR NOT lx_package_source_sha STREQUAL "ca0f9aa7617f5ed164c557b37c34f463079313d2d28e975cb079c900a9276ad3")
+  message(FATAL_ERROR "Genuine DuckDB Python registration/package source mismatch")
+endif()
+file(SHA256 "${LX_ROOT}/src/include/duckdb_python/arrow/arrow_array_stream.hpp" lx_stream_header_sha)
+file(SHA256 "${LX_ROOT}/src/arrow/arrow_array_stream.cpp" lx_stream_cpp_sha)
+file(SHA256 "${LX_ROOT}/src/python_replacement_scan.cpp" lx_scan_cpp_sha)
+set(lx_table_stock_exact FALSE)
+set(lx_table_patch_exact FALSE)
+if(lx_stream_header_sha STREQUAL "935b9642a1444b30785df7c883ae50802a3b02125bb1c9e69acb0268a1ebab3e"
+   AND lx_stream_cpp_sha STREQUAL "be95ddd35033963b03827d9102df3d5bd1570beae389bdbadc6e3f3f3c111084"
+   AND lx_scan_cpp_sha STREQUAL "d859d7d584e77afd89004a427b1747c42e58089a756b03f546c7350a5212ca6e")
+  set(lx_table_stock_exact TRUE)
+endif()
+if(lx_stream_header_sha STREQUAL "2c6b5361e75ff1e8b613e7179288ad34d778112fd28e0000a6655e9c78d7c750"
+   AND lx_stream_cpp_sha STREQUAL "1a4d2d3333b5efd18fc87978fc7018396aacb063163554dd8ee6372d5d64796f"
+   AND lx_scan_cpp_sha STREQUAL "720aa49782495b23d36ae7d936375add390d8a0a00874120d9da6787aa9dad1e")
+  set(lx_table_patch_exact TRUE)
+endif()
+if(NOT lx_table_stock_exact AND NOT lx_table_patch_exact)
+  message(FATAL_ERROR "DuckDB Table route sources are not one complete authenticated stock or patched generation")
+endif()
+if(DUCKDB_LX_WASIP1_TABLE_C_STREAM AND NOT lx_table_patch_exact)
+  message(FATAL_ERROR "Table C-stream mode requires the exact complete three-file source patch")
+endif()
+
+# Same Python translation-unit scope as stock setup.py:
+# duckdb_python.cpp + recursive src/**/*.cpp, not the second copy of the core.
+file(GLOB_RECURSE lx_binding_cpp LIST_DIRECTORIES false RELATIVE "${LX_ROOT}"
+     "${LX_ROOT}/src/*.cpp")
+list(APPEND lx_binding_cpp duckdb_python.cpp)
+list(SORT lx_binding_cpp)
+file(STRINGS "${LX_DUCKDB_BINDING_ROLE_LIST}" lx_expected_binding_cpp)
+list(SORT lx_expected_binding_cpp)
+if(NOT lx_binding_cpp STREQUAL lx_expected_binding_cpp)
+  message(FATAL_ERROR "Authenticated stock Python source roster mismatch")
+endif()
+set(lx_binding_sources)
+foreach(rel IN LISTS lx_binding_cpp)
+  file(REAL_PATH "${LX_ROOT}/${rel}" abs)
+  cmake_path(IS_PREFIX LX_ROOT "${abs}" NORMALIZE inside)
+  if(NOT inside OR NOT EXISTS "${abs}" OR IS_DIRECTORY "${abs}")
+    message(FATAL_ERROR "Python binding source escapes authenticated root")
+  endif()
+  list(APPEND lx_binding_sources "${abs}")
+endforeach()
+
+# Stock sdist setup.py reads includes.list, excludes jemalloc in the selected
+# non-jemalloc target, and then includes the Python binding/PyBind11 headers.
+file(STRINGS "${LX_ROOT}/includes.list" lx_stock_include_rel)
+set(lx_binding_includes)
+foreach(rel IN LISTS lx_stock_include_rel)
+  if(rel MATCHES "jemalloc")
+    continue()
+  endif()
+  if(IS_ABSOLUTE "${rel}" OR rel MATCHES "(^|/)\\.\\.(/|$)")
+    message(FATAL_ERROR "Unexpected stock include path")
+  endif()
+  file(REAL_PATH "${LX_ROOT}/${rel}" abs)
+  cmake_path(IS_PREFIX LX_ROOT "${abs}" NORMALIZE inside)
+  if(NOT inside OR NOT IS_DIRECTORY "${abs}")
+    message(FATAL_ERROR "Stock include directory not in authenticated root")
+  endif()
+  list(APPEND lx_binding_includes "${abs}")
+endforeach()
+
+# Selected core-only is a separate actual stock native build. In that mode,
+# one libduckdb_static.a is not a complete provider: upstream DuckDB links
+# its core_functions extension, bundled third-party archives and system libs.
+# The owner controller must supply the exact real CMake link closure, not a
+# manually pruned version of the old sdist 354-role archive.
+if(LX_DUCKDB_L19_CORE_FUNCTIONS_ONLY)
+  foreach(var LX_DUCKDB_CORE_LINK_MANIFEST LX_DUCKDB_CORE_LINK_MANIFEST_SHA256)
+    if(NOT DEFINED ${var} OR "${${var}}" STREQUAL "")
+      message(FATAL_ERROR "Missing actual stock core link manifest: ${var}")
+    endif()
+  endforeach()
+  if(NOT IS_ABSOLUTE "${LX_DUCKDB_CORE_LINK_MANIFEST}" OR NOT EXISTS "${LX_DUCKDB_CORE_LINK_MANIFEST}"
+     OR IS_DIRECTORY "${LX_DUCKDB_CORE_LINK_MANIFEST}" OR IS_SYMLINK "${LX_DUCKDB_CORE_LINK_MANIFEST}")
+    message(FATAL_ERROR "Core link manifest must be an actual regular private receipt")
+  endif()
+  file(SIZE "${LX_DUCKDB_CORE_LINK_MANIFEST}" lx_manifest_size)
+  if(lx_manifest_size LESS 1 OR lx_manifest_size GREATER 1048576)
+    message(FATAL_ERROR "Core link manifest bounds")
+  endif()
+  file(SHA256 "${LX_DUCKDB_CORE_LINK_MANIFEST}" lx_manifest_sha)
+  if(NOT lx_manifest_sha STREQUAL LX_DUCKDB_CORE_LINK_MANIFEST_SHA256)
+    message(FATAL_ERROR "Actual stock core link receipt pin mismatch")
+  endif()
+  file(READ "${LX_DUCKDB_CORE_LINK_MANIFEST}" lx_manifest)
+  string(JSON lx_schema GET "${lx_manifest}" schema)
+  string(JSON lx_commit GET "${lx_manifest}" sourceCommit)
+  string(JSON lx_target GET "${lx_manifest}" target)
+  string(JSON lx_configured GET "${lx_manifest}" actualStockConfigureGO)
+  string(JSON lx_archives_actual GET "${lx_manifest}" actualNativeArchiveClosureGO)
+  string(JSON lx_no_load GET "${lx_manifest}" actualDisableExtensionLoad)
+  string(JSON lx_no_threads GET "${lx_manifest}" actualDisableThreads)
+  foreach(field actualStockConfigureGO actualNativeArchiveClosureGO actualDisableExtensionLoad actualDisableThreads)
+    string(JSON lx_bool_type TYPE "${lx_manifest}" ${field})
+    if(NOT lx_bool_type STREQUAL "BOOLEAN")
+      message(FATAL_ERROR "Actual stock native receipt predicate must be typed boolean")
+    endif()
+  endforeach()
+  string(JSON lx_count_ext LENGTH "${lx_manifest}" linkedExtensions)
+  if(NOT lx_schema STREQUAL "lx-duckdb130-real-selected-stock-core-provider-link-manifest-v1"
+     OR NOT lx_commit STREQUAL "71c5c07cdd295e9409c0505885033ae9eb6b5ddd"
+     OR NOT lx_target STREQUAL "wasm32-wasip1" OR NOT lx_configured OR NOT lx_archives_actual
+     OR NOT lx_no_load OR NOT lx_no_threads OR NOT lx_count_ext EQUAL 1)
+    message(FATAL_ERROR "Unqualified actual selected stock core source/config/archive closure")
+  endif()
+  string(JSON lx_ext GET "${lx_manifest}" linkedExtensions 0)
+  if(NOT lx_ext STREQUAL "core_functions")
+    message(FATAL_ERROR "Selected native core extension roster must be exactly core_functions")
+  endif()
+  # Stock CMake generates the static loader/header from the actual extension
+  # registry. The owning controller has already checked their exact selected
+  # core-only roster; here rejoin the current generated loader body itself.
+  string(JSON lx_loader_path GET "${lx_manifest}" actualGeneratedExtensionLoader path)
+  string(JSON lx_loader_bytes GET "${lx_manifest}" actualGeneratedExtensionLoader bytes)
+  string(JSON lx_loader_sha GET "${lx_manifest}" actualGeneratedExtensionLoader sha256)
+  if(NOT IS_ABSOLUTE "${lx_loader_path}" OR NOT EXISTS "${lx_loader_path}"
+     OR IS_DIRECTORY "${lx_loader_path}" OR IS_SYMLINK "${lx_loader_path}"
+     OR NOT lx_loader_path MATCHES "/generated_extension_loader\\.cpp$")
+    message(FATAL_ERROR "Actual stock generated extension loader input required")
+  endif()
+  file(REAL_PATH "${lx_loader_path}" lx_loader_real)
+  file(SIZE "${lx_loader_path}" lx_loader_actual_bytes)
+  file(SHA256 "${lx_loader_path}" lx_loader_actual_sha)
+  if(NOT lx_loader_real STREQUAL lx_loader_path OR NOT lx_loader_bytes EQUAL lx_loader_actual_bytes
+     OR NOT lx_loader_sha STREQUAL lx_loader_actual_sha)
+    message(FATAL_ERROR "Generated stock extension loader rejoin failed")
+  endif()
+  string(JSON lx_count LENGTH "${lx_manifest}" actualOrderedStaticArchives)
+  if(lx_count LESS 14 OR lx_count GREATER 64)
+    message(FATAL_ERROR "Actual stock archive closure count out of bounds")
+  endif()
+  math(EXPR lx_last "${lx_count}-1")
+  set(lx_required_core_roles duckdb_static core_functions_extension duckdb_fsst duckdb_fmt
+      duckdb_pg_query duckdb_re2 duckdb_miniz duckdb_utf8proc duckdb_hyperloglog
+      duckdb_fastpforlib duckdb_skiplistlib duckdb_mbedtls duckdb_yyjson duckdb_zstd)
+  set(lx_seen_core_roles)
+  set(lx_seen_archive_paths)
+  set(lx_seen_archive_sha256)
+  set(lx_seen_archive_roles)
+  set(lx_core_targets)
+  foreach(i RANGE 0 ${lx_last})
+    string(JSON lx_role GET "${lx_manifest}" actualOrderedStaticArchives ${i} role)
+    string(JSON lx_path GET "${lx_manifest}" actualOrderedStaticArchives ${i} path)
+    string(JSON lx_bytes GET "${lx_manifest}" actualOrderedStaticArchives ${i} bytes)
+    string(JSON lx_sha GET "${lx_manifest}" actualOrderedStaticArchives ${i} sha256)
+    if(NOT lx_role MATCHES "^[A-Za-z0-9_]+$" OR NOT IS_ABSOLUTE "${lx_path}"
+       OR NOT EXISTS "${lx_path}" OR IS_DIRECTORY "${lx_path}" OR IS_SYMLINK "${lx_path}"
+       OR NOT lx_path MATCHES "\\.a$")
+      message(FATAL_ERROR "Invalid authenticated native archive row")
+    endif()
+    if(NOT lx_role IN_LIST lx_required_core_roles)
+      message(FATAL_ERROR "Unexpected stock role in selected core-only archive group")
+    endif()
+    if(DEFINED lx_seen_path_${lx_role})
+      if(NOT "${lx_seen_path_${lx_role}}" STREQUAL lx_path
+         OR NOT "${lx_seen_sha_${lx_role}}" STREQUAL lx_sha)
+        message(FATAL_ERROR "Repeated stock archive role is not the same actual provider")
+      endif()
+    else()
+      set(lx_seen_path_${lx_role} "${lx_path}")
+      set(lx_seen_sha_${lx_role} "${lx_sha}")
+    endif()
+    file(REAL_PATH "${lx_path}" lx_archive_real)
+    file(SIZE "${lx_path}" lx_actual_bytes)
+    file(SHA256 "${lx_path}" lx_actual_sha)
+    if(NOT lx_archive_real STREQUAL lx_path OR NOT lx_bytes EQUAL lx_actual_bytes
+       OR NOT lx_sha STREQUAL lx_actual_sha)
+      message(FATAL_ERROR "Native archive bytes/path rejoin failed")
+    endif()
+    if(NOT lx_actual_bytes GREATER 8)
+      message(FATAL_ERROR "Declared stock native archive must contain more than archive header")
+    endif()
+    list(FIND lx_seen_archive_paths "${lx_path}" lx_path_index)
+    if(lx_path_index GREATER_EQUAL 0)
+      list(GET lx_seen_archive_roles ${lx_path_index} lx_previous_role)
+      if(NOT lx_previous_role STREQUAL lx_role)
+        message(FATAL_ERROR "A stock native archive path cannot satisfy distinct provider roles")
+      endif()
+    else()
+      list(FIND lx_seen_archive_sha256 "${lx_actual_sha}" lx_sha_index)
+      if(lx_sha_index GREATER_EQUAL 0)
+        list(GET lx_seen_archive_roles ${lx_sha_index} lx_previous_sha_role)
+        if(NOT lx_previous_sha_role STREQUAL lx_role)
+          message(FATAL_ERROR "Distinct stock roles cannot be credited by the same actual archive digest")
+        endif()
+      endif()
+      list(APPEND lx_seen_archive_paths "${lx_path}")
+      list(APPEND lx_seen_archive_sha256 "${lx_actual_sha}")
+      list(APPEND lx_seen_archive_roles "${lx_role}")
+    endif()
+    if(lx_role STREQUAL "duckdb_static" AND NOT lx_path STREQUAL LX_DUCKDB_CORE_ARCHIVE)
+      message(FATAL_ERROR "Stock core target must rejoin the actual named core archive")
+    endif()
+    list(APPEND lx_seen_core_roles "${lx_role}")
+    add_library(lx_core_provider_${i} STATIC IMPORTED)
+    set_target_properties(lx_core_provider_${i} PROPERTIES IMPORTED_LOCATION "${lx_path}")
+    list(APPEND lx_core_targets lx_core_provider_${i})
+  endforeach()
+  foreach(role IN LISTS lx_required_core_roles)
+    if(NOT role IN_LIST lx_seen_core_roles)
+      message(FATAL_ERROR "Missing stock transitive native provider: ${role}")
+    endif()
+  endforeach()
+else()
+  add_library(lx_duckdb_core STATIC IMPORTED)
+  set_target_properties(lx_duckdb_core PROPERTIES IMPORTED_LOCATION "${LX_DUCKDB_CORE_ARCHIVE}")
+  set(lx_core_targets lx_duckdb_core)
+endif()
+add_library(lx_target_cpython STATIC IMPORTED)
+set_target_properties(lx_target_cpython PROPERTIES IMPORTED_LOCATION "${LX_CP315_TARGET_ARCHIVE}")
+
+add_library(python_duckdb_lx STATIC ${lx_binding_sources})
+set_target_properties(python_duckdb_lx PROPERTIES
+  OUTPUT_NAME duckdb_python_wasip1 CXX_STANDARD 11 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF)
+target_include_directories(python_duckdb_lx PRIVATE ${lx_binding_includes}
+  "${LX_ROOT}/src/include" "${LX_PYBIND11_TARGET_INCLUDE}"
+  "${LX_CP315_TARGET_CONFIG_INCLUDE}" "${LX_CP315_TARGET_INCLUDE}")
+# Match the known stock core recipe exception/target profile; actual generated
+# argv and same compiler/resource/sysroot identities must be rejoined before build.
+target_compile_options(python_duckdb_lx PRIVATE
+  --no-default-config -fexceptions -fwasm-exceptions
+  "SHELL:-mllvm -wasm-use-legacy-eh=false" "SHELL:-mllvm -wasm-enable-sjlj"
+  -Qunused-arguments -fcolor-diagnostics -Wall -Wno-unknown-warning-option
+  -Wno-pass-failed -O2 -g0 -fPIC)
+if(LX_DUCKDB_L19_CORE_FUNCTIONS_ONLY)
+  target_compile_definitions(python_duckdb_lx PRIVATE
+    NDEBUG DUCKDB_PYTHON_LIB_NAME=duckdb DUCKDB_NO_THREADS DUCKDB_DISABLE_EXTENSION_LOAD
+    DUCKDB_EXTENSION_CORE_FUNCTIONS_LINKED)
+else()
+  target_compile_definitions(python_duckdb_lx PRIVATE
+    NDEBUG DUCKDB_PYTHON_LIB_NAME=duckdb DUCKDB_NO_THREADS
+    DUCKDB_EXTENSION_CORE_FUNCTIONS_LINKED DUCKDB_EXTENSION_PARQUET_LINKED
+    DUCKDB_EXTENSION_ICU_LINKED DUCKDB_EXTENSION_JSON_LINKED)
+endif()
+if(DUCKDB_LX_WASIP1_TABLE_C_STREAM)
+  target_compile_definitions(python_duckdb_lx PRIVATE DUCKDB_LX_WASIP1_TABLE_C_STREAM=1)
+endif()
+target_link_libraries(python_duckdb_lx PRIVATE ${lx_core_targets} lx_target_cpython)
+# The external final strict Rust/SDK linker must still consume the actual stock
+# ordered native closure, system libraries and same-guest ABI; a STATIC target
+# does not merge its dependency archives into its own archive.
+# This is an actual static archive target, not a wheel, shared Python plugin,
+# fake module or linked executable. The real PyInit_duckdb physical symbol and
+# final strict CP315 link/registry/guest proof are separate mandatory gates.

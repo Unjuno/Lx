@@ -1,0 +1,149 @@
+--- a/py-polars/src/lib.rs
++++ b/py-polars/src/lib.rs
+@@ -3,6 +3,9 @@
+ #![allow(non_local_definitions)]
+ #![allow(clippy::too_many_arguments)] // Python functions can have many arguments due to default arguments
+ 
++#[cfg(all(feature = "lx_original_l19_selected", not(all(target_arch = "wasm32", target_os = "wasi"))))]
++compile_error!("LX original L19 selected registration profile requires wasm32 WASI");
++
+ mod allocator;
+ 
+ use allocator::create_allocator_capsule;
+@@ -119,30 +122,42 @@
+         .unwrap();
+ 
+     // Functions - range
++    #[cfg(not(feature = "lx_original_l19_selected"))]
+     m.add_wrapped(wrap_pyfunction!(functions::int_range))
+         .unwrap();
++    #[cfg(not(feature = "lx_original_l19_selected"))]
+     m.add_wrapped(wrap_pyfunction!(functions::eager_int_range))
+         .unwrap();
++    #[cfg(not(feature = "lx_original_l19_selected"))]
+     m.add_wrapped(wrap_pyfunction!(functions::int_ranges))
+         .unwrap();
++    #[cfg(not(feature = "lx_original_l19_selected"))]
+     m.add_wrapped(wrap_pyfunction!(functions::linear_space))
+         .unwrap();
++    #[cfg(not(feature = "lx_original_l19_selected"))]
+     m.add_wrapped(wrap_pyfunction!(functions::linear_spaces))
+         .unwrap();
++    #[cfg(not(feature = "lx_original_l19_selected"))]
+     m.add_wrapped(wrap_pyfunction!(functions::date_range))
+         .unwrap();
++    #[cfg(not(feature = "lx_original_l19_selected"))]
+     m.add_wrapped(wrap_pyfunction!(functions::date_ranges))
+         .unwrap();
++    #[cfg(not(feature = "lx_original_l19_selected"))]
+     m.add_wrapped(wrap_pyfunction!(functions::datetime_range))
+         .unwrap();
++    #[cfg(not(feature = "lx_original_l19_selected"))]
+     m.add_wrapped(wrap_pyfunction!(functions::datetime_ranges))
+         .unwrap();
++    #[cfg(not(feature = "lx_original_l19_selected"))]
+     m.add_wrapped(wrap_pyfunction!(functions::time_range))
+         .unwrap();
++    #[cfg(not(feature = "lx_original_l19_selected"))]
+     m.add_wrapped(wrap_pyfunction!(functions::time_ranges))
+         .unwrap();
+ 
+     // Functions - business
++    #[cfg(not(feature = "lx_original_l19_selected"))]
+     m.add_wrapped(wrap_pyfunction!(functions::business_day_count))
+         .unwrap();
+ 
+@@ -214,14 +229,18 @@
+     m.add_wrapped(wrap_pyfunction!(functions::lit)).unwrap();
+     m.add_wrapped(wrap_pyfunction!(functions::map_mul)).unwrap();
+     m.add_wrapped(wrap_pyfunction!(functions::nth)).unwrap();
++    #[cfg(not(feature = "lx_original_l19_selected"))]
+     m.add_wrapped(wrap_pyfunction!(functions::pearson_corr))
+         .unwrap();
++    #[cfg(not(feature = "lx_original_l19_selected"))]
+     m.add_wrapped(wrap_pyfunction!(functions::rolling_corr))
+         .unwrap();
++    #[cfg(not(feature = "lx_original_l19_selected"))]
+     m.add_wrapped(wrap_pyfunction!(functions::rolling_cov))
+         .unwrap();
+     m.add_wrapped(wrap_pyfunction!(functions::reduce)).unwrap();
+     m.add_wrapped(wrap_pyfunction!(functions::repeat)).unwrap();
++    #[cfg(not(feature = "lx_original_l19_selected"))]
+     m.add_wrapped(wrap_pyfunction!(functions::spearman_rank_corr))
+         .unwrap();
+     m.add_wrapped(wrap_pyfunction!(functions::when)).unwrap();
+@@ -405,6 +424,8 @@
+ 
+     // Build info
+     m.add("__version__", env!("CARGO_PKG_VERSION"))?;
++    #[cfg(feature = "lx_original_l19_selected")]
++    m.add("__lx_selected_registration_profile__", "lx-original-l19-registration-v1")?;
+ 
+     // Plugins
+     #[cfg(feature = "ffi_plugin")]
+--- a/crates/polars-python/src/expr/mod.rs
++++ b/crates/polars-python/src/expr/mod.rs
+@@ -1,3 +1,6 @@
++#[cfg(all(feature = "lx_original_l19_selected", not(all(target_arch = "wasm32", target_os = "wasi"))))]
++compile_error!("LX original L19 selected registration profile requires wasm32 WASI");
++
+ #[cfg(feature = "pymethods")]
+ mod array;
+ #[cfg(feature = "pymethods")]
+@@ -6,21 +9,21 @@
+ mod bitwise;
+ #[cfg(feature = "pymethods")]
+ mod categorical;
+-#[cfg(feature = "pymethods")]
++#[cfg(all(feature = "pymethods", not(feature = "lx_original_l19_selected")))]
+ mod datetime;
+ #[cfg(feature = "pymethods")]
+ mod general;
+-#[cfg(feature = "pymethods")]
++#[cfg(all(feature = "pymethods", not(feature = "lx_original_l19_selected")))]
+ mod list;
+ #[cfg(all(feature = "meta", feature = "pymethods"))]
+ mod meta;
+ #[cfg(feature = "pymethods")]
+ mod name;
+-#[cfg(feature = "pymethods")]
++#[cfg(all(feature = "pymethods", not(feature = "lx_original_l19_selected")))]
+ mod rolling;
+ #[cfg(feature = "pymethods")]
+ mod serde;
+-#[cfg(feature = "pymethods")]
++#[cfg(all(feature = "pymethods", not(feature = "lx_original_l19_selected")))]
+ mod string;
+ #[cfg(feature = "pymethods")]
+ mod r#struct;
+--- a/crates/polars-python/src/series/mod.rs
++++ b/crates/polars-python/src/series/mod.rs
+@@ -18,7 +18,7 @@
+ mod import;
+ #[cfg(feature = "pymethods")]
+ mod map;
+-#[cfg(feature = "pymethods")]
++#[cfg(all(feature = "pymethods", not(feature = "lx_original_l19_selected")))]
+ mod numpy_ufunc;
+ #[cfg(feature = "pymethods")]
+ mod scatter;
+--- a/py-polars/Cargo.toml
++++ b/py-polars/Cargo.toml
+@@ -26,6 +26,7 @@
+ either = { workspace = true }
+ 
+ [features]
++lx_original_l19_selected = ["polars-python/lx_original_l19_selected"]
+ # Features used in this crate
+ ffi_plugin = ["polars-python/ffi_plugin"]
+ csv = ["polars-python/csv"]
+--- a/crates/polars-python/Cargo.toml
++++ b/crates/polars-python/Cargo.toml
+@@ -122,6 +122,7 @@
+ version_check = { workspace = true }
+ 
+ [features]
++lx_original_l19_selected = []
+ # Features below are only there to enable building a slim binary during development.
+ avro = ["polars/avro"]
+ catalog = ["polars-lazy/catalog"]
