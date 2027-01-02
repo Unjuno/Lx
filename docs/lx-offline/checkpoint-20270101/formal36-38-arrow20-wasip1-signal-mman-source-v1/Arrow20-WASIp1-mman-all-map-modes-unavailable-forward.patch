@@ -1,0 +1,29 @@
+--- a/cpp/src/arrow/io/file.cc
++++ b/cpp/src/arrow/io/file.cc
+@@ -27,4 +27,7 @@
+ #  undef Free
+ #else
++#  if defined(__wasi__) && !defined(_WASI_EMULATED_MMAN)
++#    define _WASI_EMULATED_MMAN
++#  endif
+ #  include <fcntl.h>
+ #  include <sys/mman.h>
+@@ -444,6 +447,9 @@
+   Status Open(const std::string& path, FileMode::type mode, const int64_t offset = 0,
+               const int64_t length = -1) {
+     file_ = std::make_unique<OSFile>();
++#ifdef __wasi__
++    return Status::NotImplemented("Memory mapping is not supported on WASI");
++#endif
+ 
+     if (mode != FileMode::READ) {
+       // Memory mapping has permission failures if PROT_READ not set
+@@ -617,5 +623,8 @@
+ Result<std::shared_ptr<MemoryMappedFile>> MemoryMappedFile::Create(
+     const std::string& path, int64_t size) {
++#ifdef __wasi__
++  return Status::NotImplemented("Memory mapping is not supported on WASI");
++#endif
+   ARROW_ASSIGN_OR_RAISE(auto file, FileOutputStream::Open(path));
+   RETURN_NOT_OK(::arrow::internal::FileTruncate(file->file_descriptor(), size));
+   RETURN_NOT_OK(file->Close());
