@@ -1,0 +1,43 @@
+# Arrow 20.0.0 / Cython 3.3.0 sequential host generation source checkpoint
+
+Inert source-only checkpoint for the existing LX WASIp1 static binding candidate. It preserves one genuine upstream source compatibility correction and a generic reproducibility helper for the selected first three Cython roles. It does not install packages, download material, start a build, alter the production runtime, or execute a guest. No generated C++/headers, dependency receipts, native binaries, private input identifiers or local paths are included.
+
+## Exact upstream and licensing
+
+- Apache Arrow 20.0.0, immutable [commit 3ad0370a04ccdae638755b94c3c31c8760a11193](https://github.com/apache/arrow/tree/3ad0370a04ccdae638755b94c3c31c8760a11193). Modified file: [python/pyarrow/table.pxi](https://github.com/apache/arrow/blob/3ad0370a04ccdae638755b94c3c31c8760a11193/python/pyarrow/table.pxi).
+- Cython 3.3.0, immutable upstream [commit bcd04a2966842d80de6ecff4e68e8d892bec5ef7](https://github.com/cython/cython/tree/bcd04a2966842d80de6ecff4e68e8d892bec5ef7), plus the genuine selected host wheel. NumPy 2.5.4 official public source supplies the versioned Cython declarations if used. Exact public source archive/publisher file pins are in the generic helper; these are not private generated output pins.
+- The exact upstream Apache Arrow LICENSE.txt and NOTICE.txt are already preserved in this repository at `sites/l1/gpt-sites-runtime/recipes/arrow/profile-LICENSE.txt` and `sites/l1/gpt-sites-runtime/recipes/arrow/profile-NOTICE.txt` (upstream Git blobs 7d5de9e3bfeb7d25621faf43daabe2efd4ed25af and 2089c6fb20358ccf5e3a58ea27a234555b923f6b). Retain these upstream rights and notices. Cython and NumPy source/tool artifacts themselves are not redistributed by this checkpoint.
+
+The previous inert static binding source checkpoint contains the optional real host/target Python and NumPy split, exact target receipt interface and genuine Arrow/Parquet imports. This addendum applies only to the genuine selected Cython source generation path, not as a change to normal stock defaults or production.
+
+## One exact reversible GIL hunk
+
+An actual original Arrow `lib.pyx` generation using Cython 3.3.0 rejected a Python coercion/comparison inside `with nogil` in `table.pxi`. Move precisely the existing assignment `options.unify_schemas = promote_options != "none"` to the GIL-held scope immediately before the existing `with nogil`. The original C++ `ConcatenateTables` call and error/result conversion stay in their existing nogil block. The original Python comparison and bool conversion execute once, with the original exception behavior; legacy promote warning/override and invalid-option validation stay unchanged. The genuine upstream `arrow::ConcatenateTablesOptions::unify_schemas` is a C++ bool, declared as c_bool in Cython. No C API rewrite, comparison substitute, fake bool, or disabled warning gate.
+
+- Exact untouched public original `table.pxi`: 207,873 bytes, SHA-256 `416a6060fc6cf11bded332218f2ac08fce933b8e40b6156501f00cebd5795249`.
+- Exact deterministic **source** derivative: 207,869 bytes, SHA-256 `b5017d133c9b91fea3ded188c4f6c86c2fe55a164d75c8c3fe69423c58423207`. These are reproducible text source pins, not built/generated artifacts.
+
+The adjacent forward and inverse patches each contain exactly one hunk (+2/-2). Authenticate the full stock source before selecting a separate derived tree. From the Arrow source root, dry-run the forward patch with `patch -p1 --dry-run --forward < /path/to/Arrow20-Cython330-concat-tables-GIL-forward.patch` and apply only after the exact base matches. Verify the complete derivative hash and retain the original source/rights. Apply the included inverse to the exact derivative in an authorized separate validation tree to verify the exact original source. Do not modify a protected original or apply to an unmatched body.
+
+## Generic sequential reproduction and receipt admission
+
+`Arrow20-Cython330-sequential-role-plan-admission.py` preserves the independently reviewed generic source-only plan/admission/merge interface. It is not the private orchestration actor or a full current build controller. It neither downloads nor launches Cython. The calling owner-side controller must authenticate official raw source and all extracted source trees, including the exact selected one-file GIL derivative and a current complete source manifest; verify the real executable and real host Cython metadata; provide current authenticated receipt pins and local roots privately; then execute only the returned role under an authorized resource and process-release guard. Never invent a receipt, owner backup proof, path, or generated body. Generic helper constants are only the recorded bounded plan profile; use any stricter currently authorized limits and do not count the helper's source check as actual execution.
+
+The genuine initial role order is `lib`, `_fs`, `_parquet`. Each uses the actual host Python and selected Cython wheel, stock C++ codegen options, explicit NumPy source path, exact source working root and fresh generated destination, with an actual depfile. The helper demands the current full plan pin, exact ordered role, actual direct return code 0 / known release, argv and environment, generated body sizes/pins, actual dependency paths/pins and separate per-role durable custody. The three base outputs are `lib.cpp`, `lib.h`, `lib_api.h`, `lib.cpp.dep`; `_fs.cpp`, `_fs.cpp.dep`; `_parquet.cpp`, `_parquet.cpp.dep`. An actual Cython depfile establishes observed source dependencies; do not pretend that a NumPy include path is an actual `.pxd` use. Authentic target NumPy C headers and native C API remain separately required.
+
+A caller uses the generic modes in sequence, with its own authenticated JSON documents and an authorized existing execution controller:
+
+1. `plan spec.json` for an exact immutable full generation plan.
+2. `role-plan spec.json full-plan.json prior-role-receipts.json` to select only the next role after actual prior receipt/custody verification and measured current free space.
+3. After one actual selected role succeeds and releases normally, `admit-role spec.json full-plan.json known-single-role-receipts.json ROLE`. Preserve actual output/depfile and receipt before selecting the next role.
+4. `merge-roles spec.json full-plan.json owner-role-receipts.json` only after all selected exact roles return real RC0 with durable owner-side proof. Under the same plan, previously preserved actual valid outputs should be reused, not blindly regenerated. Actual current output and native-compile source/dependency rejoin remains a separate prerequisite.
+
+No helper input JSON from a private execution is published here. The generic helper is not asserted byte-identical to any private modified actor; it does not grant permission or establish that future resources/host/target inputs fit. The actual selected one-hunk derivative must be joined to the caller's authenticated current source manifest before using this recipe.
+
+## Actual boundary and subsequent acceptance
+
+The genuine selected host generation reached C++ source/header/depfile output for `lib`, `_fs` and `_parquet` with actual role return codes 0 and a merged three-role receipt. The generic helper preserved here was used unchanged as part of that private controller; the controller and its material/receipt references are not published. The three roles emitted eight files and 187 observed dependency occurrences in total; no NumPy .pxd dependency was observed. This is Cython generation only. No native object, final static archive, physical PyInit ABI, Arrow Table export, Parquet scientific roundtrip, strict shared-guest execution, production capacity fit or formal LX completion is asserted here. The generic plan/admission helper and public source patch are not substitutes for the private actual execution and independent material evidence.
+
+For the actual native next step, use the separately authenticated genuine current CP315 target headers/config and NumPy target headers/C API; genuine native Arrow/Parquet providers; selected static registration and strict ordered final link. Test original `concat_tables` behavior including none/default/permissive promotion, invalid options and legacy warning, and the unchanged original Arrow/Polars/DuckDB same-Table fixture. Three generated Cython roles do not prove that other native stock roles or Dataset/Acero can be omitted. No current source evidence licenses fake modules, dynamically loading native code, or substituting a separate guest.
+
+Existing formal profiles, main and workflows remain unchanged by this additive source checkpoint.

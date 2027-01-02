@@ -1,0 +1,13 @@
+--- a/python/pyarrow/table.pxi
++++ b/python/pyarrow/table.pxi
+@@ -6293,8 +6293,8 @@
+     else:
+         raise ValueError(f"Invalid promote options: {promote_options}")
+ 
+-    options.unify_schemas = promote_options != "none"
+-    with nogil:
++    with nogil:
++        options.unify_schemas = promote_options != "none"
+         c_result_table = GetResultValue(
+             ConcatenateTables(c_tables, options, pool))
+ 
