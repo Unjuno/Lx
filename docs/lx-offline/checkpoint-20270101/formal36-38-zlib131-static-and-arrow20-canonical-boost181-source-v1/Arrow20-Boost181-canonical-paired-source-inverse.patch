@@ -1,0 +1,22 @@
+--- a/cpp/cmake_modules/ThirdpartyToolchain.cmake
++++ b/cpp/cmake_modules/ThirdpartyToolchain.cmake
+@@ -599,19 +599,8 @@
+ endif()
+ 
+ if(DEFINED ENV{ARROW_BOOST_URL})
+   set(BOOST_SOURCE_URL "$ENV{ARROW_BOOST_URL}")
+-  if("${BOOST_SOURCE_URL}" STREQUAL
+-     "https://archives.boost.io/release/1.81.0/source/boost_1_81_0.tar.gz")
+-    if(NOT "${ARROW_BOOST_BUILD_VERSION}" STREQUAL "1.81.0"
+-       OR NOT "${ARROW_BOOST_BUILD_SHA256_CHECKSUM}" STREQUAL
+-       "9e0ffae35528c35f90468997bc8d99500bf179cbae355415a89a600c38e13574")
+-      message(FATAL_ERROR "Canonical Boost 1.81.0 requires the stock Boost 1.81.0 lock")
+-    endif()
+-    set(ARROW_BOOST_BUILD_SHA256_CHECKSUM
+-        "205666dea9f6a7cfed87c7a6dfbeb52a2c1b9de55712c9c1a87735d7181452b6")
+-    message(STATUS "Canonical Boost 1.81.0 release SHA256: ${ARROW_BOOST_BUILD_SHA256_CHECKSUM}")
+-  endif()
+ else()
+   string(REPLACE "." "_" ARROW_BOOST_BUILD_VERSION_UNDERSCORES
+                  ${ARROW_BOOST_BUILD_VERSION})
+   set_urls(BOOST_SOURCE_URL

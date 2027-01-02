@@ -1,0 +1,53 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -6,6 +6,16 @@
+ set(VERSION "1.3.1")
+ 
+ option(ZLIB_BUILD_EXAMPLES "Enable Zlib Examples" ON)
++option(ZLIB_LX_WASI_STATIC_ONLY "Build only the static zlib provider for wasm32-wasip1" OFF)
++if(ZLIB_LX_WASI_STATIC_ONLY)
++    if(NOT "${CMAKE_SYSTEM_NAME}" STREQUAL "WASI" OR
++       NOT "${CMAKE_SYSTEM_PROCESSOR}" STREQUAL "wasm32" OR
++       NOT "${CMAKE_C_COMPILER_TARGET}" STREQUAL "wasm32-wasip1" OR
++       NOT "${CMAKE_SIZEOF_VOID_P}" STREQUAL "4" OR
++       BUILD_SHARED_LIBS OR ZLIB_BUILD_EXAMPLES)
++        message(FATAL_ERROR "ZLIB_LX_WASI_STATIC_ONLY requires wasm32-wasip1, static libraries and examples OFF")
++    endif()
++endif()
+ 
+ set(INSTALL_BIN_DIR "${CMAKE_INSTALL_PREFIX}/bin" CACHE PATH "Installation directory for executables")
+ set(INSTALL_LIB_DIR "${CMAKE_INSTALL_PREFIX}/lib" CACHE PATH "Installation directory for libraries")
+@@ -149,10 +159,15 @@
+     set(ZLIB_DLL_SRCS ${CMAKE_CURRENT_BINARY_DIR}/zlib1rc.obj)
+ endif(MINGW)
+ 
++if(NOT ZLIB_LX_WASI_STATIC_ONLY)
+ add_library(zlib SHARED ${ZLIB_SRCS} ${ZLIB_DLL_SRCS} ${ZLIB_PUBLIC_HDRS} ${ZLIB_PRIVATE_HDRS})
+ target_include_directories(zlib PUBLIC ${CMAKE_CURRENT_BINARY_DIR} ${CMAKE_CURRENT_SOURCE_DIR})
++endif()
+ add_library(zlibstatic STATIC ${ZLIB_SRCS} ${ZLIB_PUBLIC_HDRS} ${ZLIB_PRIVATE_HDRS})
+ target_include_directories(zlibstatic PUBLIC ${CMAKE_CURRENT_BINARY_DIR} ${CMAKE_CURRENT_SOURCE_DIR})
++if(ZLIB_LX_WASI_STATIC_ONLY)
++    set_target_properties(zlibstatic PROPERTIES OUTPUT_NAME z)
++else()
+ set_target_properties(zlib PROPERTIES DEFINE_SYMBOL ZLIB_DLL)
+ set_target_properties(zlib PROPERTIES SOVERSION 1)
+ 
+@@ -178,11 +193,17 @@
+     set_target_properties(zlib PROPERTIES SUFFIX "1.dll")
+ endif()
+ 
++endif() # ZLIB_LX_WASI_STATIC_ONLY
++
+ if(NOT SKIP_INSTALL_LIBRARIES AND NOT SKIP_INSTALL_ALL )
++    if(ZLIB_LX_WASI_STATIC_ONLY)
++        install(TARGETS zlibstatic ARCHIVE DESTINATION "${INSTALL_LIB_DIR}")
++    else()
+     install(TARGETS zlib zlibstatic
+         RUNTIME DESTINATION "${INSTALL_BIN_DIR}"
+         ARCHIVE DESTINATION "${INSTALL_LIB_DIR}"
+         LIBRARY DESTINATION "${INSTALL_LIB_DIR}" )
++    endif()
+ endif()
+ if(NOT SKIP_INSTALL_HEADERS AND NOT SKIP_INSTALL_ALL )
+     install(FILES ${ZLIB_PUBLIC_HDRS} DESTINATION "${INSTALL_INC_DIR}")
